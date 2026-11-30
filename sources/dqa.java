@@ -1,86 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dqa {
-    public static final bqa g = new bqa((byte) 0);
-    public static final bqa h = new bqa((byte) 1);
-    public int d;
-    public int e;
-    public int f;
-    public final cqa[] b = new cqa[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+public final class dqa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final /* synthetic */ bqa d;
 
-    public final void a(float f, int i) {
-        cqa cqaVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        cqa[] cqaVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            cqaVar = cqaVarArr[i4];
-        } else {
-            cqaVar = new cqa();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        cqaVar.a = i5;
-        cqaVar.b = i;
-        cqaVar.c = f;
-        arrayList.add(cqaVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 <= 2000) {
-                return;
-            }
-            int i7 = i6 - 2000;
-            cqa cqaVar2 = (cqa) arrayList.get(0);
-            int i8 = cqaVar2.b;
-            if (i8 <= i7) {
-                this.e -= i8;
-                arrayList.remove(0);
-                int i9 = this.f;
-                if (i9 < 5) {
-                    this.f = i9 + 1;
-                    cqaVarArr[i9] = cqaVar2;
-                }
-            } else {
-                cqaVar2.b = i8 - i7;
-                this.e -= i7;
-            }
-        }
+    public dqa(bqa bqaVar) {
+        this.d = bqaVar;
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it != null) {
+            return it;
         }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            cqa cqaVar = (cqa) arrayList.get(i3);
-            i2 += cqaVar.b;
-            if (i2 >= f) {
-                return cqaVar.c;
-            }
+        Iterator it2 = this.d.b.entrySet().iterator();
+        this.c = it2;
+        return it2;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        bqa bqaVar = this.d;
+        return i < bqaVar.a.size() || (!bqaVar.b.isEmpty() && a().hasNext());
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        bqa bqaVar = this.d;
+        return i < bqaVar.a.size() ? (Map.Entry) bqaVar.a.get(this.a) : (Map.Entry) a().next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.b) {
+            wtb.i("remove() was called before next()");
+            return;
         }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
+        this.b = false;
+        int i = bqa.f;
+        bqa bqaVar = this.d;
+        bqaVar.c();
+        if (this.a >= bqaVar.a.size()) {
+            a().remove();
+            return;
         }
-        return ((cqa) b10.g(1, arrayList)).c;
+        int i2 = this.a;
+        this.a = i2 - 1;
+        bqaVar.i(i2);
     }
 }

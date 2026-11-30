@@ -1,39 +1,33 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class gg5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class gg5 extends sxa {
+    public final /* synthetic */ jg5 r;
 
-    public gg5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new tb9(looper, (byte) 4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gg5(jg5 jg5Var, Context context) {
+        super(context);
+        this.r = jg5Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((tb9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new iv9(runnable, (byte) 0));
-                break;
-            default:
-                ((tb9) obj).post(runnable);
-                break;
-        }
+    @Override // sxa, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.r.b.setPaused(false);
     }
 
-    public /* synthetic */ gg5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // sxa, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.b.setPaused(true);
+    }
+
+    @Override // sxa, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - gl.M(52.0f));
     }
 }

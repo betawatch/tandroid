@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class cge {
-    public static final /* synthetic */ int a = 0;
+public final class cge implements us7 {
+    public static final cge a = new cge();
 
     static {
-        jie jieVar = jie.c;
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

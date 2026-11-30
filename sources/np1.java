@@ -1,58 +1,68 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class np1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public final class np1 extends ye8 {
+    public final /* synthetic */ cv1 a;
 
-    public /* synthetic */ np1(int i, int i2, String str, boolean z) {
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public np1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = (zv1) obj;
-                zv1Var.getMessagesController().b0(zv1Var.l6, de2.T(zv1Var.e) ? zv1Var.l6 : 0L, this.b, this.d, this.c, new go1(zv1Var, (byte) 22));
-                break;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: dv7
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        hm.c3(new e31(tLObject, i, z, i2, str));
-                    }
-                });
-                break;
+    @Override // ye8, ef8
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            cv1 cv1Var = this.a;
+            if (i < cv1Var.gb.size()) {
+                cv1Var.yb((TLRPC.BotInlineResult) cv1Var.gb.get(i), z, i2, 0L);
+            }
         }
     }
 
-    public /* synthetic */ np1(zv1 zv1Var, int i, int i2, boolean z) {
-        this.e = zv1Var;
-        this.b = i;
-        this.d = i2;
-        this.c = z;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
+    @Override // ye8, ef8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        hr1 hr1Var;
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            cv1 cv1Var = this.a;
+            if (i < cv1Var.gb.size() && (hr1Var = cv1Var.X1) != null && hr1Var.getListView() != null) {
+                int childCount = cv1Var.X1.getListView().getChildCount();
+                Object obj = cv1Var.gb.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = cv1Var.X1.getListView().getChildAt(i2);
+                    if (childAt instanceof ex2) {
+                        ex2 ex2Var = (ex2) childAt;
+                        if (ex2Var.getResult() == obj) {
+                            imageReceiver = ex2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                ff8 ff8Var = new ff8();
+                                ff8Var.b = iArr[0];
+                                ff8Var.c = iArr[1];
+                                ff8Var.d = cv1Var.X1.getListView();
+                                ff8Var.a = imageReceiver;
+                                ff8Var.e = imageReceiver.p();
+                                ff8Var.h = imageReceiver.z();
+                                return ff8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

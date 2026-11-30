@@ -1,31 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hc5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class hc5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mc5 b;
+    public final /* synthetic */ kc5 b;
 
-    public /* synthetic */ hc5(mc5 mc5Var, byte b) {
+    public /* synthetic */ hc5(kc5 kc5Var, byte b) {
         this.a = b;
-        this.b = mc5Var;
+        this.b = kc5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        mc5 mc5Var = this.b;
+        kc5 kc5Var = this.b;
         switch (b) {
             case 0:
-                mc5Var.b.setVisibility(8);
-                mc5Var.F = false;
-                mc5Var.G = 0.0f;
+                kc5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kc5Var.invalidate();
                 break;
             default:
-                mc5Var.e.setVisibility(8);
+                kc5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kc5Var.c = floatValue;
+                ha5 ha5Var = kc5Var.k0;
+                ha5Var.u3.setAlpha(1.0f - floatValue);
+                b95 b95Var = ha5Var.H1;
+                b95Var.setAlpha((1.0f - ha5Var.T3.c) * (b95Var.getTag() != null ? 1.0f : 0.0f));
+                ha5Var.z1(ha5Var.s2);
+                kc5Var.j();
                 break;
         }
     }

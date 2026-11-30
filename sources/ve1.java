@@ -1,173 +1,139 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ve1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ve1 extends s76 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ve1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
+    }
+
+    @Override // s76
+    public final int a() {
+        switch (this.M) {
+            case 4:
+                return ((UndoView) this.N).a;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override // s76
+    public final int c() {
+        switch (this.M) {
+            case 3:
+                Integer num = ((xnb) this.N).d;
+                if (num == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.c();
+    }
+
+    @Override // s76, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((bh2) obj).f();
+                break;
+            case 3:
+                xnb xnbVar = (xnb) obj;
+                xnbVar.b();
+                super.onDraw(canvas);
+                xnbVar.a();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ve1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
-    }
-
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
-        }
-    }
-
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ue1 ue1Var = (ue1) arrayList.get(size);
-                int i = ue1Var.c;
-                if (i != length) {
-                    return;
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, s76, ve1] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // s76, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.M;
+        Object obj = this.N;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = gl.T2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new fp4(pqb.p7, ((we1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    qac[] qacVarArr = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
+                    while (i < qacVarArr.length) {
+                        charSequence.setSpan(new b31(this, (byte) 1), charSequence.getSpanStart(qacVarArr[i]), charSequence.getSpanEnd(qacVarArr[i]), 33);
+                        charSequence.removeSpan(qacVarArr[i]);
+                        i++;
+                    }
                 }
-                ue1Var.c = i - 1;
-            }
-        }
-    }
-
-    public final t53 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
+                super.setText(charSequence, bufferType);
                 break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? b10.B(i3, 32.0f, 0.8f, 0.1f) : b10.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new t53(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
+            case 1:
+                ii1 ii1Var = (ii1) obj;
+                if (charSequence != 0) {
+                    charSequence = gl.T2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new fp4(pqb.p7, ii1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    qac[] qacVarArr2 = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
+                    EditTextBoldCursor editTextBoldCursor = ii1Var.y;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : ii1Var.y.getText().toString();
+                    while (i < qacVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(qacVarArr2[i]), charSequence.getSpanEnd(qacVarArr2[i]), 33);
+                        charSequence.removeSpan(qacVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
                 break;
-            }
-            ue1 ue1Var = (ue1) arrayList.get(i6);
-            boolean z2 = ue1Var.b;
-            int i8 = ue1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
-                } else {
-                    i5 = we1.B[i8];
-                    z = false;
-                }
-            }
-            int i9 = ue1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((ue1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
-                } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
-                }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
-                }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
-            }
+            case 2:
+                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
         }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ve1(xnb xnbVar, Context context, p76 p76Var, kqb kqbVar) {
+        super(context, p76Var, kqbVar);
+        this.M = (byte) 3;
+        this.N = xnbVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ve1(UndoView undoView, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.M = (byte) 4;
+        this.N = undoView;
     }
 }

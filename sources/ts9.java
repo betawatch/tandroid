@@ -1,28 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ts9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ vs9 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ts9 implements zt9 {
+    public final us9 a;
+    public final zt9 b;
 
-    public ts9(vs9 vs9Var) {
-        this.a = vs9Var;
+    public ts9(us9 us9Var, zt9 zt9Var) {
+        this.a = us9Var;
+        this.b = zt9Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        fd4.b("[LivePlayer] connectionState = " + i);
-        vs9 vs9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    @Override // zt9
+    public final void a(int i, int i2) {
+        if (this.a.W != i || this.a.X != i2) {
+            this.a.W = i;
+            this.a.X = i2;
+            gl.d3(new d89(this, (byte) 22));
         }
-        if (vs9Var.G == z2) {
-            return;
-        }
-        vs9Var.G = z2;
-        hm.c3(new ub6(vs9Var, (byte) 3));
+        this.b.a(i, i2);
+    }
+
+    @Override // zt9
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override // zt9
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

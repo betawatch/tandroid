@@ -1,23 +1,27 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class vje {
-    public static v83 a(oe9 oe9Var, String str, c59 c59Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = n5f.d(str, c59Var.c);
-        long j = c59Var.a;
-        long j2 = c59Var.b;
-        String a = oe9Var.a();
-        if (a == null) {
-            a = n5f.d(((xh0) oe9Var.b.get(0)).a, c59Var.c).toString();
-        }
-        String str2 = a;
-        kze.l(d, "The uri must be set.");
-        return new v83(d, 1, null, gc9.h, j, j2, str2, i);
+public final class vje extends c4 {
+    public static final Parcelable.Creator<vje> CREATOR = new fpe((byte) 1);
+    public final int a;
+    public final boolean b;
+
+    public vje(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

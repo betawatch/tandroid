@@ -1,42 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class oo9 extends ViewGroup {
-    public final int a;
-    public final /* synthetic */ po9 b;
+public final class oo9 implements li9 {
+    public final /* synthetic */ so9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oo9(po9 po9Var, Context context) {
-        super(context);
-        this.b = po9Var;
-        this.a = hm.L(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public oo9(so9 so9Var) {
+        this.a = so9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ro9 ro9Var = this.b.w;
-        int measuredWidth = ro9Var.getMeasuredWidth();
-        int measuredHeight = ro9Var.getMeasuredHeight();
-        int i5 = this.a;
-        ro9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    @Override // li9
+    public final boolean F(mi9 mi9Var) {
+        mi9 mi9Var2 = this.a.f;
+        mi9Var2.O();
+        mi9Var2.setSelection(mi9Var2.length());
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        ro9 ro9Var = this.b.w;
-        ro9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
-        int measuredWidth = ro9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), ro9Var.getMeasuredHeight());
+    @Override // li9
+    public final void M(CharSequence charSequence) {
+        po9 po9Var = this.a.E;
+        if (po9Var != null) {
+            hk9 hk9Var = (hk9) po9Var;
+            if (charSequence == null || charSequence.length() <= 0) {
+                return;
+            }
+            hk9Var.a.x4(charSequence.toString());
+        }
+    }
+
+    @Override // li9
+    public final void Q(Editable editable) {
+        so9 so9Var = this.a;
+        if (so9Var.y != null) {
+            so9Var.v();
+            po9 po9Var = so9Var.E;
+            if (po9Var != null) {
+                xk9 xk9Var = ((hk9) po9Var).a;
+                kj9 kj9Var = xk9Var.R3;
+                if (kj9Var != null) {
+                    kj9Var.g();
+                }
+                xk9Var.p3.onContentChanged();
+            }
+            TL_iv.PageBlock pageBlock = so9Var.y.b;
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                so9Var.invalidate();
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                so9Var.invalidate();
+                int measuredWidth = so9Var.getMeasuredWidth();
+                if (measuredWidth > 0) {
+                    if (so9Var.e(measuredWidth, so9Var.getPaddingBottom() + so9Var.h.getMeasuredHeight() + so9Var.b.getMeasuredHeight() + so9Var.getPaddingTop()) == so9Var.P) {
+                        return;
+                    }
+                }
+                so9Var.requestLayout();
+            }
+        }
+    }
+
+    @Override // li9
+    public final void U(mi9 mi9Var) {
+        mk0 mk0Var;
+        so9 so9Var = this.a;
+        po9 po9Var = so9Var.E;
+        if (po9Var == null || (mk0Var = so9Var.y) == null) {
+            return;
+        }
+        ((hk9) po9Var).a.W3(mk0Var);
+    }
+
+    @Override // li9
+    public final boolean W(boolean z) {
+        return false;
+    }
+
+    @Override // li9
+    public final void e(mi9 mi9Var) {
+        po9 po9Var = this.a.E;
+        if (po9Var != null) {
+            xk9 xk9Var = ((hk9) po9Var).a;
+            xk9Var.l4(mi9Var);
+            xk9Var.p3.j(mi9Var, true);
+        }
+    }
+
+    @Override // li9
+    public final boolean i() {
+        so9 so9Var = this.a;
+        po9 po9Var = so9Var.E;
+        if (po9Var == null || so9Var.y == null) {
+            return false;
+        }
+        return ((hk9) po9Var).a.Y4();
+    }
+
+    @Override // li9
+    public final void l(int i, int i2) {
+        kj9 kj9Var;
+        so9 so9Var = this.a;
+        po9 po9Var = so9Var.E;
+        if (po9Var == null || so9Var.y == null || (kj9Var = ((hk9) po9Var).a.R3) == null) {
+            return;
+        }
+        kj9Var.f(i, i2);
+    }
+
+    @Override // li9
+    public final void s(mi9 mi9Var, int i, int i2) {
+        po9 po9Var;
+        qob textSelectionHelper;
+        so9 so9Var = this.a;
+        if (so9Var.n || i == i2 || (po9Var = so9Var.E) == null || (textSelectionHelper = ((hk9) po9Var).a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        mi9Var.post(new iz0(this, mi9Var, i2, textSelectionHelper, i, (byte) 7));
+    }
+
+    @Override // li9
+    public final boolean w(mi9 mi9Var) {
+        return false;
+    }
+
+    @Override // li9
+    public final void G() {
     }
 }

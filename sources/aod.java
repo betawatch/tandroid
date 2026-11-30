@@ -1,30 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class aod extends pkd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public aod(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+public abstract class aod {
+    static {
+        aod.class.getClassLoader();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        mcf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static void b(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
+    }
+
+    public static void c(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

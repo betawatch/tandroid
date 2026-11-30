@@ -1,174 +1,132 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class byc extends pcc implements kp7 {
-    @Override // pcc
-    public final void Z(ArrayList arrayList, ncc nccVar) {
-        s65 s65Var = c.C(this.currentAccount).g;
-        if (!s65Var.d.isEmpty()) {
-            bq1.o(2131742825, null, arrayList);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class byc {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
+    
+        if (r1 == false) goto L36;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(File file, File file2) {
+        boolean z = false;
+        if (file == null) {
+            return false;
         }
-        ArrayList arrayList2 = s65Var.d;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            int i2 = zxc.b;
-            ebc K = ebc.K(zxc.class);
-            K.H = (TL_wallet.tonConnectSession) obj;
-            arrayList.add(K);
+        if (file.equals(file2)) {
+            return true;
         }
-        arrayList.add(ebc.C(nd6.M0(2131742774, null)));
-    }
-
-    @Override // pcc
-    public final CharSequence a0() {
-        return nd6.M0(2131742775, null);
-    }
-
-    @Override // pcc
-    public final void b0(ebc ebcVar, View view) {
-        TLRPC.WebDocument webDocument;
-        Object obj = ebcVar.H;
-        if (obj instanceof TL_wallet.tonConnectSession) {
-            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-            Activity parentActivity = getParentActivity();
-            wqb resourceProvider = getResourceProvider();
-            xt9 xt9Var = new xt9(this, tonconnectsession, (byte) 25);
-            LinearLayout m = ht2.m(parentActivity, 1);
-            FrameLayout frameLayout = new FrameLayout(parentActivity);
-            ImageView imageView = new ImageView(parentActivity);
-            imageView.setImageResource(R.drawable.ic_ab_close);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i = brb.i6;
-            hg0 f0 = brb.f0(brb.v0(i, resourceProvider), 1, -1);
-            wrb M = asb.M(i);
-            imageView.setBackground(f0);
-            asb.j(imageView, f0, null, M, resourceProvider);
-            int i2 = brb.G6;
-            asb.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
-            s1f.a(imageView);
-            frameLayout.addView(imageView, dve.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
-            df0 df0Var = new df0(parentActivity);
-            df0Var.setRoundRadius(hm.L(38.0f));
-            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
-                df0Var.q(ep5.p(r0d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
+        synchronized (b) {
+            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
+            try {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
+                    try {
+                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        fileInputStream.close();
+                        z = file3.renameTo(file2);
+                    } finally {
+                    }
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
             }
-            frameLayout.addView(df0Var, dve.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-            m.addView(frameLayout, dve.o(-1, -2));
-            TextView textView = new TextView(parentActivity);
-            textView.setTypeface(hm.o());
-            textView.setTextSize(1, 20.0f);
-            textView.setGravity(17);
-            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
-            textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : nd6.M0(2131742777, null));
-            asb.X(textView, i2, resourceProvider);
-            m.addView(textView, dve.t(-2, -2, 49, 36, 16, 36, 0));
-            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
-            String J0 = hm.J0(tonconnectmanifest3 != null ? tonconnectmanifest3.url : null, false);
-            if (!TextUtils.isEmpty(J0)) {
-                TextView textView2 = new TextView(parentActivity);
-                um8.v(textView2, 1, 14.0f);
-                asb.X(textView2, brb.Fi, resourceProvider);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) J0);
-                textView2.setText(spannableStringBuilder);
-                m.addView(textView2, dve.t(-2, -2, 49, 36, 6, 36, 0));
-            }
-            TextView textView3 = new TextView(parentActivity);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setGravity(17);
-            textView3.setText(nd6.M0(2131742776, null));
-            asb.X(textView3, i2, resourceProvider);
-            m.addView(textView3, dve.t(-2, -2, 49, 36, 16, 36, 28));
-            c61 c61Var = new c61(resourceProvider, parentActivity, true);
-            c61Var.setRoundRadius(24);
-            c61Var.setText(nd6.M0(2131742749, null));
-            int i3 = brb.q7;
-            c61Var.setColor(brb.v0(i3, resourceProvider));
-            if (c61Var.getBackground() != null) {
-                Drawable background = c61Var.getBackground();
-                wrb M2 = asb.M(i3);
-                c61Var.setBackground(background);
-                asb.j(c61Var, background, M2, null, resourceProvider);
-            }
-            m.addView(c61Var, dve.t(-1, 44, 1, 16, 0, 16, 16));
-            pn7 pn7Var = new pn7(parentActivity, m, resourceProvider);
-            pn7Var.show();
-            imageView.setOnClickListener(new w55(pn7Var, (byte) 1));
-            c61Var.setOnClickListener(new ch(c61Var, xt9Var, pn7Var, resourceProvider, (byte) 21));
+        }
+        return z;
+    }
+
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (file2.exists()) {
+            return file2;
+        }
+        synchronized (b) {
+            File file3 = new File(a.h(), str);
+            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
         }
     }
 
-    @Override // pcc
-    public final boolean c0(ebc ebcVar, View view) {
-        return false;
-    }
-
-    @Override // pcc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        this.actionBar.setAdaptiveBackground(this.a);
-        this.a.t1();
-        this.a.setClipToPadding(false);
-        return this.fragmentView;
-    }
-
-    public final void d0(TL_wallet.tonConnectSession tonconnectsession, rfc rfcVar) {
-        s65 s65Var = c.C(this.currentAccount).g;
-        s65Var.getClass();
-        hm.c3(new wf4((Object) s65Var, (Object) tonconnectsession, (Object) rfcVar, (byte) 15));
-    }
-
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        wa waVar;
-        if (i != op7.d4 || (waVar = this.a) == null) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
+    
+        if (r0 == false) goto L28;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        boolean z = false;
+        if (bitmap == null) {
+            return false;
         }
-        waVar.g3.O(true);
+        synchronized (b) {
+            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                try {
+                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                        fileOutputStream.close();
+                        return false;
+                    }
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    z = file2.renameTo(file);
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
+            }
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, op7.d4);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, op7.d4);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.a.setPadding(0, 0, 0, i4);
-        this.a.setClipToPadding(false);
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

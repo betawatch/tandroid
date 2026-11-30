@@ -1,30 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum ryb extends szb {
+public enum ryb extends izb {
     public ryb() {
-        super("Comment", 46);
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        swb swbVar = cxbVar.n;
-        char i = il1Var.i();
-        if (i == 0) {
-            cxbVar.m(this);
-            il1Var.a();
-            swbVar.e.append((char) 65533);
-        } else if (i == '-') {
-            cxbVar.a(szb.l0);
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            swbVar.c = izb.u0;
+            return;
+        }
+        if (d == '\'') {
+            swbVar.c = izb.v0;
+            return;
+        }
+        dxb dxbVar = izb.a;
+        if (d == '>') {
+            swbVar.m(this);
+            swbVar.j();
+            swbVar.c = dxbVar;
+        } else if (d != 65535) {
+            swbVar.m(this);
+            swbVar.c = izb.D0;
         } else {
-            if (i != 65535) {
-                swbVar.e.append(il1Var.g('-', 0));
-                return;
-            }
-            cxbVar.l(this);
-            cxbVar.i();
-            cxbVar.c = szb.a;
+            swbVar.l(this);
+            swbVar.j();
+            swbVar.c = dxbVar;
         }
     }
 }

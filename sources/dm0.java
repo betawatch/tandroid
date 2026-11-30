@@ -1,159 +1,320 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dm0 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class dm0 extends ecc {
+    public cb f;
+    public final xs h;
+    public final us n;
+    public r7 r;
+    public r7 s;
+    public String w;
+    public NumberTextView x;
+    public final cb e = new cb(null, this.currentAccount, new oz(this, 13));
+    public final HashSet y = new HashSet();
+    public final HashSet E = new HashSet();
 
-    public /* synthetic */ dm0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dm0(xs xsVar, us usVar) {
+        this.h = xsVar;
+        this.n = usVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        a aVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((jm0) obj).getOutline(outline);
-                break;
-            case 1:
-                su suVar = (su) obj;
-                rs0 rs0Var = (rs0) suVar.c;
-                RectF rectF = (RectF) suVar.b;
-                r53 r53Var = rs0.F;
-                rs0Var.i0(rectF);
-                eq eqVar = rs0Var.s;
-                if (eqVar != null) {
-                    float height = ((RectF) eqVar.a).height() / 2.0f;
-                    float m0 = rs0Var.m0();
-                    r5 = Math.min(hm.R1(height, m0, rs0Var.x), Math.max(height, m0));
+    public static boolean i0(String str, String str2) {
+        if (str == null || str2 == null) {
+            return false;
+        }
+        String lowerCase = str.toLowerCase();
+        String lowerCase2 = str2.toLowerCase();
+        if (!lowerCase.startsWith(lowerCase2) && !ck9.t(" ", lowerCase2, lowerCase) && !ck9.t(".", lowerCase2, lowerCase)) {
+            String J3 = gl.J3(lowerCase);
+            String J32 = gl.J3(lowerCase2);
+            if (!J3.startsWith(J32) && !J3.contains(" ".concat(J32)) && !J3.contains(".".concat(J32))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // ecc
+    public final void X(ArrayList arrayList, ccc cccVar) {
+        CharSequence charSequence;
+        TLRPC.MessageMedia messageMedia;
+        HashSet hashSet = this.E;
+        hashSet.clear();
+        boolean isEmpty = TextUtils.isEmpty(this.w);
+        cb cbVar = this.e;
+        if (isEmpty) {
+            ArrayList arrayList2 = cbVar.a;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                y57 y57Var = (y57) obj;
+                String a = eb.a(y57Var);
+                if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
+                    hashSet.add(a);
+                    int i2 = ab.b;
+                    tac K = tac.K(ab.class);
+                    K.A = 3;
+                    K.r = false;
+                    K.I = y57Var;
+                    K.L(g0(y57Var));
+                    arrayList.add(K);
                 }
-                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, r5);
-                break;
-            case 2:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((qa1) obj).d);
-                break;
-            case 3:
-                zv1 zv1Var = (zv1) obj;
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(R.id.parent_tag);
-                if (imageReceiver != null) {
-                    int[] iArr = imageReceiver.X0;
-                    int i = 0;
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        i = Math.max(i, iArr[i2]);
-                    }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
-                    break;
-                } else {
-                    outline.setOval(0, 0, hm.b3(zv1Var.f8(), zv1Var.U7()), hm.b3(zv1Var.f8(), zv1Var.U7()));
-                    break;
-                }
-            case 4:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                o22 o22Var = chatAttachAlertPhotoLayout.b;
-                float f = o22Var.D2[1];
-                nc1 nc1Var = o22Var.B4;
-                int min = (int) Math.min((o22Var.b.getTranslationY() + ((f - (nc1Var != null ? nc1Var.d() + hm.L(16.0f) : 0.0f)) + chatAttachAlertPhotoLayout.b1)) - chatAttachAlertPhotoLayout.Q.getTranslationY(), view.getMeasuredHeight());
-                if (chatAttachAlertPhotoLayout.c0) {
-                    min = view.getMeasuredHeight();
-                } else if (chatAttachAlertPhotoLayout.e0) {
-                    min = hm.U1(chatAttachAlertPhotoLayout.f0, min, view.getMeasuredHeight());
-                }
-                boolean z = chatAttachAlertPhotoLayout.e0;
-                if (z) {
-                    RectF rectF2 = hm.P;
-                    float f2 = chatAttachAlertPhotoLayout.u1;
-                    float f3 = 1.0f - chatAttachAlertPhotoLayout.f0;
-                    rectF2.set((0.0f * f3) + f2, (f3 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.r1, chatAttachAlertPhotoLayout.t1, chatAttachAlertPhotoLayout.s1);
-                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
-                    break;
-                } else if (!z && !chatAttachAlertPhotoLayout.c0) {
-                    int L = hm.L(16.0f);
-                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.a0, view.getMeasuredWidth() + L, Math.min(min, view.getMeasuredHeight()) + L, L);
-                    break;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
-                    break;
-                }
-                break;
-            case 5:
-                ma8 ma8Var = (ma8) view;
-                if (ma8Var.getTag() != null) {
-                    int intValue = ((Integer) ma8Var.getTag()).intValue();
-                    x62 x62Var = (x62) obj;
-                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = x62Var.w;
-                    if (x62Var.d && chatAttachAlertPhotoLayout2.U0 == chatAttachAlertPhotoLayout2.V0 && !chatAttachAlertPhotoLayout2.P0) {
-                        intValue++;
-                    }
-                    if (chatAttachAlertPhotoLayout2.l1) {
-                        intValue++;
-                    }
-                    if (intValue == 0) {
-                        int L2 = hm.L(16.0f);
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth() + L2, view.getMeasuredHeight() + L2, L2);
-                        break;
-                    } else if (intValue == chatAttachAlertPhotoLayout2.N0 - 1) {
-                        int L3 = hm.L(16.0f);
-                        outline.setRoundRect(-L3, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + L3, L3);
-                        break;
-                    } else {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                        break;
+            }
+            charSequence = null;
+            if (!cbVar.f) {
+                arrayList.add(tac.q(arrayList.size(), 32));
+                arrayList.add(tac.q(arrayList.size(), 32));
+                arrayList.add(tac.q(arrayList.size(), 32));
+            }
+        } else {
+            charSequence = null;
+            ArrayList arrayList3 = cbVar.a;
+            int size2 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList3.get(i3);
+                i3++;
+                y57 y57Var2 = (y57) obj2;
+                String a2 = eb.a(y57Var2);
+                if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
+                    hashSet.add(a2);
+                    String K0 = gl.K0(a2, true);
+                    t0d b = s84.c().b(K0);
+                    TLRPC.Message message = y57Var2.k;
+                    TLRPC.WebPage webPage = (message == null || (messageMedia = message.media) == null) ? null : messageMedia.webpage;
+                    String str = (webPage == null || TextUtils.isEmpty(webPage.site_name)) ? (b == null || TextUtils.isEmpty(b.d)) ? null : b.d : webPage.site_name;
+                    String str2 = (webPage == null || TextUtils.isEmpty(webPage.title)) ? null : webPage.title;
+                    if (i0(K0, this.w) || i0(str, this.w) || i0(str2, this.w)) {
+                        String str3 = this.w;
+                        int i4 = ab.b;
+                        tac K2 = tac.K(ab.class);
+                        K2.A = 3;
+                        K2.r = false;
+                        K2.I = y57Var2;
+                        K2.n = str3;
+                        K2.L(g0(y57Var2));
+                        arrayList.add(K2);
                     }
                 }
-                break;
-            case 6:
-                outline.setRoundRect(0, ((n77) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), hm.L(8.0f));
-                break;
-            case 7:
-                int L4 = hm.L(12.0f);
-                aVar = ((e) ((PremiumPreviewFragment) obj)).actionBar;
-                outline.setRoundRect(L4, hm.L(12.0f) + aVar.getBottom(), view.getWidth() - hm.L(12.0f), hm.L(16.0f) + view.getMeasuredHeight(), hm.L(16.0f));
-                break;
-            case 8:
-                wmc wmcVar = (wmc) obj;
-                float f4 = wmcVar.R;
-                if (f4 >= 0.0f) {
-                    if (f4 < 1.0f) {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                        break;
-                    } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), wmcVar.R);
-                        break;
-                    }
-                } else if (wmcVar.N) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), wmcVar.N ? hm.L(4.0f) : 0.0f);
-                    break;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    break;
+            }
+            ArrayList arrayList4 = this.f.a;
+            int size3 = arrayList4.size();
+            int i5 = 0;
+            while (i5 < size3) {
+                Object obj3 = arrayList4.get(i5);
+                i5++;
+                y57 y57Var3 = (y57) obj3;
+                String a3 = eb.a(y57Var3);
+                if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
+                    hashSet.add(a3);
+                    String str4 = this.w;
+                    int i6 = ab.b;
+                    tac K3 = tac.K(ab.class);
+                    K3.A = 3;
+                    K3.r = false;
+                    K3.I = y57Var3;
+                    K3.n = str4;
+                    K3.L(g0(y57Var3));
+                    arrayList.add(K3);
                 }
-            default:
-                kpc kpcVar = (kpc) obj;
-                float f5 = kpcVar.b;
-                float f6 = kpcVar.P;
-                if (f5 < 1.0f) {
-                    outline.setRect((int) f6, (int) kpcVar.O, (int) (view.getMeasuredWidth() - kpcVar.P), (int) (view.getMeasuredHeight() - kpcVar.O));
-                    break;
-                } else {
-                    outline.setRoundRect((int) f6, (int) kpcVar.O, (int) (view.getMeasuredWidth() - kpcVar.P), (int) (view.getMeasuredHeight() - kpcVar.O), kpcVar.b);
-                    break;
-                }
+            }
+            if (!this.f.f) {
+                arrayList.add(tac.q(arrayList.size(), 32));
+                arrayList.add(tac.q(arrayList.size(), 32));
+                arrayList.add(tac.q(arrayList.size(), 32));
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        arrayList.add(tac.C(charSequence));
+    }
+
+    @Override // ecc
+    public final CharSequence Y() {
+        return sc6.M0(2131742562, null);
+    }
+
+    @Override // ecc
+    public final void Z(tac tacVar, View view) {
+        if (tacVar.H(ab.class)) {
+            if (this.actionBar.z()) {
+                e0(tacVar, view);
+                return;
+            }
+            finishFragment();
+            this.n.a(eb.a((y57) tacVar.I));
+        }
+    }
+
+    @Override // ecc
+    public final boolean a0(tac tacVar, View view) {
+        if (!tacVar.H(ab.class)) {
+            return false;
+        }
+        e0(tacVar, view);
+        return true;
+    }
+
+    @Override // ecc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.fragmentView = super.createView(context);
+        a aVar = this.actionBar;
+        int i = pqb.d6;
+        nrb.h(i, getResourceProvider(), aVar);
+        this.actionBar.setActionModeColor(pqb.w0(null, i, false));
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        a aVar2 = this.actionBar;
+        int i2 = pqb.G6;
+        nrb.l(aVar2, 5, i2, getResourceProvider());
+        nrb.l(this.actionBar, 3, pqb.z8, getResourceProvider());
+        nrb.l(this.actionBar, 1, i2, getResourceProvider());
+        nrb.b(this.actionBar, i2, getResourceProvider(), true);
+        this.actionBar.setCastShadows(true);
+        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 7));
+        r6 q = this.actionBar.q(null);
+        NumberTextView numberTextView = new NumberTextView(q.getContext());
+        this.x = numberTextView;
+        numberTextView.setTextSize(18);
+        this.x.setTypeface(gl.o());
+        this.x.setTextColor(getThemedColor(pqb.y8));
+        this.x.setOnTouchListener(new p8((byte) 16));
+        q.addView(this.x, que.m(1.0f, 0, -1, 65, 0, 0));
+        this.s = q.h(R.id.menu_link, R.drawable.msg_message, gl.M(54.0f), sc6.M0(2131754873, null));
+        q.h(R.id.menu_delete, R.drawable.msg_delete, gl.M(54.0f), sc6.M0(2131751555, null));
+        r7 b = this.actionBar.u().b(0, R.drawable.outline_header_search, getResourceProvider());
+        b.N();
+        b.I = new cm0(this);
+        this.r = b;
+        b.setSearchFieldHint(sc6.M0(2131745556, null));
+        this.r.setContentDescription(sc6.M0(2131745556, null));
+        EditTextBoldCursor searchField = this.r.getSearchField();
+        nrb.X(searchField, i2, getResourceProvider());
+        nrb.D(searchField, pqb.Jj, getResourceProvider());
+        nrb.v(searchField, i2, getResourceProvider());
+        this.a.j(new y(this, (byte) 6));
+        o5b o5bVar = new o5b(context, null, 1, null);
+        o5bVar.d.setText(sc6.M0(2131742542, null));
+        o5bVar.e.setVisibility(8);
+        o5bVar.e(false, false);
+        o5bVar.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(o5bVar, que.c(-1.0f, -1));
+        this.a.setEmptyView(o5bVar);
+        return this.fragmentView;
+    }
+
+    public final void e0(tac tacVar, View view) {
+        bb bbVar = (bb) view;
+        y57 y57Var = (y57) tacVar.I;
+        boolean g0 = g0(y57Var);
+        HashSet hashSet = this.y;
+        if (g0) {
+            if (y57Var != null) {
+                hashSet.remove(Integer.valueOf(y57Var.e1()));
+            }
+            bbVar.setChecked(false);
+        } else {
+            if (y57Var != null) {
+                hashSet.add(Integer.valueOf(y57Var.e1()));
+            }
+            bbVar.setChecked(true);
+        }
+        this.x.a(hashSet.size(), true);
+        boolean isEmpty = hashSet.isEmpty();
+        a aVar = this.actionBar;
+        if (isEmpty) {
+            aVar.y();
+        } else {
+            aVar.R(null, null);
+        }
+        gl.Q3(this.s, hashSet.size() == 1, true);
+    }
+
+    public final void f0() {
+        HashSet hashSet = this.y;
+        if (hashSet.size() != 1) {
+            return;
+        }
+        long e = pdc.h(this.currentAccount).e();
+        int intValue = ((Integer) hashSet.iterator().next()).intValue();
+        finishFragment();
+        xs xsVar = this.h;
+        if (xsVar != null) {
+            xsVar.run();
+        }
+        gl.e3(new am0(e, intValue, (byte) 0), 80L);
+    }
+
+    public final boolean g0(y57 y57Var) {
+        if (y57Var != null) {
+            return this.y.contains(Integer.valueOf(y57Var.e1()));
+        }
+        return false;
+    }
+
+    public final /* synthetic */ void h0(HashSet hashSet) {
+        ce7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, pdc.h(this.currentAccount).e(), 0, true, 0);
+        this.e.b(new ArrayList(hashSet));
+        cb cbVar = this.f;
+        if (cbVar != null) {
+            cbVar.b(new ArrayList(hashSet));
+        }
+        this.y.clear();
+        this.actionBar.y();
+        this.a.g3.O(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return gl.B(getThemedColor(pqb.d6)) > 0.721f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e.a();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        this.e.c();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.setActionModeColor(pqb.w0(null, pqb.d6, false));
+            }
+            NumberTextView numberTextView = this.x;
+            if (numberTextView != null) {
+                numberTextView.setTextColor(getThemedColor(pqb.y8));
+            }
+            r7 r7Var = this.r;
+            if (r7Var == null || r7Var.getSearchField() == null) {
+                return;
+            }
+            this.r.getSearchField().setCursorColor(getThemedColor(pqb.G6));
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 }

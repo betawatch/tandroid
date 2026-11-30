@@ -1,11 +1,49 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface xf1 extends g7a {
-    public static final wf1 p = wf1.a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class xf1 extends a0f {
+    public y57 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public final /* synthetic */ yf1 f;
 
-    void cancel(CancellationException cancellationException);
+    public xf1(yf1 yf1Var) {
+        this.f = yf1Var;
+    }
+
+    @Override // a0f
+    public final void a() {
+        y57 y57Var = this.a;
+        yf1 yf1Var = this.f;
+        if (y57Var != null) {
+            int indexOf = yf1Var.q0.indexOf(y57Var) + yf1Var.F.f;
+            if (indexOf >= 0) {
+                yf1Var.y.h1(indexOf, this.e, false);
+            }
+        } else {
+            yf1Var.y.h1(this.b, this.d, this.c);
+        }
+        this.a = null;
+        yf1Var.W = true;
+        yf1Var.h1();
+        gl.d3(new fv0(this, (byte) 25));
+    }
+
+    @Override // a0f
+    public final void c() {
+        yf1 yf1Var = this.f;
+        yf1Var.L0 = yf1Var.getNotificationCenter().p(yf1.S0, yf1Var.L0, true);
+    }
+
+    @Override // a0f
+    public final void d(View view) {
+        if (view instanceof ec2) {
+            this.f.h.add((ec2) view);
+        }
+    }
 }

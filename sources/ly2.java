@@ -1,103 +1,141 @@
 // default package
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ly2 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ly2 extends Drawable {
+    public final /* synthetic */ byte a = 0;
+    public final TextPaint b;
+    public String c;
+    public final RectF d;
+    public float e;
+    public final Paint f;
+    public final Object g;
 
-    public ly2(yk2 yk2Var) {
+    public ly2(ot9 ot9Var) {
+        this.g = ot9Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Paint(1);
+        String M0 = sc6.M0(2131743118, null);
+        this.c = M0;
+        this.d = new RectF();
+        textPaint.setTextSize(gl.M(11.0f));
+        textPaint.setTypeface(gl.o());
+        textPaint.setColor(-1);
+        this.e = textPaint.measureText(M0);
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        Object obj = this.g;
+        Paint paint = this.f;
+        RectF rectF = this.d;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), (TextPaint) paint);
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(gl.M(2.0f) + bounds.left, gl.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + gl.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + gl.M(1.0f) + getBounds().top);
+                drawable.draw(canvas);
+                String str = this.c;
+                if (str != null) {
+                    canvas.drawText(str, gl.M(16.5f) + bounds.left, gl.M(13.0f) + bounds.top, textPaint);
+                    break;
+                }
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                float M = gl.M(6.0f) + bounds2.left;
+                float f = bounds2.top;
+                int M2 = gl.M(6.0f) + bounds2.left;
+                float f2 = this.e;
+                rectF.set(M, f, ck9.w(16.0f, (int) Math.ceil(f2), M2), bounds2.bottom);
+                ot9 ot9Var = (ot9) obj;
+                paint.setColor(en2.f(ot9Var.x0, -12761513, -1163700));
+                canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint);
+                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                canvas.drawText(this.c, rectF.centerX() - (f2 / 2.0f), rectF.centerY() - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), textPaint);
+                if (ot9Var.w0) {
+                    paint.setColor(-1163700);
+                    canvas.drawCircle(rectF.right + gl.M(10.0f), rectF.centerY(), gl.M(4.0f), paint);
+                    break;
+                }
+                break;
         }
-        return null;
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
         }
-        yk2.Y1(false, str2, this.b, null);
+        return gl.M(18.0f);
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override // android.text.Html.TagHandler
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return (int) (gl.M(23.0f) + this.e);
+            default:
+                return ck9.w(16.0f, (int) Math.ceil(this.e), gl.M(6.0f)) + (((ot9) this.g).w0 ? gl.M(14.0f) : 0);
         }
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean Y1 = yk2.Y1(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(Y1));
-        if (Y1) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            default:
+                return -3;
         }
-        this.a.startElement(str, str2, str3, attributes);
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    public ly2(Context context) {
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        this.d = new RectF();
+        textPaint.setColor(-1);
+        textPaint.setTypeface(gl.o());
+        textPaint.setTextSize(gl.M(12.0f));
+        textPaint2.setColor(-6915073);
+        this.g = context.getDrawable(R.drawable.mini_boost_badge);
     }
 }

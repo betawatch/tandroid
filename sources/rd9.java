@@ -1,156 +1,140 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rd9 implements v53 {
-    public final ArrayList a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class rd9 extends FrameLayout {
+    public final lm a;
+    public float b;
+    private final Path c;
+    public Boolean d;
+    public final /* synthetic */ xd9 e;
 
-    public rd9(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new ArrayList();
-                break;
-            default:
-                this.a = new ArrayList();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rd9(xd9 xd9Var, Context context) {
+        super(context);
+        this.e = xd9Var;
+        this.a = new lm(250L, this, t43.h);
+        this.c = new Path();
     }
 
-    @Override // v53
-    public final long a(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return Long.MIN_VALUE;
-        }
-        if (j < ((w53) arrayList.get(0)).b) {
-            return ((w53) arrayList.get(0)).b;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((w53) arrayList.get(i)).b;
-            if (j < j2) {
-                long j3 = ((w53) arrayList.get(i - 1)).d;
-                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
-            }
-        }
-        long j4 = ((w53) nte.b(arrayList)).d;
-        if (j4 == -9223372036854775807L || j >= j4) {
-            return Long.MIN_VALUE;
-        }
-        return j4;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
-    @Override // v53
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(w53 w53Var, long j) {
-        boolean z;
-        int size;
-        long j2 = w53Var.b;
-        kze.f(j2 != -9223372036854775807L);
-        if (j2 <= j) {
-            long j3 = w53Var.d;
-            if (j3 == -9223372036854775807L || j < j3) {
-                z = true;
-                ArrayList arrayList = this.a;
-                for (size = arrayList.size() - 1; size >= 0; size--) {
-                    if (j2 >= ((w53) arrayList.get(size)).b) {
-                        arrayList.add(size + 1, w53Var);
-                        return z;
-                    }
-                    if (((w53) arrayList.get(size)).b <= j) {
-                        z = false;
-                    }
-                }
-                arrayList.add(0, w53Var);
-                return z;
-            }
-        }
-        z = false;
-        ArrayList arrayList2 = this.a;
-        while (size >= 0) {
-        }
-        arrayList2.add(0, w53Var);
-        return z;
-    }
-
-    @Override // v53
-    public final kq5 c(long j) {
-        int f = f(j);
-        if (f == 0) {
-            iq5 iq5Var = kq5.b;
-            return bc9.e;
-        }
-        w53 w53Var = (w53) this.a.get(f - 1);
-        long j2 = w53Var.d;
-        if (j2 == -9223372036854775807L || j < j2) {
-            return w53Var.a;
-        }
-        iq5 iq5Var2 = kq5.b;
-        return bc9.e;
-    }
-
-    @Override // v53
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // v53
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty() || j < ((w53) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        for (int i = 1; i < arrayList.size(); i++) {
-            long j2 = ((w53) arrayList.get(i)).b;
-            if (j == j2) {
-                return j2;
-            }
-            if (j < j2) {
-                w53 w53Var = (w53) arrayList.get(i - 1);
-                long j3 = w53Var.d;
-                return (j3 == -9223372036854775807L || j3 > j) ? w53Var.b : j3;
-            }
-        }
-        w53 w53Var2 = (w53) nte.b(arrayList);
-        long j4 = w53Var2.d;
-        return (j4 == -9223372036854775807L || j < j4) ? w53Var2.b : j4;
-    }
-
-    @Override // v53
-    public final void e(long j) {
-        int f = f(j);
-        if (f == 0) {
-            return;
-        }
-        ArrayList arrayList = this.a;
-        long j2 = ((w53) arrayList.get(f - 1)).d;
-        if (j2 == -9223372036854775807L || j2 >= j) {
-            f--;
-        }
-        arrayList.subList(0, f).clear();
-    }
-
-    public final int f(long j) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ccc cccVar;
+        View[] viewArr;
+        tac G;
+        xd9 xd9Var = this.e;
+        View[] viewPages = xd9Var.l1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int length = viewPages.length;
         int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return arrayList.size();
-            }
-            if (j < ((w53) arrayList.get(i)).b) {
-                return i;
+        while (i < length) {
+            View view = viewPages[i];
+            if (view == null) {
+                viewArr = viewPages;
+            } else {
+                wd9 wd9Var = (wd9) view;
+                FrameLayout frameLayout = wd9Var.e;
+                hcc hccVar = wd9Var.f;
+                float i2 = Utilities.i(1.0f - Math.abs(wd9Var.getTranslationX() / wd9Var.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                float paddingTop = frameLayout.getPaddingTop();
+                int i3 = 0;
+                while (true) {
+                    int childCount = hccVar.getChildCount();
+                    cccVar = hccVar.g3;
+                    if (i3 >= childCount) {
+                        break;
+                    }
+                    View childAt = hccVar.getChildAt(i3);
+                    hccVar.f3.getClass();
+                    int G2 = y99.G(childAt);
+                    View[] viewArr2 = viewPages;
+                    if (G2 >= 0 && G2 < cccVar.E.size() && (G = cccVar.G(G2)) != null && G.a == 28) {
+                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
+                    }
+                    i3++;
+                    viewPages = viewArr2;
+                }
+                viewArr = viewPages;
+                this.b = (paddingTop * i2) + f2;
+                if (wd9Var.getVisibility() == 0) {
+                    jo0 jo0Var = wd9Var.h;
+                    float f3 = -jo0Var.getHeight();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= hccVar.getChildCount()) {
+                            break;
+                        }
+                        View childAt2 = hccVar.getChildAt(i4);
+                        hccVar.f3.getClass();
+                        if (cccVar.G(y99.G(childAt2)).a == 28) {
+                            f3 = childAt2.getY() + frameLayout.getPaddingTop();
+                            break;
+                        }
+                        i4++;
+                    }
+                    jo0Var.setTranslationY(Math.max(gl.m, f3));
+                }
             }
             i++;
+            viewPages = viewArr;
+            f = 0.0f;
+        }
+        float e = this.a.e(false, this.b <= ((float) gl.m) ? 1.0f : 0.0f);
+        float f4 = gl.m;
+        float f5 = f4 * e;
+        float max = Math.max(f4, this.b) - (gl.m * e);
+        this.b = max;
+        RectF rectF = gl.P;
+        rectF.set(xd9Var.u0, max, getWidth() - xd9Var.u0, gl.M(8.0f) + getHeight());
+        float V1 = gl.V1(e, gl.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, xd9Var.m1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        boolean z = f5 > ((float) gl.m) / 2.0f;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = gl.B(pqb.v0(pqb.h5, xd9Var.J0)) > 0.721f;
+            boolean z3 = gl.B(pqb.v(pqb.v0(pqb.s8, xd9Var.J0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            gl.o3(xd9Var.getWindow(), z2);
         }
     }
 
-    public final synchronized List g() {
-        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.e.dismiss();
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

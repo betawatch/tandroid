@@ -1,63 +1,64 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public class nl2 extends SpannableString {
-    public static final /* synthetic */ int b = 0;
-    public volatile boolean a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class nl2 extends FrameLayout {
+    public final hw a;
+    public jl2 b;
+    public gfc c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public nl2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
+    public nl2(Activity activity, nl4 nl4Var) {
+        super(activity);
+        hw hwVar = new hw(this, activity);
+        this.a = hwVar;
+        hwVar.setAdapter(new ll2(this, activity, nl4Var, (byte) 0));
+        hwVar.setLayoutManager(new a66(0, false));
+        hwVar.setClipToPadding(false);
+        hwVar.setVisibility(8);
+        hwVar.setWillNotDraw(false);
+        hwVar.setOnItemClickListener(new u(this, (byte) 14));
+        addView(hwVar, que.c(56.0f, -1));
     }
 
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(Class cls, int i) {
-        return super.getSpans(0, i, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanEnd(Object obj) {
-        if (this.a) {
-            return super.getSpanEnd(obj);
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return -1;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanFlags(Object obj) {
-        if (this.a) {
-            return super.getSpanFlags(obj);
+        if (this.e == z) {
+            return;
         }
-        return 0;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanStart(Object obj) {
-        if (this.a) {
-            return super.getSpanStart(obj);
+        this.e = z;
+        hw hwVar = this.a;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            hwVar.invalidate();
+            hwVar.setVisibility(z ? 0 : 8);
+            return;
         }
-        return -1;
+        hwVar.setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new dz1(this, (byte) 13));
+        this.f.addListener(new y7((byte) 21, (Object) this, z));
+        this.f.setInterpolator(t43.h);
+        this.f.setDuration(340L);
+        this.f.start();
     }
 
-    @Override // android.text.SpannableString, android.text.Spanned
-    public Object[] getSpans(int i, int i2, Class cls) {
-        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    public void setOnLayoutClick(gfc gfcVar) {
+        this.c = gfcVar;
     }
 
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
+    public void setSelected(jl2 jl2Var) {
+        this.b = jl2Var;
+        gl.W3(this.a);
     }
 }

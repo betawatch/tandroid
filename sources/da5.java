@@ -1,29 +1,90 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class da5 extends dha {
-    public final /* synthetic */ db5 U2;
+public final class da5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public da5(db5 db5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.U2 = db5Var;
+    public da5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(1.5f));
     }
 
-    @Override // dha
-    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = zj6Var.m();
-            db5 db5Var = this.U2;
-            if (m == 1) {
-                db5Var.d1().m(((TLRPC.Dialog) zj6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                db5Var.d1().k(0L, 41, Integer.valueOf(i), Integer.valueOf(zj6Var.m()), null, null);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, gl.M(10.0f), this.a);
+        int i = this.f ? -1147527 : -1;
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, gl.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
             }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (j / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (j / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
+            }
+            this.g.invalidate();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

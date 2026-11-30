@@ -1,31 +1,28 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class ymb {
-    public final da4[] a;
-    public final boolean b;
-    public final char c;
+public final class ymb implements vn {
+    public static final ymb b = new ymb(null);
+    public final String a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ymb(da4[] da4VarArr, boolean z, int i) {
-        this.a = da4VarArr;
-        boolean z2 = false;
-        if (da4VarArr != null && z) {
-            z2 = true;
+    public /* synthetic */ ymb(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.b = z2;
-        this.c = i;
+        if (obj instanceof ymb) {
+            return txe.a(this.a, ((ymb) obj).a);
+        }
+        return false;
     }
 
-    public static xmb b() {
-        xmb xmbVar = new xmb();
-        xmbVar.b = true;
-        xmbVar.d = (char) 0;
-        return xmbVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
-
-    public abstract void c(w15 w15Var, TaskCompletionSource taskCompletionSource);
 }

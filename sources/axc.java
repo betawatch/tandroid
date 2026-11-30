@@ -1,35 +1,18 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class axc implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jxc b;
-
-    public /* synthetic */ axc(jxc jxcVar, byte b) {
-        this.a = b;
-        this.b = jxcVar;
-    }
-
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        jxc jxcVar = this.b;
-        switch (b) {
-            case 0:
-                jxcVar.r0((String) obj);
-                break;
-            case 1:
-                jxcVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                jxcVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            default:
-                jxcVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-        }
-    }
+public final class axc {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public int k;
+    public float l;
 }

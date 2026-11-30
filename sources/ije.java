@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ije implements et7 {
-    public static final ije a = new ije();
-
-    static {
-        yqb.y(yqb.n(ifd.class, new fed(1)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ije {
+    public static void a(q73 q73Var) {
+        if (q73Var != null) {
+            try {
+                q73Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw null;
     }
 }

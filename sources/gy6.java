@@ -1,437 +1,908 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.IntentFilter;
-import android.content.IntentSender;
+import android.content.Intent;
+import android.media.Rating;
+import android.media.session.MediaSession;
 import android.net.Uri;
+import android.os.BadParcelableException;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.support.v4.media.RatingCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
+import android.util.Log;
+import androidx.versionedparcelable.ParcelImpl;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class gy6 {
-    public final fy6 a;
-    public final String b;
-    public final String c;
-    public String d;
-    public String e;
-    public Uri f;
-    public boolean g;
-    public final boolean h;
-    public int i;
-    public boolean j;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public Bundle s;
-    public IntentSender t;
-    public cx6 u;
-    public qt w;
-    public final ArrayList k = new ArrayList();
-    public int r = -1;
-    public ArrayList v = new ArrayList();
+public final class gy6 extends MediaSession.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public gy6(fy6 fy6Var, String str, String str2, boolean z) {
-        this.a = fy6Var;
-        this.b = str;
-        this.c = str2;
-        this.h = z;
+    public /* synthetic */ gy6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static xx6 a() {
-        iy6.b();
-        yx6 yx6Var = iy6.c().e;
-        if (yx6Var instanceof xx6) {
-            return (xx6) yx6Var;
+    private final void c(String str, Bundle bundle, ResultReceiver resultReceiver) {
+        rgc rgcVar;
+        ky6 b = b();
+        if (b == null) {
+            return;
         }
-        return null;
-    }
-
-    public final ci4 b(gy6 gy6Var) {
-        if (gy6Var == null) {
-            w3d.j("route must not be null");
-            return null;
-        }
-        String str = gy6Var.c;
-        qt qtVar = this.w;
-        if (qtVar == null || !qtVar.containsKey(str)) {
-            return null;
-        }
-        return new ci4(this.w.get(str), (byte) 17);
-    }
-
-    public final zx6 c() {
-        iy6.b();
-        return this.a.a;
-    }
-
-    public final boolean d() {
-        iy6.b();
-        gy6 gy6Var = iy6.c().v;
-        if (gy6Var == null) {
-            okb.g("There is no default route.  The media router has not yet been fully initialized.");
-            return false;
-        }
-        if (gy6Var == this || this.n == 3) {
-            return true;
-        }
-        return TextUtils.equals(((ComponentName) ((tk3) c().d).b).getPackageName(), "android") && m("android.media.intent.category.LIVE_AUDIO") && !m("android.media.intent.category.LIVE_VIDEO");
-    }
-
-    public final boolean e() {
-        return DesugarCollections.unmodifiableList(this.v).size() >= 1;
-    }
-
-    public final boolean f() {
-        return this.u != null && this.g;
-    }
-
-    public final boolean g() {
-        iy6.b();
-        return iy6.c().e() == this;
-    }
-
-    public final boolean h(ay6 ay6Var) {
-        if (ay6Var == null) {
-            no5.i("selector must not be null");
-            return false;
-        }
-        iy6.b();
-        ay6Var.a();
-        if (!ay6Var.b.isEmpty()) {
-            ArrayList arrayList = this.k;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                IntentFilter intentFilter = (IntentFilter) obj;
-                if (intentFilter != null) {
-                    Iterator it = ay6Var.b.iterator();
-                    while (it.hasNext()) {
-                        if (intentFilter.hasCategory((String) it.next())) {
-                            return true;
+        Bundle o = xec.o(bundle);
+        e(b);
+        try {
+            if (str.equals("android.support.v4.media.session.command.GET_EXTRA_BINDER")) {
+                if (resultReceiver != null) {
+                    Bundle bundle2 = new Bundle();
+                    ty6 ty6Var = b.c;
+                    ml5 a = ty6Var.a();
+                    bundle2.putBinder("android.support.v4.media.session.EXTRA_BINDER", a == null ? null : a.asBinder());
+                    synchronized (ty6Var.a) {
+                        try {
+                            rgcVar = ty6Var.d;
+                        } finally {
                         }
                     }
+                    if (rgcVar != null) {
+                        Bundle bundle3 = new Bundle();
+                        bundle3.putParcelable("a", new ParcelImpl(rgcVar));
+                        bundle2.putParcelable("android.support.v4.media.session.SESSION_TOKEN2", bundle3);
+                    }
+                    resultReceiver.send(0, bundle2);
                 }
+            } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM")) {
+                if (o != null) {
+                    ((hy6) this.b).c((rt6) yue.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), rt6.CREATOR));
+                }
+            } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT")) {
+                if (o != null) {
+                    ((hy6) this.b).d((rt6) yue.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), rt6.CREATOR), o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
+                }
+            } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM")) {
+                if (o != null) {
+                    ((hy6) this.b).E((rt6) yue.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), rt6.CREATOR));
+                }
+            } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT")) {
+                ArrayList arrayList = b.h;
+                if (arrayList != null && o != null) {
+                    int i = o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX", -1);
+                    sy6 sy6Var = (i < 0 || i >= arrayList.size()) ? null : (sy6) arrayList.get(i);
+                    if (sy6Var != null) {
+                        ((hy6) this.b).E(sy6Var.a);
+                    }
+                }
+            } else {
+                ((hy6) this.b).e(str, o, resultReceiver);
             }
+        } catch (BadParcelableException unused) {
+            bid.c("MediaSessionCompat", "Could not unparcel the extra data.");
         }
-        return false;
+        b.d(null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x00f8, code lost:
-    
-        if (r5.hasNext() == false) goto L60;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(cx6 cx6Var) {
+    public static void d(iy6 iy6Var) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            return;
+        }
+        MediaSession mediaSession = iy6Var.a;
+        String str = null;
+        if (i >= 24) {
+            try {
+                str = (String) mediaSession.getClass().getMethod("getCallingPackage", null).invoke(mediaSession, null);
+            } catch (Exception e) {
+                Log.e("MediaSessionCompat", "Cannot execute MediaSession.getCallingPackage()", e);
+            }
+        }
+        if (TextUtils.isEmpty(str)) {
+            str = "android.media.session.MediaController";
+        }
+        iy6Var.e(new wz6(str, -1, -1));
+    }
+
+    public static void e(ky6 ky6Var) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            return;
+        }
+        MediaSession mediaSession = ky6Var.a;
+        String str = null;
+        if (i >= 24) {
+            try {
+                str = (String) mediaSession.getClass().getMethod("getCallingPackage", null).invoke(mediaSession, null);
+            } catch (Exception e) {
+                bid.d("MediaSessionCompat", "Cannot execute MediaSession.getCallingPackage()", e);
+            }
+        }
+        if (TextUtils.isEmpty(str)) {
+            str = "android.media.session.MediaController";
+        }
+        ky6Var.d(new vz6(str, -1, -1));
+    }
+
+    public final iy6 a() {
+        iy6 iy6Var;
+        synchronized (((hy6) this.b).b) {
+            iy6Var = (iy6) ((hy6) this.b).d.get();
+        }
+        if (iy6Var == null || ((hy6) this.b) != iy6Var.b()) {
+            return null;
+        }
+        return iy6Var;
+    }
+
+    public final ky6 b() {
+        ky6 ky6Var;
+        synchronized (((hy6) this.b).b) {
+            ky6Var = (ky6) ((hy6) this.b).d.get();
+        }
+        if (ky6Var == null || ((hy6) this.b) != ky6Var.b()) {
+            return null;
+        }
+        return ky6Var;
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onCommand(String str, Bundle bundle, ResultReceiver resultReceiver) {
         int i;
-        int i2;
-        gy6 gy6Var;
-        int countActions;
-        int i3 = 0;
-        if (this.u != cx6Var) {
-            this.u = cx6Var;
-            if (cx6Var != null) {
-                Bundle bundle = cx6Var.a;
-                if (Objects.equals(this.d, bundle.getString("name"))) {
-                    i = 0;
-                } else {
-                    this.d = bundle.getString("name");
-                    i = 1;
-                }
-                if (!Objects.equals(this.e, bundle.getString("status"))) {
-                    this.e = bundle.getString("status");
-                    i = 1;
-                }
-                Uri uri = this.f;
-                String string = bundle.getString("iconUri");
-                if (!Objects.equals(uri, string == null ? null : Uri.parse(string))) {
-                    String string2 = bundle.getString("iconUri");
-                    this.f = string2 == null ? null : Uri.parse(string2);
-                    i = 1;
-                }
-                if (this.g != bundle.getBoolean("enabled", true)) {
-                    this.g = bundle.getBoolean("enabled", true);
-                    i = 1;
-                }
-                if (this.i != bundle.getInt("connectionState", 0)) {
-                    this.i = bundle.getInt("connectionState", 0);
-                    i = 1;
-                }
-                ArrayList b = cx6Var.b();
-                ArrayList arrayList = this.k;
-                if (arrayList != b) {
-                    ListIterator listIterator = arrayList.listIterator();
-                    ListIterator listIterator2 = b.listIterator();
-                    loop0: while (listIterator.hasNext() && listIterator2.hasNext()) {
-                        IntentFilter intentFilter = (IntentFilter) listIterator.next();
-                        IntentFilter intentFilter2 = (IntentFilter) listIterator2.next();
-                        if (intentFilter != intentFilter2) {
-                            if (intentFilter == null || intentFilter2 == null || (countActions = intentFilter.countActions()) != intentFilter2.countActions()) {
-                                break;
-                            }
-                            int i4 = 0;
-                            while (true) {
-                                if (i4 < countActions) {
-                                    if (!intentFilter.getAction(i4).equals(intentFilter2.getAction(i4))) {
-                                        break loop0;
-                                    }
-                                    i4++;
-                                } else {
-                                    int countCategories = intentFilter.countCategories();
-                                    if (countCategories != intentFilter2.countCategories()) {
-                                        break;
-                                    }
-                                    for (int i5 = 0; i5 < countCategories; i5++) {
-                                        if (!intentFilter.getCategory(i5).equals(intentFilter2.getCategory(i5))) {
-                                            break loop0;
-                                        }
-                                    }
+        rgc rgcVar;
+        switch (this.a) {
+            case 0:
+                c(str, bundle, resultReceiver);
+                return;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    try {
+                        if (str.equals("android.support.v4.media.session.command.GET_EXTRA_BINDER")) {
+                            Bundle bundle2 = new Bundle();
+                            MediaSessionCompat$Token mediaSessionCompat$Token = a.c;
+                            nl5 a2 = mediaSessionCompat$Token.a();
+                            bundle2.putBinder("android.support.v4.media.session.EXTRA_BINDER", a2 == null ? null : a2.asBinder());
+                            synchronized (mediaSessionCompat$Token.a) {
+                                try {
+                                    rgcVar = mediaSessionCompat$Token.d;
+                                } finally {
                                 }
                             }
-                        }
-                    }
-                    if (!listIterator.hasNext()) {
-                    }
-                    arrayList.clear();
-                    arrayList.addAll(cx6Var.b());
-                    i = 1;
-                }
-                if (this.l != bundle.getInt("playbackType", 1)) {
-                    this.l = bundle.getInt("playbackType", 1);
-                    i = 1;
-                }
-                if (this.m != bundle.getInt("playbackStream", -1)) {
-                    this.m = bundle.getInt("playbackStream", -1);
-                    i = 1;
-                }
-                if (this.n != bundle.getInt("deviceType")) {
-                    this.n = bundle.getInt("deviceType");
-                    i = 1;
-                }
-                int i6 = 3;
-                if (this.o != bundle.getInt("volumeHandling", 0)) {
-                    this.o = bundle.getInt("volumeHandling", 0);
-                    i = 3;
-                }
-                if (this.p != bundle.getInt("volume")) {
-                    this.p = bundle.getInt("volume");
-                    i = 3;
-                }
-                if (this.q != bundle.getInt("volumeMax")) {
-                    this.q = bundle.getInt("volumeMax");
-                } else {
-                    i6 = i;
-                }
-                if (this.r != bundle.getInt("presentationDisplayId", -1)) {
-                    this.r = bundle.getInt("presentationDisplayId", -1);
-                    i6 |= 5;
-                }
-                if (!Objects.equals(this.s, bundle.getBundle("extras"))) {
-                    this.s = bundle.getBundle("extras");
-                    i6 |= 1;
-                }
-                if (!Objects.equals(this.t, (IntentSender) bundle.getParcelable("settingsIntent"))) {
-                    this.t = (IntentSender) bundle.getParcelable("settingsIntent");
-                    i6 |= 1;
-                }
-                if (this.j != bundle.getBoolean("canDisconnect", false)) {
-                    this.j = bundle.getBoolean("canDisconnect", false);
-                    i6 |= 5;
-                }
-                ArrayList c = cx6Var.c();
-                ArrayList arrayList2 = new ArrayList();
-                boolean z = c.size() != this.v.size();
-                if (!c.isEmpty()) {
-                    t15 c2 = iy6.c();
-                    int size = c.size();
-                    int i7 = 0;
-                    while (i7 < size) {
-                        Object obj = c.get(i7);
-                        i7++;
-                        c2.getClass();
-                        String str = (String) c2.k.get(new b08(((ComponentName) this.a.d.b).flattenToShortString(), (String) obj));
-                        ArrayList arrayList3 = c2.j;
-                        int size2 = arrayList3.size();
-                        int i8 = i3;
-                        while (true) {
-                            if (i8 >= size2) {
-                                i2 = i3;
-                                gy6Var = null;
-                                break;
+                            if (rgcVar != null) {
+                                Bundle bundle3 = new Bundle();
+                                bundle3.putParcelable("a", new ParcelImpl(rgcVar));
+                                bundle2.putParcelable("android.support.v4.media.session.SESSION_TOKEN2", bundle3);
                             }
-                            Object obj2 = arrayList3.get(i8);
-                            i8++;
-                            gy6Var = (gy6) obj2;
-                            i2 = i3;
-                            if (gy6Var.c.equals(str)) {
-                                break;
-                            }
-                            i3 = i2;
+                            resultReceiver.send(0, bundle2);
+                        } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM")) {
+                        } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT")) {
+                            bundle.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX");
+                        } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM")) {
+                        } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT") && a.g != null && (i = bundle.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX", -1)) >= 0 && i < a.g.size()) {
                         }
-                        if (gy6Var != null) {
-                            arrayList2.add(gy6Var);
-                            if (!z && !this.v.contains(gy6Var)) {
-                                z = true;
-                            }
-                        }
-                        i3 = i2;
+                    } catch (BadParcelableException unused) {
+                        Log.e("MediaSessionCompat", "Could not unparcel the extra data.");
                     }
-                }
-                if (!z) {
-                    return i6;
-                }
-                this.v = arrayList2;
-                return i6 | 1;
-            }
-        }
-        return 0;
-    }
-
-    public final void j(int i) {
-        yx6 yx6Var;
-        yx6 yx6Var2;
-        iy6.b();
-        t15 c = iy6.c();
-        int min = Math.min(this.q, Math.max(0, i));
-        HashMap hashMap = c.b;
-        if (this == c.d && (yx6Var2 = c.e) != null) {
-            yx6Var2.f(min);
-        } else {
-            if (hashMap.isEmpty() || (yx6Var = (yx6) hashMap.get(this.c)) == null) {
-                return;
-            }
-            yx6Var.f(min);
-        }
-    }
-
-    public final void k(int i) {
-        yx6 yx6Var;
-        yx6 yx6Var2;
-        iy6.b();
-        if (i != 0) {
-            t15 c = iy6.c();
-            HashMap hashMap = c.b;
-            if (this == c.d && (yx6Var2 = c.e) != null) {
-                yx6Var2.i(i);
-            } else {
-                if (hashMap.isEmpty() || (yx6Var = (yx6) hashMap.get(this.c)) == null) {
+                    a.e(null);
                     return;
                 }
-                yx6Var.i(i);
-            }
+                return;
         }
     }
 
-    public final void l() {
-        iy6.b();
-        iy6.c().i(this, 3);
+    @Override // android.media.session.MediaSession.Callback
+    public final void onCustomAction(String str, Bundle bundle) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hy6 hy6Var = (hy6) obj;
+                ky6 b2 = b();
+                if (b2 != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b2);
+                    try {
+                        if (str.equals("android.support.v4.media.session.action.PLAY_FROM_URI")) {
+                            if (o != null) {
+                                hy6Var.v((Uri) o.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), xec.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS")));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.PREPARE")) {
+                            hy6Var.w();
+                        } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID")) {
+                            if (o != null) {
+                                hy6Var.x(o.getString("android.support.v4.media.session.action.ARGUMENT_MEDIA_ID"), xec.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS")));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_SEARCH")) {
+                            if (o != null) {
+                                hy6Var.A(o.getString("android.support.v4.media.session.action.ARGUMENT_QUERY"), xec.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS")));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_URI")) {
+                            if (o != null) {
+                                hy6Var.D((Uri) o.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), xec.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS")));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.SET_CAPTIONING_ENABLED")) {
+                            if (o != null) {
+                                o.getBoolean("android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED");
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.SET_REPEAT_MODE")) {
+                            if (o != null) {
+                                hy6Var.M(o.getInt("android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE"));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.SET_SHUFFLE_MODE")) {
+                            if (o != null) {
+                                hy6Var.P(o.getInt("android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE"));
+                            }
+                        } else if (str.equals("android.support.v4.media.session.action.SET_RATING")) {
+                            if (o != null) {
+                                c59 c59Var = (c59) yue.a(o.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), c59.CREATOR);
+                                xec.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
+                                hy6Var.L(c59Var);
+                            }
+                        } else if (!str.equals("android.support.v4.media.session.action.SET_PLAYBACK_SPEED")) {
+                            hy6Var.g(str, o);
+                        } else if (o != null) {
+                            hy6Var.J(o.getFloat("android.support.v4.media.session.action.ARGUMENT_PLAYBACK_SPEED", 1.0f));
+                        }
+                    } catch (BadParcelableException unused) {
+                        bid.c("MediaSessionCompat", "Could not unparcel the data.");
+                    }
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                hy6 hy6Var2 = (hy6) obj;
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    try {
+                        if (str.equals("android.support.v4.media.session.action.PLAY_FROM_URI")) {
+                            vy6.D(bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
+                        } else if (!str.equals("android.support.v4.media.session.action.PREPARE")) {
+                            if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID")) {
+                                String string = bundle.getString("android.support.v4.media.session.action.ARGUMENT_MEDIA_ID");
+                                Bundle bundle2 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
+                                vy6.D(bundle2);
+                                hy6Var2.x(string, bundle2);
+                            } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_SEARCH")) {
+                                String string2 = bundle.getString("android.support.v4.media.session.action.ARGUMENT_QUERY");
+                                Bundle bundle3 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
+                                vy6.D(bundle3);
+                                hy6Var2.A(string2, bundle3);
+                            } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_URI")) {
+                                vy6.D(bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
+                            } else if (str.equals("android.support.v4.media.session.action.SET_CAPTIONING_ENABLED")) {
+                                bundle.getBoolean("android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED");
+                            } else if (str.equals("android.support.v4.media.session.action.SET_REPEAT_MODE")) {
+                                hy6Var2.M(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE"));
+                            } else if (str.equals("android.support.v4.media.session.action.SET_SHUFFLE_MODE")) {
+                                hy6Var2.P(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE"));
+                            } else if (str.equals("android.support.v4.media.session.action.SET_RATING")) {
+                                vy6.D(bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
+                            } else if (str.equals("android.support.v4.media.session.action.SET_PLAYBACK_SPEED")) {
+                                bundle.getFloat("android.support.v4.media.session.action.ARGUMENT_PLAYBACK_SPEED", 1.0f);
+                            } else {
+                                hy6Var2.f(str);
+                            }
+                        }
+                    } catch (BadParcelableException unused2) {
+                        Log.e("MediaSessionCompat", "Could not unparcel the data.");
+                    }
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
     }
 
-    public final boolean m(String str) {
-        iy6.b();
-        ArrayList arrayList = this.k;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((IntentFilter) obj).hasCategory(str)) {
-                return true;
-            }
+    @Override // android.media.session.MediaSession.Callback
+    public final void onFastForward() {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    ((hy6) this.b).h();
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final boolean onMediaButtonEvent(Intent intent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    boolean i = ((hy6) obj).i(intent);
+                    b2.d(null);
+                    if (i || super.onMediaButtonEvent(intent)) {
+                    }
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    boolean i2 = ((hy6) obj).i(intent);
+                    a.e(null);
+                    if (i2 || super.onMediaButtonEvent(intent)) {
+                    }
+                }
+                break;
         }
         return false;
     }
 
-    public final void n(ArrayList arrayList) {
-        this.v.clear();
-        qt qtVar = this.w;
-        int i = 0;
-        if (qtVar == null) {
-            qtVar = new qt(0);
-            this.w = qtVar;
-        }
-        qtVar.clear();
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wx6 wx6Var = (wx6) obj;
-            gy6 a = this.a.a(wx6Var.a.d());
-            if (a != null) {
-                this.w.put(a.c, wx6Var);
-                int i2 = wx6Var.b;
-                if (i2 == 2 || i2 == 3) {
-                    this.v.add(a);
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPause() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).k();
+                    b2.d(null);
+                    break;
                 }
-            }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).k();
+                    a.e(null);
+                    break;
+                }
+                break;
         }
-        iy6.c().a.b(op7.h4, this);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
-        sb.append(this.c);
-        sb.append(", name=");
-        sb.append(this.d);
-        sb.append(", description=");
-        sb.append(this.e);
-        sb.append(", iconUri=");
-        sb.append(this.f);
-        sb.append(", enabled=");
-        sb.append(this.g);
-        sb.append(", isSystemRoute=");
-        sb.append(this.h);
-        sb.append(", connectionState=");
-        sb.append(this.i);
-        sb.append(", canDisconnect=");
-        sb.append(this.j);
-        sb.append(", playbackType=");
-        sb.append(this.l);
-        sb.append(", playbackStream=");
-        sb.append(this.m);
-        sb.append(", deviceType=");
-        sb.append(this.n);
-        sb.append(", volumeHandling=");
-        sb.append(this.o);
-        sb.append(", volume=");
-        sb.append(this.p);
-        sb.append(", volumeMax=");
-        sb.append(this.q);
-        sb.append(", presentationDisplayId=");
-        sb.append(this.r);
-        sb.append(", extras=");
-        sb.append(this.s);
-        sb.append(", settingsIntent=");
-        sb.append(this.t);
-        sb.append(", providerPackageName=");
-        sb.append(((ComponentName) this.a.d.b).getPackageName());
-        if (e()) {
-            sb.append(", members=[");
-            int size = this.v.size();
-            for (int i = 0; i < size; i++) {
-                if (i > 0) {
-                    sb.append(", ");
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPlay() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).n();
+                    b2.d(null);
+                    break;
                 }
-                if (this.v.get(i) != this) {
-                    sb.append(((gy6) this.v.get(i)).c);
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).n();
+                    a.e(null);
+                    break;
                 }
-            }
-            sb.append(']');
+                break;
         }
-        sb.append(" }");
-        return sb.toString();
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPlayFromMediaId(String str, Bundle bundle) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b2);
+                    ((hy6) obj).q(str, o);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    ((hy6) obj).q(str, bundle);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPlayFromSearch(String str, Bundle bundle) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b2);
+                    ((hy6) obj).u(str, o);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    ((hy6) obj).t(str);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPlayFromUri(Uri uri, Bundle bundle) {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b);
+                    ((hy6) this.b).v(uri, o);
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPrepare() {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    ((hy6) this.b).w();
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPrepareFromMediaId(String str, Bundle bundle) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b2);
+                    ((hy6) obj).x(str, o);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    ((hy6) obj).x(str, bundle);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPrepareFromSearch(String str, Bundle bundle) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b2);
+                    ((hy6) obj).A(str, o);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    ((hy6) obj).A(str, bundle);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onPrepareFromUri(Uri uri, Bundle bundle) {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    Bundle o = xec.o(bundle);
+                    e(b);
+                    ((hy6) this.b).D(uri, o);
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    vy6.D(bundle);
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onRewind() {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    ((hy6) this.b).F();
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSeekTo(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).G(j);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).G(j);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSetPlaybackSpeed(float f) {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    ((hy6) this.b).J(f);
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSetRating(Rating rating) {
+        c59 c59Var;
+        c59 c59Var2;
+        RatingCompat ratingCompat;
+        float f;
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    hy6 hy6Var = (hy6) this.b;
+                    if (rating != null) {
+                        int ratingStyle = rating.getRatingStyle();
+                        if (rating.isRated()) {
+                            switch (ratingStyle) {
+                                case 1:
+                                    c59Var = new c59(1, rating.hasHeart() ? 1.0f : 0.0f);
+                                    c59Var.getClass();
+                                    c59Var.c = rating;
+                                    break;
+                                case 2:
+                                    c59Var2 = new c59(2, rating.isThumbUp() ? 1.0f : 0.0f);
+                                    c59Var = c59Var2;
+                                    c59Var.getClass();
+                                    c59Var.c = rating;
+                                    break;
+                                case 3:
+                                case 4:
+                                case 5:
+                                    c59Var = c59.d(rating.getStarRating(), ratingStyle);
+                                    c59Var.getClass();
+                                    c59Var.c = rating;
+                                    break;
+                                case 6:
+                                    c59Var = c59.c(rating.getPercentRating());
+                                    c59Var.getClass();
+                                    c59Var.c = rating;
+                                    break;
+                            }
+                            hy6Var.K(c59Var);
+                            b.d(null);
+                            break;
+                        } else {
+                            switch (ratingStyle) {
+                                case 1:
+                                case 2:
+                                case 3:
+                                case 4:
+                                case 5:
+                                case 6:
+                                    c59Var2 = new c59(ratingStyle, -1.0f);
+                                    c59Var = c59Var2;
+                                    break;
+                                default:
+                                    c59Var = null;
+                                    break;
+                            }
+                            c59Var.getClass();
+                            c59Var.c = rating;
+                            hy6Var.K(c59Var);
+                            b.d(null);
+                        }
+                    }
+                    c59Var = null;
+                    hy6Var.K(c59Var);
+                    b.d(null);
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    if (rating != null) {
+                        int b2 = b59.b(rating);
+                        if (b59.e(rating)) {
+                            switch (b2) {
+                                case 1:
+                                    ratingCompat = new RatingCompat(1, b59.d(rating) ? 1.0f : 0.0f);
+                                    ratingCompat.getClass();
+                                    break;
+                                case 2:
+                                    ratingCompat = new RatingCompat(2, b59.f(rating) ? 1.0f : 0.0f);
+                                    ratingCompat.getClass();
+                                    break;
+                                case 3:
+                                case 4:
+                                case 5:
+                                    float c = b59.c(rating);
+                                    if (b2 == 3) {
+                                        f = 3.0f;
+                                    } else if (b2 == 4) {
+                                        f = 4.0f;
+                                    } else if (b2 != 5) {
+                                        Log.e("Rating", "Invalid rating style (" + b2 + ") for a star rating");
+                                        break;
+                                    } else {
+                                        f = 5.0f;
+                                    }
+                                    if (c >= 0.0f && c <= f) {
+                                        ratingCompat = new RatingCompat(b2, c);
+                                        ratingCompat.getClass();
+                                        break;
+                                    } else {
+                                        Log.e("Rating", "Trying to set out of range star-based rating");
+                                        break;
+                                    }
+                                case 6:
+                                    float a2 = b59.a(rating);
+                                    if (a2 >= 0.0f && a2 <= 100.0f) {
+                                        ratingCompat = new RatingCompat(6, a2);
+                                        ratingCompat.getClass();
+                                        break;
+                                    } else {
+                                        Log.e("Rating", "Invalid percentage-based rating value");
+                                        break;
+                                    }
+                                    break;
+                            }
+                            ratingCompat = null;
+                            ratingCompat.getClass();
+                        } else {
+                            switch (b2) {
+                                case 1:
+                                case 2:
+                                case 3:
+                                case 4:
+                                case 5:
+                                case 6:
+                                    ratingCompat = new RatingCompat(b2, -1.0f);
+                                    break;
+                                default:
+                                    ratingCompat = null;
+                                    break;
+                            }
+                            ratingCompat.getClass();
+                        }
+                    }
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSkipToNext() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).S();
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).S();
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSkipToPrevious() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).V();
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).V();
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onSkipToQueueItem(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ky6 b2 = b();
+                if (b2 != null) {
+                    e(b2);
+                    ((hy6) obj).Y(j);
+                    b2.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    ((hy6) obj).Y(j);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.media.session.MediaSession.Callback
+    public final void onStop() {
+        switch (this.a) {
+            case 0:
+                ky6 b = b();
+                if (b != null) {
+                    e(b);
+                    ((hy6) this.b).b0();
+                    b.d(null);
+                    break;
+                }
+                break;
+            default:
+                iy6 a = a();
+                if (a != null) {
+                    d(a);
+                    a.e(null);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,8 +1,52 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.os.Process;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Date;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class s51 extends LinearLayout {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class s51 {
+    public static final String b = sn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final AtomicLong c = new AtomicLong(0);
+    public final String a;
+
+    public s51() {
+        long time = new Date().getTime();
+        ByteBuffer allocate = ByteBuffer.allocate(4);
+        allocate.putInt((int) (time / 1000));
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        byte[] array = allocate.array();
+        byte b2 = array[0];
+        byte b3 = array[1];
+        byte b4 = array[2];
+        byte b5 = array[3];
+        byte[] a = a(time % 1000);
+        byte b6 = a[0];
+        byte b7 = a[1];
+        byte[] a2 = a(c.incrementAndGet());
+        byte b8 = a2[0];
+        byte b9 = a2[1];
+        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
+        String g = sn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        Locale locale = Locale.US;
+        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    }
+
+    public static byte[] a(long j) {
+        ByteBuffer allocate = ByteBuffer.allocate(2);
+        allocate.putShort((short) j);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        return allocate.array();
+    }
+
+    public final String toString() {
+        return this.a;
+    }
 }

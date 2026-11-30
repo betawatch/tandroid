@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class x7e implements et7 {
-    public static final x7e a = new x7e();
+import java.lang.ref.WeakReference;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class x7e extends WeakReference {
+    public final int a;
+
+    public x7e(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == x7e.class) {
+            if (this == obj) {
+                return true;
+            }
+            x7e x7eVar = (x7e) obj;
+            if (this.a == x7eVar.a && get() == x7eVar.get()) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

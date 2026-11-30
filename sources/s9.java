@@ -1,16 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class s9 implements w4a {
-    public final Object a;
+import android.content.Intent;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-    public final Object a() {
-        if (imd.b == null) {
-            imd.b = new v40();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class s9 {
+    public final /* synthetic */ byte a;
+
+    public final Object a(Intent intent, int i) {
+        switch (this.a) {
+            case 0:
+                if (i == -1 && intent != null) {
+                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
+                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
+                    if (intArrayExtra != null && stringArrayExtra != null) {
+                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
+                        for (int i2 : intArrayExtra) {
+                            arrayList.add(Boolean.valueOf(i2 == 0));
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArrayExtra) {
+                            if (str != null) {
+                                arrayList2.add(str);
+                            }
+                        }
+                        Iterator it = arrayList2.iterator();
+                        Iterator it2 = arrayList.iterator();
+                        ArrayList arrayList3 = new ArrayList(Math.min(dm2.c(arrayList2, 10), dm2.c(arrayList, 10)));
+                        while (it.hasNext() && it2.hasNext()) {
+                            arrayList3.add(new oz7(it.next(), it2.next()));
+                        }
+                        break;
+                    }
+                }
+                break;
         }
-        synchronized (imd.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+        return new q9(intent, i);
     }
 }

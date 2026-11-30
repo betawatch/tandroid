@@ -1,55 +1,40 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t5c implements tn3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ s67 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public final class t5c extends l99 {
+    public final /* synthetic */ i6c f3;
 
-    public t5c(Integer num, s67 s67Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = s67Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t5c(i6c i6cVar, Context context) {
+        super(context, null);
+        this.f3 = i6cVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // tn3
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = v5c.T;
-            Integer num = this.a;
-            hashMap.remove(num);
-            v5c.S.remove(num);
+    @Override // l99, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            i6c i6cVar = this.f3;
+            if (y < i6cVar.G0(true) - getTop()) {
+                i6cVar.dismiss();
+                return true;
+            }
         }
-        s67 s67Var = this.b;
-        if (str == null) {
-            v5c.o(s67Var);
-            return;
-        }
-        TLRPC.Message message = s67Var.k;
-        if (z) {
-            hm.d3(new hf(s67Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        message.voiceTranscription = str;
-        message.voiceTranscriptionWords = iArr;
-        message.voiceTranscriptionLocal = true;
-        message.voiceTranscriptionFinal = false;
-        message.voiceTranscriptionOpen = true;
-        v5c.r(s67Var);
-        op7.f(this.c).k(op7.A1, s67Var, null, null, Boolean.TRUE, Boolean.FALSE);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
     }
 }

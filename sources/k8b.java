@@ -1,24 +1,24 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class k8b implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ rfc b;
-    public final /* synthetic */ z8b c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class k8b implements hfc {
+    public final /* synthetic */ l8b a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ List d;
 
-    public k8b(z8b z8bVar, long j, rfc rfcVar) {
-        this.c = z8bVar;
-        this.a = j;
-        this.b = rfcVar;
+    public /* synthetic */ k8b(l8b l8bVar, boolean z, int i, List list) {
+        this.a = l8bVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hm.c3(new o39((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // hfc
+    public final Object a(Object obj) {
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

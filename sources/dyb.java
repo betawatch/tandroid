@@ -1,58 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum dyb extends szb {
+public enum dyb extends izb {
     public dyb() {
-        super("BeforeAttributeName", 33);
+        super("BogusComment", 42);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        eyb eybVar = szb.Y;
-        if (d == 0) {
-            cxbVar.m(this);
-            cxbVar.i.A();
-            il1Var.q();
-            cxbVar.c = eybVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    cxbVar.c = szb.f0;
-                    return;
-                }
-                nxb nxbVar = szb.a;
-                if (d == 65535) {
-                    cxbVar.l(this);
-                    cxbVar.c = nxbVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case op7.w0 /* 60 */:
-                    case op7.x0 /* 61 */:
-                        break;
-                    case op7.y0 /* 62 */:
-                        cxbVar.k();
-                        cxbVar.c = nxbVar;
-                        break;
-                    default:
-                        cxbVar.i.A();
-                        il1Var.q();
-                        cxbVar.c = eybVar;
-                        break;
-                }
-                return;
-            }
-            cxbVar.m(this);
-            cxbVar.i.A();
-            cxbVar.i.u(d);
-            cxbVar.c = eybVar;
-        }
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        kk1Var.q();
+        iwb iwbVar = new iwb();
+        iwbVar.e.append(kk1Var.f('>'));
+        swbVar.g(iwbVar);
+        swbVar.a(izb.a);
     }
 }

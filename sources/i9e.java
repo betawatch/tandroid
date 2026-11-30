@@ -1,98 +1,56 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class i9e extends nve {
-    private static final i9e zzl;
-    private static volatile d4f zzm;
+public final class i9e extends bve {
+    private static final i9e zzh;
+    private static volatile r3f zzi;
     private int zzc;
-    private String zzd = "";
-    private String zze = "";
-    private kxe zzf;
-    private int zzg;
-    private String zzh;
-    private long zzi;
-    private long zzj;
-    private kxe zzk;
+    private p8e zzd;
+    private int zze;
+    private z8e zzf;
+    private o8e zzg;
 
     static {
         i9e i9eVar = new i9e();
-        zzl = i9eVar;
-        nve.g(i9e.class, i9eVar);
+        zzh = i9eVar;
+        bve.g(i9e.class, i9eVar);
     }
 
-    public i9e() {
-        u4f u4fVar = u4f.d;
-        this.zzf = u4fVar;
-        this.zzh = "";
-        this.zzk = u4fVar;
-    }
-
-    public static h9e m() {
-        return (h9e) ((jve) zzl.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [d4f, java.lang.Object] */
-    @Override // nve
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, r3f] */
+    @Override // bve
     public final Object d(int i) {
-        d4f d4fVar;
-        switch (mae.a[i - 1]) {
+        r3f r3fVar;
+        switch (y9e.a[i - 1]) {
             case 1:
                 return new i9e();
             case 2:
-                return new h9e(zzl);
+                return new m8e(zzh);
             case 3:
-                return new s4f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", cbe.c, "zzh", "zzi", "zzj", "zzk", w9e.class});
+                return new g4f(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
             case 4:
-                return zzl;
+                return zzh;
             case 5:
-                d4f d4fVar2 = zzm;
-                if (d4fVar2 != null) {
-                    return d4fVar2;
+                r3f r3fVar2 = zzi;
+                if (r3fVar2 != null) {
+                    return r3fVar2;
                 }
                 synchronized (i9e.class) {
-                    d4f d4fVar3 = zzm;
-                    d4fVar = d4fVar3;
-                    if (d4fVar3 == null) {
-                        ?? iveVar = new ive();
-                        zzm = iveVar;
-                        d4fVar = iveVar;
+                    r3f r3fVar3 = zzi;
+                    r3fVar = r3fVar3;
+                    if (r3fVar3 == null) {
+                        ?? wueVar = new wue();
+                        zzi = wueVar;
+                        r3fVar = wueVar;
                     }
                 }
-                return d4fVar;
+                return r3fVar;
             case 6:
                 return (byte) 1;
             default:
-                w3d.b();
+                m6d.a();
             case 7:
                 return null;
         }
-    }
-
-    public final void j(long j) {
-        this.zzc |= 16;
-        this.zzi = j;
-    }
-
-    public final void k(List list) {
-        kxe kxeVar = this.zzk;
-        if (!kxeVar.zza()) {
-            int size = kxeVar.size();
-            this.zzk = kxeVar.zza(size == 0 ? 10 : size << 1);
-        }
-        qle.a(list, this.zzk);
-    }
-
-    public final void l(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 32;
-        this.zzj = j;
     }
 }

@@ -1,49 +1,13 @@
 // default package
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class s27 extends rg0 {
-    public static final s27[] b = new s27[4];
-    public final LongSparseArray a;
+public final class s27 {
+    public final String a;
+    public final long b;
 
-    public s27(int i) {
-        super(i);
-        this.a = new LongSparseArray();
-    }
-
-    public static s27 a(int i) {
-        s27 s27Var;
-        s27[] s27VarArr = b;
-        s27 s27Var2 = s27VarArr[i];
-        if (s27Var2 != null) {
-            return s27Var2;
-        }
-        synchronized (s27.class) {
-            s27Var = s27VarArr[i];
-            if (s27Var == null) {
-                s27Var = new s27(i);
-                s27VarArr[i] = s27Var;
-            }
-        }
-        return s27Var;
-    }
-
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -s67.B1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull O0 = getMessagesController().O0(j);
-        if (O0 != null) {
-            O0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            O0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            O0.flags |= 131072;
-            getMessagesStorage().P1(O0, false);
-            op7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(op7.T, O0, 0, bool, bool);
-        }
+    public s27(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

@@ -1,36 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class zq8 {
     public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public final long b;
+    public final String c;
+    public final String d;
+    public final ArrayList e;
+    public final String f;
+    public final udd g;
 
-    public zq8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public zq8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        udd uddVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                this.e.add(optJSONArray.getString(i));
+            }
         }
-        if (!(obj instanceof zq8)) {
-            return false;
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
         }
-        zq8 zq8Var = (zq8) obj;
-        return this.a.equals(zq8Var.a) && this.b == zq8Var.b && this.c == zq8Var.c && this.d == zq8Var.d;
-    }
-
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            uddVar = new udd();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = uddVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
+        if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new ar8(optJSONObject8));
+                }
+            }
+        }
     }
 }

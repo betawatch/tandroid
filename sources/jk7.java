@@ -1,22 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jk7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
+public final class jk7 extends jx2 {
+    public hl7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ kk7 f;
     public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jk7(kk7 kk7Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.f = kk7Var;
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.e(null, this);
+    }
 }

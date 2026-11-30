@@ -1,177 +1,189 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fa7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ye7 b;
-    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ ce7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
+    public final /* synthetic */ ej6 h;
+    public final /* synthetic */ TLRPC.TL_messages_dialogs n;
 
-    public /* synthetic */ fa7(ye7 ye7Var, TLObject tLObject, byte b) {
+    public /* synthetic */ fa7(ce7 ce7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, ej6 ej6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = tLObject;
+        this.b = ce7Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = z;
+        this.f = tL_messages_peerDialogs;
+        this.h = ej6Var;
+        this.n = tL_messages_dialogs;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0075  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0165  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0162  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        Set set;
-        byte b = this.a;
-        ye7 ye7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
+        boolean z;
+        int i;
+        int i2;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i3;
+        switch (this.a) {
             case 0:
-                ye7Var.l2 = false;
-                SharedPreferences.Editor edit = ye7Var.X3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                ye7Var.getUserConfig().U = true;
-                ye7Var.getUserConfig().u(false);
-                break;
-            case 1:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    ye7Var.d5 = (TL_account.contentSettings) tLObject;
-                    ye7Var.c5 = System.currentTimeMillis();
-                }
-                ye7Var.a5 = false;
-                TL_account.contentSettings contentsettings = ye7Var.d5;
-                if (contentsettings != null && (set = ye7Var.L3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = ye7Var.Y3;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ye7Var.L3).apply();
-                    }
-                }
-                ArrayList arrayList = ye7Var.b5;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((rfc) obj).a(ye7Var.d5);
-                    }
-                    ye7Var.b5.clear();
-                    ye7Var.b5 = null;
-                }
-                ye7Var.getNotificationCenter().k(op7.U3, new Object[0]);
-                break;
-            case 2:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                ye7Var.k4(tL_help_recentMeUrls.users, false);
-                ye7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList2 = ye7Var.s;
-                arrayList2.clear();
-                arrayList2.addAll(tL_help_recentMeUrls.urls);
-                ye7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 3:
-                ye7Var.k2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = ye7Var.X3.edit();
-                    edit2.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    ye7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                }
-                if (ye7Var.k2 == 0) {
-                    ye7Var.getUserConfig().T = true;
-                    ye7Var.getUserConfig().u(false);
-                    break;
-                }
-                break;
-            case 4:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        ye7 ye7Var2 = this.b;
-                        if (i2 >= size2) {
-                            ye7Var2.getUserConfig().x = true;
-                            ye7Var2.getUserConfig().u(false);
-                            ye7Var2.getNotificationCenter().k(2, 256);
-                            ye7Var2.W1 = false;
-                            break;
-                        } else {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    j = j2 != 0 ? -j2 : -peer.channel_id;
-                                }
-                                long j3 = j;
-                                ye7Var2.getMessagesStorage().H1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) ye7Var2.R.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        ye7Var2.q2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = ye7Var.X3.edit();
-                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    ye7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                    ye7Var.getNotificationCenter().k(43, new Object[0]);
-                    break;
-                }
-                break;
-            case 6:
-                ye7Var.K0 = false;
-                ArrayList arrayList3 = ye7Var.M0;
-                arrayList3.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList3.addAll(((Vector) tLObject).objects);
-                }
-                ye7Var.getNotificationCenter().k(op7.R2, new Object[0]);
+                gl.d3(new fa7(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1));
                 break;
             default:
-                ye7Var.Z3((TLRPC.Updates) tLObject, false);
-                break;
+                ce7 ce7Var = this.b;
+                ArrayList arrayList3 = ce7Var.y;
+                ej6 ej6Var = ce7Var.R;
+                SparseIntArray sparseIntArray = ce7Var.h2;
+                int i4 = this.c;
+                sparseIntArray.delete(i4);
+                ArrayList arrayList4 = this.d;
+                ce7Var.n(arrayList4);
+                ArrayList W0 = ce7Var.W0(i4);
+                int i5 = 0;
+                int i6 = 0;
+                boolean z2 = false;
+                int i7 = this.e;
+                while (i5 < W0.size()) {
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i5);
+                    if (!(dialog instanceof TLRPC.TL_dialogFolder)) {
+                        if (fg3.B(dialog.id)) {
+                            if (i7 < arrayList4.size()) {
+                                arrayList4.add(i7, dialog);
+                            } else {
+                                arrayList4.add(dialog);
+                            }
+                            i7++;
+                        } else if (dialog.pinned) {
+                            i6 = Math.max(dialog.pinnedNum, i6);
+                            dialog.pinned = false;
+                            dialog.pinnedNum = 0;
+                            i7++;
+                            z2 = true;
+                        } else if (dialog.id != ce7Var.s2) {
+                            ArrayList arrayList5 = new ArrayList();
+                            if (arrayList4.isEmpty()) {
+                                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = this.f;
+                                ce7Var.j4(tL_messages_peerDialogs.users, false);
+                                ce7Var.c4(tL_messages_peerDialogs.chats, false);
+                                ArrayList arrayList6 = new ArrayList();
+                                ArrayList arrayList7 = new ArrayList();
+                                int size = arrayList4.size();
+                                int i8 = 0;
+                                z = false;
+                                ArrayList arrayList8 = arrayList4;
+                                while (i8 < size) {
+                                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList8.get(i8);
+                                    dialog2.pinnedNum = (size - i8) + i6;
+                                    ArrayList arrayList9 = arrayList7;
+                                    arrayList5.add(Long.valueOf(dialog2.id));
+                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) ej6Var.f(dialog2.id);
+                                    if (dialog3 != null) {
+                                        dialog3.pinned = true;
+                                        dialog3.pinnedNum = dialog2.pinnedNum;
+                                        arrayList6.add(Long.valueOf(dialog2.id));
+                                        arrayList7 = arrayList9;
+                                        arrayList7.add(Integer.valueOf(dialog2.pinnedNum));
+                                        arrayList = arrayList8;
+                                        i = size;
+                                        i2 = i8;
+                                    } else {
+                                        i = size;
+                                        arrayList7 = arrayList9;
+                                        i2 = i8;
+                                        ej6Var.k(dialog2.id, dialog2);
+                                        ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
+                                        ce7Var.S.k(dialog2.id, arrayList10);
+                                        if (arrayList10 != null) {
+                                            int i9 = 0;
+                                            arrayList8 = arrayList8;
+                                            while (i9 < arrayList10.size()) {
+                                                y57 y57Var = (y57) arrayList10.get(i9);
+                                                if (y57Var != null) {
+                                                    i3 = i9;
+                                                    if (y57Var.k.peer_id.channel_id == 0) {
+                                                        ce7Var.V.put(y57Var.e1(), y57Var);
+                                                        ce7Var.O = Math.min(ce7Var.O, y57Var.k.date);
+                                                        long j = y57Var.k.random_id;
+                                                        if (j != 0) {
+                                                            arrayList2 = arrayList8;
+                                                            ce7Var.T.k(j, y57Var);
+                                                        }
+                                                    }
+                                                    arrayList2 = arrayList8;
+                                                } else {
+                                                    arrayList2 = arrayList8;
+                                                    i3 = i9;
+                                                }
+                                                i9 = i3 + 1;
+                                                arrayList8 = arrayList2;
+                                            }
+                                        }
+                                        arrayList = arrayList8;
+                                        ce7Var.j4.c(dialog2.id);
+                                        z = true;
+                                    }
+                                    i8 = i2 + 1;
+                                    size = i;
+                                    arrayList8 = arrayList;
+                                    z2 = true;
+                                }
+                                rg7 messagesStorage = ce7Var.getMessagesStorage();
+                                messagesStorage.a.c(new mf7(messagesStorage, arrayList6, arrayList7, (byte) 1));
+                            } else {
+                                z = false;
+                            }
+                            if (z2) {
+                                if (z) {
+                                    arrayList3.clear();
+                                    int m = ej6Var.m();
+                                    for (int i10 = 0; i10 < m; i10++) {
+                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) ej6Var.n(i10);
+                                        if (ce7Var.u0.h(dialog4.id) < 0) {
+                                            arrayList3.add(dialog4);
+                                        }
+                                    }
+                                }
+                                ce7Var.h5(null);
+                                ce7Var.getNotificationCenter().k(3, new Object[0]);
+                            }
+                            rg7 messagesStorage2 = ce7Var.getMessagesStorage();
+                            messagesStorage2.a.c(new kf7(messagesStorage2, arrayList5, i4));
+                            ce7Var.getMessagesStorage().e1(this.n, 1);
+                            ce7Var.getUserConfig().x(i4, true);
+                            ce7Var.getUserConfig().u(false);
+                            break;
+                        }
+                    }
+                    i5++;
+                    i7 = i7;
+                }
+                ArrayList arrayList52 = new ArrayList();
+                if (arrayList4.isEmpty()) {
+                }
+                if (z2) {
+                }
+                rg7 messagesStorage22 = ce7Var.getMessagesStorage();
+                messagesStorage22.a.c(new kf7(messagesStorage22, arrayList52, i4));
+                ce7Var.getMessagesStorage().e1(this.n, 1);
+                ce7Var.getUserConfig().x(i4, true);
+                ce7Var.getUserConfig().u(false);
         }
     }
 }

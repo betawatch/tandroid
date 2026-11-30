@@ -1,147 +1,133 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r22 implements kfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y22 b;
-    public final /* synthetic */ ye7 c;
-    public final /* synthetic */ int d;
+public final class r22 extends k12 {
+    public fu n;
+    public int r;
+    public ar0 s;
+    public my0 w;
+    public byte x;
+    public yt2 y;
 
-    public /* synthetic */ r22(y22 y22Var, ye7 ye7Var, int i, byte b) {
-        this.a = b;
-        this.b = y22Var;
-        this.c = ye7Var;
-        this.d = i;
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0085  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    @Override // k12
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void C(int i, int i2) {
+        int i3;
+        int M;
+        fu fuVar = this.n;
+        my0 my0Var = this.w;
+        if (gl.P1()) {
+            this.x = (byte) 4;
+        } else {
+            Point point = gl.q;
+            if (point.x > point.y) {
+                this.x = (byte) 4;
+            } else {
+                this.x = (byte) 3;
+            }
+        }
+        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+        int M2 = ((i - gl.M(12.0f)) - gl.M(10.0f)) / this.x;
+        if (this.r != M2) {
+            this.r = M2;
+            my0Var.f();
+        }
+        this.s.x1(Math.max(1, ((this.x - 1) * gl.M(5.0f)) + (M2 * this.x)));
+        ((ArrayList) my0Var.e).size();
+        a.getCurrentActionBarHeight();
+        if (!gl.P1()) {
+            Point point2 = gl.q;
+            if (point2.x > point2.y) {
+                i3 = (int) (i2 / 3.5f);
+                M = i3 - gl.M(52.0f);
+                if (M < 0) {
+                    M = 0;
+                }
+                if (fuVar.getPaddingTop() == M) {
+                    fuVar.setPadding(gl.M(6.0f), M, gl.M(6.0f), gl.M(48.0f));
+                    return;
+                }
+                return;
+            }
+        }
+        i3 = (i2 / 5) << 1;
+        M = i3 - gl.M(52.0f);
+        if (M < 0) {
+        }
+        if (fuVar.getPaddingTop() == M) {
+        }
     }
 
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
-        byte b = this.a;
-        boolean z = false;
-        int i = this.d;
-        ye7 ye7Var = this.c;
-        y22 y22Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) obj;
-                y22Var.e0 = -1;
-                y22Var.n0 = false;
-                if (messages_botresults != null) {
-                    ye7Var.k4(messages_botresults.users, false);
-                    ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.BotInlineResult botInlineResult = arrayList.get(i2);
-                        i2++;
-                        TLRPC.BotInlineResult botInlineResult2 = botInlineResult;
-                        if (botInlineResult2 instanceof TLRPC.TL_botInlineMediaResult) {
-                            TLRPC.TL_botInlineMediaResult tL_botInlineMediaResult = (TLRPC.TL_botInlineMediaResult) botInlineResult2;
-                            if (tL_botInlineMediaResult.document != null) {
-                                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                                tL_message.out = true;
-                                int i3 = y22Var.m0;
-                                y22Var.m0 = i3 - 1;
-                                tL_message.id = i3;
-                                tL_message.peer_id = new TLRPC.TL_peerUser();
-                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                tL_message.from_id = tL_peerUser;
-                                TLRPC.Peer peer = tL_message.peer_id;
-                                long e = aec.h(i).e();
-                                tL_peerUser.user_id = e;
-                                peer.user_id = e;
-                                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                                tL_message.message = "";
-                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                                tL_message.media = tL_messageMediaDocument;
-                                tL_messageMediaDocument.flags |= 3;
-                                tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
-                                tL_message.flags |= 768;
-                                cq6 cq6Var = new cq6();
-                                s67 s67Var = new s67(i, tL_message, false, true);
-                                cq6Var.e = s67Var;
-                                TLRPC.Document F0 = s67Var.F0();
-                                if (F0 != null) {
-                                    int i4 = 0;
-                                    while (true) {
-                                        if (i4 >= F0.attributes.size()) {
-                                            tL_documentAttributeAudio = null;
-                                        } else if (F0.attributes.get(i4) instanceof TLRPC.TL_documentAttributeAudio) {
-                                            tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) F0.attributes.get(i4);
-                                        } else {
-                                            i4++;
-                                        }
-                                    }
-                                    if (tL_documentAttributeAudio != null) {
-                                        cq6Var.a = tL_documentAttributeAudio.performer;
-                                        cq6Var.b = tL_documentAttributeAudio.title;
-                                        cq6Var.c = (int) tL_documentAttributeAudio.duration;
-                                        y22Var.N.add(cq6Var);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    y22Var.l0 = messages_botresults.next_offset;
-                    y22Var.h0 = !TextUtils.isEmpty(r13);
-                    y22Var.S();
-                    break;
-                }
-                break;
-            default:
-                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
-                ArrayList arrayList2 = y22Var.M;
-                y22Var.V = -1;
-                y22Var.a0 = false;
-                if (messages_messages != null) {
-                    ye7Var.k4(messages_messages.users, false);
-                    ye7Var.d4(messages_messages.chats, false);
-                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-                    int size2 = arrayList3.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        TLRPC.Message message = arrayList3.get(i5);
-                        i5++;
-                        cq6 cq6Var2 = new cq6();
-                        s67 s67Var2 = new s67(i, message, false, true);
-                        cq6Var2.e = s67Var2;
-                        TLRPC.Document F02 = s67Var2.F0();
-                        if (F02 != null) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 >= F02.attributes.size()) {
-                                    tL_documentAttributeAudio2 = null;
-                                } else if (F02.attributes.get(i6) instanceof TLRPC.TL_documentAttributeAudio) {
-                                    tL_documentAttributeAudio2 = (TLRPC.TL_documentAttributeAudio) F02.attributes.get(i6);
-                                } else {
-                                    i6++;
-                                }
-                            }
-                            if (tL_documentAttributeAudio2 != null) {
-                                cq6Var2.a = tL_documentAttributeAudio2.performer;
-                                cq6Var2.b = tL_documentAttributeAudio2.title;
-                                cq6Var2.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(cq6Var2);
-                            }
-                        }
-                    }
-                    int i7 = messages_messages.next_rate;
-                    y22Var.c0 = i7;
-                    if (i7 != 0 || (messages_messages.count > 0 && arrayList2.size() < messages_messages.count)) {
-                        z = true;
-                    }
-                    y22Var.d0 = z;
-                    y22Var.S();
-                    break;
-                }
-                break;
+    @Override // k12
+    public final void H(k12 k12Var) {
+        s12 s12Var = this.b;
+        try {
+            s12Var.U2.getTitleTextView().setBuildFullLayout(true);
+        } catch (Exception unused) {
         }
+        s12Var.U2.setTitle(sc6.M0(2131745383, null));
+        this.s.g1(0, 0);
+    }
+
+    @Override // k12
+    public final void J() {
+        this.n.B0(0);
+    }
+
+    @Override // k12
+    public int getCurrentItemTop() {
+        fu fuVar = this.n;
+        if (fuVar.getChildCount() <= 0) {
+            fuVar.setTopGlowOffset(fuVar.getPaddingTop());
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = fuVar.getChildAt(0);
+        v89 v89Var = (v89) fuVar.H(childAt);
+        int top = childAt.getTop();
+        int M = gl.M(7.0f);
+        if (top < gl.M(7.0f) || v89Var == null || v89Var.b() != 0) {
+            top = M;
+        }
+        fuVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override // k12
+    public int getFirstOffset() {
+        return gl.M(56.0f) + getListTopPadding();
+    }
+
+    @Override // k12
+    public int getListTopPadding() {
+        return this.n.getPaddingTop();
+    }
+
+    @Override // k12
+    public final int j() {
+        return 1;
+    }
+
+    public void setDelegate(yt2 yt2Var) {
+        this.y = yt2Var;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.b.b.invalidate();
+        invalidate();
     }
 }

@@ -4,14 +4,14 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class pdd extends c4 {
-    public static final Parcelable.Creator<pdd> CREATOR = new vcd((byte) 11);
-    public final long a;
+    public static final Parcelable.Creator<pdd> CREATOR = new jcd((byte) 14);
+    public final boolean a;
 
-    public pdd(long j) {
-        this.a = j;
+    public pdd(boolean z) {
+        this.a = z;
     }
 
     public final boolean equals(Object obj) {
@@ -19,14 +19,14 @@ public final class pdd extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        m1f.s(parcel, r);
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

@@ -1,25 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum qh7 implements az8 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class qh7 extends eba {
+    public final ArrayList a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    qh7(int i) {
-        this.a = i;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qh7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
+        }
+        this.a = arrayList;
     }
 
-    @Override // az8
-    public final int a() {
-        return this.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qh7(ArrayList arrayList, String str, qh7 qh7Var) {
+        super(str, qh7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

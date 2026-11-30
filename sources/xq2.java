@@ -1,299 +1,56 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class xq2 extends Drawable {
-    public final /* synthetic */ byte a;
-    public Object b;
+public abstract class xq2 extends Activity implements k46, qy5 {
+    public final m46 a = new m46(this);
 
-    public xq2(View view) {
-        this.a = (byte) 0;
-        this.b = new Paint(1);
-        if (view != null) {
-            view.addOnAttachStateChangeListener(new xd(this, (byte) 6));
-            if (view.isAttachedToWindow()) {
-                view.post(new rd2(this, (byte) 10));
-            }
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (zjc.d(decorView, keyEvent)) {
+            return true;
         }
+        return ote.a(this, decorView, this, keyEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void applyTheme(Resources.Theme theme) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.applyTheme(theme);
-                    break;
-                }
-                break;
-            default:
-                super.applyTheme(theme);
-                break;
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (zjc.d(decorView, keyEvent)) {
+            return true;
         }
+        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void clearColorFilter() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.clearColorFilter();
-                    break;
-                } else {
-                    drawable.clearColorFilter();
-                    break;
-                }
-            default:
-                super.clearColorFilter();
-                break;
-        }
+    @Override // qy5
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getCurrent();
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = ae9.b;
+        yd9.b(this);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.jumpToCurrentState();
-                    break;
-                }
-                break;
-            default:
-                super.jumpToCurrentState();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public boolean onLevelChange(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.onLevelChange(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        ((Paint) this.b).setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setChangingConfigurations(i);
-                    break;
-                } else {
-                    drawable.setChangingConfigurations(i);
-                    break;
-                }
-            default:
-                super.setChangingConfigurations(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setColorFilter(i, mode);
-                    break;
-                } else {
-                    drawable.setColorFilter(i, mode);
-                    break;
-                }
-            default:
-                super.setColorFilter(i, mode);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setFilterBitmap(z);
-                    break;
-                }
-                break;
-            default:
-                super.setFilterBitmap(z);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspot(f, f2);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspot(f, f2);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspotBounds(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspotBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.setState(iArr);
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        ((Paint) this.b).setColorFilter(colorFilter);
-    }
-
-    public /* synthetic */ xq2() {
-        this.a = (byte) 1;
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        m46 m46Var = this.a;
+        m46Var.d("setCurrentState");
+        m46Var.f(b46.c);
+        super.onSaveInstanceState(bundle);
     }
 }

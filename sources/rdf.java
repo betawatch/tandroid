@@ -1,23 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rdf {
-    public final alf a;
-    public final pdf b;
-    public final vcf c;
-    public final xif d;
-    public final ljf e;
-    public final ijf f;
-    public final s0e g;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ rdf(q0c q0cVar) {
-        this.a = (alf) q0cVar.a;
-        this.b = (pdf) q0cVar.b;
-        this.c = (vcf) q0cVar.c;
-        this.d = (xif) q0cVar.d;
-        this.e = (ljf) q0cVar.e;
-        this.f = (ijf) q0cVar.f;
-        this.g = (s0e) q0cVar.h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rdf extends c4 {
+    public static final Parcelable.Creator<rdf> CREATOR = new q7f((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public rdf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        a1f.l(parcel, 3, this.c);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        a1f.s(parcel, r);
     }
 }

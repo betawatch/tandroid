@@ -1,31 +1,47 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class chd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class chd extends c4 {
+    public static final Parcelable.Creator<chd> CREATOR = new zgd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public chd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    public chd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof chd)) {
+            return false;
+        }
+        chd chdVar = (chd) obj;
+        return this.a == chdVar.a && this.b == chdVar.b && this.c == chdVar.c;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        a1f.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        a1f.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        a1f.s(parcel, r);
     }
 }

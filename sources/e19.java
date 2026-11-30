@@ -1,38 +1,127 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class e19 {
-    public static final e19 a;
-    public static final /* synthetic */ e19[] b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class e19 extends View {
+    public final int a;
+    public vl b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    static {
-        e19 e19Var = new e19("DEFAULT", 0);
-        a = e19Var;
-        e19 e19Var2 = new e19("UNMETERED_ONLY", 1);
-        e19 e19Var3 = new e19("UNMETERED_OR_DAILY", 2);
-        e19 e19Var4 = new e19("FAST_IF_RADIO_AWAKE", 3);
-        e19 e19Var5 = new e19("NEVER", 4);
-        e19 e19Var6 = new e19("UNRECOGNIZED", 5);
-        b = new e19[]{e19Var, e19Var2, e19Var3, e19Var4, e19Var5, e19Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, e19Var);
-        sparseArray.put(1, e19Var2);
-        sparseArray.put(2, e19Var3);
-        sparseArray.put(3, e19Var4);
-        sparseArray.put(4, e19Var5);
-        sparseArray.put(-1, e19Var6);
+    public e19(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
     }
 
-    public static e19 valueOf(String str) {
-        return (e19) Enum.valueOf(e19.class, str);
+    public String getKey() {
+        return this.f;
     }
 
-    public static e19[] values() {
-        return (e19[]) b.clone();
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        vl vlVar = this.b;
+        if (vlVar != null) {
+            vlVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        vl vlVar = this.b;
+        if (vlVar != null) {
+            vlVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ml mlVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = me4.A(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            vl vlVar = this.b;
+            if (vlVar == null || (mlVar = vlVar.k) == null || !mlVar.B()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            vl vlVar2 = this.b;
+            if (vlVar2 != null) {
+                float f5 = width / 2.0f;
+                vlVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                k19.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = vl.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
+        }
     }
 }

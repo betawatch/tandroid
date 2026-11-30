@@ -1,177 +1,91 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcelable;
-import android.util.Size;
-import android.util.SizeF;
-import android.util.SparseArray;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hw9 {
-    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
-    public final LinkedHashMap a;
-    public final LinkedHashMap b;
-    public final LinkedHashMap c;
-    public final LinkedHashMap d;
-    public final nw9 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class hw9 extends Drawable {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
+    public int g;
+    public final short h;
 
-    public hw9(HashMap hashMap) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        this.a = linkedHashMap;
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new nr2(this, (byte) 3);
-        linkedHashMap.putAll(hashMap);
+    public hw9(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = ep7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        ck9.p(textPaint, gl.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(1.0f));
+        this.e = i != 0 ? i != 2 ? sc6.M0(2131750800, null) : sc6.M0(2131744992, null) : sc6.M0(2131745582, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    public static final Bundle a(hw9 hw9Var) {
-        Map map;
-        LinkedHashMap linkedHashMap = hw9Var.a;
-        LinkedHashMap linkedHashMap2 = hw9Var.b;
-        linkedHashMap2.getClass();
-        int size = linkedHashMap2.size();
-        if (size == 0) {
-            map = d44.a;
-        } else if (size != 1) {
-            map = new LinkedHashMap(linkedHashMap2);
-        } else {
-            Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-            map = Collections.singletonMap(entry.getKey(), entry.getValue());
-            map.getClass();
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? sc6.M0(2131750800, null) : sc6.M0(2131744992, null) : sc6.M0(2131745582, null);
+        if (M0.equals(this.e)) {
+            return;
         }
-        Iterator it = map.entrySet().iterator();
-        while (true) {
-            int i = 0;
-            if (!it.hasNext()) {
-                Set<String> keySet = linkedHashMap.keySet();
-                ArrayList arrayList = new ArrayList(keySet.size());
-                ArrayList arrayList2 = new ArrayList(arrayList.size());
-                for (String str : keySet) {
-                    arrayList.add(str);
-                    arrayList2.add(linkedHashMap.get(str));
-                }
-                a08[] a08VarArr = {new a08("keys", arrayList), new a08("values", arrayList2)};
-                Bundle bundle = new Bundle(2);
-                while (i < 2) {
-                    a08 a08Var = a08VarArr[i];
-                    String str2 = (String) a08Var.a;
-                    Object obj = a08Var.b;
-                    if (obj == null) {
-                        bundle.putString(str2, null);
-                    } else if (obj instanceof Boolean) {
-                        bundle.putBoolean(str2, ((Boolean) obj).booleanValue());
-                    } else if (obj instanceof Byte) {
-                        bundle.putByte(str2, ((Number) obj).byteValue());
-                    } else if (obj instanceof Character) {
-                        bundle.putChar(str2, ((Character) obj).charValue());
-                    } else if (obj instanceof Double) {
-                        bundle.putDouble(str2, ((Number) obj).doubleValue());
-                    } else if (obj instanceof Float) {
-                        bundle.putFloat(str2, ((Number) obj).floatValue());
-                    } else if (obj instanceof Integer) {
-                        bundle.putInt(str2, ((Number) obj).intValue());
-                    } else if (obj instanceof Long) {
-                        bundle.putLong(str2, ((Number) obj).longValue());
-                    } else if (obj instanceof Short) {
-                        bundle.putShort(str2, ((Number) obj).shortValue());
-                    } else if (obj instanceof Bundle) {
-                        bundle.putBundle(str2, (Bundle) obj);
-                    } else if (obj instanceof CharSequence) {
-                        bundle.putCharSequence(str2, (CharSequence) obj);
-                    } else if (obj instanceof Parcelable) {
-                        bundle.putParcelable(str2, (Parcelable) obj);
-                    } else if (obj instanceof boolean[]) {
-                        bundle.putBooleanArray(str2, (boolean[]) obj);
-                    } else if (obj instanceof byte[]) {
-                        bundle.putByteArray(str2, (byte[]) obj);
-                    } else if (obj instanceof char[]) {
-                        bundle.putCharArray(str2, (char[]) obj);
-                    } else if (obj instanceof double[]) {
-                        bundle.putDoubleArray(str2, (double[]) obj);
-                    } else if (obj instanceof float[]) {
-                        bundle.putFloatArray(str2, (float[]) obj);
-                    } else if (obj instanceof int[]) {
-                        bundle.putIntArray(str2, (int[]) obj);
-                    } else if (obj instanceof long[]) {
-                        bundle.putLongArray(str2, (long[]) obj);
-                    } else if (obj instanceof short[]) {
-                        bundle.putShortArray(str2, (short[]) obj);
-                    } else if (obj instanceof Object[]) {
-                        Class<?> componentType = obj.getClass().getComponentType();
-                        componentType.getClass();
-                        if (Parcelable.class.isAssignableFrom(componentType)) {
-                            bundle.putParcelableArray(str2, (Parcelable[]) obj);
-                        } else if (String.class.isAssignableFrom(componentType)) {
-                            bundle.putStringArray(str2, (String[]) obj);
-                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
-                            bundle.putCharSequenceArray(str2, (CharSequence[]) obj);
-                        } else {
-                            if (!Serializable.class.isAssignableFrom(componentType)) {
-                                throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str2 + '\"');
-                            }
-                            bundle.putSerializable(str2, (Serializable) obj);
-                        }
-                    } else if (obj instanceof Serializable) {
-                        bundle.putSerializable(str2, (Serializable) obj);
-                    } else if (obj instanceof IBinder) {
-                        bundle.putBinder(str2, (IBinder) obj);
-                    } else if (obj instanceof Size) {
-                        bundle.putSize(str2, (Size) obj);
-                    } else {
-                        if (!(obj instanceof SizeF)) {
-                            throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str2 + '\"');
-                        }
-                        bundle.putSizeF(str2, (SizeF) obj);
-                    }
-                    i++;
-                }
-                return bundle;
-            }
-            Map.Entry entry2 = (Map.Entry) it.next();
-            String str3 = (String) entry2.getKey();
-            Bundle c = ((nw9) entry2.getValue()).c();
-            str3.getClass();
-            if (c != null) {
-                while (i < 29) {
-                    Class cls = f[i];
-                    cls.getClass();
-                    if (!cls.isInstance(c)) {
-                        i++;
-                    }
-                }
-                throw new IllegalArgumentException("Can't put value with type " + c.getClass() + " into saved state");
-            }
-            Object obj2 = hw9Var.c.get(str3);
-            vl7 vl7Var = obj2 instanceof vl7 ? (vl7) obj2 : null;
-            if (vl7Var != null) {
-                vl7Var.i(c);
-            } else {
-                linkedHashMap.put(str3, c);
-            }
-            e3b e3bVar = (e3b) hw9Var.d.get(str3);
-            if (e3bVar != null) {
-                e3bVar.b(c);
-            }
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
+    }
+
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + gl.M(5.0f), rectF.top + gl.M(12.0f), this.c);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(16.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(10.0f) + this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
         }
     }
 
-    public hw9() {
-        this.a = new LinkedHashMap();
-        this.b = new LinkedHashMap();
-        this.c = new LinkedHashMap();
-        this.d = new LinkedHashMap();
-        this.e = new nr2(this, (byte) 3);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,19 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rne implements et7 {
-    public static final rne a = new rne();
-
-    static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public abstract class rne extends cme implements m3f, RandomAccess {
 }

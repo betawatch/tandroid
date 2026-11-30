@@ -1,71 +1,254 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
 import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class x5b extends View {
-    public final Paint a;
-    private final Path b;
+public final class x5b {
+    public boolean b;
+    public int c;
+    public Bitmap d;
+    public Bitmap e;
+    public Bitmap f;
+    public Bitmap g;
+    public float j;
+    public float k;
+    public int n;
+    public float[] o;
+    public final Paint r;
+    public final Paint s;
+    public final /* synthetic */ a6b t;
+    public final lm a = new lm(0.0f, (View) null, 0, 320, t43.h);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    private final Path l = new Path();
+    private final Path m = new Path();
+    public final Paint p = new Paint(1);
+    public final Paint q = new Paint(1);
 
-    public x5b(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    public x5b(a6b a6bVar) {
+        this.t = a6bVar;
+        new Paint(1);
+        this.r = new Paint(1);
+        this.s = new Paint(1);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float L = hm.L(10.0f);
-        float f = L * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = hm.P;
-        float f2 = L + measuredWidth;
-        rectF.set(L, L, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int L2 = hm.L(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = L2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
-            }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+    public final void b(Canvas canvas, float f, float f2, View view) {
+        int width;
+        int height;
+        float f3;
+        this.a.a = view;
+        if (this.t.J == null || f2 <= 0.0f) {
+            return;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        float S1 = gl.S1(1.0f, 1.05f, this.a.d(this.b)) * gl.S1(1.0f, 1.065f, f2);
+        int i = (this.c / 90) % 2;
+        Bitmap bitmap = this.t.J;
+        if (i != 0) {
+            width = bitmap.getHeight();
+            height = this.t.J.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = this.t.J.getHeight();
+        }
+        canvas.save();
+        float f4 = width;
+        float centerX = this.i.centerX() / f4;
+        float f5 = this.j;
+        float f6 = (centerX * f5) - (f5 / 2.0f);
+        float f7 = height;
+        float centerY = this.i.centerY() / f7;
+        float f8 = this.k;
+        canvas.scale(S1, S1, f6, (centerY * f8) - (f8 / 2.0f));
+        float f9 = 0.6f;
+        if (this.o != null) {
+            float f10 = this.n;
+            int i2 = (int) (f * f10);
+            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
+            if (this.n > 0) {
+                while (i2 <= min) {
+                    float f11 = 1.0f - ((min - i2) / this.n);
+                    if (f11 > 0.0f) {
+                        this.s.setAlpha((int) (f11 * 10.2f * f2));
+                        f3 = f9;
+                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
+                    } else {
+                        f3 = f9;
+                    }
+                    i2++;
+                    f9 = f3;
+                }
+            }
+        }
+        float f12 = f9;
+        if (e() != null) {
+            canvas.save();
+            canvas.rotate(this.c);
+            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
+            canvas.drawBitmap(e(), (-this.t.J.getWidth()) / 2.0f, (-this.t.J.getHeight()) / 2.0f, (Paint) null);
+            canvas.restore();
+        }
+        if (this.o != null) {
+            float f13 = this.n;
+            int i3 = (int) (f * f13);
+            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
+            if (this.n > 0) {
+                for (int i4 = i3; i4 <= min2; i4++) {
+                    float f14 = (i4 - i3) / (min2 - i3);
+                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
+                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
+                }
+            }
+        } else {
+            this.t.n.setPath(this.l, false);
+            this.m.reset();
+            float length = this.t.n.getLength();
+            if (length == 0.0f) {
+                return;
+            }
+            this.t.h.setAlpha((int) (255.0f * f2));
+            this.t.f.setAlpha((int) (f2 * 64.0f));
+            canvas.drawPath(this.m, this.t.f);
+            float f15 = f + 0.2f;
+            this.t.n.getSegment(length * f, length * f15, this.m, true);
+            canvas.drawPath(this.m, this.t.h);
+            canvas.drawPath(this.m, this.t.h);
+            if (f15 > 1.0f) {
+                this.m.reset();
+                this.t.n.setPath(this.l, false);
+                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
+                canvas.drawPath(this.m, this.t.h);
+                canvas.drawPath(this.m, this.t.h);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final void c(float f, float f2, Canvas canvas, boolean z) {
+        if (this.t.l0 == null) {
+            return;
+        }
+        canvas.save();
+        canvas.clipPath(this.t.l0);
+        if (this.t.J != null) {
+            Paint paint = z ? this.q : this.p;
+            paint.setAlpha((int) (f2 * 255.0f));
+            paint.setStrokeWidth(gl.M(f));
+            canvas.drawPath(this.l, paint);
+            if (this.t.l0 != null && z) {
+                canvas.clipPath(this.l);
+                paint.setStrokeWidth(gl.M(f * 2.0f));
+                canvas.drawPath(this.t.l0, paint);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final Bitmap d() {
+        Bitmap bitmap = this.g;
+        return bitmap != null ? bitmap : this.f;
+    }
+
+    public final Bitmap e() {
+        Bitmap bitmap = this.e;
+        return bitmap != null ? bitmap : this.d;
+    }
+
+    public final void f() {
+        PathMeasure pathMeasure = new PathMeasure();
+        pathMeasure.setPath(this.l, true);
+        float length = pathMeasure.getLength();
+        int ceil = (int) Math.ceil(length / gl.M(2.0f));
+        this.n = ceil;
+        this.o = new float[ceil << 1];
+        float[] fArr = new float[2];
+        int i = 0;
+        while (true) {
+            int i2 = this.n;
+            if (i >= i2) {
+                Paint.Style style = Paint.Style.FILL;
+                Paint paint = this.p;
+                paint.setStyle(style);
+                paint.setColor(-1);
+                Paint.Join join = Paint.Join.ROUND;
+                paint.setStrokeJoin(join);
+                Paint.Cap cap = Paint.Cap.ROUND;
+                paint.setStrokeCap(cap);
+                paint.setPathEffect(new CornerPathEffect(gl.M(10.0f)));
+                Paint.Style style2 = Paint.Style.STROKE;
+                Paint paint2 = this.q;
+                paint2.setStyle(style2);
+                paint2.setColor(-1);
+                paint2.setStrokeJoin(join);
+                paint2.setStrokeCap(cap);
+                paint2.setPathEffect(new CornerPathEffect(gl.M(10.0f)));
+                Paint paint3 = this.r;
+                paint3.setStyle(style2);
+                paint3.setStrokeWidth(gl.M(4.0f));
+                paint3.setColor(-1);
+                paint3.setStrokeCap(cap);
+                float M = gl.M(0.33f);
+                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+                paint3.setMaskFilter(new BlurMaskFilter(M, blur));
+                Paint paint4 = this.s;
+                paint4.setStyle(style2);
+                paint4.setColor(pqb.p1(0.04f, -1));
+                paint4.setStrokeCap(cap);
+                paint4.setStrokeWidth(gl.M(20.0f));
+                paint4.setColor(pqb.p1(0.04f, -1));
+                paint4.setMaskFilter(new BlurMaskFilter(gl.M(60.0f), blur));
+                return;
+            }
+            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
+            float[] fArr2 = this.o;
+            int i3 = i << 1;
+            fArr2[i3] = fArr[0];
+            fArr2[i3 + 1] = fArr[1];
+            i++;
+        }
+    }
+
+    public final Bitmap g() {
+        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-16777216);
+        Paint paint = new Paint(3);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
+        return createBitmap;
+    }
+
+    public final void h() {
+        this.l.reset();
+        Bitmap bitmap = this.e;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.e = null;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 != null) {
+            bitmap2.recycle();
+            this.d = null;
+        }
+        Bitmap bitmap3 = this.g;
+        if (bitmap3 != null) {
+            bitmap3.recycle();
+            this.g = null;
+        }
+        Bitmap bitmap4 = this.f;
+        if (bitmap4 != null) {
+            bitmap4.recycle();
+            this.f = null;
+        }
     }
 }

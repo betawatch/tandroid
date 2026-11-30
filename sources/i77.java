@@ -1,37 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i77 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j77 b;
+    public final /* synthetic */ x77 b;
 
-    public /* synthetic */ i77(j77 j77Var, byte b) {
+    public /* synthetic */ i77(x77 x77Var, byte b) {
         this.a = b;
-        this.b = j77Var;
+        this.b = x77Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        j77 j77Var = this.b;
+        byte b2 = 0;
+        x77 x77Var = this.b;
         switch (b) {
             case 0:
-                if (j77Var.W != -1) {
-                    op7.f(j77Var.Y.d0.x).j(j77Var.W);
-                    j77Var.W = -1;
-                    break;
-                }
+                x77Var.l();
                 break;
             case 1:
-                j77Var.Y.i();
+                x77Var.getClass();
+                yra.f(false);
+                yra yraVar = x77Var.i0;
+                if (yraVar != null) {
+                    yraVar.b(x77Var.F);
+                }
+                gl.d3(new i77(x77Var, b2));
+                break;
+            case 2:
+                yra.f(false);
+                yra yraVar2 = x77Var.i0;
+                if (yraVar2 != null) {
+                    yraVar2.b(x77Var.F);
+                }
+                gl.d3(new i77(x77Var, (byte) 3));
                 break;
             default:
-                if (j77Var.W != -1) {
-                    op7.f(j77Var.Y.d0.x).j(j77Var.W);
-                    j77Var.W = -1;
-                    break;
-                }
+                x77Var.k();
                 break;
         }
     }

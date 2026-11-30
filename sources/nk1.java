@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class nk1 extends ok1 {
-    public final Throwable a;
+public abstract class nk1 {
+    public static final Charset a;
 
-    public nk1(Throwable th) {
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof nk1) {
-            return pt5.a(this.a, ((nk1) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // ok1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    static {
+        Charset charset = StandardCharsets.US_ASCII;
+        Charset charset2 = StandardCharsets.ISO_8859_1;
+        a = StandardCharsets.UTF_8;
+        Charset charset3 = StandardCharsets.UTF_16BE;
+        Charset charset4 = StandardCharsets.UTF_16LE;
+        Charset charset5 = StandardCharsets.UTF_16;
     }
 }

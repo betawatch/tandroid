@@ -1,53 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class kd3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
+import android.os.Build;
 
-    public kd3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kd3 implements rl8 {
+    public final /* synthetic */ ud3 a;
+    public final /* synthetic */ pd3 b;
+
+    public /* synthetic */ kd3(ud3 ud3Var, pd3 pd3Var) {
+        this.a = ud3Var;
+        this.b = pd3Var;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
+    
+        if (r7.b != false) goto L37;
+     */
+    @Override // rl8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean apply(Object obj) {
+        Boolean bool;
+        zqa zqaVar;
+        ip4 ip4Var = (ip4) obj;
+        ud3 ud3Var = this.a;
+        ud3Var.getClass();
+        if (this.b.A0 && ((bool = ud3Var.k) == null || !bool.booleanValue())) {
+            int i = ip4Var.N;
+            if (i != -1 && i > 2) {
+                String str = ip4Var.t;
+                if (str != null) {
+                    switch (str) {
+                        case "audio/eac3-joc":
+                        case "audio/ac3":
+                        case "audio/ac4":
+                        case "audio/eac3":
+                            if (Build.VERSION.SDK_INT >= 32) {
+                                zqa zqaVar2 = ud3Var.i;
+                                if (zqaVar2 != null) {
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                            if (Build.VERSION.SDK_INT >= 32 || (zqaVar = ud3Var.i) == null || !zqaVar.b || !zqaVar.c() || !ud3Var.i.d() || !ud3Var.i.a(ud3Var.j, ip4Var)) {
+                                return false;
+                            }
+                            break;
+                    }
                 }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
+                if (Build.VERSION.SDK_INT >= 32) {
                 }
+                return false;
             }
-        } else {
-            j = -9223372036854775807L;
         }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+        return true;
     }
 }

@@ -1,47 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class db6 extends LinearLayout {
-    public s2b a;
-    Path b;
-    public final /* synthetic */ hb6 c;
+public final class db6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final ib5 d = new ib5(this, 29);
+    public final /* synthetic */ eb6 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db6(hb6 hb6Var, Context context) {
-        super(context);
-        this.c = hb6Var;
-        this.b = new Path();
+    public db6(eb6 eb6Var) {
+        this.e = eb6Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = hm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, hm.L(13.0f), hm.L(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            s2b s2bVar = this.a;
-            if (s2bVar == null) {
-                s2bVar = new s2b(1, op7.Y3);
-                this.a = s2bVar;
-            }
-            s2bVar.f(0, 0, getWidth(), getHeight());
-            s2b s2bVar2 = this.a;
-            s2bVar2.h = 30.0f;
-            s2bVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            gl.d3(this.d);
         }
-        super.dispatchDraw(canvas);
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
+        }
     }
 }

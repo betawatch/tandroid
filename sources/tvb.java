@@ -1,214 +1,238 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class tvb extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final wqb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class tvb extends ef0 {
+    public final /* synthetic */ byte i;
 
-    public tvb(Context context, wqb wqbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = wqbVar;
-        textPaint.setTypeface(hm.n1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(hm.L(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    public /* synthetic */ tvb(byte b) {
+        this.i = b;
     }
 
-    public static tvb a(int i) {
-        tvb tvbVar = new tvb(a.b, null);
-        tvbVar.b(i);
-        tvbVar.l = true;
-        return tvbVar;
+    public static void m(int i, ByteBuffer byteBuffer) {
+        float f = (float) (i * 4.656612875245797E-10d);
+        byteBuffer.putInt(Float.isNaN(f) ? 0 : Float.floatToIntBits(f));
     }
 
-    public final void b(int i) {
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(R.drawable.msg_autodelete_badge2).mutate();
-            } else {
-                Drawable mutate = context.getDrawable(i == 0 ? R.drawable.msg_mini_autodelete : R.drawable.msg_mini_autodelete_empty).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i2 = this.f;
-            if (i2 >= 1 && i2 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745384, null));
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0180 A[ADDED_TO_REGION, LOOP:9: B:62:0x0180->B:63:0x0182, LOOP_START, PHI: r2
+      0x0180: PHI (r2v24 int) = (r2v23 int), (r2v25 int) binds: [B:19:0x0056, B:63:0x0182] A[DONT_GENERATE, DONT_INLINE]] */
+    @Override // p20
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(ByteBuffer byteBuffer) {
+        ByteBuffer l;
+        int i;
+        switch (this.i) {
+            case 0:
+                int position = byteBuffer.position();
+                int limit = byteBuffer.limit();
+                int i2 = limit - position;
+                int i3 = this.b.c;
+                if (i3 == 2) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(byteBuffer.getShort(position) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 3) {
+                    l = l(i2 << 2);
+                    while (position < limit) {
+                        m(((byteBuffer.get(position) & 255) - 128) << 24, l);
+                        position++;
+                    }
+                } else if (i3 == 21) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(vse.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 22) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(byteBuffer.getInt(position), l);
+                        position += 4;
+                    }
+                } else if (i3 == 268435456) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(Short.reverseBytes(byteBuffer.getShort(position)) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 1342177280) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(vse.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 1610612736) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(Integer.reverseBytes(byteBuffer.getInt(position)), l);
+                        position += 4;
+                    }
+                } else if (i3 == 1879048192) {
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) byteBuffer.getDouble(position));
+                        position += 8;
+                    }
+                } else if (i3 == 1895825408) {
+                    l = l(i2);
+                    while (position < limit) {
+                        l.putFloat(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position))));
+                        position += 4;
+                    }
+                } else if (i3 != 1912602624) {
+                    wtb.g();
+                    break;
+                } else {
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position))));
+                        position += 8;
+                    }
                 }
-            } else if (i2 >= 60 && i2 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745386, null));
+                byteBuffer.position(byteBuffer.limit());
+                l.flip();
+                break;
+            default:
+                int position2 = byteBuffer.position();
+                int limit2 = byteBuffer.limit();
+                int i4 = limit2 - position2;
+                int i5 = this.b.c;
+                if (i5 != 3) {
+                    if (i5 != 4) {
+                        if (i5 != 21) {
+                            if (i5 != 22) {
+                                if (i5 != 268435456) {
+                                    if (i5 != 1342177280) {
+                                        if (i5 != 1610612736) {
+                                            if (i5 != 1879048192) {
+                                                if (i5 != 1895825408) {
+                                                    if (i5 != 1912602624) {
+                                                        wtb.g();
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            i4 /= 4;
+                                        }
+                                    }
+                                }
+                                ByteBuffer l2 = l(i4);
+                                i = this.b.c;
+                                if (i == 3) {
+                                    while (position2 < limit2) {
+                                        l2.put((byte) 0);
+                                        l2.put((byte) ((byteBuffer.get(position2) & 255) - 128));
+                                        position2++;
+                                    }
+                                } else if (i == 4) {
+                                    while (position2 < limit2) {
+                                        short h = (short) (xec.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h & 255));
+                                        l2.put((byte) ((h >> 8) & ep7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 21) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 22) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        l2.put(byteBuffer.get(position2 + 3));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 268435456) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 2;
+                                    }
+                                } else if (i == 1342177280) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 1610612736) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 1879048192) {
+                                    while (position2 < limit2) {
+                                        short max = (short) (Math.max(-1.0d, Math.min(byteBuffer.getDouble(position2), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max & 255));
+                                        l2.put((byte) ((max >> 8) & ep7.d4));
+                                        position2 += 8;
+                                    }
+                                } else if (i == 1895825408) {
+                                    while (position2 < limit2) {
+                                        short h2 = (short) (xec.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h2 & 255));
+                                        l2.put((byte) ((h2 >> 8) & ep7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i != 1912602624) {
+                                    wtb.g();
+                                    break;
+                                } else {
+                                    while (position2 < limit2) {
+                                        short max2 = (short) (Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position2))), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max2 & 255));
+                                        l2.put((byte) ((max2 >> 8) & ep7.d4));
+                                        position2 += 8;
+                                    }
+                                }
+                                byteBuffer.position(byteBuffer.limit());
+                                l2.flip();
+                                break;
+                            }
+                        }
+                        i4 /= 3;
+                    }
+                    i4 /= 2;
+                    ByteBuffer l22 = l(i4);
+                    i = this.b.c;
+                    if (i == 3) {
+                    }
+                    byteBuffer.position(byteBuffer.limit());
+                    l22.flip();
                 }
-            } else if (i2 >= 3600 && i2 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745387, null));
+                i4 <<= 1;
+                ByteBuffer l222 = l(i4);
+                i = this.b.c;
+                if (i == 3) {
                 }
-            } else if (i2 >= 86400 && i2 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745388, null));
-                }
-            } else if (i2 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745383, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i2 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745385, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(nd6.M0(2131745382, null));
-                }
-            }
-            String str = valueOf;
-            float L = hm.L(11.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(L);
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > hm.L(13.0f)) {
-                textPaint.setTextSize(hm.L(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > hm.L(13.0f)) {
-                textPaint.setTextSize(hm.L(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                fd4.g(e, true);
-            }
-            invalidateSelf();
+                byteBuffer.position(byteBuffer.limit());
+                l222.flip();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int L = hm.L(23.0f);
-        int L2 = hm.L(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        TextPaint textPaint = this.a;
-        wqb wqbVar = this.j;
-        if (z) {
-            textPaint.setColor(-1);
-        } else if (this.l) {
-            textPaint.setColor(brb.v0(brb.F8, wqbVar));
-        } else {
-            if (!this.k) {
-                paint.setColor(brb.v0(brb.s8, wqbVar));
-            }
-            textPaint.setColor(brb.v0(brb.A8, wqbVar));
-        }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int v0 = brb.v0(brb.A8, wqbVar);
-                if (this.h != v0) {
-                    this.h = v0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+    @Override // ef0
+    public final l20 h(l20 l20Var) {
+        switch (this.i) {
+            case 0:
+                int i = l20Var.c;
+                if (xec.N(i)) {
+                    return i != 4 ? new l20(l20Var.a, l20Var.b, 4) : l20.e;
                 }
-            }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = hm.Q;
-                rect.set(getBounds().centerX() - hm.L(10.5f), getBounds().centerY() - hm.L(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - hm.L(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - hm.L(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
-            }
+                throw new o20(l20Var);
+            default:
+                int i2 = l20Var.c;
+                if (xec.N(i2)) {
+                    return i2 != 2 ? new l20(l20Var.a, l20Var.b, 2) : l20.e;
+                }
+                throw new o20(l20Var);
         }
-        if (this.f == 0 || this.c == null) {
-            return;
-        }
-        int i = hm.p != 3.0f ? 0 : -1;
-        canvas.save();
-        if (this.m) {
-            canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-            this.c.draw(canvas);
-        } else {
-            canvas.translate(((int) ((L / 2) - Math.ceil(this.d / 2.0f))) + i, (L2 - this.e) / 2.0f);
-            this.c.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hm.L(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hm.L(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 }

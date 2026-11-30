@@ -1,70 +1,137 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ep3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp3 b;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.concurrent.CountDownLatch;
 
-    public /* synthetic */ ep3(jp3 jp3Var, byte b) {
-        this.a = b;
-        this.b = jp3Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class ep3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
+
+    public ep3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
+        setName(str);
+        if (z) {
+            start();
+        }
     }
 
-    public final void a(final float f) {
-        byte b = this.a;
-        final jp3 jp3Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                jp3Var.e.post(new Runnable() { // from class: dp3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        float f2 = f;
-                        jp3 jp3Var2 = jp3Var;
-                        switch (b3) {
-                            case 0:
-                                if (!jp3Var2.h) {
-                                    jp3Var2.c.e(f2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (!jp3Var2.h) {
-                                    jp3Var2.c.e(f2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                jp3Var.e.post(new Runnable() { // from class: dp3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        float f2 = f;
-                        jp3 jp3Var2 = jp3Var;
-                        switch (b32) {
-                            case 0:
-                                if (!jp3Var2.h) {
-                                    jp3Var2.c.e(f2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (!jp3Var2.h) {
-                                    jp3Var2.c.e(f2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public void cancelRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
+        } catch (Exception e) {
+            yc4.g(e, false);
         }
+    }
+
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
+            }
+        } catch (Exception e) {
+            yc4.g(e, false);
+        }
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            yc4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            yc4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            yc4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public void run() {
+        Looper.prepare();
+        this.handler = new Handler(Looper.myLooper(), new ap3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
+        }
+        Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public ep3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

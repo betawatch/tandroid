@@ -1,46 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class zle {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.F()) {
-            ArrayList arrayList = new ArrayList();
-            HashMap hashMap = po3.a;
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            po3.b(linkedHashMap, context);
-            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.N((String) obj2) != null) {
-                    return true;
-                }
+    public static boolean a(double d) {
+        if (eme.b(d)) {
+            return d == 0.0d || 52 - Long.numberOfTrailingZeros(eme.a(d)) <= Math.getExponent(d);
+        }
+        return false;
+    }
+
+    public static boolean b(double d) {
+        if (d > 0.0d && eme.b(d)) {
+            long a = eme.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
             }
         }
         return false;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(double d) {
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        yye.e("x must be positive and finite", d > 0.0d && eme.b(d));
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) < -1022) {
+            return c(d * 4.503599627370496E15d) - 52;
+        }
+        switch (eq3.a[roundingMode.ordinal()]) {
+            case 1:
+                zve.b(b(d));
+                return !r2 ? exponent + 1 : exponent;
+            case 2:
+                if (!r2) {
+                }
+                break;
+            case 3:
+                r2 = !b(d);
+                if (!r2) {
+                }
+                break;
+            case 4:
+                r2 = exponent < 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 5:
+                r2 = exponent >= 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                    r2 = true;
+                }
+                if (!r2) {
+                }
+                break;
+            default:
+                kr5.f();
+                return 0;
+        }
     }
 }

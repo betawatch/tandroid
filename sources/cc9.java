@@ -1,38 +1,53 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cc9 extends kq5 {
-    public final /* synthetic */ dc9 c;
-
-    public cc9(dc9 dc9Var) {
-        this.c = dc9Var;
+public abstract class cc9 {
+    public void a() {
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dc9 dc9Var = this.c;
-        kze.j(i, dc9Var.h);
-        Object[] objArr = dc9Var.e;
-        int i2 = i << 1;
-        boolean z = dc9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public void c() {
     }
 
-    @Override // eq5
-    public final boolean m() {
-        return true;
+    public void d() {
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(iv6[] iv6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

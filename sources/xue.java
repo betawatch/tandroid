@@ -1,27 +1,98 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xue extends c4 {
-    public static final Parcelable.Creator<xue> CREATOR = new rpe((byte) 17);
-    public Bundle a;
-    public da4[] b;
-    public int c;
-    public eu2 d;
+public abstract class xue implements Cloneable {
+    public final bve a;
+    public bve b;
+    public boolean c = false;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.b(parcel, 1, this.a);
-        m1f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        m1f.k(parcel, 4, this.d, i);
-        m1f.s(parcel, r);
+    public xue(bve bveVar) {
+        this.a = bveVar;
+        this.b = (bve) bveVar.d(4);
+    }
+
+    public static void b(bve bveVar, bve bveVar2) {
+        t3f t3fVar = t3f.c;
+        t3fVar.getClass();
+        t3fVar.a(bveVar.getClass()).d(bveVar, bveVar2);
+    }
+
+    public final void a(bve bveVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        b(this.b, bveVar);
+    }
+
+    public final void c(byte[] bArr, int i, fse fseVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            t3f t3fVar = t3f.c;
+            bve bveVar = this.b;
+            t3fVar.getClass();
+            l4f a = t3fVar.a(bveVar.getClass());
+            bve bveVar2 = this.b;
+            iid iidVar = new iid();
+            fseVar.getClass();
+            a.c(bveVar2, bArr, 0, i, iidVar);
+        } catch (IndexOutOfBoundsException unused) {
+            throw twe.a();
+        } catch (twe e) {
+            throw e;
+        } catch (IOException e2) {
+            wtb.j("Reading from byte array should not throw IOException.", e2);
+        }
+    }
+
+    public final /* synthetic */ Object clone() {
+        xue xueVar = (xue) this.a.d(5);
+        xueVar.a(e());
+        return xueVar;
+    }
+
+    public final void d() {
+        bve bveVar = (bve) this.b.d(4);
+        b(bveVar, this.b);
+        this.b = bveVar;
+    }
+
+    public final bve e() {
+        boolean z = this.c;
+        bve bveVar = this.b;
+        if (z) {
+            return bveVar;
+        }
+        t3f t3fVar = t3f.c;
+        t3fVar.getClass();
+        t3fVar.a(bveVar.getClass()).b(bveVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final bve f() {
+        bve e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                t3f t3fVar = t3f.c;
+                t3fVar.getClass();
+                z = t3fVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new iq2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

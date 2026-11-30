@@ -1,50 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qh implements fe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+public final class qh extends de0 {
+    final Path H;
 
-    public /* synthetic */ qh(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public qh(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    break;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 1:
-                m11.u(context, f21.g);
-                break;
-            case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
-        }
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(gl.M(54.0f), gl.M(53.0f), gl.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

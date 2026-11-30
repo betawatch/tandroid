@@ -1,195 +1,111 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Editable;
+import java.io.File;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class g52 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1 = 2;
-    public final lm O1;
-    public int P1;
-    public final io Q1;
-    public final /* synthetic */ Object R1;
+public final /* synthetic */ class g52 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g52(jxc jxcVar, Activity activity) {
-        super(activity);
-        this.R1 = jxcVar;
-        this.P1 = 960;
-        this.O1 = new lm(this);
-        io ioVar = new io(false, true, true);
-        this.Q1 = ioVar;
-        ioVar.n(0.2f, 160L, r53.h);
-        ioVar.w(hm.L(15.33f));
-        ioVar.b = 5;
-        ioVar.setCallback(this);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ g52(rn5 rn5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = rn5Var;
+        this.e = file;
+        this.f = str;
+        this.b = i;
+        this.h = obj;
+        this.c = i2;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.N1;
-        Object obj = this.R1;
-        lm lmVar = this.O1;
-        io ioVar = this.Q1;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b;
+        dd4 F;
+        byte b2 = this.a;
+        Object obj = this.h;
+        Serializable serializable = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b2) {
             case 0:
-                super.dispatchDraw(canvas);
-                ioVar.u(lmVar.a(brb.v0(this.P1 <= 0 ? brb.p7 : brb.P5, ((i52) obj).a), false));
-                int L = hm.L(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                ioVar.setBounds(L - hm.L(48.0f), height - Math.min(hm.L(44.0f), getHeight()), L, height);
-                ioVar.draw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                ioVar.u(lmVar.a(brb.v0(this.P1 < 0 ? brb.p7 : brb.P5, ((se6) obj).getResourceProvider()), false));
-                ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                ioVar.draw(canvas);
-                break;
-            case 2:
-                super.dispatchDraw(canvas);
-                ioVar.u(lmVar.a(brb.v0(this.P1 < 0 ? brb.p7 : brb.P5, (wqb) obj), false));
-                ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                ioVar.draw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                ioVar.u(lmVar.a(brb.v0(this.P1 <= 0 ? brb.p7 : brb.P5, ((jxc) obj).getResourceProvider()), false));
-                int L2 = hm.L(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                ioVar.setBounds(L2 - hm.L(48.0f), height2 - Math.min(hm.L(44.0f), getHeight()), L2, height2);
-                ioVar.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(36.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.N1;
-        io ioVar = this.Q1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (ioVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    ioVar.a();
-                    int i4 = this.P1;
-                    ioVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-                    invalidate();
-                    break;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj3;
+                e eVar = (e) obj2;
+                ArrayList arrayList = (ArrayList) serializable;
+                cv1 cv1Var = (cv1) obj;
+                boolean z = ChatAttachAlertPhotoLayout.t1;
+                s12 s12Var = chatAttachAlertPhotoLayout.b;
+                if (!s12Var.z1 || s12Var.A1) {
+                    b = this.c;
+                } else {
+                    PhotoViewer.q0().T1(null, eVar, null);
+                    PhotoViewer q0 = PhotoViewer.q0();
+                    q0.h = 0;
+                    q0.n = false;
+                    b = 3;
                 }
-                break;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (ioVar != null) {
-                    this.P1 = 96 - charSequence.length();
-                    ioVar.a();
-                    ioVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
-                    break;
+                if (s12Var.B1) {
+                    b = 13;
                 }
-                break;
-            case 2:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (ioVar != null) {
-                    this.P1 = 32 - charSequence.length();
-                    ioVar.a();
-                    ioVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                PhotoViewer.q0().o1(arrayList, this.b, b, false, chatAttachAlertPhotoLayout.i1, s12Var.B1 ? null : cv1Var);
+                PhotoViewer.q0().G1(s12Var.K1);
+                if (s12Var.z1 && !s12Var.A1) {
+                    PhotoViewer.q0().P = false;
+                } else if (s12Var.N2 != 0) {
+                    PhotoViewer.q0().P = true;
+                    PhotoViewer.q0().Q = s12Var.O2 != null;
+                }
+                if (s12Var.A1) {
+                    PhotoViewer.q0().U(null, null, false, s12Var.D1);
+                }
+                if (ChatAttachAlertPhotoLayout.T()) {
+                    PhotoViewer q02 = PhotoViewer.q0();
+                    Editable text = s12Var.V0().getText();
+                    q02.u7 = true;
+                    q02.v7 = text;
+                    q02.J1(null, text, false, false);
+                    q02.E2(null);
                     break;
                 }
                 break;
             default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (ioVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    ioVar.a();
-                    int i5 = this.P1;
-                    ioVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
-                    invalidate();
-                    break;
+                rn5 rn5Var = (rn5) obj3;
+                File file = (File) obj2;
+                String str = (String) serializable;
+                rn5Var.getClass();
+                int i = this.b;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = tc4.F(obj)) != null)) {
+                    y57 y57Var = obj instanceof y57 ? (y57) obj : null;
+                    long j = F.a;
+                    if (c1f.d(j >= 0 ? 1 : fd2.V(ce7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, y57Var, i)) {
+                        gl.e(file.toString());
+                    }
                 }
+                ep7.f(i).k(ep7.Y1, str, file);
+                ho5 ho5Var = rn5Var.b;
+                ho5Var.s.c(new jv2((byte) 1, this.c, file, ho5Var, str));
                 break;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.N1) {
-            case 0:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            case 1:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            case 2:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-            default:
-                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g52(Activity activity, wqb wqbVar) {
-        super(activity);
-        this.R1 = wqbVar;
-        this.O1 = new lm(this);
-        io ioVar = new io(false, true, true);
-        this.Q1 = ioVar;
-        ioVar.n(0.2f, 160L, r53.h);
-        ioVar.w(hm.L(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g52(i52 i52Var, Context context) {
-        super(context);
-        this.R1 = i52Var;
-        this.P1 = 960;
-        this.O1 = new lm(this);
-        io ioVar = new io(false, true, true);
-        this.Q1 = ioVar;
-        ioVar.n(0.2f, 160L, r53.h);
-        ioVar.w(hm.L(15.33f));
-        ioVar.b = 5;
-        ioVar.setCallback(this);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g52(se6 se6Var, Activity activity) {
-        super(activity);
-        this.R1 = se6Var;
-        this.O1 = new lm(this);
-        io ioVar = new io(false, true, true);
-        this.Q1 = ioVar;
-        ioVar.n(0.2f, 160L, r53.h);
-        ioVar.w(hm.L(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ g52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, ArrayList arrayList, int i2, cv1 cv1Var) {
+        this.d = chatAttachAlertPhotoLayout;
+        this.c = i;
+        this.e = eVar;
+        this.f = arrayList;
+        this.b = i2;
+        this.h = cv1Var;
     }
 }

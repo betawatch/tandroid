@@ -1,20 +1,47 @@
 // default package
 
-import android.app.Activity;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class bk1 extends dk1 {
+    public static final bk1 c = new bk1("CharMatcher.any()", (byte) 0);
+    public static final bk1 d = new bk1("CharMatcher.ascii()", (byte) 1);
+    public static final bk1 e = new bk1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final bk1 f = new bk1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final /* synthetic */ byte b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class bk1 extends y99 {
-    public final /* synthetic */ fk1 d0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bk1(fk1 fk1Var, Activity activity, wqb wqbVar, jk1 jk1Var) {
-        super(activity, wqbVar, jk1Var);
-        this.d0 = fk1Var;
+    public bk1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
-    @Override // xlc, android.view.View
-    public final boolean canScrollHorizontally(int i) {
-        return this.d0.x.Q0 && super.canScrollHorizontally(i);
+    @Override // hk1
+    public final boolean b(char c2) {
+        switch (this.b) {
+            case 0:
+                return true;
+            case 1:
+                return c2 <= 127;
+            case 2:
+                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
+            default:
+                return false;
+        }
+    }
+
+    @Override // dk1, hk1
+    public final hk1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

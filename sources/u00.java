@@ -1,236 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.graphics.RectF;
-import android.media.AudioDeviceInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Handler;
-import android.provider.Settings;
 import android.view.View;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class u00 implements m47 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public Object n;
-    public Object r;
-    public Object s;
-    public Object w;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u00 implements m7, b99 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i20 b;
 
-    public u00(Context context, m0 m0Var, o00 o00Var, AudioDeviceInfo audioDeviceInfo) {
-        Context applicationContext = context.getApplicationContext();
-        this.b = applicationContext;
-        this.c = m0Var;
-        this.w = o00Var;
-        this.s = audioDeviceInfo;
-        Handler handler = new Handler(ifc.z(), null);
-        this.d = handler;
-        this.e = new s00(this);
-        this.f = new al(this, (byte) 2);
-        bc9 bc9Var = r00.e;
-        String str = Build.MANUFACTURER;
-        Uri uriFor = (str.equals("Amazon") || str.equals("Xiaomi")) ? Settings.Global.getUriFor("external_surround_sound_enabled") : null;
-        this.h = uriFor != null ? new t00(this, handler, applicationContext.getContentResolver(), uriFor) : null;
+    public /* synthetic */ u00(i20 i20Var, byte b) {
+        this.a = b;
+        this.b = i20Var;
     }
 
-    @Override // m47
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // m47
-    public final void b(ooa ooaVar, r7 r7Var) {
-        boolean z = ooaVar != null;
-        this.a = z;
-        ((rs1) this.b).setCenterMenuVisible(z);
-        ((xs1) this.c).d0(this.a);
-    }
-
-    @Override // m47
-    public final boolean c(r7 r7Var, RectF rectF) {
-        ((xs1) this.c).l0(rectF);
+    @Override // b99
+    public final boolean e(int i, View view) {
+        if (!(view instanceof j20)) {
+            return false;
+        }
+        i20 i20Var = this.b;
+        if (i20Var.J0()) {
+            return false;
+        }
+        j20 j20Var = (j20) view;
+        i20Var.S0(j20Var, j20Var.getMessageObject());
         return true;
     }
 
-    @Override // m47
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // m47
-    public final boolean e() {
-        return true;
-    }
-
-    public final void f(int i, String str, boolean z, Runnable runnable) {
-        int i2;
-        int i3;
-        a8 a8Var = new a8(0, (wqb) this.r, ((rs1) this.b).getContext(), false, false);
-        a8Var.setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
-        a8Var.setMinimumWidth(hm.L(232.0f));
-        a8Var.j(str, i, null);
-        if (z) {
-            i3 = brb.p7;
-            i2 = i3;
-        } else {
-            i2 = brb.E8;
-            i3 = brb.F8;
+    @Override // m7
+    public final void g(int i) {
+        byte b = this.a;
+        i20 i20Var = this.b;
+        switch (b) {
+            case 0:
+                if (i >= 0) {
+                    float[] fArr = i20.T2;
+                    if (i < 6) {
+                        MediaController.z().p0(true, fArr[i]);
+                        i20Var.W0(true);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (i == 1 || i == 2) {
+                    boolean z = kha.K0;
+                    if ((z && i == 1) || (kha.J0 && i == 2)) {
+                        MediaController.z().o0(0);
+                    } else {
+                        MediaController.z().o0(i);
+                    }
+                    i20Var.t1.f();
+                    if (z != kha.K0) {
+                        i20Var.r1.F0();
+                        i20Var.N0(false);
+                    }
+                } else if (i == 4) {
+                    if (kha.O0 == 1) {
+                        kha.D(0);
+                    } else {
+                        kha.D(1);
+                    }
+                } else if (kha.O0 == 2) {
+                    kha.D(0);
+                } else {
+                    kha.D(2);
+                }
+                i20Var.Y0();
+                break;
+            default:
+                i20Var.K0(i);
+                break;
         }
-        a8Var.c(i2, i3);
-        a8Var.h(0.12f, z ? brb.p7 : brb.E8);
-        a8Var.setOnClickListener(new tc1((Object) this, (Object) runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, dve.o(-1, 48));
-    }
-
-    @Override // m47
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // m47
-    public final int getButtonsGlassBackgroundColor() {
-        return ((kr1) this.n).Q1();
-    }
-
-    @Override // m47
-    public final bm0 getButtonsGlassColorProvider() {
-        return (kr1) this.n;
-    }
-
-    @Override // m47
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // m47
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // m47
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // m47
-    public final bm0 getMenuGlassColorProvider() {
-        return (bm0) this.h;
-    }
-
-    @Override // m47
-    public final View getMenuHostView() {
-        return ((xs1) this.c).a.U;
-    }
-
-    @Override // m47
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // m47
-    public final wqb getMenuResourcesProvider() {
-        return (wqb) this.r;
-    }
-
-    @Override // m47
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // m47
-    public final View getMenuView() {
-        return ((rs1) this.b).getContainer();
-    }
-
-    @Override // m47
-    public final ooa getOpenMenuOverlay() {
-        if (this.a) {
-            return (ooa) this.d;
-        }
-        return null;
-    }
-
-    @Override // m47
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // m47
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // m47
-    public final jm0 j(ooa ooaVar) {
-        jm0 c = ((lm0) this.e).c(ooaVar, null, false);
-        c.q((bm0) this.h);
-        um8.r(c, hm.L(22.0f), 6.0f);
-        return c;
-    }
-
-    public final List k() {
-        ira iraVar;
-        if (Build.VERSION.SDK_INT >= 32 && (iraVar = (ira) this.n) != null) {
-            return iraVar.b();
-        }
-        iq5 iq5Var = kq5.b;
-        return bc9.e;
-    }
-
-    public final void l(r00 r00Var) {
-        if (!this.a || r00Var.equals((r00) this.r)) {
-            return;
-        }
-        this.r = r00Var;
-        m50 m50Var = (m50) ((m0) this.c).b;
-        m50Var.f();
-        r00 r00Var2 = m50Var.g;
-        if (r00Var2 == null || r00Var.equals(r00Var2)) {
-            return;
-        }
-        m50Var.g = r00Var;
-        ca6 ca6Var = m50Var.e;
-        if (ca6Var != null) {
-            ca6Var.e(-1, new w00((byte) 6));
-        }
-    }
-
-    public final void m() {
-        List k = k();
-        Context context = (Context) this.b;
-        o00 o00Var = (o00) this.w;
-        AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) this.s;
-        bc9 bc9Var = r00.e;
-        l(r00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), o00Var, audioDeviceInfo, k));
-    }
-
-    @Override // m47
-    public final void setMenuGlassFrostedProgress(float f) {
-        i15 i15Var = (i15) this.f;
-        if (i15Var != null) {
-            i15Var.k(f);
-        }
-    }
-
-    public u00(rs1 rs1Var, xs1 xs1Var, ooa ooaVar, lm0 lm0Var, i15 i15Var, bm0 bm0Var, kr1 kr1Var, wqb wqbVar) {
-        this.b = rs1Var;
-        this.c = xs1Var;
-        this.d = ooaVar;
-        this.e = lm0Var;
-        this.f = i15Var;
-        this.h = bm0Var;
-        this.n = kr1Var;
-        this.r = wqbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(rs1Var.getContext(), wqbVar);
     }
 }

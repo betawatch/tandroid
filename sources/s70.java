@@ -1,15 +1,19 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class s70 implements us7 {
+    public static final s70 a = new s70();
+    public static final ob4 b = ob4.c("performance");
+    public static final ob4 c = ob4.c("crashlytics");
+    public static final ob4 d = ob4.c("sessionSamplingRate");
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class s70 extends v61 {
-    public final long e;
-
-    public s70(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        c73 c73Var = (c73) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, c73Var.a);
+        vs7Var.a(c, c73Var.b);
+        vs7Var.f(d, c73Var.c);
     }
 }

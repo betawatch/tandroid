@@ -1,55 +1,113 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class q9f {
-    public static String a(eld eldVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(eldVar.size());
-        for (int i = 0; i < eldVar.size(); i++) {
-            int j = eldVar.j(i);
-            if (j == 34) {
-                str = "\\\"";
-            } else if (j == 39) {
-                str = "\\'";
-            } else if (j != 92) {
-                switch (j) {
-                    case 7:
-                        str = "\\a";
-                        break;
-                    case 8:
-                        str = "\\b";
-                        break;
-                    case 9:
-                        str = "\\t";
-                        break;
-                    case 10:
-                        str = "\\n";
-                        break;
-                    case 11:
-                        str = "\\v";
-                        break;
-                    case 12:
-                        str = "\\f";
-                        break;
-                    case 13:
-                        str = "\\r";
-                        break;
-                    default:
-                        if (j < 32 || j > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((j >>> 6) & 3) + 48));
-                            sb.append((char) (((j >>> 3) & 7) + 48));
-                            j = (j & 7) + 48;
+    public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
+        if (obj != null) {
+            if (!(obj instanceof ybe)) {
+                String b = b(str);
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(b);
+                stringBuffer2.append(": ");
+                if (obj instanceof String) {
+                    String str2 = (String) obj;
+                    if (!str2.startsWith("http") && str2.length() > 200) {
+                        str2 = str2.substring(0, ep7.d3).concat("[...]");
+                    }
+                    int length = str2.length();
+                    StringBuilder sb = new StringBuilder(length);
+                    for (int i = 0; i < length; i++) {
+                        char charAt = str2.charAt(i);
+                        if (charAt < ' ' || charAt > '~' || charAt == '\"' || charAt == '\'') {
+                            sb.append(String.format("\\u%04x", Integer.valueOf(charAt)));
+                        } else {
+                            sb.append(charAt);
                         }
-                        sb.append((char) j);
-                        continue;
+                    }
+                    String sb2 = sb.toString();
+                    stringBuffer2.append("\"");
+                    stringBuffer2.append(sb2);
+                    stringBuffer2.append("\"");
+                } else if (obj instanceof byte[]) {
+                    stringBuffer2.append('\"');
+                    for (byte b2 : (byte[]) obj) {
+                        int i2 = b2 & 255;
+                        if (i2 == 92 || i2 == 34) {
+                            stringBuffer2.append('\\');
+                        } else if (i2 < 32 || i2 >= 127) {
+                            stringBuffer2.append(String.format("\\%03o", Integer.valueOf(i2)));
+                        }
+                        stringBuffer2.append((char) i2);
+                    }
+                    stringBuffer2.append('\"');
+                } else {
+                    stringBuffer2.append(obj);
                 }
-            } else {
-                str = "\\\\";
+                stringBuffer2.append("\n");
+                return;
             }
-            sb.append(str);
+            int length2 = stringBuffer.length();
+            if (str != null) {
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(b(str));
+                stringBuffer2.append(" <\n");
+                stringBuffer.append("  ");
+            }
+            Class<?> cls = obj.getClass();
+            for (Field field : cls.getFields()) {
+                int modifiers = field.getModifiers();
+                String name = field.getName();
+                if (!"cachedSize".equals(name) && (modifiers & 1) == 1 && (modifiers & 8) != 8 && !name.startsWith("_") && !name.endsWith("_")) {
+                    Class<?> type = field.getType();
+                    Object obj2 = field.get(obj);
+                    if (!type.isArray() || type.getComponentType() == Byte.TYPE) {
+                        a(name, obj2, stringBuffer, stringBuffer2);
+                    } else {
+                        int length3 = obj2 == null ? 0 : Array.getLength(obj2);
+                        for (int i3 = 0; i3 < length3; i3++) {
+                            a(name, Array.get(obj2, i3), stringBuffer, stringBuffer2);
+                        }
+                    }
+                }
+            }
+            for (Method method : cls.getMethods()) {
+                String name2 = method.getName();
+                if (name2.startsWith("set")) {
+                    String substring = name2.substring(3);
+                    try {
+                        if (((Boolean) cls.getMethod(substring.length() != 0 ? "has".concat(substring) : new String("has"), null).invoke(obj, null)).booleanValue()) {
+                            a(substring, cls.getMethod(substring.length() != 0 ? "get".concat(substring) : new String("get"), null).invoke(obj, null), stringBuffer, stringBuffer2);
+                        }
+                    } catch (NoSuchMethodException unused) {
+                    }
+                }
+            }
+            if (str != null) {
+                stringBuffer.setLength(length2);
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(">\n");
+            }
         }
-        return sb.toString();
+    }
+
+    public static String b(String str) {
+        StringBuffer stringBuffer = new StringBuffer();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (i != 0) {
+                if (Character.isUpperCase(charAt)) {
+                    stringBuffer.append('_');
+                }
+                stringBuffer.append(charAt);
+            }
+            charAt = Character.toLowerCase(charAt);
+            stringBuffer.append(charAt);
+        }
+        return stringBuffer.toString();
     }
 }

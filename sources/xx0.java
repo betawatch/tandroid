@@ -1,63 +1,108 @@
 // default package
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public enum xx0 {
-    e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{op7.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{op7.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{op7.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{op7.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{op7.d3, 0, op7.d3, 0, op7.d4, 0, op7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{op7.E2, 0, op7.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{op7.B3, 0, op7.E2}, new long[]{65, 60, 40}),
-    y(new long[]{1}, new int[]{65}, new long[]{30}),
-    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+public final class xx0 extends v74 {
+    public final RectF o;
+    public final Rect p;
+    public final /* synthetic */ zx0 q;
 
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
-
-    xx0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xx0(zx0 zx0Var, zx0 zx0Var2) {
+        super(zx0Var2);
+        this.q = zx0Var;
+        this.o = new RectF();
+        this.p = new Rect();
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT < 26) {
-            Vibrator vibrator = hm.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                hm.J = vibrator;
+    @Override // v74
+    public final int g(float f, float f2) {
+        wx0 c;
+        zx0 zx0Var = this.q;
+        if (!zx0Var.b) {
+            return -1;
+        }
+        ArrayList<yx0> tabs = zx0Var.getTabs();
+        if (tabs.isEmpty() || (c = zx0Var.c(tabs.get(0))) == null) {
+            return -1;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        zx0Var.d(rectF, c2);
+        Rect bounds = c.l.getBounds();
+        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
+            return rectF.contains(f, f2) ? 1 : -1;
+        }
+        return 2;
+    }
+
+    @Override // v74
+    public final void h(ArrayList arrayList) {
+        zx0 zx0Var = this.q;
+        if (zx0Var.b) {
+            ArrayList<yx0> tabs = zx0Var.getTabs();
+            if (tabs.isEmpty() || zx0Var.c(tabs.get(0)) == null) {
+                return;
             }
-            vibrator.vibrate(jArr, -1);
+            arrayList.add(1);
+            arrayList.add(2);
+        }
+    }
+
+    @Override // v74
+    public final boolean k(int i, int i2) {
+        if (i2 == 16) {
+            zx0 zx0Var = this.q;
+            ArrayList<yx0> tabs = zx0Var.getTabs();
+            if (!tabs.isEmpty()) {
+                yx0 yx0Var = tabs.get(0);
+                if (i == 1) {
+                    zx0Var.b();
+                    return true;
+                }
+                if (i == 2) {
+                    zx0Var.g(yx0Var, new bm0((byte) 2));
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // v74
+    public final void l(int i, v4 v4Var) {
+        zx0 zx0Var = this.q;
+        ArrayList<yx0> tabs = zx0Var.getTabs();
+        yx0 yx0Var = tabs.isEmpty() ? null : tabs.get(0);
+        wx0 c = yx0Var == null ? null : zx0Var.c(yx0Var);
+        v4Var.i("android.widget.Button");
+        v4Var.b(s4.e);
+        Rect rect = this.p;
+        if (c == null) {
+            rect.set(0, 0, 1, 1);
+            v4Var.h(rect);
+            v4Var.j("");
+            v4Var.p(false);
             return;
         }
-        Vibrator vibrator2 = hm.J;
-        if (vibrator2 == null) {
-            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-            hm.J = vibrator2;
+        float c2 = c.c();
+        RectF rectF = this.o;
+        zx0Var.d(rectF, c2);
+        String b = yx0Var.b() != null ? yx0Var.b() : "";
+        if (i != 2) {
+            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? sc6.M0(2131747536, null) : b00.k(new StringBuilder(sc6.M0(2131747536, null)), ", ", b));
+        } else {
+            Rect bounds = c.l.getBounds();
+            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? sc6.M0(2131751998, null) : b00.k(new StringBuilder(sc6.M0(2131751998, null)), ", ", b));
         }
-        Vibrator vibrator3 = vibrator2;
-        if (this.d == null) {
-            if (vibrator3 == null) {
-                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-                hm.J = vibrator3;
-            }
-            if (vibrator3.hasAmplitudeControl()) {
-                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
-            } else {
-                this.d = VibrationEffect.createWaveform(jArr, -1);
-            }
-        }
-        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

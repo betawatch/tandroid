@@ -1,24 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class o80 implements et7 {
-    public static final o80 a = new o80();
-    public static final vb4 b = vb4.c("rolloutId");
-    public static final vb4 c = vb4.c("parameterKey");
-    public static final vb4 d = vb4.c("parameterValue");
-    public static final vb4 e = vb4.c("variantId");
-    public static final vb4 f = vb4.c("templateVersion");
+public final class o80 extends sz2 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        sp9 sp9Var = (sp9) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((kb0) sp9Var).b);
-        kb0 kb0Var = (kb0) sp9Var;
-        ft7Var.a(c, kb0Var.c);
-        ft7Var.a(d, kb0Var.d);
-        ft7Var.a(e, kb0Var.e);
-        ft7Var.g(f, kb0Var.f);
+    public o80(String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof sz2) {
+            o80 o80Var = (o80) ((sz2) obj);
+            if (this.a.equals(o80Var.a) && this.b.equals(o80Var.b)) {
+                String str = o80Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = o80Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = o80Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = o80Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
+        String str2 = this.d;
+        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.e;
+        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        String str4 = this.f;
+        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return b00.k(sb, this.f, "}");
     }
 }

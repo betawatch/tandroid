@@ -1,25 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class e64 extends g64 {
-    public final xb1 c;
-    public final /* synthetic */ i64 d;
+public final class e64 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e64(i64 i64Var, long j, xb1 xb1Var) {
-        super(j);
-        this.d = i64Var;
-        this.c = xb1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public e64(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override // g64
-    public final String toString() {
-        return super.toString() + this.c;
+    /* JADX WARN: Multi-variable type inference failed */
+    public e64(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

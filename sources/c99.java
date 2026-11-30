@@ -1,31 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.View;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class c99 extends t99 {
-    public boolean E(u99 u99Var) {
-        return true;
-    }
+public interface c99 {
+    boolean d(float f, float f2, int i, View view);
 
-    public String F(int i) {
-        return null;
-    }
+    void f();
 
-    public void G(u99 u99Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(u99 u99Var) {
-        return u99Var.computeVerticalScrollOffset() / ((e() * u99Var.getChildAt(0).getMeasuredHeight()) - u99Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(u99 u99Var) {
-    }
+    void h(float f);
 }

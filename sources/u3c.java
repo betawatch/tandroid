@@ -1,63 +1,52 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u3c implements v94, pfc, qfc {
-    public final /* synthetic */ m4c a;
+public final class u3c extends Drawable {
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
 
-    public /* synthetic */ u3c(m4c m4cVar) {
-        this.a = m4cVar;
+    public u3c(Context context) {
+        this.a = b00.e(context, R.drawable.menu_topic_add);
     }
 
-    @Override // v94
-    public final void B(int i, float f, float f2, w94 w94Var) {
-        this.a.e();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawRoundRect(this.c, gl.M(10.0f), gl.M(10.0f), this.b);
+        this.a.draw(canvas);
     }
 
-    @Override // qfc
-    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
-        m4c m4cVar = this.a;
-        boolean z = false;
-        if (!m4cVar.K.k3 && !m4cVar.y.k3) {
-            Object obj = ebcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = m4cVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
-        }
-        return Boolean.valueOf(z);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    @Override // pfc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ebc ebcVar = (ebc) obj;
-        m4c m4cVar = this.a;
-        if (m4cVar.n) {
-            kfc kfcVar = m4cVar.j0;
-            if (kfcVar != null) {
-                kfcVar.a(Long.valueOf(ebcVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (ebcVar.C == -2) {
-            Runnable runnable = m4cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        kfc kfcVar2 = m4cVar.h0;
-        if (kfcVar2 != null) {
-            kfcVar2.a(Integer.valueOf(ebcVar.d), Boolean.FALSE);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - gl.M(12.0f);
+        int centerY = rect.centerY() - gl.M(12.0f);
+        this.a.setBounds(centerX, centerY, gl.M(24.0f) + centerX, gl.M(24.0f) + centerY);
     }
 
-    @Override // v94
-    public final void X(float f, int i) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

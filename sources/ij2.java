@@ -1,50 +1,24 @@
 // default package
 
-import android.animation.Animator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ij2 implements Animator.AnimatorListener {
-    public final /* synthetic */ jj2 a;
-    public final /* synthetic */ lj2 b;
+public final class ij2 extends c4 {
+    public static final Parcelable.Creator<ij2> CREATOR = new h31((byte) 9);
+    public final boolean a;
 
-    public ij2(lj2 lj2Var, jj2 jj2Var) {
-        this.b = lj2Var;
-        this.a = jj2Var;
+    public ij2(boolean z) {
+        this.a = z;
     }
 
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-        lj2 lj2Var = this.b;
-        jj2 jj2Var = this.a;
-        lj2Var.a(1.0f, jj2Var, true);
-        jj2Var.k = jj2Var.e;
-        jj2Var.l = jj2Var.f;
-        jj2Var.m = jj2Var.g;
-        jj2Var.a((jj2Var.j + 1) % jj2Var.i.length);
-        if (!lj2Var.f) {
-            lj2Var.e += 1.0f;
-            return;
-        }
-        lj2Var.f = false;
-        animator.cancel();
-        animator.setDuration(1332L);
-        animator.start();
-        if (jj2Var.n) {
-            jj2Var.n = false;
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

@@ -1,45 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c87 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r87 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ c87(r87 r87Var, byte b) {
-        this.a = b;
-        this.b = r87Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class c87 extends l82 {
+    public final /* synthetic */ g87 B0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c87(g87 g87Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = g87Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        r87 r87Var = this.b;
-        switch (b) {
-            case 0:
-                r87Var.l();
-                break;
-            case 1:
-                r87Var.getClass();
-                hsa.f(false);
-                hsa hsaVar = r87Var.i0;
-                if (hsaVar != null) {
-                    hsaVar.b(r87Var.F);
-                }
-                hm.c3(new c87(r87Var, b2));
-                break;
-            case 2:
-                hsa.f(false);
-                hsa hsaVar2 = r87Var.i0;
-                if (hsaVar2 != null) {
-                    hsaVar2.b(r87Var.F);
-                }
-                hm.c3(new c87(r87Var, (byte) 3));
-                break;
-            default:
-                r87Var.k();
-                break;
+    @Override // l82, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        g87 g87Var = this.B0;
+        g87Var.X.i0(g87Var.c0.getAvatarImageView().getX(), g87Var.c0.getAvatarImageView().getY(), g87Var.c0.getAvatarImageView().getWidth(), g87Var.c0.getAvatarImageView().getHeight());
+        if (g87Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, g87Var.X.r(), g87Var.X.s());
+            g87Var.X.h(canvas, null);
+            canvas.restore();
         }
+        if (g87Var.Y) {
+            int r = (int) (g87Var.X.r() - (pqb.T0.getIntrinsicWidth() / 2));
+            int s = (int) (g87Var.X.s() - (pqb.T0.getIntrinsicHeight() / 2));
+            Drawable drawable = pqb.T0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, pqb.T0.getIntrinsicHeight() + s);
+            pqb.T0.draw(canvas);
+        }
+    }
+
+    @Override // l82, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override // l82, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

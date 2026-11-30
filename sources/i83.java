@@ -1,96 +1,87 @@
 // default package
 
-import android.net.Uri;
-import android.util.Base64;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class i83 extends sg0 {
-    public v83 a;
-    public byte[] b;
-    public int c;
-    public int d;
+public final class i83 implements kn4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // p83
-    public final void close() {
-        if (this.b != null) {
-            this.b = null;
-            transferEnded();
-        }
-        this.a = null;
+    public /* synthetic */ i83(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // p83
-    public final Uri getUri() {
-        v83 v83Var = this.a;
-        if (v83Var != null) {
-            return v83Var.a;
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
+    @Override // kn4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(Object obj, ix2 ix2Var) {
+        h83 h83Var;
+        int i;
+        Object g;
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        ey2 ey2Var = ey2.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                if (ix2Var instanceof h83) {
+                    h83Var = (h83) ix2Var;
+                    int i2 = h83Var.b;
+                    if ((i2 & TLObject.FLAG_31) != 0) {
+                        h83Var.b = i2 - TLObject.FLAG_31;
+                        Object obj3 = h83Var.a;
+                        i = h83Var.b;
+                        if (i != 0) {
+                            k0f.b(obj3);
+                            kn4 kn4Var = (kn4) obj2;
+                            w2b w2bVar = (w2b) obj;
+                            if (w2bVar instanceof i79) {
+                                throw ((i79) w2bVar).b;
+                            }
+                            if (w2bVar instanceof t63) {
+                                Object obj4 = ((t63) w2bVar).b;
+                                h83Var.b = 1;
+                                return kn4Var.c(obj4, h83Var) == ey2Var ? ey2Var : xbcVar;
+                            }
+                            if (!(w2bVar instanceof pi4 ? true : w2bVar instanceof fbc)) {
+                                throw new iq2();
+                            }
+                            wtb.i("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                        } else {
+                            if (i == 1) {
+                                k0f.b(obj3);
+                                return xbcVar;
+                            }
+                            wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        }
+                        return null;
+                    }
+                }
+                h83Var = new h83(this, ix2Var);
+                Object obj32 = h83Var.a;
+                i = h83Var.b;
+                if (i != 0) {
+                }
+                return null;
+            case 1:
+                x83 x83Var = (x83) obj2;
+                return ((x83Var.h.r() instanceof pi4) || (g = x83Var.g(true, ix2Var)) != ey2Var) ? xbcVar : g;
+            default:
+                bca bcaVar = (bca) obj;
+                kma kmaVar = (kma) obj2;
+                bcaVar.getClass();
+                kmaVar.h = bcaVar;
+                if (kmaVar.j) {
+                    kmaVar.j = false;
+                    kmaVar.b();
+                }
+                Object e = kmaVar.e(bcaVar.a.a, hma.a, ix2Var);
+                return e == ey2Var ? e : xbcVar;
         }
-        return null;
-    }
-
-    @Override // p83
-    public final long open(v83 v83Var) {
-        byte[] decode;
-        transferInitializing(v83Var);
-        this.a = v83Var;
-        Uri uri = v83Var.a;
-        long j = v83Var.f;
-        Uri normalizeScheme = uri.normalizeScheme();
-        String scheme = normalizeScheme.getScheme();
-        kze.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
-        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = ifc.a;
-        String[] split = schemeSpecificPart.split(",", -1);
-        if (split.length != 2) {
-            throw new q08("Unexpected URI format: " + normalizeScheme, null, true, 0);
-        }
-        String str2 = split[1];
-        if (split[0].contains(";base64")) {
-            try {
-                decode = Base64.decode(str2, 0);
-                this.b = decode;
-            } catch (IllegalArgumentException e) {
-                throw new q08(b10.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
-            }
-        } else {
-            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
-            this.b = decode;
-        }
-        long j2 = v83Var.e;
-        if (j2 > decode.length) {
-            this.b = null;
-            throw new s83(2008);
-        }
-        int i = (int) j2;
-        this.c = i;
-        int length = decode.length - i;
-        this.d = length;
-        if (j != -1) {
-            this.d = (int) Math.min(length, j);
-        }
-        transferStarted(v83Var);
-        return j != -1 ? j : this.d;
-    }
-
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.d;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.b;
-        String str = ifc.a;
-        System.arraycopy(bArr2, this.c, bArr, i, min);
-        this.c += min;
-        this.d -= min;
-        bytesTransferred(min);
-        return min;
     }
 }

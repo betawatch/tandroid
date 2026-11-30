@@ -1,27 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class np9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qp9 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-    public /* synthetic */ np9(qp9 qp9Var, byte b) {
-        this.a = b;
-        this.b = qp9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class np9 extends r4b {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
+
+    public np9(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qp9 qp9Var = this.b;
-        switch (b) {
-            case 0:
-                qp9Var.g(false);
-                break;
-            default:
-                op7.f(qp9Var.c).k(op7.h5, new Object[0]);
-                break;
+    @Override // r4b
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
+    }
+
+    @Override // r4b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // r4b
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = pqb.c2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        canvas.drawCircle(gl.M(6.0f), gl.M(this.a ? 8.0f : 9.0f), gl.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.d;
+            int i = this.e;
+            float f2 = ((i * j) / 400.0f) + f;
+            this.d = f2;
+            if (i > 0 && f2 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f2 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override // r4b
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(10.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

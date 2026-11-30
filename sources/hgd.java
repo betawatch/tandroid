@@ -1,8 +1,29 @@
 // default package
 
-import android.os.IInterface;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface hgd extends IInterface {
+public final class hgd implements cr2, et3 {
+    @Override // et3
+    public final rc0 a(Context context, String str, dt3 dt3Var) {
+        rc0 rc0Var = new rc0();
+        int a = dt3Var.a(context, str, true);
+        rc0Var.b = a;
+        if (a != 0) {
+            rc0Var.c = 1;
+            return rc0Var;
+        }
+        int b = dt3Var.b(context, str);
+        rc0Var.a = b;
+        if (b != 0) {
+            rc0Var.c = -1;
+        }
+        return rc0Var;
+    }
+
+    @Override // cr2
+    public final Object b0(jm2 jm2Var) {
+        return new z54(jm2Var.d(th7.class));
+    }
 }

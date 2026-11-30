@@ -1,74 +1,42 @@
 // default package
 
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wi9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qj9 b;
-    public final /* synthetic */ ml0 c;
+public final /* synthetic */ class wi9 implements w42, z12 {
+    public final /* synthetic */ gj9 a;
+    public final /* synthetic */ s12 b;
 
-    public /* synthetic */ wi9(qj9 qj9Var, ml0 ml0Var, byte b) {
-        this.a = b;
-        this.b = qj9Var;
-        this.c = ml0Var;
+    public /* synthetic */ wi9(gj9 gj9Var, s12 s12Var) {
+        this.a = gj9Var;
+        this.b = s12Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ml0 ml0Var = this.c;
-        qj9 qj9Var = this.b;
-        switch (b) {
-            case 0:
-                View E1 = qj9Var.Q.E1(ml0Var);
-                boolean z = E1 instanceof yl9;
-                hl9 hl9Var = qj9Var.Q;
-                if (!z) {
-                    hl9Var.g3.O(false);
-                    break;
-                } else {
-                    ((yl9) E1).g(ml0Var, hl9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                hl9 hl9Var2 = qj9Var.Q;
-                ArrayList arrayList = hl9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                hl9Var2.Z4(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 2:
-                qj9Var.Q.a5(ml0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            case 3:
-                qj9Var.Q.a5(ml0Var, new TL_iv.pageBlockFooter());
-                break;
-            case 4:
-                qj9Var.Q.a5(ml0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 5:
-                hl9 hl9Var3 = qj9Var.Q;
-                ArrayList arrayList2 = hl9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                hl9Var3.Z4(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 6:
-                qj9Var.Q.b5(ml0Var, 0);
-                break;
-            case 7:
-                qj9Var.Q.b5(ml0Var, 1);
-                break;
-            case 8:
-                qj9Var.Q.b5(ml0Var, 2);
-                break;
-            default:
-                qj9Var.Q.b5(ml0Var, 3);
-                break;
+    @Override // w42
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        s12 s12Var = this.b;
+        if (messageMedia == null || messageMedia.geo == null) {
+            s12Var.a(true);
+            return;
         }
+        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        pageblockmap.w = 600;
+        pageblockmap.h = 400;
+        this.a.Q.Q1(pageblockmap);
+        s12Var.a(true);
+    }
+
+    @Override // z12
+    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.Z1((y57) arrayList.get(0));
+        }
+        this.b.a(true);
     }
 }

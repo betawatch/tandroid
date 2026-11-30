@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class zzju implements zzjt {
     public static final zzju zza = new zzju();
@@ -14,16 +14,16 @@ public final class zzju implements zzjt {
 
     private static final List zzc(Object obj) {
         boolean z = obj instanceof byte[];
-        c44 c44Var = c44.a;
+        g34 g34Var = g34.a;
         int i = 0;
         if (z) {
             byte[] bArr = (byte[]) obj;
             int length = bArr.length;
             if (length == 0) {
-                return c44Var;
+                return g34Var;
             }
             if (length == 1) {
-                return an2.a(Byte.valueOf(bArr[0]));
+                return cm2.a(Byte.valueOf(bArr[0]));
             }
             ArrayList arrayList = new ArrayList(bArr.length);
             int length2 = bArr.length;
@@ -37,10 +37,10 @@ public final class zzju implements zzjt {
             short[] sArr = (short[]) obj;
             int length3 = sArr.length;
             if (length3 == 0) {
-                return c44Var;
+                return g34Var;
             }
             if (length3 == 1) {
-                return an2.a(Short.valueOf(sArr[0]));
+                return cm2.a(Short.valueOf(sArr[0]));
             }
             ArrayList arrayList2 = new ArrayList(sArr.length);
             int length4 = sArr.length;
@@ -54,29 +54,29 @@ public final class zzju implements zzjt {
             int[] iArr = (int[]) obj;
             int length5 = iArr.length;
             if (length5 == 0) {
-                return c44Var;
+                return g34Var;
             }
             if (length5 == 1) {
-                return an2.a(Integer.valueOf(iArr[0]));
+                return cm2.a(Integer.valueOf(iArr[0]));
             }
             ArrayList arrayList3 = new ArrayList(iArr.length);
             int length6 = iArr.length;
             while (i < length6) {
-                i = te4.g(iArr[i], i, 1, arrayList3);
+                i = me4.g(iArr[i], i, 1, arrayList3);
             }
             return arrayList3;
         }
         if (obj instanceof long[]) {
-            return tt.g((long[]) obj);
+            return ss.g((long[]) obj);
         }
         if (obj instanceof float[]) {
             float[] fArr = (float[]) obj;
             int length7 = fArr.length;
             if (length7 == 0) {
-                return c44Var;
+                return g34Var;
             }
             if (length7 == 1) {
-                return an2.a(Float.valueOf(fArr[0]));
+                return cm2.a(Float.valueOf(fArr[0]));
             }
             ArrayList arrayList4 = new ArrayList(fArr.length);
             int length8 = fArr.length;
@@ -92,10 +92,10 @@ public final class zzju implements zzjt {
         double[] dArr = (double[]) obj;
         int length9 = dArr.length;
         if (length9 == 0) {
-            return c44Var;
+            return g34Var;
         }
         if (length9 == 1) {
-            return an2.a(Double.valueOf(dArr[0]));
+            return cm2.a(Double.valueOf(dArr[0]));
         }
         ArrayList arrayList5 = new ArrayList(dArr.length);
         int length10 = dArr.length;
@@ -109,7 +109,7 @@ public final class zzju implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            w3d.e(4, 3, null);
+            m6d.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -117,7 +117,7 @@ public final class zzju implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            w3d.e(4, 5, null);
+            m6d.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -127,7 +127,7 @@ public final class zzju implements zzjt {
         if (zza3 != null) {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } else {
-            w3d.e(4, 5, null);
+            m6d.d(4, 5, null);
         }
     }
 
@@ -140,7 +140,7 @@ public final class zzju implements zzjt {
             }
             if (zzc2 != null) {
                 List list = zzc2;
-                ArrayList arrayList = new ArrayList(bn2.c(list, 10));
+                ArrayList arrayList = new ArrayList(dm2.c(list, 10));
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
                     arrayList.add(Double.valueOf(Math.pow(((Number) it.next()).doubleValue(), ((Number) obj).doubleValue())));
@@ -151,7 +151,7 @@ public final class zzju implements zzjt {
         if (zzc != null) {
             if (obj2 instanceof Number) {
                 List list2 = zzc;
-                ArrayList arrayList2 = new ArrayList(bn2.c(list2, 10));
+                ArrayList arrayList2 = new ArrayList(dm2.c(list2, 10));
                 Iterator it2 = list2.iterator();
                 while (it2.hasNext()) {
                     arrayList2.add(Double.valueOf(Math.pow(((Number) it2.next()).doubleValue(), ((Number) obj2).doubleValue())));
@@ -168,7 +168,7 @@ public final class zzju implements zzjt {
                 return dArr;
             }
         }
-        w3d.e(4, 5, null);
+        m6d.d(4, 5, null);
         return null;
     }
 }

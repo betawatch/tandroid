@@ -1,12 +1,7 @@
 // default package
 
-import java.nio.ShortBuffer;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface p40 {
-    public static final odf m = new odf(18);
-    public static final i7f o = new i7f(28);
-
-    void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+public abstract class p40 {
+    public static final yn a = new yn("Auth.GOOGLE_SIGN_IN_API", new rs5((byte) 9), new wn());
 }

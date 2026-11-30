@@ -1,41 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q2a implements rfc {
+public final class q2a extends View {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LinkedHashSet b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ Integer b;
 
-    public /* synthetic */ q2a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q2a(Context context, Integer num, byte b) {
+        super(context);
         this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+        this.b = num;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
+        Integer num = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
                 }
-                runnable.run();
                 break;
             default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
                 }
-                runnable.run();
                 break;
         }
     }

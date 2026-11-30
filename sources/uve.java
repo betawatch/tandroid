@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class uve implements et7 {
-    public static final uve a = new uve();
+public abstract class uve {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        yqb.y(yqb.p(gqd.class, new bod(1)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw twe.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw twe.a();
+            }
+        } catch (twe e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static bve b(Object obj, Object obj2) {
+        bve bveVar = (bve) ((ele) obj);
+        xue xueVar = (xue) bveVar.d(5);
+        xueVar.a(bveVar);
+        ele eleVar = (ele) obj2;
+        if (xueVar.a.getClass().isInstance(eleVar)) {
+            xueVar.a((bve) eleVar);
+            return xueVar.e();
         }
-        throw null;
+        kr5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

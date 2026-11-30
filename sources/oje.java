@@ -1,19 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class oje implements et7 {
-    public static final oje a = new oje();
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+/* loaded from: classes.dex */
+public final class oje extends jg0 {
+    public final z0e q;
+
+    public oje(z0e z0eVar, l9d l9dVar) {
+        super(jj2.j, l9dVar);
+        this.q = z0eVar;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // jg0
+    public final void n(a15 a15Var) {
+        z0e z0eVar = this.q;
+        nue nueVar = (nue) a15Var;
+        ipe ipeVar = new ipe(this);
+        try {
+            hke hkeVar = z0eVar.r;
+            int c = hkeVar.c();
+            byte[] bArr = new byte[c];
+            ybe.b(hkeVar, bArr, c);
+            z0eVar.b = bArr;
+            xcf xcfVar = (xcf) nueVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = ynd.a;
+            obtain.writeStrongBinder(ipeVar);
+            obtain.writeInt(1);
+            z0eVar.writeToParcel(obtain, 0);
+            try {
+                xcfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-        throw null;
     }
 }

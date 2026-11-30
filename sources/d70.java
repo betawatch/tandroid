@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class d70 implements et7 {
+public final class d70 implements us7 {
     public static final d70 a = new d70();
-    public static final vb4 b = vb4.c("baseAddress");
-    public static final vb4 c = vb4.c("size");
-    public static final vb4 d = vb4.c("name");
-    public static final vb4 e = vb4.c("uuid");
+    public static final ob4 b = new ob4("window", b00.n(b00.m(ty8.class, new vx(1))));
+    public static final ob4 c = new ob4("logSourceMetrics", b00.n(b00.m(ty8.class, new vx(2))));
+    public static final ob4 d = new ob4("globalMetrics", b00.n(b00.m(ty8.class, new vx(3))));
+    public static final ob4 e = new ob4("appNamespace", b00.n(b00.m(ty8.class, new vx(4))));
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        q03 q03Var = (q03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.g(b, ((x90) q03Var).a);
-        x90 x90Var = (x90) q03Var;
-        ft7Var.g(c, x90Var.b);
-        ft7Var.a(d, x90Var.c);
-        String str = x90Var.d;
-        ft7Var.a(e, str != null ? str.getBytes(h13.a) : null);
+        qj2 qj2Var = (qj2) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, qj2Var.a);
+        vs7Var.a(c, qj2Var.b);
+        vs7Var.a(d, qj2Var.c);
+        vs7Var.a(e, qj2Var.d);
     }
 }

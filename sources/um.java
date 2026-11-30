@@ -1,438 +1,299 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import android.util.StateSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public class um extends Drawable implements en {
-    public boolean E;
-    public s2b F;
-    public Integer G;
-    public int H;
-    public PorterDuffColorFilter I;
-    public int J;
-    public int K;
-    public final Rect L;
-    public final c1 M;
-    public boolean a;
-    public final byte b;
-    public final OvershootInterpolator c;
-    public final mn d;
-    public final mn e;
-    public final Drawable[] f;
-    public View h;
-    public g4a n;
-    public final boolean r;
-    public final int s;
-    public int w;
-    public boolean x;
-    public Integer y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class um extends Drawable.ConstantState {
+    public boolean A;
+    public ColorFilter B;
+    public boolean C;
+    public ColorStateList D;
+    public PorterDuff.Mode E;
+    public boolean F;
+    public boolean G;
+    public int[][] H;
+    public ej6 I;
+    public xqa J;
+    public final xm a;
+    public Resources b;
+    public int c;
+    public int d;
+    public int e;
+    public SparseArray f;
+    public Drawable[] g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public Rect k;
+    public boolean l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public boolean r;
+    public int s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public int y;
+    public int z;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public um(int i, int i2, View view, boolean z) {
-        this.a = false;
-        this.c = new OvershootInterpolator(2.0f);
-        r53 r53Var = r53.g;
-        mn mnVar = new mn(300L, (View) null, r53Var);
-        this.d = mnVar;
-        mn mnVar2 = new mn(300L, (View) null, r53Var);
-        this.e = mnVar2;
-        this.f = new Drawable[2];
-        this.w = op7.d4;
-        this.L = new Rect();
-        this.M = new c1(this, (byte) 17);
-        mnVar.a = view;
-        this.h = view;
-        mnVar2.a = view;
-        this.s = i;
-        this.b = i2;
-        this.r = z;
+    public um(um umVar, xm xmVar, Resources resources) {
+        this.i = false;
+        this.l = false;
+        this.w = true;
+        this.y = 0;
+        this.z = 0;
+        this.a = xmVar;
+        this.b = resources != null ? resources : umVar != null ? umVar.b : null;
+        int i = umVar != null ? umVar.c : 0;
+        int i2 = xm.K;
+        i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
+        i = i == 0 ? ep7.p2 : i;
+        this.c = i;
+        if (umVar != null) {
+            this.d = umVar.d;
+            this.e = umVar.e;
+            this.u = true;
+            this.v = true;
+            this.i = umVar.i;
+            this.l = umVar.l;
+            this.w = umVar.w;
+            this.x = umVar.x;
+            this.y = umVar.y;
+            this.z = umVar.z;
+            this.A = umVar.A;
+            this.B = umVar.B;
+            this.C = umVar.C;
+            this.D = umVar.D;
+            this.E = umVar.E;
+            this.F = umVar.F;
+            this.G = umVar.G;
+            if (umVar.c == i) {
+                if (umVar.j) {
+                    this.k = umVar.k != null ? new Rect(umVar.k) : null;
+                    this.j = true;
+                }
+                if (umVar.m) {
+                    this.n = umVar.n;
+                    this.o = umVar.o;
+                    this.p = umVar.p;
+                    this.q = umVar.q;
+                    this.m = true;
+                }
+            }
+            if (umVar.r) {
+                this.s = umVar.s;
+                this.r = true;
+            }
+            if (umVar.t) {
+                this.t = true;
+            }
+            Drawable[] drawableArr = umVar.g;
+            this.g = new Drawable[drawableArr.length];
+            this.h = umVar.h;
+            SparseArray sparseArray = umVar.f;
+            if (sparseArray != null) {
+                this.f = sparseArray.clone();
+            } else {
+                this.f = new SparseArray(this.h);
+            }
+            int i3 = this.h;
+            for (int i4 = 0; i4 < i3; i4++) {
+                Drawable drawable = drawableArr[i4];
+                if (drawable != null) {
+                    Drawable.ConstantState constantState = drawable.getConstantState();
+                    if (constantState != null) {
+                        this.f.put(i4, constantState);
+                    } else {
+                        this.g[i4] = drawableArr[i4];
+                    }
+                }
+            }
+        } else {
+            this.g = new Drawable[10];
+            this.h = 0;
+        }
+        if (umVar != null) {
+            this.H = umVar.H;
+            this.I = umVar.I;
+            this.J = umVar.J;
+        } else {
+            this.H = new int[this.g.length][];
+            this.I = new ej6();
+            this.J = new xqa();
+        }
     }
 
-    public final void a() {
-        if (this.x) {
-            return;
+    public final int a(Drawable drawable) {
+        int i = this.h;
+        if (i >= this.g.length) {
+            int i2 = i + 10;
+            Drawable[] drawableArr = new Drawable[i2];
+            Drawable[] drawableArr2 = this.g;
+            if (drawableArr2 != null) {
+                System.arraycopy(drawableArr2, 0, drawableArr, 0, i);
+            }
+            this.g = drawableArr;
+            int[][] iArr = new int[i2][];
+            System.arraycopy(this.H, 0, iArr, 0, i);
+            this.H = iArr;
         }
-        this.x = true;
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if (drawable instanceof wm) {
-            ((wm) drawable).a(this);
-        }
-        Drawable drawable2 = drawableArr[1];
-        if (drawable2 instanceof wm) {
-            ((wm) drawable2).a(this);
-        }
+        drawable.mutate();
+        drawable.setVisible(false, true);
+        drawable.setCallback(this.a);
+        this.g[i] = drawable;
+        this.h++;
+        this.e |= drawable.getChangingConfigurations();
+        this.r = false;
+        this.t = false;
+        this.k = null;
+        this.j = false;
+        this.m = false;
+        this.u = false;
+        return i;
     }
 
     public final void b() {
-        if (this.x) {
-            this.x = false;
-            Drawable[] drawableArr = this.f;
-            Drawable drawable = drawableArr[0];
-            if (drawable instanceof wm) {
-                ((wm) drawable).n(this);
+        this.m = true;
+        c();
+        int i = this.h;
+        Drawable[] drawableArr = this.g;
+        this.o = -1;
+        this.n = -1;
+        this.q = 0;
+        this.p = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            Drawable drawable = drawableArr[i2];
+            int intrinsicWidth = drawable.getIntrinsicWidth();
+            if (intrinsicWidth > this.n) {
+                this.n = intrinsicWidth;
             }
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 instanceof wm) {
-                ((wm) drawable2).n(this);
+            int intrinsicHeight = drawable.getIntrinsicHeight();
+            if (intrinsicHeight > this.o) {
+                this.o = intrinsicHeight;
+            }
+            int minimumWidth = drawable.getMinimumWidth();
+            if (minimumWidth > this.p) {
+                this.p = minimumWidth;
+            }
+            int minimumHeight = drawable.getMinimumHeight();
+            if (minimumHeight > this.q) {
+                this.q = minimumHeight;
             }
         }
     }
 
-    public final Drawable c() {
-        return this.f[0];
+    public final void c() {
+        SparseArray sparseArray = this.f;
+        if (sparseArray != null) {
+            int size = sparseArray.size();
+            for (int i = 0; i < size; i++) {
+                int keyAt = this.f.keyAt(i);
+                Drawable.ConstantState constantState = (Drawable.ConstantState) this.f.valueAt(i);
+                Drawable[] drawableArr = this.g;
+                Drawable newDrawable = constantState.newDrawable(this.b);
+                newDrawable.setLayoutDirection(this.x);
+                Drawable mutate = newDrawable.mutate();
+                mutate.setCallback(this.a);
+                drawableArr[keyAt] = mutate;
+            }
+            this.f = null;
+        }
     }
 
-    public final boolean d() {
-        return this.f[0] == null;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.d.e(false, 1.0f);
-        Rect bounds = getBounds();
-        Rect rect = this.L;
-        rect.set(bounds);
-        rect.offset(this.J, this.K);
-        float d = this.e.d(this.E);
-        c1 c1Var = this.M;
-        if (d > 0.0f) {
-            s2b s2bVar = this.F;
-            s2bVar.c.set(rect);
-            s2bVar.e();
-            this.F.d();
-            s2b s2bVar2 = this.F;
-            Integer num = this.G;
-            s2bVar2.a(canvas, brb.p1(d, num == null ? -1 : num.intValue()));
-            qi2.d().a(15, c1Var);
-        } else {
-            qi2.d().g(c1Var);
-        }
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[1];
-        int i = this.s;
-        if (drawable != null && e < 1.0f) {
-            drawable.setAlpha((int) ((1.0f - e) * this.w));
-            int intrinsicWidth = drawableArr[1].getIntrinsicWidth() < 0 ? i : drawableArr[1].getIntrinsicWidth();
-            int intrinsicHeight = drawableArr[1].getIntrinsicHeight() < 0 ? i : drawableArr[1].getIntrinsicHeight();
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 instanceof wm) {
-                drawable2.setBounds(rect);
-            } else if (this.a) {
-                int i2 = intrinsicWidth / 2;
-                int i3 = intrinsicHeight / 2;
-                drawable2.setBounds(rect.centerX() - i2, rect.centerY() - i3, rect.centerX() + i2, rect.centerY() + i3);
-            } else {
-                int i4 = intrinsicHeight / 2;
-                drawable2.setBounds(rect.left, rect.centerY() - i4, rect.left + intrinsicWidth, rect.centerY() + i4);
-            }
-            drawableArr[1].setColorFilter(this.I);
-            drawableArr[1].draw(canvas);
-            drawableArr[1].setColorFilter(null);
-        }
-        if (drawableArr[0] != null) {
-            canvas.save();
-            int intrinsicWidth2 = drawableArr[0].getIntrinsicWidth() < 0 ? i : drawableArr[0].getIntrinsicWidth();
-            if (drawableArr[0].getIntrinsicHeight() >= 0) {
-                i = drawableArr[0].getIntrinsicHeight();
-            }
-            Drawable drawable3 = drawableArr[0];
-            boolean z = drawable3 instanceof wm;
-            OvershootInterpolator overshootInterpolator = this.c;
-            if (z) {
-                nm nmVar = ((wm) drawable3).k;
-                if (nmVar != null) {
-                    nmVar.q0(hm.L(4.0f));
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        int i = this.h;
+        Drawable[] drawableArr = this.g;
+        for (int i2 = 0; i2 < i; i2++) {
+            Drawable drawable = drawableArr[i2];
+            if (drawable == null) {
+                Drawable.ConstantState constantState = (Drawable.ConstantState) this.f.get(i2);
+                if (constantState != null && constantState.canApplyTheme()) {
+                    return true;
                 }
-                if (e < 1.0f) {
-                    float interpolation = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation, interpolation, rect.centerX(), rect.centerY());
-                }
-                drawableArr[0].setBounds(rect);
-            } else if (this.a) {
-                if (e < 1.0f) {
-                    float interpolation2 = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation2, interpolation2, rect.centerX(), rect.centerY());
-                }
-                int i5 = intrinsicWidth2 / 2;
-                int i6 = i / 2;
-                drawableArr[0].setBounds(rect.centerX() - i5, rect.centerY() - i6, rect.centerX() + i5, rect.centerY() + i6);
-            } else {
-                if (e < 1.0f) {
-                    float interpolation3 = overshootInterpolator.getInterpolation(e);
-                    canvas.scale(interpolation3, interpolation3, (intrinsicWidth2 / 2.0f) + rect.left, rect.centerY());
-                }
-                int i7 = i / 2;
-                drawableArr[0].setBounds(rect.left, rect.centerY() - i7, rect.left + intrinsicWidth2, rect.centerY() + i7);
-            }
-            drawableArr[0].setAlpha(this.w);
-            drawableArr[0].setColorFilter(this.I);
-            drawableArr[0].draw(canvas);
-            drawableArr[0].setColorFilter(null);
-            canvas.restore();
-        }
-    }
-
-    public final float e() {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[1];
-        mn mnVar = this.d;
-        return (drawable != null ? 1.0f - mnVar.c : 0.0f) + (drawableArr[0] != null ? mnVar.c : 0.0f);
-    }
-
-    public final void f() {
-        wm wmVar;
-        nm nmVar;
-        Drawable drawable = this.f[0];
-        if (!(drawable instanceof wm) || (nmVar = (wmVar = (wm) drawable).k) == null) {
-            return;
-        }
-        wmVar.v(nmVar);
-        nmVar.w0(false);
-    }
-
-    public final void g(Drawable drawable, boolean z) {
-        Drawable[] drawableArr = this.f;
-        if (drawableArr[0] == drawable) {
-            return;
-        }
-        mn mnVar = this.d;
-        if (z) {
-            mnVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (this.x && (drawable2 instanceof wm)) {
-                    ((wm) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            drawableArr[0] = drawable;
-        } else {
-            mnVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            drawableArr[0] = drawable;
-            if (z2) {
-                a();
+            } else if (drawable.canApplyTheme()) {
+                return true;
             }
         }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(TLRPC.Document document, int i, boolean z) {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if ((drawable instanceof wm) && document != null && ((wm) drawable).h() == document.id) {
-            return;
+    public final Drawable d(int i) {
+        int indexOfKey;
+        Drawable drawable = this.g[i];
+        if (drawable != null) {
+            return drawable;
         }
-        mn mnVar = this.d;
-        if (z) {
-            mnVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (drawable2 instanceof wm) {
-                    ((wm) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            if (document != null) {
-                Integer num = this.y;
-                wm l = wm.l(num != null ? num.intValue() : aec.t0, i, document);
-                drawableArr[0] = l;
-                if (this.x) {
-                    l.a(this);
-                }
-            } else {
-                drawableArr[0] = null;
-            }
-        } else {
-            mnVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            if (document != null) {
-                Integer num2 = this.y;
-                drawableArr[0] = wm.l(num2 != null ? num2.intValue() : aec.t0, i, document);
-            } else {
-                drawableArr[0] = null;
-            }
-            if (z2) {
-                a();
+        SparseArray sparseArray = this.f;
+        if (sparseArray == null || (indexOfKey = sparseArray.indexOfKey(i)) < 0) {
+            return null;
+        }
+        Drawable newDrawable = ((Drawable.ConstantState) this.f.valueAt(indexOfKey)).newDrawable(this.b);
+        newDrawable.setLayoutDirection(this.x);
+        Drawable mutate = newDrawable.mutate();
+        mutate.setCallback(this.a);
+        this.g[i] = mutate;
+        this.f.removeAt(indexOfKey);
+        if (this.f.size() == 0) {
+            this.f = null;
+        }
+        return mutate;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v3, types: [java.lang.Object[]] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    public final int e(int i) {
+        ?? r3;
+        if (i < 0) {
+            return 0;
+        }
+        xqa xqaVar = this.J;
+        int i2 = 0;
+        xqaVar.getClass();
+        int a = zq3.a(xqaVar.c, i, xqaVar.a);
+        if (a >= 0 && (r3 = xqaVar.b[a]) != pkd.a) {
+            i2 = r3;
+        }
+        return i2.intValue();
+    }
+
+    public final int f(int[] iArr) {
+        int[][] iArr2 = this.H;
+        int i = this.h;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (StateSet.stateSetMatches(iArr2[i2], iArr)) {
+                return i2;
             }
         }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
+        return -1;
     }
 
-    public final void i(TLRPC.Document document, boolean z) {
-        h(document, this.b, z);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final int getChangingConfigurations() {
+        return this.d | this.e;
     }
 
-    public void invalidate() {
-        View view = this.h;
-        if (view != null) {
-            if (this.r && (view.getParent() instanceof View)) {
-                ((View) this.h.getParent()).invalidate();
-            } else {
-                this.h.invalidate();
-            }
-        }
-        g4a g4aVar = this.n;
-        if (g4aVar != null) {
-            g4aVar.invalidate();
-        }
-        invalidateSelf();
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        return new xm(this, null);
     }
 
-    public final boolean j(long j, boolean z) {
-        Drawable[] drawableArr = this.f;
-        Drawable drawable = drawableArr[0];
-        if ((drawable instanceof wm) && ((wm) drawable).h() == j) {
-            return false;
-        }
-        byte b = this.b;
-        mn mnVar = this.d;
-        if (z) {
-            mnVar.e(true, 0.0f);
-            Drawable drawable2 = drawableArr[1];
-            if (drawable2 != null) {
-                if (this.x && (drawable2 instanceof wm)) {
-                    ((wm) drawable2).n(this);
-                }
-                drawableArr[1] = null;
-            }
-            drawableArr[1] = drawableArr[0];
-            Integer num = this.y;
-            wm m = wm.m(num != null ? num.intValue() : aec.t0, j, null, b);
-            drawableArr[0] = m;
-            if (this.x) {
-                m.a(this);
-            }
-        } else {
-            mnVar.e(true, 1.0f);
-            boolean z2 = this.x;
-            if (z2) {
-                b();
-            }
-            Integer num2 = this.y;
-            drawableArr[0] = wm.m(num2 != null ? num2.intValue() : aec.t0, j, null, b);
-            if (z2) {
-                a();
-            }
-        }
-        this.G = null;
-        this.I = null;
-        this.H = 0;
-        f();
-        invalidate();
-        return true;
-    }
-
-    public final void k(Integer num) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        Integer num2 = this.G;
-        if (num2 == null) {
-            if (num == null) {
-                return;
-            }
-        } else if (num2.equals(num)) {
-            return;
-        }
-        this.G = num;
-        if (num == null) {
-            porterDuffColorFilter = null;
-        } else {
-            if (this.H == num.intValue()) {
-                return;
-            }
-            int intValue = num.intValue();
-            this.H = intValue;
-            porterDuffColorFilter = new PorterDuffColorFilter(intValue, PorterDuff.Mode.SRC_IN);
-        }
-        this.I = porterDuffColorFilter;
-    }
-
-    public final void l(View view) {
-        this.d.a = view;
-        this.e.a = view;
-        this.h = view;
-    }
-
-    public final void m(boolean z, boolean z2) {
-        if (this.E == z) {
-            return;
-        }
-        if (z2) {
-            if (this.F == null) {
-                this.F = new s2b(1, 8);
-            }
-            this.E = z;
-            invalidate();
-            return;
-        }
-        this.E = z;
-        s2b s2bVar = this.F;
-        if (z) {
-            if (s2bVar == null) {
-                this.F = new s2b(1, 8);
-            }
-        } else if (s2bVar != null) {
-            this.F = null;
-        }
-        this.e.f(z, true);
-        invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.w = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public um(int i, View view, boolean z) {
-        this(i, 7, view, z);
-    }
-
-    public um(int i, View view) {
-        this(i, 7, view, false);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        return new xm(this, resources);
     }
 }

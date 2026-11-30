@@ -1,57 +1,45 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class xda extends wda implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xda implements efc, ffc, it7 {
+    public final /* synthetic */ gea a;
+
+    public /* synthetic */ xda(gea geaVar) {
+        this.a = geaVar;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        bm8 bm8Var = this.b;
-        bm8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (bm8Var.apply(next)) {
-                return next;
+    @Override // it7
+    public final i5d S(View view, i5d i5dVar) {
+        lr5 I0 = gl.I0(i5dVar, false);
+        int i = I0.d;
+        gea geaVar = this.a;
+        geaVar.d0 = i;
+        int i2 = I0.b;
+        if (geaVar.Q != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = geaVar.Q.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                geaVar.Q.setLayoutParams(layoutParams);
             }
         }
-        no5.n();
-        return null;
+        eg0.g(geaVar.c, i2, i, gl.M(12.0f), geaVar.e0);
+        return i5d.b;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new xda(((SortedSet) this.a).headSet(obj), this.b);
+    @Override // ffc
+    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.h0(tacVar, view));
     }
 
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new xda(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new xda(((SortedSet) this.a).tailSet(obj), this.b);
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.g0((tac) obj);
     }
 }

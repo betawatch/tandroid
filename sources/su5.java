@@ -1,17 +1,23 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class su5 extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class su5 {
+    public final ArrayList a;
+    public final int b;
+    public final cu7 c;
+    public final yt7 d;
+    public final CarText e;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(84.0f), TLObject.FLAG_30));
+    public su5(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

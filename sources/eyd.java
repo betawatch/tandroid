@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class eyd {
-    public static final yxd a;
-    public static final yxd b;
+public final class eyd implements us7 {
+    public static final eyd a = new eyd();
 
     static {
-        yxd yxdVar = null;
-        try {
-            yxdVar = (yxd) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = yxdVar;
-        b = new yxd();
+        throw null;
     }
 }

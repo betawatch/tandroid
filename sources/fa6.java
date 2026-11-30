@@ -1,39 +1,28 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fa6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final gt4 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class fa6 extends ic3 {
+    public final /* synthetic */ a78 F;
 
-    public fa6(List list, gt4 gt4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = gt4Var;
+    public fa6(a78 a78Var) {
+        this.F = a78Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    @Override // ic3
+    public final float A(View view) {
+        return 0.5f;
     }
 
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new da6(this, this.a.listIterator(i), (byte) 1);
+    @Override // ic3
+    public final void M() {
+        this.F.c.invalidate();
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        this.F.c.invalidate();
     }
 }

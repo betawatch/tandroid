@@ -1,16 +1,44 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class x7c {
-    public vt0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+    public final ta0 a;
+    public final String b;
+    public final w34 c;
+    public final p5c d;
+    public final y7c e;
+
+    public x7c(ta0 ta0Var, String str, w34 w34Var, p5c p5cVar, y7c y7cVar) {
+        this.a = ta0Var;
+        this.b = str;
+        this.c = w34Var;
+        this.d = p5cVar;
+        this.e = y7cVar;
+    }
+
+    public final void a(p90 p90Var, z7c z7cVar) {
+        p5c p5cVar = this.d;
+        if (p5cVar == null) {
+            m6d.h("Null transformer");
+            return;
+        }
+        y7c y7cVar = this.e;
+        ad3 ad3Var = y7cVar.c;
+        ta0 b = this.a.b(p90Var.c);
+        q90 q90Var = new q90();
+        q90Var.h = new HashMap();
+        q90Var.f = Long.valueOf(y7cVar.a.e());
+        q90Var.g = Long.valueOf(y7cVar.b.e());
+        q90Var.a = this.b;
+        q90Var.e = new s34(this.c, (byte[]) p5cVar.apply(p90Var.b));
+        q90Var.c = p90Var.a;
+        ja0 ja0Var = p90Var.d;
+        if (ja0Var != null) {
+            q90Var.d = ja0Var.a;
+        }
+        ad3Var.b.execute(new co1(ad3Var, b, z7cVar, q90Var.b(), (byte) 12));
+    }
 }

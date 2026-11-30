@@ -1,43 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.Random;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class e94 extends rpa {
-    public final /* synthetic */ byte m0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class e94 extends ThreadLocal {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e94(Context context, qm5 qm5Var, byte b) {
-        super(context, qm5Var);
-        this.m0 = b;
-    }
-
-    @Override // rpa
-    public final boolean O() {
-        switch (this.m0) {
+    @Override // java.lang.ThreadLocal
+    public final Object initialValue() {
+        switch (this.a) {
             case 0:
+                return new Random();
             case 1:
-                return false;
-            default:
-                return super.O();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.m0) {
+                ek5 ek5Var = new ek5();
+                ek5Var.a = new byte[TLObject.FLAG_12];
+                return ek5Var;
             case 2:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                break;
+                return Long.valueOf(System.currentTimeMillis() - 1000);
             case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                break;
+                return Boolean.FALSE;
             default:
-                super.onMeasure(i, i2);
-                break;
+                return 0L;
         }
     }
 }

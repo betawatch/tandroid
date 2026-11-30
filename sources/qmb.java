@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qmb extends bd2 {
-    @Override // bd2
-    public final int getParentWidth() {
-        return um8.D(128.0f, hm.q.x, 2);
-    }
+public final class qmb {
+    public final String a;
+    public final gn6 b;
 
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override // bd2
-    public final void d4() {
+    public qmb(String str, gn6 gn6Var) {
+        this.a = str;
+        this.b = gn6Var;
     }
 }

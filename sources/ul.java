@@ -1,71 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ul extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public class ul extends Drawable {
+    public final Drawable a;
+    public final int b;
+    public final int c;
+    public int d = ep7.d4;
 
-    public ul(ie[] ieVarArr, Context context, String str) {
-        this.a = (byte) 2;
-        this.b = ieVarArr;
-        this.d = context;
-        this.c = str;
+    public ul(int i, int i2, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                xi0 xi0Var = (xi0) this.b;
-                if (xi0Var != null) {
-                    xi0Var.run();
-                }
-                m11.u(a.b, (String) this.c);
-                break;
-            case 1:
-                ((rk5) this.b).a((ey) this.c, (qob) this.d);
-                break;
-            default:
-                ie ieVar = ((ie[]) this.b)[0];
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                }
-                m11.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            drawable.setAlpha(this.d);
+            drawable.draw(canvas);
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setColor(brb.v0(brb.Xc, (wqb) this.d));
-                textPaint.setUnderlineText(false);
-                break;
-            case 1:
-            default:
-                super.updateDrawState(textPaint);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getOpacity();
+        }
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
         }
     }
 
-    public /* synthetic */ ul(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

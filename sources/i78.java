@@ -1,36 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i78 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ i78(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class i78 implements c37 {
+    public final /* synthetic */ m88 a;
+
+    public i78(m88 m88Var) {
+        this.a = m88Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                hm.r(runnable);
-                hm.d3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            case 1:
-                Runnable runnable2 = this.b;
-                hm.r(runnable2);
-                hm.d3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-            default:
-                Runnable runnable3 = this.b;
-                hm.r(runnable3);
-                hm.d3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                break;
-        }
+    @Override // c37
+    public final void H0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.L1.y1(i, i2, charSequence, z);
+    }
+
+    @Override // c37
+    public final void T0(String str) {
+        f78 f78Var = this.a.L1;
+        f78Var.Z();
+        f78Var.V0.d(str);
+    }
+
+    @Override // c37
+    public final void m0(TLRPC.TL_document tL_document, String str, Object obj) {
+        m88 m88Var = this.a;
+        ij.X(m88Var.m2, m88Var.l1, 1, new ku0(this, tL_document, str, obj, (byte) 13));
+    }
+
+    @Override // c37
+    public final void s(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        m88 m88Var = this.a;
+        ij.X(m88Var.m2, m88Var.l1, 1, new l32(this, i, botInlineResult, z, (byte) 1));
+    }
+
+    @Override // c37
+    public final Paint.FontMetricsInt w() {
+        return this.a.L1.getEditField().getPaint().getFontMetricsInt();
     }
 }

@@ -1,37 +1,27 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public interface fl9 {
-    void H(gl9 gl9Var, View view);
+public final /* synthetic */ class fl9 implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uk9 b;
 
-    void J();
+    public /* synthetic */ fl9(uk9 uk9Var, byte b) {
+        this.a = b;
+        this.b = uk9Var;
+    }
 
-    bw5 L(View view);
-
-    void N();
-
-    void R(el9 el9Var, View view);
-
-    boolean a(float f);
-
-    void b(cp9 cp9Var, String str);
-
-    void d(int i);
-
-    void f();
-
-    void i();
-
-    void k(vi9 vi9Var, boolean z);
-
-    void onContentChanged();
-
-    void u();
-
-    void y(ml0 ml0Var);
-
-    void z(int i);
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        uk9 uk9Var = this.b;
+        switch (b) {
+            case 1:
+                uk9Var.b();
+                break;
+            default:
+                uk9Var.b();
+                break;
+        }
+    }
 }

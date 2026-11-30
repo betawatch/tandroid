@@ -4,9 +4,9 @@ import android.os.Binder;
 import androidx.car.app.model.AlertCallbackDelegateImpl;
 import androidx.car.app.model.OnSelectedDelegateImpl;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b implements vc9 {
+public final /* synthetic */ class b implements lc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Binder c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class b implements vc9 {
         this.b = i;
     }
 
-    @Override // vc9
+    @Override // lc9
     public final Object a() {
         Object lambda$onAlertCancelled$0;
         Object lambda$onSelected$0;

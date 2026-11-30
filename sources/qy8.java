@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qy8 {
-    public final int a;
-    public final boolean b;
+public abstract class qy8 {
+    public static final xy8 a;
 
-    public qy8(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qy8.class != obj.getClass()) {
-            return false;
-        }
-        qy8 qy8Var = (qy8) obj;
-        return this.a == qy8Var.a && this.b == qy8Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(qy8.class, k70.a);
+        hashMap2.remove(qy8.class);
+        hashMap.put(qj2.class, d70.a);
+        hashMap2.remove(qj2.class);
+        hashMap.put(lub.class, m70.a);
+        hashMap2.remove(lub.class);
+        hashMap.put(jf6.class, g70.a);
+        hashMap2.remove(jf6.class);
+        hashMap.put(hf6.class, f70.a);
+        hashMap2.remove(hf6.class);
+        hashMap.put(y05.class, e70.a);
+        hashMap2.remove(y05.class);
+        hashMap.put(s7b.class, l70.a);
+        hashMap2.remove(s7b.class);
+        a = new xy8(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

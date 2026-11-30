@@ -1,27 +1,69 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class r80 implements et7 {
-    public static final r80 a = new r80();
-    public static final vb4 b = vb4.c("appId");
-    public static final vb4 c = vb4.c("deviceModel");
-    public static final vb4 d = vb4.c("sessionSdkVersion");
-    public static final vb4 e = vb4.c("osVersion");
-    public static final vb4 f = vb4.c("logEnvironment");
-    public static final vb4 g = vb4.c("androidAppInfo");
+public final class r80 extends tz2 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int g;
+    public final String h;
+    public final String i;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        ss ssVar = (ss) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ssVar.a);
-        ft7Var.a(c, Build.MODEL);
-        ft7Var.a(d, "3.0.8");
-        ft7Var.a(e, Build.VERSION.RELEASE);
-        ft7Var.a(f, zf6.b);
-        ft7Var.a(g, ssVar.b);
+    public r80(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.g = i3;
+        this.h = str2;
+        this.i = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof tz2) {
+            r80 r80Var = (r80) ((tz2) obj);
+            if (this.a == r80Var.a && this.b.equals(r80Var.b) && this.c == r80Var.c && this.d == r80Var.d && this.e == r80Var.e && this.f == r80Var.f && this.g == r80Var.g && this.h.equals(r80Var.h) && this.i.equals(r80Var.i)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003;
+        long j = this.d;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Device{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", cores=");
+        sb.append(this.c);
+        sb.append(", ram=");
+        sb.append(this.d);
+        sb.append(", diskSpace=");
+        sb.append(this.e);
+        sb.append(", simulator=");
+        sb.append(this.f);
+        sb.append(", state=");
+        sb.append(this.g);
+        sb.append(", manufacturer=");
+        sb.append(this.h);
+        sb.append(", modelClass=");
+        return b00.k(sb, this.i, "}");
     }
 }

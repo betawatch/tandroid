@@ -1,6 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class yke extends mce implements Cloneable {
-    public static volatile yke[] a;
+public final class yke implements us7 {
+    public static final yke a = new yke();
+
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

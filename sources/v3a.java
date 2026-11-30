@@ -1,27 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w3a b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ v3a(w3a w3aVar, byte b) {
-        this.a = b;
-        this.b = w3aVar;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class v3a extends TLRPC.Document {
+    public final CharSequence a;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w3a w3aVar = this.b;
-        switch (b) {
-            case 0:
-                w3aVar.dismiss();
-                break;
-            default:
-                w3aVar.b();
-                break;
-        }
+    public v3a(CharSequence charSequence) {
+        this.a = charSequence;
     }
 }

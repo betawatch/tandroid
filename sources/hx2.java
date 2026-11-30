@@ -1,15 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hx2 {
-    public final gx2 a;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+import org.telegram.messenger.beta.R;
 
-    public hx2(gx2 gx2Var) {
-        this.a = gx2Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class hx2 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
+
+    public hx2(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final String toString() {
-        return this.a.toString();
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
+            }
+        }
+        this.b.applyStyle(this.a, true);
+    }
+
+    @Override // android.content.ContextWrapper
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources != null) {
+            return resources;
+        }
+        Resources resources2 = super.getResources();
+        this.d = resources2;
+        return resources2;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Object getSystemService(String str) {
+        if (!"layout_inflater".equals(str)) {
+            return getBaseContext().getSystemService(str);
+        }
+        LayoutInflater layoutInflater = this.c;
+        if (layoutInflater != null) {
+            return layoutInflater;
+        }
+        LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+        this.c = cloneInContext;
+        return cloneInContext;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = R.style.Theme_AppCompat_Light;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class tnd {
-    public static final jnd a = new jnd();
-    public static final jnd b;
+public final class tnd implements us7 {
+    public static final tnd a = new tnd();
 
     static {
-        jnd jndVar = null;
-        try {
-            jndVar = (jnd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        b = jndVar;
+        throw null;
     }
 }

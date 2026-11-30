@@ -1,6 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class tze {
+public final class tze extends c4 {
+    public static final Parcelable.Creator<tze> CREATOR = new fpe(26);
+    public final String a;
+    public final ekf b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tze(String str, ekf ekfVar, int i, byte[] bArr) {
+        String str2;
+        String str3;
+        String str4;
+        boolean z = true;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr = bhf.a;
+                if (i < 10) {
+                    str4 = strArr[i];
+                    if (str4 == null) {
+                        z = false;
+                    }
+                }
+            } else {
+                String[] strArr2 = bhf.a;
+            }
+            str4 = null;
+            if (str4 == null) {
+            }
+        }
+        StringBuilder sb = new StringBuilder(32);
+        sb.append("Invalid section type ");
+        sb.append(i);
+        vye.a(sb.toString(), z);
+        this.a = str;
+        this.b = ekfVar;
+        this.c = i;
+        this.d = bArr;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr3 = bhf.a;
+                if (i < 10) {
+                    str3 = strArr3[i];
+                    if (str3 == null) {
+                        StringBuilder sb2 = new StringBuilder(32);
+                        sb2.append("Invalid section type ");
+                        sb2.append(i);
+                        str2 = sb2.toString();
+                        if (str2 != null) {
+                            return;
+                        }
+                        kr5.i(str2);
+                        throw null;
+                    }
+                }
+            } else {
+                String[] strArr4 = bhf.a;
+            }
+            str3 = null;
+            if (str3 == null) {
+            }
+        }
+        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
+        if (str2 != null) {
+        }
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.k(parcel, 3, this.b, i);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        a1f.c(parcel, 5, this.d);
+        a1f.s(parcel, r);
+    }
 }

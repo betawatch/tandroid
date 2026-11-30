@@ -1,29 +1,44 @@
 // default package
 
-import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rh4 extends xl4 {
-    public final /* synthetic */ byte V;
-    public final /* synthetic */ Object W;
+public final class rh4 implements oha {
+    public final /* synthetic */ sh4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rh4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public rh4(sh4 sh4Var) {
+        this.a = sh4Var;
     }
 
-    @Override // xl4
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
-        switch (b) {
-            case 0:
-                return ((fi4) obj).s;
-            default:
-                return ((di4) obj).d.s;
+    @Override // oha
+    public final void a(TLRPC.WebPage webPage, y57 y57Var) {
+        vh4 vh4Var = this.a.w;
+        SpannableStringBuilder[] spannableStringBuilderArr = vh4.t0;
+        rv3.J0(vh4Var.M, y57Var, vh4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    }
+
+    @Override // oha
+    public final boolean b() {
+        return !this.a.w.p0.u();
+    }
+
+    @Override // oha
+    public final void c(String str, boolean z) {
+        vh4 vh4Var = this.a.w;
+        if (!z) {
+            SpannableStringBuilder[] spannableStringBuilderArr = vh4.t0;
+            vh4Var.g(str);
+            return;
         }
+        nx0 i = km8.i(vh4Var.L, false, 1, null);
+        i.P = str;
+        i.Q = false;
+        CharSequence[] charSequenceArr = {sc6.M0(2131747536, null), sc6.M0(2131751724, null)};
+        nh nhVar = new nh((Object) this, (Object) str, (byte) 5);
+        i.M = charSequenceArr;
+        i.L = nhVar;
+        vh4Var.M.showDialog(i);
     }
 }

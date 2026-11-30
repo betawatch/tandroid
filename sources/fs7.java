@@ -1,39 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import java.io.Serializable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class fs7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public vh2 c;
-    public boolean d;
-    public es7 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class fs7 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final ThreadFactory b;
+    public final Serializable c;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(hm.L(nd6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - hm.L(nd6.a0 ? 60.0f : 0.0f), getHeight() - 1, brb.j0);
+    public fs7(vh0 vh0Var) {
+        this.a = (byte) 1;
+        this.b = Executors.defaultThreadFactory();
+        this.c = new AtomicInteger(1);
+    }
+
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Serializable serializable = this.c;
+        ThreadFactory threadFactory = this.b;
+        switch (b) {
+            case 0:
+                Thread newThread = threadFactory.newThread(new yu9(runnable, (byte) 2));
+                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
+                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
+                sb.append("GAC_Executor[");
+                sb.append(andIncrement);
+                sb.append("]");
+                newThread.setName(sb.toString());
+                return newThread;
+            case 1:
+                Thread newThread2 = threadFactory.newThread(runnable);
+                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
+                return newThread2;
+            default:
+                Thread newThread3 = threadFactory.newThread(new yu9(runnable, (byte) 2));
+                newThread3.setName((String) serializable);
+                return newThread3;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public fs7() {
+        this.a = (byte) 0;
+        this.c = new AtomicInteger();
+        this.b = Executors.defaultThreadFactory();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
+    public fs7(String str) {
+        this.a = (byte) 2;
+        this.b = Executors.defaultThreadFactory();
+        this.c = str;
     }
 }

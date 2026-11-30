@@ -1,34 +1,32 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rf4 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rg4 b;
+public final class rf4 extends FrameLayout {
+    public ImageView a;
+    public TextView b;
+    public int c;
+    public boolean d;
+    public Boolean e;
 
-    public /* synthetic */ rf4(rg4 rg4Var, byte b) {
-        this.a = b;
-        this.b = rg4Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextView textView = this.b;
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), pqb.j0);
+        }
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        rg4 rg4Var = this.b;
-        switch (b) {
-            case 0:
-                rg4Var.finishFragment();
-                break;
-            case 1:
-            case 3:
-                rg4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-            case 2:
-            default:
-                rg4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 }

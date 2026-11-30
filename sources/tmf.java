@@ -1,64 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class tmf implements Cloneable {
-    public final umf a;
-    public umf b;
+public final class tmf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public tmf(umf umfVar) {
-        this.a = umfVar;
-        if (umfVar.g()) {
-            no5.i("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (umf) umfVar.h(4, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tmf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final umf a() {
-        umf b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean g = pof.c.a(b.getClass()).g(b);
-                b.h(2, true == g ? b : null);
-            }
-            throw new fr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
         }
-        return b;
     }
 
-    public final umf b() {
-        boolean g = this.b.g();
-        umf umfVar = this.b;
-        if (!g) {
-            return umfVar;
-        }
-        umfVar.getClass();
-        pof.c.a(umfVar.getClass()).a(umfVar);
-        umfVar.d();
-        return this.b;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        umf umfVar = (umf) this.a.h(4, null);
-        pof.c.a(umfVar.getClass()).c(umfVar, this.b);
-        this.b = umfVar;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
-    public final Object clone() {
-        tmf tmfVar = (tmf) this.a.h(5, null);
-        tmfVar.b = b();
-        return tmfVar;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tmf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

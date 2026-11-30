@@ -1,35 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class eoc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class eoc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hoc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public /* synthetic */ eoc(hoc hocVar, byte b) {
+    public /* synthetic */ eoc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = hocVar;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hoc hocVar = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = hocVar.d;
-                layoutParams.x = (int) floatValue;
-                hm.N3(hocVar.c, hocVar.a, layoutParams);
+                voIPService.lambda$startGroupCall$31(tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startScreenCapture$62(tL_error);
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = hocVar.d;
-                layoutParams2.y = (int) floatValue2;
-                hm.N3(hocVar.c, hocVar.a, layoutParams2);
+                voIPService.lambda$startGroupCall$25(tL_error);
                 break;
         }
     }

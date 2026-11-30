@@ -1,18 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class mid {
-    public static final ky5 a = new ky5("COMPLETING_ALREADY", (byte) 1);
-    public static final ky5 b = new ky5("COMPLETING_WAITING_CHILDREN", (byte) 1);
-    public static final ky5 c = new ky5("COMPLETING_RETRY", (byte) 1);
-    public static final ky5 d = new ky5("TOO_LATE_TO_CANCEL", (byte) 1);
-    public static final ky5 e = new ky5("SEALED", (byte) 1);
-    public static final v34 f = new v34(false);
-    public static final v34 g = new v34(true);
-
-    public static final Object a(Object obj) {
-        dr5 dr5Var = obj instanceof dr5 ? (dr5) obj : null;
-        return dr5Var != null ? dr5Var.a : obj;
-    }
+public abstract /* synthetic */ class mid {
+    public static final px5 a = new px5("NO_OWNER", (byte) 1);
 }

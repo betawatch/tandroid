@@ -1,69 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qs1 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
+public final class qs1 extends de0 {
+    public final zra H;
+    private Path I;
+    public final float[] J;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qs1(zv1 zv1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zv1Var;
+    public qs1(Activity activity) {
+        super(activity);
+        this.H = new zra();
+        this.I = new Path();
+        this.J = new float[8];
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                zv1 zv1Var = this.b;
-                if (view == zv1Var.j3) {
-                    ImageView imageView = zv1Var.h3;
-                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
-                    ImageView imageView2 = zv1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hm.L(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                this.b.Ad.s(2, i == 0, getMeasuredWidth() > 0);
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.X0;
+            float f = iArr[0];
+            float[] fArr = this.J;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.I.rewind();
+            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.I);
+            int o = en2.o(-1, 82);
+            zra zraVar = this.H;
+            zraVar.i(o);
+            zraVar.setBounds(0, 0, getWidth(), getHeight());
+            zraVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 }

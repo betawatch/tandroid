@@ -1,27 +1,64 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class efa extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return hm.W(LaunchActivity.H1);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class efa extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+
+    public efa(Context context, ck9 ck9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
     }
 
-    @Override // org.telegram.ui.ActionBar.e, ts5
-    public final Activity getParentActivity() {
-        Activity W = hm.W(a.b);
-        return W == null ? LaunchActivity.H1 : W;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.a), TLObject.FLAG_30));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public efa(Context context, Object obj) {
+        this(context, (ck9) null);
+    }
+
+    public efa(Context context) {
+        this(context, (ck9) null);
+    }
+
+    public efa(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 }

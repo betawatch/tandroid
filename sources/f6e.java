@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f6e implements et7 {
-    public static final f6e a = new f6e();
+public final class f6e extends c4 {
+    public static final Parcelable.Creator<f6e> CREATOR = new exd((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        int i2 = this.a;
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        a1f.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        a1f.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        a1f.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        a1f.s(parcel, r);
     }
 }

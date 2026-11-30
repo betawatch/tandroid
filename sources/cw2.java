@@ -1,34 +1,196 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cw2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
-    public final /* synthetic */ Object c;
+public final class cw2 extends sf0 {
+    public final ContentResolver a;
+    public Uri b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public /* synthetic */ cw2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    public cw2(Context context) {
+        super(false);
+        this.a = context.getContentResolver();
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                rw2 rw2Var = (rw2) obj3;
-                return collator.compare(nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
-            default:
-                zj6 zj6Var = (zj6) obj3;
-                return collator.compare(nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj).user_id), true), nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+    @Override // q73
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new bw2(e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new bw2(e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new bw2(e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
         }
+    }
+
+    @Override // q73
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // q73
+    public final long open(w73 w73Var) {
+        int i;
+        AssetFileDescriptor openAssetFileDescriptor;
+        long j;
+        try {
+            try {
+                Uri uri = w73Var.a;
+                long j2 = w73Var.f;
+                long j3 = w73Var.e;
+                Uri normalizeScheme = uri.normalizeScheme();
+                this.b = normalizeScheme;
+                transferInitializing(w73Var);
+                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
+                ContentResolver contentResolver = this.a;
+                if (equals) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
+                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
+                } else {
+                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
+                }
+                this.c = openAssetFileDescriptor;
+                if (openAssetFileDescriptor == null) {
+                    i = 2000;
+                    try {
+                        throw new bw2(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
+                    } catch (IOException e) {
+                        e = e;
+                        throw new bw2(e, e instanceof FileNotFoundException ? 2005 : i);
+                    }
+                }
+                long length = openAssetFileDescriptor.getLength();
+                FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
+                this.d = fileInputStream;
+                if (length != -1 && j3 > length) {
+                    throw new bw2(null, 2008);
+                }
+                long startOffset = openAssetFileDescriptor.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new bw2(null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    long size = channel.size();
+                    if (size == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = size - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new bw2(null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new bw2(null, 2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(w73Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (bw2 e2) {
+                throw e2;
+            }
+        } catch (IOException e3) {
+            e = e3;
+            i = 2000;
+        }
+    }
+
+    @Override // i73
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new bw2(e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = xec.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.e;
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

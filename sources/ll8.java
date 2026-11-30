@@ -1,45 +1,27 @@
 // default package
 
-import android.view.View;
-import android.widget.RelativeLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PopupNotificationActivity;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ll8 extends RelativeLayout {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final /* synthetic */ class ll8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ol8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ll8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
-        super(popupNotificationActivity2);
-        this.a = popupNotificationActivity;
+    public /* synthetic */ ll8(ol8 ol8Var, byte b) {
+        this.a = b;
+        this.b = ol8Var;
     }
 
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTag() instanceof String) {
-                int left = childAt.getLeft();
-                PopupNotificationActivity popupNotificationActivity = this.a;
-                childAt.layout(left, hm.L(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
-            }
-        }
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
-        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getTag() instanceof String) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - hm.L(3.0f), TLObject.FLAG_30));
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ol8 ol8Var = this.b;
+        switch (b) {
+            case 0:
+                ol8Var.a(true);
+                break;
+            default:
+                ol8Var.d();
+                break;
         }
     }
 }

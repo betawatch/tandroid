@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class cg8 {
-    public final boolean a;
+import android.view.TextureView;
 
-    public cg8(boolean z) {
-        this.a = z;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface cg8 {
+    TextureView D();
+
+    void J(y57 y57Var);
+
+    void k(y57 y57Var);
 }

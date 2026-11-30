@@ -1,374 +1,755 @@
 // default package
 
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import android.graphics.RectF;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.text.style.CharacterStyle;
+import android.util.Base64;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
-import org.telegram.messenger.beta.R;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.Executor;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cdf {
-    public static final hg6 u = new hg6("MediaNotificationProxy", null);
-    public final Context a;
-    public final NotificationManager b;
-    public final uq7 c;
-    public final ComponentName d;
-    public final ComponentName e;
-    public ArrayList f = new ArrayList();
-    public int[] g;
-    public final long h;
-    public final hn2 i;
-    public final Resources j;
-    public a01 k;
-    public ufb l;
-    public qp7 m;
-    public qp7 n;
-    public qp7 o;
-    public qp7 p;
-    public qp7 q;
-    public qp7 r;
-    public qp7 s;
-    public qp7 t;
+public final class cdf implements cr2, hqa, p5c, n51, dr2, x3a, lea, p30, o73, zn6, p84, yb2, zw9, gt7, cl1 {
+    public static cdf F;
+    public static cdf b;
+    public final /* synthetic */ byte a;
+    public static final cdf c = new cdf(1);
+    public static final cdf d = new cdf(2);
+    public static final /* synthetic */ cdf e = new cdf(3);
+    public static final /* synthetic */ cdf f = new cdf(4);
+    public static final cdf h = new cdf(5);
+    public static final cdf n = new cdf(6);
+    public static final cdf r = new cdf(7);
+    public static final /* synthetic */ cdf s = new cdf(8);
+    public static final cdf w = new cdf(9);
+    public static final cdf x = new cdf(10);
+    public static final cdf y = new cdf(11);
+    public static final cdf E = new cdf(12);
 
-    public cdf(Context context) {
-        this.a = context;
-        NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
-        this.b = notificationManager;
-        hg6 hg6Var = je1.l;
-        hze.e("Must be called from the main thread.");
-        je1 je1Var = je1.n;
-        hze.h(je1Var);
-        hze.e("Must be called from the main thread.");
-        me1 me1Var = je1Var.e;
-        hze.h(me1Var);
-        ke1 ke1Var = me1Var.f;
-        hze.h(ke1Var);
-        uq7 uq7Var = ke1Var.d;
-        hze.h(uq7Var);
-        this.c = uq7Var;
-        ke1Var.b();
-        Resources resources = context.getResources();
-        this.j = resources;
-        this.d = new ComponentName(context.getApplicationContext(), ke1Var.a);
-        String str = uq7Var.d;
-        if (TextUtils.isEmpty(str)) {
-            this.e = null;
-        } else {
-            this.e = new ComponentName(context.getApplicationContext(), str);
-        }
-        this.h = uq7Var.c;
-        int dimensionPixelSize = resources.getDimensionPixelSize(uq7Var.I);
-        this.i = new hn2(context.getApplicationContext(), new bo5(1, dimensionPixelSize, dimensionPixelSize));
-        if (bze.a() && notificationManager != null) {
-            NotificationChannel notificationChannel = new NotificationChannel("cast_media_notification", context.getResources().getString(R.string.media_notification_channel_name), 2);
-            notificationChannel.setShowBadge(false);
-            notificationManager.createNotificationChannel(notificationChannel);
-        }
-        idf.a(k9f.v0);
+    public /* synthetic */ cdf(byte b2) {
+        this.a = b2;
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    public final qp7 a(String str) {
-        int i;
-        int i2;
-        int hashCode = str.hashCode();
-        long j = this.h;
-        PendingIntent pendingIntent = null;
-        Resources resources = this.j;
-        Context context = this.a;
-        ComponentName componentName = this.d;
-        uq7 uq7Var = this.c;
-        switch (hashCode) {
-            case -1699820260:
-                if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
-                    qp7 qp7Var = this.r;
-                    if (qp7Var != null) {
-                        return qp7Var;
-                    }
-                    Intent intent = new Intent(MediaIntentReceiver.ACTION_REWIND);
-                    intent.setComponent(componentName);
-                    intent.putExtra(MediaIntentReceiver.EXTRA_SKIP_STEP_MS, j);
-                    PendingIntent broadcast = PendingIntent.getBroadcast(context, 0, intent, 201326592);
-                    hg6 hg6Var = wof.a;
-                    int i3 = uq7Var.E;
-                    if (j == 10000) {
-                        i3 = uq7Var.F;
-                    } else if (j == 30000) {
-                        i3 = uq7Var.G;
-                    }
-                    int i4 = uq7Var.S;
-                    if (j == 10000) {
-                        i4 = uq7Var.T;
-                    } else if (j == 30000) {
-                        i4 = uq7Var.U;
-                    }
-                    qp7 b = new pp7(i3, broadcast, resources.getString(i4)).b();
-                    this.r = b;
-                    return b;
-                }
-                break;
-            case -945151566:
-                if (str.equals(MediaIntentReceiver.ACTION_SKIP_NEXT)) {
-                    boolean z = this.k.c;
-                    qp7 qp7Var2 = this.o;
-                    if (qp7Var2 != null) {
-                        return qp7Var2;
-                    }
-                    if (z) {
-                        Intent intent2 = new Intent(MediaIntentReceiver.ACTION_SKIP_NEXT);
-                        intent2.setComponent(componentName);
-                        pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, 67108864);
-                    }
-                    qp7 b2 = new pp7(uq7Var.r, pendingIntent, resources.getString(uq7Var.N)).b();
-                    this.o = b2;
-                    return b2;
-                }
-                break;
-            case -945080078:
-                if (str.equals(MediaIntentReceiver.ACTION_SKIP_PREV)) {
-                    boolean z2 = this.k.d;
-                    qp7 qp7Var3 = this.p;
-                    if (qp7Var3 != null) {
-                        return qp7Var3;
-                    }
-                    if (z2) {
-                        Intent intent3 = new Intent(MediaIntentReceiver.ACTION_SKIP_PREV);
-                        intent3.setComponent(componentName);
-                        pendingIntent = PendingIntent.getBroadcast(context, 0, intent3, 67108864);
-                    }
-                    qp7 b3 = new pp7(uq7Var.s, pendingIntent, resources.getString(uq7Var.O)).b();
-                    this.p = b3;
-                    return b3;
-                }
-                break;
-            case -668151673:
-                if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
-                    qp7 qp7Var4 = this.t;
-                    if (qp7Var4 != null) {
-                        return qp7Var4;
-                    }
-                    Intent intent4 = new Intent(MediaIntentReceiver.ACTION_STOP_CASTING);
-                    intent4.setComponent(componentName);
-                    qp7 b4 = new pp7(uq7Var.H, PendingIntent.getBroadcast(context, 0, intent4, 67108864), resources.getString(uq7Var.V)).b();
-                    this.t = b4;
-                    return b4;
-                }
-                break;
-            case -124479363:
-                if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
-                    qp7 qp7Var5 = this.s;
-                    if (qp7Var5 != null) {
-                        return qp7Var5;
-                    }
-                    Intent intent5 = new Intent(MediaIntentReceiver.ACTION_DISCONNECT);
-                    intent5.setComponent(componentName);
-                    qp7 b5 = new pp7(uq7Var.H, PendingIntent.getBroadcast(context, 0, intent5, 67108864), resources.getString(uq7Var.V, "")).b();
-                    this.s = b5;
-                    return b5;
-                }
-                break;
-            case 235550565:
-                if (str.equals(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK)) {
-                    a01 a01Var = this.k;
-                    int i5 = a01Var.b;
-                    if (!a01Var.a) {
-                        qp7 qp7Var6 = this.m;
-                        if (qp7Var6 != null) {
-                            return qp7Var6;
-                        }
-                        Intent intent6 = new Intent(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK);
-                        intent6.setComponent(componentName);
-                        qp7 b6 = new pp7(uq7Var.n, PendingIntent.getBroadcast(context, 0, intent6, 67108864), resources.getString(uq7Var.M)).b();
-                        this.m = b6;
-                        return b6;
-                    }
-                    qp7 qp7Var7 = this.n;
-                    if (qp7Var7 != null) {
-                        return qp7Var7;
-                    }
-                    if (i5 == 2) {
-                        i = uq7Var.f;
-                        i2 = uq7Var.K;
-                    } else {
-                        i = uq7Var.h;
-                        i2 = uq7Var.L;
-                    }
-                    Intent intent7 = new Intent(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK);
-                    intent7.setComponent(componentName);
-                    qp7 b7 = new pp7(i, PendingIntent.getBroadcast(context, 0, intent7, 67108864), resources.getString(i2)).b();
-                    this.n = b7;
-                    return b7;
-                }
-                break;
-            case 1362116196:
-                if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
-                    qp7 qp7Var8 = this.q;
-                    if (qp7Var8 != null) {
-                        return qp7Var8;
-                    }
-                    Intent intent8 = new Intent(MediaIntentReceiver.ACTION_FORWARD);
-                    intent8.setComponent(componentName);
-                    intent8.putExtra(MediaIntentReceiver.EXTRA_SKIP_STEP_MS, j);
-                    PendingIntent broadcast2 = PendingIntent.getBroadcast(context, 0, intent8, 201326592);
-                    hg6 hg6Var2 = wof.a;
-                    int i6 = uq7Var.w;
-                    if (j == 10000) {
-                        i6 = uq7Var.x;
-                    } else if (j == 30000) {
-                        i6 = uq7Var.y;
-                    }
-                    int i7 = uq7Var.P;
-                    if (j == 10000) {
-                        i7 = uq7Var.Q;
-                    } else if (j == 30000) {
-                        i7 = uq7Var.R;
-                    }
-                    qp7 b8 = new pp7(i6, broadcast2, resources.getString(i7)).b();
-                    this.q = b8;
-                    return b8;
-                }
-                break;
+    public static String B0(ij5 ij5Var) {
+        String str = ij5Var.a;
+        if ("br".equals(str)) {
+            return "\n";
         }
-        hg6 hg6Var3 = u;
-        Log.e(hg6Var3.a, hg6Var3.d("Action: %s is not a pre-defined action.", str));
+        if ("img".equals(str)) {
+            String str2 = (String) ij5Var.a().get("alt");
+            return (str2 == null || str2.length() == 0) ? "￼" : str2;
+        }
+        if ("iframe".equals(str)) {
+            return " ";
+        }
         return null;
     }
 
-    public final void b() {
-        PendingIntent activities;
-        qp7 a;
-        NotificationManager notificationManager = this.b;
-        if (notificationManager == null || this.k == null) {
+    public static synchronized void D0() {
+        synchronized (cdf.class) {
+            if (b == null) {
+                b = new cdf((byte) 0);
+            }
+        }
+    }
+
+    public static String x0() {
+        UUID randomUUID = UUID.randomUUID();
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[17]);
+        wrap.putLong(randomUUID.getMostSignificantBits());
+        wrap.putLong(randomUUID.getLeastSignificantBits());
+        byte[] array = wrap.array();
+        byte b2 = array[0];
+        array[16] = b2;
+        array[0] = (byte) ((15 & b2) | ep7.w1);
+        return new String(Base64.encode(array, 11), Charset.defaultCharset()).substring(0, 22);
+    }
+
+    public static uda z0(w6f w6fVar) {
+        boolean z = false;
+        return new uda(System.currentTimeMillis() + 3600000, new g30(8), new j00(true, z, z), 10.0d, 1.2d, 60);
+    }
+
+    @Override // yb2
+    public final boolean A1(gm gmVar) {
+        return false;
+    }
+
+    @Override // gt7
+    public final k1a C() {
+        return new qc0(-9223372036854775807L);
+    }
+
+    @Override // yb2
+    public final boolean E(ec2 ec2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean G0(ec2 ec2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // yb2
+    public final fg8 J1() {
+        return null;
+    }
+
+    @Override // yb2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean L1(long j) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // yb2
+    public final String M0(ec2 ec2Var) {
+        return null;
+    }
+
+    @Override // yb2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // yb2
+    public final int P(ec2 ec2Var) {
+        return 0;
+    }
+
+    @Override // yb2
+    public final boolean P0(ec2 ec2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // zn6
+    public final boolean R(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean R1(y57 y57Var) {
+        return true;
+    }
+
+    @Override // yb2
+    public final lv1 S() {
+        return null;
+    }
+
+    @Override // zn6
+    public final int V() {
+        return MediaCodecList.getCodecCount();
+    }
+
+    @Override // yb2
+    public final boolean V1(ec2 ec2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean W1(ec2 ec2Var) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // cl1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // yb2
+    public final CharacterStyle a0(ec2 ec2Var) {
+        return null;
+    }
+
+    @Override // p5c
+    public final Object apply(Object obj) {
+        mbf mbfVar = (mbf) obj;
+        try {
+            int i = mbfVar.i();
+            byte[] bArr = new byte[i];
+            ulf ulfVar = new ulf(i, bArr);
+            gof a = dof.c.a(mbf.class);
+            ltd ltdVar = ulfVar.a;
+            if (ltdVar == null) {
+                ltdVar = new ltd();
+                Charset charset = rmf.a;
+                ltdVar.a = ulfVar;
+                ulfVar.a = ltdVar;
+            }
+            a.g(mbfVar, ltdVar);
+            if (i - ulfVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            wtb.j(me4.y("Serializing ", mbfVar.getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
+    }
+
+    @Override // yb2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // cr2
+    public final Object b0(jm2 jm2Var) {
+        switch (this.a) {
+            case 1:
+                Object g = jm2Var.g(new q29(ok0.class, Executor.class));
+                g.getClass();
+                return new y54((Executor) g);
+            case 2:
+            default:
+                return new xud((x0e) jm2Var.a(x0e.class), (z54) jm2Var.a(z54.class));
+            case 3:
+                return new y0e((rh7) jm2Var.a(rh7.class));
+        }
+    }
+
+    @Override // cl1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // yb2
+    public final boolean c0() {
+        return false;
+    }
+
+    @Override // o73
+    public final q73 createDataSource() {
+        return new sb4(false);
+    }
+
+    @Override // zn6
+    public final MediaCodecInfo e(int i) {
+        return MediaCodecList.getCodecInfoAt(i);
+    }
+
+    @Override // p84
+    public final o4c e0(int i, int i2) {
+        return new zo3();
+    }
+
+    @Override // dr2
+    public final List f(ComponentRegistrar componentRegistrar) {
+        ArrayList arrayList = new ArrayList();
+        for (oq2 oq2Var : componentRegistrar.getComponents()) {
+            String str = oq2Var.a;
+            if (str != null) {
+                w72 w72Var = new w72((Object) str, (Object) oq2Var, (byte) 9);
+                Set set = oq2Var.b;
+                Set set2 = oq2Var.c;
+                byte b2 = oq2Var.d;
+                boolean z = oq2Var.e;
+                oq2Var = new oq2(str, set, set2, b2, z ? 1 : 0, w72Var, oq2Var.g);
+            }
+            arrayList.add(oq2Var);
+        }
+        return arrayList;
+    }
+
+    @Override // n51
+    public final byte[] g(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
+    }
+
+    @Override // yb2
+    public final boolean h() {
+        byte b2 = this.a;
+        return true;
+    }
+
+    @Override // cl1
+    public final boolean i0(fl1 fl1Var, float f2, float f3) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // yb2
+    public final /* synthetic */ boolean j1(y57 y57Var) {
+        return dp1.a(y57Var);
+    }
+
+    @Override // yb2
+    public final boolean j2(ec2 ec2Var, y57 y57Var) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean k0(ec2 ec2Var, boolean z) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean k1(ec2 ec2Var, int i) {
+        return false;
+    }
+
+    @Override // yb2
+    public final rob l2() {
+        return null;
+    }
+
+    @Override // yb2
+    public final boolean o0(ec2 ec2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // gt7
+    public final long p(lb3 lb3Var) {
+        return -1L;
+    }
+
+    @Override // p30
+    public final void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i < i2) {
+            kr5.i("Illegal use of DownsampleAudioResampler");
             return;
         }
-        ufb ufbVar = this.l;
-        Bitmap bitmap = ufbVar == null ? null : (Bitmap) ufbVar.c;
-        Context context = this.a;
-        bq7 bq7Var = new bq7(context, "cast_media_notification");
-        bq7Var.g(bitmap);
-        uq7 uq7Var = this.c;
-        bq7Var.F.icon = uq7Var.e;
-        bq7Var.e = bq7.c((String) this.k.f);
-        int i = 0;
-        bq7Var.f = bq7.c(this.j.getString(uq7Var.J, (String) this.k.g));
-        bq7Var.f(2, true);
-        bq7Var.k = false;
-        bq7Var.x = 1;
-        ComponentName componentName = this.e;
-        if (componentName == null) {
-            activities = null;
-        } else {
-            Intent intent = new Intent();
-            intent.putExtra("targetActivity", componentName);
-            intent.setAction(componentName.flattenToString());
-            intent.setComponent(componentName);
-            ArrayList arrayList = new ArrayList();
-            ComponentName component = intent.getComponent();
-            if (component == null) {
-                component = intent.resolveActivity(context.getPackageManager());
-            }
-            if (component != null) {
-                int size = arrayList.size();
-                try {
-                    for (Intent a2 = sxe.a(context, component); a2 != null; a2 = sxe.a(context, a2.getComponent())) {
-                        arrayList.add(size, a2);
-                    }
-                } catch (PackageManager.NameNotFoundException e) {
-                    Log.e("TaskStackBuilder", "Bad ComponentName while traversing activity parent metadata");
-                    throw new IllegalArgumentException(e);
+        if (i3 != 1 && i3 != 2) {
+            kr5.i(ck9.k(i3, "Illegal use of DownsampleAudioResampler. Channels:"));
+            return;
+        }
+        int remaining = shortBuffer.remaining() / i3;
+        int ceil = (int) Math.ceil((i2 / i) * remaining);
+        int i4 = remaining - ceil;
+        float f2 = ceil;
+        float f3 = f2 / f2;
+        float f4 = i4;
+        float f5 = f4 / f4;
+        while (ceil > 0 && i4 > 0) {
+            if (f3 >= f5) {
+                shortBuffer2.put(shortBuffer.get());
+                if (i3 == 2) {
+                    shortBuffer2.put(shortBuffer.get());
                 }
-            }
-            arrayList.add(intent);
-            if (arrayList.isEmpty()) {
-                okb.g("No intents added to TaskStackBuilder; cannot getPendingIntent");
-                return;
+                ceil--;
+                f3 = ceil / f2;
             } else {
-                Intent[] intentArr = (Intent[]) arrayList.toArray(new Intent[0]);
-                intentArr[0] = new Intent(intentArr[0]).addFlags(268484608);
-                activities = PendingIntent.getActivities(context, 1, intentArr, 201326592, null);
+                shortBuffer.position(shortBuffer.position() + i3);
+                i4--;
+                f5 = i4 / f4;
             }
         }
-        if (activities != null) {
-            bq7Var.g = activities;
+    }
+
+    @Override // yb2
+    public final boolean s0(ec2 ec2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // zn6
+    public final boolean t(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return "secure-playback".equals(str) && "video/avc".equals(str2);
+    }
+
+    @Override // zn6
+    public final boolean t0() {
+        return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return "NoDeclaredBrand";
+            default:
+                return super.toString();
         }
-        e1e e1eVar = uq7Var.W;
-        hg6 hg6Var = u;
-        if (e1eVar != null) {
-            hg6Var.b("actionsProvider != null", new Object[0]);
-            int[] b = wof.b(e1eVar);
-            this.g = b == null ? null : (int[]) b.clone();
-            ArrayList a3 = wof.a(e1eVar);
-            this.f = new ArrayList();
-            if (a3 != null) {
-                int size2 = a3.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj = a3.get(i2);
-                    i2++;
-                    ap7 ap7Var = (ap7) obj;
-                    String str = ap7Var.a;
-                    if (str.equals(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK) || str.equals(MediaIntentReceiver.ACTION_SKIP_NEXT) || str.equals(MediaIntentReceiver.ACTION_SKIP_PREV) || str.equals(MediaIntentReceiver.ACTION_FORWARD) || str.equals(MediaIntentReceiver.ACTION_REWIND) || str.equals(MediaIntentReceiver.ACTION_STOP_CASTING) || str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
-                        a = a(str);
-                    } else {
-                        Intent intent2 = new Intent(str);
-                        intent2.setComponent(this.d);
-                        a = new pp7(ap7Var.b, PendingIntent.getBroadcast(context, 0, intent2, 67108864), ap7Var.c).b();
-                    }
-                    if (a != null) {
-                        this.f.add(a);
-                    }
-                }
-            }
-        } else {
-            hg6Var.b("actionsProvider == null", new Object[0]);
-            this.f = new ArrayList();
-            ArrayList arrayList2 = uq7Var.a;
-            int size3 = arrayList2.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj2 = arrayList2.get(i3);
-                i3++;
-                qp7 a4 = a((String) obj2);
-                if (a4 != null) {
-                    this.f.add(a4);
-                }
-            }
-            int[] iArr = uq7Var.b;
-            this.g = (int[]) Arrays.copyOf(iArr, iArr.length).clone();
-        }
-        ArrayList arrayList3 = this.f;
-        int size4 = arrayList3.size();
-        while (i < size4) {
-            Object obj3 = arrayList3.get(i);
-            i++;
-            qp7 qp7Var = (qp7) obj3;
-            if (qp7Var != null) {
-                bq7Var.b.add(qp7Var);
-            }
-        }
-        cq7 cq7Var = new cq7();
-        cq7Var.e = null;
-        int[] iArr2 = this.g;
-        if (iArr2 != null) {
-            cq7Var.e = iArr2;
-        }
-        MediaSessionCompat$Token mediaSessionCompat$Token = (MediaSessionCompat$Token) this.k.e;
-        if (mediaSessionCompat$Token != null) {
-            cq7Var.f = mediaSessionCompat$Token;
-        }
-        bq7Var.i(cq7Var);
-        notificationManager.notify("castMediaNotification", 1, bq7Var.b());
+    }
+
+    @Override // yb2
+    public final String u(long j) {
+        return null;
+    }
+
+    @Override // yb2
+    public final void u1(ec2 ec2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        n01.u(ec2Var.getContext(), str);
+    }
+
+    @Override // lea
+    public final uda v0(w6f w6fVar, JSONObject jSONObject) {
+        return z0(w6fVar);
+    }
+
+    @Override // cl1
+    public final e w() {
+        return null;
+    }
+
+    @Override // yb2
+    public final boolean w0(ec2 ec2Var) {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override // yb2
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override // p84
+    public final void D() {
+    }
+
+    @Override // yb2
+    public final void Q0() {
+    }
+
+    @Override // yb2
+    public final void d() {
+    }
+
+    @Override // yb2
+    public final void d2() {
+    }
+
+    @Override // yb2
+    public final void i() {
+    }
+
+    @Override // yb2
+    public final void k2() {
+    }
+
+    @Override // yb2
+    public final void r() {
+    }
+
+    @Override // yb2
+    public final void r0() {
+    }
+
+    @Override // yb2
+    public final void z1() {
+    }
+
+    @Override // yb2
+    public final void A(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void C0(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void G(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void G1(ec2 ec2Var) {
+    }
+
+    @Override // cl1
+    public final void I(long j) {
+    }
+
+    @Override // yb2
+    public final void I1(ec2 ec2Var) {
+    }
+
+    @Override // cl1
+    public final void J(fl1 fl1Var) {
+    }
+
+    @Override // yb2
+    public final void J0(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void N0(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void N1(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void O(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void Q(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void T(y57 y57Var) {
+    }
+
+    @Override // yb2
+    public final void U0(ec2 ec2Var) {
+    }
+
+    @Override // cl1
+    public final void X(fl1 fl1Var) {
+    }
+
+    @Override // yb2
+    public final void Y(int i) {
+    }
+
+    @Override // yb2
+    public final void Y0(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void a1(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void d0(y57 y57Var) {
+    }
+
+    @Override // yb2
+    public final void e2(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void g0(String str) {
+    }
+
+    @Override // yb2
+    public final void h1(ec2 ec2Var) {
+    }
+
+    @Override // cl1
+    public final void j(fl1 fl1Var) {
+    }
+
+    @Override // yb2
+    public final void j0(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void l(ec2 ec2Var) {
+    }
+
+    @Override // p84
+    public final void m0(k1a k1aVar) {
+    }
+
+    @Override // yb2
+    public final void m2(ec2 ec2Var) {
+    }
+
+    @Override // yb2
+    public final void n1(v57 v57Var) {
+    }
+
+    @Override // cl1
+    public final void o(fl1 fl1Var) {
+    }
+
+    @Override // gt7
+    public final void p0(long j) {
+    }
+
+    @Override // yb2
+    public final void v1(ec2 ec2Var) {
+    }
+
+    @Override // cl1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // yb2
+    public final void A0(ec2 ec2Var, boolean z) {
+    }
+
+    @Override // cl1
+    public final void B(fl1 fl1Var, int i) {
+    }
+
+    @Override // yb2
+    public final void I0(ec2 ec2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // yb2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // yb2
+    public final void M1(ec2 ec2Var, q58 q58Var) {
+    }
+
+    @Override // yb2
+    public final void U(ec2 ec2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // yb2
+    public final void U1(ec2 ec2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // yb2
+    public final void h0(ec2 ec2Var, int i) {
+    }
+
+    @Override // cl1
+    public final void k(fl1 fl1Var, String str) {
+    }
+
+    @Override // yb2
+    public final void l0(ec2 ec2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // yb2
+    public final void l1(ec2 ec2Var, boolean z) {
+    }
+
+    @Override // yb2
+    public final void q1(ec2 ec2Var, int i) {
+    }
+
+    @Override // yb2
+    public final void u0(ec2 ec2Var, long j) {
+    }
+
+    @Override // yb2
+    public final void y1(ec2 ec2Var, iq0 iq0Var) {
+    }
+
+    @Override // yb2
+    public final void F(ec2 ec2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // yb2
+    public final void F1(ec2 ec2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // yb2
+    public final void K0(ec2 ec2Var, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void L(ec2 ec2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // yb2
+    public final void a2(ec2 ec2Var, float f2, float f3) {
+    }
+
+    @Override // cl1
+    public final void f0(fl1 fl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // yb2
+    public final void f1(ec2 ec2Var, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void h2(ec2 ec2Var, boolean z, boolean z2) {
+    }
+
+    @Override // cl1
+    public final void n(fl1 fl1Var, int i, int i2) {
+    }
+
+    @Override // yb2
+    public final void n0(ec2 ec2Var, int i, int i2) {
+    }
+
+    @Override // cl1
+    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // yb2
+    public final void r1(ec2 ec2Var, boolean z, boolean z2) {
+    }
+
+    @Override // yb2
+    public final void v(ec2 ec2Var, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void W(ec2 ec2Var, TLRPC.User user, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void m(ec2 ec2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // zw9
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+    }
+
+    @Override // zw9
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+    }
+
+    @Override // yb2
+    public final void q0(ec2 ec2Var, float f2, float f3, boolean z) {
+    }
+
+    @Override // yb2
+    public final void z(ec2 ec2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // yb2
+    public final void H(ec2 ec2Var, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // yb2
+    public final void V0(ec2 ec2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void c1(ec2 ec2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // cl1
+    public final void y(fl1 fl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override // yb2
+    public final void T1(ec2 ec2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // yb2
+    public final void t1(y57 y57Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

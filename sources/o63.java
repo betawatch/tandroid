@@ -1,55 +1,66 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r63 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class o63 implements pb6 {
+    public final /* synthetic */ r63 a;
 
-    public /* synthetic */ o63(r63 r63Var, byte b) {
-        this.a = b;
-        this.b = r63Var;
+    public /* synthetic */ o63(r63 r63Var) {
+        this.a = r63Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        r63 r63Var = this.b;
-        switch (b) {
-            case 0:
-                if (r63Var.b == null && (view = r63Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        r63Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = r63Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || r63Var.e) {
-                        try {
-                            r63Var.performHapticFeedback(3, 2);
-                            r63Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        r63Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        r63Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (r63Var.f) {
-                            r63Var.postDelayed(r63Var.h, 50L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                r63Var.n = false;
-                r63Var.f = true;
-                r63Var.h.run();
-                break;
+    public final void a() {
+        long j;
+        r63 r63Var = this.a;
+        synchronized (okd.b) {
+            j = okd.c ? okd.d : -9223372036854775807L;
         }
+        r63Var.N = j;
+        r63Var.z(true);
+    }
+
+    @Override // pb6
+    public final qb6 c2(sb6 sb6Var, long j, long j2, IOException iOException, int i) {
+        g08 g08Var = (g08) sb6Var;
+        r63 r63Var = this.a;
+        kp kpVar = r63Var.r;
+        mb6 mb6Var = new mb6(g08Var.a, g08Var.b, j);
+        p4b p4bVar = g08Var.d;
+        mb6Var.d = p4bVar.c;
+        mb6Var.e = p4bVar.d;
+        mb6Var.f = j2;
+        mb6Var.g = p4bVar.b;
+        kpVar.s(new nb6(mb6Var), g08Var.c, iOException, true);
+        r63Var.n.getClass();
+        r63Var.y(iOException);
+        return vy6.y;
+    }
+
+    @Override // pb6
+    public final void f(sb6 sb6Var, long j, long j2, boolean z) {
+        this.a.x((g08) sb6Var, j, j2);
+    }
+
+    @Override // pb6
+    public final void f0(sb6 sb6Var, long j, long j2) {
+        g08 g08Var = (g08) sb6Var;
+        r63 r63Var = this.a;
+        mb6 mb6Var = new mb6(g08Var.a, g08Var.b, j);
+        p4b p4bVar = g08Var.d;
+        mb6Var.d = p4bVar.c;
+        mb6Var.e = p4bVar.d;
+        mb6Var.f = j2;
+        mb6Var.g = p4bVar.b;
+        nb6 nb6Var = new nb6(mb6Var);
+        r63Var.n.getClass();
+        r63Var.r.p(nb6Var, g08Var.c);
+        r63Var.N = ((Long) g08Var.f).longValue() - j;
+        r63Var.z(true);
+    }
+
+    @Override // pb6
+    public final void R0(sb6 sb6Var, long j, long j2, int i) {
     }
 }

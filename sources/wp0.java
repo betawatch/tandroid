@@ -1,224 +1,401 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_forum;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class wp0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public qnb h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public ir0 j;
-    public gr0 k;
-    public boolean l;
-    public boolean m;
-    private final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public uc6 r;
-    public hg0 s;
-    public Drawable t;
-    public wm u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class wp0 extends rf0 {
+    public static volatile wp0[] f = new wp0[4];
+    public final kp9 a;
+    public final kp9 b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public wp0(Runnable runnable) {
-        this.a = runnable;
+    public wp0(int i) {
+        super(i);
+        this.a = new kp9((byte) 10);
+        this.b = new kp9((byte) 10);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        this.e = a.b.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0277  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x028d  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x02b5  */
+    public static wp0 b(int i) {
+        wp0 wp0Var;
+        wp0 wp0Var2 = f[i];
+        if (wp0Var2 != null) {
+            return wp0Var2;
+        }
+        synchronized (wp0.class) {
+            wp0Var = f[i];
+            if (wp0Var == null) {
+                wp0[] wp0VarArr = f;
+                wp0 wp0Var3 = new wp0(i);
+                wp0VarArr[i] = wp0Var3;
+                wp0Var = wp0Var3;
+            }
+        }
+        return wp0Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0111  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:75:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0117  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean a(Canvas canvas, RectF rectF, boolean z, boolean z2, boolean z3, wqb wqbVar) {
-        float b = b();
-        canvas.save();
-        if (b != 1.0f) {
-            canvas.scale(b, b, rectF.centerX(), rectF.centerY());
+    public final boolean a(final TLObject tLObject, List list, final Runnable runnable) {
+        TLRPC.InputPeer inputPeer;
+        TLRPC.InputPeer inputPeer2;
+        TLRPC.InputPeer inputPeer3;
+        long j;
+        long j2;
+        String str;
+        long D;
+        if (list == null || list.isEmpty() || this.c.remove(tLObject)) {
+            return true;
         }
-        float L = hm.L(Math.min(6.75f, rha.U0));
-        float[] fArr = this.q;
-        Arrays.fill(fArr, L);
-        if ((this.g & 9) == 9) {
-            float L2 = hm.L(rha.U0);
-            fArr[7] = L2;
-            fArr[6] = L2;
-        }
-        if ((this.g & 10) == 10) {
-            float L3 = hm.L(rha.U0);
-            fArr[5] = L3;
-            fArr[4] = L3;
-        }
-        this.n.rewind();
-        this.n.addRoundRect(rectF, fArr, Path.Direction.CW);
-        canvas.drawPath(this.n, brb.U0("paintChatActionBackground", wqbVar));
-        gr0 gr0Var = this.k;
-        boolean z4 = true;
-        int a = gr0Var != null ? gr0Var.a() : 1;
-        if (a != 1) {
-            int F = um8.F(a);
-            Paint paint = this.o;
-            if (F == 1) {
-                paint.setColor(brb.p1(0.7f, brb.v0(brb.Ul, wqbVar)));
-            } else if (F == 2) {
-                paint.setColor(brb.p1(0.7f, brb.v0(brb.Wl, wqbVar)));
-            } else if (F == 3) {
-                paint.setColor(brb.p1(0.7f, brb.v0(brb.Vl, wqbVar)));
-            }
-            canvas.drawPath(this.n, paint);
-        }
-        if ((wqbVar != null ? wqbVar.g() : brb.b1()) && (a == 1 || (wqbVar != null && wqbVar.a()))) {
-            canvas.drawPath(this.n, brb.h2);
-        }
-        canvas.save();
-        canvas.clipPath(this.n);
-        uc6 uc6Var = this.r;
+        boolean z = tLObject instanceof TLRPC.TL_messages_sendMessage;
         if (z) {
-            if (uc6Var == null) {
-                uc6 uc6Var2 = new uc6();
-                this.r = uc6Var2;
-                uc6Var2.j(5.5f);
-                uc6 uc6Var3 = this.r;
-                uc6Var3.D = true;
-                uc6Var3.x.setStrokeWidth(hm.N(1.25f));
-            } else if (uc6Var.c() || this.r.d()) {
-                uc6 uc6Var4 = this.r;
-                uc6Var4.b = -1L;
-                uc6Var4.c = -1L;
-            }
-        } else if (uc6Var != null && !uc6Var.d() && !this.r.c()) {
-            this.r.a();
-        }
-        uc6 uc6Var5 = this.r;
-        if (uc6Var5 == null || !(z || uc6Var5.d())) {
-            z4 = false;
+            inputPeer2 = ((TLRPC.TL_messages_sendMessage) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+            inputPeer2 = ((TLRPC.TL_messages_sendMedia) tLObject).peer;
+        } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+            inputPeer2 = ((TL_ephemeral.TL_sendMessage) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendInlineBotResult) {
+            inputPeer2 = ((TLRPC.TL_messages_sendInlineBotResult) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_forwardMessages) {
+            inputPeer2 = ((TLRPC.TL_messages_forwardMessages) tLObject).to_peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+            inputPeer2 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).peer;
         } else {
-            RectF rectF2 = this.p;
-            rectF2.set(rectF);
-            rectF2.inset(hm.N(0.625f), hm.N(0.625f));
-            this.r.i(fArr);
-            this.r.e(rectF2);
-            int p1 = z3 ? brb.p1(0.125f, brb.v0(brb.Ha, wqbVar)) : brb.v0(brb.ed, wqbVar);
-            this.r.g(brb.p1(1.0f, p1), brb.p1(2.5f, p1), brb.p1(3.0f, p1), brb.p1(10.0f, p1));
-            this.r.setAlpha(op7.d4);
-            this.r.draw(canvas);
-        }
-        hg0 hg0Var = this.s;
-        if (hg0Var != null) {
-            hg0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.s.setAlpha(op7.d4);
-            this.s.draw(canvas);
-        }
-        canvas.restore();
-        canvas.save();
-        float L4 = (this.t == null && this.u == null) ? 0 : hm.L(26.0f);
-        float z5 = bq1.z(rectF.width() - (this.h.j() + (this.t != null ? hm.L(4.0f) : 0)), L4, 2.0f, rectF.left);
-        if (this.u == null) {
-            if (this.t != null) {
-                int centerY = (int) (rectF.centerY() - (hm.L(24.0f) / 2.0f));
-                int i = (int) z5;
-                this.t.setBounds(i, centerY, hm.L(24.0f) + i, hm.L(24.0f) + centerY);
-                this.t.setAlpha(this.m ? 128 : op7.d4);
-                this.t.draw(canvas);
+            inputPeer = null;
+            final long m = fg3.m(inputPeer);
+            if (inputPeer != null || m <= 0 || !cec.x(getMessagesController().X1(Long.valueOf(m)))) {
+                return true;
             }
-            this.h.p = Math.max(1.0f, (rectF.width() - hm.L(15.0f)) - L4);
-            this.h.f(canvas, z5, rectF.centerY(), this.m ? 0.5f : 1.0f);
-            canvas.restore();
-            TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) ekb.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-            if (this.j == null) {
-                if (this.m) {
-                    Drawable Q0 = brb.Q0("drawableBotLock", wqbVar);
-                    jg0.u(Q0, (((int) rectF.right) - hm.L(3.0f)) - Q0.getIntrinsicWidth(), rectF.top + hm.L(3.0f));
-                    Q0.draw(canvas);
-                }
-            } else if (ekb.b(this.i)) {
-                Drawable Q02 = brb.Q0("drawableBotWebView", wqbVar);
-                jg0.u(Q02, (((int) rectF.right) - hm.L(3.0f)) - Q02.getIntrinsicWidth(), rectF.top + hm.L(3.0f));
-                Q02.draw(canvas);
-            } else if (tL_inlineButtonTypeUrl != null) {
-                Drawable Q03 = c86.q(tL_inlineButtonTypeUrl.url) ? brb.Q0("drawableBotWebView", wqbVar) : this.l ? brb.Q0("drawable_botInvite", wqbVar) : brb.Q0("drawableBotLink", wqbVar);
-                jg0.u(Q03, (((int) rectF.right) - hm.L(3.0f)) - Q03.getIntrinsicWidth(), rectF.top + hm.L(3.0f));
-                Q03.draw(canvas);
-            } else if (ekb.c(this.i, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) || ekb.c(this.i, TL_keyboard.TL_buttonTypeRequestPeer.class)) {
-                Drawable Q04 = brb.Q0("drawableBotInline", wqbVar);
-                jg0.u(Q04, (((int) rectF.right) - hm.L(3.0f)) - Q04.getIntrinsicWidth(), rectF.top + hm.L(3.0f));
-                Q04.draw(canvas);
-            } else if (ekb.c(this.i, TL_keyboard.TL_inlineButtonTypeBuy.class) && z2) {
-                jg0.u(brb.w4, (((int) rectF.right) - hm.L(5.0f)) - brb.w4.getIntrinsicWidth(), rectF.top + hm.L(4.0f));
-                brb.w4.draw(canvas);
-            }
-            canvas.restore();
-            return z4;
-        }
-        int centerY2 = (int) (rectF.centerY() - (hm.L(20.0f) / 2.0f));
-        int i2 = (int) z5;
-        this.u.setBounds(i2, centerY2, hm.L(20.0f) + i2, hm.L(20.0f) + centerY2);
-        this.u.setAlpha(this.m ? 128 : op7.d4);
-        this.u.draw(canvas);
-        z5 += L4;
-        this.h.p = Math.max(1.0f, (rectF.width() - hm.L(15.0f)) - L4);
-        this.h.f(canvas, z5, rectF.centerY(), this.m ? 0.5f : 1.0f);
-        canvas.restore();
-        TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl2 = (TL_keyboard.TL_inlineButtonTypeUrl) ekb.a(this.i, TL_keyboard.TL_inlineButtonTypeUrl.class);
-        if (this.j == null) {
-        }
-        canvas.restore();
-        return z4;
-    }
-
-    public final float b() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / hm.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
-            }
-        }
-        return te4.A(1.0f, this.w, 0.04f, 0.96f);
-    }
-
-    public final void c(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
+            final long[] jArr = new long[list.size()];
+            byte b = 0;
+            for (int i = 0; i < list.size(); i++) {
+                jArr[i] = ((y57) list.get(i)).e1();
             }
             if (z) {
-                return;
+                j2 = ((TLRPC.TL_messages_sendMessage) tLObject).random_id;
+            } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                j2 = ((TLRPC.TL_messages_sendMedia) tLObject).random_id;
+            } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+                j2 = ((TL_ephemeral.TL_sendMessage) tLObject).random_id;
+            } else {
+                if (!(tLObject instanceof TLRPC.TL_messages_sendInlineBotResult)) {
+                    if (tLObject instanceof TLRPC.TL_messages_forwardMessages) {
+                        ArrayList<Long> arrayList = ((TLRPC.TL_messages_forwardMessages) tLObject).random_id;
+                        int size = arrayList.size();
+                        long j3 = 0;
+                        j = 0;
+                        int i2 = 0;
+                        while (i2 < size) {
+                            Long l = arrayList.get(i2);
+                            i2++;
+                            j3 = ot6.r(j3, l.longValue());
+                            inputPeer = inputPeer;
+                        }
+                        inputPeer3 = inputPeer;
+                        j2 = j3;
+                    } else {
+                        inputPeer3 = inputPeer;
+                        j = 0;
+                        if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                            ArrayList<TLRPC.TL_inputSingleMedia> arrayList2 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).multi_media;
+                            int size2 = arrayList2.size();
+                            int i3 = 0;
+                            j2 = 0;
+                            while (i3 < size2) {
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia = arrayList2.get(i3);
+                                i3++;
+                                j2 = ot6.r(j2, tL_inputSingleMedia.random_id);
+                            }
+                        } else {
+                            j2 = 0;
+                        }
+                    }
+                    if (!((!z ? ((TLRPC.TL_messages_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMedia ? ((TLRPC.TL_messages_sendMedia) tLObject).reply_to : tLObject instanceof TL_ephemeral.TL_sendMessage ? ((TL_ephemeral.TL_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendInlineBotResult ? ((TLRPC.TL_messages_sendInlineBotResult) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_forwardMessages ? ((TLRPC.TL_messages_forwardMessages) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMultiMedia ? ((TLRPC.TL_messages_sendMultiMedia) tLObject).reply_to : null) instanceof TLRPC.TL_inputReplyToMessage)) {
+                        return true;
+                    }
+                    if ((tLObject instanceof TLRPC.TL_messages_forwardMessages) && ((TLRPC.TL_messages_forwardMessages) tLObject).top_msg_id != 0) {
+                        return true;
+                    }
+                    if (z) {
+                        str = ((TLRPC.TL_messages_sendMessage) tLObject).message;
+                    } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                        str = ((TLRPC.TL_messages_sendMedia) tLObject).message;
+                    } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+                        str = ((TL_ephemeral.TL_sendMessage) tLObject).message;
+                    } else {
+                        if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                            ArrayList<TLRPC.TL_inputSingleMedia> arrayList3 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).multi_media;
+                            int size3 = arrayList3.size();
+                            int i4 = 0;
+                            while (i4 < size3) {
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia2 = arrayList3.get(i4);
+                                i4++;
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia3 = tL_inputSingleMedia2;
+                                if (!TextUtils.isEmpty(tL_inputSingleMedia3.message)) {
+                                    str = tL_inputSingleMedia3.message;
+                                    break;
+                                }
+                            }
+                        }
+                        str = null;
+                    }
+                    if (j2 != j) {
+                        D = ~j2;
+                    } else {
+                        getSendMessagesHelper().getClass();
+                        D = eaa.D();
+                    }
+                    if (TextUtils.isEmpty(str)) {
+                        str = sc6.M0(2131743627, null);
+                    } else if (str.length() > 16) {
+                        str = str.substring(0, 16).concat("...");
+                    }
+                    final String str2 = str;
+                    lg7 lg7Var = new lg7() { // from class: np0
+                        @Override // lg7
+                        public final void a(int i5) {
+                            wp0 wp0Var = wp0.this;
+                            TLObject tLObject2 = tLObject;
+                            Runnable runnable2 = runnable;
+                            if (i5 <= 0) {
+                                wp0Var.c.add(tLObject2);
+                                gl.d3(runnable2);
+                                return;
+                            }
+                            boolean z2 = tLObject2 instanceof TLRPC.TL_messages_forwardMessages;
+                            if (z2) {
+                                TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = (TLRPC.TL_messages_forwardMessages) tLObject2;
+                                tL_messages_forwardMessages.top_msg_id = i5;
+                                tL_messages_forwardMessages.flags |= 512;
+                            } else {
+                                TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                                tL_inputReplyToMessage.reply_to_msg_id = i5;
+                                if (tLObject2 instanceof TLRPC.TL_messages_sendMessage) {
+                                    TLRPC.TL_messages_sendMessage tL_messages_sendMessage = (TLRPC.TL_messages_sendMessage) tLObject2;
+                                    tL_messages_sendMessage.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMessage.flags |= 1;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendMedia) {
+                                    TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject2;
+                                    tL_messages_sendMedia.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMedia.flags |= 1;
+                                } else if (tLObject2 instanceof TL_ephemeral.TL_sendMessage) {
+                                    TL_ephemeral.TL_sendMessage tL_sendMessage = (TL_ephemeral.TL_sendMessage) tLObject2;
+                                    tL_sendMessage.reply_to = tL_inputReplyToMessage;
+                                    tL_sendMessage.flags |= 32;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendInlineBotResult) {
+                                    TLRPC.TL_messages_sendInlineBotResult tL_messages_sendInlineBotResult = (TLRPC.TL_messages_sendInlineBotResult) tLObject2;
+                                    tL_messages_sendInlineBotResult.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendInlineBotResult.flags |= 1;
+                                } else if (z2) {
+                                    TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages2 = (TLRPC.TL_messages_forwardMessages) tLObject2;
+                                    tL_messages_forwardMessages2.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_forwardMessages2.flags |= 1;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendMultiMedia) {
+                                    TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) tLObject2;
+                                    tL_messages_sendMultiMedia.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMultiMedia.flags |= 1;
+                                }
+                            }
+                            wp0Var.getMessagesStorage().a.c(new vy(wp0Var, jArr, m, i5, runnable2));
+                        }
+                    };
+                    final long m2 = fg3.m(inputPeer3);
+                    LongSparseArray longSparseArray = this.d;
+                    List list2 = (List) longSparseArray.get(m2);
+                    if (list2 != null) {
+                        list2.add(lg7Var);
+                        return false;
+                    }
+                    ArrayList arrayList4 = new ArrayList(1);
+                    arrayList4.add(lg7Var);
+                    longSparseArray.put(m2, arrayList4);
+                    TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
+                    tL_messages_createForumTopic.title = TextUtils.isEmpty(str2) ? "#New Chat" : str2;
+                    tL_messages_createForumTopic.title_missing = true;
+                    tL_messages_createForumTopic.peer = inputPeer3;
+                    tL_messages_createForumTopic.random_id = D;
+                    final long j4 = D;
+                    getConnectionsManager().sendRequestTyped(tL_messages_createForumTopic, new hc(b), new zec() { // from class: qp0
+                        @Override // zec
+                        public final void a(Object obj, Object obj2) {
+                            ArrayList<TLRPC.Update> arrayList5;
+                            TLRPC.Updates updates = (TLRPC.Updates) obj;
+                            wp0 wp0Var = wp0.this;
+                            long j5 = m2;
+                            if (updates == null) {
+                                wp0Var.f(-1, j5);
+                                return;
+                            }
+                            ArrayList<TLRPC.Update> arrayList6 = updates.updates;
+                            int size4 = arrayList6.size();
+                            int i5 = 0;
+                            int i6 = 0;
+                            int i7 = 0;
+                            while (i7 < size4) {
+                                TLRPC.Update update = arrayList6.get(i7);
+                                i7++;
+                                TLRPC.Update update2 = update;
+                                if (update2 instanceof TL_update.TL_updateMessageID) {
+                                    TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) update2;
+                                    arrayList5 = arrayList6;
+                                    if (tL_updateMessageID.random_id == j4) {
+                                        i5 = tL_updateMessageID.id;
+                                    }
+                                } else {
+                                    arrayList5 = arrayList6;
+                                    if (update2 instanceof TL_update.TL_updateNewMessage) {
+                                        TLRPC.Message message = ((TL_update.TL_updateNewMessage) update2).message;
+                                        if (i6 == 0 && message != null && (message.action instanceof TLRPC.TL_messageActionTopicCreate) && y57.B0(message) == j5) {
+                                            i6 = message.id;
+                                        }
+                                    }
+                                }
+                                arrayList6 = arrayList5;
+                            }
+                            if (i5 == 0) {
+                                i5 = i6;
+                            }
+                            wp0Var.getMessagesController().Y3(updates, false);
+                            if (i5 == 0) {
+                                wp0Var.f(-1, j5);
+                                return;
+                            }
+                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+                            TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                            TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = new TLRPC.TL_messageActionTopicCreate();
+                            String str3 = str2;
+                            tL_messageActionTopicCreate.title = str3;
+                            tL_messageService.action = tL_messageActionTopicCreate;
+                            tL_messageService.peer_id = wp0Var.getMessagesController().y1(j5);
+                            tL_messageService.dialog_id = j5;
+                            tL_messageService.id = i5;
+                            tL_messageService.date = (int) (System.currentTimeMillis() / 1000);
+                            tL_forumTopic.id = i5;
+                            tL_forumTopic.my = true;
+                            tL_forumTopic.flags |= 2;
+                            tL_forumTopic.topicStartMessage = tL_messageService;
+                            tL_forumTopic.title = str3;
+                            tL_forumTopic.top_message = i5;
+                            tL_forumTopic.topMessage = tL_messageService;
+                            tL_forumTopic.from_id = wp0Var.getMessagesController().y1(wp0Var.getUserConfig().n);
+                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
+                            tL_forumTopic.icon_color = 0;
+                            tL_forumTopic.title_missing = true;
+                            wp0Var.getMessagesController().h4.q(j5, tL_forumTopic, true);
+                            wp0Var.f(i5, j5);
+                            wp0Var.getNotificationCenter().k(ep7.M5, new up0(j5, i5));
+                        }
+                    });
+                    return false;
+                }
+                j2 = ((TLRPC.TL_messages_sendInlineBotResult) tLObject).random_id;
             }
-            float f = this.w;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 17));
-                this.x.addListener(new h0(this, (byte) 24));
-                b10.o(2.0f, this.x);
-                this.x.setDuration(350L);
-                this.x.start();
+            inputPeer3 = inputPeer;
+            j = 0;
+            if (!((!z ? ((TLRPC.TL_messages_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMedia ? ((TLRPC.TL_messages_sendMedia) tLObject).reply_to : tLObject instanceof TL_ephemeral.TL_sendMessage ? ((TL_ephemeral.TL_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendInlineBotResult ? ((TLRPC.TL_messages_sendInlineBotResult) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_forwardMessages ? ((TLRPC.TL_messages_forwardMessages) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMultiMedia ? ((TLRPC.TL_messages_sendMultiMedia) tLObject).reply_to : null) instanceof TLRPC.TL_inputReplyToMessage)) {
             }
         }
+        inputPeer = inputPeer2;
+        final long m3 = fg3.m(inputPeer);
+        return inputPeer != null ? true : true;
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray H0 = this.a.H0(j, i);
+        if (H0 != null && H0.size() > 0) {
+            int size = H0.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((rp0) H0.valueAt(i2)).e) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean d(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3 = i;
+        rp0 rp0Var = (rp0) this.a.O0(j, j3, j2);
+        if (rp0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(ep7.O5, new sp0(j, rp0Var.b, j3));
+    }
+
+    public final void f(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                ((lg7) it.next()).a(i);
+            }
+        }
+    }
+
+    public final void g(int i, long j) {
+        long j2;
+        kp9 kp9Var;
+        long j3 = i;
+        kp9 kp9Var2 = this.a;
+        long j4 = j;
+        LongSparseArray H0 = kp9Var2.H0(j4, j3);
+        if (H0 != null) {
+            int size = H0.size();
+            int i2 = 0;
+            while (i2 < size) {
+                rp0 rp0Var = (rp0) H0.valueAt(i2);
+                if (rp0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(ep7.O5, new sp0(j4, rp0Var.b, j5));
+                    kp9Var = kp9Var2;
+                    kp9Var.O0(j, j5, rp0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    kp9Var = kp9Var2;
+                }
+                i2++;
+                j4 = j;
+                kp9Var2 = kp9Var;
+                j3 = j2;
+            }
+        }
+    }
+
+    public final void h(long j, long j2, boolean z) {
+        this.e.edit().putBoolean(j + "_" + j2, z).apply();
     }
 }

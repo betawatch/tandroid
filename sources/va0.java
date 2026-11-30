@@ -1,29 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class va0 extends g94 {
-    public final ua0 a;
-
-    public va0(ua0 ua0Var) {
-        this.a = ua0Var;
-    }
-
+public final class va0 {
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof g94)) {
+        if (obj == null || va0.class != obj.getClass()) {
             return false;
         }
-        return this.a.equals(((va0) ((g94) obj)).a);
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ExternalPrivacyContext{prequest=" + this.a + "}";
+        return 16337;
     }
 }

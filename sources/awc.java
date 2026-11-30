@@ -1,43 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class awc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class awc extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public awc(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    static {
+        sac.h(new awc());
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        bwc bwcVar = (bwc) view;
+        String charSequence = tacVar.m.toString();
+        long j = tacVar.C;
+        int i = tacVar.A;
+        boolean z2 = tacVar.r;
+        TextView textView = bwcVar.c;
+        TextView textView2 = bwcVar.b;
+        textView2.setText(wvc.Y(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) sc6.M0(2131748525, null));
+            spannableStringBuilder.setSpan(new cc6(gl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
+        }
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(sc6.V(null, null, 2131742673, spannableStringBuilder, sc6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        bwcVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
-        }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
-        }
-        return z;
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new bwc(context, kqbVar);
     }
 }

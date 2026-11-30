@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,8 +36,8 @@ public final /* synthetic */ class i6 implements Runnable {
             case 3:
                 Drawable drawable2 = ActionBarLayout.w1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = f21.a;
-                    fd4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
+                    boolean z = g11.a;
+                    yc4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
                     actionBarLayout.W(true, true);
                     break;
                 }

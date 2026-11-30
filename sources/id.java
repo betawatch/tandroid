@@ -1,242 +1,254 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class id extends Drawable {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class id extends dp implements DialogInterface {
+    public final sc f;
 
-    public id(int i, wqb wqbVar, Context context, boolean z) {
-        this.a = (byte) 3;
-        this.c = new qnb(nd6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, hm.o());
-        Drawable e = b10.e(context, R.drawable.mini_switch_lock);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new mn8(brb.Ck, brb.Dk, -1, -1, wqbVar);
+    public id(ContextThemeWrapper contextThemeWrapper, int i) {
+        super(contextThemeWrapper, e(contextThemeWrapper, i));
+        this.f = new sc(getContext(), this, getWindow());
     }
 
-    public final void a() {
-        ((mn) this.d).e(true, 0.0f);
-        invalidateSelf();
+    public static int e(Context context, int i) {
+        if (((i >>> 24) & ep7.d4) >= 1) {
+            return i;
+        }
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(R.attr.alertDialogTheme, typedValue, true);
+        return typedValue.resourceId;
     }
 
-    public final void c(int i) {
-        Rect rect = (Rect) this.c;
-        if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
+    @Override // dp, ar2, android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        char c;
+        ListAdapter listAdapter;
+        View findViewById;
+        super.onCreate(bundle);
+        sc scVar = this.f;
+        scVar.b.setContentView(scVar.u);
+        Context context = scVar.a;
+        Window window = scVar.c;
+        View findViewById2 = window.findViewById(R.id.parentPanel);
+        View findViewById3 = findViewById2.findViewById(R.id.topPanel);
+        View findViewById4 = findViewById2.findViewById(R.id.contentPanel);
+        View findViewById5 = findViewById2.findViewById(R.id.buttonPanel);
+        ViewGroup viewGroup = (ViewGroup) findViewById2.findViewById(R.id.customPanel);
+        View view = scVar.f;
+        if (view == null) {
+            view = null;
+        }
+        boolean z = view != null;
+        if (!z || !sc.a(view)) {
+            window.setFlags(131072, 131072);
+        }
+        if (z) {
+            FrameLayout frameLayout = (FrameLayout) window.findViewById(R.id.custom);
+            frameLayout.addView(view, new ViewGroup.LayoutParams(-1, -1));
+            if (scVar.g) {
+                frameLayout.setPadding(0, 0, 0, 0);
+            }
+            if (scVar.e != null) {
+                ((LinearLayout.LayoutParams) ((u56) viewGroup.getLayoutParams())).weight = 0.0f;
+            }
+        } else {
+            viewGroup.setVisibility(8);
+        }
+        View findViewById6 = viewGroup.findViewById(R.id.topPanel);
+        View findViewById7 = viewGroup.findViewById(R.id.contentPanel);
+        View findViewById8 = viewGroup.findViewById(R.id.buttonPanel);
+        ViewGroup b = sc.b(findViewById6, findViewById3);
+        ViewGroup b2 = sc.b(findViewById7, findViewById4);
+        ViewGroup b3 = sc.b(findViewById8, findViewById5);
+        NestedScrollView nestedScrollView = (NestedScrollView) window.findViewById(R.id.scrollView);
+        scVar.m = nestedScrollView;
+        nestedScrollView.setFocusable(false);
+        scVar.m.setNestedScrollingEnabled(false);
+        TextView textView = (TextView) b2.findViewById(android.R.id.message);
+        scVar.q = textView;
+        if (textView != null) {
+            textView.setVisibility(8);
+            scVar.m.removeView(scVar.q);
+            if (scVar.e != null) {
+                ViewGroup viewGroup2 = (ViewGroup) scVar.m.getParent();
+                int indexOfChild = viewGroup2.indexOfChild(scVar.m);
+                viewGroup2.removeViewAt(indexOfChild);
+                viewGroup2.addView(scVar.e, indexOfChild, new ViewGroup.LayoutParams(-1, -1));
+            } else {
+                b2.setVisibility(8);
+            }
+        }
+        Button button = (Button) b3.findViewById(android.R.id.button1);
+        scVar.h = button;
+        g6 g6Var = scVar.A;
+        button.setOnClickListener(g6Var);
+        scVar.h.setVisibility(8);
+        Button button2 = (Button) b3.findViewById(android.R.id.button2);
+        scVar.i = button2;
+        button2.setOnClickListener(g6Var);
+        boolean isEmpty = TextUtils.isEmpty(scVar.j);
+        Button button3 = scVar.i;
+        if (isEmpty) {
+            button3.setVisibility(8);
+            c = 0;
+        } else {
+            button3.setText(scVar.j);
+            scVar.i.setVisibility(0);
+            c = 2;
+        }
+        Button button4 = (Button) b3.findViewById(android.R.id.button3);
+        scVar.l = button4;
+        button4.setOnClickListener(g6Var);
+        scVar.l.setVisibility(8);
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(R.attr.alertDialogCenterButtons, typedValue, true);
+        if (typedValue.data != 0) {
+            if (c == 1) {
+                Button button5 = scVar.h;
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) button5.getLayoutParams();
+                layoutParams.gravity = 1;
+                layoutParams.weight = 0.5f;
+                button5.setLayoutParams(layoutParams);
+            } else if (c == 2) {
+                Button button6 = scVar.i;
+                LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) button6.getLayoutParams();
+                layoutParams2.gravity = 1;
+                layoutParams2.weight = 0.5f;
+                button6.setLayoutParams(layoutParams2);
+            }
+        }
+        if (c == 0) {
+            b3.setVisibility(8);
+        }
+        if (scVar.r != null) {
+            b.addView(scVar.r, 0, new ViewGroup.LayoutParams(-1, -2));
+            window.findViewById(R.id.title_template).setVisibility(8);
+        } else {
+            scVar.o = (ImageView) window.findViewById(android.R.id.icon);
+            if (TextUtils.isEmpty(scVar.d) || !scVar.y) {
+                window.findViewById(R.id.title_template).setVisibility(8);
+                scVar.o.setVisibility(8);
+                b.setVisibility(8);
+            } else {
+                TextView textView2 = (TextView) window.findViewById(R.id.alertTitle);
+                scVar.p = textView2;
+                textView2.setText(scVar.d);
+                Drawable drawable = scVar.n;
+                if (drawable != null) {
+                    scVar.o.setImageDrawable(drawable);
+                } else {
+                    scVar.p.setPadding(scVar.o.getPaddingLeft(), scVar.o.getPaddingTop(), scVar.o.getPaddingRight(), scVar.o.getPaddingBottom());
+                    scVar.o.setVisibility(8);
+                }
+            }
+        }
+        boolean z2 = viewGroup.getVisibility() != 8;
+        int i = (b == null || b.getVisibility() == 8) ? 0 : 1;
+        boolean z3 = b3.getVisibility() != 8;
+        if (!z3 && (findViewById = b2.findViewById(R.id.textSpacerNoButtons)) != null) {
+            findViewById.setVisibility(0);
+        }
+        if (i != 0) {
+            NestedScrollView nestedScrollView2 = scVar.m;
+            if (nestedScrollView2 != null) {
+                nestedScrollView2.setClipToPadding(true);
+            }
+            View findViewById9 = scVar.e != null ? b.findViewById(R.id.titleDividerNoCustom) : null;
+            if (findViewById9 != null) {
+                findViewById9.setVisibility(0);
+            }
+        } else {
+            View findViewById10 = b2.findViewById(R.id.textSpacerNoTitle);
+            if (findViewById10 != null) {
+                findViewById10.setVisibility(0);
+            }
+        }
+        AlertController$RecycleListView alertController$RecycleListView = scVar.e;
+        if (alertController$RecycleListView != null) {
+            alertController$RecycleListView.getClass();
+            if (!z3 || i == 0) {
+                alertController$RecycleListView.setPadding(alertController$RecycleListView.getPaddingLeft(), i != 0 ? alertController$RecycleListView.getPaddingTop() : alertController$RecycleListView.a, alertController$RecycleListView.getPaddingRight(), z3 ? alertController$RecycleListView.getPaddingBottom() : alertController$RecycleListView.b);
+            }
+        }
+        if (!z2) {
+            View view2 = scVar.e;
+            if (view2 == null) {
+                view2 = scVar.m;
+            }
+            if (view2 != null) {
+                int i2 = z3 ? 2 : 0;
+                View findViewById11 = window.findViewById(R.id.scrollIndicatorUp);
+                View findViewById12 = window.findViewById(R.id.scrollIndicatorDown);
+                WeakHashMap weakHashMap = zjc.a;
+                sjc.b(view2, i | i2, 3);
+                if (findViewById11 != null) {
+                    b2.removeView(findViewById11);
+                }
+                if (findViewById12 != null) {
+                    b2.removeView(findViewById12);
+                }
+            }
+        }
+        AlertController$RecycleListView alertController$RecycleListView2 = scVar.e;
+        if (alertController$RecycleListView2 == null || (listAdapter = scVar.s) == null) {
             return;
         }
-        rect.set(0, 0, 0, i);
-        onBoundsChange(getBounds());
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                Drawable drawable = (Drawable) obj2;
-                drawable.setBounds(getBounds());
-                drawable.draw(canvas);
-                float e = ((mn) obj3).e(false, 1.0f);
-                float width = (r0.width() * 0.352f) + r0.left;
-                float height = (r0.height() * 0.248f) + r0.top;
-                float width2 = r0.width() * 0.105f * ((float) (1.0d - Math.sin(hm.s(e, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                float width3 = (r0.width() * 0.215f) + r0.left;
-                float height2 = (r0.height() * 0.43f) + r0.top;
-                float width4 = r0.width() * 0.09f * ((float) (1.0d - Math.sin(hm.s(e, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
-                Drawable drawable2 = (Drawable) obj;
-                drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
-                drawable2.draw(canvas);
-                drawable2.setBounds((int) (width3 - width4), (int) (height2 - width4), (int) (width3 + width4), (int) (height2 + width4));
-                drawable2.draw(canvas);
-                break;
-            case 1:
-                Paint paint = (Paint) obj2;
-                Rect rect = (Rect) obj3;
-                if (!rect.isEmpty() && paint.getAlpha() != 0 && !hm.m0) {
-                    canvas.drawRect(rect, paint);
-                    break;
-                }
-                break;
-            case 2:
-                Paint paint2 = (Paint) obj3;
-                bd2 bd2Var = (bd2) obj2;
-                int v = brb.v(brb.v0(brb.ra, bd2Var.dc), brb.p1(0.5f, brb.v0(brb.y6, bd2Var.dc)));
-                int[] iArr = (int[]) obj;
-                if (v != iArr[0]) {
-                    int alpha = paint2.getAlpha();
-                    iArr[0] = v;
-                    paint2.setColor(v);
-                    paint2.setAlpha(alpha);
-                }
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
-                break;
-            default:
-                int i = getBounds().left;
-                int centerY = getBounds().centerY();
-                RectF rectF = hm.P;
-                float f = centerY;
-                rectF.set(i, f - (hm.L(18.33f) / 2.0f), getIntrinsicWidth() + i, (hm.L(18.33f) / 2.0f) + f);
-                mn8 mn8Var = (mn8) obj3;
-                mn8Var.e(rectF);
-                canvas.drawRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), mn8Var.f);
-                Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(hm.L(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + hm.L(3.33f) + i), (int) ow6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
-                drawable3.draw(canvas);
-                ((qnb) obj).c(hm.L(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
-                break;
+        alertController$RecycleListView2.setAdapter(listAdapter);
+        int i3 = scVar.t;
+        if (i3 > -1) {
+            alertController$RecycleListView2.setItemChecked(i3, true);
+            alertController$RecycleListView2.setSelection(i3);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 1:
-                return ((Paint) this.b).getAlpha();
-            default:
-                return super.getAlpha();
+    @Override // android.app.Dialog, android.view.KeyEvent.Callback
+    public boolean onKeyDown(int i, KeyEvent keyEvent) {
+        NestedScrollView nestedScrollView = this.f.m;
+        if (nestedScrollView == null || !nestedScrollView.h(keyEvent)) {
+            return super.onKeyDown(i, keyEvent);
         }
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicHeight();
-            case 3:
-                return hm.L(18.33f);
-            default:
-                return super.getIntrinsicHeight();
+    @Override // android.app.Dialog, android.view.KeyEvent.Callback
+    public boolean onKeyUp(int i, KeyEvent keyEvent) {
+        NestedScrollView nestedScrollView = this.f.m;
+        if (nestedScrollView == null || !nestedScrollView.h(keyEvent)) {
+            return super.onKeyUp(i, keyEvent);
         }
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return ((Drawable) this.b).getIntrinsicWidth();
-            case 3:
-                return (int) (((qnb) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + hm.L(9.66f));
-            default:
-                return super.getIntrinsicWidth();
+    @Override // dp, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        super.setTitle(charSequence);
+        sc scVar = this.f;
+        scVar.d = charSequence;
+        TextView textView = scVar.p;
+        if (textView != null) {
+            textView.setText(charSequence);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 2:
-            default:
-                return -2;
-            case 1:
-                return 0;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                super.onBoundsChange(rect);
-                Rect rect2 = (Rect) this.d;
-                rect2.set(rect);
-                int i = rect2.left;
-                Rect rect3 = (Rect) this.c;
-                rect2.left = Math.max(0, rect3.left) + i;
-                rect2.top = Math.max(0, rect3.top) + rect2.top;
-                rect2.right -= Math.max(0, rect3.right);
-                rect2.bottom -= Math.max(0, rect3.bottom);
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setAlpha(i);
-                ((Drawable) obj2).setAlpha(i);
-                break;
-            case 1:
-                ((Paint) obj).setAlpha(i);
-                invalidateSelf();
-                break;
-            case 2:
-                ((Paint) this.d).setAlpha(brb.p1(i / 255.0f, ((int[]) obj2)[0]));
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Drawable) obj).setColorFilter(colorFilter);
-                ((Drawable) this.c).setColorFilter(colorFilter);
-                break;
-            case 1:
-                ((Paint) obj).setColorFilter(colorFilter);
-                break;
-            case 2:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    public id() {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Rect();
-        this.d = new Rect();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        paint.setColor(-16777216);
-    }
-
-    public id(bd2 bd2Var, int[] iArr, Paint paint) {
-        this.a = (byte) 2;
-        this.b = bd2Var;
-        this.c = iArr;
-        this.d = paint;
-    }
-
-    public id(Context context) {
-        this.a = (byte) 0;
-        this.d = new mn(new hd(this, (byte) 0), 1200L, r53.h, 0);
-        this.b = b10.e(context, R.drawable.input_ai);
-        this.c = b10.e(context, R.drawable.input_ai_star);
     }
 }

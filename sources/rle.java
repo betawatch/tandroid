@@ -1,18 +1,127 @@
 // default package
 
-import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class rle {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
+public final class rle extends gne {
+    public final die a;
+
+    public rle(die dieVar) {
+        this.a = dieVar;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        gne gneVar = (gne) obj;
+        int zza = gneVar.zza();
+        int c = gne.c((byte) 64);
+        if (c != zza) {
+            return c - gneVar.zza();
+        }
+        die dieVar = ((rle) gneVar).a;
+        die dieVar2 = this.a;
+        byte[] bArr = dieVar2.b;
+        int length = bArr.length;
+        byte[] bArr2 = dieVar.b;
+        if (length != bArr2.length) {
+            return bArr.length - bArr2.length;
+        }
+        return ege.a.compare(dieVar2.p(), dieVar.p());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
+        if (obj == null || rle.class != obj.getClass()) {
+            return false;
         }
-        return true;
+        return this.a.equals(((rle) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(gne.c((byte) 64)), this.a});
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final String toString() {
+        cee ceeVar;
+        int i;
+        boolean z;
+        iee ieeVar = zee.d;
+        zee zeeVar = ieeVar.c;
+        if (zeeVar == null) {
+            cee ceeVar2 = ieeVar.a;
+            char[] cArr = ceeVar2.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= cArr.length) {
+                    ceeVar = ceeVar2;
+                    break;
+                }
+                char c = cArr[i2];
+                if (c < 'a' || c > 'z') {
+                    i2++;
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= cArr.length) {
+                            z = false;
+                            break;
+                        }
+                        char c2 = cArr[i3];
+                        if (c2 >= 'A' && c2 <= 'Z') {
+                            z = true;
+                            break;
+                        }
+                        i3++;
+                    }
+                    if (z) {
+                        wtb.i("Cannot call upperCase() on a mixed-case alphabet");
+                        return null;
+                    }
+                    char[] cArr2 = new char[cArr.length];
+                    for (int i4 = 0; i4 < cArr.length; i4++) {
+                        char c3 = cArr[i4];
+                        if (c3 >= 97 && c3 <= 122) {
+                            c3 ^= 32;
+                        }
+                        cArr2[i4] = (char) c3;
+                    }
+                    ceeVar = new cee(ceeVar2.a.concat(".upperCase()"), cArr2);
+                    byte[] bArr = ceeVar.g;
+                    if (ceeVar2.h && !ceeVar.h) {
+                        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+                        for (i = 65; i <= 90; i++) {
+                            int i5 = i | 32;
+                            byte b = bArr[i];
+                            byte b2 = bArr[i5];
+                            if (b == -1) {
+                                copyOf[i] = b2;
+                            } else {
+                                char c4 = (char) i;
+                                char c5 = (char) i5;
+                                if (b2 != -1) {
+                                    wtb.i(b8f.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                    return null;
+                                }
+                                copyOf[i5] = b;
+                            }
+                        }
+                        ceeVar = new cee(ceeVar.a.concat(".ignoreCase()"), ceeVar.b, copyOf, true);
+                    }
+                }
+            }
+            zeeVar = ceeVar == ceeVar2 ? ieeVar : new iee(ceeVar);
+            ieeVar.c = zeeVar;
+        }
+        byte[] p = this.a.p();
+        return me4.y("h'", zeeVar.c(p.length, p), "'");
+    }
+
+    @Override // gne
+    public final int zza() {
+        return gne.c((byte) 64);
     }
 }

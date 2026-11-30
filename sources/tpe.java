@@ -1,49 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tpe extends c4 {
-    public static final Parcelable.Creator<tpe> CREATOR = new rpe((byte) 11);
-    public final byte a;
-    public final byte b;
-    public final String c;
+public final class tpe extends p9e {
+    private static final tpe zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private int zzh;
 
-    public tpe(byte b, byte b2, String str) {
-        this.a = b;
-        this.b = b2;
-        this.c = str;
+    static {
+        tpe tpeVar = new tpe();
+        zzb = tpeVar;
+        p9e.k(tpe.class, tpeVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void o(tpe tpeVar, rre rreVar) {
+        tpeVar.zzh = rreVar.a;
+        tpeVar.zzd |= 2;
+    }
+
+    public static /* synthetic */ void p(tpe tpeVar, tve tveVar) {
+        tpeVar.zzf = tveVar;
+        tpeVar.zze = 4;
+    }
+
+    public static /* synthetic */ void q(tpe tpeVar, rye ryeVar) {
+        tpeVar.zzf = ryeVar;
+        tpeVar.zze = 3;
+    }
+
+    public static /* synthetic */ void r(tpe tpeVar, int i) {
+        tpeVar.zzg = i - 1;
+        tpeVar.zzd |= 1;
+    }
+
+    public static bpe s() {
+        return (bpe) zzb.f();
+    }
+
+    @Override // p9e
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (obj == null || tpe.class != obj.getClass()) {
-            return false;
+        if (i2 == 2) {
+            return new iie(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", lyd.c, zte.class, rye.class, tve.class, "zzh", lyd.e});
         }
-        tpe tpeVar = (tpe) obj;
-        return this.a == tpeVar.a && this.b == tpeVar.b && this.c.equals(tpeVar.c);
+        if (i2 == 3) {
+            return new tpe();
+        }
+        if (i2 == 4) {
+            return new bpe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 
-    public final int hashCode() {
-        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return b10.k(ht2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        m1f.l(parcel, 4, this.c);
-        m1f.s(parcel, r);
+    public final tve n() {
+        return this.zze == 4 ? (tve) this.zzf : tve.o();
     }
 }

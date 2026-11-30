@@ -1,88 +1,192 @@
 // default package
 
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r32 extends we4 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ g22 V;
+public final class r32 extends k99 {
+    public final /* synthetic */ byte c;
+    public final Context d;
+    public ArrayList e;
+    public final ArrayList f;
+    public Object h;
+    public final /* synthetic */ Object n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r32(t52 t52Var, fv fvVar) {
-        super(0, 0, fvVar);
-        this.U = (byte) 2;
-        this.V = t52Var;
-    }
-
-    @Override // ia9
-    public final int[] t(View view, Rect rect) {
-        switch (this.U) {
-            case 3:
-                int B = this.n - B();
-                int top = (view.getTop() + rect.top) - view.getScrollY();
-                int height = rect.height() + top;
-                int min = Math.min(0, top);
-                int max = Math.max(0, height - B);
-                if (min == 0) {
-                    min = Math.min(top, max);
-                }
-                return new int[]{0, min};
-            default:
-                return super.t(view, rect);
+    public r32(ty2 ty2Var, Context context, HashMap hashMap) {
+        this.c = (byte) 1;
+        this.n = ty2Var;
+        this.f = new ArrayList();
+        this.d = context;
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            Iterator it2 = ((List) it.next()).iterator();
+            while (it2.hasNext()) {
+                this.f.add((py2) it2.next());
+            }
         }
     }
 
-    @Override // ia9
-    public final void u0(RecyclerView recyclerView, ua9 ua9Var, int i) {
-        switch (this.U) {
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        switch (this.c) {
             case 0:
-                q32 q32Var = new q32(this, recyclerView.getContext());
-                q32Var.a = i;
-                v0(q32Var);
+                if (na9Var.f != 1) {
+                }
                 break;
-            case 1:
-                k42 k42Var = new k42(this, recyclerView.getContext());
-                k42Var.a = i;
-                v0(k42Var);
-                break;
-            case 2:
-                p52 p52Var = new p52(this, recyclerView.getContext());
-                p52Var.a = i;
-                v0(p52Var);
-                break;
-            case 3:
-                u72 u72Var = new u72(this, recyclerView.getContext());
-                u72Var.a = i;
-                v0(u72Var);
+        }
+        return true;
+    }
+
+    public final s32 E(int i) {
+        int k;
+        ArrayList arrayList = (ArrayList) this.h;
+        ArrayList arrayList2 = this.e;
+        int size = arrayList2.size();
+        if (i < size) {
+            return (s32) arrayList2.get(i);
+        }
+        if (!this.f.isEmpty() || arrayList.isEmpty() || i == size || i == size + 1 || (k = ks2.k(2, i, arrayList2)) >= arrayList.size()) {
+            return null;
+        }
+        return (s32) arrayList.get(k);
+    }
+
+    @Override // r99
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                ArrayList arrayList = (ArrayList) this.h;
+                int size = this.e.size();
+                if (this.f.isEmpty() && !arrayList.isEmpty()) {
+                    size += arrayList.size() + 2;
+                }
+                return size + 1;
+            default:
+                ArrayList arrayList2 = this.e;
+                if (arrayList2 == null) {
+                    return 0;
+                }
+                return arrayList2.size();
+        }
+    }
+
+    @Override // r99
+    public final int d(int i) {
+        switch (this.c) {
+            case 0:
+                if (i == b() - 1) {
+                    return 3;
+                }
+                int size = this.e.size();
+                if (i == size) {
+                    return 2;
+                }
+                return i != size + 1 ? 1 : 0;
+            default:
+                return 0;
+        }
+    }
+
+    @Override // r99
+    public final void f() {
+        switch (this.c) {
+            case 0:
+                super.f();
+                ((z32) this.n).X();
                 break;
             default:
-                e82 e82Var = new e82(this, recyclerView.getContext());
-                e82Var.a = i;
-                v0(e82Var);
+                super.f();
                 break;
         }
     }
 
-    @Override // v66
-    public final void y0(ua9 ua9Var, int[] iArr) {
-        switch (this.U) {
-            case 2:
-                super.y0(ua9Var, iArr);
-                iArr[1] = Math.max(iArr[1], ((t52) this.V).M.getHeight());
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        byte b = this.c;
+        Object obj = this.n;
+        String str = null;
+        switch (b) {
+            case 0:
+                z32 z32Var = (z32) obj;
+                int i2 = na9Var.f;
+                View view = na9Var.a;
+                if (i2 == 0) {
+                    kg5 kg5Var = (kg5) view;
+                    if (!z32Var.d0) {
+                        kg5Var.setText(sc6.M0(2131746087, null));
+                        break;
+                    } else {
+                        kg5Var.setText(sc6.M0(2131746086, null));
+                        break;
+                    }
+                } else if (i2 == 1) {
+                    s32 E = E(i);
+                    mha mhaVar = (mha) view;
+                    int i3 = E.a;
+                    if (i3 != 0) {
+                        mhaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
+                    } else {
+                        mhaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
+                    }
+                    File file = E.f;
+                    if (file == null) {
+                        mhaVar.b(false, !z32Var.V);
+                        break;
+                    } else {
+                        mhaVar.b(z32Var.S.containsKey(file.toString()), !z32Var.V);
+                        break;
+                    }
+                }
                 break;
             default:
-                super.y0(ua9Var, iArr);
+                py2 py2Var = (py2) this.e.get(i);
+                gpb gpbVar = (gpb) na9Var.a;
+                CharSequence m = yv3.m(ty2.Y(py2Var), gpbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+                if (((ty2) obj).h) {
+                    str = "+" + py2Var.c;
+                }
+                gpbVar.c(m, str, false, false);
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r32(g22 g22Var, int i, u99 u99Var, byte b) {
-        super(i, 0, u99Var);
-        this.U = b;
-        this.V = g22Var;
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View kg5Var;
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                kqb kqbVar = ((z32) this.n).a;
+                if (i == 0) {
+                    kg5Var = new kg5(context, kqbVar);
+                } else if (i == 1) {
+                    kg5Var = new mha(1, kqbVar, context);
+                } else if (i != 2) {
+                    kg5Var = new View(context);
+                    kg5Var.setTag(-33024);
+                } else {
+                    kg5Var = new efa(context, (ck9) null);
+                }
+                return new v89(kg5Var);
+            default:
+                return new v89(ty2.X(context));
+        }
+    }
+
+    public r32(z32 z32Var, Context context) {
+        this.c = (byte) 0;
+        this.n = z32Var;
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.d = context;
     }
 }

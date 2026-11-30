@@ -1,42 +1,43 @@
 // default package
 
-import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hbd implements c25, d25 {
-    public final ap a;
-    public final boolean b;
-    public r9d c;
+public final class hbd implements Runnable {
+    public static final mh0 c = new mh0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final s4b b;
 
-    public hbd(ap apVar, boolean z) {
-        this.a = apVar;
-        this.b = z;
+    public hbd(String str) {
+        vye.f(str);
+        this.a = str;
+        this.b = new s4b(null, (byte) 0);
     }
 
-    @Override // c25
-    public final void onConnected(Bundle bundle) {
-        hze.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // d25
-    public final void onConnectionFailed(cu2 cu2Var) {
-        ap apVar = this.a;
-        boolean z = this.b;
-        hze.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        r9d r9dVar = this.c;
-        r9dVar.a.lock();
+    @Override // java.lang.Runnable
+    public final void run() {
+        mh0 mh0Var = c;
+        Status status = Status.h;
         try {
-            r9dVar.m.x1(cu2Var, apVar, z);
-        } finally {
-            r9dVar.a.unlock();
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
+            } else {
+                Log.e(mh0Var.b, mh0Var.b("Unable to revoke access!", new Object[0]));
+            }
+            mh0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(mh0Var.b, mh0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(mh0Var.b, mh0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
-    }
-
-    @Override // c25
-    public final void onConnectionSuspended(int i) {
-        hze.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+        this.b.a(status);
     }
 }

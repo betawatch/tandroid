@@ -1,45 +1,26 @@
 // default package
 
-import android.view.View;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class yk4 extends io {
-    public final /* synthetic */ byte e0 = 0;
-    public final /* synthetic */ Object f0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk4(View view) {
-        super(false, false, false, false, true);
-        this.f0 = view;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class yk4 extends wg0 {
+    @Override // n74
+    public final int d() {
+        return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        Object obj = this.f0;
-        switch (b) {
-            case 0:
-                ((View) obj).invalidate();
-                break;
-            case 1:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((qra) obj).invalidate();
-                break;
-        }
+    @Override // n74
+    public final int o() {
+        return 0;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk4(Runnable runnable) {
-        super(false, true, true, true, false);
-        this.f0 = runnable;
+    @Override // n74
+    public final Object r() {
+        return null;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yk4(qra qraVar) {
-        super(false, false, false, true, true);
-        this.f0 = qraVar;
+    @Override // n74
+    public final void b(long j, long j2, long j3, List list, ln6[] ln6VarArr) {
     }
 }

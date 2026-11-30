@@ -1,68 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vbc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wbc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ i71 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class vbc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public /* synthetic */ vbc(wbc wbcVar, TLObject tLObject, i71 i71Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = wbcVar;
-        this.c = tLObject;
-        this.d = i71Var;
-        this.e = tL_error;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        i71 i71Var = this.d;
-        wbc wbcVar = this.b;
-        switch (b) {
-            case 0:
-                xbc xbcVar = wbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    xbcVar.getClass();
-                    r1 = false;
-                }
-                i71Var.a(Boolean.valueOf(r1));
-                xbcVar.getClass();
-                break;
-            case 1:
-                xbc xbcVar2 = wbcVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    ye7.t1(xbcVar2.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                y41.a(xbcVar2.a).b();
-                i71Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                xbc xbcVar3 = wbcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    xbcVar3.getClass();
-                    r1 = false;
-                }
-                i71Var.a(Boolean.valueOf(r1));
-                xbcVar3.getClass();
-                break;
+    public vbc(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.c = optString;
+        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
+        if (TextUtils.isEmpty(optString)) {
+            kr5.i("Product type cannot be empty.");
+            throw null;
         }
+        jSONObject.optString("serializedDocid");
     }
 
-    public /* synthetic */ vbc(wbc wbcVar, i71 i71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = wbcVar;
-        this.d = i71Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof vbc) {
+            return TextUtils.equals(this.a, ((vbc) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return ck9.l(sb, this.d, "}");
     }
 }

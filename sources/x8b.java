@@ -1,53 +1,6 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class x8b implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y8b b;
-
-    public /* synthetic */ x8b(y8b y8bVar, byte b) {
-        this.a = b;
-        this.b = y8bVar;
-    }
-
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        y8b y8bVar = this.b;
-        switch (b) {
-            case 0:
-                zab zabVar = y8bVar.c;
-                zabVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = zabVar.c0;
-                int i = ye7.t5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                y8bVar.c(tL_inputFileStoryDocument);
-                break;
-            default:
-                qhc qhcVar = (qhc) obj;
-                y8bVar.G = qhcVar;
-                y8bVar.F.r0 = qhcVar;
-                y8bVar.E = qhcVar.r / 1000;
-                if (!qhcVar.b()) {
-                    if (new File(y8bVar.F.r0.o).renameTo(new File(y8bVar.e))) {
-                        ad4.G(y8bVar.N.a).h0(false, 33554432, y8bVar.e, false);
-                        break;
-                    }
-                } else {
-                    MediaController.z().j0(y8bVar.F, false, false, false);
-                    break;
-                }
-                break;
-        }
-    }
+public interface x8b {
 }

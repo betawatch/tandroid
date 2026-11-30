@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mje implements et7 {
+public final class mje implements us7 {
     public static final mje a = new mje();
+    public static final ob4 b = new ob4("maxMs", b00.n(mqb.p(upd.class, new pnd(1))));
+    public static final ob4 c = new ob4("minMs", b00.n(mqb.p(upd.class, new pnd(2))));
+    public static final ob4 d = new ob4("avgMs", b00.n(mqb.p(upd.class, new pnd(3))));
+    public static final ob4 e = new ob4("firstQuartileMs", b00.n(mqb.p(upd.class, new pnd(4))));
+    public static final ob4 f = new ob4("medianMs", b00.n(mqb.p(upd.class, new pnd(5))));
+    public static final ob4 g = new ob4("thirdQuartileMs", b00.n(mqb.p(upd.class, new pnd(6))));
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        raf rafVar = (raf) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, rafVar.a);
+        vs7Var.a(c, rafVar.b);
+        vs7Var.a(d, rafVar.c);
+        vs7Var.a(e, rafVar.d);
+        vs7Var.a(f, rafVar.e);
+        vs7Var.a(g, rafVar.f);
     }
 }

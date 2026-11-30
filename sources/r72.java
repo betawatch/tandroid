@@ -1,139 +1,44 @@
 // default package
 
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class r72 implements u24 {
-    public final /* synthetic */ rfc a;
-    public final /* synthetic */ f51 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r72 implements w42, z12 {
+    public final /* synthetic */ b82 a;
+    public final /* synthetic */ s12 b;
 
-    public r72(rfc rfcVar, f51 f51Var) {
-        this.a = rfcVar;
-        this.b = f51Var;
+    public /* synthetic */ r72(b82 b82Var, s12 s12Var) {
+        this.a = b82Var;
+        this.b = s12Var;
     }
 
-    @Override // u24
-    public final boolean A() {
-        return false;
+    @Override // w42
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        s12 s12Var = this.b;
+        if (messageMedia == null || messageMedia.geo == null) {
+            s12Var.a(true);
+            return;
+        }
+        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        pageblockmap.w = 600;
+        pageblockmap.h = 400;
+        b82 b82Var = this.a;
+        b82Var.r.Q1(pageblockmap);
+        b82Var.Y(true);
+        s12Var.a(true);
     }
 
-    @Override // u24
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // u24
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // u24
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // u24
-    public final int f() {
-        return 0;
-    }
-
-    @Override // u24
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // u24
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // u24
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // u24
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // u24
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new vj8(null, document));
+    @Override // z12
+    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.r.Z1((y57) arrayList.get(0));
+        }
         this.b.a(true);
-    }
-
-    @Override // u24
-    public final void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i) {
-        this.a.a(new vj8(obj, document));
-        this.b.a(true);
-    }
-
-    @Override // u24
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // u24
-    public final void n() {
-    }
-
-    @Override // u24
-    public final void p() {
-    }
-
-    @Override // u24
-    public final void t() {
-    }
-
-    @Override // u24
-    public final void v() {
-    }
-
-    @Override // u24
-    public final void g(e9c e9cVar) {
-    }
-
-    @Override // u24
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // u24
-    public final void j(int i) {
-    }
-
-    @Override // u24
-    public final void m(String str) {
-    }
-
-    @Override // u24
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // u24
-    public final void r(int i) {
-    }
-
-    @Override // u24
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // u24
-    public final void y(long j) {
-    }
-
-    @Override // u24
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // u24
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // u24
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

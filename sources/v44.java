@@ -1,125 +1,47 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class v44 extends View {
-    public hg0 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    public final Drawable f;
-    public final String h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-
-    public v44(Activity activity) {
-        super(activity);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.n = -761748;
-        this.r = hm.L(26.0f);
-        this.s = op7.d4;
-        this.w = 0;
-        Drawable mutate = getContext().getDrawable(R.drawable.calls_decline).mutate();
-        this.f = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        paint.setTextSize(hm.L(18.0f));
-        paint.setTypeface(hm.o());
-        Paint.Align align = Paint.Align.CENTER;
-        paint.setTextAlign(align);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setTextSize(hm.L(18.0f));
-        paint2.setTypeface(hm.o());
-        paint2.setTextAlign(align);
-        paint2.setColor(-16777216);
-        setLayerType(2, null);
-        setClickable(true);
-        this.h = nd6.M0(2131751974, null);
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class v44 extends u44 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = x44.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            y57 y57Var = new y57(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = y57.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
+            }
+            ej6 ej6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) ej6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                ej6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            ej6 ej6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) ej6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = me4.s(ej6Var2, B0);
+            }
+            arrayList2.add(y57Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        hg0 hg0Var = this.a;
-        if (hg0Var != null) {
-            hg0Var.setState(getDrawableState());
-        }
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        hg0 hg0Var = this.a;
-        if (hg0Var != null) {
-            hg0Var.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        int i = this.n;
-        Paint paint = this.b;
-        paint.setColor(i);
-        float width2 = getWidth();
-        float height2 = getHeight();
-        RectF rectF = this.e;
-        rectF.set(0.0f, 0.0f, width2, height2);
-        float f = this.r;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        Drawable drawable = this.f;
-        drawable.setBounds((int) (width - (drawable.getIntrinsicWidth() / 2.0f)), (int) (height - (drawable.getIntrinsicHeight() / 2)), (int) ((drawable.getIntrinsicWidth() / 2) + width), (int) ((drawable.getIntrinsicHeight() / 2) + height));
-        drawable.setAlpha(this.s);
-        drawable.draw(canvas);
-        int i2 = this.w;
-        Paint paint2 = this.c;
-        paint2.setAlpha(i2);
-        int i3 = (this.w / op7.d4) * 38;
-        Paint paint3 = this.d;
-        paint3.setAlpha(i3);
-        String str = this.h;
-        canvas.drawText(str, width, hm.L(6.0f) + height, paint2);
-        canvas.drawText(str, width, height + hm.L(6.0f), paint3);
-        if (this.a == null) {
-            hg0 Y = brb.Y(brb.w0(null, brb.i6, false), 8, 8);
-            this.a = Y;
-            Y.setCallback(this);
-        }
-        this.a.setBounds(0, 0, getWidth(), getHeight());
-        this.a.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || super.verifyDrawable(drawable);
     }
 }

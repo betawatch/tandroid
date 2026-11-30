@@ -1,45 +1,30 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class os2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+public final class os2 extends es2 {
+    public long d;
+    public long e;
+    public long f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public os2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public final ps2 u(ss2 ss2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        ps2 ps2Var = new ps2(s(), new LongSupplier() { // from class: ns2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(ss2Var, ps2Var);
+        return ps2Var;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
-        }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.c(new rd2(this, (byte) 16));
-    }
-
-    public final int hashCode() {
-        return this.c;
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

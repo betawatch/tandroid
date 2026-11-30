@@ -1,60 +1,15 @@
 // default package
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class a63 extends ContentObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class a63 {
+    public final oq2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a63(gib gibVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = gibVar;
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
-        }
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                gib gibVar = (gib) this.b;
-                if (!gibVar.b || (cursor = gibVar.c) == null || cursor.isClosed()) {
-                    return;
-                }
-                gibVar.a = gibVar.c.requery();
-                return;
-            case 1:
-                hm.c3(new qi4(this, (byte) 14));
-                return;
-            default:
-                rdd rddVar = (rdd) this.b;
-                synchronized (rddVar.d) {
-                    rddVar.e = null;
-                }
-                ((rdd) this.b).b();
-                return;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a63(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
+    public a63(oq2 oq2Var) {
+        this.a = oq2Var;
     }
 }

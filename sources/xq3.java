@@ -1,42 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class xq3 implements jz8 {
-    public static final Object c = new Object();
-    public volatile jz8 a;
-    public volatile Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class xq3 implements tq3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ yq3 d;
 
-    public static jz8 a(jz8 jz8Var) {
-        if (jz8Var instanceof xq3) {
-            return jz8Var;
-        }
-        xq3 xq3Var = new xq3();
-        xq3Var.b = c;
-        xq3Var.a = jz8Var;
-        return xq3Var;
+    public xq3(yq3 yq3Var, String str) {
+        this.d = yq3Var;
+        this.c = str;
     }
 
-    @Override // jz8
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+    @Override // tq3
+    public final int getObserverTag() {
+        return 0;
+    }
+
+    @Override // tq3
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
+    }
+
+    @Override // tq3
+    public final void B(boolean z) {
+    }
+
+    @Override // tq3
+    public final void M(String str) {
+    }
+
+    @Override // tq3
+    public final void l(long j, long j2) {
     }
 }

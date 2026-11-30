@@ -1,83 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class e09 {
-    public final /* synthetic */ byte a;
-    public final wvb b;
-    public final n08 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
+public final class e09 extends c4 {
+    public static final Parcelable.Creator<e09> CREATOR = new jcd((byte) 28);
+    public final h09 a;
+    public final u51 b;
 
-    public e09(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new wvb(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new n08();
-                break;
-            default:
-                this.b = new wvb(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new n08();
-                break;
+    public e09(String str, int i) {
+        vye.h(str);
+        try {
+            this.a = h09.a(str);
+            try {
+                this.b = u51.a(i);
+            } catch (t51 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (g09 e2) {
+            throw new IllegalArgumentException(e2);
         }
     }
 
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof e09)) {
+            return false;
+        }
+        e09 e09Var = (e09) obj;
+        return this.a.equals(e09Var.a) && this.b.equals(e09Var.b);
     }
 
-    public static long c(n08 n08Var) {
-        int i = n08Var.b;
-        if (n08Var.a() < 9) {
-            return -9223372036854775807L;
-        }
-        byte[] bArr = new byte[9];
-        n08Var.k(0, 9, bArr);
-        n08Var.N(i);
-        byte b = bArr[0];
-        if ((b & 196) != 68) {
-            return -9223372036854775807L;
-        }
-        byte b2 = bArr[2];
-        if ((b2 & 4) != 4) {
-            return -9223372036854775807L;
-        }
-        byte b3 = bArr[4];
-        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
-            return -9223372036854775807L;
-        }
-        long j = b;
-        long j2 = b2;
-        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public final void a(kc3 kc3Var) {
-        byte b = this.a;
-        n08 n08Var = this.c;
-        switch (b) {
-            case 0:
-                byte[] bArr = ifc.b;
-                n08Var.L(bArr.length, bArr);
-                this.d = true;
-                kc3Var.f = 0;
-                break;
-            default:
-                byte[] bArr2 = ifc.b;
-                n08Var.L(bArr2.length, bArr2);
-                this.d = true;
-                kc3Var.f = 0;
-                break;
-        }
+    public final String toString() {
+        return b00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        this.a.getClass();
+        a1f.l(parcel, 2, "public-key");
+        a1f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        a1f.s(parcel, r);
     }
 }

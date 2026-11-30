@@ -1,83 +1,34 @@
 // default package
 
-import android.util.Property;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rx1 extends Property {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class rx1 extends x77 {
+    public final /* synthetic */ byte E0;
+    public final /* synthetic */ Object F0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                break;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                break;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                break;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                break;
-            default:
-                this.b = chatActivityEnterView;
-                break;
-        }
+    public /* synthetic */ rx1(Object obj, Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.E0 = b;
+        this.F0 = obj;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+    @Override // x77
+    public final void m(long j) {
+        byte b = this.E0;
+        Object obj = this.F0;
         switch (b) {
             case 0:
-                return Float.valueOf(chatActivityEnterView.F);
-            case 1:
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                return Float.valueOf(chatActivityEnterView.H);
-            default:
-                return Float.valueOf(chatActivityEnterView.h);
-        }
-    }
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.w2();
-                break;
-            case 1:
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.B2();
-                break;
-            case 2:
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.w2();
-                break;
-            case 3:
-                chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.F2();
+                ((ChatActivityEnterView) obj).setEffectId(j);
                 break;
             default:
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.B2();
+                s12 s12Var = (s12) obj;
+                z02 z02Var = s12Var.F2;
+                s12Var.K2 = j;
+                z02Var.setEffect(j);
                 break;
         }
     }

@@ -1,57 +1,289 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.Iterator;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class oy implements s11 {
+    public final /* synthetic */ byte a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class oy implements Runnable {
-    public static Handler f;
-    public final /* synthetic */ wbd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final yi7 a = new yi7(this, new xi7(this, 0));
-
-    public oy(wbd wbdVar) {
-        this.e = wbdVar;
+    public /* synthetic */ oy(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        wbd wbdVar = this.e;
-        Iterator it = wbdVar.j.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (((e25) it.next()).a(wbdVar)) {
-                i++;
-            }
+    @Override // s11
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // s11
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override // s11
+    public final void c(w21 w21Var) {
+        byte b = this.a;
+    }
+
+    @Override // s11
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // s11
+    public final int e(int i) {
+        int i2;
+        int M;
+        switch (this.a) {
+            case 0:
+                return gl.M(64.0f);
+            case 1:
+            case 2:
+            case 3:
+            case 7:
+            case 13:
+            case 14:
+            case 15:
+                return 0;
+            case 4:
+                return gl.M(51.0f);
+            case 5:
+                i2 = gl.n;
+                M = gl.M(64.0f);
+                break;
+            case 6:
+                i2 = gl.n;
+                M = gl.M(60.0f);
+                break;
+            case 8:
+                i2 = gl.n;
+                M = gl.M(16.0f);
+                break;
+            case 9:
+                return gl.M(62.0f);
+            case 10:
+                return gl.M(74.0f);
+            case 11:
+                return gl.M(68.0f);
+            case 12:
+                return gl.M(64.0f);
+            default:
+                return gl.M(80.0f);
         }
-        try {
-            wbdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
+        return M + i2;
+    }
+
+    @Override // s11
+    public final boolean f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            default:
+                return false;
+            case 9:
+            case 14:
+            case 15:
+                return true;
         }
     }
 
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (oy.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new ttd((Object) this, obj, false, (byte) 7));
+    @Override // s11
+    public final void g(w21 w21Var) {
+        byte b = this.a;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.e.a();
+    @Override // s11
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 14:
+            default:
+                return 0;
+            case 1:
+                return gl.m;
+            case 2:
+                return gl.m;
+            case 3:
+                return gl.m;
+            case 7:
+                return gl.m;
+            case 13:
+                return gl.m;
+            case 15:
+                return gl.M(56.0f);
+        }
+    }
+
+    private final void A(w21 w21Var) {
+    }
+
+    private final void B(w21 w21Var) {
+    }
+
+    private final void C(w21 w21Var) {
+    }
+
+    private final void D(w21 w21Var) {
+    }
+
+    private final void E(w21 w21Var) {
+    }
+
+    private final void F(w21 w21Var) {
+    }
+
+    private final void G(w21 w21Var) {
+    }
+
+    private final void H(w21 w21Var) {
+    }
+
+    private final void I(w21 w21Var) {
+    }
+
+    private final void J(w21 w21Var) {
+    }
+
+    private final void K(w21 w21Var) {
+    }
+
+    private final void L(w21 w21Var) {
+    }
+
+    private final void M(w21 w21Var) {
+    }
+
+    private final void N(w21 w21Var) {
+    }
+
+    private final void O(w21 w21Var) {
+    }
+
+    private final void P(w21 w21Var) {
+    }
+
+    private final void Q(w21 w21Var) {
+    }
+
+    private final void R(w21 w21Var) {
+    }
+
+    private final void S(w21 w21Var) {
+    }
+
+    private final void T(w21 w21Var) {
+    }
+
+    private final void U(w21 w21Var) {
+    }
+
+    private final void V(w21 w21Var) {
+    }
+
+    private final void W(w21 w21Var) {
+    }
+
+    private final void X(w21 w21Var) {
+    }
+
+    private final void Y(w21 w21Var) {
+    }
+
+    private final void Z(w21 w21Var) {
+    }
+
+    private final void a0(w21 w21Var) {
+    }
+
+    private final void b0(w21 w21Var) {
+    }
+
+    private final void c0(w21 w21Var) {
+    }
+
+    private final void d0(w21 w21Var) {
+    }
+
+    private final void e0(w21 w21Var) {
+    }
+
+    private final void f0(w21 w21Var) {
+    }
+
+    private final void g0(w21 w21Var) {
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
+    }
+
+    private final void s(float f) {
+    }
+
+    private final void t(float f) {
+    }
+
+    private final void u(float f) {
+    }
+
+    private final void v(float f) {
+    }
+
+    private final void w(float f) {
+    }
+
+    private final void x(float f) {
+    }
+
+    private final void y(float f) {
+    }
+
+    private final void z(w21 w21Var) {
     }
 }

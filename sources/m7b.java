@@ -1,13 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public interface m7b {
-    boolean b();
+public final class m7b implements TextWatcher {
+    public final /* synthetic */ NumberTextView a;
+    public final /* synthetic */ l7b b;
 
-    boolean c();
+    public m7b(NumberTextView numberTextView, l7b l7bVar) {
+        this.a = numberTextView;
+        this.b = l7bVar;
+    }
 
-    void e(TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, boolean z2, int i, int i2);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

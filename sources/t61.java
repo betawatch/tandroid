@@ -1,67 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class t61 implements Parcelable {
-    public static final Parcelable.Creator<t61> CREATOR = new c8f(15);
-    public final kk a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class t61 extends View implements hqb {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public lm d;
 
-    public t61(kk kkVar) {
-        this.a = kkVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), this.a);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static t61 a(int i) {
-        u49 u49Var;
-        if (i == -262) {
-            u49Var = u49.b;
-        } else {
-            u49[] values = u49.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (fu3 fu3Var : fu3.values()) {
-                        if (fu3Var.a == i) {
-                            u49Var = fu3Var;
-                        }
-                    }
-                    throw new s61(te4.n(i, "Algorithm with COSE value ", " not supported"));
-                }
-                u49 u49Var2 = values[i2];
-                if (u49Var2.a == i) {
-                    u49Var = u49Var2;
-                    break;
-                }
-                i2++;
-            }
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = pqb.N6;
+            paint.setColor(pqb.w0(null, i, false));
+            this.b.setColor(pqb.p1(0.2f, pqb.w0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        return new t61(u49Var);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof t61) && this.a.a() == ((t61) obj).a.a();
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return te4.y("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

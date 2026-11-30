@@ -1,139 +1,144 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nw8 extends ew5 {
-    public final /* synthetic */ xia e;
-    public final /* synthetic */ qw8 f;
+public final class nw8 implements pw8 {
+    public Bitmap a;
+    public Canvas b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final /* synthetic */ qw8 i;
 
-    public nw8(qw8 qw8Var, xia xiaVar) {
-        this.f = qw8Var;
-        this.e = xiaVar;
+    public nw8(qw8 qw8Var) {
+        this.i = qw8Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        Paint paint2 = new Paint();
+        this.d = paint2;
+        paint.setFlags(7);
+        paint.setFilterBitmap(true);
+        paint2.setFlags(7);
+        paint2.setFilterBitmap(true);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
     }
 
-    public static TL_stars.SavedStarGift v(xa9 xa9Var) {
-        View view = xa9Var.a;
-        if (view instanceof lz4) {
-            return ((lz4) view).getSavedGift();
-        }
-        return null;
-    }
-
-    @Override // ew5
-    public final void a(RecyclerView recyclerView, xa9 xa9Var) {
-        super.a(recyclerView, xa9Var);
-        xa9Var.a.setPressed(false);
-    }
-
-    @Override // ew5
-    public final int f(RecyclerView recyclerView, xa9 xa9Var) {
-        return u(v(xa9Var)) ? ew5.m(15, 0) : ew5.m(0, 0);
-    }
-
-    @Override // ew5
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override // ew5
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override // ew5
-    public final boolean o(RecyclerView recyclerView, xa9 xa9Var, xa9 xa9Var2) {
-        ww8 ww8Var;
-        qw8 qw8Var = this.f;
-        wa waVar = qw8Var.f;
-        if (qw8Var.e == null || !qw8Var.h || !u(v(xa9Var)) || !u(v(xa9Var2))) {
-            return false;
-        }
-        int b = xa9Var.b();
-        int b2 = xa9Var2.b();
-        int indexOf = qw8Var.e.l.indexOf(v(xa9Var));
-        int indexOf2 = qw8Var.e.l.indexOf(v(xa9Var2));
-        if (indexOf < 0 || indexOf2 < 0) {
-            return false;
-        }
-        boolean z = qw8Var.d;
-        vza vzaVar = qw8Var.e;
-        xia xiaVar = this.e;
-        if (z) {
-            vzaVar.n(indexOf, indexOf2);
-            xiaVar.e.n(qw8Var.e.d);
-        } else {
-            if (vzaVar.q == null) {
-                vzaVar.q = vzaVar.i();
-            }
-            vzaVar.n(indexOf, indexOf2);
-        }
-        waVar.g3.j(b, b2);
-        waVar.g3.T();
-        if (qw8Var.d) {
-            HashMap hashMap = uw8.V;
-            xiaVar.f(true);
-        }
-        e S = LaunchActivity.S();
-        if ((S instanceof ProfileActivity) && (ww8Var = ((ProfileActivity) S).w0) != null) {
-            ww8Var.a();
-        }
-        return true;
-    }
-
-    @Override // ew5
-    public final void q(xa9 xa9Var, int i) {
-        qw8 qw8Var = this.f;
-        if (i != 0) {
-            wa waVar = qw8Var.f;
-            if (waVar != null) {
-                waVar.K0(false);
-            }
-            if (xa9Var != null) {
-                xa9Var.a.setPressed(true);
-                return;
-            }
+    @Override // pw8
+    public final void c(t08 t08Var, Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        int i2;
+        qw8 qw8Var = (qw8) t08Var.b;
+        qw8 qw8Var2 = this.i;
+        Paint paint = qw8Var2.a;
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
             return;
         }
-        vza vzaVar = qw8Var.e;
-        if (vzaVar != null) {
-            ArrayList arrayList = vzaVar.q;
-            if (arrayList != null) {
-                ArrayList i2 = vzaVar.i();
-                if (arrayList.size() == i2.size()) {
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if (arrayList.get(i3) == i2.get(i3)) {
-                        }
-                    }
+        int a = (int) ((1.0f - ((bwe.a(qw8Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+        float width = (qw8Var2.getWidth() - this.f) / 2.0f;
+        canvas.save();
+        canvas.translate(0.0f, -gl.M(32.0f));
+        if (a != 255) {
+            this.a.eraseColor(0);
+            this.b.save();
+            this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+            float f = -width;
+            this.b.translate(f, 0.0f);
+            qw8Var.b(this.b);
+            this.b.restore();
+            this.b.save();
+            this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+            po7 po7Var = qw8Var2.n;
+            Canvas canvas3 = this.b;
+            if (po7Var != null) {
+                canvas3.save();
+                this.b.translate(f, gl.M(32.0f));
+                po7 po7Var2 = qw8Var2.n;
+                if (po7Var2.c) {
+                    float min = Math.min(po7Var2.e.width(), qw8Var2.n.e.height()) / 2.0f;
+                    Canvas canvas4 = this.b;
+                    float centerX = qw8Var2.n.e.centerX();
+                    RectF rectF = qw8Var2.n.e;
+                    canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), min, paint);
+                } else if (po7Var2.b) {
+                    this.b.drawPath(po7Var2.d, paint);
+                } else {
+                    float max = Math.max(po7Var2.e.width(), qw8Var2.n.e.height()) / 2.0f;
+                    this.b.drawRoundRect(qw8Var2.n.e, max, max, paint);
                 }
-                vzaVar.p();
-                vzaVar.q = null;
-                return;
+                this.b.restore();
+            } else {
+                canvas3.drawRect(0.0f, 0.0f, this.f, gl.M(32.0f), paint);
             }
-            vzaVar.q = null;
+            this.b.restore();
+            Utilities.stackBlurBitmap(this.a, (int) ((qw8Var2.d * 2.0f) / 6.0f));
+            canvas.save();
+            canvas.translate(width, 0.0f);
+            i = 255;
+            canvas2 = canvas;
+            canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
+            canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
+            canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
+            canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+            i = 255;
         }
+        if (a != 0) {
+            if (a != i) {
+                Canvas canvas5 = canvas2;
+                i2 = a;
+                canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
+                canvas2 = canvas5;
+            } else {
+                i2 = a;
+            }
+            qw8Var.b(canvas2);
+            if (i2 != i) {
+                canvas2.restore();
+            }
+        }
+        canvas2.restore();
     }
 
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        qw8 qw8Var = this.f;
-        if (!qw8Var.h) {
-            return false;
+    @Override // pw8
+    public final void d(int i, int i2) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.a = null;
         }
-        if (qw8Var.e == this.e.d) {
-            return savedStarGift != null && savedStarGift.pinned_to_top;
-        }
-        return true;
+        this.f = Math.min(gl.M(120.0f), i);
+        int min = Math.min(gl.M(220.0f), i2);
+        this.e = min;
+        this.g = this.f;
+        int M = gl.M(32.0f) + min;
+        this.h = M;
+        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
+        this.b = new Canvas(this.a);
     }
 
-    @Override // ew5
-    public final void r(xa9 xa9Var) {
+    @Override // pw8
+    public final void a(float f) {
+    }
+
+    @Override // pw8
+    public final void b(float f) {
     }
 }

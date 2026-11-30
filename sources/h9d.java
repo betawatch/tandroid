@@ -1,25 +1,18 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h9d extends z8d {
-    public final WeakReference c;
+public final class h9d implements pd0 {
+    public final /* synthetic */ k15 a;
 
-    public h9d(j9d j9dVar) {
-        super((byte) 1);
-        this.c = new WeakReference(j9dVar);
+    public h9d(k15 k15Var) {
+        this.a = k15Var;
     }
 
-    @Override // z8d
-    public final void U(cbd cbdVar) {
-        j9d j9dVar = (j9d) this.c.get();
-        if (j9dVar == null) {
-            return;
-        }
-        f9d f9dVar = new f9d(this, j9dVar, j9dVar, cbdVar);
-        k9d k9dVar = j9dVar.a.e;
-        k9dVar.sendMessage(k9dVar.obtainMessage(1, f9dVar));
+    @Override // pd0
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        jb9 jb9Var = this.a.y;
+        jb9Var.sendMessage(jb9Var.obtainMessage(1, valueOf));
     }
 }

@@ -1,31 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class b61 extends AnimatorListenerAdapter {
+public final /* synthetic */ class b61 implements my5 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c61 b;
+    public final /* synthetic */ e61 b;
+    public final /* synthetic */ v51 c;
 
-    public /* synthetic */ b61(c61 c61Var, byte b) {
+    public /* synthetic */ b61(e61 e61Var, v51 v51Var, byte b) {
         this.a = b;
-        this.b = c61Var;
+        this.b = e61Var;
+        this.c = v51Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // my5
+    public final void a(int i) {
         byte b = this.a;
-        c61 c61Var = this.b;
+        v51 v51Var = this.c;
+        e61 e61Var = this.b;
         switch (b) {
             case 0:
-                c61Var.N = false;
-                c61Var.e.t(null, false, true);
+                v51Var.b = i;
+                e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
+                gl.W3(e61Var.b);
                 break;
             default:
-                c61Var.U = 1.0f;
-                c61Var.invalidate();
+                if (i == 4) {
+                    e61Var.d.remove(v51Var);
+                    e61Var.X();
+                } else {
+                    v51Var.b = i;
+                    gl.W3(e61Var.b);
+                }
+                e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
                 break;
         }
     }

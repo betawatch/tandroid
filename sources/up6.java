@@ -1,32 +1,17 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class up6 extends File {
-    public final /* synthetic */ byte a;
+public final class up6 {
+    public final y57 a;
+    public final float b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ up6(File file, String str, byte b) {
-        super(file, str);
-        this.a = b;
-    }
-
-    @Override // java.io.File
-    public final boolean delete() {
-        switch (this.a) {
-            case 0:
-                if (f21.a) {
-                    fd4.d("delete voice file (trimmed)");
-                }
-                break;
-            default:
-                if (f21.a) {
-                    fd4.d("delete voice file (from resume)");
-                }
-                break;
-        }
-        return super.delete();
+    public up6(y57 y57Var) {
+        this.a = y57Var;
+        this.b = y57Var.b0;
+        this.c = y57Var.d0;
+        this.d = y57Var.i0;
     }
 }

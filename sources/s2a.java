@@ -1,47 +1,70 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class s2a extends yp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ g4a d;
+public final class s2a extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ kqb e;
+    public final /* synthetic */ Integer f;
+    public final /* synthetic */ y3a h;
 
-    public /* synthetic */ s2a(g4a g4aVar, byte b) {
-        this.c = b;
-        this.d = g4aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s2a(y3a y3aVar, Context context, boolean z, boolean z2, kqb kqbVar, Integer num) {
+        super(context);
+        this.h = y3aVar;
+        this.c = z;
+        this.d = z2;
+        this.e = kqbVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    @Override // yp
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        g4a g4aVar = this.d;
-        switch (b) {
-            case 0:
-                return (g4aVar.x0.indexOfKey(i) >= 0 || g4aVar.A0.indexOfKey(i) >= 0 || i == g4aVar.f || i == g4aVar.E || i == g4aVar.n || i == g4aVar.h || i == g4aVar.w || i == g4aVar.a || i == g4aVar.y) ? g4aVar.s0.J : ((i < g4aVar.F || i >= g4aVar.G) && !g4aVar.R) ? 5 : 8;
-            default:
-                q3a q3aVar = g4aVar.r0;
-                int d = q3aVar.d(i);
-                if (d == 6) {
-                    return g4aVar.s0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                g4a g4aVar2 = q3aVar.s;
-                if (g4aVar2.a0 == 14) {
-                    ArrayList arrayList = g4aVar2.D1;
-                    if (arrayList != null && i >= (i2 = q3aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    if (i > q3aVar.c && (i - r0) - 1 < g4aVar2.E1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        y3a y3aVar = this.h;
+        if (!y3aVar.R0) {
+            super.dispatchDraw(canvas);
+            return;
         }
+        if (!this.c) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        canvas.save();
+        boolean z = this.d;
+        Paint paint = this.b;
+        if (z) {
+            pqb.m(paint);
+        }
+        paint.setColor(pqb.v0(pqb.G8, this.e));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + gl.M(20.0f);
+        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+        if (y3aVar.m()) {
+            rectF = gl.P;
+            rectF.set((width - (y3aVar.b1 * width)) + getPaddingLeft(), me4.A(1.0f, y3aVar.c1, height, getPaddingTop()), ((width2 - width) * y3aVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
+        } else {
+            rectF = gl.P;
+            rectF.set((width - (y3aVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * y3aVar.b1) + getPaddingLeft() + width, (height * y3aVar.c1) + getPaddingTop());
+        }
+        this.a.rewind();
+        this.a.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

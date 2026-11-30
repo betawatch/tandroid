@@ -1,214 +1,112 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.DialogInterface;
+import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.json.JSONObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bf implements View.OnClickListener {
+public final /* synthetic */ class bf implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ bf(int i, my0 my0Var, wqb wqbVar, LinearLayout linearLayout, long[] jArr, o97 o97Var) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = my0Var;
-        this.d = wqbVar;
-        this.e = linearLayout;
-        this.f = jArr;
-        this.h = o97Var;
+    public /* synthetic */ bf(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        long j;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        byte b2 = 2;
-        int i = this.b;
-        byte b3 = 1;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ns7 ns7Var = (ns7) obj3;
-                jcd jcdVar = (jcd) obj2;
-                rfc rfcVar = (rfc) obj;
-                TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
-                tL_birthday.day = ((ns7) obj5).getValue();
-                tL_birthday.month = ((ns7) obj4).getValue() + 1;
-                if (ns7Var.getValue() != i) {
-                    tL_birthday.flags |= 1;
-                    tL_birthday.year = ns7Var.getValue();
+                e eVar = (e) obj2;
+                Activity activity = (Activity) obj;
+                gl.u1((hj) obj3);
+                if (eVar != null) {
+                    gl.W2(activity, eVar.getClassGuid());
+                    break;
                 }
-                ((my0) jcdVar.b).y0.run();
-                rfcVar.a(tL_birthday);
                 break;
             case 1:
-                my0 my0Var = (my0) obj5;
-                wqb wqbVar = (wqb) obj4;
-                LinearLayout linearLayout = (LinearLayout) obj3;
-                long[] jArr = (long[]) obj2;
-                o97 o97Var = (o97) obj;
-                ku0 g = ku0.g(i);
-                g.n();
-                g.o();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = g.j;
-                if (arrayList2 != null) {
-                    arrayList.addAll(arrayList2);
-                }
-                ArrayList arrayList3 = g.l;
-                if (arrayList3 != null) {
-                    arrayList.addAll(arrayList3);
-                }
-                arrayList.add(0, aec.h(i).f());
-                bw5 bw5Var = new bw5(my0Var.b, wqbVar, linearLayout, false, false, true);
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj6 = arrayList.get(i2);
-                    i2++;
-                    TLObject tLObject = (TLObject) obj6;
-                    if (tLObject instanceof TLRPC.User) {
-                        j = ((TLRPC.User) tLObject).id;
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        if (de2.V(chat)) {
-                            j = -chat.id;
-                        }
-                    }
-                    long j2 = j;
-                    bw5Var.f(tLObject, j2 == jArr[0], new ag2((Object) jArr, j2, (Object) o97Var, (byte) 13));
-                }
-                bw5Var.t = false;
-                bw5Var.s = (short) 0;
-                bw5Var.W(5);
-                bw5Var.b0(hm.L(24.0f), 0.0f);
-                bw5Var.a0();
+                ((gfc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
                 break;
             case 2:
-                hlc hlcVar = (hlc) obj5;
-                LinearLayout linearLayout2 = (LinearLayout) obj4;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
-                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
-                g69 g69Var = (g69) obj;
-                int currentItem = hlcVar.getCurrentItem();
-                if (i != currentItem) {
-                    g69 g69Var2 = (g69) linearLayout2.getChildAt(currentItem);
-                    atomicBoolean.set(true);
-                    hlcVar.x(i, true);
-                    float scrollX = horizontalScrollView.getScrollX();
-                    float x = g69Var.getX() - ((horizontalScrollView.getWidth() - g69Var.getWidth()) / 2.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                    duration.setInterpolator(r53.f);
-                    duration.addUpdateListener(new l1(horizontalScrollView, scrollX, x, g69Var2, g69Var));
-                    duration.start();
+                e eVar2 = (e) obj2;
+                Activity activity2 = (Activity) obj;
+                gl.u1((py) obj3);
+                if (eVar2 != null) {
+                    gl.W2(activity2, eVar2.getClassGuid());
                     break;
                 }
                 break;
             case 3:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (f73) obj3, (Context) obj4);
-                String M0 = nd6.M0(2131748520, null);
-                ie ieVar = alertDialog$Builder.a;
-                ieVar.S = M0;
-                ieVar.U = nd6.M0(2131748521, null);
-                alertDialog$Builder.j(nd6.M0(2131745719, null), new ao(obj5, obj2, obj, this.b, (byte) 3));
-                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                break;
-            case 4:
-                c61 c61Var = (c61) obj5;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj4;
-                my0[] my0VarArr = (my0[]) obj3;
-                TLObject tLObject2 = (TLObject) obj2;
-                String str = (String) obj;
-                if (!c61Var.R) {
-                    c61Var.setLoading(true);
-                    TL_stars.TL_changeStarsSubscription tL_changeStarsSubscription = new TL_stars.TL_changeStarsSubscription();
-                    tL_changeStarsSubscription.canceled = Boolean.FALSE;
-                    tL_changeStarsSubscription.peer = new TLRPC.TL_inputPeerSelf();
-                    tL_changeStarsSubscription.subscription_id = starsSubscription.id;
-                    int i3 = this.b;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_changeStarsSubscription, new ev0(c61Var, my0VarArr, i3, tLObject2, str));
+                tq0 tq0Var = (tq0) obj3;
+                boolean[] zArr = (boolean[]) obj2;
+                yt0 yt0Var = (yt0) obj;
+                tq0Var.getClass();
+                if (!zArr[0]) {
+                    tq0Var.d = true;
+                    tq0Var.e = false;
+                    tq0Var.j();
+                    Iterator it = tq0Var.f.iterator();
+                    while (it.hasNext()) {
+                        ((Runnable) it.next()).run();
+                    }
+                    zArr[0] = true;
+                    yt0Var.a(Boolean.TRUE, Boolean.FALSE);
                     break;
                 }
                 break;
-            default:
-                wqb wqbVar2 = (wqb) obj4;
-                TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
-                Context context = (Context) obj;
-                bw5 G = bw5.G(((pn7[]) obj5)[0].c, wqbVar2, (ImageView) obj3);
-                if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    G.b(R.drawable.msg_search, nd6.M0(2131742562, null), new qsc(context, i, wallettransactionArr, b3), false);
+            case 4:
+                rv0 rv0Var = (rv0) obj3;
+                pv0 pv0Var = (pv0) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    rv0Var.u(pv0Var, "popup_closed", new JSONObject());
                 }
-                G.b(R.drawable.wallet_help, nd6.M0(2131742560, null), new hf0(context, wqbVar2, b2), false);
-                G.b0(0.0f, -hm.L(48.0f));
-                G.a0();
+                rv0Var.d0 = null;
+                rv0Var.f0 = System.currentTimeMillis();
+                break;
+            case 5:
+                int i = ChatActivityEnterView.X7;
+                ((cc) obj2).Q.remove((ez1) obj);
+                ((ChatActivityEnterView) obj3).M0 = null;
+                break;
+            case 6:
+                ui6 ui6Var = (ui6) obj3;
+                boolean[] zArr2 = (boolean[]) obj;
+                if (ui6Var.d0 == ((hd) obj2)) {
+                    ui6Var.d0 = null;
+                }
+                if (!zArr2[0] && ui6Var.o()) {
+                    ui6Var.t(false);
+                    break;
+                }
+                break;
+            case 7:
+                gl.u1((vv8) obj2);
+                gl.W2((Activity) obj, ((kw8) obj3).a.getClassGuid());
+                break;
+            default:
+                boolean[] zArr3 = (boolean[]) obj2;
+                gfc gfcVar = (gfc) obj;
+                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
+                    zArr3[0] = true;
+                    gfcVar.a("USER_DECLINED");
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ bf(c61 c61Var, TL_stars.StarsSubscription starsSubscription, int i, my0[] my0VarArr, TLObject tLObject, String str) {
-        this.a = (byte) 4;
-        this.c = c61Var;
-        this.d = starsSubscription;
-        this.b = i;
-        this.e = my0VarArr;
-        this.f = tLObject;
-        this.h = str;
-    }
-
-    public /* synthetic */ bf(ns7 ns7Var, ns7 ns7Var2, ns7 ns7Var3, int i, jcd jcdVar, rfc rfcVar) {
-        this.a = (byte) 0;
-        this.c = ns7Var;
-        this.d = ns7Var2;
-        this.e = ns7Var3;
-        this.b = i;
-        this.f = jcdVar;
-        this.h = rfcVar;
-    }
-
-    public /* synthetic */ bf(hlc hlcVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, g69 g69Var) {
-        this.a = (byte) 2;
-        this.c = hlcVar;
-        this.b = i;
-        this.d = linearLayout;
-        this.e = atomicBoolean;
-        this.f = horizontalScrollView;
-        this.h = g69Var;
-    }
-
-    public /* synthetic */ bf(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
-        this.b = i;
     }
 }

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class c6e implements et7 {
-    public static final c6e a = new c6e();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class c6e implements IInterface {
+    public final IBinder a;
+
+    public c6e(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
         }
-        throw null;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

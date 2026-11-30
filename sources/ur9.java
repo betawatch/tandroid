@@ -1,27 +1,134 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ur9 {
-    public static final ur9 a;
-    public static final ur9 b;
-    public static final /* synthetic */ ur9[] c;
+public final class ur9 extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final /* synthetic */ byte a;
+    public l99 b;
+    public k99 c;
 
-    static {
-        ur9 ur9Var = new ur9("FRONT", 0);
-        a = ur9Var;
-        ur9 ur9Var2 = new ur9("BACK", 1);
-        b = ur9Var2;
-        c = new ur9[]{ur9Var, ur9Var2};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ur9(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
     }
 
-    public static ur9 valueOf(String str) {
-        return (ur9) Enum.valueOf(ur9.class, str);
+    public static String Z(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
+        }
+        if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+        }
+        return (i / 1000) + " kbps";
     }
 
-    public static ur9[] values() {
-        return (ur9[]) c.clone();
+    public final void a0(int i) {
+        if (i != 1) {
+            if (MediaController.w0(this.currentAccount) && i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                alertDialog$Builder.a.S = sc6.M0(2131753907, null);
+                alertDialog$Builder.e(new CharSequence[]{sc6.M0(2131753906, null), sc6.M0(2131753905, null)}, new r20(this, (byte) 0));
+                showDialog(alertDialog$Builder.a);
+                return;
+            }
+            return;
+        }
+        im0 im0Var = mkd.b;
+        boolean z = !MediaController.w0(this.currentAccount);
+        synchronized (im0Var) {
+            im0Var.d = z;
+            im0Var.c = true;
+            im0Var.b = true;
+            mea.a.edit().putBoolean("audio_recorder_v2_enabled", z).apply();
+        }
+        ((s20) this.c).f();
+    }
+
+    public final void b0(int i, CharSequence[] charSequenceArr, q09 q09Var) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = sc6.M0(i, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        alertDialog$Builder.e(charSequenceArr, new nh((Object) this, (Object) q09Var, (byte) 10));
+        showDialog(hdVar);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 0;
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(sc6.M0(2131745704, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new xp8(this, (byte) 11));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                l99 l99Var = new l99(context, null);
+                this.b = l99Var;
+                l99Var.u1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new a66());
+                this.b.setVerticalScrollBarEnabled(false);
+                l99 l99Var2 = this.b;
+                ox0 ox0Var = new ox0(context);
+                this.c = ox0Var;
+                l99Var2.setAdapter(ox0Var);
+                this.b.setOnItemClickListener(new b69(this, (byte) 3));
+                frameLayout.addView(this.b, que.c(-1.0f, -1));
+                break;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+                this.simpleActionBar.setTitle(sc6.M0(2131753904, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                l99 l99Var3 = new l99(context, null);
+                this.b = l99Var3;
+                l99Var3.setSectionsDrawBackground(true);
+                this.b.u1();
+                this.b.setLayoutManager(new a66());
+                this.b.setVerticalScrollBarEnabled(false);
+                l99 l99Var4 = this.b;
+                s20 s20Var = new s20(this, context, b);
+                this.c = s20Var;
+                l99Var4.setAdapter(s20Var);
+                this.b.setOnItemClickListener(new u(this, (byte) 5));
+                frameLayout2.addView(this.b, que.c(-1.0f, -1));
+                break;
+        }
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final l99 getListViewForSimpleGlass() {
+        switch (this.a) {
+        }
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

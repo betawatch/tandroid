@@ -3,14 +3,14 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentResolver;
 import android.os.Build;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class zzx implements zzar {
-    private final e46 zza;
+    private final j36 zza;
 
     public zzx() {
         int i = zzby.zza;
-        this.zza = kve.b(zzw.zza);
+        this.zza = rue.b(zzw.zza);
     }
 
     public static final /* synthetic */ ContentResolver zzb(zzx zzxVar) {
@@ -23,29 +23,29 @@ public final class zzx implements zzar {
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzc(String str, fy2 fy2Var) {
-        return zzam.zza(this, str, fy2Var);
+    public final /* synthetic */ Object zzc(String str, ix2 ix2Var) {
+        return zzam.zza(this, str, ix2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzd(zzxp zzxpVar, fy2 fy2Var) {
+    public final /* synthetic */ Object zzd(zzxp zzxpVar, ix2 ix2Var) {
         Object zzd;
-        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), fy2Var);
+        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), ix2Var);
         return zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zze(String str, fy2 fy2Var) {
+    public final Object zze(String str, ix2 ix2Var) {
         return new zzhg(new zzv(this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzf(zzxp zzxpVar, fy2 fy2Var) {
-        return zzam.zzc(this, zzxpVar, fy2Var);
+    public final /* synthetic */ Object zzf(zzxp zzxpVar, ix2 ix2Var) {
+        return zzam.zzc(this, zzxpVar, ix2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zzg(Exception exc, fy2 fy2Var) {
+    public final Object zzg(Exception exc, ix2 ix2Var) {
         int i = Build.VERSION.SDK_INT;
         zzys zzf = zzyt.zzf();
         zzf.zzr(16);

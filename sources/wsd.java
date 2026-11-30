@@ -1,25 +1,88 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wsd extends ave {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ dud c;
+public abstract class wsd {
+    public abstract void a(jk0 jk0Var);
 
-    public wsd(TaskCompletionSource taskCompletionSource, dud dudVar) {
-        this.b = taskCompletionSource;
-        this.c = dudVar;
+    public abstract void b(h11 h11Var);
+
+    public void c(gk2 gk2Var) {
+        v(gk2Var);
     }
 
-    @Override // g0f
-    public final void t(xde xdeVar) {
-        g3f.a(xdeVar.a, null, this.b);
+    public void d(p53 p53Var) {
+        v(p53Var);
     }
 
-    @Override // g0f
-    public final void zze() {
-        this.c.T();
+    public void e(y24 y24Var) {
+        v(y24Var);
+    }
+
+    public void f(kb4 kb4Var) {
+        v(kb4Var);
+    }
+
+    public void g(mg5 mg5Var) {
+        v(mg5Var);
+    }
+
+    public void h(dj5 dj5Var) {
+        v(dj5Var);
+    }
+
+    public void i(dn5 dn5Var) {
+        v(dn5Var);
+    }
+
+    public void j(jq5 jq5Var) {
+        v(jq5Var);
+    }
+
+    public abstract void k(f86 f86Var);
+
+    public void l(m86 m86Var) {
+        v(m86Var);
+    }
+
+    public abstract void m(zv7 zv7Var);
+
+    public abstract void n(xz7 xz7Var);
+
+    public void o(fnb fnbVar) {
+        v(fnbVar);
+    }
+
+    public void p(ypb ypbVar) {
+        v(ypbVar);
+    }
+
+    public void q(gk2 gk2Var) {
+        v(gk2Var);
+    }
+
+    public void r(y24 y24Var) {
+        v(y24Var);
+    }
+
+    public void s(dn5 dn5Var) {
+        v(dn5Var);
+    }
+
+    public void t(y24 y24Var) {
+        v(y24Var);
+    }
+
+    public void u(y24 y24Var) {
+        v(y24Var);
+    }
+
+    public final void v(dk6 dk6Var) {
+        dk6 dk6Var2 = (dk6) dk6Var.c;
+        while (dk6Var2 != null) {
+            dk6 dk6Var3 = (dk6) dk6Var2.f;
+            dk6Var2.a(this);
+            dk6Var2 = dk6Var3;
+        }
     }
 }

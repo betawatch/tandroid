@@ -1,123 +1,39 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class l9a implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ jaa b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ s67 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ v9a f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ v9a n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
-    public final /* synthetic */ Object x;
-    public final /* synthetic */ TLObject y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eaa b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ e d;
+    public final /* synthetic */ TLRPC.TL_messages_editMessage e;
 
-    public /* synthetic */ l9a(jaa jaaVar, TLObject tLObject, TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer, TLObject tLObject2, s67 s67Var, String str, v9a v9aVar, boolean z, v9a v9aVar2, Object obj, HashMap hashMap, boolean z2) {
-        this.b = jaaVar;
-        this.c = tLObject;
-        this.y = tL_messages_addPollAnswer;
-        this.x = tLObject2;
-        this.d = s67Var;
-        this.e = str;
-        this.f = v9aVar;
-        this.h = z;
-        this.n = v9aVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    public /* synthetic */ l9a(eaa eaaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
+        this.a = b;
+        this.b = eaaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_messages_editMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLObject tLObject = this.y;
-        Object obj = this.x;
+        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        eaa eaaVar = this.b;
         switch (b) {
             case 0:
-                TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer = (TLRPC.TL_messages_addPollAnswer) tLObject;
-                TLObject tLObject2 = (TLObject) obj;
-                TLObject tLObject3 = this.c;
-                boolean z = tLObject3 instanceof TLRPC.TL_messageMediaDocument;
-                jaa jaaVar = this.b;
-                s67 s67Var = this.d;
-                String str = this.e;
-                v9a v9aVar = this.f;
-                boolean z2 = this.h;
-                v9a v9aVar2 = this.n;
-                Object obj2 = this.r;
-                HashMap hashMap = this.s;
-                boolean z3 = this.w;
-                if (!z) {
-                    if (!(tLObject3 instanceof TLRPC.TL_messageMediaPhoto)) {
-                        if (v9aVar2 != null) {
-                            v9aVar2.c();
-                            break;
-                        }
-                    } else {
-                        TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject3).photo;
-                        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-                        tL_inputPhoto.id = photo.id;
-                        tL_inputPhoto.access_hash = photo.access_hash;
-                        tL_inputPhoto.file_reference = photo.file_reference;
-                        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto = new TLRPC.TL_inputMediaPhoto();
-                        tL_inputMediaPhoto.id = tL_inputPhoto;
-                        tL_messages_addPollAnswer.answer.input_media = tL_inputMediaPhoto;
-                        jaaVar.N(tLObject2, s67Var, str, v9aVar, z2, v9aVar2, obj2, hashMap, z3);
-                        break;
-                    }
-                } else {
-                    TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject3).document;
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                    tL_inputDocument.id = document.id;
-                    tL_inputDocument.access_hash = document.access_hash;
-                    tL_inputDocument.file_reference = document.file_reference;
-                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
-                    tL_inputMediaDocument.id = tL_inputDocument;
-                    tL_messages_addPollAnswer.answer.input_media = tL_inputMediaDocument;
-                    jaaVar.N(tLObject2, s67Var, str, v9aVar, z2, v9aVar2, obj2, hashMap, z3);
-                    break;
-                }
+                ij.c0(eaaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
                 break;
             default:
-                e eVar = (e) obj;
-                Context context = eVar.getContext();
-                wqb resourceProvider = eVar.getResourceProvider();
-                ok j = ok.j(((TLRPC.TL_inputMediaStakeDice) tLObject).ton_amount, pk.b);
-                jaa jaaVar2 = this.b;
-                TLObject tLObject4 = this.c;
-                s67 s67Var2 = this.d;
-                new skb(context, resourceProvider, j, new f8a(jaaVar2, tLObject4, s67Var2, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 0)).show();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(s67Var2);
-                jaaVar2.g(arrayList);
+                ij.c0(eaaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
                 break;
         }
-    }
-
-    public /* synthetic */ l9a(jaa jaaVar, e eVar, TLRPC.TL_inputMediaStakeDice tL_inputMediaStakeDice, TLObject tLObject, s67 s67Var, String str, v9a v9aVar, boolean z, v9a v9aVar2, Object obj, HashMap hashMap, boolean z2) {
-        this.b = jaaVar;
-        this.x = eVar;
-        this.y = tL_inputMediaStakeDice;
-        this.c = tLObject;
-        this.d = s67Var;
-        this.e = str;
-        this.f = v9aVar;
-        this.h = z;
-        this.n = v9aVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
     }
 }

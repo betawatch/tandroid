@@ -1,15 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface bz5 extends zy5, lt4 {
-    boolean isExternal();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bz5 implements yt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ he8 b;
 
-    boolean isInfix();
+    public /* synthetic */ bz5(he8 he8Var, byte b) {
+        this.a = b;
+        this.b = he8Var;
+    }
 
-    boolean isInline();
-
-    boolean isOperator();
-
-    boolean isSuspend();
+    @Override // yt2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        he8 he8Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                he8Var.m0(num);
+                break;
+            default:
+                he8Var.l0(num);
+                break;
+        }
+    }
 }

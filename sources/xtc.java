@@ -1,52 +1,55 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class xtc extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {hm.L(24.0f), hm.L(24.0f), hm.L(24.0f), hm.L(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+public final class xtc extends hn {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ auc w;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xtc(auc aucVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = aucVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    @Override // hn, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 17;
+        auc aucVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = aucVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, aucVar.V / c) : 1.0f) - a) * aucVar.U) + a;
+                aucVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - aucVar.U) * aucVar.g0.e(false, aucVar.e0);
+                gn drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                aucVar.c(e, new lvb(drawable, b2), new fmc(this, canvas, (byte) 19));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float e2 = (1.0f - aucVar.U) * aucVar.g0.e(false, aucVar.e0);
+                gn drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                aucVar.c(e2, new lvb(drawable2, b2), new fmc(this, canvas, (byte) 20));
+                break;
+        }
     }
 }

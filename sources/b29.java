@@ -1,37 +1,23 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b29 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i29 b;
+public final class b29 {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-    public /* synthetic */ b29(i29 i29Var, byte b) {
-        this.a = b;
-        this.b = i29Var;
-    }
-
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        i29 i29Var = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                if (i29Var.getParentActivity() != null) {
-                    m11.u(i29Var.getParentActivity(), str);
-                    break;
-                }
-                break;
-            default:
-                w29 w29Var = i29Var.d;
-                if (w29Var != null && !i29Var.isFinished) {
-                    w29Var.d1(R.drawable.msg_download, nd6.M0(2131746166, null), null);
-                    break;
-                }
-                break;
-        }
+    public b29(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

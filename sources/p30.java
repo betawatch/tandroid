@@ -1,28 +1,12 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public interface p30 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+    public static final cdf m = new cdf(18);
+    public static final w6f o = new w6f(28);
 
-    boolean a();
-
-    ByteBuffer b();
-
-    void c(n30 n30Var);
-
-    void d(ByteBuffer byteBuffer);
-
-    l30 e(l30 l30Var);
-
-    void f();
-
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
 }

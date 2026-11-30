@@ -1,16 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.List;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
 public final class fyc {
-    public final Bitmap a;
-    public final List b;
+    public final oj5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
 
-    public fyc(Bitmap bitmap, int i, List list) {
-        this.b = list;
-        this.a = bitmap;
+    public fyc(oj5 oj5Var, String str) {
+        this.a = oj5Var;
+        this.b = str;
     }
 }

@@ -1,44 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dec extends iv3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ UserInfoActivity G;
+public final /* synthetic */ class dec implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jec b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dec(UserInfoActivity userInfoActivity, Context context, String str, int i, wqb wqbVar) {
-        super(context, str, true, false, i, wqbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public /* synthetic */ dec(jec jecVar, byte b) {
+        this.a = b;
+        this.b = jecVar;
     }
 
-    @Override // iv3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jec jecVar = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.f0(true);
+                jecVar.d1(true);
                 break;
             case 1:
-                userInfoActivity.f0(true);
+                jecVar.Y1.setVisibility(8);
+                break;
+            case 2:
+                jecVar.Z0();
+                jecVar.h1(true, false);
+                break;
+            case 3:
+                wj7 wj7Var = jecVar.U1;
+                wj7Var.b.r(sc6.M0(2131745556, null), true);
+                break;
+            case 4:
+                wj7 wj7Var2 = jecVar.U1;
+                wj7Var2.b.r(sc6.M0(2131749431, null), true);
+                break;
+            case 5:
+                jecVar.Z0();
+                jecVar.h1(true, false);
+                break;
+            case 6:
+                jecVar.Y1.setVisibility(8);
+                break;
+            case 7:
+                ArrayList arrayList = jecVar.d2;
+                if (arrayList.isEmpty()) {
+                    arrayList.addAll(ot6.d0(jecVar.a).j1);
+                    jecVar.g1(true, true);
+                    break;
+                }
+                break;
+            case 8:
+                jecVar.Z0();
+                jecVar.h1(true, false);
+                break;
+            case 9:
+                jecVar.g1(true, true);
+                break;
+            case 10:
+                jecVar.dismiss();
                 break;
             default:
-                userInfoActivity.f0(true);
-                userInfoActivity.j0();
+                jecVar.Z0();
+                jecVar.h1(true, false);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dec(UserInfoActivity userInfoActivity, Context context, String str, wqb wqbVar, byte b) {
-        super(context, str, false, false, -1, wqbVar);
-        this.F = b;
-        this.G = userInfoActivity;
     }
 }

@@ -1,46 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i8b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l8b b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i8b implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-
-    public /* synthetic */ i8b(z8b z8bVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = z8bVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    public /* synthetic */ i8b(l8b l8bVar, byte b) {
+        this.a = b;
+        this.b = l8bVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        l8b l8bVar = this.b;
         switch (b) {
             case 0:
-                hm.c3(new j07((z8b) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                l8bVar.u = false;
+                l8bVar.w = true;
+                ep7.f(l8bVar.c).k(ep7.A5, l8bVar, Boolean.FALSE);
+                break;
+            case 1:
+                l8bVar.z = false;
+                break;
+            case 2:
+                l8bVar.k.clear();
+                l8bVar.d(true);
                 break;
             default:
-                hm.c3(new qc7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                ep7.f(l8bVar.c).k(ep7.A5, l8bVar);
                 break;
         }
-    }
-
-    public /* synthetic */ i8b(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
     }
 }

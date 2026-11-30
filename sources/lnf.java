@@ -1,24 +1,36 @@
 // default package
 
-import java.io.Serializable;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum lnf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(wlf.class, wlf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public abstract class lnf {
+    public static final hnf a = new hnf();
+    public static final jnf b = new jnf();
 
-    public final Class a;
-
-    lnf(Class cls, Serializable serializable) {
-        this.a = cls;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) tof.g(obj, j);
+        if (list instanceof fnf) {
+            unmodifiableList = ((fnf) list).zzd();
+        } else {
+            if (hnf.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof cof) && (list instanceof qmf)) {
+                ykf ykfVar = (ykf) ((qmf) list);
+                boolean z = ykfVar.a;
+                if (z && z) {
+                    ykfVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        tof.i(obj, j, unmodifiableList);
     }
+
+    public abstract void b(long j, Object obj, Object obj2);
 }

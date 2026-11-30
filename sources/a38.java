@@ -1,28 +1,41 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class a38 extends ClickableSpan {
-    public final /* synthetic */ j38 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a38 implements s9c {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ hfc c;
+    public final /* synthetic */ nu0 d;
+    public final /* synthetic */ f38 e;
+    public final /* synthetic */ bfc f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ l34 r;
 
-    public a38(j38 j38Var) {
-        this.a = j38Var;
+    public /* synthetic */ a38(int i, hfc hfcVar, nu0 nu0Var, f38 f38Var, bfc bfcVar, boolean z, boolean z2, l34 l34Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = hfcVar;
+        this.d = nu0Var;
+        this.e = f38Var;
+        this.f = bfcVar;
+        this.h = z;
+        this.n = z2;
+        this.r = l34Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        j38 j38Var = this.a;
-        m11.u(j38Var.getParentActivity(), j38Var.E.privacy_policy_url);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(true);
-        textPaint.setTypeface(hm.o());
+    @Override // s9c
+    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
+            case 0:
+                g38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
+            default:
+                g38.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                break;
+        }
     }
 }

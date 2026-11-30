@@ -1,38 +1,31 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vu1 implements Runnable {
+public final /* synthetic */ class vu1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jv1 b;
-    public final /* synthetic */ TLRPC.Chat c;
+    public final /* synthetic */ pi7 b;
 
-    public /* synthetic */ vu1(jv1 jv1Var, TLRPC.Chat chat, byte b) {
+    public /* synthetic */ vu1(pi7 pi7Var, byte b) {
         this.a = b;
-        this.b = jv1Var;
-        this.c = chat;
+        this.b = pi7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        jv1 jv1Var = this.b;
+        pi7 pi7Var = this.b;
         switch (b) {
             case 0:
-                d41.b0(jv1Var.a).Q(R.raw.contact_check, 36, nd6.a0(null, null, 2131742435, chat.title)).k(true);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                jv1Var.n(chat);
-                break;
-            case 2:
-                jv1Var.a(chat);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                jv1Var.a.Ba(chat);
+                pi7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

@@ -1,89 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fq3 extends hq3 implements cz2, fy2 {
-    public static final /* synthetic */ long n = fy.a.objectFieldOffset(fq3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
-    public final vy2 d;
-    public final gy2 e;
-    public Object f;
-    public final Object h;
+public final class fq3 implements iy5 {
+    public static final fq3 a = new fq3();
+    public static final to8 b = new to8("kotlin.Double", so8.c);
 
-    public fq3(vy2 vy2Var, gy2 gy2Var) {
-        super(-1);
-        this.d = vy2Var;
-        this.e = gy2Var;
-        this.f = tac.a;
-        this.h = lld.b(gy2Var.getContext());
-    }
-
-    @Override // cz2
-    public final cz2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override // fy2
-    public final sy2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override // hq3
-    public final Object i() {
-        Object obj = this.f;
-        this.f = tac.a;
-        return obj;
-    }
-
-    @Override // fy2
-    public final void resumeWith(Object obj) {
-        Throwable a = bh9.a(obj);
-        Object er2Var = a == null ? obj : new er2(a, false);
-        gy2 gy2Var = this.e;
-        sy2 context = gy2Var.getContext();
-        vy2 vy2Var = this.d;
-        if (vy2Var.d(context)) {
-            this.f = er2Var;
-            this.c = 0;
-            vy2Var.c(gy2Var.getContext(), this);
-            return;
+    @Override // iy5
+    public final void b(c30 c30Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        yj1 yj1Var = (yj1) ((o31) c30Var.b).c;
+        if (c30Var.a) {
+            c30Var.k(String.valueOf(doubleValue));
+        } else {
+            yj1Var.c(String.valueOf(doubleValue));
         }
-        d64 a2 = fub.a();
-        if (a2.c >= 4294967296L) {
-            this.f = er2Var;
-            this.c = 0;
-            lt ltVar = a2.e;
-            if (ltVar == null) {
-                ltVar = new lt();
-                a2.e = ltVar;
-            }
-            ltVar.addLast(this);
-            return;
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new xx5("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) ete.b(-1, yj1Var.toString())));
         }
-        a2.g(true);
+    }
+
+    @Override // iy5
+    public final Object c(vnf vnfVar) {
+        u4c u4cVar = (u4c) vnfVar.d;
+        String k = u4cVar.k();
         try {
-            sy2 context2 = gy2Var.getContext();
-            Object c = lld.c(context2, this.h);
-            try {
-                gy2Var.resumeWith(obj);
-                while (a2.i()) {
-                }
-            } finally {
-                lld.a(context2, c);
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
             }
-        } finally {
-            try {
-            } finally {
-            }
+            u4c.m(u4cVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            u4c.m(u4cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
     }
 
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + ta3.d(this.e) + ']';
-    }
-
-    @Override // hq3
-    public final fy2 d() {
-        return this;
+    @Override // iy5
+    public final bba d() {
+        return b;
     }
 }

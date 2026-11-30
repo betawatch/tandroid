@@ -1,65 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ri0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ CharSequence c;
+    public final /* synthetic */ bj0 d;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ri0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public qi0 f;
-
-    public int getRating() {
-        return this.e;
+    public /* synthetic */ ri0(bj0 bj0Var, int i, CharSequence charSequence, byte b) {
+        this.a = b;
+        this.d = bj0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.c;
-        int i = 0;
-        while (i < this.d) {
-            paint.setColor(brb.w0(null, i < this.e ? brb.m5 : brb.t5, false));
-            canvas.drawBitmap(i < this.e ? this.a : this.b, hm.L(48.0f) * i, 0.0f, paint);
-            i++;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(mk9.y(16.0f, b - 1, hm.L(32.0f) * b), hm.L(32.0f));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        float L = hm.L(-8.0f);
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (motionEvent.getX() > L && motionEvent.getX() < hm.L(48.0f) + L && this.e != (i = i2 + 1)) {
-                this.e = i;
-                qi0 qi0Var = this.f;
-                if (qi0Var != null) {
-                    View view = ((en0) qi0Var).a;
-                    view.setEnabled(i > 0);
-                    ((TextView) view).setText(nd6.M0(i < 4 ? 2131747949 : 2131745336, null).toUpperCase());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        bj0 bj0Var = this.d;
+        switch (b) {
+            case 0:
+                mj0 mj0Var = bj0Var.m0;
+                ovd ovdVar = mj0Var.c;
+                if (ovdVar == null) {
+                    ovdVar = new jj0();
+                    mj0Var.c = ovdVar;
                 }
-                invalidate();
-                return true;
-            }
-            L += hm.L(48.0f);
+                ovdVar.a(i, charSequence);
+                break;
+            default:
+                bj0Var.U(i, charSequence);
+                break;
         }
-        return true;
-    }
-
-    public void setOnRatingChangeListener(qi0 qi0Var) {
-        this.f = qi0Var;
     }
 }

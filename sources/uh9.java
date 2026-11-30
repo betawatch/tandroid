@@ -1,174 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class uh9 extends View {
-    public final wm9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final rg7 e;
-    public final /* synthetic */ xh9 f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class uh9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uh9(xh9 xh9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = xh9Var;
-        this.b = i;
-        int i2 = xh9Var.n;
-        int d = b10.d(32.0f, hm.q.x, hm.L(240.0f));
-        wqb wqbVar = xh9Var.r;
-        j89 j89Var = new j89(this, (byte) 7);
-        zn9 zn9Var = new zn9(i2, d, wqbVar);
-        SpannableStringBuilder l = zn9Var.l(pageButton.text, zn9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        wm9 wm9Var = new wm9(zn9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, j89Var);
-        this.a = wm9Var;
-        this.e = new rg7(this, i, (byte) 14);
-        wm9Var.e = wm9Var.i();
-        setContentDescription(ep9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public uh9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a(this);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        hm.r(this.e);
-        this.a.a.f(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        wm9 wm9Var = this.a;
-        canvas.translate(0.0f, (height - wm9Var.d()) / 2.0f);
-        wm9Var.b(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        wm9 wm9Var = this.a;
-        setMeasuredDimension(wm9Var.e, hm.L(8.0f) + wm9Var.d());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00c7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00c2  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xh9 xh9Var;
-        vh9 vh9Var;
-        ml0 ml0Var;
-        char c;
-        int actionMasked = motionEvent.getActionMasked();
-        rg7 rg7Var = this.e;
-        wm9 wm9Var = this.a;
-        if (actionMasked == 0) {
-            this.c = true;
-            this.d = false;
-            wm9Var.n(true);
-            hm.d3(rg7Var, ViewConfiguration.getLongPressTimeout());
-            return true;
+    public static ArrayList a(String str) {
+        String trim = str == null ? "" : str.trim();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-        if (actionMasked == 1) {
-            boolean z = this.c && !this.d;
-            this.c = false;
-            wm9Var.n(false);
-            hm.r(rg7Var);
-            if (z && (vh9Var = (xh9Var = this.f).F) != null && (ml0Var = xh9Var.a) != null) {
-                hl9 hl9Var = ((zk9) vh9Var).a;
-                TL_iv.PageBlock pageBlock = ml0Var.b;
-                if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                    TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                    int i = this.b;
-                    if (i >= 0 && i < pageblockbuttonrow.buttons.size()) {
-                        uj9 uj9Var = hl9Var.R3;
-                        if (uj9Var != null) {
-                            uj9Var.d();
-                        }
-                        TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i);
-                        if (pageButton != null) {
-                            TL_keyboard.RichButtonStyle richButtonStyle = pageButton.style;
-                            if (richButtonStyle != null) {
-                                if (richButtonStyle.bg_primary) {
-                                    c = 2;
-                                } else if (richButtonStyle.bg_danger) {
-                                    c = 3;
-                                } else if (richButtonStyle.bg_success) {
-                                    c = 0;
-                                }
-                                if (richButtonStyle == null) {
-                                    richButtonStyle = new TL_keyboard.RichButtonStyle();
-                                }
-                                richButtonStyle.flags = 0;
-                                richButtonStyle.bg_primary = c != 1;
-                                richButtonStyle.bg_danger = c != 2;
-                                richButtonStyle.bg_success = c != 3;
-                                richButtonStyle.link = false;
-                                pageButton.style = richButtonStyle;
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new uh9(R.drawable.iv_h1, sc6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new uh9(R.drawable.iv_h2, sc6.M0(2131754014, null), "##", "/h2"));
+            d.add(new uh9(R.drawable.iv_h3, sc6.M0(2131754013, null), "###", "/h3"));
+            d.add(new uh9(R.drawable.iv_h4, sc6.M0(2131754012, null), "####", "/h4"));
+            d.add(new uh9(R.drawable.iv_h5, sc6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new uh9(R.drawable.iv_h6, sc6.M0(2131754010, null), "######", "/h6"));
+            d.add(new uh9(R.drawable.iv_quote, sc6.M0(2131753981, null), "|", "/quote"));
+            d.add(new uh9(R.drawable.iv_pullquote, sc6.M0(2131753982, null), "/pullquote"));
+            d.add(new uh9(R.drawable.iv_code, sc6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new uh9(R.drawable.iv_footer, sc6.M0(2131754017, null), "/footer"));
+            d.add(new uh9(R.drawable.iv_list, sc6.M0(2131754036, null), "-", "/list"));
+            d.add(new uh9(R.drawable.iv_ordered_list, sc6.M0(2131754033, null), "1."));
+            d.add(new uh9(R.drawable.iv_todo, sc6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new uh9(R.drawable.iv_details, sc6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new uh9(R.drawable.iv_button, sc6.M0(2131745730, null), "/button"));
+            d.add(new uh9(R.drawable.iv_table, sc6.M0(2131754032, null), "/table"));
+            d.add(new uh9(R.drawable.iv_math, sc6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new uh9(R.drawable.iv_divider, sc6.M0(2131754038, null), "---"));
+            d.add(new uh9(R.drawable.iv_media, sc6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new uh9(R.drawable.iv_media, sc6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new uh9(R.drawable.iv_audio, sc6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new uh9(R.drawable.iv_location, sc6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            uh9 uh9Var = (uh9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = uh9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        Iterator it = uh9Var.c.iterator();
+                        while (it.hasNext()) {
+                            String lowerCase2 = ((String) it.next()).toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
                             }
-                            c = 1;
-                            if (richButtonStyle == null) {
+                            if (lowerCase2.startsWith(lowerCase)) {
                             }
-                            richButtonStyle.flags = 0;
-                            richButtonStyle.bg_primary = c != 1;
-                            richButtonStyle.bg_danger = c != 2;
-                            richButtonStyle.bg_success = c != 3;
-                            richButtonStyle.link = false;
-                            pageButton.style = richButtonStyle;
                         }
-                        hl9Var.g3.O(false);
-                        uj9 uj9Var2 = hl9Var.R3;
-                        if (uj9Var2 != null) {
-                            uj9Var2.h();
+                    } else {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
                         }
-                        hl9Var.p3.onContentChanged();
+                        i2++;
                     }
                 }
             }
-        } else {
-            if (actionMasked != 2) {
-                if (actionMasked != 3) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                this.c = false;
-                wm9Var.n(false);
-                hm.r(rg7Var);
-                return true;
-            }
-            if (motionEvent.getX() < 0.0f || motionEvent.getY() < 0.0f || motionEvent.getX() > getWidth() || motionEvent.getY() > getHeight()) {
-                this.c = false;
-                wm9Var.n(false);
-                hm.r(rg7Var);
-                return true;
-            }
+            arrayList.add(uh9Var);
         }
-        return true;
+        return arrayList;
     }
 }

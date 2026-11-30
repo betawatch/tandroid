@@ -1,182 +1,277 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class pcc extends e {
-    public wa a;
-    public e94 b;
+public class pcc extends View {
+    public final TextPaint E;
+    public hf0 F;
+    public ValueAnimator G;
+    public float H;
+    public boolean I;
+    public int J;
+    public int K;
+    public int L;
+    public String M;
+    public int N;
+    public int a;
+    public String b;
     public int c;
-    public int d;
+    public final TextPaint d;
+    public final Paint e;
+    public final RectF f;
+    public int h;
+    public int n;
+    public Drawable r;
+    public StaticLayout s;
+    public Drawable w;
+    public StaticLayout x;
+    public int y;
 
-    public pcc() {
-        super(null);
-        this.c = -1;
+    public pcc(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new Paint(1);
+        this.f = new RectF();
+        TextPaint textPaint2 = new TextPaint(1);
+        this.E = textPaint2;
+        this.H = 1.0f;
+        this.N = pqb.sf;
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setTypeface(gl.o());
+        ck9.p(textPaint2, gl.M(15.0f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0076, code lost:
-    
-        if (r0.f(r10.public_key) != false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0024, code lost:
-    
-        if (r8.f() != false) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001e, code lost:
-    
-        if (r0.f(r10.public_key) == false) goto L10;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e4  */
-    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void Z(ArrayList arrayList, ncc nccVar) {
-        List<u45> list;
-        c C = c.C(this.currentAccount);
-        TL_wallet.WalletState walletState = C.e;
-        boolean z = true;
-        if (walletState instanceof TL_wallet.TL_walletState) {
-            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
-            if (!tL_walletState.can_export_phrase) {
-                d55 d55Var = C.c;
-                if (d55Var != null) {
-                }
-            }
-            arrayList.add(ebc.u(nd6.M0(2131742633, null)));
-            ebc e = ebc.e(1, nd6.M0(2131742635, null));
-            e.r = true;
-            arrayList.add(e);
-            arrayList.add(ebc.C(nd6.M0(2131742630, null)));
-            TL_wallet.WalletState walletState2 = C.e;
-            if (!(!(walletState2 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState2).backup_enabled)) {
-                if (walletState2 instanceof TL_wallet.TL_walletState) {
-                    TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState2;
-                    if (tL_walletState2.can_enable_backup) {
-                        d55 d55Var2 = C.c;
-                        if (d55Var2 != null) {
-                        }
-                    }
-                }
-                ebc e2 = ebc.e(4, nd6.M0(2131742759, null));
-                e2.s = true;
-                arrayList.add(e2);
-                list = C.K;
-                if (list.isEmpty()) {
-                    for (u45 u45Var : list) {
-                        if (u45Var.e) {
-                            boolean z2 = f21.a;
-                        } else {
-                            if (z) {
-                                arrayList.add(ebc.C(null));
-                                arrayList.add(ebc.u(nd6.M0(2131742648, null)));
-                                z = false;
-                            }
-                            String str = u45Var.a;
-                            long j = u45Var.c;
-                            int i = u45Var.b;
-                            boolean z3 = u45Var.e;
-                            int i2 = kwc.b;
-                            ebc K = ebc.K(kwc.class);
-                            K.m = str;
-                            K.C = j;
-                            K.A = i;
-                            K.r = z3;
-                            arrayList.add(K);
-                        }
-                    }
-                    if (z) {
-                        return;
-                    }
-                    arrayList.add(ebc.C(nd6.M0(2131742647, null)));
-                    return;
-                }
+    public final void a(String str, boolean z) {
+        if (this.M != str) {
+            this.M = str;
+            this.I = z;
+            this.x = this.s;
+            this.w = this.r;
+            Typeface o = gl.o();
+            TextPaint textPaint = this.E;
+            textPaint.setTypeface(o);
+            this.y = (int) Math.ceil(Layout.getDesiredWidth(str, textPaint));
+            this.r = null;
+            this.s = new StaticLayout(str, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+            setContentDescription(str);
+            invalidate();
+            if (this.x == null && this.w == null) {
                 return;
             }
-            bq1.o(2131742745, null, arrayList);
-            TL_wallet.WalletState walletState3 = C.e;
-            if (!(walletState3 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState3).backup_enabled) {
-                ebc e3 = ebc.e(3, nd6.M0(2131742754, null));
-                e3.s = true;
-                arrayList.add(e3);
-                arrayList.add(ebc.C(nd6.M0(2131742806, null)));
-            } else {
-                ebc e4 = ebc.e(2, nd6.M0(2131742746, null));
-                e4.r = true;
-                arrayList.add(e4);
-                arrayList.add(ebc.C(nd6.M0(2131742809, null)));
+            ValueAnimator valueAnimator = this.G;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            ebc e22 = ebc.e(4, nd6.M0(2131742759, null));
-            e22.s = true;
-            arrayList.add(e22);
-            list = C.K;
-            if (list.isEmpty()) {
-            }
+            this.H = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new h2c(this, (byte) 4));
+            this.G.setDuration(150L);
+            this.G.start();
         }
     }
 
-    public CharSequence a0() {
-        return nd6.M0(2131752674, null);
+    @Override // android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        hf0 hf0Var = this.F;
+        if (hf0Var != null) {
+            hf0Var.setState(getDrawableState());
+        }
     }
 
-    public void b0(ebc ebcVar, View view) {
-        byte b = 1;
-        if (ebcVar.d == 1) {
-            r51 d = r51.d(this.currentAccount);
-            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            createbusinesschatlink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new p51(d, b));
+    public kqb getResourceProvider() {
+        return null;
+    }
+
+    public float getTopOffset() {
+        return 0.0f;
+    }
+
+    @Override // android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        hf0 hf0Var = this.F;
+        if (hf0Var != null) {
+            hf0Var.jumpToCurrentState();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        StaticLayout staticLayout = this.s;
+        int v0 = pqb.v0(isEnabled() ? this.N : pqb.y6, getResourceProvider());
+        int i = this.J;
+        TextPaint textPaint = this.E;
+        if (i != v0) {
+            this.J = v0;
+            textPaint.setColor(v0);
+        }
+        int v02 = pqb.v0(pqb.Je, getResourceProvider());
+        int i2 = this.K;
+        TextPaint textPaint2 = this.d;
+        if (i2 != v02) {
+            this.K = v02;
+            textPaint2.setColor(v02);
+        }
+        int v03 = pqb.v0(pqb.kg, getResourceProvider());
+        int i3 = this.L;
+        Paint paint = this.e;
+        if (i3 != v03) {
+            this.L = v03;
+            paint.setColor(v03);
+        }
+        if (getParent() != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredWidth2 = (getMeasuredWidth() - measuredWidth) / 2;
+            if (this.n != pqb.v0(this.N, getResourceProvider()) || this.F == null) {
+                int M = gl.M(60.0f);
+                int v04 = pqb.v0(this.N, getResourceProvider());
+                this.n = v04;
+                hf0 h0 = pqb.h0(M, 0, en2.o(v04, 26));
+                this.F = h0;
+                h0.setCallback(this);
+            }
+            int M2 = getLeft() + measuredWidth2 <= 0 ? measuredWidth2 - gl.M(20.0f) : measuredWidth2;
+            int i4 = measuredWidth2 + measuredWidth;
+            if (i4 > ((View) getParent()).getMeasuredWidth()) {
+                i4 += gl.M(20.0f);
+            }
+            int i5 = measuredWidth / 2;
+            this.F.setBounds(M2, (getMeasuredHeight() / 2) - i5, i4, (getMeasuredHeight() / 2) + i5);
+            this.F.draw(canvas);
+        }
+        if (this.s != null) {
+            canvas.save();
+            if (this.H == 1.0f || this.x == null) {
+                f = 6.0f;
+                int measuredWidth3 = ((getMeasuredWidth() - this.y) / 2) - (this.h / 2);
+                canvas.translate(measuredWidth3 + (this.r != null ? gl.M(3.0f) + (r5.getIntrinsicWidth() / 2) : 0), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+                Drawable drawable = this.r;
+                if (drawable != null) {
+                    drawable.setBounds((-drawable.getIntrinsicWidth()) - gl.M(6.0f), gl.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -gl.M(6.0f), gl.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                    this.r.setAlpha(ep7.d4);
+                    this.r.draw(canvas);
+                }
+                this.s.draw(canvas);
+            } else {
+                int alpha = textPaint.getAlpha();
+                canvas.save();
+                canvas.translate(((getMeasuredWidth() - this.x.getWidth()) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+                canvas.translate(this.w != null ? gl.M(3.0f) + (r11.getIntrinsicWidth() / 2) : 0, (this.I ? -1.0f : 1.0f) * gl.M(18.0f) * this.H);
+                Drawable drawable2 = this.w;
+                if (drawable2 != null) {
+                    f = 6.0f;
+                    f2 = 1.0f;
+                    f3 = 3.0f;
+                    drawable2.setBounds((-drawable2.getIntrinsicWidth()) - gl.M(6.0f), gl.M(1.0f) + ((this.s.getHeight() - this.w.getIntrinsicHeight()) / 2), -gl.M(6.0f), gl.M(1.0f) + ((this.w.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                    this.w.setAlpha((int) ((1.0f - this.H) * alpha));
+                    this.w.draw(canvas);
+                } else {
+                    f = 6.0f;
+                    f2 = 1.0f;
+                    f3 = 3.0f;
+                }
+                float f4 = alpha;
+                textPaint.setAlpha((int) ((f2 - this.H) * f4));
+                this.x.draw(canvas);
+                canvas.restore();
+                canvas.save();
+                canvas.translate(((getMeasuredWidth() - this.y) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+                canvas.translate(this.r != null ? gl.M(f3) + (r9.getIntrinsicWidth() / 2) : 0, (f2 - this.H) * (this.I ? f2 : -1.0f) * gl.M(18.0f));
+                Drawable drawable3 = this.r;
+                if (drawable3 != null) {
+                    drawable3.setBounds((-drawable3.getIntrinsicWidth()) - gl.M(f), gl.M(f2) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -gl.M(f), gl.M(f2) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                    this.r.setAlpha((int) (this.H * f4));
+                    this.r.draw(canvas);
+                }
+                textPaint.setAlpha((int) (f4 * this.H));
+                this.s.draw(canvas);
+                canvas.restore();
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        } else {
+            f = 6.0f;
+        }
+        if (this.b == null || staticLayout == null) {
             return;
         }
-        if (ebcVar.a == 29) {
-            Object obj = ebcVar.H;
-            if (obj instanceof m51) {
-                Bundle j = ow6.j(6, "chatMode");
-                j.putString("business_link", ((m51) obj).a.link);
-                presentFragment(new zv1(j));
+        int ceil = (int) Math.ceil(staticLayout.getLineWidth(0));
+        int M3 = gl.M(f) + ((((getMeasuredWidth() - ceil) / 2) + ceil) - (this.h / 2));
+        float f5 = M3;
+        float measuredHeight = (getMeasuredHeight() / 2) - gl.M(10.0f);
+        float f6 = M3 + this.h;
+        float M4 = gl.M(10.0f) + (getMeasuredHeight() / 2);
+        RectF rectF = this.f;
+        rectF.set(f5, measuredHeight, f6, M4);
+        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
+        canvas.drawText(this.b, rectF.centerX() - (this.c / 2.0f), rectF.top + gl.M(14.5f), textPaint2);
+    }
+
+    public void setCounter(int i) {
+        if (this.a != i) {
+            this.a = i;
+            if (i == 0) {
+                this.b = null;
+                this.h = 0;
+            } else {
+                this.b = gl.p0(i, 0);
+                this.c = (int) Math.ceil(this.d.measureText(r3));
+                int max = Math.max(gl.M(20.0f), gl.M(12.0f) + this.c);
+                if (this.h != max) {
+                    this.h = max;
+                }
             }
+            invalidate();
         }
     }
 
-    public boolean c0(ebc ebcVar, View view) {
-        return false;
+    public void setText(CharSequence charSequence) {
+        Typeface o = gl.o();
+        TextPaint textPaint = this.E;
+        textPaint.setTypeface(o);
+        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
+        this.r = null;
+        this.s = new StaticLayout(charSequence, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        setContentDescription(charSequence);
+        invalidate();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        eq8 eq8Var = new eq8(this, (byte) 25);
-        eoa eoaVar = this.simpleActionBar;
-        if (eoaVar != null) {
-            eoaVar.setBackButtonDrawable(new ge0(false));
-            this.simpleActionBar.setTitle(a0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(eq8Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new ge0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(a0());
-            this.actionBar.setActionBarMenuOnItemClick(eq8Var);
-        }
-        this.b = new e94(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            asb.h(brb.a7, null, this.b);
-        }
-        wa waVar = new wa(this, this, new jbb(this, (byte) 9), new occ(this), new occ(this));
-        this.a = waVar;
-        this.b.addView(waVar, dve.c(-1.0f, -1));
-        e94 e94Var = this.b;
-        this.fragmentView = e94Var;
-        return e94Var;
+    public void setTextColorKey(int i) {
+        this.N = i;
+        invalidate();
+    }
+
+    public void setTextInfo(CharSequence charSequence) {
+        TextPaint textPaint = this.E;
+        textPaint.setTypeface(null);
+        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
+        this.r = null;
+        this.s = new StaticLayout(charSequence, textPaint, this.y + 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        setContentDescription(charSequence);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        hf0 hf0Var = this.F;
+        return hf0Var != null ? hf0Var == drawable || super.verifyDrawable(drawable) : super.verifyDrawable(drawable);
     }
 }

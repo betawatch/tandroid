@@ -1,13 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface pjd {
-    ArrayList a(es5 es5Var);
+public final class pjd implements qg1 {
+    public final hgd a;
 
-    void zzb();
+    public pjd(hgd hgdVar) {
+        this.a = hgdVar;
+    }
 
-    void zzc();
+    @Override // qg1
+    public final void a(cmd cmdVar) {
+        vye.i(cmdVar, "channel must not be null");
+    }
+
+    @Override // qg1
+    public final void b(cmd cmdVar) {
+        vye.i(cmdVar, "channel must not be null");
+    }
+
+    @Override // qg1
+    public final void c(cmd cmdVar) {
+        vye.i(cmdVar, "channel must not be null");
+    }
+
+    @Override // qg1
+    public final void d(cmd cmdVar) {
+        vye.i(cmdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && pjd.class == obj.getClass() && this.a == ((pjd) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class l8d extends t7d implements m8d {
-    public static final /* synthetic */ int i = 0;
+public final class l8d extends r6d {
+    public final /* synthetic */ TaskCompletionSource b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l8d(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    }
 }

@@ -1,39 +1,38 @@
 // default package
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bs2 implements kz8 {
+public final /* synthetic */ class bs2 implements RequestDelegate {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ bs2(byte b) {
+    public /* synthetic */ bs2(ConferenceCall conferenceCall, long j, byte b) {
         this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    @Override // kz8
-    public final Object get() {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
             case 0:
-                return Collections.EMPTY_SET;
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                break;
             case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                f46 f46Var = ExecutorsRegistrar.a;
-                return new kf3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new x63("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                f46 f46Var2 = ExecutorsRegistrar.a;
-                return new kf3(Executors.newCachedThreadPool(new x63("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                f46 f46Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new x63("Firebase Scheduler", 0, null));
-            case 5:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                break;
             default:
-                return null;
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                break;
         }
     }
 }

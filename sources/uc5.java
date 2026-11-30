@@ -1,23 +1,70 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class uc5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ vc5 a;
+public final class uc5 extends qoa {
+    public float N0;
+    public final /* synthetic */ int O0;
+    public final /* synthetic */ xc5 P0;
 
-    public uc5(vc5 vc5Var) {
-        this.a = vc5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uc5(xc5 xc5Var, Context context, int i) {
+        super(context);
+        this.P0 = xc5Var;
+        this.O0 = i;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        hm.c3(new na5(this.a, (byte) 6));
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.N0;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        hm.c3(new na5(this.a, (byte) 6));
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.N0 = f;
+        xc5 xc5Var = this.P0;
+        qoa[] qoaVarArr = xc5Var.d;
+        if (this.O0 != 4) {
+            super.setAlpha((1.0f - qoaVarArr[4].getFullAlpha()) * f);
+            return;
+        }
+        float fullAlpha = qoaVarArr[4].getFullAlpha();
+        if (xc5Var.c()) {
+            float f2 = xc5Var.f0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
+            }
+        }
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    @Override // qoa
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            qoa[] qoaVarArr = this.P0.d;
+            if (i >= qoaVarArr.length) {
+                return;
+            }
+            qoa qoaVar = qoaVarArr[i];
+            qoaVar.setAlpha(qoaVar.getAlpha());
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.O0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

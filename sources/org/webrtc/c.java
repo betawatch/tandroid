@@ -4,7 +4,7 @@ import org.webrtc.EglBase;
 import org.webrtc.EglBase10;
 import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
 public abstract /* synthetic */ class c {
     public static final /* synthetic */ int a = 0;
@@ -23,7 +23,7 @@ public abstract /* synthetic */ class c {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        no5.i("Unrecognized Context");
+        kr5.i("Unrecognized Context");
         return null;
     }
 

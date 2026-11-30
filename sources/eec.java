@@ -1,17 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class eec {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
+public final /* synthetic */ class eec implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jec b;
 
-    public eec(int i) {
-        this.a = i;
+    public /* synthetic */ eec(jec jecVar, byte b) {
+        this.a = b;
+        this.b = jecVar;
+    }
+
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        jec jecVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                jecVar.dismiss();
+                break;
+            default:
+                jecVar.i2 = (String) obj;
+                pxa pxaVar = jecVar.p2;
+                gl.r(pxaVar);
+                gl.e3(pxaVar, 350L);
+                break;
+        }
     }
 }

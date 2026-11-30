@@ -1,35 +1,42 @@
 // default package
 
-import android.view.WindowInsets;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class r5d {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r5d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s5d b;
+
+    public /* synthetic */ r5d(s5d s5dVar, byte b) {
+        this.a = b;
+        this.b = s5dVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s5d s5dVar = this.b;
+        switch (b) {
+            case 0:
+                if (s5dVar.w != 0) {
+                    s5dVar.i(false);
+                    break;
                 }
-                i2 |= statusBars;
-            }
+                break;
+            default:
+                int i = s5dVar.H - 1;
+                s5dVar.H = i;
+                if (i == 0) {
+                    View view = s5dVar.F;
+                    RectF rectF = g4d.e;
+                    WeakHashMap weakHashMap = zjc.a;
+                    s5dVar.k(g4d.a(sjc.a(view), view, view.getRootView()), false);
+                    break;
+                }
+                break;
         }
-        return i2;
     }
 }

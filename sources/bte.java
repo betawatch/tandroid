@@ -1,21 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class bte {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
+    public static final Object a(bl7 bl7Var, bm8 bm8Var, Serializable serializable) {
+        bl7Var.getClass();
+        bm8Var.getClass();
+        Object obj = bl7Var.a.get(bm8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        return obj == null ? serializable : obj;
     }
 }

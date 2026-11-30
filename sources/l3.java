@@ -3,7 +3,7 @@
 import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class l3 extends d3 implements ListIterator {
     public final /* synthetic */ m3 e;
@@ -19,7 +19,7 @@ public final class l3 extends d3 implements ListIterator {
         m3 m3Var = this.e;
         boolean isEmpty = m3Var.isEmpty();
         c().add(obj);
-        ((kl7) m3Var.h).f++;
+        ((pk7) m3Var.h).f++;
         if (isEmpty) {
             m3Var.h();
         }

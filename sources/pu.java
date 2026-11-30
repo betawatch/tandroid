@@ -1,40 +1,33 @@
 // default package
 
-import android.net.Uri;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pu implements jfc {
-    public final /* synthetic */ o a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ vu d;
+public final class pu extends View {
+    public final RectF a;
 
-    public /* synthetic */ pu(o oVar, String str, boolean[] zArr, vu vuVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = vuVar;
+    public pu(Activity activity) {
+        super(activity);
+        this.a = new RectF();
+        setImportantForAccessibility(2);
     }
 
-    @Override // jfc
-    public final Object run() {
-        String str = this.b;
-        if (!m11.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
-        }
-        o oVar = this.a;
-        vu vuVar = this.d;
-        if (vuVar != null) {
-            vuVar.c = new bg2(oVar, vuVar, (byte) 26);
-        } else {
-            sx sxVar = oVar.L;
-            if (sxVar != null) {
-                sxVar.a(true);
-            }
-        }
-        m11.t(oVar.M, Uri.parse(str), true, true, false, vuVar, null, true, true, false, false);
-        return Boolean.TRUE;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() / 3;
+        float M = gl.M(10.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, gl.M(8.0f), measuredWidth << 1, M);
+        canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), o.t1);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(18.0f));
     }
 }

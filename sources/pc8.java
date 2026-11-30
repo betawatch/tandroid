@@ -1,34 +1,20 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.drawable.Drawable;
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc8 implements kfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-
-    public /* synthetic */ pc8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-    }
-
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
-                break;
-            default:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.w(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
-                break;
+public final /* synthetic */ class pc8 implements ValueAnimator.AnimatorUpdateListener {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        a21 a21Var;
+        Drawable[] drawableArr = PhotoViewer.d9;
+        w21 w21Var = w21.x;
+        if (w21Var == null || (a21Var = w21Var.e) == null) {
+            return;
         }
+        a21Var.updatePosition();
     }
 }

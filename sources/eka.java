@@ -1,173 +1,117 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class eka extends n7 {
-    public final /* synthetic */ zla a;
+public final class eka extends k99 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final /* synthetic */ sla f;
 
-    public eka(zla zlaVar) {
-        this.a = zlaVar;
+    public eka(sla slaVar, Context context) {
+        this.f = slaVar;
+        this.c = context;
+        E(false);
     }
 
-    @Override // n7
-    public final void g() {
-        this.a.q0.setTranslationX(((View) r2.getParent()).getMeasuredWidth() - r2.getRight());
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return true;
     }
 
-    @Override // n7
-    public final void h() {
-        zla zlaVar = this.a;
-        tja tjaVar = zlaVar.M0;
-        ImageView imageView = zlaVar.u0;
-        zlaVar.Y0 = false;
-        zlaVar.Z0 = null;
-        r7 r7Var = zlaVar.p0;
-        if (r7Var != null) {
-            r7Var.setVisibility(0);
-        }
-        if (imageView != null && zlaVar.U(0.0f) > 0.5f) {
-            imageView.setVisibility(0);
-        }
-        if (tjaVar != null) {
-            tjaVar.d.N(new u52((byte) 2));
-            tjaVar.h = 0L;
-            tjaVar.g(false);
-        }
-        hka hkaVar = zlaVar.W;
-        if (hkaVar != null) {
-            gw1 gw1Var = hkaVar.a;
-            qv1 qv1Var = gw1Var.md;
-            if (qv1Var != null) {
-                qv1Var.h();
-            }
-            gw1Var.H3 = false;
-            gw1Var.r0 = false;
-            gw1Var.Qc(false);
-            gw1Var.rd();
-        }
-        zlaVar.X0 = false;
-        zlaVar.setSearchItemVisibility(0);
-        zlaVar.j0.G(null, true);
-        zlaVar.l0.G(null, true);
-        zlaVar.k0.G(null, true);
-        zlaVar.m0.F(null, true);
-        lla llaVar = zlaVar.V;
-        if (llaVar != null) {
-            llaVar.E(null, null);
-        }
-        zlaVar.R0(false);
-        t49 t49Var = zlaVar.v0;
-        if (t49Var != null) {
-            t49Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(r53.h).start();
-        }
-        if (zlaVar.C0) {
-            zlaVar.C0 = false;
-        } else {
-            zlaVar.z1(false);
-        }
-    }
-
-    @Override // n7
-    public final void i() {
-        zla zlaVar = this.a;
-        zlaVar.Y0 = true;
-        tja tjaVar = zlaVar.M0;
-        if (tjaVar != null) {
-            tjaVar.g((zlaVar.getSelectedTab() == 11 || zlaVar.getSelectedTab() == 12) && tjaVar.a());
-        }
-        ImageView imageView = zlaVar.u0;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        r7 r7Var = zlaVar.p0;
-        if (r7Var != null) {
-            r7Var.setVisibility(8);
-        }
-        zlaVar.setSearchItemVisibility(8);
-        zlaVar.R0(true);
-        t49 t49Var = zlaVar.v0;
-        if (t49Var != null) {
-            t49Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(r53.h).start();
-        }
-    }
-
-    @Override // n7
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        hka hkaVar = this.a.W;
-        if (hkaVar != null) {
-            hkaVar.a.M7();
-        }
-    }
-
-    @Override // n7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        lla llaVar;
-        String obj = editTextBoldCursor.getText().toString();
-        zla zlaVar = this.a;
-        hka hkaVar = zlaVar.W;
-        if (hkaVar != null) {
-            gw1 gw1Var = hkaVar.a;
-            r7 r7Var = gw1Var.k0;
-            if (r7Var != null) {
-                gw1Var.I3 = obj;
-                r7Var.P(obj, false);
-            }
-            if (TextUtils.isEmpty(obj) && zlaVar.Z0 == null) {
-                gw1 gw1Var2 = hkaVar.a;
-                qv1 qv1Var = gw1Var2.md;
-                if (qv1Var != null) {
-                    qv1Var.h();
+    public final void E(boolean z) {
+        sla slaVar = this.f;
+        long j = slaVar.m1;
+        e eVar = slaVar.y1;
+        if (eVar != null) {
+            if (fg3.y(j)) {
+                TLRPC.Chat M0 = ce7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                if (M0 == null || !fd2.V(M0)) {
+                    return;
                 }
-                gw1Var2.H3 = false;
-                gw1Var2.r0 = false;
-                gw1Var2.Qc(false);
-                gw1Var2.rd();
-            }
-        }
-        zlaVar.setSearchItemVisibility(8);
-        zlaVar.X0 = (obj.length() == 0 && zlaVar.Z0 == null) ? false : true;
-        zlaVar.post(new xy9(this, (byte) 24));
-        int i = zlaVar.n0[0].F;
-        if (i == 1) {
-            wka wkaVar = zlaVar.j0;
-            if (wkaVar != null) {
-                wkaVar.G(obj, true);
+            } else if (ce7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
                 return;
             }
-            return;
-        }
-        if (i == 3) {
-            wka wkaVar2 = zlaVar.l0;
-            if (wkaVar2 != null) {
-                wkaVar2.G(obj, true);
-                return;
+            ed7 L0 = ce7.s1(eVar.getCurrentAccount()).L0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (L0 != null) {
+                ArrayList arrayList2 = L0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof TLRPC.Chat) && fd2.r0((TLRPC.Chat) tLObject)) {
+                        arrayList.add(tLObject);
+                    } else {
+                        arrayList.add(tLObject);
+                    }
+                }
             }
-            return;
-        }
-        if (i == 4) {
-            wka wkaVar3 = zlaVar.k0;
-            if (wkaVar3 != null) {
-                wkaVar3.G(obj, true);
-                return;
+            if (!arrayList.isEmpty() && !pdc.h(eVar.getCurrentAccount()).p()) {
+                i = L0.c;
             }
-            return;
-        }
-        if (i == 7) {
-            ska skaVar = zlaVar.m0;
-            if (skaVar != null) {
-                skaVar.F(obj, true);
-                return;
+            this.e = i;
+            if (z) {
+                f();
             }
-            return;
         }
-        if (i != 11 || (llaVar = zlaVar.V) == null) {
+    }
+
+    @Override // r99
+    public final int b() {
+        return this.d.size();
+    }
+
+    @Override // r99
+    public final int d(int i) {
+        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
+    }
+
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        hx8 hx8Var;
+        int i2 = na9Var.f;
+        View view = na9Var.a;
+        if (i2 == 17) {
+            if (!(view instanceof hx8)) {
+                return;
+            } else {
+                hx8Var = (hx8) view;
+            }
+        } else if (i2 != 18) {
+            hx8Var = null;
+        } else if (!(view instanceof qka)) {
             return;
+        } else {
+            hx8Var = ((qka) view).b;
         }
-        llaVar.E(zlaVar.Z0, obj);
+        hx8 hx8Var2 = hx8Var;
+        if (hx8Var2 != null) {
+            ArrayList arrayList = this.d;
+            hx8Var2.C(arrayList.get(i), null, null, null, false, false);
+            hx8Var2.N = i != arrayList.size() - 1;
+        }
+    }
+
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View hx8Var;
+        sla slaVar = this.f;
+        if (i == 18) {
+            e eVar = slaVar.y1;
+            hx8Var = new qka(eVar == null ? pdc.t0 : eVar.getCurrentAccount(), this.c, slaVar.m1 > 0, slaVar.I1, new jz9(this, (byte) 24));
+        } else {
+            hx8Var = new hx8(this.c, slaVar.I1);
+        }
+        hx8Var.setLayoutParams(new z99(-1, -2));
+        return new v89(hx8Var);
     }
 }

@@ -1,35 +1,60 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ca2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ja2 b;
+public final class ca2 extends TextView {
+    public rxa a;
+    private final Path b;
 
-    public /* synthetic */ ca2(ja2 ja2Var, byte b) {
-        this.a = b;
-        this.b = ja2Var;
+    public ca2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ja2 ja2Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new oo1(ja2Var, tL_error, tLObject));
-                break;
-            case 1:
-                hm.c3(new ea2(ja2Var, (byte) 1));
-                break;
-            default:
-                ja2Var.getClass();
-                hm.c3(new ea2(ja2Var, (byte) 4));
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        rxa rxaVar = new rxa(10);
+        this.a = rxaVar;
+        rxaVar.N = 100;
+        rxaVar.I = false;
+        rxaVar.L = true;
+        rxaVar.G = false;
+        rxaVar.J = true;
+        rxaVar.H = true;
+        rxaVar.r = (byte) 1;
+        rxaVar.w = 0.98f;
+        rxaVar.v = 0.98f;
+        rxaVar.u = 0.98f;
+        rxaVar.g = false;
+        rxaVar.o = 0.0f;
+        rxaVar.x = (short) 750;
+        rxaVar.y = (short) 750;
+        rxaVar.c();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

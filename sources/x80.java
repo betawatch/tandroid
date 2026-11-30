@@ -1,42 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class x80 {
-    public final int a;
+public final class x80 extends uz2 {
+    public final long a;
     public final long b;
+    public final String c;
+    public final String d;
 
-    public x80(int i, long j) {
-        if (i == 0) {
-            w3d.j("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+    public x80(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof x80)) {
-            return false;
+        if (obj instanceof uz2) {
+            x80 x80Var = (x80) ((uz2) obj);
+            if (this.a == x80Var.a && this.b == x80Var.b && this.c.equals(x80Var.c)) {
+                String str = x80Var.d;
+                String str2 = this.d;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    return true;
+                }
+            }
         }
-        x80 x80Var = (x80) obj;
-        return um8.c(this.a, x80Var.a) && this.b == x80Var.b;
+        return false;
     }
 
     public final int hashCode() {
-        int F = (um8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return ow6.p(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
+        sb.append(this.a);
+        sb.append(", size=");
+        sb.append(this.b);
+        sb.append(", name=");
+        sb.append(this.c);
+        sb.append(", uuid=");
+        return b00.k(sb, this.d, "}");
     }
 }

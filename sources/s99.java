@@ -1,32 +1,41 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class s99 {
-    public static final s99 a;
-    public static final s99 b;
-    public static final /* synthetic */ s99[] c;
+import android.database.Observable;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    s99 EF0;
-
-    static {
-        s99 s99Var = new s99("FULL_BACKGROUND", 0);
-        s99 s99Var2 = new s99("SECTION_COLOR_BACKGROUND", 1);
-        s99 s99Var3 = new s99("OPTIMIZED_BACKGROUND", 2);
-        a = s99Var3;
-        s99 s99Var4 = new s99("DRAW_VERTICES", 3);
-        b = s99Var4;
-        c = new s99[]{s99Var, s99Var2, s99Var3, s99Var4};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class s99 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    public static s99 valueOf(String str) {
-        return (s99) Enum.valueOf(s99.class, str);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).a();
+        }
     }
 
-    public static s99[] values() {
-        return (s99[]) c.clone();
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((t99) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

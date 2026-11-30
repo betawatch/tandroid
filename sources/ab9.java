@@ -1,15 +1,24 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class ab9 {
+    public static final bb9 a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public interface ab9 {
-    void k0(View view, boolean z);
+    static {
+        bb9 bb9Var = null;
+        try {
+            bb9Var = (bb9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (bb9Var == null) {
+            bb9Var = new bb9();
+        }
+        a = bb9Var;
+    }
 
-    boolean q0(int i);
-
-    void s(boolean z);
-
-    boolean w(int i);
+    public static si2 a(Class cls) {
+        a.getClass();
+        return new si2(cls);
+    }
 }

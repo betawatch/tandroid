@@ -1,37 +1,92 @@
 // default package
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ly1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Dialog b;
-    public final /* synthetic */ ChatActivityEnterView c;
+public final class ly1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    public /* synthetic */ ly1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public ly1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
-                break;
-            default:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new zo1(dialog, (byte) 14), 100L);
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            int i = ChatActivityEnterView.X7;
+            chatActivityEnterView.h0();
         }
-        return true;
+        paa paaVar = chatActivityEnterView.q0;
+        if (paaVar != null) {
+            paaVar.setVisibility(z ? 0 : 8);
+            chatActivityEnterView.q0.setAlpha(this.d);
+            chatActivityEnterView.q0.setTranslationX(this.e);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.B2();
+        chatActivityEnterView.requestLayout();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        paa paaVar = chatActivityEnterView.q0;
+        if (paaVar != null) {
+            paaVar.setVisibility(8);
+        }
+        chatActivityEnterView.R0.setTranslationX(0.0f);
+        chatActivityEnterView.H = 0.0f;
+        chatActivityEnterView.B2();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            int i = ChatActivityEnterView.X7;
+            chatActivityEnterView.h0();
+            chatActivityEnterView.q0.setVisibility(0);
+        }
+        paa paaVar = chatActivityEnterView.q0;
+        if (paaVar != null) {
+            paaVar.setAlpha(this.b);
+            chatActivityEnterView.q0.setTranslationX(this.c);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.B2();
+        ep0 ep0Var = chatActivityEnterView.m0;
+        if (ep0Var == null || ep0Var.getTag() != null) {
+            return;
+        }
+        chatActivityEnterView.C0.clear();
     }
 }

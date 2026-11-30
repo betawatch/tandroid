@@ -1,35 +1,35 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qx0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rx0 b;
+public abstract class qx0 extends oy0 {
+    public final LinearLayout S1;
+    public FrameLayout T1;
+    public d51 U1;
 
-    public /* synthetic */ qx0(rx0 rx0Var, byte b) {
-        this.a = b;
-        this.b = rx0Var;
+    public qx0(Context context, kqb kqbVar) {
+        super(context, null, false, false, kqbVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.S1 = linearLayout;
+        linearLayout.setOrientation(1);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        rx0 rx0Var = this.b;
-        switch (b) {
-            case 0:
-                wx0 wx0Var = rx0Var.d;
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    ye7.t1(wx0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
-                }
-                hm.c3(new vw0(wx0Var, (byte) 16));
-                break;
-            default:
-                hm.c3(new tv0(rx0Var, tLObject, tL_error, (byte) 2));
-                break;
-        }
+    @Override // oy0
+    public final k99 H0(l99 l99Var) {
+        return new ox0(this, (byte) 0);
+    }
+
+    @Override // oy0
+    public final CharSequence K0() {
+        return null;
+    }
+
+    @Override // nx0, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        this.o1.setTitle(charSequence);
     }
 }

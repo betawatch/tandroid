@@ -1,70 +1,52 @@
 // default package
 
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class gp5 {
-    public Paint A;
-    private Path B;
-    public boolean a;
-    public float b;
-    public long c;
-    public int d;
-    public BitmapShader e;
-    public ln f;
-    public q49 g;
-    public int[] h;
-    public BitmapShader i;
-    public Drawable j;
-    public BitmapShader k;
-    public Drawable l;
-    public Drawable m;
-    public BitmapShader n;
-    public Drawable o;
-    public float p;
-    public float q;
-    public BitmapShader r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public boolean w;
-    public Drawable x;
-    public RectF y;
-    public ColorFilter z;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class gp5 extends hp5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public final void c() {
-        this.f = null;
-        this.g = null;
-        for (int i = 0; i < 4; i++) {
-            int[] iArr = this.h;
-            iArr[i] = iArr[i];
-        }
-        this.j = null;
-        this.i = null;
-        this.l = null;
-        this.k = null;
-        this.m = null;
-        this.n = null;
-        this.e = null;
-        this.o = null;
-        this.x = null;
-        this.z = null;
+    public gp5(int i) {
+        xyd.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    public final void d(Rect rect) {
-        if (rect != null) {
-            this.u = rect.left;
-            this.v = rect.top;
-            this.t = rect.width();
-            this.s = rect.height();
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof ip5) {
+                this.b = ((ip5) collection).i(this.b, this.a);
+                return;
+            }
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
+        }
+    }
+
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = hp5.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
         }
     }
 }

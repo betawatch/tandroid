@@ -1,83 +1,51 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fca implements cw4 {
-    public static final fca a;
-    private static final hba descriptor;
+public final class fca {
+    public static final eca Companion = new eca();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    static {
-        fca fcaVar = new fca();
-        a = fcaVar;
-        gj8 gj8Var = new gj8("com.google.firebase.sessions.SessionData", fcaVar, 3);
-        gj8Var.j("sessionDetails", false);
-        gj8Var.j("backgroundTime", true);
-        gj8Var.j("processDataMap", true);
-        descriptor = gj8Var;
-    }
-
-    @Override // cw4
-    public final dz5[] a() {
-        return new dz5[]{jca.a, wxd.a(oub.a), wxd.a((dz5) hca.d[2].getValue())};
-    }
-
-    @Override // dz5
-    public final void b(c40 c40Var, Object obj) {
-        hca hcaVar = (hca) obj;
-        hcaVar.getClass();
-        hba hbaVar = descriptor;
-        c40 a2 = c40Var.a(hbaVar);
-        e46[] e46VarArr = hca.d;
-        jca jcaVar = jca.a;
-        lca lcaVar = hcaVar.a;
-        Map map = hcaVar.c;
-        qub qubVar = hcaVar.b;
-        a2.i(hbaVar, 0, jcaVar, lcaVar);
-        if (a2.p(hbaVar) || qubVar != null) {
-            a2.h(hbaVar, 1, oub.a, qubVar);
+    public /* synthetic */ fca(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            tye.a(i, 15, dca.a.d());
+            throw null;
         }
-        if (a2.p(hbaVar) || map != null) {
-            a2.h(hbaVar, 2, (dz5) e46VarArr[2].getValue(), map);
-        }
-        a2.l(hbaVar);
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
-    @Override // dz5
-    public final Object c(hof hofVar) {
-        hba hbaVar = descriptor;
-        hof a2 = hofVar.a(hbaVar);
-        e46[] e46VarArr = hca.d;
-        lca lcaVar = null;
-        boolean z = true;
-        int i = 0;
-        qub qubVar = null;
-        Map map = null;
-        while (z) {
-            int b = a2.b(hbaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                lcaVar = (lca) a2.k(hbaVar, 0, jca.a, lcaVar);
-                i |= 1;
-            } else if (b == 1) {
-                qubVar = (qub) a2.j(hbaVar, 1, oub.a, qubVar);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new uy5(b);
-                }
-                map = (Map) a2.j(hbaVar, 2, (dz5) e46VarArr[2].getValue(), map);
-                i |= 4;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a2.o(hbaVar);
-        return new hca(i, lcaVar, qubVar, map);
+        if (!(obj instanceof fca)) {
+            return false;
+        }
+        fca fcaVar = (fca) obj;
+        return us5.a(this.a, fcaVar.a) && us5.a(this.b, fcaVar.b) && this.c == fcaVar.c && this.d == fcaVar.d;
     }
 
-    @Override // dz5
-    public final hba d() {
-        return descriptor;
+    public final int hashCode() {
+        int j = (ks2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j2 = this.d;
+        return j + ((int) (j2 ^ (j2 >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public fca(long j, String str, String str2, int i) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

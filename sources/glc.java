@@ -1,35 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class glc extends x1 {
-    public static final Parcelable.Creator<glc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class glc extends b66 {
+    public final /* synthetic */ xf2 r;
 
-    public glc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? glc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public glc(xf2 xf2Var, Context context) {
+        super(context);
+        this.r = xf2Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return mk9.l(sb, this.c, "}");
-    }
-
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((gl.M(21.0f) + r6.getRight()) > ((llc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // b66, ja9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, ia9 ia9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - gl.M(21.0f) < 0)) {
+            j += gl.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= gl.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(ep7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            ia9Var.b(-j, -k, max, this.j);
+        }
     }
 }

@@ -7,7 +7,7 @@ import android.os.Build;
 import java.util.Arrays;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
 public final class WebRtcAudioUtils {
     private static final String TAG = "WebRtcAudioUtilsExternal";
@@ -33,7 +33,7 @@ public final class WebRtcAudioUtils {
             case 9:
                 return "MP3";
             default:
-                return mk9.k(i, "Invalid encoding: ");
+                return ck9.k(i, "Invalid encoding: ");
         }
     }
 
@@ -129,10 +129,10 @@ public final class WebRtcAudioUtils {
                 return "TYPE_BLE_SPEAKER";
             case 28:
             default:
-                return te4.n(i, "TYPE_UNKNOWN(", ")");
+                return me4.n(i, "TYPE_UNKNOWN(", ")");
             case 29:
                 return "TYPE_HDMI_EARC";
-            case op7.S /* 30 */:
+            case ep7.S /* 30 */:
                 return "TYPE_BLE_BROADCAST";
             case 31:
                 return "TYPE_DOCK_ANALOG";
@@ -199,7 +199,7 @@ public final class WebRtcAudioUtils {
         }
         for (int i = 0; i < 6; i++) {
             int i2 = iArr[i];
-            Logging.d(str, b10.k(new StringBuilder("  "), streamTypeToString(i2), ": ") + "volume=" + audioManager.getStreamVolume(i2) + ", max=" + audioManager.getStreamMaxVolume(i2) + ", muted=" + audioManager.isStreamMute(i2));
+            Logging.d(str, b00.k(new StringBuilder("  "), streamTypeToString(i2), ": ") + "volume=" + audioManager.getStreamVolume(i2) + ", max=" + audioManager.getStreamMaxVolume(i2) + ", muted=" + audioManager.isStreamMute(i2));
         }
     }
 

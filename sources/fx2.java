@@ -1,39 +1,119 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fx2 implements gx2 {
-    public final ContentInfo a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class fx2 extends View implements hqb {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public int d;
+    public long e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public fx2(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public fx2(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.d = 0;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        if (i == 0) {
+            this.f = pqb.B7;
+            this.h = pqb.C7;
+        } else if (i == 1) {
+            this.f = pqb.D7;
+            this.h = pqb.E7;
+        } else if (i == 2) {
+            this.f = pqb.F7;
+            this.h = pqb.G7;
+        } else if (i == 3) {
+            this.f = pqb.H7;
+            this.h = pqb.I7;
+        }
+        updateColors();
     }
 
-    @Override // gx2
-    public final int a() {
-        return this.a.getFlags();
+    public final void a(int i, int i2) {
+        this.f = -1;
+        this.h = -1;
+        this.n = i;
+        this.r = i2;
+        updateColors();
     }
 
-    @Override // gx2
-    public final ClipData b() {
-        return this.a.getClip();
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = System.currentTimeMillis();
+        invalidate();
     }
 
-    @Override // gx2
-    public final ContentInfo e() {
-        return this.a;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (getVisibility() != 0) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        this.d = (int) (((j * 360) / 1000.0f) + this.d);
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(9.0f);
+        int measuredHeight = (getMeasuredHeight() / 2) - gl.M(9.0f);
+        float f = measuredWidth;
+        float f2 = measuredHeight;
+        float M = gl.M(18.0f) + measuredWidth;
+        float M2 = gl.M(18.0f) + measuredHeight;
+        RectF rectF = this.c;
+        rectF.set(f, f2, M, M2);
+        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, gl.M(9.0f), this.a);
+        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
+        invalidate();
     }
 
-    @Override // gx2
-    public final int f() {
-        return this.a.getSource();
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.e = System.currentTimeMillis();
+        invalidate();
     }
 
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    @Override // hqb
+    public final void updateColors() {
+        int i = this.f;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor(pqb.w0(null, i, false));
+        } else {
+            paint.setColor(this.n);
+        }
+        int i2 = this.h;
+        Paint paint2 = this.b;
+        if (i2 >= 0) {
+            paint2.setColor(pqb.w0(null, i2, false));
+        } else {
+            paint2.setColor(this.r);
+        }
+        invalidate();
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

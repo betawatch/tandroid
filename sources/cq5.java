@@ -1,52 +1,35 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class cq5 extends dq5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class cq5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public m49 c;
+    public LinearLayout d;
 
-    public cq5(int i) {
-        qzd.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), TLObject.FLAG_30));
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    public void setGravity(int i) {
+        this.b.setGravity(i);
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof eq5) {
-                this.b = ((eq5) collection).i(this.b, this.a);
-                return;
-            }
-        }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = dq5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
-        }
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        nrb.q(textView);
+        textView.setTextColor(i);
     }
 }

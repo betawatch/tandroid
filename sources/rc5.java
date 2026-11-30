@@ -1,527 +1,177 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rc5 extends FrameLayout implements kp7, VoIPService.StateListener {
-    public float E;
-    public final int F;
-    public final t49 G;
-    public final q49 H;
-    public boolean I;
-    public final qc5[] J;
-    public boolean K;
-    public float L;
-    public float M;
-    public final OvershootInterpolator N;
-    public float O;
-    public final Paint a;
-    public final gl0 b;
-    public final gl0 c;
-    public float d;
-    public float e;
-    public float f;
-    public qc5 h;
-    public qc5 n;
-    public float r;
-    public boolean s;
-    public float w;
-    public final LinearGradient x;
-    public final Matrix y;
+public abstract class rc5 extends FrameLayout implements hqb {
+    public qoa a;
+    public qoa b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public Paint r;
 
-    public rc5(Context context, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new gl0(8);
-        this.c = new gl0(9);
-        this.r = 1.0f;
-        this.y = new Matrix();
-        this.E = 0.0f;
-        this.J = new qc5[4];
-        this.N = new OvershootInterpolator();
-        this.F = i;
-        for (int i2 = 0; i2 < 4; i2++) {
-            this.J[i2] = new qc5(i2);
-        }
-        this.b.b = hm.L(37.0f);
-        this.b.a = hm.L(32.0f);
-        this.c.b = hm.L(37.0f);
-        this.c.a = hm.L(32.0f);
-        this.b.b();
-        this.c.b();
-        q49 q49Var = new q49(R.raw.voice_outlined, hm.L(22.0f), hm.L(30.0f), true, null);
-        this.H = q49Var;
-        setWillNotDraw(false);
-        t49 t49Var = new t49(context);
-        this.G = t49Var;
-        t49Var.setAnimation(q49Var);
-        t49Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(t49Var);
-        this.x = new LinearGradient(0.0f, 0.0f, hm.L(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
+    public final void a(int i, int i2) {
+        qoa qoaVar = this.a;
+        nrb.q(qoaVar);
+        ImageView imageView = this.c;
+        nrb.q(imageView);
+        qoaVar.setTextColor(i2);
+        qoaVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
     }
 
-    private void setAmplitude(double d) {
-        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
-        this.e = min;
-        this.f = (min - this.d) / 265.0f;
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        qoa qoaVar = this.b;
+        qoaVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        qoaVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, gl.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || sharedInstance.groupCall == null) {
-            return;
-        }
-        int callState = sharedInstance.getCallState();
-        if (callState == 1 || callState == 2 || callState == 6 || callState == 5) {
-            setState(2);
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || de2.w(14, sharedInstance.getChat())) {
-            setState(sharedInstance.isMicMute() ? 1 : 0);
-            return;
-        }
-        if (!sharedInstance.isMicMute()) {
-            sharedInstance.setMicMute(true, false, false);
-        }
-        setState(3);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-        if (getParent() != null) {
-            ((View) getParent()).dispatchTouchEvent(obtain);
-        }
+    public qoa getTextView() {
+        return this.a;
     }
 
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.Q4) {
-            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
-        } else if (i == op7.v2) {
-            a();
-        }
+    public ImageView getValueImageView() {
+        return this.d;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setAmplitude(0.0d);
-        op7.e().b(this, op7.Q4);
-        op7.f(this.F).b(this, op7.v2);
-        boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().registerStateListener(this);
-        }
-        int i = z ? 13 : 24;
-        q49 q49Var = this.H;
-        q49Var.K(i);
-        q49Var.I(q49Var.f - 1, false, true);
-        a();
+    public qoa getValueTextView() {
+        return this.b;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onAudioSettingsChanged() {
-        boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
-        int i = z ? 13 : 24;
-        q49 q49Var = this.H;
-        if (q49Var.K(i)) {
-            if (z) {
-                q49Var.H(0);
-            } else {
-                q49Var.H(12);
-            }
-        }
-        this.G.d();
-        a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        op7.e().n(this, op7.Q4);
-        op7.f(this.F).n(this, op7.v2);
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().unregisterStateListener(this);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01df  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x01f6  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0245  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x024e  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x023c  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x01e8  */
-    /* JADX WARN: Type inference failed for: r10v1 */
-    /* JADX WARN: Type inference failed for: r10v18 */
-    /* JADX WARN: Type inference failed for: r10v2, types: [android.graphics.Shader, boolean[]] */
     @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void onDraw(Canvas canvas) {
-        float f;
+        float M;
         int i;
-        float f2;
-        int i2;
-        float f3;
-        super.onDraw(canvas);
-        if (getAlpha() != 0.0f) {
-            int i3 = 1;
-            float measuredWidth = getMeasuredWidth() >> 1;
-            float measuredHeight = getMeasuredHeight() >> 1;
-            boolean z = this.K;
-            float f4 = this.L;
-            if (z) {
-                if (f4 != 1.0f) {
-                    f4 += 0.10666667f;
-                    this.L = f4;
-                    if (f4 > 1.0f) {
-                        this.L = 1.0f;
-                        f4 = 1.0f;
-                    }
-                }
-            } else if (f4 != 0.0f) {
-                f4 -= 0.10666667f;
-                this.L = f4;
-                if (f4 < 0.0f) {
-                    this.L = 0.0f;
-                    f4 = 0.0f;
-                }
+        ImageView imageView = this.c;
+        if (this.f) {
+            if (sc6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
             }
-            float interpolation = r53.f.getInterpolation(f4) * 0.1f;
-            float f5 = interpolation + 1.0f;
-            t49 t49Var = this.G;
-            t49Var.setScaleY(f5);
-            t49Var.setScaleX(f5);
-            float f6 = this.e;
-            float f7 = this.d;
-            if (f6 != f7) {
-                float f8 = this.f;
-                float f9 = (16.0f * f8) + f7;
-                this.d = f9;
-                if (f8 > 0.0f) {
-                    if (f9 > f6) {
-                        this.d = f6;
-                    }
-                } else if (f9 < f6) {
-                    this.d = f6;
-                }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (sc6.a0) {
+                i = gl.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+            } else {
+                i = 0;
             }
-            ?? r10 = 0;
-            if (this.n != null) {
-                float f10 = this.r + 0.064f;
-                this.r = f10;
-                if (f10 > 1.0f) {
-                    this.r = 1.0f;
-                    this.n = null;
-                }
-            }
-            boolean z2 = this.s;
-            float f11 = this.w;
-            if (z2) {
-                if (f11 != 1.0f) {
-                    float f12 = f11 + 0.045714285f;
-                    this.w = f12;
-                    if (f12 > 1.0f) {
-                        this.w = 1.0f;
-                    }
-                    if (this.I) {
-                        invalidate();
-                    }
-                }
-            } else if (f11 != 0.0f) {
-                float f13 = f11 - 0.045714285f;
-                this.w = f13;
-                if (f13 < 0.0f) {
-                    this.w = 0.0f;
-                }
-            }
-            int i4 = this.h.i;
-            int i5 = 3;
-            int i6 = 2;
-            boolean z3 = (i4 == 3 || i4 == 2) ? false : true;
-            float f14 = this.E;
-            if (z3) {
-                if (f14 != 1.0f) {
-                    f14 += 0.045714285f;
-                    this.E = f14;
-                    if (f14 > 1.0f) {
-                        this.E = 1.0f;
-                        f14 = 1.0f;
-                    }
-                }
-            } else if (f14 != 0.0f) {
-                f14 -= 0.045714285f;
-                this.E = f14;
-                if (f14 < 0.0f) {
-                    this.E = 0.0f;
-                    f14 = 0.0f;
-                }
-            }
-            float interpolation2 = (this.N.getInterpolation(f14) * 0.35f) + 0.65f;
-            float f15 = this.d;
-            gl0 gl0Var = this.b;
-            float f16 = 1.0f;
-            gl0Var.e(f15, 0.8f);
-            float f17 = this.d;
-            float f18 = 0.0f;
-            gl0 gl0Var2 = this.c;
-            gl0Var2.e(f17, 0.8f);
-            int i7 = 0;
-            while (i7 < i5) {
-                Paint paint = this.a;
-                if (i7 == 0) {
-                    qc5 qc5Var = this.n;
-                    if (qc5Var == null) {
-                        i = i6;
-                        f2 = f16;
-                        i2 = i3;
-                    } else {
-                        if (this.w != f16) {
-                            f = f16 - this.r;
-                            qc5Var.a(this.d);
-                            qc5 qc5Var2 = this.n;
-                            if (qc5Var2.i == i6) {
-                                paint.setShader(r10);
-                                paint.setColor(brb.w0(r10, brb.Sh, false));
-                            } else {
-                                paint.setShader(qc5Var2.g);
-                            }
-                            gl0Var.b = hm.L(40.0f);
-                            gl0Var.a = hm.L(32.0f);
-                            gl0Var2.b = hm.L(38.0f);
-                            gl0Var2.a = hm.L(33.0f);
-                            float f19 = this.w;
-                            float f20 = 76.0f * f;
-                            if (i7 != i6) {
-                                paint.setAlpha((int) ((f16 - f19) * f20));
-                            } else {
-                                paint.setAlpha((int) (f19 * f20));
-                            }
-                            if (this.E != 0.0f) {
-                                f3 = 32.0f;
-                                f2 = f16;
-                                float min = Math.min((f2 - this.M) * ht2.i(this.d, 0.3f, f2, interpolation), 1.3f) * interpolation2;
-                                canvas.save();
-                                canvas.scale(min, min, measuredWidth, measuredHeight);
-                                gl0Var.a(measuredWidth, measuredHeight, canvas, paint);
-                                canvas.restore();
-                                float min2 = Math.min((f2 - this.M) * ht2.i(this.d, 0.26f, f2, interpolation), 1.3f) * interpolation2;
-                                canvas.save();
-                                canvas.scale(min2, min2, measuredWidth, measuredHeight);
-                                gl0Var2.a(measuredWidth, measuredHeight, canvas, paint);
-                                canvas.restore();
-                            } else {
-                                f3 = 32.0f;
-                                f2 = f16;
-                            }
-                            i = 2;
-                            if (i7 == 2) {
-                                paint.setAlpha((int) (this.w * 255.0f));
-                                i2 = 1;
-                            } else {
-                                i2 = 1;
-                                if (i7 == 1) {
-                                    paint.setAlpha((int) (f * 255.0f));
-                                } else {
-                                    paint.setAlpha(op7.d4);
-                                }
-                            }
-                            canvas.save();
-                            canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                            canvas.drawCircle(measuredWidth, measuredHeight, hm.L(f3), paint);
-                            canvas.restore();
-                        }
-                        i = i6;
-                        f2 = f16;
-                        i2 = 1;
-                    }
-                } else if (i7 == i3) {
-                    qc5 qc5Var3 = this.h;
-                    if (qc5Var3 == null) {
-                        return;
-                    }
-                    if (this.w != f16) {
-                        float f21 = this.n != null ? this.r : f16;
-                        qc5Var3.a(this.d);
-                        qc5 qc5Var4 = this.h;
-                        if (qc5Var4.i == i6) {
-                            paint.setShader(r10);
-                            paint.setColor(brb.w0(r10, brb.Sh, false));
-                        } else {
-                            paint.setShader(qc5Var4.g);
-                        }
-                        f = f21;
-                        gl0Var.b = hm.L(40.0f);
-                        gl0Var.a = hm.L(32.0f);
-                        gl0Var2.b = hm.L(38.0f);
-                        gl0Var2.a = hm.L(33.0f);
-                        float f192 = this.w;
-                        float f202 = 76.0f * f;
-                        if (i7 != i6) {
-                        }
-                        if (this.E != 0.0f) {
-                        }
-                        i = 2;
-                        if (i7 == 2) {
-                        }
-                        canvas.save();
-                        canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                        canvas.drawCircle(measuredWidth, measuredHeight, hm.L(f3), paint);
-                        canvas.restore();
-                    }
-                    i = i6;
-                    f2 = f16;
-                    i2 = 1;
-                } else {
-                    if (this.w != f18) {
-                        paint.setColor(-65536);
-                        Matrix matrix = this.y;
-                        matrix.reset();
-                        matrix.postTranslate((f16 - this.w) * (-hm.L(250.0f)), f18);
-                        matrix.postRotate(this.O, measuredWidth, measuredHeight);
-                        LinearGradient linearGradient = this.x;
-                        linearGradient.setLocalMatrix(matrix);
-                        paint.setShader(linearGradient);
-                        f = f16;
-                        gl0Var.b = hm.L(40.0f);
-                        gl0Var.a = hm.L(32.0f);
-                        gl0Var2.b = hm.L(38.0f);
-                        gl0Var2.a = hm.L(33.0f);
-                        float f1922 = this.w;
-                        float f2022 = 76.0f * f;
-                        if (i7 != i6) {
-                        }
-                        if (this.E != 0.0f) {
-                        }
-                        i = 2;
-                        if (i7 == 2) {
-                        }
-                        canvas.save();
-                        canvas.scale(f5, f5, measuredWidth, measuredHeight);
-                        canvas.drawCircle(measuredWidth, measuredHeight, hm.L(f3), paint);
-                        canvas.restore();
-                    }
-                    i = i6;
-                    f2 = f16;
-                    i2 = 1;
-                }
-                i7++;
-                f16 = f2;
-                i3 = i2;
-                r10 = 0;
-                i5 = 3;
-                f18 = 0.0f;
-                i6 = i;
-            }
-            if (this.I || this.E <= 0.0f) {
-                return;
-            }
-            invalidate();
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        mc5 mc5Var = mc5.f0;
-        if (mc5Var != null) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, nd6.M0(mc5Var.y ? 2131754897 : 2131754811, null)));
+        CharSequence text = this.a.getText();
+        if (TextUtils.isEmpty(text)) {
+            return;
+        }
+        CharSequence text2 = this.b.getText();
+        if (TextUtils.isEmpty(text2)) {
+            accessibilityNodeInfo.setText(text);
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        byte b = this.n;
+        byte b2 = this.e;
+        qoa qoaVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i5 = i4 - i2;
+        int i6 = i3 - i;
+        qoa qoaVar2 = this.b;
+        int textHeight = (i5 - qoaVar2.getTextHeight()) / 2;
+        int M2 = sc6.a0 ? gl.M(b2) : 0;
+        qoaVar2.layout(M2, textHeight, qoaVar2.getMeasuredWidth() + M2, qoaVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i5 - qoaVar.getTextHeight()) / 2;
+        if (sc6.a0) {
+            M = (getMeasuredWidth() - qoaVar.getMeasuredWidth()) - gl.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        } else {
+            M = gl.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        }
+        qoaVar.layout(M, textHeight2, qoaVar.getMeasuredWidth() + M, qoaVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M3 = gl.M(5.0f);
+            int M4 = !sc6.a0 ? gl.M(b) : (i6 - imageView2.getMeasuredWidth()) - gl.M(b);
+            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
+        }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
+            int M5 = sc6.a0 ? gl.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - gl.M(23.0f);
+            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
         }
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onStateChanged(int i) {
-        a();
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(48.0f);
+        qoa qoaVar = this.b;
+        qoaVar.measure(km8.f(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - gl.M(r2 + 71)) - qoaVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), TLObject.FLAG_30));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        setMeasuredDimension(size, gl.M(50.0f) + (this.f ? 1 : 0));
     }
 
-    public void setPinnedProgress(float f) {
-        this.M = f;
+    public void setOffsetFromImage(int i) {
+        this.h = i;
     }
 
-    public void setPressedState(boolean z) {
-        this.K = z;
+    public void setTextColor(int i) {
+        qoa qoaVar = this.a;
+        nrb.q(qoaVar);
+        qoaVar.setTextColor(i);
     }
 
-    public void setRemoveAngle(double d) {
-        this.O = (float) d;
-    }
-
-    public void setState(int i) {
-        qc5 qc5Var = this.h;
-        if (qc5Var == null || qc5Var.i != i) {
-            this.n = qc5Var;
-            qc5 qc5Var2 = this.J[i];
-            this.h = qc5Var2;
-            float f = 0.0f;
-            if (qc5Var != null) {
-                this.r = 0.0f;
-            } else {
-                this.r = 1.0f;
-                int i2 = qc5Var2.i;
-                if (i2 != 3 && i2 != 2) {
-                    f = 1.0f;
-                }
-                this.E = f;
-            }
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            String M0 = (sharedInstance == null || !de2.W(sharedInstance.getChat())) ? nd6.M0(2131742926, null) : nd6.M0(2131743067, null);
-            if (i == 0) {
-                StringBuilder l = b10.l(M0, ", ");
-                l.append(nd6.M0(2131742853, null));
-                M0 = l.toString();
-            } else if (i == 2) {
-                StringBuilder l2 = b10.l(M0, ", ");
-                l2.append(nd6.M0(2131751742, null));
-                M0 = l2.toString();
-            } else if (i == 3) {
-                StringBuilder l3 = b10.l(M0, ", ");
-                l3.append(nd6.M0(2131742912, null));
-                M0 = l3.toString();
-            }
-            setContentDescription(M0);
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            this.r.setColor(pqb.w0(null, pqb.Xg, false));
             invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraFirstFrameAvailable() {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onCameraSwitch(boolean z) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onScreenOnChange(boolean z) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onVideoAvailableChange(boolean z) {
-    }
-
-    @Override // org.telegram.messenger.voip.VoIPService.StateListener
-    public final void onMediaStateUpdated(int i, int i2) {
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

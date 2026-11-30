@@ -1,122 +1,57 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class q72 implements m22 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ rfc b;
-    public final /* synthetic */ f51 c;
+public final /* synthetic */ class q72 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b82 b;
 
-    public q72(f51 f51Var, rfc rfcVar, e eVar) {
-        this.a = eVar;
-        this.b = rfcVar;
-        this.c = f51Var;
+    public /* synthetic */ q72(b82 b82Var, byte b) {
+        this.a = b;
+        this.b = b82Var;
     }
 
-    @Override // m22
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        f51 f51Var = this.c;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = f51Var.d2;
-        rfc rfcVar = this.b;
-        if (i == 15) {
-            e eVar = this.a;
-            jk.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new p72(rfcVar, (byte) 0), null);
-        } else if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            if (selectedPhotosOrder.size() > 0) {
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(0));
-                iaa iaaVar = new iaa();
-                if (obj instanceof lq6) {
-                    lq6 lq6Var = (lq6) obj;
-                    String str = lq6Var.h;
-                    if (str != null) {
-                        iaaVar.c = str;
-                    } else {
-                        iaaVar.c = lq6Var.I;
-                    }
-                    iaaVar.e = lq6Var.c;
-                    iaaVar.f = lq6Var.g;
-                    iaaVar.k = lq6Var.s;
-                    iaaVar.p = lq6Var.d();
-                    iaaVar.z = lq6Var.m;
-                    iaaVar.q = true;
-                    iaaVar.o = lq6Var.b;
-                    CharSequence charSequence = lq6Var.a;
-                    iaaVar.d = charSequence != null ? charSequence.toString() : null;
-                    iaaVar.i = lq6Var.n;
-                    iaaVar.j = lq6Var.r;
-                    iaaVar.h = lq6Var.x;
-                    iaaVar.v = lq6Var.S;
-                    iaaVar.y = lq6Var;
-                } else if (obj instanceof pq6) {
-                    pq6 pq6Var = (pq6) obj;
-                    String str2 = pq6Var.h;
-                    if (str2 != null) {
-                        iaaVar.c = str2;
-                    } else {
-                        iaaVar.l = pq6Var;
-                    }
-                    iaaVar.e = pq6Var.c;
-                    iaaVar.f = pq6Var.g;
-                    iaaVar.k = pq6Var.s;
-                    CharSequence charSequence2 = pq6Var.I;
-                    iaaVar.d = charSequence2 != null ? charSequence2.toString() : null;
-                    iaaVar.i = pq6Var.n;
-                    iaaVar.j = pq6Var.r;
-                    iaaVar.h = pq6Var.x;
-                    TLRPC.BotInlineResult botInlineResult = pq6Var.N;
-                    if (botInlineResult != null && pq6Var.H) {
-                        iaaVar.m = botInlineResult;
-                        iaaVar.n = pq6Var.O;
-                    }
-                    System.currentTimeMillis();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b82 b82Var = this.b;
+        switch (b) {
+            case 0:
+                b82 b82Var2 = this.b;
+                b82Var2.L(true, 2147483646, 0, 0L, false);
+                x77 x77Var = b82Var2.P;
+                if (x77Var != null) {
+                    x77Var.f(false);
+                    b82Var2.P = null;
+                    break;
                 }
-                rfcVar.a(new pj8(iaaVar));
-            }
+                break;
+            case 1:
+                b82 b82Var3 = this.b;
+                b82Var3.L(false, 0, 0, 0L, false);
+                x77 x77Var2 = b82Var3.P;
+                if (x77Var2 != null) {
+                    x77Var2.f(true);
+                    b82Var3.P = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (!pdc.h(b82Var.n).p()) {
+                    new an8(b82Var.b.Z1, b82Var.getContext(), b82Var.n, 43, true).show();
+                    break;
+                }
+                break;
+            case 3:
+                cl9 cl9Var = b82Var.s;
+                if (cl9Var != null) {
+                    cl9Var.setSendEnabled(b82Var.r.L3());
+                    break;
+                }
+                break;
+            default:
+                b82Var.e0();
+                break;
         }
-        f51Var.a(true);
-    }
-
-    @Override // m22
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // m22
-    public final boolean O0() {
-        return false;
-    }
-
-    @Override // m22
-    public final void c1(vr0 vr0Var) {
-        op7.f(this.a.getCurrentAccount()).d(vr0Var);
-    }
-
-    @Override // m22
-    public final void f0() {
-    }
-
-    @Override // m22
-    public final void m0() {
-    }
-
-    @Override // m22
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override // m22
-    public final void v0(Object obj) {
-    }
-
-    @Override // m22
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

@@ -1,44 +1,57 @@
 // default package
 
-import android.view.KeyEvent;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z66 implements fe, k8 {
+public final /* synthetic */ class z66 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g76 b;
+    public final /* synthetic */ h76 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ z66(g76 g76Var, byte b) {
+    public /* synthetic */ z66(h76 h76Var, String str, byte b) {
         this.a = b;
-        this.b = g76Var;
+        this.b = h76Var;
+        this.c = str;
     }
 
-    @Override // k8
-    public final void q(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            g76 g76Var = this.b;
-            if (g76Var.s.isShowing()) {
-                g76Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        g76 g76Var = this.b;
+        String str = this.c;
+        h76 h76Var = this.b;
         switch (b) {
             case 0:
-                f76 f76Var = g76Var.r;
-                if (f76Var != null) {
-                    f76Var.g();
+                if ("disable".equalsIgnoreCase(str)) {
+                    h76Var.x("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    h76Var.x("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    h76Var.x("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    h76Var.x("fingerprintRow");
+                    break;
+                }
+                break;
+            case 1:
+                h76Var.w(str);
+                break;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    h76Var.x("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    h76Var.x("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    h76Var.x("emailRow");
                     break;
                 }
                 break;
             default:
-                f76 f76Var2 = g76Var.r;
-                if (f76Var2 != null) {
-                    f76Var2.e();
+                if (h76Var.a()) {
+                    h76Var.w(str);
                     break;
                 }
                 break;

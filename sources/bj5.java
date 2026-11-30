@@ -1,21 +1,6 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bj5 {
-    public final Uri a;
-    public final np4 b;
-    public final String c;
-    public final String d;
-    public final String e;
-
-    public bj5(Uri uri, np4 np4Var, String str, String str2, String str3) {
-        this.a = uri;
-        this.b = np4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-    }
+public final class bj5 extends p1d {
 }

@@ -1,103 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bh1 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ wqb f;
+public final /* synthetic */ class bh1 implements bfc {
+    public final /* synthetic */ yh1 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ bh1(Object obj, Context context, int i, long j, wqb wqbVar, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = context;
-        this.d = i;
-        this.e = j;
-        this.f = wqbVar;
+    public /* synthetic */ bh1(yh1 yh1Var, int i, View view) {
+        this.a = yh1Var;
+        this.b = i;
+        this.c = view;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                final my0 my0Var = (my0) obj2;
-                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                final byte b2 = 0;
-                final Context context = this.c;
-                final int i = this.d;
-                final long j = this.e;
-                final wqb wqbVar = this.f;
-                hm.c3(new Runnable() { // from class: ch1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        my0 my0Var2 = my0Var;
-                        TLRPC.UserFull userFull2 = userFull;
-                        switch (b3) {
-                            case 0:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    my0Var2.dismiss();
-                                    nh1.J0(context, i, userFull2.starref_program, j, wqbVar, true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (userFull2 != null && userFull2.starref_program != null) {
-                                    my0Var2.dismiss();
-                                    nh1.J0(context, i, userFull2.starref_program, j, wqbVar, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final my0 my0Var2 = (my0) obj2;
-                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
-                final byte b3 = 1;
-                final Context context2 = this.c;
-                final int i2 = this.d;
-                final long j2 = this.e;
-                final wqb wqbVar2 = this.f;
-                hm.c3(new Runnable() { // from class: ch1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        my0 my0Var22 = my0Var2;
-                        TLRPC.UserFull userFull22 = userFull2;
-                        switch (b32) {
-                            case 0:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    my0Var22.dismiss();
-                                    nh1.J0(context2, i2, userFull22.starref_program, j2, wqbVar2, true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (userFull22 != null && userFull22.starref_program != null) {
-                                    my0Var22.dismiss();
-                                    nh1.J0(context2, i2, userFull22.starref_program, j2, wqbVar2, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                ((my0[]) obj2)[0].dismiss();
-                nh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
-                break;
+    @Override // bfc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        Long l = (Long) obj;
+        Integer num = (Integer) obj2;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+        yh1 yh1Var = this.a;
+        int i = yh1Var.V;
+        int i2 = this.b;
+        if (i2 == i) {
+            yh1Var.n = l.longValue();
+            yh1Var.g1(true);
+        } else if (i2 == yh1Var.d0) {
+            yh1Var.x = l.longValue();
+            yh1Var.h1();
+        } else if (i2 == yh1Var.g0) {
+            if (l.longValue() == 0) {
+                yh1Var.E = null;
+            } else if (tL_starGiftUnique != null) {
+                TLRPC.TL_emojiStatusCollectible p0 = ce7.p0(tL_starGiftUnique);
+                if (num != null) {
+                    p0.flags |= 1;
+                    p0.until = num.intValue();
+                }
+                yh1Var.E = p0;
+                yh1Var.s = -1;
+                yh1Var.x = 0L;
+            } else {
+                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                tL_emojiStatus.document_id = l.longValue();
+                if (num != null) {
+                    tL_emojiStatus.flags |= 1;
+                    tL_emojiStatus.until = num.intValue();
+                }
+                yh1Var.E = tL_emojiStatus;
+            }
+            yh1Var.h1();
         }
+        yh1Var.d1(true);
+        ((mh1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
+        yh1Var.f1(true);
     }
 }

@@ -1,119 +1,241 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class cw7 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public c97 f;
-    public vn7 h;
-    public scc n;
-    public boolean r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class cw7 extends es2 {
+    public final /* synthetic */ byte d;
 
-    public cw7(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public cw7(a66 a66Var, byte b) {
+        this.d = b;
+        this.a = TLObject.FLAG_31;
+        this.c = new Rect();
+        this.b = a66Var;
     }
 
-    public final boolean Z() {
-        ArrayList arrayList = this.b;
-        return arrayList.size() == 1 && ((zv7) arrayList.get(0)).a == 0 && ((zv7) arrayList.get(0)).b == 1439;
-    }
-
-    public final boolean a0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
+    @Override // es2
+    public final int a(View view) {
+        int x;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                x = y99.x(view);
+                i = ((ViewGroup.MarginLayoutParams) z99Var).rightMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                x = y99.v(view);
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).bottomMargin;
+                break;
         }
-        return arrayList.isEmpty() || Z() || ((zv7) b10.g(1, arrayList)).b < Math.min(1438, this.d + (-2));
+        return x + i;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 16));
-        FrameLayout frameLayout = new FrameLayout(context);
-        scc sccVar = new scc(this, new iv4(this, (byte) 24), new lh6(this, (byte) 27), null);
-        this.n = sccVar;
-        sccVar.t1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, dve.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final u99 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyHidden() {
-        vn7 vn7Var = this.h;
-        if (vn7Var != null) {
-            vn7Var.run();
+    @Override // es2
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                Rect rect = ((z99) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) z99Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var).rightMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                Rect rect2 = ((z99) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) z99Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).bottomMargin;
+                break;
         }
-        super.onBecomeFullyHidden();
+        return measuredWidth + i;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.r) {
-            return;
+    @Override // es2
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                Rect rect = ((z99) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) z99Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var).bottomMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                Rect rect2 = ((z99) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) z99Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).rightMargin;
+                break;
         }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
+        return measuredHeight + i;
+    }
+
+    @Override // es2
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                z99 z99Var = (z99) view.getLayoutParams();
+                w = y99.w(view);
+                i = ((ViewGroup.MarginLayoutParams) z99Var).leftMargin;
+                break;
+            default:
+                z99 z99Var2 = (z99) view.getLayoutParams();
+                w = y99.y(view);
+                i = ((ViewGroup.MarginLayoutParams) z99Var2).topMargin;
+                break;
         }
-        arrayList.clear();
-        c97 c97Var = this.f;
-        if (c97Var != null) {
-            c97Var.run();
+        return w - i;
+    }
+
+    @Override // es2
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).m;
+            default:
+                return ((a66) this.b).n;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i = 0; i < this.n.getChildCount(); i++) {
-                    View childAt = this.n.getChildAt(i);
-                    if ((childAt instanceof xnb) && ((xnb) childAt).b == -1) {
-                        asb.h(this.r ? brb.f6 : brb.e6, null, childAt);
+    @Override // es2
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                i = a66Var.m;
+                D = a66Var.D();
+                break;
+            default:
+                a66 a66Var2 = (a66) this.b;
+                i = a66Var2.n;
+                D = a66Var2.B();
+                break;
+        }
+        return i - D;
+    }
+
+    @Override // es2
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).D();
+            default:
+                return ((a66) this.b).B();
+        }
+    }
+
+    @Override // es2
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).k;
+            default:
+                return ((a66) this.b).l;
+        }
+    }
+
+    @Override // es2
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).l;
+            default:
+                return ((a66) this.b).k;
+        }
+    }
+
+    @Override // es2
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((a66) this.b).C();
+            default:
+                return ((a66) this.b).I();
+        }
+    }
+
+    @Override // es2
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                return (a66Var.m - a66Var.C()) - a66Var.D();
+            default:
+                return ((a66) this.b).J();
+        }
+    }
+
+    @Override // es2
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                Rect rect = (Rect) this.c;
+                a66Var.K(view, rect);
+                return rect.right;
+            default:
+                a66 a66Var2 = (a66) this.b;
+                Rect rect2 = (Rect) this.c;
+                a66Var2.K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override // es2
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                a66 a66Var = (a66) this.b;
+                Rect rect = (Rect) this.c;
+                a66Var.K(view, rect);
+                return rect.left;
+            default:
+                a66 a66Var2 = (a66) this.b;
+                Rect rect2 = (Rect) this.c;
+                a66Var2.K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override // es2
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((a66) this.b).b;
+                if (recyclerView != null) {
+                    int K = recyclerView.e.K();
+                    while (i2 < K) {
+                        recyclerView.e.J(i2).offsetLeftAndRight(i);
+                        i2++;
                     }
+                    break;
                 }
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
+                break;
+            default:
+                RecyclerView recyclerView2 = ((a66) this.b).b;
+                if (recyclerView2 != null) {
+                    int K2 = recyclerView2.e.K();
+                    while (i2 < K2) {
+                        recyclerView2.e.J(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

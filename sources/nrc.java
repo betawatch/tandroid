@@ -1,172 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nrc implements wh7 {
-    public final String a;
-    public final String b;
+import android.view.View;
 
-    public nrc(String str, String str2) {
-        this.a = wud.d(str);
-        this.b = str2;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nrc implements at3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ trc b;
+
+    public /* synthetic */ nrc(trc trcVar, byte b) {
+        this.a = b;
+        this.b = trcVar;
     }
 
-    @Override // wh7
-    public final np4 a() {
-        return null;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // wh7
-    public final void b(jv6 jv6Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
+    @Override // at3
+    public final void a(hsa hsaVar, float f, float f2) {
+        byte b = this.a;
+        trc trcVar = this.b;
+        switch (b) {
             case 0:
-                Integer f = ite.f(str2);
-                if (f != null) {
-                    jv6Var.p = f;
-                    break;
-                }
+                trcVar.C = f;
+                trcVar.a.invalidate();
                 break;
             case 1:
-                Integer f2 = ite.f(str2);
-                if (f2 != null) {
-                    jv6Var.E = f2;
+                trcVar.c0 = f;
+                fl1 fl1Var = trcVar.a;
+                fl1Var.invalidate();
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
                     break;
                 }
                 break;
-            case 2:
-                Integer f3 = ite.f(str2);
-                if (f3 != null) {
-                    jv6Var.o = f3;
+            default:
+                trcVar.a0 = f;
+                fl1 fl1Var2 = trcVar.a;
+                fl1Var2.invalidate();
+                if (fl1Var2.getParent() instanceof View) {
+                    ((View) fl1Var2.getParent()).invalidate();
                     break;
                 }
                 break;
-            case 3:
-                jv6Var.c = str2;
-                break;
-            case 4:
-                jv6Var.F = str2;
-                break;
-            case 5:
-                jv6Var.a = str2;
-                break;
-            case 6:
-                jv6Var.g = str2;
-                break;
-            case 7:
-                jv6Var.C = str2;
-                break;
-            case '\b':
-                Integer f4 = ite.f(str2);
-                if (f4 != null) {
-                    jv6Var.D = f4;
-                    break;
-                }
-                break;
-            case '\t':
-                jv6Var.d = str2;
-                break;
-            case '\n':
-                jv6Var.b = str2;
-                break;
         }
-    }
-
-    @Override // wh7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && nrc.class == obj.getClass()) {
-            nrc nrcVar = (nrc) obj;
-            if (this.a.equals(nrcVar.a) && this.b.equals(nrcVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ht2.j(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

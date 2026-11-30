@@ -1,37 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ve9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hg9 b;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ ve9(hg9 hg9Var, byte b) {
-        this.a = b;
-        this.b = hg9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ve9 implements wva, efc {
+    public final /* synthetic */ xf9 a;
+
+    public /* synthetic */ ve9(xf9 xf9Var) {
+        this.a = xf9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hg9 hg9Var = this.b;
-        switch (b) {
-            case 0:
-                yf9 yf9Var = hg9Var.e;
-                if (yf9Var != null) {
-                    yf9Var.s(hg9Var.K);
-                    break;
-                }
-                break;
-            case 1:
-                hg9Var.e.t(xf9.a);
-                break;
-            case 2:
-                hg9Var.e.t(xf9.b);
-                break;
-            default:
-                hg9Var.e.t(xf9.c);
-                break;
-        }
+    @Override // wva
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.i0(tL_starGiftUnique, j, z);
+    }
+
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.k0((tac) obj);
     }
 }

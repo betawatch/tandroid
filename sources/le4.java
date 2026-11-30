@@ -1,66 +1,86 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Iterator;
-import java.util.LinkedList;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class le4 extends z1 {
-    public static final /* synthetic */ tk3 d;
-    public static final /* synthetic */ tk3 e;
-    public String a;
-    public long b;
-    public LinkedList c;
-
-    static {
-        x94 x94Var = new x94(le4.class, "FileTypeBox.java");
-        d = x94Var.e(x94Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        x94Var.e(x94Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        x94Var.e(x94Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = x94Var.e(x94Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        x94Var.e(x94Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        x94Var.e(x94Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
-    }
-
-    @Override // z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = jte.b(byteBuffer);
-        this.b = jte.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(jte.b(byteBuffer));
+public final class le4 extends hd4 {
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(Object obj, jx2 jx2Var) {
+        ke4 ke4Var;
+        int i;
+        FileOutputStream fileOutputStream;
+        FileOutputStream fileOutputStream2;
+        if (jx2Var instanceof ke4) {
+            ke4Var = (ke4) jx2Var;
+            int i2 = ke4Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ke4Var.e = i2 - TLObject.FLAG_31;
+                Object obj2 = ke4Var.c;
+                i = ke4Var.e;
+                xbc xbcVar = xbc.a;
+                if (i != 0) {
+                    k0f.b(obj2);
+                    if (this.c.get()) {
+                        wtb.i("This scope has already been closed.");
+                        return null;
+                    }
+                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
+                    try {
+                        fba fbaVar = this.b;
+                        gbc gbcVar = new gbc(fileOutputStream3);
+                        ke4Var.a = fileOutputStream3;
+                        ke4Var.b = fileOutputStream3;
+                        ke4Var.e = 1;
+                        fbaVar.n(obj, gbcVar);
+                        ey2 ey2Var = ey2.a;
+                        if (xbcVar == ey2Var) {
+                            return ey2Var;
+                        }
+                        fileOutputStream2 = fileOutputStream3;
+                        fileOutputStream = fileOutputStream2;
+                    } catch (Throwable th) {
+                        th = th;
+                        fileOutputStream = fileOutputStream3;
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    fileOutputStream2 = ke4Var.b;
+                    fileOutputStream = ke4Var.a;
+                    try {
+                        k0f.b(obj2);
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            throw th;
+                        } catch (Throwable th3) {
+                            ryd.a(fileOutputStream, th);
+                            throw th3;
+                        }
+                    }
+                }
+                fileOutputStream2.getFD().sync();
+                ryd.a(fileOutputStream, null);
+                return xbcVar;
+            }
         }
-    }
-
-    @Override // z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(lv5.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            byteBuffer.put(lv5.d((String) it.next()));
+        ke4Var = new ke4(this, jx2Var);
+        Object obj22 = ke4Var.c;
+        i = ke4Var.e;
+        xbc xbcVar2 = xbc.a;
+        if (i != 0) {
         }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        bq1.r(x94.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        bq1.r(x94.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
-        }
-        sb.append("]");
-        return sb.toString();
+        fileOutputStream2.getFD().sync();
+        ryd.a(fileOutputStream, null);
+        return xbcVar2;
     }
 }

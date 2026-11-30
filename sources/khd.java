@@ -1,82 +1,117 @@
 // default package
 
-import java.util.Map;
+import android.os.Looper;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class khd extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ rq2 d;
+public final class khd {
+    public static final Object i = new Object();
+    public final mf6 a;
+    public final int b;
+    public final String c;
+    public vgd g;
+    public pxa h;
+    public long e = -1;
+    public long f = 0;
+    public final jb9 d = new jb9(Looper.getMainLooper(), (byte) 3);
 
-    public khd(rq2 rq2Var, int i) {
-        super((byte) 1, false);
-        this.d = rq2Var;
-        Object[] objArr = rq2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public khd(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new mf6("RequestTracker", str);
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        rq2 rq2Var = this.d;
-        if (i != -1 && i < rq2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = rq2Var.d;
-            objArr.getClass();
-            if (ccf.a(obj, objArr[i2])) {
-                return;
+    public final void a(long j, vgd vgdVar) {
+        vgd vgdVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            vgdVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = vgdVar;
+            this.f = currentTimeMillis;
+        }
+        if (vgdVar2 != null) {
+            vgdVar2.t0(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            pxa pxaVar = this.h;
+            if (pxaVar != null) {
+                this.d.removeCallbacks(pxaVar);
+            }
+            pxa pxaVar2 = new pxa((Object) this, (byte) 26);
+            this.h = pxaVar2;
+            this.d.postDelayed(pxaVar2, this.b);
+        }
+    }
+
+    public final void b(long j, int i2, hgd hgdVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, hgdVar, "request " + j + " completed");
             }
         }
-        Object obj2 = rq2.w;
-        this.c = rq2Var.x(obj);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
+                z = true;
+            }
+        }
+        return z;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        rq2 rq2Var = this.d;
-        Map n = rq2Var.n();
-        if (n != null) {
-            return n.get(this.b);
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            z = this.e != -1;
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = rq2Var.e;
-        objArr.getClass();
-        return objArr[i];
+        return z;
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        rq2 rq2Var = this.d;
-        Map n = rq2Var.n();
-        Object obj2 = this.b;
-        if (n != null) {
-            return n.put(obj2, obj);
+    public final void e(int i2, hgd hgdVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                vgd vgdVar = this.g;
+                vye.h(vgdVar);
+                vgdVar.b0(this.c, this.e, i2, hgdVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                try {
+                    pxa pxaVar = this.h;
+                    if (pxaVar != null) {
+                        this.d.removeCallbacks(pxaVar);
+                        this.h = null;
+                    }
+                } finally {
+                }
+            }
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            rq2Var.put(obj2, obj);
-            return null;
+    }
+
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (!d()) {
+                return false;
+            }
+            Locale locale = Locale.ROOT;
+            e(i2, null, "clearing request " + this.e);
+            return true;
         }
-        Object[] objArr = rq2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        int i2 = this.c;
-        Object[] objArr2 = rq2Var.e;
-        objArr2.getClass();
-        objArr2[i2] = obj;
-        return obj3;
     }
 }

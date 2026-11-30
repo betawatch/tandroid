@@ -1,37 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v32 implements a42 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+public final class v32 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ w32 b;
 
-    public /* synthetic */ v32(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public v32(w32 w32Var) {
+        this.b = w32Var;
     }
 
-    @Override // a42
-    public final String run() {
-        o98 f;
-        StringBuilder sb;
-        String str;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        w32 w32Var = this.b;
         switch (b) {
             case 0:
-                f = o98.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                ((y32) w32Var.d).V.e();
                 break;
             default:
-                f = o98.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                pl4 pl4Var = w32Var.b;
+                pl4Var.setAlpha(1.0f);
+                y99.w0(pl4Var);
+                ((y32) w32Var.d).Y.r.removeView(pl4Var);
                 break;
         }
-        return yqb.k(sb, str, f);
+    }
+
+    public v32(w32 w32Var, y99 y99Var) {
+        this.b = w32Var;
     }
 }

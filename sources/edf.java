@@ -1,42 +1,44 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class edf extends w15 {
-    @Override // ih0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+public final class edf extends imf {
+    private static final edf zzb;
+    private int zzd;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private qmf zzh = eof.d;
+    private String zzk = "";
+
+    static {
+        edf edfVar = new edf();
+        zzb = edfVar;
+        imf.e(edf.class, edfVar);
+    }
+
+    @Override // imf
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new fof(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", bdf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+        }
+        if (i2 == 3) {
+            return new edf();
+        }
+        if (i2 == 4) {
+            return new ige(zzb);
+        }
+        if (i2 != 5) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        return queryLocalInterface instanceof pfd ? (pfd) queryLocalInterface : new pfd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override // ih0
-    public final da4[] f() {
-        return kmd.e;
-    }
-
-    @Override // ih0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // ih0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override // ih0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // ih0
-    public final boolean x() {
-        return true;
+        return zzb;
     }
 }

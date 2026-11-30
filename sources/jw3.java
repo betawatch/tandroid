@@ -1,92 +1,60 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jw3 extends WebView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class jw3 extends c66 {
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ Object r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jw3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public /* synthetic */ jw3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
+    @Override // c66, ja9
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((mw3) obj).j3 = true;
+                break;
             case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                xe8 xe8Var = (xe8) this.c;
-                if (parent != xe8Var && xe8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    xe8Var.j(canvas, getWidth(), getHeight());
-                    break;
-                }
+                ((x24) obj).g0 = true;
                 break;
-            default:
-                super.draw(canvas);
+            case 4:
+                ((y3a) obj).y1 = true;
                 break;
         }
     }
 
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
+    @Override // c66
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
             case 0:
-                hm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
+                ((mw3) obj).j3 = false;
+                break;
+            case 1:
+                ((x24) obj).g0 = false;
+                break;
+            case 2:
+                ((y04) obj).Q.g0 = false;
+                break;
+            case 3:
+                ((m2a) obj).R.y1 = false;
+                break;
+            case 4:
+                ((y3a) obj).y1 = false;
                 break;
             default:
-                hm.u(this.b, true);
-                super.onAttachedToWindow();
+                ((m2a) obj).R.y1 = false;
                 break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                hm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                hm.u(this.b, false);
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    nw3 nw3Var = (nw3) this.c;
-                    if (action == 1) {
-                        nw3Var.E0 = false;
-                    } else {
-                        nw3Var.E0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
         }
     }
 }

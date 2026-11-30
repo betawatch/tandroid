@@ -1,55 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dk8 extends lk8 {
-    public final /* synthetic */ gk8 G;
+public final /* synthetic */ class dk8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lk8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dk8(gk8 gk8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = gk8Var;
+    public /* synthetic */ dk8(lk8 lk8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = lk8Var;
     }
 
-    @Override // lk8
-    public final void j(boolean z) {
-        this.G.d.o0(this, z);
-    }
-
-    @Override // lk8
-    public final void k(lk8 lk8Var) {
-        this.G.d.p0(lk8Var);
-    }
-
-    @Override // lk8
-    public final boolean m(ArrayList arrayList) {
-        ik8 ik8Var = this.G.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lk8 lk8Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new dk8(lk8Var, (byte) 3));
+                ec2 ec2Var = lk8Var.M;
+                if (ec2Var != null) {
+                    ec2Var.setVisibility(0);
+                    ec2 ec2Var2 = lk8Var.M;
+                    ec2Var2.d6 = null;
+                    ec2Var2.invalidate();
+                }
+                vt1 vt1Var = lk8Var.f0;
+                if (vt1Var != null) {
+                    gl.d3(vt1Var);
+                    lk8Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                lk8Var.b(false);
+                break;
+            case 2:
+                lk8Var.b(false);
+                break;
+            default:
+                lk8Var.c();
+                break;
         }
-        pz pzVar = this.d;
-        pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < ik8Var.n) {
-            for (int length = ik8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = ik8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            ik8Var.w[i] = (CharSequence) arrayList.remove(0);
-            ik8Var.E++;
-            i++;
-        }
-        ik8Var.v0();
-        ik8Var.h0 = (ik8Var.o0 + i) - 1;
-        ik8Var.b.f();
-        return true;
     }
 
-    @Override // lk8
-    public final void h(pz pzVar, ActionMode actionMode) {
+    public /* synthetic */ dk8(lk8 lk8Var, byte b) {
+        this.a = b;
+        this.b = lk8Var;
     }
 }

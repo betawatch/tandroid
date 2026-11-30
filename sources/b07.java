@@ -1,60 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.List;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b07 implements m07 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n07 b;
+public final /* synthetic */ class b07 implements q07, r07, xt2 {
+    public final /* synthetic */ w07 a;
+    public final /* synthetic */ int b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ b07(n07 n07Var, int i, byte b) {
-        this.a = b;
-        this.b = n07Var;
-        this.c = i;
+    public /* synthetic */ b07(w07 w07Var, int i, int i2) {
+        this.a = w07Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // m07
-    public final void a(uy6 uy6Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        n07 n07Var = this.b;
-        switch (b) {
-            case 0:
-                vz6 vz6Var = n07Var.j;
-                vz6Var.t();
-                zi8 zi8Var = vz6Var.t;
-                int i3 = k46.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        rid.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                zi8Var.n0(i);
-                break;
-            default:
-                vz6 vz6Var2 = n07Var.j;
-                vz6Var2.t();
-                zi8 zi8Var2 = vz6Var2.t;
-                int i4 = k46.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        no5.i(mk9.k(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
-                }
-                zi8Var2.v(z);
-                break;
+    @Override // xt2
+    public final void accept(Object obj) {
+        w07 w07Var = this.a;
+        ((cz6) w07Var.a.get()).getClass();
+        u07 u07Var = w07Var.n;
+        if (u07Var != null) {
+            u07Var.setFixedSize(this.b, this.c);
         }
+    }
+
+    @Override // r07
+    public final void b(qi8 qi8Var, by6 by6Var, List list) {
+        w07 w07Var = this.a;
+        qi8Var.r0(list, w07Var.f(by6Var, qi8Var, this.b), w07Var.f(by6Var, qi8Var, this.c));
+    }
+
+    @Override // q07
+    public final void d(qi8 qi8Var, by6 by6Var) {
+        w07 w07Var = this.a;
+        qi8Var.P(w07Var.f(by6Var, qi8Var, this.b), w07Var.f(by6Var, qi8Var, this.c));
     }
 }

@@ -1,76 +1,88 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class yof {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+public final class yof extends a15 {
+    public static final mf6 I = new mf6("CastClientImplCxless", null);
+    public final CastDevice F;
+    public final Bundle G;
+    public final String H;
 
-    public yof(Context context) {
-        this.a = context;
+    public yof(Context context, Looper looper, f0c f0cVar, CastDevice castDevice, Bundle bundle, String str, h15 h15Var, i15 i15Var) {
+        super(10, h15Var, i15Var, f0cVar, context, looper);
+        this.F = castDevice;
+        this.G = bundle;
+        this.H = str;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-    
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized int a() {
-        byte b = this.c;
-        if (b != 0) {
-            return b;
+    @Override // hg0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Context context = this.a;
-        PackageManager packageManager = context.getPackageManager();
-        if (r6d.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-            Log.e("Metadata", "Google Play services missing or without correct permission.");
-            return 0;
-        }
-        if (!bze.a()) {
-            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-            intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
-            }
-        }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.c = r2;
-            return r2;
-        }
-        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == bze.a() ? (byte) 2 : (byte) 1;
-        this.c = r2;
-        return r2;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof ned ? (ned) queryLocalInterface : new ned(iBinder);
     }
 
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
+    @Override // hg0
+    public final void c() {
+        try {
             try {
-                packageInfo = r6d.a(this.a).e(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
+                ((ned) k()).Z();
+            } finally {
+                super.c();
             }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
+        } catch (RemoteException | IllegalStateException e) {
+            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
         }
-        return this.b;
+    }
+
+    @Override // hg0
+    public final j94[] f() {
+        return wld.e;
+    }
+
+    @Override // hg0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        I.b("getRemoteService()", new Object[0]);
+        CastDevice castDevice = this.F;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        bundle.putString("connectionless_client_record_id", this.H);
+        Bundle bundle2 = this.G;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        return bundle;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 19390000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
     }
 }

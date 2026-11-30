@@ -1,38 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r15 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tz3 b;
-    public final /* synthetic */ int c;
+public final class r15 implements rk5 {
+    public final t05 a;
 
-    public /* synthetic */ r15(tz3 tz3Var, int i, byte b) {
-        this.a = b;
-        this.b = tz3Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        tz3 tz3Var = this.b;
-        switch (b) {
-            case 0:
-                gy6 gy6Var = ((t15) ((wn3) tz3Var.f).d).d;
-                if (gy6Var != null) {
-                    gy6Var.j(i);
-                    break;
-                }
-                break;
-            default:
-                gy6 gy6Var2 = ((t15) ((wn3) tz3Var.f).d).d;
-                if (gy6Var2 != null) {
-                    gy6Var2.k(i);
-                    break;
-                }
-                break;
-        }
+    public r15(t05 t05Var) {
+        this.a = t05Var;
     }
 }

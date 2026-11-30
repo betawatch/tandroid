@@ -1,17 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class o70 implements et7 {
+public final class o70 implements us7 {
     public static final o70 a = new o70();
-    public static final vb4 b = vb4.c("rolloutId");
-    public static final vb4 c = vb4.c("variantId");
+    public static final ob4 b = ob4.c("rolloutId");
+    public static final ob4 c = ob4.c("parameterKey");
+    public static final ob4 d = ob4.c("parameterValue");
+    public static final ob4 e = ob4.c("variantId");
+    public static final ob4 f = ob4.c("templateVersion");
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        a13 a13Var = (a13) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((ja0) a13Var).a);
-        ft7Var.a(c, ((ja0) a13Var).b);
+        jp9 jp9Var = (jp9) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((ka0) jp9Var).b);
+        ka0 ka0Var = (ka0) jp9Var;
+        vs7Var.a(c, ka0Var.c);
+        vs7Var.a(d, ka0Var.d);
+        vs7Var.a(e, ka0Var.e);
+        vs7Var.g(f, ka0Var.f);
     }
 }

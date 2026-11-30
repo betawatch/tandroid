@@ -1,40 +1,28 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qb1 extends gn {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ rb1 f0;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView.CameraGLThread b;
-
-    public /* synthetic */ qb1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qb1(rb1 rb1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = rb1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        rb1 rb1Var = this.f0;
         switch (b) {
             case 0:
-                cameraGLThread.lambda$onDraw$4();
-                break;
-            case 1:
-                cameraGLThread.lambda$onDraw$5();
-                break;
-            case 2:
-                cameraGLThread.lambda$new$0();
-                break;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                break;
-            case 4:
-                cameraGLThread.lambda$new$2();
+                rb1Var.invalidateSelf();
                 break;
             default:
-                cameraGLThread.lambda$new$3();
+                rb1Var.invalidateSelf();
                 break;
         }
     }

@@ -1,119 +1,55 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class wa extends scc {
-    public final /* synthetic */ byte n3 = 3;
-    public final /* synthetic */ Object o3;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class wa extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(Context context, int i, tl8 tl8Var, lw8 lw8Var, lw8 lw8Var2, wqb wqbVar, xia xiaVar) {
-        super(context, i, 0, false, tl8Var, lw8Var, lw8Var2, wqbVar, 3, 1);
-        this.o3 = xiaVar;
+    static {
+        sac.h(new wa());
     }
 
-    @Override // u99
-    public final boolean G0(float f) {
-        switch (this.n3) {
-            case 1:
-                o22 o22Var = ((y22) this.o3).b;
-                return f >= ((float) ((hm.L(30.0f) + o22Var.Y3[0]) + (!o22Var.a2 ? hm.m : 0)));
-            default:
-                return super.G0(f);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        xa xaVar = (xa) view;
+        if (tacVar.H == null) {
+            xaVar.setAsShowMore((eb) tacVar.I);
+            return;
         }
+        int i = tacVar.A;
+        String charSequence = tacVar.m.toString();
+        View.OnClickListener onClickListener = tacVar.E;
+        eb ebVar = (eb) tacVar.I;
+        ImageView imageView = xaVar.a;
+        imageView.setVisibility(0);
+        int i2 = ebVar.G;
+        int i3 = ebVar.I;
+        TextView textView = xaVar.b;
+        textView.setTextColor(i3);
+        int p1 = pqb.p1(0.6f, i3);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
+        ImageView imageView2 = xaVar.c;
+        imageView2.setColorFilter(new PorterDuffColorFilter(pqb.p1(0.6f, i3), mode));
+        imageView2.setBackground(pqb.Z(0, pqb.p1(0.15f, i3), gl.M(4.0f), gl.M(4.0f)));
+        imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
+        textView.setText(charSequence);
+        imageView2.setOnClickListener(onClickListener);
+        xaVar.d.setColor(pqb.p1(0.1f, ebVar.I));
+        xaVar.e = z;
+        xaVar.setWillNotDraw(!z);
     }
 
-    @Override // scc
-    public final void H1() {
-        switch (this.n3) {
-            case 1:
-                y22 y22Var = (y22) this.o3;
-                y22Var.b.I1(y22Var, 0);
-                break;
-        }
-    }
-
-    @Override // scc
-    public final void M1() {
-        switch (this.n3) {
-            case 2:
-                hm.d0(((odb) this.o3).b, new nk7(this, (byte) 2));
-                break;
-        }
-    }
-
-    @Override // u99
-    public final Integer Y0(int i) {
-        switch (this.n3) {
-            case 2:
-                return 0;
-            default:
-                return super.Y0(i);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        db dbVar;
-        switch (this.n3) {
-            case 0:
-                if (!canScrollVertically(1) && (dbVar = ((fb) this.o3).E) != null && dbVar.h) {
-                    dbVar.d();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.n3;
-        Object obj = this.o3;
-        switch (b) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                y22 y22Var = (y22) obj;
-                y22Var.b.I1(y22Var, 0);
-                break;
-            case 2:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 3:
-                super.onLayout(z, i, i2, i3, i4);
-                ((xia) obj).p();
-                break;
-            case 4:
-                super.onLayout(z, i, i2, i3, i4);
-                ((pcc) obj).c = -1;
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(odb odbVar, Activity activity, int i, ml7 ml7Var, lh6 lh6Var, f73 f73Var) {
-        super(activity, i, 0, false, ml7Var, lh6Var, null, f73Var, -1, 0);
-        this.o3 = odbVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, om5 om5Var) {
-        super(activity, i, 0, false, cVar, uaVar, null, om5Var);
-        this.o3 = fbVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(y22 y22Var, Context context, int i, c cVar, s22 s22Var, s22 s22Var2, wqb wqbVar) {
-        super(context, i, 0, false, cVar, s22Var, s22Var2, wqbVar);
-        this.o3 = y22Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(pcc pccVar, pcc pccVar2, jbb jbbVar, occ occVar, occ occVar2) {
-        super(pccVar2, jbbVar, occVar, occVar2);
-        this.o3 = pccVar;
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new xa(context);
     }
 }

@@ -1,202 +1,109 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cw6 extends c4 {
-    public static final Parcelable.Creator<cw6> CREATOR = new iod(15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+public final class cw6 implements IBinder.DeathRecipient {
+    public final zp6 a = new zp6(this);
+    public ab3 b;
+    public aq6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ dp e;
 
-    public cw6(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str == null) {
-            this.r = null;
-            return;
-        }
-        try {
-            this.r = new JSONObject(this.n);
-        } catch (JSONException unused) {
-            this.r = null;
-            this.n = null;
+    public cw6(dp dpVar, byte b) {
+        this.d = b;
+        this.e = dpVar;
+    }
+
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        dp dpVar = this.e;
+        switch (b) {
+            case 0:
+                fw6 fw6Var = (fw6) dpVar;
+                fw6Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                fw6Var.r();
+                fw6Var.q(false);
+                break;
+            default:
+                ax6 ax6Var = (ax6) dpVar;
+                ax6Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                ax6Var.f();
+                ax6Var.k();
+                break;
         }
     }
 
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                fw6 fw6Var = (fw6) this.e;
+                fw6Var.l0 = playbackStateCompat;
+                fw6Var.q(false);
+                break;
         }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
-            }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
-                    }
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        dp dpVar = this.e;
+        switch (b) {
+            case 0:
+                fw6 fw6Var = (fw6) dpVar;
+                rn4 rn4Var = fw6Var.j0;
+                if (rn4Var != null) {
+                    rn4Var.e0(fw6Var.k0);
+                    fw6Var.j0 = null;
+                    break;
                 }
-            }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
-        }
-        if (z3) {
-            this.h = jArr;
-            z = true;
-        }
-        if (!jSONObject.has("customData")) {
-            return z;
-        }
-        this.r = jSONObject.getJSONObject("customData");
-        return true;
-    }
-
-    public final JSONObject c() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
-            }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
+                break;
+            default:
+                ax6 ax6Var = (ax6) dpVar;
+                rn4 rn4Var2 = ax6Var.a0;
+                if (rn4Var2 != null) {
+                    rn4Var2.e0(ax6Var.b0);
+                    ax6Var.a0 = null;
+                    break;
                 }
-                jSONObject.put("activeTrackIds", jSONArray);
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        ab3 ab3Var = this.b;
+        if (ab3Var != null) {
+            Message obtainMessage = ab3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            ab3 ab3Var = new ab3(this, handler.getLooper());
+            this.b = ab3Var;
+            ab3Var.b = true;
+        } else {
+            ab3 ab3Var2 = this.b;
+            if (ab3Var2 != null) {
+                ab3Var2.b = false;
+                ab3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
             }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
         }
-        return jSONObject;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cw6)) {
-            return false;
-        }
-        cw6 cw6Var = (cw6) obj;
-        JSONObject jSONObject = this.r;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = cw6Var.r;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || wy5.a(jSONObject, jSONObject2)) && re1.d(this.a, cw6Var.a) && this.b == cw6Var.b && this.c == cw6Var.c && ((Double.isNaN(this.d) && Double.isNaN(cw6Var.d)) || this.d == cw6Var.d) && this.e == cw6Var.e && this.f == cw6Var.f && Arrays.equals(this.h, cw6Var.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.r;
-        this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        m1f.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        m1f.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        m1f.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        m1f.j(parcel, 8, this.h);
-        m1f.l(parcel, 9, this.n);
-        m1f.s(parcel, r);
-    }
-
-    public cw6(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

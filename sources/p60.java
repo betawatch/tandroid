@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class p60 implements et7 {
+public final class p60 implements us7 {
     public static final p60 a = new p60();
-    public static final vb4 b = vb4.c("networkType");
-    public static final vb4 c = vb4.c("mobileSubtype");
+    public static final ob4 b = ob4.c("assignments");
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        mn7 mn7Var = (mn7) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((fb0) mn7Var).a);
-        ft7Var.a(c, ((fb0) mn7Var).b);
+        ((vs7) obj2).a(b, ((k90) ((g03) obj)).a);
     }
 }

@@ -1,424 +1,279 @@
 // default package
 
+import android.content.Context;
 import android.net.Uri;
-import android.os.SystemClock;
-import java.io.IOException;
+import j$.util.Objects;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sc3 implements kc6 {
-    public final Uri a;
-    public final HashSet b;
-    public final oz6 c;
-    public final p83 d;
-    public zi5 e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public IOException w;
-    public boolean x;
-    public final /* synthetic */ uc3 y;
+public final class sc3 implements y07 {
+    public final jm2 a;
+    public final th2 b;
+    public rlf c;
 
-    public sc3(uc3 uc3Var, Uri uri, String str) {
-        this.y = uc3Var;
-        this.a = uri;
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        hashSet.add(str);
-        this.c = new oz6("DefaultHlsPlaylistTracker:MediaPlaylist");
-        this.d = ((n83) uc3Var.a.b).createDataSource();
-    }
-
-    @Override // kc6
-    public final void R0(nc6 nc6Var, long j, long j2, int i) {
-        s08 s08Var = (s08) nc6Var;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        if (i != 0) {
-            v4b v4bVar = s08Var.d;
-            hc6Var.d = v4bVar.c;
-            hc6Var.e = v4bVar.d;
-            hc6Var.f = j2;
-            hc6Var.g = v4bVar.b;
-        }
-        this.y.f.v(new ic6(hc6Var), s08Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-    }
-
-    public final Uri a() {
-        zi5 zi5Var = this.e;
-        Uri uri = this.a;
-        if (zi5Var != null) {
-            yi5 yi5Var = zi5Var.v;
-            if (yi5Var.a != -9223372036854775807L || yi5Var.e) {
-                Uri.Builder buildUpon = uri.buildUpon();
-                zi5 zi5Var2 = this.e;
-                if (zi5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(zi5Var2.k + zi5Var2.r.size()));
-                    zi5 zi5Var3 = this.e;
-                    if (zi5Var3.n != -9223372036854775807L) {
-                        kq5 kq5Var = zi5Var3.s;
-                        int size = kq5Var.size();
-                        if (!kq5Var.isEmpty() && ((ui5) nte.b(kq5Var)).y) {
-                            size--;
-                        }
-                        buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
-                    }
-                }
-                yi5 yi5Var2 = this.e.v;
-                if (yi5Var2.a != -9223372036854775807L) {
-                    buildUpon.appendQueryParameter("_HLS_skip", yi5Var2.b ? "v2" : "YES");
-                }
-                return buildUpon.build();
-            }
-        }
-        return uri;
-    }
-
-    public final void b(Uri uri) {
-        uc3 uc3Var = this.y;
-        r08 c = uc3Var.b.c(uc3Var.w, this.e);
-        Map map = Collections.EMPTY_MAP;
-        kze.l(uri, "The uri must be set.");
-        t1d t1dVar = new t1d(this.d, new v83(uri, 1, null, map, 0L, -1L, null, 1), c);
-        oi5 oi5Var = uc3Var.y;
-        String str = null;
-        if (oi5Var != null && oi5Var.k) {
-            tc3 tc3Var = (tc3) uc3Var.d.get(this.a);
-            HashSet hashSet = this.b;
-            if (tc3Var != null) {
-                String str2 = tc3Var.a.d;
-                if (hashSet.contains(str2)) {
-                    str = str2;
-                }
-            }
-            str = (String) nte.a(hashSet, null);
-        }
-        t1dVar.e = str;
-        s08 s08Var = new s08(t1dVar);
-        this.c.t0(s08Var, this, uc3Var.c.v3(s08Var.c));
-    }
-
-    public final void c(Uri uri) {
-        this.r = 0L;
-        if (this.s) {
-            return;
-        }
-        oz6 oz6Var = this.c;
-        if (oz6Var.X() || oz6Var.T()) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.n;
-        if (elapsedRealtime >= j) {
-            b(uri);
-        } else {
-            this.s = true;
-            this.y.n.postDelayed(new hw2((Object) this, (Object) uri, (byte) 28), j - elapsedRealtime);
+    public sc3(Context context, mb3 mb3Var) {
+        th2 th2Var = new th2(context);
+        rlf rlfVar = new rlf((byte) 17);
+        this.b = th2Var;
+        this.c = rlfVar;
+        jm2 jm2Var = new jm2(mb3Var, rlfVar);
+        this.a = jm2Var;
+        if (th2Var != ((th2) jm2Var.e)) {
+            jm2Var.e = th2Var;
+            ((HashMap) jm2Var.c).clear();
+            ((HashMap) jm2Var.d).clear();
         }
     }
 
-    @Override // kc6
-    public final lc6 c2(nc6 nc6Var, long j, long j2, IOException iOException, int i) {
-        s08 s08Var = (s08) nc6Var;
-        lc6 lc6Var = oz6.y;
-        long j3 = s08Var.a;
-        byte b = s08Var.c;
-        hc6 hc6Var = new hc6(j3, s08Var.b, j);
-        v4b v4bVar = s08Var.d;
-        hc6Var.d = v4bVar.c;
-        hc6Var.e = v4bVar.d;
-        hc6Var.f = j2;
-        hc6Var.g = v4bVar.b;
-        ic6 ic6Var = new ic6(hc6Var);
-        boolean z = v4bVar.c.getQueryParameter("_HLS_msn") != null;
-        boolean z2 = iOException instanceof fj5;
-        Uri uri = this.a;
-        uc3 uc3Var = this.y;
-        if (z || z2) {
-            int i2 = iOException instanceof hk5 ? ((hk5) iOException).c : ConnectionsManager.DEFAULT_DATACENTER_ID;
-            if (z2 || i2 == 400 || i2 == 503) {
-                this.n = SystemClock.elapsedRealtime();
-                c(uri);
-                kq kqVar = uc3Var.f;
-                String str = ifc.a;
-                kqVar.s(ic6Var, b, iOException, true);
-                return lc6Var;
-            }
+    public static y07 e(Class cls, th2 th2Var) {
+        try {
+            return (y07) cls.getConstructor(o73.class).newInstance(th2Var);
+        } catch (Exception e) {
+            eu9.l(e);
+            return null;
         }
-        ee eeVar = new ee((Object) iOException, i, (byte) 8);
-        Iterator it = uc3Var.e.iterator();
-        boolean z3 = false;
+    }
+
+    @Override // y07
+    public final y07 a() {
+        jm2 jm2Var = this.a;
+        synchronized (((mb3) jm2Var.b)) {
+        }
+        Iterator it = ((HashMap) jm2Var.d).values().iterator();
         while (it.hasNext()) {
-            z3 |= !((ij5) it.next()).b(uri, eeVar, false);
+            ((y07) it.next()).a();
         }
-        iaf iafVar = uc3Var.c;
-        if (z3) {
-            iafVar.getClass();
-            long w3 = iaf.w3(eeVar);
-            lc6Var = w3 != -9223372036854775807L ? new lc6(0, w3) : oz6.E;
-        }
-        boolean a = lc6Var.a();
-        uc3Var.f.s(ic6Var, b, iOException, !a);
-        if (!a) {
-            iafVar.getClass();
-        }
-        return lc6Var;
+        return this;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x01aa  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x024f  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x027b  */
-    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0256  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01eb  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00cc  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0123  */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v21 */
-    /* JADX WARN: Type inference failed for: r1v3, types: [android.net.Uri, java.io.IOException] */
-    /* JADX WARN: Type inference failed for: r1v38 */
-    /* JADX WARN: Type inference failed for: r1v39 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(zi5 zi5Var, ic6 ic6Var) {
+    @Override // y07
+    public final y07 b() {
+        synchronized (((mb3) this.a.b)) {
+        }
+        return this;
+    }
+
+    @Override // y07
+    public final y07 c(rlf rlfVar) {
+        this.c = rlfVar;
+        jm2 jm2Var = this.a;
+        jm2Var.f = rlfVar;
+        mb3 mb3Var = (mb3) jm2Var.b;
+        synchronized (mb3Var) {
+            mb3Var.b = rlfVar;
+        }
+        Iterator it = ((HashMap) jm2Var.d).values().iterator();
+        while (it.hasNext()) {
+            ((y07) it.next()).c(rlfVar);
+        }
+        return this;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // y07
+    public final rg0 d(ju6 ju6Var) {
+        Uri uri;
         boolean z;
-        boolean z2;
-        long j;
-        kq5 kq5Var;
-        long j2;
-        long j3;
         int i;
-        zi5 zi5Var2;
-        ?? r1;
-        dm2 dm2Var;
-        boolean z3;
-        yi5 yi5Var;
-        int size;
-        int size2;
-        int size3;
-        boolean z4 = zi5Var.o;
-        kq5 kq5Var2 = zi5Var.r;
-        long j4 = zi5Var.k;
-        zi5 zi5Var3 = this.e;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.f = elapsedRealtime;
-        uc3 uc3Var = this.y;
-        CopyOnWriteArrayList copyOnWriteArrayList = uc3Var.e;
-        if (zi5Var3 != null) {
-            long j5 = zi5Var3.k;
-            if (j4 <= j5 && (j4 < j5 || ((size = kq5Var2.size() - zi5Var3.r.size()) == 0 ? !((size2 = zi5Var.s.size()) > (size3 = zi5Var3.s.size()) || (size2 == size3 && z4 && !zi5Var3.o)) : size <= 0))) {
-                z = false;
-                kq5 kq5Var3 = zi5Var.r;
-                long j6 = 0;
-                if (!z) {
-                    z2 = true;
-                    if (zi5Var.p) {
-                        j = zi5Var.h;
-                        kq5Var = kq5Var2;
-                    } else {
-                        zi5 zi5Var4 = uc3Var.J;
-                        j = zi5Var4 != null ? zi5Var4.h : 0L;
-                        kq5Var = kq5Var2;
-                        if (zi5Var3 != null) {
-                            long j7 = zi5Var3.h;
-                            long j8 = zi5Var3.k;
-                            kq5 kq5Var4 = zi5Var3.r;
-                            int size4 = kq5Var4.size();
-                            j2 = j4;
-                            int i2 = (int) (j2 - j8);
-                            wi5 wi5Var = i2 < kq5Var4.size() ? (wi5) kq5Var4.get(i2) : null;
-                            if (wi5Var != null) {
-                                j3 = wi5Var.e;
-                            } else {
-                                if (size4 == j2 - j8) {
-                                    j3 = zi5Var3.u;
-                                }
-                                long j9 = j;
-                                if (zi5Var.i) {
-                                    i = zi5Var.j;
-                                } else {
-                                    zi5 zi5Var5 = uc3Var.J;
-                                    i = zi5Var5 != null ? zi5Var5.j : 0;
-                                    if (zi5Var3 != null) {
-                                        int i3 = (int) (j2 - zi5Var3.k);
-                                        kq5 kq5Var5 = zi5Var3.r;
-                                        wi5 wi5Var2 = i3 < kq5Var5.size() ? (wi5) kq5Var5.get(i3) : null;
-                                        if (wi5Var2 != null) {
-                                            i = (zi5Var3.j + wi5Var2.d) - ((wi5) kq5Var3.get(0)).d;
-                                        }
-                                    }
-                                }
-                                r1 = 0;
-                                zi5Var2 = new zi5(zi5Var.d, zi5Var.a, zi5Var.b, zi5Var.e, zi5Var.g, j9, true, i, zi5Var.k, zi5Var.l, zi5Var.m, zi5Var.n, zi5Var.c, zi5Var.o, zi5Var.p, zi5Var.q, kq5Var3, zi5Var.s, zi5Var.v, zi5Var.t, zi5Var.w, zi5Var.x);
-                            }
-                            j = j7 + j3;
-                            long j92 = j;
-                            if (zi5Var.i) {
-                            }
-                            r1 = 0;
-                            zi5Var2 = new zi5(zi5Var.d, zi5Var.a, zi5Var.b, zi5Var.e, zi5Var.g, j92, true, i, zi5Var.k, zi5Var.l, zi5Var.m, zi5Var.n, zi5Var.c, zi5Var.o, zi5Var.p, zi5Var.q, kq5Var3, zi5Var.s, zi5Var.v, zi5Var.t, zi5Var.w, zi5Var.x);
-                        }
-                    }
-                    j2 = j4;
-                    long j922 = j;
-                    if (zi5Var.i) {
-                    }
-                    r1 = 0;
-                    zi5Var2 = new zi5(zi5Var.d, zi5Var.a, zi5Var.b, zi5Var.e, zi5Var.g, j922, true, i, zi5Var.k, zi5Var.l, zi5Var.m, zi5Var.n, zi5Var.c, zi5Var.o, zi5Var.p, zi5Var.q, kq5Var3, zi5Var.s, zi5Var.v, zi5Var.t, zi5Var.w, zi5Var.x);
-                } else if (!z4) {
-                    z2 = true;
-                    kq5Var = kq5Var2;
-                    j2 = j4;
-                    zi5Var2 = zi5Var3;
-                    r1 = 0;
-                } else if (zi5Var3.o) {
-                    kq5Var = kq5Var2;
-                    j2 = j4;
-                    zi5Var2 = zi5Var3;
-                    r1 = 0;
-                    z2 = true;
-                } else {
-                    z2 = true;
-                    kq5Var = kq5Var2;
-                    zi5Var2 = new zi5(zi5Var3.d, zi5Var3.a, zi5Var3.b, zi5Var3.e, zi5Var3.g, zi5Var3.h, zi5Var3.i, zi5Var3.j, zi5Var3.k, zi5Var3.l, zi5Var3.m, zi5Var3.n, zi5Var3.c, true, zi5Var3.p, zi5Var3.q, zi5Var3.r, zi5Var3.s, zi5Var3.v, zi5Var3.t, zi5Var3.w, zi5Var3.x);
-                    r1 = 0;
-                    j2 = j4;
-                }
-                this.e = zi5Var2;
-                Uri uri = this.a;
-                if (zi5Var2 == zi5Var3) {
-                    this.w = r1;
-                    this.h = elapsedRealtime;
-                    if (uri.equals(uc3Var.K)) {
-                        uc3Var.I = uri;
-                        uc3Var.K = r1;
-                    }
-                    if (uri.equals(uc3Var.I)) {
-                        if (uc3Var.J == null) {
-                            uc3Var.L = !zi5Var2.o;
-                            uc3Var.M = zi5Var2.h;
-                        }
-                        uc3Var.J = zi5Var2;
-                        uc3Var.r.v(zi5Var2);
-                    }
-                    Iterator it = copyOnWriteArrayList.iterator();
-                    while (it.hasNext()) {
-                        ((ij5) it.next()).a();
-                    }
-                } else if (!zi5Var2.o) {
-                    long size5 = j2 + kq5Var.size();
-                    zi5 zi5Var6 = this.e;
-                    if (size5 < zi5Var6.k) {
-                        dm2Var = new dm2();
-                        z3 = z2;
-                    } else {
-                        dm2Var = ((double) (elapsedRealtime - this.h)) > ((double) ifc.i0(zi5Var6.m)) * 3.5d ? new dm2() : r1;
-                        z3 = false;
-                    }
-                    if (dm2Var != null) {
-                        this.w = dm2Var;
-                        ee eeVar = new ee((Object) dm2Var, z2 ? 1 : 0, (byte) 8);
-                        Iterator it2 = copyOnWriteArrayList.iterator();
-                        while (it2.hasNext()) {
-                            ((ij5) it2.next()).b(uri, eeVar, z3);
-                        }
-                    }
-                }
-                zi5 zi5Var7 = this.e;
-                yi5Var = zi5Var7.v;
-                long j10 = zi5Var7.m;
-                if (!yi5Var.e) {
-                    if (zi5Var7 == zi5Var3) {
-                        long j11 = zi5Var7.n;
-                        if (j11 != -9223372036854775807L) {
-                            j6 = j11 / 2;
-                        } else {
-                            j10 /= 2;
-                        }
-                    }
-                    this.n = (ifc.i0(j6) + elapsedRealtime) - ic6Var.f;
-                    if (this.e.o) {
-                        return;
-                    }
-                    if (uri.equals(uc3Var.I) || this.x) {
-                        c(a());
-                        return;
-                    }
-                    return;
-                }
-                if (zi5Var7 == zi5Var3) {
-                    j10 /= 2;
-                }
-                j6 = j10;
-                this.n = (ifc.i0(j6) + elapsedRealtime) - ic6Var.f;
-                if (this.e.o) {
-                }
+        long j;
+        Uri uri2;
+        String str;
+        vt6 vt6Var;
+        String str2;
+        au6 au6Var;
+        ju6 ju6Var2 = ju6Var;
+        ju6Var2.b.getClass();
+        String scheme = ju6Var2.b.a.getScheme();
+        if (scheme != null && scheme.equals("ssai")) {
+            throw null;
+        }
+        boolean equals = Objects.equals(ju6Var2.b.b, "application/x-image-uri");
+        eu6 eu6Var = ju6Var2.b;
+        if (equals) {
+            long j2 = eu6Var.h;
+            String str3 = xec.a;
+            throw null;
+        }
+        int M = xec.M(eu6Var.a, eu6Var.b);
+        if (ju6Var2.b.h != -9223372036854775807L) {
+            mb3 mb3Var = (mb3) this.a.b;
+            synchronized (mb3Var) {
+                mb3Var.c = true;
             }
+            this.a.F();
         }
-        z = true;
-        kq5 kq5Var32 = zi5Var.r;
-        long j62 = 0;
-        if (!z) {
+        try {
+            jm2 jm2Var = this.a;
+            HashMap hashMap = (HashMap) jm2Var.d;
+            y07 y07Var = (y07) hashMap.get(Integer.valueOf(M));
+            if (y07Var == null) {
+                y07Var = (y07) jm2Var.s(M).get();
+                y07Var.c((rlf) jm2Var.f);
+                y07Var.a();
+                y07Var.b();
+                hashMap.put(Integer.valueOf(M), y07Var);
+            }
+            cu6 a = ju6Var2.c.a();
+            du6 du6Var = ju6Var2.c;
+            if (du6Var.a == -9223372036854775807L) {
+                a.a = -9223372036854775807L;
+            }
+            if (du6Var.d == -3.4028235E38f) {
+                a.d = -3.4028235E38f;
+            }
+            if (du6Var.e == -3.4028235E38f) {
+                a.e = -3.4028235E38f;
+            }
+            if (du6Var.b == -9223372036854775807L) {
+                a.b = -9223372036854775807L;
+            }
+            if (du6Var.c == -9223372036854775807L) {
+                a.c = -9223372036854775807L;
+            }
+            du6 du6Var2 = new du6(a);
+            if (du6Var2.equals(ju6Var2.c)) {
+                uri = null;
+                z = true;
+                i = 0;
+            } else {
+                au6 au6Var2 = new au6();
+                List list = Collections.EMPTY_LIST;
+                mp5 mp5Var = op5.b;
+                op5 op5Var = rb9.e;
+                fu6 fu6Var = fu6.d;
+                xt6 a2 = ju6Var2.e.a();
+                String str4 = ju6Var2.a;
+                ru6 ru6Var = ju6Var2.d;
+                ju6Var2.c.a();
+                fu6 fu6Var2 = ju6Var2.f;
+                eu6 eu6Var2 = ju6Var2.b;
+                if (eu6Var2 != null) {
+                    String str5 = eu6Var2.f;
+                    String str6 = eu6Var2.b;
+                    Uri uri3 = eu6Var2.a;
+                    list = eu6Var2.e;
+                    op5Var = eu6Var2.g;
+                    uri = null;
+                    bu6 bu6Var = eu6Var2.c;
+                    if (bu6Var != null) {
+                        i = 0;
+                        au6 au6Var3 = new au6();
+                        z = true;
+                        au6Var3.a = bu6Var.a;
+                        au6Var3.b = bu6Var.b;
+                        au6Var3.c = bu6Var.c;
+                        au6Var3.d = bu6Var.d;
+                        au6Var3.e = bu6Var.e;
+                        au6Var3.f = bu6Var.f;
+                        au6Var3.g = bu6Var.g;
+                        au6Var3.h = bu6Var.h;
+                        au6Var = au6Var3;
+                    } else {
+                        z = true;
+                        i = 0;
+                        au6Var = new au6();
+                    }
+                    vt6 vt6Var2 = eu6Var2.d;
+                    j = eu6Var2.h;
+                    au6Var2 = au6Var;
+                    vt6Var = vt6Var2;
+                    str = str6;
+                    uri2 = uri3;
+                    str2 = str5;
+                } else {
+                    uri = null;
+                    z = true;
+                    i = 0;
+                    j = -9223372036854775807L;
+                    uri2 = null;
+                    str = null;
+                    vt6Var = null;
+                    str2 = null;
+                }
+                List list2 = list;
+                op5 op5Var2 = op5Var;
+                cu6 a3 = du6Var2.a();
+                yye.p((au6Var2.b == null || au6Var2.a != null) ? z : i);
+                eu6 eu6Var3 = uri2 != null ? new eu6(uri2, str, au6Var2.a != null ? new bu6(au6Var2) : uri, vt6Var, list2, str2, op5Var2, j) : uri;
+                if (str4 == null) {
+                    str4 = "";
+                }
+                String str7 = str4;
+                zt6 zt6Var = new zt6(a2);
+                du6 du6Var3 = new du6(a3);
+                if (ru6Var == null) {
+                    ru6Var = ru6.M;
+                }
+                ju6Var2 = new ju6(str7, zt6Var, eu6Var3, du6Var3, ru6Var, fu6Var2);
+            }
+            rg0 d = y07Var.d(ju6Var2);
+            op5 op5Var3 = ju6Var2.b.g;
+            if (!op5Var3.isEmpty()) {
+                rg0[] rg0VarArr = new rg0[op5Var3.size() + 1];
+                rg0VarArr[i] = d;
+                for (int i2 = i; i2 < op5Var3.size(); i2++) {
+                    hp4 hp4Var = new hp4();
+                    hp4Var.s = lh7.n(((iu6) op5Var3.get(i2)).b);
+                    hp4Var.d = ((iu6) op5Var3.get(i2)).c;
+                    hp4Var.e = ((iu6) op5Var3.get(i2)).d;
+                    hp4Var.f = ((iu6) op5Var3.get(i2)).e;
+                    hp4Var.b = ((iu6) op5Var3.get(i2)).f;
+                    hp4Var.a = ((iu6) op5Var3.get(i2)).g;
+                    ip4 ip4Var = new ip4(hp4Var);
+                    w72 w72Var = new w72((Object) this, (Object) ip4Var, (byte) 22);
+                    th2 th2Var = this.b;
+                    t08 t08Var = new t08(w72Var, (byte) 22);
+                    vy6 vy6Var = new vy6();
+                    w9f w9fVar = new w9f((byte) 17);
+                    if (this.c.j(ip4Var)) {
+                        hp4 a4 = ip4Var.a();
+                        a4.s = lh7.n("application/x-media3-cues");
+                        a4.k = ip4Var.t;
+                        a4.T = this.c.y(ip4Var);
+                        ip4Var = new ip4(a4);
+                    }
+                    ip4 ip4Var2 = ip4Var;
+                    int i3 = i2 + 1;
+                    String uri4 = ((iu6) op5Var3.get(i2)).a.toString();
+                    xt6 xt6Var = new xt6();
+                    au6 au6Var4 = new au6();
+                    List list3 = Collections.EMPTY_LIST;
+                    mp5 mp5Var2 = op5.b;
+                    rb9 rb9Var = rb9.e;
+                    cu6 cu6Var = new cu6();
+                    fu6 fu6Var3 = fu6.d;
+                    Uri parse = uri4 == null ? uri : Uri.parse(uri4);
+                    yye.p((au6Var4.b == null || au6Var4.a != null) ? z : i);
+                    ju6 ju6Var3 = new ju6("", new zt6(xt6Var), parse != null ? new eu6(parse, null, au6Var4.a != null ? new bu6(au6Var4) : uri, null, list3, null, rb9Var, -9223372036854775807L) : uri, new du6(cu6Var), ru6.M, fu6Var3);
+                    ju6Var3.b.getClass();
+                    rg0VarArr[i3] = new ky8(ju6Var3, th2Var, t08Var, vy6Var.G(ju6Var3), w9fVar, TLObject.FLAG_20, ip4Var2);
+                }
+                d = new m47(rg0VarArr);
+            }
+            zt6 zt6Var2 = ju6Var2.e;
+            if (zt6Var2.b != 0 || zt6Var2.d != Long.MIN_VALUE || zt6Var2.f) {
+                qx qxVar = new qx(d);
+                zt6 zt6Var3 = ju6Var2.e;
+                yye.p(!qxVar.b);
+                qxVar.d = zt6Var3.a();
+                yye.p(!qxVar.b);
+                qxVar.b = z;
+                d = new wj2(qxVar);
+            }
+            ju6Var2.b.getClass();
+            if (ju6Var2.b.d == null) {
+                return d;
+            }
+            bid.f("DMediaSourceFactory", "Playing media without ads. Configure ad support by calling setAdsLoaderProvider and setAdViewProvider.");
+            return d;
+        } catch (ClassNotFoundException e) {
+            eu9.l(e);
+            return null;
         }
-        this.e = zi5Var2;
-        Uri uri2 = this.a;
-        if (zi5Var2 == zi5Var3) {
-        }
-        zi5 zi5Var72 = this.e;
-        yi5Var = zi5Var72.v;
-        long j102 = zi5Var72.m;
-        if (!yi5Var.e) {
-        }
-        j62 = j102;
-        this.n = (ifc.i0(j62) + elapsedRealtime) - ic6Var.f;
-        if (this.e.o) {
-        }
-    }
-
-    @Override // kc6
-    public final void f0(nc6 nc6Var, long j, long j2) {
-        s08 s08Var = (s08) nc6Var;
-        ej5 ej5Var = (ej5) s08Var.f;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        v4b v4bVar = s08Var.d;
-        hc6Var.d = v4bVar.c;
-        hc6Var.e = v4bVar.d;
-        hc6Var.f = j2;
-        hc6Var.g = v4bVar.b;
-        ic6 ic6Var = new ic6(hc6Var);
-        if (ej5Var instanceof zi5) {
-            d((zi5) ej5Var, ic6Var);
-            this.y.f.p(ic6Var, 4);
-        } else {
-            q08 b = q08.b("Loaded playlist has unexpected type.", null);
-            this.w = b;
-            this.y.f.s(ic6Var, 4, b, true);
-        }
-        this.y.c.getClass();
-    }
-
-    @Override // kc6
-    public final void w(nc6 nc6Var, long j, long j2, boolean z) {
-        s08 s08Var = (s08) nc6Var;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        v4b v4bVar = s08Var.d;
-        hc6Var.d = v4bVar.c;
-        hc6Var.e = v4bVar.d;
-        hc6Var.f = j2;
-        hc6Var.g = v4bVar.b;
-        ic6 ic6Var = new ic6(hc6Var);
-        uc3 uc3Var = this.y;
-        uc3Var.c.getClass();
-        uc3Var.f.o(ic6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 }

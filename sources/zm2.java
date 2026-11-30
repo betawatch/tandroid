@@ -1,195 +1,94 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* loaded from: classes.dex */
-public abstract class zm2 extends fn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, ws4 ws4Var) {
-        iterable.getClass();
-        sb.append(charSequence2);
-        int i = 0;
-        for (Object obj : iterable) {
-            i++;
-            if (i > 1) {
-                sb.append(charSequence);
-            }
-            fgb.a(sb, obj, ws4Var);
-        }
-        sb.append(charSequence3);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class zm2 extends FrameLayout {
+    public final TextView a;
+    public final wm2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
+    public boolean e;
+    public final /* synthetic */ bn2 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zm2(bn2 bn2Var, Context context) {
+        super(context);
+        this.f = bn2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        addView(textView, que.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        wm2 wm2Var = new wm2(bn2Var, context);
+        this.b = wm2Var;
+        addView(wm2Var, que.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(pqb.b0(gl.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(sc6.M0(2131751311, null), 6);
+        byte b = 2;
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(gl.o());
+        editTextBoldCursor.addTextChangedListener(new qy(this));
+        editTextBoldCursor.setOnFocusChangeListener(new ts0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new lh(b));
+        addView(editTextBoldCursor, que.e(72, 36, 85));
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, ws4 ws4Var, int i) {
-        if ((i & 1) != 0) {
-            str = ", ";
-        }
-        String str4 = str;
-        String str5 = (i & 2) != 0 ? "" : str2;
-        String str6 = (i & 4) != 0 ? "" : str3;
-        if ((i & 32) != 0) {
-            ws4Var = null;
-        }
-        iterable.getClass();
-        StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", ws4Var);
-        return sb.toString();
-    }
-
-    public static List g(Iterable iterable, int i) {
-        Object next;
-        iterable.getClass();
-        if (i < 0) {
-            vpa.c(te4.n(i, "Requested element count ", " is less than zero."));
-            return null;
-        }
-        c44 c44Var = c44.a;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
         if (i == 0) {
-            return c44Var;
+            textView.setText(sc6.M0(2131747383, null).toUpperCase());
+        } else if (i == 1) {
+            textView.setText(sc6.M0(2131747385, null).toUpperCase());
+        } else if (i == 2) {
+            textView.setText(sc6.M0(2131747386, null).toUpperCase());
         }
-        if (iterable instanceof Collection) {
-            if (i >= ((Collection) iterable).size()) {
-                return k(iterable);
-            }
-            if (i == 1) {
-                if (iterable instanceof List) {
-                    List list = (List) iterable;
-                    if (list.isEmpty()) {
-                        throw new NoSuchElementException("List is empty.");
-                    }
-                    next = list.get(0);
-                } else {
-                    Iterator it = iterable.iterator();
-                    if (!it.hasNext()) {
-                        throw new NoSuchElementException("Collection is empty.");
-                    }
-                    next = it.next();
-                }
-                return an2.a(next);
-            }
-        }
-        ArrayList arrayList = new ArrayList(i);
-        Iterator it2 = iterable.iterator();
-        int i2 = 0;
-        while (it2.hasNext()) {
-            arrayList.add(it2.next());
-            i2++;
-            if (i2 == i) {
-                break;
-            }
-        }
-        int size = arrayList.size();
-        return size != 0 ? size != 1 ? arrayList : an2.a(arrayList.get(0)) : c44Var;
+        b();
     }
 
-    public static byte[] h(ArrayList arrayList) {
-        byte[] bArr = new byte[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            bArr[i] = ((Number) obj).byteValue();
-            i++;
+    public final void b() {
+        this.e = true;
+        wm2 wm2Var = this.b;
+        wm2Var.d = en2.o(wm2Var.e.p1, ep7.d4);
+        wm2Var.a();
+        wm2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        bn2 bn2Var = this.f;
+        if (b == 0) {
+            editTextBoldCursor.setText(String.valueOf(Color.red(bn2Var.p1)));
+        } else if (b == 1) {
+            editTextBoldCursor.setText(String.valueOf(Color.green(bn2Var.p1)));
+        } else if (b == 2) {
+            editTextBoldCursor.setText(String.valueOf(Color.blue(bn2Var.p1)));
         }
-        return bArr;
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
     }
 
-    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
-        iterable.getClass();
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            abstractCollection.add(it.next());
-        }
-    }
-
-    public static int[] j(ArrayList arrayList) {
-        int[] iArr = new int[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            iArr[i] = ((Number) obj).intValue();
-            i++;
-        }
-        return iArr;
-    }
-
-    public static List k(Iterable iterable) {
-        ArrayList arrayList;
-        iterable.getClass();
-        boolean z = iterable instanceof Collection;
-        c44 c44Var = c44.a;
-        if (!z) {
-            if (z) {
-                arrayList = new ArrayList((Collection) iterable);
-            } else {
-                arrayList = new ArrayList();
-                i(iterable, arrayList);
-            }
-            int size = arrayList.size();
-            return size != 0 ? size != 1 ? arrayList : an2.a(arrayList.get(0)) : c44Var;
-        }
-        Collection collection = (Collection) iterable;
-        int size2 = collection.size();
-        if (size2 == 0) {
-            return c44Var;
-        }
-        if (size2 != 1) {
-            return new ArrayList(collection);
-        }
-        return an2.a(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-    }
-
-    public static long[] l(Collection collection) {
-        collection.getClass();
-        long[] jArr = new long[collection.size()];
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            jArr[i] = ((Number) it.next()).longValue();
-            i++;
-        }
-        return jArr;
-    }
-
-    public static Set m(Iterable iterable) {
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(um6.b(collection.size()));
-                    i(iterable, linkedHashSet);
-                    return linkedHashSet;
-                }
-                Set singleton = Collections.singleton(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
-                singleton.getClass();
-                return singleton;
-            }
-        } else {
-            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-            i(iterable, linkedHashSet2);
-            int size2 = linkedHashSet2.size();
-            if (size2 != 0) {
-                if (size2 != 1) {
-                    return linkedHashSet2;
-                }
-                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
-                singleton2.getClass();
-                return singleton2;
-            }
-        }
-        return f44.a;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), TLObject.FLAG_30));
     }
 }

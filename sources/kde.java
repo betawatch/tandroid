@@ -1,14 +1,6 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class kde {
-    public static final Object a;
-
-    static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
-    }
+public final class kde extends s6d implements dpe {
 }

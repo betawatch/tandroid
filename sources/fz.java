@@ -1,76 +1,48 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fz implements Iterable, Cloneable {
-    public static final String[] d = new String[0];
-    public int a = 0;
-    public String[] b;
-    public String[] c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class fz extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final /* synthetic */ lz c;
 
-    public fz() {
-        String[] strArr = d;
-        this.b = strArr;
-        this.c = strArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fz(lz lzVar, Context context) {
+        super(context);
+        this.c = lzVar;
+        this.a = new RectF();
+        this.b = new RectF();
     }
 
-    public final Object clone() {
-        try {
-            fz fzVar = (fz) super.clone();
-            fzVar.a = this.a;
-            String[] strArr = this.b;
-            int i = this.a;
-            String[] strArr2 = new String[i];
-            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
-            this.b = strArr2;
-            String[] strArr3 = this.c;
-            int i2 = this.a;
-            String[] strArr4 = new String[i2];
-            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-            this.c = strArr4;
-            return fzVar;
-        } catch (CloneNotSupportedException e) {
-            okb.i(e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || fz.class != obj.getClass()) {
-            return false;
-        }
-        fz fzVar = (fz) obj;
-        if (this.a == fzVar.a && Arrays.equals(this.b, fzVar.b)) {
-            return Arrays.equals(this.c, fzVar.c);
-        }
-        return false;
-    }
-
-    public final int h(String str) {
-        if (str == null) {
-            no5.i("Object must not be null");
-            return 0;
-        }
-        for (int i = 0; i < this.a; i++) {
-            if (str.equals(this.b[i])) {
-                return i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        lz lzVar = this.c;
+        gz gzVar = lzVar.V1;
+        FrameLayout frameLayout = gzVar.b;
+        RectF rectF = this.a;
+        if (plc.c(frameLayout, this, rectF)) {
+            TextView textView = lzVar.W1;
+            RectF rectF2 = this.b;
+            if (plc.c(textView, this, rectF2)) {
+                float M = rectF2.right - gl.M(32.0f);
+                float centerY = rectF2.centerY() - gl.M(16.0f);
+                if (rectF.isEmpty()) {
+                    return;
+                }
+                canvas.save();
+                canvas.translate(M, centerY);
+                canvas.scale(gl.M(32.0f) / rectF.width(), gl.M(32.0f) / rectF.height());
+                gzVar.b.draw(canvas);
+                canvas.restore();
             }
         }
-        return -1;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new w2(this);
     }
 }

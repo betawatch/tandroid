@@ -1,185 +1,178 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class g57 extends is2 {
-    public static final dv6 s;
-    public final sh0[] k;
-    public final ArrayList l;
-    public final cvb[] m;
-    public final ArrayList n;
-    public final vi7 o;
-    public int p;
-    public long[][] q;
-    public dm2 r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class g57 implements kqb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final /* synthetic */ ry7 f;
 
-    static {
-        qu6 qu6Var = new qu6();
-        qu6Var.a = "MergingMediaSource";
-        s = qu6Var.a();
+    public g57(ry7 ry7Var) {
+        this.f = ry7Var;
+        TextPaint textPaint = new TextPaint();
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.b = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.c = textPaint3;
+        new Paint(3);
+        this.d = new Paint(3);
+        Paint paint = new Paint(3);
+        this.e = paint;
+        textPaint.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
+        textPaint2.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
+        textPaint3.setTextSize(gl.M(15.0f));
+        textPaint3.setTypeface(gl.o());
+        paint.setColor(352321536);
     }
 
-    public g57(sh0... sh0VarArr) {
-        vi7 vi7Var = new vi7((byte) 17);
-        this.k = sh0VarArr;
-        this.o = vi7Var;
-        this.n = new ArrayList(Arrays.asList(sh0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(sh0VarArr.length);
-        for (int i = 0; i < sh0VarArr.length; i++) {
-            this.l.add(new ArrayList());
-        }
-        this.m = new cvb[sh0VarArr.length];
-        this.q = new long[0][];
-        qzd.b(8, "expectedKeys");
-        qzd.b(2, "expectedValuesPerKey");
-        rq2 c = rq2.c(8);
-        jl7 jl7Var = new jl7();
-        qzd.b(2, "expectedValuesPerKey");
-        new kl7(c).h = jl7Var;
+    @Override // kqb
+    public final boolean a() {
+        return this.f.D0;
     }
 
-    @Override // sh0
-    public final boolean a(dv6 dv6Var) {
-        sh0[] sh0VarArr = this.k;
-        return sh0VarArr.length > 0 && sh0VarArr[0].a(dv6Var);
+    @Override // kqb
+    public final void b(float f, float f2, int i, int i2) {
+        pqb.q(f, f2, i, i2);
     }
 
-    @Override // sh0
-    public final vv6 c(s17 s17Var, oz6 oz6Var, long j) {
-        sh0[] sh0VarArr = this.k;
-        int length = sh0VarArr.length;
-        vv6[] vv6VarArr = new vv6[length];
-        cvb[] cvbVarArr = this.m;
-        int b = cvbVarArr[0].b(s17Var.a);
-        for (int i = 0; i < length; i++) {
-            s17 a = s17Var.a(cvbVarArr[i].l(b));
-            vv6VarArr[i] = sh0VarArr[i].c(a, oz6Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new f57(a, vv6VarArr[i]));
-        }
-        return new e57(this.o, this.q[b], vv6VarArr);
+    @Override // kqb
+    public final ColorFilter c() {
+        return pqb.v3;
     }
 
-    @Override // sh0
-    public final dv6 i() {
-        sh0[] sh0VarArr = this.k;
-        return sh0VarArr.length > 0 ? sh0VarArr[0].i() : s;
-    }
-
-    @Override // is2, sh0
-    public final void k() {
-        dm2 dm2Var = this.r;
-        if (dm2Var != null) {
-            throw dm2Var;
-        }
-        super.k();
-    }
-
-    @Override // sh0
-    public final void m(w5c w5cVar) {
-        this.j = ifc.q(null);
-        int i = 0;
-        while (true) {
-            sh0[] sh0VarArr = this.k;
-            if (i >= sh0VarArr.length) {
-                return;
-            }
-            y(Integer.valueOf(i), sh0VarArr[i]);
-            i++;
+    @Override // kqb
+    public final Paint d(String str) {
+        str.getClass();
+        switch (str) {
+            case "paintChatActionText2":
+                return this.b;
+            case "paintChatBotButton":
+                return this.c;
+            case "paintChatActionBackgroundDarken":
+                return this.e;
+            case "paintChatActionBackgroundSelected":
+                return this.d;
+            case "paintChatActionText":
+                return this.a;
+            default:
+                return pqb.T0(str);
         }
     }
 
-    @Override // sh0
-    public final void o(vv6 vv6Var) {
-        e57 e57Var = (e57) vv6Var;
-        int i = 0;
-        while (true) {
-            sh0[] sh0VarArr = this.k;
-            if (i >= sh0VarArr.length) {
-                return;
+    @Override // kqb
+    public final boolean e() {
+        return kha.D0;
+    }
+
+    @Override // kqb
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // kqb
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // kqb
+    public final Drawable getDrawable(String str) {
+        ry7 ry7Var = this.f;
+        g57 g57Var = ry7Var.F0;
+        if (str.equals("drawableMsgIn")) {
+            y47 y47Var = ry7Var.G0;
+            if (y47Var != null) {
+                return y47Var;
             }
-            List list = (List) this.l.get(i);
-            boolean[] zArr = e57Var.b;
-            vv6[] vv6VarArr = e57Var.a;
-            vv6 vv6Var2 = zArr[i] ? ((tub) vv6VarArr[i]).a : vv6VarArr[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= list.size()) {
-                    break;
-                }
-                if (((f57) list.get(i2)).b.equals(vv6Var2)) {
-                    list.remove(i2);
-                    break;
-                }
-                i2++;
-            }
-            sh0VarArr[i].o(e57Var.b[i] ? ((tub) vv6VarArr[i]).a : vv6VarArr[i]);
-            i++;
+            y47 y47Var2 = new y47(0, false, false, g57Var);
+            ry7Var.G0 = y47Var2;
+            return y47Var2;
         }
-    }
-
-    @Override // is2, sh0
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override // sh0
-    public final void t(dv6 dv6Var) {
-        this.k[0].t(dv6Var);
-    }
-
-    @Override // is2
-    public final s17 u(Integer num, s17 s17Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((f57) list.get(i)).a.equals(s17Var)) {
-                return ((f57) ((List) arrayList.get(0)).get(i)).a;
+        if (str.equals("drawableMsgInSelected")) {
+            y47 y47Var3 = ry7Var.H0;
+            if (y47Var3 != null) {
+                return y47Var3;
             }
+            y47 y47Var4 = new y47(0, false, true, g57Var);
+            ry7Var.H0 = y47Var4;
+            return y47Var4;
         }
-        return null;
+        if (str.equals("drawableMsgOut")) {
+            y47 y47Var5 = ry7Var.I0;
+            if (y47Var5 != null) {
+                return y47Var5;
+            }
+            y47 y47Var6 = new y47(0, true, false, g57Var);
+            ry7Var.I0 = y47Var6;
+            return y47Var6;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            y47 y47Var7 = ry7Var.J0;
+            if (y47Var7 != null) {
+                return y47Var7;
+            }
+            y47 y47Var8 = new y47(0, true, true, g57Var);
+            ry7Var.J0 = y47Var8;
+            return y47Var8;
+        }
+        if (str.equals("drawableMsgInMedia")) {
+            y47 y47Var9 = ry7Var.K0;
+            if (y47Var9 == null) {
+                y47Var9 = new y47(1, false, false, g57Var);
+                ry7Var.K0 = y47Var9;
+            }
+            y47Var9.invalidateSelf();
+            return ry7Var.K0;
+        }
+        if (str.equals("drawableMsgInMediaSelected")) {
+            y47 y47Var10 = ry7Var.L0;
+            if (y47Var10 != null) {
+                return y47Var10;
+            }
+            y47 y47Var11 = new y47(1, false, true, g57Var);
+            ry7Var.L0 = y47Var11;
+            return y47Var11;
+        }
+        if (str.equals("drawableMsgOutMedia")) {
+            y47 y47Var12 = ry7Var.M0;
+            if (y47Var12 != null) {
+                return y47Var12;
+            }
+            y47 y47Var13 = new y47(1, true, false, g57Var);
+            ry7Var.M0 = y47Var13;
+            return y47Var13;
+        }
+        if (!str.equals("drawableMsgOutMediaSelected")) {
+            return pqb.P0(str);
+        }
+        y47 y47Var14 = ry7Var.N0;
+        if (y47Var14 != null) {
+            return y47Var14;
+        }
+        y47 y47Var15 = new y47(1, true, true, g57Var);
+        ry7Var.N0 = y47Var15;
+        return y47Var15;
     }
 
-    @Override // is2
-    public final void x(Integer num, sh0 sh0Var, cvb cvbVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = cvbVar.h();
-                this.p = i;
-            } else {
-                int h = cvbVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new dm2();
-                    return;
-                }
-                i = i2;
-            }
-            int length = this.q.length;
-            cvb[] cvbVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance((Class<?>) Long.TYPE, i, cvbVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(sh0Var);
-            cvbVarArr[num.intValue()] = cvbVar;
-            if (arrayList.isEmpty()) {
-                n(cvbVarArr[0]);
-            }
-        }
+    @Override // kqb
+    public final int h(int i) {
+        return this.f.E0.get(i, pqb.w0(null, i, false));
+    }
+
+    @Override // kqb
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // kqb
+    public final void i(int i, int i2) {
     }
 }

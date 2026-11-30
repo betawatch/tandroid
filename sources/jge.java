@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jge implements et7 {
-    public static final jge a = new jge();
-
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class jge {
+    public static final void a(vx2 vx2Var, Throwable th) {
+        Throwable runtimeException;
+        Iterator it = zx2.a.iterator();
+        while (it.hasNext()) {
+            try {
+                ((dk) it.next()).c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    hne.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw null;
+        try {
+            hne.a(th, new jf3(vx2Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

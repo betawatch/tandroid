@@ -1,512 +1,446 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import android.util.Pair;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class d9c extends t99 {
-    public final Context c;
-    public boolean r;
-    public boolean s;
-    public int x;
-    public final /* synthetic */ e9c y;
-    public final SparseArray d = new SparseArray();
-    public final ArrayList e = new ArrayList();
-    public final SparseArray f = new SparseArray();
-    public final HashMap h = new HashMap();
-    public final ArrayList n = new ArrayList();
-    public int w = 5;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class d9c {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final h9c f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final d9c j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public d9c(e9c e9cVar, Context context) {
-        this.y = e9cVar;
-        this.c = context;
+    public d9c(String str, String str2, long j, long j2, h9c h9cVar, String[] strArr, String str3, String str4, d9c d9cVar) {
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = h9cVar;
+        this.g = strArr;
+        this.c = str2 != null;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = d9cVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return xa9Var.f == 5;
+    public static d9c a(String str) {
+        return new d9c(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0106, code lost:
-    
-        if (r8.get(r0).equals(-1) != false) goto L56;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void E(int i, View view, boolean z) {
-        TLRPC.StickerSetCovered stickerSetCovered;
-        boolean z2;
-        boolean z3;
-        e9c e9cVar = this.y;
-        LongSparseArray longSparseArray = e9cVar.e;
-        LongSparseArray longSparseArray2 = e9cVar.d;
-        TLRPC.StickerSetCovered[] stickerSetCoveredArr = e9cVar.c;
-        int i2 = e9cVar.a;
-        iu6 d0 = iu6.d0(i2);
-        int i3 = this.x;
-        SparseArray sparseArray = this.d;
-        boolean z4 = true;
-        ArrayList arrayList = this.e;
-        if (i < i3) {
-            stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue());
-            ArrayList arrayList2 = d0.v0[0];
-            boolean z5 = arrayList2 != null && arrayList2.contains(Long.valueOf(stickerSetCovered.set.id));
-            if (z5) {
-                d0.g1(stickerSetCovered.set.id);
-            }
-            z2 = z5;
-        } else {
-            stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue());
-            z2 = false;
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            u43 u43Var = new u43();
+            u43Var.a = new SpannableStringBuilder();
+            u43Var.b = null;
+            treeMap.put(str, u43Var);
         }
-        TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
-        d0.r1(stickerSetCovered2);
-        int i4 = 0;
-        while (true) {
-            if (i4 >= stickerSetCoveredArr.length) {
-                z3 = false;
-                break;
-            }
-            if (stickerSetCoveredArr[i4] != null) {
-                TLRPC.TL_messages_stickerSet p0 = iu6.d0(i2).p0(stickerSetCoveredArr[i4].set.id);
-                if (p0 != null && !p0.set.archived) {
-                    stickerSetCoveredArr[i4] = null;
-                } else if (stickerSetCoveredArr[i4].set.id == stickerSetCovered2.set.id) {
-                    z3 = true;
-                    break;
-                }
-            }
-            i4++;
-        }
-        boolean D0 = d0.D0(stickerSetCovered2.set.id, true);
-        boolean z6 = longSparseArray2.indexOfKey(stickerSetCovered2.set.id) >= 0;
-        boolean z7 = longSparseArray.indexOfKey(stickerSetCovered2.set.id) >= 0;
-        if (z6 && D0) {
-            longSparseArray2.remove(stickerSetCovered2.set.id);
-            z6 = false;
-        } else if (z7 && !D0) {
-            longSparseArray.remove(stickerSetCovered2.set.id);
-        }
-        ka4 ka4Var = (ka4) view;
-        ka4Var.c(stickerSetCovered2, z2, z, 0, 0, z3);
-        ka4Var.b(!z3 && z6, z);
-        if (i > 0) {
-            int i5 = i - 1;
-            if (sparseArray.get(i5) != null) {
-            }
-            ka4Var.setNeedDivider(z4);
-        }
-        z4 = false;
-        ka4Var.setNeedDivider(z4);
+        CharSequence charSequence = ((u43) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
-    
-        r3 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x003d, code lost:
-    
-        if (r3 >= r1.length) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0041, code lost:
-    
-        if (r1[r3] != null) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0047, code lost:
-    
-        r3 = r3 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0043, code lost:
-    
-        r1[r3] = r9;
-        r1 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
-    
-        if (r1 != false) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004d, code lost:
-    
-        if (r10 == null) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0051, code lost:
-    
-        if ((r10 instanceof ga4) == false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0053, code lost:
-    
-        ((ga4) r10).f.a(true, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x005e, code lost:
-    
-        if ((r10 instanceof ka4) == false) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0060, code lost:
-    
-        ((ka4) r10).b(true, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0066, code lost:
-    
-        r0.d.put(r9.set.id, r9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x006f, code lost:
-    
-        if (r10 == null) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0071, code lost:
-    
-        r0.b.g(r9, r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0076, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0077, code lost:
-    
-        r10 = r8.f;
-        r0 = r10.size();
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x007e, code lost:
-    
-        if (r1 >= r0) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0080, code lost:
-    
-        r3 = (org.telegram.tgnet.TLRPC.StickerSetCovered) r10.get(r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0086, code lost:
-    
-        if (r3 == null) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0092, code lost:
-    
-        if (r3.set.id != r9.set.id) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0094, code lost:
-    
-        h(r1, 0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x009b, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x009c, code lost:
-    
-        r1 = r1 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x004a, code lost:
-    
-        r1 = false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void F(TLRPC.StickerSetCovered stickerSetCovered, FrameLayout frameLayout) {
-        e9c e9cVar = this.y;
-        TLRPC.StickerSetCovered[] stickerSetCoveredArr = e9cVar.c;
-        int i = 0;
-        while (true) {
-            if (i >= stickerSetCoveredArr.length) {
-                break;
-            }
-            if (stickerSetCoveredArr[i] != null) {
-                TLRPC.TL_messages_stickerSet p0 = iu6.d0(e9cVar.a).p0(stickerSetCoveredArr[i].set.id);
-                if (p0 != null && !p0.set.archived) {
-                    stickerSetCoveredArr[i] = null;
-                    break;
-                } else if (stickerSetCoveredArr[i].set.id == stickerSetCovered.set.id) {
-                    return;
-                }
-            }
-            i++;
+    public final d9c b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (d9c) arrayList.get(i);
         }
+        throw new IndexOutOfBoundsException();
     }
 
-    public final void G() {
-        int i;
-        int i2;
-        e9c e9cVar = this.y;
-        int measuredWidth = e9cVar.getMeasuredWidth();
-        int i3 = 0;
-        if (measuredWidth != 0) {
-            int max = Math.max(5, measuredWidth / hm.L(72.0f));
-            this.w = max;
-            u8c u8cVar = e9cVar.r;
-            if (u8cVar.J != max) {
-                u8cVar.x1(max);
-                e9cVar.K = false;
-            }
-        }
-        if (e9cVar.K) {
-            return;
-        }
-        SparseArray sparseArray = this.d;
-        sparseArray.clear();
-        SparseArray sparseArray2 = this.f;
-        sparseArray2.clear();
-        HashMap hashMap = this.h;
-        hashMap.clear();
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        this.x = 0;
-        iu6 d0 = iu6.d0(e9cVar.a);
-        ArrayList arrayList2 = new ArrayList(d0.t0[0]);
-        int size = arrayList2.size();
-        arrayList2.addAll(this.n);
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            int i6 = 1;
-            if (i4 >= arrayList2.size()) {
-                break;
-            }
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i4);
-            if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
-                if (i4 == size) {
-                    int i7 = this.x;
-                    this.x = i7 + 1;
-                    sparseArray.put(i7, -1);
-                }
-                arrayList.add(stickerSetCovered);
-                sparseArray2.put(this.x, stickerSetCovered);
-                hashMap.put(stickerSetCovered, Integer.valueOf(this.x));
-                int i8 = this.x;
-                this.x = i8 + 1;
-                int i9 = i5 + 1;
-                sparseArray.put(i8, Integer.valueOf(i5));
-                if (stickerSetCovered.covers.isEmpty()) {
-                    sparseArray.put(this.x, stickerSetCovered.cover);
-                } else {
-                    i6 = (int) Math.ceil(stickerSetCovered.covers.size() / this.w);
-                    for (int i10 = i3; i10 < stickerSetCovered.covers.size(); i10++) {
-                        sparseArray.put(this.x + i10, stickerSetCovered.covers.get(i10));
-                    }
-                }
-                int i11 = 0;
-                while (true) {
-                    i = this.w * i6;
-                    i2 = this.x;
-                    if (i11 >= i) {
-                        break;
-                    }
-                    sparseArray2.put(i2 + i11, stickerSetCovered);
-                    i11++;
-                }
-                this.x = i + i2;
-                i5 = i9;
-            }
-            i4++;
-            i3 = 0;
-        }
-        if (this.x != 0) {
-            e9cVar.K = true;
-            e9cVar.L = d0.Z();
-        }
-        f();
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.x + 1;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        if (i == this.x) {
-            return 3;
-        }
-        Object obj = this.d.get(i);
-        if (obj == null) {
-            return 1;
-        }
-        if (obj instanceof TLRPC.Document) {
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
             return 0;
         }
-        return obj.equals(-1) ? 4 : 2;
+        return arrayList.size();
     }
 
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        int i2 = xa9Var.f;
-        View view = xa9Var.a;
-        if (i2 == 0) {
-            ((t5b) view).d((TLRPC.Document) this.d.get(i), null, this.f.get(i), null, false, false);
-        } else {
-            if (i2 == 1) {
-                ((y34) view).setHeight(hm.L(82.0f));
-                return;
+    public final void d(TreeSet treeSet, boolean z) {
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
             }
-            if (i2 != 2) {
-                if (i2 == 4) {
-                    ((h75) view).setText(nd6.M0(2131747459, null));
-                    return;
-                } else if (i2 != 5) {
-                    return;
-                }
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
             }
-            E(i, view, false);
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                ((d9c) this.m.get(i)).d(treeSet, z || equals);
+            }
         }
     }
 
-    @Override // aa9
-    public final void w(xa9 xa9Var, int i, List list) {
-        if (!list.contains(0)) {
-            t(xa9Var, i);
+    public final boolean f(long j) {
+        long j2 = this.d;
+        long j3 = this.e;
+        if (j2 == -9223372036854775807L && j3 == -9223372036854775807L) {
+            return true;
+        }
+        if (j2 <= j && j3 == -9223372036854775807L) {
+            return true;
+        }
+        if (j2 != -9223372036854775807L || j >= j3) {
+            return j2 <= j && j < j3;
+        }
+        return true;
+    }
+
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
+        }
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
             return;
         }
-        int i2 = xa9Var.f;
-        if (i2 == 2 || i2 == 5) {
-            E(i, xa9Var.a, true);
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v5, types: [android.view.View] */
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        e9c e9cVar = this.y;
-        wqb wqbVar = e9cVar.Q;
-        final byte b = 0;
-        boolean z = false;
-        byte b2 = 3;
-        Context context = this.c;
-        if (i != 0) {
-            final byte b3 = 1;
-            if (i == 1) {
-                frameLayout = new y34(context);
-            } else if (i == 2) {
-                ka4 ka4Var = new ka4(17, e9cVar.Q, this.c, true, true);
-                ka4Var.setAddOnClickListener(new View.OnClickListener(this) { // from class: b9c
-                    public final /* synthetic */ d9c b;
-
-                    {
-                        this.b = this;
+    /* JADX WARN: Removed duplicated region for block: B:102:0x02c3 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x028a  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0204  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0212  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x02a4  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(long j, Map map, HashMap hashMap, String str, TreeMap treeMap) {
+        Iterator it;
+        int i;
+        d9c d9cVar;
+        int i2;
+        h9c a;
+        int i3;
+        float f;
+        int i4;
+        byte b;
+        int i5;
+        Map map2 = map;
+        if (f(j)) {
+            String str2 = this.h;
+            String str3 = "".equals(str2) ? str : str2;
+            Iterator it2 = this.l.entrySet().iterator();
+            while (it2.hasNext()) {
+                Map.Entry entry = (Map.Entry) it2.next();
+                String str4 = (String) entry.getKey();
+                HashMap hashMap2 = this.k;
+                int intValue = hashMap2.containsKey(str4) ? ((Integer) hashMap2.get(str4)).intValue() : 0;
+                int intValue2 = ((Integer) entry.getValue()).intValue();
+                if (intValue != intValue2) {
+                    u43 u43Var = (u43) treeMap.get(str4);
+                    u43Var.getClass();
+                    g9c g9cVar = (g9c) hashMap.get(str3);
+                    g9cVar.getClass();
+                    int i6 = g9cVar.j;
+                    h9c a2 = j4f.a(this.f, this.g, map2);
+                    SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) u43Var.a;
+                    if (spannableStringBuilder == null) {
+                        spannableStringBuilder = new SpannableStringBuilder();
+                        u43Var.a = spannableStringBuilder;
+                        u43Var.b = null;
                     }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b4 = b;
-                        d9c d9cVar = this.b;
-                        switch (b4) {
-                            case 0:
-                                ka4 ka4Var2 = (ka4) view.getParent();
-                                TLRPC.StickerSetCovered stickerSet = ka4Var2.getStickerSet();
-                                e9c e9cVar2 = d9cVar.y;
-                                LongSparseArray longSparseArray = e9cVar2.d;
-                                LongSparseArray longSparseArray2 = e9cVar2.e;
-                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
-                                    if (!ka4Var2.r) {
-                                        d9cVar.F(stickerSet, ka4Var2);
-                                        break;
-                                    } else {
-                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
-                                        e9cVar2.b.h(stickerSet);
-                                        break;
-                                    }
+                    if (a2 != null) {
+                        int i7 = a2.h;
+                        int i8 = 1;
+                        if (((i7 == -1 && a2.i == -1) ? -1 : (i7 == 1 ? (char) 1 : (char) 0) | (a2.i == 1 ? (char) 2 : (char) 0)) != -1) {
+                            int i9 = a2.h;
+                            if (i9 == -1) {
+                                if (a2.i == -1) {
+                                    i5 = -1;
+                                    i8 = 1;
+                                    StyleSpan styleSpan = new StyleSpan(i5);
+                                    i = 33;
+                                    spannableStringBuilder.setSpan(styleSpan, intValue, intValue2, 33);
+                                } else {
+                                    i8 = 1;
                                 }
-                                break;
-                            default:
-                                ga4 ga4Var = (ga4) view.getParent();
-                                TLRPC.StickerSetCovered stickerSet2 = ga4Var.getStickerSet();
-                                e9c e9cVar3 = d9cVar.y;
-                                LongSparseArray longSparseArray3 = e9cVar3.d;
-                                LongSparseArray longSparseArray4 = e9cVar3.e;
-                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
-                                    if (!ga4Var.w) {
-                                        d9cVar.F(stickerSet2, ga4Var);
-                                        break;
-                                    } else {
-                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
-                                        e9cVar3.b.h(stickerSet2);
-                                        break;
-                                    }
-                                }
-                                break;
+                            }
+                            i5 = (i9 == i8 ? i8 : 0) | (a2.i == i8 ? 2 : 0);
+                            StyleSpan styleSpan2 = new StyleSpan(i5);
+                            i = 33;
+                            spannableStringBuilder.setSpan(styleSpan2, intValue, intValue2, 33);
+                        } else {
+                            i = 33;
                         }
-                    }
-                });
-                frameLayout = ka4Var;
-            } else if (i == 3) {
-                frameLayout = new View(context);
-            } else if (i == 4) {
-                frameLayout = new h75(context, wqbVar);
-            } else if (i != 5) {
-                frameLayout = null;
-            } else {
-                ga4 ga4Var = new ga4(context, wqbVar);
-                ga4Var.setAddOnClickListener(new View.OnClickListener(this) { // from class: b9c
-                    public final /* synthetic */ d9c b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b4 = b3;
-                        d9c d9cVar = this.b;
-                        switch (b4) {
-                            case 0:
-                                ka4 ka4Var2 = (ka4) view.getParent();
-                                TLRPC.StickerSetCovered stickerSet = ka4Var2.getStickerSet();
-                                e9c e9cVar2 = d9cVar.y;
-                                LongSparseArray longSparseArray = e9cVar2.d;
-                                LongSparseArray longSparseArray2 = e9cVar2.e;
-                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
-                                    if (!ka4Var2.r) {
-                                        d9cVar.F(stickerSet, ka4Var2);
-                                        break;
-                                    } else {
-                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
-                                        e9cVar2.b.h(stickerSet);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                ga4 ga4Var2 = (ga4) view.getParent();
-                                TLRPC.StickerSetCovered stickerSet2 = ga4Var2.getStickerSet();
-                                e9c e9cVar3 = d9cVar.y;
-                                LongSparseArray longSparseArray3 = e9cVar3.d;
-                                LongSparseArray longSparseArray4 = e9cVar3.e;
-                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
-                                    if (!ga4Var2.w) {
-                                        d9cVar.F(stickerSet2, ga4Var2);
-                                        break;
-                                    } else {
-                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
-                                        e9cVar3.b.h(stickerSet2);
-                                        break;
-                                    }
-                                }
-                                break;
+                        if (a2.f == i8) {
+                            spannableStringBuilder.setSpan(new StrikethroughSpan(), intValue, intValue2, i);
                         }
+                        if (a2.g == i8) {
+                            spannableStringBuilder.setSpan(new UnderlineSpan(), intValue, intValue2, i);
+                        }
+                        if (a2.c) {
+                            if (!a2.c) {
+                                wtb.i("Font color has not been defined.");
+                                return;
+                            }
+                            z1f.a(spannableStringBuilder, new ForegroundColorSpan(a2.b), intValue, intValue2);
+                        }
+                        if (a2.e) {
+                            if (!a2.e) {
+                                wtb.i("Background color has not been defined.");
+                                return;
+                            }
+                            z1f.a(spannableStringBuilder, new BackgroundColorSpan(a2.d), intValue, intValue2);
+                        }
+                        if (a2.a != null) {
+                            z1f.a(spannableStringBuilder, new TypefaceSpan(a2.a), intValue, intValue2);
+                        }
+                        unb unbVar = a2.r;
+                        if (unbVar != null) {
+                            int i10 = unbVar.a;
+                            if (i10 == -1) {
+                                i10 = (i6 == 2 || i6 == 1) ? 3 : 1;
+                                b = 1;
+                            } else {
+                                b = unbVar.b;
+                            }
+                            int i11 = unbVar.c;
+                            if (i11 == -2) {
+                                i11 = 1;
+                            }
+                            z1f.a(spannableStringBuilder, new vnb(i10, b, i11), intValue, intValue2);
+                        }
+                        int i12 = a2.m;
+                        if (i12 == 2) {
+                            d9c d9cVar2 = this.j;
+                            while (true) {
+                                if (d9cVar2 == null) {
+                                    d9cVar2 = null;
+                                    break;
+                                }
+                                h9c a3 = j4f.a(d9cVar2.f, d9cVar2.g, map2);
+                                if (a3 != null && a3.m == 1) {
+                                    break;
+                                } else {
+                                    d9cVar2 = d9cVar2.j;
+                                }
+                            }
+                            if (d9cVar2 != null) {
+                                ArrayDeque arrayDeque = new ArrayDeque();
+                                arrayDeque.push(d9cVar2);
+                                while (true) {
+                                    if (arrayDeque.isEmpty()) {
+                                        d9cVar = null;
+                                        break;
+                                    }
+                                    d9c d9cVar3 = (d9c) arrayDeque.pop();
+                                    h9c a4 = j4f.a(d9cVar3.f, d9cVar3.g, map2);
+                                    if (a4 != null && a4.m == 3) {
+                                        d9cVar = d9cVar3;
+                                        break;
+                                    }
+                                    for (int c = d9cVar3.c() - 1; c >= 0; c--) {
+                                        arrayDeque.push(d9cVar3.b(c));
+                                    }
+                                }
+                                if (d9cVar != null) {
+                                    if (d9cVar.c() == 1) {
+                                        i2 = 0;
+                                        if (d9cVar.b(0).b != null) {
+                                            String str5 = d9cVar.b(0).b;
+                                            String str6 = xec.a;
+                                            h9c a5 = j4f.a(d9cVar.f, d9cVar.g, map2);
+                                            int i13 = a5 != null ? a5.n : -1;
+                                            if (i13 == -1 && (a = j4f.a(d9cVar2.f, d9cVar2.g, map2)) != null) {
+                                                i13 = a.n;
+                                            }
+                                            spannableStringBuilder.setSpan(new fu9(str5, i13), intValue, intValue2, 33);
+                                            if (a2.q == 1) {
+                                                z1f.a(spannableStringBuilder, new zi5(), intValue, intValue2);
+                                            }
+                                            i3 = a2.j;
+                                            float f2 = 100.0f;
+                                            if (i3 == 1) {
+                                                it = it2;
+                                                f = 100.0f;
+                                                z1f.a(spannableStringBuilder, new AbsoluteSizeSpan((int) a2.k, true), intValue, intValue2);
+                                            } else if (i3 == 2) {
+                                                it = it2;
+                                                f = 100.0f;
+                                                z1f.a(spannableStringBuilder, new RelativeSizeSpan(a2.k), intValue, intValue2);
+                                            } else if (i3 != 3) {
+                                                it = it2;
+                                                f = 100.0f;
+                                            } else {
+                                                float f3 = a2.k / 100.0f;
+                                                RelativeSizeSpan[] relativeSizeSpanArr = (RelativeSizeSpan[]) spannableStringBuilder.getSpans(intValue, intValue2, RelativeSizeSpan.class);
+                                                int length = relativeSizeSpanArr.length;
+                                                int i14 = i2;
+                                                float f4 = f3;
+                                                int i15 = i14;
+                                                while (i15 < length) {
+                                                    float f5 = f2;
+                                                    RelativeSizeSpan relativeSizeSpan = relativeSizeSpanArr[i15];
+                                                    Iterator it3 = it2;
+                                                    if (spannableStringBuilder.getSpanStart(relativeSizeSpan) <= intValue && spannableStringBuilder.getSpanEnd(relativeSizeSpan) >= intValue2) {
+                                                        f4 = relativeSizeSpan.getSizeChange() * f4;
+                                                    }
+                                                    if (spannableStringBuilder.getSpanStart(relativeSizeSpan) == intValue && spannableStringBuilder.getSpanEnd(relativeSizeSpan) == intValue2) {
+                                                        i4 = i15;
+                                                        if (spannableStringBuilder.getSpanFlags(relativeSizeSpan) == 33) {
+                                                            spannableStringBuilder.removeSpan(relativeSizeSpan);
+                                                        }
+                                                    } else {
+                                                        i4 = i15;
+                                                    }
+                                                    i15 = i4 + 1;
+                                                    f2 = f5;
+                                                    it2 = it3;
+                                                }
+                                                it = it2;
+                                                f = f2;
+                                                spannableStringBuilder.setSpan(new RelativeSizeSpan(f4), intValue, intValue2, 33);
+                                            }
+                                            if ("p".equals(this.a)) {
+                                                float f6 = a2.s;
+                                                if (f6 != Float.MAX_VALUE) {
+                                                    u43Var.q = (f6 * (-90.0f)) / f;
+                                                }
+                                                Layout.Alignment alignment = a2.o;
+                                                if (alignment != null) {
+                                                    u43Var.c = alignment;
+                                                }
+                                                Layout.Alignment alignment2 = a2.p;
+                                                if (alignment2 != null) {
+                                                    u43Var.d = alignment2;
+                                                }
+                                            }
+                                            it2 = it;
+                                        }
+                                    } else {
+                                        i2 = 0;
+                                    }
+                                    bid.e("TtmlRenderUtil", "Skipping rubyText node without exactly one text child.");
+                                    if (a2.q == 1) {
+                                    }
+                                    i3 = a2.j;
+                                    float f22 = 100.0f;
+                                    if (i3 == 1) {
+                                    }
+                                    if ("p".equals(this.a)) {
+                                    }
+                                    it2 = it;
+                                }
+                            }
+                        } else if (i12 == 3 || i12 == 4) {
+                            spannableStringBuilder.setSpan(new we3(), intValue, intValue2, 33);
+                        }
+                        i2 = 0;
+                        if (a2.q == 1) {
+                        }
+                        i3 = a2.j;
+                        float f222 = 100.0f;
+                        if (i3 == 1) {
+                        }
+                        if ("p".equals(this.a)) {
+                        }
+                        it2 = it;
                     }
-                });
-                ga4Var.getImageView().setLayerNum(3);
-                frameLayout = ga4Var;
+                }
+                it = it2;
+                it2 = it;
             }
-        } else {
-            k34 k34Var = new k34(context, z ? 1 : 0, wqbVar, b2);
-            k34Var.getImageView().m0(3);
-            frameLayout = k34Var;
+            int i16 = 0;
+            while (i16 < c()) {
+                b(i16).h(j, map2, hashMap, str3, treeMap);
+                i16++;
+                map2 = map;
+            }
         }
-        return new e99(frameLayout);
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        HashMap hashMap = this.k;
+        hashMap.clear();
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str2 = this.a;
+        if ("metadata".equals(str2)) {
+            return;
+        }
+        String str3 = this.h;
+        String str4 = "".equals(str3) ? str : str3;
+        if (this.c && z) {
+            SpannableStringBuilder e = e(str4, treeMap);
+            String str5 = this.b;
+            str5.getClass();
+            e.append((CharSequence) str5);
+            return;
+        }
+        if ("br".equals(str2) && z) {
+            e(str4, treeMap).append('\n');
+            return;
+        }
+        if (f(j)) {
+            for (Map.Entry entry : treeMap.entrySet()) {
+                String str6 = (String) entry.getKey();
+                CharSequence charSequence = ((u43) entry.getValue()).a;
+                charSequence.getClass();
+                hashMap.put(str6, Integer.valueOf(charSequence.length()));
+            }
+            boolean equals = "p".equals(str2);
+            for (int i = 0; i < c(); i++) {
+                b(i).i(j, z || equals, str4, treeMap);
+            }
+            if (equals) {
+                SpannableStringBuilder e2 = e(str4, treeMap);
+                int length = e2.length() - 1;
+                while (true) {
+                    if (length < 0) {
+                        break;
+                    }
+                    if (e2.charAt(length) == ' ') {
+                        length--;
+                    } else if (e2.charAt(length) != '\n') {
+                        e2.append('\n');
+                    }
+                }
+            }
+            for (Map.Entry entry2 : treeMap.entrySet()) {
+                String str7 = (String) entry2.getKey();
+                CharSequence charSequence2 = ((u43) entry2.getValue()).a;
+                charSequence2.getClass();
+                hashMap2.put(str7, Integer.valueOf(charSequence2.length()));
+            }
+        }
     }
 }

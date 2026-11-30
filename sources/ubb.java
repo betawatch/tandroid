@@ -1,54 +1,85 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class ubb extends LinearLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ vbb e;
+public final class ubb extends k99 {
+    public final /* synthetic */ vbb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ubb(vbb vbbVar, Activity activity) {
-        super(activity);
-        this.e = vbbVar;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public ubb(vbb vbbVar) {
+        this.c = vbbVar;
     }
 
-    public final void a(RectF rectF, int i) {
-        vbb vbbVar = this.e;
-        FrameLayout frameLayout = i <= -1 ? vbbVar.b : i >= 1 ? vbbVar.f : vbbVar.d;
-        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - hm.L(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return na9Var.f == 2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        vbb vbbVar = this.e;
-        int floor = (int) Math.floor(vbbVar.r);
-        RectF rectF = this.a;
-        a(rectF, floor);
-        int ceil = (int) Math.ceil(vbbVar.r);
-        RectF rectF2 = this.b;
-        a(rectF2, ceil);
-        float f = vbbVar.r;
-        float floor2 = f - ((float) Math.floor(f));
-        RectF rectF3 = this.c;
-        hm.X1(rectF, rectF2, floor2, rectF3);
-        int p1 = brb.p1(0.15f, co2.f(vbbVar.n, -1, -16777216));
-        Paint paint = this.d;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
-        super.dispatchDraw(canvas);
+    @Override // r99
+    public final int b() {
+        return this.c.m1.size() + 2;
+    }
+
+    @Override // r99
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return i == 1 ? 1 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
+    @Override // r99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(na9 na9Var, int i) {
+        boolean z;
+        vbb vbbVar = this.c;
+        int i2 = vbbVar.l1;
+        if (na9Var.f == 2) {
+            ncb ncbVar = (ncb) na9Var.a;
+            ncbVar.d(true, true);
+            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) vbbVar.m1.get(i - 2);
+            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
+            if (z2) {
+                ncbVar.setUser(pdc.h(i2).f());
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                ncbVar.setUser(ce7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                ncbVar.a(0, ce7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                ncbVar.a(0, ce7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+            }
+            ncbVar.f.setVisibility(8);
+            ncbVar.h.setVisibility(0);
+            TLRPC.InputPeer inputPeer2 = vbbVar.n1;
+            if (inputPeer2 != null || i != 2) {
+                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? pdc.h(vbbVar.l1).e() : fg3.m(inputPeer2)) != (z2 ? pdc.h(vbbVar.l1).e() : fg3.m(inputPeer))) {
+                    z = false;
+                    ncbVar.c(z, false);
+                    ncbVar.setDivider(i != b() - 1);
+                }
+            }
+            z = true;
+            ncbVar.c(z, false);
+            ncbVar.setDivider(i != b() - 1);
+        }
+    }
+
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View view;
+        vbb vbbVar = this.c;
+        if (i == 0 || i == 1) {
+            view = new View(vbbVar.getContext());
+            view.setLayoutParams(new z99(-1, i == 0 ? (gl.q.y + gl.m) - gl.M(306.0f) : gl.M(54.0f)));
+        } else {
+            view = new ncb(vbbVar.getContext(), vbbVar.J0);
+        }
+        return new v89(view);
     }
 }

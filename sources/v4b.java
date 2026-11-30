@@ -1,67 +1,32 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class v4b implements p83 {
-    public final p83 a;
-    public long b;
-    public Uri c;
-    public Map d;
+public final class v4b {
+    public final String a;
+    public final String b;
+    public final w4b c;
 
-    public v4b(p83 p83Var) {
-        p83Var.getClass();
-        this.a = p83Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public v4b(String str, String str2, w4b w4bVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = w4bVar;
     }
 
-    @Override // p83
-    public final void addTransferListener(w5c w5cVar) {
-        w5cVar.getClass();
-        this.a.addTransferListener(w5cVar);
-    }
-
-    @Override // p83
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // p83
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // p83
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // p83
-    public final long open(v83 v83Var) {
-        p83 p83Var = this.a;
-        this.c = v83Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return p83Var.open(v83Var);
-        } finally {
-            Uri uri = p83Var.getUri();
-            if (uri != null) {
-                this.c = uri;
-            }
-            this.d = p83Var.getResponseHeaders();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof v4b)) {
+            return false;
+        }
+        v4b v4bVar = (v4b) obj;
+        return this.a.equals(v4bVar.a) && this.b.equals(v4bVar.b) && this.c.equals(v4bVar.c);
     }
 
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

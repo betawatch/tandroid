@@ -1,29 +1,55 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cx1 implements InputFilter {
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int i5 = ChatActivityEnterView.f8;
-        for (int i6 = i; i6 < i2; i6++) {
-            char charAt = charSequence.charAt(i6);
-            if (charAt == '\n' || charAt == '\r') {
-                StringBuilder sb = new StringBuilder(i2 - i);
-                while (i < i2) {
-                    char charAt2 = charSequence.charAt(i);
-                    if (charAt2 != '\n' && charAt2 != '\r') {
-                        sb.append(charAt2);
-                    }
-                    i++;
-                }
-                return sb;
+public final class cx1 extends lz1 {
+    public final Rect G;
+    public final /* synthetic */ ChatActivityEnterView H;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cx1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity, 24);
+        this.H = chatActivityEnterView;
+        this.G = new Rect();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        int i = ChatActivityEnterView.X7;
+        ChatActivityEnterView chatActivityEnterView = this.H;
+        if (chatActivityEnterView.j0()) {
+            if (chatActivityEnterView.p1 == null) {
+                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
+                chatActivityEnterView.p1 = mutate;
+                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             }
+            int measuredWidth = getMeasuredWidth() / 2;
+            int measuredHeight = getMeasuredHeight() / 2;
+            int M = gl.M(12.0f);
+            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
+            chatActivityEnterView.p1.draw(canvas);
+            return;
         }
-        return null;
+        if (!chatActivityEnterView.b1) {
+            super.draw(canvas);
+            return;
+        }
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Rect rect = this.G;
+        rect.set(0, 0, measuredWidth2, measuredHeight2);
+        rect.inset(gl.M(7.5f), gl.M(7.5f));
+        Drawable drawable = getCurrentState() == jz1.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
+        drawable.setBounds(rect);
+        drawable.draw(canvas);
     }
 }

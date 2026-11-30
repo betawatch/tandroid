@@ -1,89 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vp1 implements jfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class vp1 extends m8 {
+    public final /* synthetic */ q69 o;
+    public final /* synthetic */ cv1 p;
 
-    public /* synthetic */ vp1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vp1(cv1 cv1Var, jf1 jf1Var, q69 q69Var) {
+        super(jf1Var, -2, -2);
+        this.p = cv1Var;
+        this.o = q69Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    @Override // jfc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object run() {
-        View view;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return ((zv1) obj2).F8((Context) obj);
-            case 1:
-                q4b q4bVar = (q4b) obj2;
-                c4b c4bVar = (c4b) obj;
-                int childCount = q4bVar.T.getChildCount();
-                while (true) {
-                    q3b q3bVar = q4bVar.T;
-                    if (i >= childCount) {
-                        q3bVar.setItemAnimator(null);
-                        q4bVar.C0.e();
-                        return null;
-                    }
-                    View childAt = q3bVar.getChildAt(i);
-                    if (childAt instanceof b4b) {
-                        b4b b4bVar = (b4b) childAt;
-                        if (b4bVar.r == c4bVar) {
-                            return b4bVar;
-                        }
-                    }
-                    i++;
-                }
-            default:
-                ncc nccVar = (ncc) obj2;
-                Object obj3 = ((ebc) obj).H;
-                u99 u99Var = nccVar.d;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < nccVar.E.size()) {
-                        ebc G = nccVar.G(i2);
-                        if (G == null || G.H != obj3) {
-                            i2++;
-                        }
-                    } else {
-                        i2 = -1;
-                    }
-                }
-                if (i2 != -1) {
-                    while (i < u99Var.getChildCount()) {
-                        view = u99Var.getChildAt(i);
-                        int S = RecyclerView.S(view);
-                        if (S != -1 && S == i2) {
-                            if (view instanceof o4b) {
-                                return null;
-                            }
-                            return (o4b) view;
-                        }
-                        i++;
-                    }
-                }
-                view = null;
-                if (view instanceof o4b) {
-                }
-                break;
+    @Override // m8
+    public final void d(boolean z) {
+        super.d(z);
+        q69 q69Var = this.o;
+        if (q69Var != null) {
+            q69Var.a(z);
+        }
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        cv1 cv1Var = this.p;
+        if (cv1Var.h9 == this) {
+            w21 w21Var = w21.x;
+            w21 w21Var2 = cv1Var.C1;
+            if (w21Var == w21Var2 && w21Var2 != null) {
+                w21Var2.b();
+                cv1Var.C1 = null;
+            }
+            cv1Var.h9 = null;
+            cv1Var.m9 = null;
+            cv1Var.l9 = null;
+            cv1Var.C0.R = true;
+            if (cv1Var.i9) {
+                cv1Var.x6(false, true, 0.0f);
+            } else {
+                cv1Var.i9 = true;
+            }
+            pr1 pr1Var = cv1Var.a0;
+            if (pr1Var == null || pr1Var.getEditField() == null) {
+                return;
+            }
+            cv1Var.a0.getEditField().setAllowDrawCursor(true);
         }
     }
 }

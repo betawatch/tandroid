@@ -1,32 +1,23 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.util.Size;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vp9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
+public final class vp9 {
+    public final mr9 a;
+    public final nr9 b;
+    public final or9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
 
-    public vp9(int i) {
-        this.b = i;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), hm.N(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
-        }
-    }
-
-    public vp9(float f) {
-        this.b = f;
+    public vp9(mr9 mr9Var, nr9 nr9Var, or9 or9Var, Size size, float f, boolean z) {
+        this.a = mr9Var;
+        this.b = nr9Var;
+        this.c = or9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

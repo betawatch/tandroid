@@ -1,7 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qbc extends c3b {
-    public static final qbc b = new qbc(-1);
+public final class qbc implements tx2, ux2 {
+    public static final qbc a = new qbc();
+
+    @Override // vx2
+    public final Object fold(Object obj, ft4 ft4Var) {
+        return ft4Var.invoke(obj, this);
+    }
+
+    @Override // vx2
+    public final tx2 get(ux2 ux2Var) {
+        return x1e.a(this, ux2Var);
+    }
+
+    @Override // vx2
+    public final vx2 minusKey(ux2 ux2Var) {
+        return x1e.b(this, ux2Var);
+    }
+
+    @Override // vx2
+    public final vx2 plus(vx2 vx2Var) {
+        return x1e.c(this, vx2Var);
+    }
+
+    @Override // tx2
+    public final ux2 getKey() {
+        return this;
+    }
 }

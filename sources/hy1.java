@@ -1,26 +1,32 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class hy1 implements k99 {
-    public final /* synthetic */ ChatActivityEnterView a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class hy1 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqc b;
 
-    public /* synthetic */ hy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hy1(Context context, eqc eqcVar, byte b) {
+        super(context);
+        this.a = b;
+        this.b = eqcVar;
     }
 
-    @Override // k99
-    public final boolean d(int i, View view) {
-        if (!(view instanceof cq0)) {
-            return false;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                this.b.setLanguagePillAlpha(f);
+                break;
+            default:
+                super.setAlpha(f);
+                this.b.setPillAlpha(f);
+                break;
         }
-        String str = ((cq0) view).getCommand() + " ";
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.setFieldText(str);
-        chatActivityEnterView.n0.c();
-        return true;
     }
 }

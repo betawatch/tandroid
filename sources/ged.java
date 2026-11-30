@@ -1,32 +1,60 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ged implements SuccessContinuation, ope, OnFailureListener {
-    public static final /* synthetic */ ged a = new ged();
+public final class ged extends qed {
+    public final transient qed r;
 
-    @Override // ope
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public ged(qed qedVar) {
+        super((byte) 3);
+        this.r = qedVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    @Override // qed, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
-    @Override // com.google.android.gms.tasks.SuccessContinuation
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = ms9.h;
-        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
+    @Override // java.util.List
+    public final Object get(int i) {
+        qed qedVar = this.r;
+        sbf.a(i, qedVar.size());
+        return qedVar.get((qedVar.size() - 1) - i);
+    }
+
+    @Override // qed, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
+        }
+        return -1;
+    }
+
+    @Override // qed, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // qed
+    public final qed y() {
+        return this.r;
+    }
+
+    @Override // qed, java.util.List
+    /* renamed from: z */
+    public final qed subList(int i, int i2) {
+        qed qedVar = this.r;
+        sbf.b(i, i2, qedVar.size());
+        return qedVar.subList(qedVar.size() - i2, qedVar.size() - i).y();
     }
 }

@@ -1,8 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class emd {
-    public static final da4 a = new da4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final da4 b = new da4("is_user_verifying_platform_authenticator_available", 1);
+    public static final j94[] a = {new j94("app_client", 4), new j94("carrier_auth", 1), new j94("wear3_oem_companion", 1), new j94("wear_consent", 2), new j94("wear_consent_recordoptin", 1), new j94("wear_consent_supervised", 1), new j94("wear_fast_pair_account_key_sync", 1), new j94("wear_get_related_configs", 1), new j94("wear_get_node_id", 1), new j94("wear_retry_connection", 1), new j94("wear_set_cloud_sync_setting_by_node", 1), new j94("wear_update_config", 1), new j94("wear_update_connection_retry_strategy", 1), new j94("wearable_services", 1)};
 }

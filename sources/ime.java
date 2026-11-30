@@ -2,176 +2,46 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ime {
-    public static final ime f = new ime(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+public final class ime extends gne {
+    public final long a;
 
-    public ime(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public ime(long j) {
+        this.a = j;
     }
 
-    public static ime b() {
-        return new ime(0, new int[8], new Object[8], true);
-    }
-
-    public final int a() {
-        int b;
-        int c;
-        int b2;
-        int i = this.d;
-        if (i != -1) {
-            return i;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        gne gneVar = (gne) obj;
+        if (zza() != gneVar.zza()) {
+            return zza() - gneVar.zza();
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 != 0) {
-                if (i6 == 1) {
-                    ((Long) this.c[i3]).getClass();
-                    b2 = c4e.b(i5 << 3) + 8;
-                } else if (i6 == 2) {
-                    z2e z2eVar = (z2e) this.c[i3];
-                    int b3 = c4e.b(i5 << 3);
-                    int j = z2eVar.j();
-                    i2 = yqb.h(j, j, b3, i2);
-                } else if (i6 == 3) {
-                    b = c4e.b(i5 << 3) << 1;
-                    c = ((ime) this.c[i3]).a();
-                } else {
-                    if (i6 != 5) {
-                        ou9.i(new obe());
-                        return 0;
-                    }
-                    ((Integer) this.c[i3]).getClass();
-                    b2 = c4e.b(i5 << 3) + 4;
-                }
-                i2 = b2 + i2;
-            } else {
-                long longValue = ((Long) this.c[i3]).longValue();
-                b = c4e.b(i5 << 3);
-                c = c4e.c(longValue);
-            }
-            i2 = c + b + i2;
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((ime) gneVar).a);
+        if (abs < abs2) {
+            return -1;
         }
-        this.d = i2;
-        return i2;
-    }
-
-    public final void c(int i, Object obj) {
-        if (!this.e) {
-            w3d.b();
-            return;
-        }
-        e(this.a + 1);
-        int[] iArr = this.b;
-        int i2 = this.a;
-        iArr[i2] = i;
-        this.c[i2] = obj;
-        this.a = i2 + 1;
-    }
-
-    public final void d(ha9 ha9Var) {
-        if (this.a != 0) {
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 & 7;
-                int i4 = i2 >>> 3;
-                if (i3 == 0) {
-                    ((c4e) ha9Var.b).p(i4, ((Long) obj).longValue());
-                } else if (i3 == 1) {
-                    ((c4e) ha9Var.b).h(i4, ((Long) obj).longValue());
-                } else if (i3 == 2) {
-                    ((c4e) ha9Var.b).e(i4, (z2e) obj);
-                } else if (i3 == 3) {
-                    ((c4e) ha9Var.b).m(i4, 3);
-                    ((ime) obj).d(ha9Var);
-                    ((c4e) ha9Var.b).m(i4, 4);
-                } else {
-                    if (i3 != 5) {
-                        okb.i(new obe());
-                        return;
-                    }
-                    ((c4e) ha9Var.b).f(i4, ((Integer) obj).intValue());
-                }
-            }
-        }
-    }
-
-    public final void e(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
-        }
+        return abs > abs2 ? 1 : 0;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && (obj instanceof ime)) {
-            ime imeVar = (ime) obj;
-            int i = this.a;
-            if (i == imeVar.a) {
-                int[] iArr = this.b;
-                int[] iArr2 = imeVar.b;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= i) {
-                        Object[] objArr = this.c;
-                        Object[] objArr2 = imeVar.c;
-                        int i3 = this.a;
-                        for (int i4 = 0; i4 < i3; i4++) {
-                            if (objArr[i4].equals(objArr2[i4])) {
-                            }
-                        }
-                        return true;
-                    }
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                }
-            }
-        }
-        return false;
+        return obj != null && ime.class == obj.getClass() && this.a == ((ime) obj).a;
     }
 
     public final int hashCode() {
-        int i = this.a;
-        int i2 = i + 527;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = ((i2 * 31) + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // gne
+    public final int zza() {
+        return gne.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

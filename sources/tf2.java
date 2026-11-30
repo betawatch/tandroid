@@ -1,24 +1,89 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tf2 {
-    public final j04 a;
-    public Drawable b;
-    public int c;
-    public boolean d;
+public final class tf2 implements vd2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ kg2 f;
 
-    public tf2(j04 j04Var) {
-        this.a = j04Var;
+    public tf2(kg2 kg2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = kg2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
-    public final String a() {
-        j04 j04Var = this.a;
-        if (j04Var == null || j04Var.a) {
-            return null;
+    @Override // vd2
+    public final void a(TLRPC.User user) {
+        this.f.u0(user);
+    }
+
+    @Override // vd2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        kg2 kg2Var = this.f;
+        ArrayList arrayList = kg2Var.F;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 != 0) {
+            if (i2 == 1 && i == 0) {
+                kg2Var.y0(j);
+                return;
+            }
+            return;
         }
-        return j04Var.e;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            TLObject tLObject = (TLObject) arrayList.get(i3);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                if (y57.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
+                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
+                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
+                    tL_channelParticipantAdmin.inviter_id = kg2Var.getUserConfig().e();
+                    if (j > 0) {
+                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                        tL_channelParticipantAdmin.peer = tL_peerUser;
+                        tL_peerUser.user_id = j;
+                    } else {
+                        TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                        tL_channelParticipantAdmin.peer = tL_peerChannel;
+                        tL_peerChannel.channel_id = -j;
+                    }
+                    tL_channelParticipantAdmin.date = this.c;
+                    tL_channelParticipantAdmin.flags |= 4;
+                    tL_channelParticipantAdmin.rank = str;
+                    arrayList.set(i3, tL_channelParticipantAdmin);
+                }
+            } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
+                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
+                tL_chatParticipantAdmin.date = chatParticipant.date;
+                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
+                int indexOf = kg2Var.r.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    kg2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
+                }
+                kg2Var.s0();
+            }
+            i3++;
+        }
+        if (i != 1 || this.d) {
+            return;
+        }
+        this.e[0] = true;
     }
 }

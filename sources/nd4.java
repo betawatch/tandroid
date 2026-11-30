@@ -1,27 +1,35 @@
 // default package
 
-import java.io.FileInputStream;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class nd4 extends gy2 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ od4 d;
-    public int e;
+public final /* synthetic */ class nd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ td4 b;
+    public final /* synthetic */ TL_ephemeral.TL_sendMessage c;
+    public final /* synthetic */ Object[] d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nd4(od4 od4Var, gy2 gy2Var) {
-        super(gy2Var);
-        this.d = od4Var;
+    public /* synthetic */ nd4(td4 td4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = td4Var;
+        this.c = tL_sendMessage;
+        this.d = objArr;
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return od4.a(this.d, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        td4 td4Var = this.b;
+        switch (b) {
+            case 0:
+                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+        }
     }
 }

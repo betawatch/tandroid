@@ -1,135 +1,54 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class wp5 extends FrameLayout {
-    public final vp5 a;
-    public final df0 b;
-    public AnimatorSet c;
-    public boolean d;
-    public boolean e;
-    public final boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class wp5 extends hp5 {
+    public rs7 a;
+    public boolean b;
 
-    public wp5(Activity activity) {
-        super(activity);
-        vp5 vp5Var = new vp5(hm.L(104.0f), hm.L(111.0f), hm.L(12.0f), 8);
-        this.a = vp5Var;
-        vp5Var.b(3.0d);
-        if (!vp5Var.e) {
-            invalidate();
-        }
-        vp5Var.e = true;
-        df0 df0Var = new df0(activity);
-        this.b = df0Var;
-        addView(df0Var, dve.e(135, 135, 17));
-        setWillNotDraw(false);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.c = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
-        this.c.setInterpolator(r53.g);
-        this.c.setDuration(3000L);
-        boolean e = ga6.e(512);
-        this.f = e;
-        if (e) {
-            this.c.start();
-        }
-        setClipChildren(false);
+    @Override // hp5
+    public final hp5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    public final void a() {
-        if (this.d) {
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
+    
+        r3 = -1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, Object obj) {
+        int i2;
+        Objects.requireNonNull(this.a);
+        if (i == 0) {
             return;
         }
-        AnimatorSet animatorSet = this.c;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.d = true;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.c = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wp5, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
-        this.c.setInterpolator(r53.g);
-        this.c.setDuration(400L);
-        this.c.start();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        ValueAnimator ofFloat;
-        if (this.e != z) {
-            this.e = z;
-            vp5 vp5Var = this.a;
-            if (z) {
-                vp5Var.b(3.0d);
+        if (this.b) {
+            rs7 rs7Var = this.a;
+            rs7 rs7Var2 = new rs7();
+            rs7Var2.d(rs7Var.c);
+            if (rs7Var.c != 0) {
+                i2 = 0;
+                while (i2 != -1) {
+                    yye.j(i2, rs7Var.c);
+                    Object obj2 = rs7Var.a[i2];
+                    yye.j(i2, rs7Var.c);
+                    rs7Var2.e(rs7Var.b[i2], obj2);
+                    i2++;
+                    if (i2 >= rs7Var.c) {
+                    }
+                }
+                this.a = rs7Var2;
             }
-            if (vp5Var.h != z) {
-                vp5Var.h = z;
-                ValueAnimator valueAnimator = vp5Var.j;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllUpdateListeners();
-                    vp5Var.j.cancel();
-                }
-                if (z) {
-                    ofFloat = ValueAnimator.ofFloat(vp5Var.i, 0.0f);
-                    vp5Var.j = ofFloat;
-                    vp5Var.k = (int) (2000.0f / hm.t);
-                } else {
-                    vp5Var.k = 0;
-                    ofFloat = ValueAnimator.ofFloat(vp5Var.i, 1.0f);
-                    vp5Var.j = ofFloat;
-                }
-                ofFloat.addUpdateListener(new ah4(vp5Var, (byte) 13));
-                ValueAnimator valueAnimator2 = vp5Var.j;
-                if (z2) {
-                    valueAnimator2.setDuration(150L);
-                } else {
-                    valueAnimator2.setDuration(1000L);
-                }
-                vp5Var.j.start();
-                invalidate();
-            }
+            i2 = -1;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f) {
-            vp5 vp5Var = this.a;
-            vp5Var.c();
-            vp5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
-        }
-        super.onDraw(canvas);
-    }
-
-    public void setAmplitude(double d) {
-        if (this.e) {
-            return;
-        }
-        vp5 vp5Var = this.a;
-        if (d > 1.5d) {
-            vp5Var.b(d);
-        } else {
-            vp5Var.b(0.0d);
-        }
-    }
-
-    public void setRoundRadius(int i) {
-        this.b.setRoundRadius(i);
-    }
-
-    public void setShowWaves(boolean z) {
-        vp5 vp5Var = this.a;
-        if (vp5Var.e != z) {
-            invalidate();
-        }
-        vp5Var.e = z;
+        this.b = false;
+        obj.getClass();
+        rs7 rs7Var3 = this.a;
+        rs7Var3.e(rs7Var3.b(obj) + i, obj);
     }
 }

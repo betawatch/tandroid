@@ -1,160 +1,359 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ynb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final vh2 c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public float h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ynb extends vm5 {
+    public final String b;
+    public final op5 c;
 
-    static {
-        new qn("animationProgress", (byte) 17);
+    public ynb(String str, String str2, rb9 rb9Var) {
+        super(str);
+        yye.f(!rb9Var.isEmpty());
+        this.b = str2;
+        op5 q = op5.q(rb9Var);
+        this.c = q;
     }
 
-    public ynb(Context context) {
-        super(context);
-        this.f = 50;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        asb.X(textView, brb.G6, null);
-        um8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((nd6.a0 ? 5 : 3) | 16);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        boolean z = nd6.a0;
-        addView(textView, dve.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 64.0f, 0.0f, z ? 64.0f : 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        asb.X(textView2, brb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(nd6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setEllipsize(truncateAt);
-        boolean z2 = nd6.a0;
-        addView(textView2, dve.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21.0f : 64.0f, 36.0f, z2 ? 64.0f : 21.0f, 0.0f));
-        vh2 vh2Var = new vh2(21, null, context);
-        this.c = vh2Var;
-        vh2Var.setDrawUnchecked(true);
-        vh2Var.setDrawBackgroundAsArc(10);
-        vh2Var.setDuration(100L);
-        vh2Var.b(brb.h7, brb.j7, brb.k7);
-        addView(vh2Var, dve.d(20, 20.0f, (nd6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-        setClipChildren(false);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setAnimationProgress(float f) {
-        this.h = f;
-        getMeasuredWidth();
-        hm.L(40.0f);
-        getMeasuredHeight();
-    }
-
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.d = z2;
-        textView2.setVisibility(0);
-        this.e = z;
-        if (z) {
-            textView2.setLines(0);
-            textView2.setMaxLines(0);
-            textView2.setSingleLine(false);
-            textView2.setEllipsize(null);
-            textView2.setPadding(0, 0, 0, hm.L(11.0f));
-        } else {
-            textView2.setLines(1);
-            textView2.setMaxLines(1);
-            textView2.setSingleLine(true);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setPadding(0, 0, 0, 0);
-        }
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = hm.L(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(nd6.a0 ? 0.0f : hm.L(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(64.0f) : 0), getMeasuredHeight() - 1, brb.j0);
+    public static ArrayList d(String str) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (str.length() >= 10) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
+                return arrayList;
+            }
+            if (str.length() >= 7) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                return arrayList;
+            }
+            if (str.length() >= 4) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+            }
+            return arrayList;
+        } catch (NumberFormatException unused) {
+            return new ArrayList();
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.checkbox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.a.q);
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null) {
-            sb.append("\n");
-            sb.append(textView.getText());
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // vm5, ah7
+    public final void b(pu6 pu6Var) {
+        char c;
+        Integer valueOf;
+        String str = this.a;
+        switch (str.hashCode()) {
+            case 82815:
+                if (str.equals("TAL")) {
+                    c = 0;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82878:
+                if (str.equals("TCM")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82897:
+                if (str.equals("TDA")) {
+                    c = 2;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83253:
+                if (str.equals("TP1")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83254:
+                if (str.equals("TP2")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83255:
+                if (str.equals("TP3")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83341:
+                if (str.equals("TRK")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83378:
+                if (str.equals("TT2")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83536:
+                if (str.equals("TXT")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83552:
+                if (str.equals("TYE")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2567331:
+                if (str.equals("TALB")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569357:
+                if (str.equals("TCOM")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569358:
+                if (str.equals("TCON")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569891:
+                if (str.equals("TDAT")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570401:
+                if (str.equals("TDRC")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570410:
+                if (str.equals("TDRL")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2571565:
+                if (str.equals("TEXT")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2575251:
+                if (str.equals("TIT2")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581512:
+                if (str.equals("TPE1")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581513:
+                if (str.equals("TPE2")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581514:
+                if (str.equals("TPE3")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581856:
+                if (str.equals("TPOS")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2583398:
+                if (str.equals("TRCK")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2584864:
+                if (str.equals("TSST")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2590194:
+                if (str.equals("TYER")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
         }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.b.getVisibility() == 0 ? 64.0f : this.f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        op5 op5Var = this.c;
+        try {
+            switch (c) {
+                case 0:
+                case '\n':
+                    pu6Var.c = (CharSequence) op5Var.get(0);
+                    break;
+                case 1:
+                case 11:
+                    pu6Var.A = (CharSequence) op5Var.get(0);
+                    break;
+                case 2:
+                case '\r':
+                    String str2 = (String) op5Var.get(0);
+                    int parseInt = Integer.parseInt(str2.substring(2, 4));
+                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
+                    pu6Var.u = Integer.valueOf(parseInt);
+                    pu6Var.v = Integer.valueOf(parseInt2);
+                    break;
+                case 3:
+                case 18:
+                    pu6Var.b = (CharSequence) op5Var.get(0);
+                    break;
+                case 4:
+                case 19:
+                    pu6Var.d = (CharSequence) op5Var.get(0);
+                    break;
+                case 5:
+                case 20:
+                    pu6Var.B = (CharSequence) op5Var.get(0);
+                    break;
+                case 6:
+                case 22:
+                    String str3 = (String) op5Var.get(0);
+                    String str4 = xec.a;
+                    String[] split = str3.split("/", -1);
+                    int parseInt3 = Integer.parseInt(split[0]);
+                    valueOf = split.length > 1 ? Integer.valueOf(Integer.parseInt(split[1])) : null;
+                    pu6Var.o = Integer.valueOf(parseInt3);
+                    pu6Var.p = valueOf;
+                    break;
+                case 7:
+                case 17:
+                    pu6Var.a = (CharSequence) op5Var.get(0);
+                    break;
+                case '\b':
+                case 16:
+                    pu6Var.z = (CharSequence) op5Var.get(0);
+                    break;
+                case '\t':
+                case 24:
+                    pu6Var.t = Integer.valueOf(Integer.parseInt((String) op5Var.get(0)));
+                    break;
+                case '\f':
+                    Integer f = vse.f((String) op5Var.get(0));
+                    if (f != null) {
+                        String a = wm5.a(f.intValue());
+                        if (a != null) {
+                            pu6Var.F = a;
+                            break;
+                        }
+                    } else {
+                        pu6Var.F = (CharSequence) op5Var.get(0);
+                        break;
+                    }
+                    break;
+                case 14:
+                    ArrayList d = d((String) op5Var.get(0));
+                    int size = d.size();
+                    if (size != 1) {
+                        if (size != 2) {
+                            if (size == 3) {
+                                pu6Var.v = (Integer) d.get(2);
+                            }
+                        }
+                        pu6Var.u = (Integer) d.get(1);
+                    }
+                    pu6Var.t = (Integer) d.get(0);
+                    break;
+                case 15:
+                    ArrayList d2 = d((String) op5Var.get(0));
+                    int size2 = d2.size();
+                    if (size2 != 1) {
+                        if (size2 != 2) {
+                            if (size2 == 3) {
+                                pu6Var.y = (Integer) d2.get(2);
+                            }
+                        }
+                        pu6Var.x = (Integer) d2.get(1);
+                    }
+                    pu6Var.w = (Integer) d2.get(0);
+                    break;
+                case 21:
+                    String str5 = (String) op5Var.get(0);
+                    String str6 = xec.a;
+                    String[] split2 = str5.split("/", -1);
+                    int parseInt4 = Integer.parseInt(split2[0]);
+                    valueOf = split2.length > 1 ? Integer.valueOf(Integer.parseInt(split2[1])) : null;
+                    pu6Var.D = Integer.valueOf(parseInt4);
+                    pu6Var.E = valueOf;
+                    break;
+                case 23:
+                    pu6Var.C = (CharSequence) op5Var.get(0);
+                    break;
+            }
+        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
-        return super.onTouchEvent(motionEvent);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ynb.class != obj.getClass()) {
+            return false;
+        }
+        ynb ynbVar = (ynb) obj;
+        return this.a.equals(ynbVar.a) && Objects.equals(this.b, ynbVar.b) && this.c.equals(ynbVar.c);
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
+    public final int hashCode() {
+        int j = ks2.j(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setHeight(int i) {
-        this.f = i;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    @Override // vm5
+    public final String toString() {
+        return this.a + ": description=" + this.b + ": values=" + this.c;
     }
 }

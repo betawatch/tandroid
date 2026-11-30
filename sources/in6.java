@@ -1,166 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class in6 implements vv6, uv6 {
-    public final s17 a;
-    public final long b;
-    public final oz6 c;
-    public sh0 d;
-    public vv6 e;
-    public uv6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
+import android.app.Activity;
+import android.content.Context;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public in6(s17 s17Var, oz6 oz6Var, long j) {
-        this.a = s17Var;
-        this.c = oz6Var;
-        this.b = j;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class in6 extends sla {
+    public final /* synthetic */ jn6 x2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public in6(jn6 jn6Var, Context context, long j, kla klaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, jn6 jn6Var2, hn6 hn6Var, kqb kqbVar, ll0 ll0Var) {
+        super(context, j, klaVar, 0, null, chatFull, userFull, i, 0, jn6Var2, hn6Var, 0, kqbVar, ll0Var);
+        this.x2 = jn6Var;
     }
 
-    @Override // uv6
-    public final void a(vv6 vv6Var) {
-        uv6 uv6Var = this.f;
-        String str = ifc.a;
-        uv6Var.a(this);
+    @Override // sla
+    public final boolean H() {
+        jn6 jn6Var = this.x2;
+        return jn6Var.b0() || jn6Var.a == 3;
     }
 
-    public final void b(s17 s17Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
-        }
-        sh0 sh0Var = this.d;
-        sh0Var.getClass();
-        vv6 c = sh0Var.c(s17Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.d();
-        }
-        if (this.f != null) {
-            this.e.o(this, j);
+    @Override // sla
+    public final void J0(SparseArray sparseArray) {
+        int size = sparseArray.size();
+        jn6 jn6Var = this.x2;
+        jn6Var.w = sparseArray;
+        d51 d51Var = jn6Var.O;
+        if (d51Var != null) {
+            d51Var.setEnabled(size > 0);
+            jn6Var.O.c(size, true);
+            if (jn6Var.S.getClosestTab() == 8) {
+                jn6Var.O.i(sc6.G(size, "ArchiveStories", new Object[0]), true, true);
+            }
         }
     }
 
-    @Override // vv6
-    public final long c(h84[] h84VarArr, boolean[] zArr, tv9[] tv9VarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.c(h84VarArr, zArr, tv9VarArr, zArr2, j);
+    @Override // sla
+    public final void R0(boolean z) {
+        int i;
+        jn6 jn6Var = this.x2;
+        Activity parentActivity = jn6Var.getParentActivity();
+        i = ((e) jn6Var).classGuid;
+        gl.z2(parentActivity, i);
     }
 
-    @Override // vv6
-    public final void d() {
-        this.n = true;
-        vv6 vv6Var = this.e;
-        if (vv6Var != null) {
-            vv6Var.d();
-        }
+    @Override // sla
+    public final void S0() {
+        super.S0();
+        this.x2.d0();
     }
 
-    @Override // bba
-    public final boolean e() {
-        vv6 vv6Var = this.e;
-        return vv6Var != null && vv6Var.e();
-    }
-
-    @Override // bba
-    public final long f() {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.f();
-    }
-
-    @Override // vv6
-    public final long h(long j, t1a t1aVar) {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.h(j, t1aVar);
-    }
-
-    @Override // vv6
-    public final void j() {
-        vv6 vv6Var = this.e;
-        if (vv6Var != null) {
-            vv6Var.j();
+    @Override // sla
+    public final void T0(float f) {
+        jn6 jn6Var = this.x2;
+        if (jn6Var.a != 1) {
             return;
         }
-        sh0 sh0Var = this.d;
-        if (sh0Var != null) {
-            sh0Var.k();
+        int i = Math.round(f - 8.0f) > 0 ? 1 : 0;
+        mk6 mk6Var = jn6Var.K;
+        if (mk6Var != null && jn6Var.M != i) {
+            jn6Var.M = i;
+            mk6Var.r(jn6Var.L[i], true);
         }
+        jn6Var.e0(true);
     }
 
-    @Override // vv6
-    public final long k(long j) {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.k(j);
+    @Override // sla
+    public final int getInitialTab() {
+        return this.x2.T;
     }
 
-    @Override // vv6
-    public final void l(long j) {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        vv6Var.l(j);
+    @Override // sla
+    public final String getStoriesHashtag() {
+        return this.x2.h;
     }
 
-    @Override // vv6
-    public final long n() {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.n();
+    @Override // sla
+    public final String getStoriesHashtagUsername() {
+        return this.x2.n;
     }
 
-    @Override // vv6
-    public final void o(uv6 uv6Var, long j) {
-        this.f = uv6Var;
-        vv6 vv6Var = this.e;
-        if (vv6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
+    @Override // sla
+    public final boolean h0() {
+        jn6 jn6Var = this.x2;
+        return jn6Var.a == 0 && jn6Var.e == jn6Var.getUserConfig().e() && jn6Var.f == 0;
+    }
+
+    @Override // sla
+    public final boolean i0() {
+        return this.x2.b0();
+    }
+
+    @Override // sla
+    public final boolean k0() {
+        return this.x2.a == 2;
+    }
+
+    @Override // sla
+    public final void l1(boolean z) {
+        if (this.F1 != z) {
+            super.l1(z);
+            jn6 jn6Var = this.x2;
+            if (jn6Var.b0()) {
+                if (z) {
+                    r1(null);
+                }
+                this.P1 = z;
             }
-            vv6Var.o(this, j2);
+            fm0 fm0Var = jn6Var.P;
+            if (fm0Var != null) {
+                fm0Var.a(z, true);
+            }
         }
     }
 
-    @Override // vv6
-    public final v4c q() {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.q();
+    @Override // sla
+    public final boolean q() {
+        return !this.x2.b0();
     }
 
-    @Override // aba
-    public final void r(bba bbaVar) {
-        uv6 uv6Var = this.f;
-        String str = ifc.a;
-        uv6Var.r(this);
-    }
-
-    @Override // bba
-    public final boolean s(wc6 wc6Var) {
-        vv6 vv6Var = this.e;
-        return vv6Var != null && vv6Var.s(wc6Var);
-    }
-
-    @Override // bba
-    public final long t() {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        return vv6Var.t();
-    }
-
-    @Override // bba
-    public final void u(long j) {
-        vv6 vv6Var = this.e;
-        String str = ifc.a;
-        vv6Var.u(j);
+    @Override // sla
+    public final boolean s0() {
+        return this.x2.b0();
     }
 }

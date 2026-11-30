@@ -1,44 +1,54 @@
 // default package
 
-import android.view.View;
 import java.io.Serializable;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sl8 implements fe, pfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ul8 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class sl8 implements rl8, Serializable {
+    public final List a;
 
-    public /* synthetic */ sl8(ul8 ul8Var, byte b) {
-        this.a = b;
-        this.b = ul8Var;
+    public sl8(List list) {
+        this.a = list;
     }
 
-    @Override // pfc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        if (((ebc) obj).d == 1) {
-            xnb xnbVar = (xnb) view;
-            boolean z = !xnbVar.e.h;
-            ul8 ul8Var = this.b;
-            ul8Var.n = z;
-            xnbVar.setChecked(z);
-            ul8Var.d.g3.O(true);
-            ul8Var.Z(true);
+    @Override // rl8
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((rl8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
         }
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        ul8 ul8Var = this.b;
-        switch (b) {
-            case 0:
-                ul8Var.d0();
-                break;
-            default:
-                ul8Var.finishFragment();
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof sl8) {
+            return this.a.equals(((sl8) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

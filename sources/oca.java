@@ -1,48 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class oca {
-    public static final oca a = new oca();
-    public static final dj4 b;
+    public static final mf6 c = new mf6("SessionManager", null);
+    public final did a;
+    public final Context b;
 
-    static {
-        ry5 ry5Var = new ry5();
-        ry5Var.a(nca.class, u80.a);
-        ry5Var.a(tca.class, v80.a);
-        ry5Var.a(b83.class, s80.a);
-        ry5Var.a(ss.class, r80.a);
-        ry5Var.a(yk.class, q80.a);
-        ry5Var.a(zq8.class, t80.a);
-        ry5Var.d = true;
-        b = new dj4((Object) ry5Var, (byte) 10);
+    public oca(did didVar, Context context) {
+        this.a = didVar;
+        this.b = context;
     }
 
-    public static ss a(oj4 oj4Var) {
-        oj4Var.a();
-        Context context = oj4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
-        oj4Var.a();
-        String str = oj4Var.c.b;
-        str.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str2 = packageInfo.versionName;
-        if (str2 == null) {
-            str2 = valueOf;
+    public final void a(pca pcaVar) {
+        vye.e("Must be called from the main thread.");
+        try {
+            did didVar = this.a;
+            xkd xkdVar = new xkd(pcaVar);
+            Parcel R = didVar.R();
+            xnd.d(R, xkdVar);
+            didVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", did.class.getSimpleName());
         }
-        Build.MANUFACTURER.getClass();
-        oj4Var.a();
-        zq8 f = t4.f(context);
-        oj4Var.a();
-        return new ss(str, new yk(packageName, str2, valueOf, f, t4.c(context)));
+    }
+
+    public final void b(boolean z) {
+        mf6 mf6Var = c;
+        vye.e("Must be called from the main thread.");
+        try {
+            Log.i(mf6Var.a, mf6Var.d("End session for %s", this.b.getPackageName()));
+            did didVar = this.a;
+            Parcel R = didVar.R();
+            int i = xnd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            didVar.V(R, 6);
+        } catch (RemoteException e) {
+            mf6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", did.class.getSimpleName());
+        }
+    }
+
+    public final od1 c() {
+        vye.e("Must be called from the main thread.");
+        iba d = d();
+        if (d == null || !(d instanceof od1)) {
+            return null;
+        }
+        return (od1) d;
+    }
+
+    public final iba d() {
+        vye.e("Must be called from the main thread.");
+        try {
+            did didVar = this.a;
+            Parcel T = didVar.T(didVar.R(), 1);
+            zl5 T2 = ws7.T(T.readStrongBinder());
+            T.recycle();
+            return (iba) ws7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", did.class.getSimpleName());
+            return null;
+        }
     }
 }

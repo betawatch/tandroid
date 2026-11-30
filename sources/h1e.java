@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h1e {
-    public static final h1e b;
-    public static final h1e c;
-    public final CancellationException a;
+public final class h1e implements us7 {
+    public static final h1e a = new h1e();
 
     static {
-        if (ycf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new h1e(null);
-            b = new h1e(null);
-        }
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
-    public h1e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

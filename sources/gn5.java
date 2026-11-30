@@ -1,14 +1,31 @@
 // default package
 
-import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class gn5 {
-    public static final wq5 a;
+public final class gn5 extends c4 {
+    public static final Parcelable.Creator<gn5> CREATOR = new d6e((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    static {
-        Integer valueOf = Integer.valueOf(op7.a4);
-        a = Build.VERSION.SDK_INT < 32 ? wq5.p(4, 12, valueOf, 6396, 4) : wq5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    public gn5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        a1f.s(parcel, r);
     }
 }

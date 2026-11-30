@@ -1,63 +1,39 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class cl7 extends x06 implements us4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ fl7 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cl7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dl7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cl7(fl7 fl7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = fl7Var;
+    public /* synthetic */ cl7(dl7 dl7Var, byte b) {
+        this.a = b;
+        this.b = dl7Var;
     }
 
-    @Override // us4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        fl7 fl7Var = this.c;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dl7 dl7Var = this.b;
         switch (b) {
             case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(fl7Var.b.getAbsolutePath() + fl7Var.e);
-                fl7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = sha.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        sha shaVar = new sha(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return shaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
+                dl7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
             default:
-                File file2 = new File(fl7Var.b.getAbsolutePath() + fl7Var.d);
-                fl7.f(file2);
-                return file2;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dl7Var.n = floatValue;
+                View view = dl7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - dl7Var.n);
+                view.setScaleY(1.0f - dl7Var.n);
+                dl7Var.c.setColorFilter(new PorterDuffColorFilter(en2.f(dl7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                dl7Var.a.invalidate();
+                break;
         }
     }
 }

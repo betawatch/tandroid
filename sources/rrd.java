@@ -1,13 +1,19 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rrd extends y8f {
-    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(urd.class, Thread.class, "a");
-    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(urd.class, urd.class, "b");
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(asd.class, urd.class, "c");
-    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(asd.class, mrd.class, "b");
-    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(asd.class, Object.class, "a");
+public final class rrd implements us7 {
+    public static final rrd a = new rrd();
+
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

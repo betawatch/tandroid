@@ -1,43 +1,34 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fo1 implements rfc {
+public final /* synthetic */ class fo1 implements hfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Long d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fo1(Object obj, long j, long j2, Long l, byte b) {
+    public /* synthetic */ fo1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        int i;
+    @Override // hfc
+    public final Object a(Object obj) {
         byte b = this.a;
-        Object obj2 = this.e;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((zv1) obj2).T9(this.b, this.c, this.d, (Boolean) obj);
-                break;
+                cv1 cv1Var = (cv1) obj3;
+                View view = (View) obj2;
+                cv1Var.l6((URLSpan) obj, false, cv1Var.v5, view instanceof ec2 ? (ec2) view : null);
+                return Boolean.TRUE;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((or1) obj2).b).currentAccount;
-                boolean z = false;
-                e0b v = e0b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
-                }
-                v.h0(this.b, this.c, z, true);
-                break;
+                return ej8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
     }
 }

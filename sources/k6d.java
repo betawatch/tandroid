@@ -1,32 +1,109 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class k6d extends Binder {
-    public final a54 a;
+public final class k6d implements p1a {
+    public final long a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long[] g;
 
-    public k6d(a54 a54Var) {
-        this.a = a54Var;
+    public k6d(long j, int i, long j2, long j3, long[] jArr) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
+        this.d = zwe.a(j3 - i, j2);
+        this.e = j3;
+        this.g = jArr;
+        this.f = j3 != -1 ? j + j3 : -1L;
     }
 
-    public final void a(l6d l6dVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
+    @Override // p1a
+    public final long a() {
+        return this.f;
+    }
+
+    @Override // p1a
+    public final long b() {
+        return this.a + this.b;
+    }
+
+    @Override // k1a
+    public final boolean c() {
+        return this.g != null;
+    }
+
+    @Override // k1a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k1a
+    public final j1a e(long j) {
+        double d;
+        double d2;
+        boolean c = c();
+        int i = this.b;
+        long j2 = this.a;
+        if (!c) {
+            m1a m1aVar = new m1a(0L, j2 + i);
+            return new j1a(m1aVar, m1aVar);
         }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+        long j3 = xec.j(j, 0L, this.c);
+        double d3 = (j3 * 100.0d) / this.c;
+        double d4 = 0.0d;
+        if (d3 <= 0.0d) {
+            d = 256.0d;
+        } else if (d3 >= 100.0d) {
+            d = 256.0d;
+            d4 = 256.0d;
+        } else {
+            int i2 = (int) d3;
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d5 = jArr[i2];
+            if (i2 == 99) {
+                d = 256.0d;
+                d2 = 256.0d;
+            } else {
+                d = 256.0d;
+                d2 = jArr[i2 + 1];
+            }
+            d4 = ((d2 - d5) * (d3 - i2)) + d5;
         }
-        Intent intent = l6dVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new iw2(firebaseMessagingService, intent, taskCompletionSource, (byte) 22));
-        taskCompletionSource.getTask().addOnCompleteListener(new lc((byte) 1), new lrb(l6dVar, (byte) 28));
+        long j4 = this.e;
+        m1a m1aVar2 = new m1a(j3, j2 + xec.j(Math.round((d4 / d) * j4), i, j4 - 1));
+        return new j1a(m1aVar2, m1aVar2);
+    }
+
+    @Override // p1a
+    public final long f(long j) {
+        long j2 = j - this.a;
+        if (!c() || j2 <= this.b) {
+            return 0L;
+        }
+        long[] jArr = this.g;
+        jArr.getClass();
+        double d = (j2 * 256.0d) / this.e;
+        int f = xec.f(jArr, (long) d, true);
+        long j3 = this.c;
+        long j4 = (f * j3) / 100;
+        long j5 = jArr[f];
+        int i = f + 1;
+        long j6 = (j3 * i) / 100;
+        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
+    }
+
+    @Override // p1a
+    public final int g() {
+        return this.d;
+    }
+
+    @Override // k1a
+    public final long h() {
+        return this.c;
     }
 }

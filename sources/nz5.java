@@ -1,97 +1,46 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public class nz5 {
-    public final View a;
-    public View b;
-    public final rfc c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final pl1 i;
-    public final d65 j;
-    public int k;
-    public int l;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class nz5 extends cv1 {
+    public final /* synthetic */ yz5 Kd;
 
-    public nz5(View view, boolean z, rfc rfcVar) {
-        pl1 pl1Var = new pl1(this, (byte) 4);
-        this.i = pl1Var;
-        d65 d65Var = new d65(this, (byte) 1);
-        this.j = d65Var;
-        this.a = view;
-        this.c = rfcVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(d65Var);
-            view.addOnLayoutChangeListener(pl1Var);
-        }
-        view.addOnAttachStateChangeListener(new mz5(this, z, view));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nz5(yz5 yz5Var) {
+        super(null);
+        this.Kd = yz5Var;
     }
 
-    public final void a() {
-        if (this.e) {
-            if (this.l < hm.L(20.0f) + hm.n) {
-                return;
-            } else {
-                this.e = false;
-            }
-        }
-        rfc rfcVar = this.c;
-        if (rfcVar != null) {
-            rfcVar.a(Integer.valueOf(this.l));
-        }
+    @Override // cv1
+    public final boolean X7() {
+        return false;
     }
 
-    public void b(boolean z) {
-        this.d = z;
-        d();
+    @Override // cv1, nz1
+    public final long a() {
+        return 0L;
     }
 
-    public final boolean c() {
-        return this.l > hm.L(20.0f) + hm.n || this.e;
+    @Override // org.telegram.ui.ActionBar.e, yr5
+    public final Activity getParentActivity() {
+        return gl.X(this.Kd.getContext());
     }
 
-    public final void d() {
-        int height;
-        if (this.d) {
-            return;
-        }
-        boolean z = this.f;
-        View view = this.a;
-        if (z) {
-            View view2 = this.b;
-            if (view2 != null) {
-                view = view2;
-            }
-            WeakHashMap weakHashMap = lkc.a;
-            t5d a = ekc.a(view);
-            height = a != null ? a.a.f(8).d : 0;
-            this.l = height;
-        } else {
-            Rect rect = this.h;
-            view.getWindowVisibleDisplayFrame(rect);
-            View view3 = this.b;
-            if (view3 != null) {
-                view = view3;
-            }
-            height = view.getHeight() - rect.bottom;
-            this.l = height;
-        }
-        if (this.g) {
-            height = Math.max(0, height - hm.n);
-            this.l = height;
-        }
-        boolean z2 = this.k != height;
-        this.k = height;
-        if (z2) {
-            a();
-        }
+    @Override // cv1, org.telegram.ui.ActionBar.e
+    public final kqb getResourceProvider() {
+        return this.Kd.A1;
+    }
+
+    @Override // cv1, nz1
+    public final TLRPC.User h() {
+        return pdc.h(this.currentAccount).f();
+    }
+
+    @Override // cv1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

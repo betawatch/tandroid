@@ -1,150 +1,73 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e06 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t06 b;
-    public final /* synthetic */ m54 c;
+public final class e06 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public qc6 e;
+    public final byte f;
 
-    public /* synthetic */ e06(t06 t06Var, m54 m54Var, byte b) {
-        this.a = b;
-        this.b = t06Var;
-        this.c = m54Var;
+    public e06(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (pqb.j0 == null) {
+            pqb.Q(context);
+        }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        nrb.O(radioButton, pqb.D5, pqb.E5, null);
+        boolean z = sc6.a0;
+        addView(radioButton, que.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        nrb.X(textView, pqb.j5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
+        boolean z2 = sc6.a0;
+        addView(textView, que.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        nrb.X(textView2, pqb.r5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((sc6.a0 ? 5 : 3) | 16);
+        boolean z3 = sc6.a0;
+        addView(textView2, que.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final byte b2 = 1;
-        final m54 m54Var = this.c;
-        final t06 t06Var = this.b;
-        switch (b) {
-            case 0:
-                t06Var.s0(m54Var);
-                break;
-            case 1:
-                m54Var.m();
-                t06Var.t0(m54Var, true);
-                break;
-            default:
-                LinearLayout linearLayout = new LinearLayout(t06Var.getContext());
-                final byte b3 = 0;
-                linearLayout.setOrientation(0);
-                TextView textView = new TextView(t06Var.getContext());
-                int i = brb.E8;
-                uz5 uz5Var = t06Var.G1;
-                asb.X(textView, i, uz5Var);
-                textView.setBackground(brb.L0(false));
-                textView.setGravity(16);
-                textView.setPadding(hm.L(16.0f), 0, hm.L(14.0f), 0);
-                textView.setTextSize(1, 14.0f);
-                textView.setTag(0);
-                textView.setText(nd6.M0(2131747367, null));
-                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                textView.setEllipsize(truncateAt);
-                textView.setOnClickListener(new View.OnClickListener() { // from class: zz5
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b4 = b3;
-                        m54 m54Var2 = m54Var;
-                        t06 t06Var2 = t06Var;
-                        switch (b4) {
-                            case 0:
-                                t06Var2.s0(m54Var2);
-                                m8 m8Var = t06Var2.H1;
-                                if (m8Var != null && m8Var.isShowing()) {
-                                    t06Var2.H1.d(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                ((s6b) m54Var2).r(true);
-                                m8 m8Var2 = t06Var2.H1;
-                                if (m8Var2 != null && m8Var2.isShowing()) {
-                                    t06Var2.H1.d(true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                linearLayout.addView(textView, dve.o(-2, 48));
-                if (m54Var instanceof tob) {
-                    TextView textView2 = new TextView(t06Var.getContext());
-                    asb.X(textView2, i, uz5Var);
-                    textView2.setBackground(brb.L0(false));
-                    textView2.setGravity(16);
-                    textView2.setPadding(hm.L(16.0f), 0, hm.L(16.0f), 0);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setEllipsize(truncateAt);
-                    textView2.setTag(1);
-                    textView2.setText(nd6.M0(2131747365, null));
-                    textView2.setOnClickListener(new tz5(t06Var, (byte) 2));
-                    linearLayout.addView(textView2, dve.o(-2, 48));
-                }
-                if (m54Var instanceof s6b) {
-                    TextView textView3 = new TextView(t06Var.getContext());
-                    asb.X(textView3, i, uz5Var);
-                    textView3.setBackgroundDrawable(brb.L0(false));
-                    textView3.setGravity(16);
-                    textView3.setEllipsize(truncateAt);
-                    textView3.setPadding(hm.L(14.0f), 0, hm.L(16.0f), 0);
-                    textView3.setTextSize(1, 14.0f);
-                    textView3.setTag(2);
-                    textView3.setText(nd6.M0(2131750618, null));
-                    textView3.setOnClickListener(new View.OnClickListener() { // from class: zz5
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            byte b4 = b2;
-                            m54 m54Var2 = m54Var;
-                            t06 t06Var2 = t06Var;
-                            switch (b4) {
-                                case 0:
-                                    t06Var2.s0(m54Var2);
-                                    m8 m8Var = t06Var2.H1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        t06Var2.H1.d(true);
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    ((s6b) m54Var2).r(true);
-                                    m8 m8Var2 = t06Var2.H1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        t06Var2.H1.d(true);
-                                        break;
-                                    }
-                                    break;
-                            }
-                        }
-                    });
-                    linearLayout.addView(textView3, dve.o(-2, 48));
-                }
-                if (!(m54Var instanceof ec8) && !(m54Var instanceof md1)) {
-                    TextView textView4 = new TextView(t06Var.getContext());
-                    asb.X(textView4, i, uz5Var);
-                    textView4.setBackgroundDrawable(brb.L0(false));
-                    textView4.setGravity(16);
-                    textView4.setEllipsize(truncateAt);
-                    textView4.setPadding(hm.L(14.0f), 0, hm.L(16.0f), 0);
-                    textView4.setTextSize(1, 14.0f);
-                    textView4.setTag(2);
-                    textView4.setText(nd6.M0(2131747366, null));
-                    textView4.setOnClickListener(new tz5(t06Var, (byte) 3));
-                    linearLayout.addView(textView4, dve.o(-2, 48));
-                }
-                t06Var.I1.addView(linearLayout);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
-                layoutParams.width = -2;
-                layoutParams.height = -2;
-                linearLayout.setLayoutParams(layoutParams);
-                break;
+    public qc6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = sc6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : gl.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(b - 3) : 0), getMeasuredHeight() - 1, pqb.j0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

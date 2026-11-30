@@ -1,57 +1,80 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rnd extends cld {
-    public final transient hfd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class rnd extends mcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final lpd d;
 
-    public rnd(hfd hfdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = hfdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rnd(lpd lpdVar, int i) {
+        super((byte) 10);
+        int size = lpdVar.size();
+        if (i < 0 || i > size) {
+            bv3.g(a8f.c(i, size, "index"));
+            throw null;
         }
-        return false;
+        this.b = size;
+        this.c = i;
+        this.d = lpdVar;
     }
 
-    @Override // zgd
-    public final int h(Object[] objArr) {
-        pkd pkdVar = this.f;
-        if (pkdVar == null) {
-            pkdVar = new mnd(this);
-            this.f = pkdVar;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            kr5.n();
+            return null;
         }
-        return pkdVar.h(objArr);
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        pkd pkdVar = this.f;
-        if (pkdVar == null) {
-            pkdVar = new mnd(this);
-            this.f = pkdVar;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            kr5.n();
+            return null;
         }
-        return pkdVar.listIterator(0);
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

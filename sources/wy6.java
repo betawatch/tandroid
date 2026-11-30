@@ -1,25 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wy6 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final vz6 a;
-    public sy6 b;
+public final /* synthetic */ class wy6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cz6 b;
 
-    public wy6(Context context, String str, oi8 oi8Var, bc9 bc9Var, bc9 bc9Var2, bc9 bc9Var3, bnf bnfVar, Bundle bundle, Bundle bundle2, xk0 xk0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
+    public /* synthetic */ wy6(cz6 cz6Var, byte b) {
+        this.a = b;
+        this.b = cz6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cz6 cz6Var = this.b;
+        switch (b) {
+            case 0:
+                cz6Var.getClass();
+                return;
+            case 1:
+                synchronized (cz6Var.a) {
+                    if (cz6Var.v) {
+                        return;
+                    }
+                    final qca R0 = cz6Var.t.R0();
+                    if (!cz6Var.c.hasMessages(1)) {
+                        qca qcaVar = cz6Var.s.c;
+                        ei8 ei8Var = R0.a;
+                        int i = ei8Var.b;
+                        ei8 ei8Var2 = qcaVar.a;
+                        if (i == ei8Var2.b && ei8Var.e == ei8Var2.e && ei8Var.h == ei8Var2.h && ei8Var.i == ei8Var2.i) {
+                            vy6 vy6Var = cz6Var.g.b;
+                            op5 L = vy6Var.L();
+                            for (int i2 = 0; i2 < L.size(); i2++) {
+                                final by6 by6Var = (by6) L.get(i2);
+                                vy6Var.D0();
+                                final boolean a0 = vy6Var.a0(by6Var, 16);
+                                final boolean a02 = vy6Var.a0(by6Var, 17);
+                                cz6Var.c(by6Var, new bz6() { // from class: xy6
+                                    @Override // bz6
+                                    public final void a(ay6 ay6Var, int i3) {
+                                        ay6Var.i(i3, qca.this, a0, a02, by6Var.c);
+                                    }
+                                });
+                            }
+                            try {
+                                cz6Var.h.l.i(0, R0, true, true, 0);
+                            } catch (RemoteException e) {
+                                bid.d("MediaSessionImpl", "Exception in using media1 API", e);
+                            }
+                        }
+                    }
+                    cz6Var.r();
+                    return;
+                }
+            default:
+                cz6Var.r();
+                return;
         }
-        this.a = new vz6(this, context, str, oi8Var, bc9Var, bc9Var2, bc9Var3, bnfVar, bundle, bundle2, xk0Var);
     }
 }

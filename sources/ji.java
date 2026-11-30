@@ -1,63 +1,115 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ji implements View.OnClickListener {
+public final class ji extends LinearLayout {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
+    public boolean b;
+    public final /* synthetic */ cs7 c;
+    public final Object d;
+    public final /* synthetic */ cs7 e;
+    public final /* synthetic */ cs7 f;
 
-    public /* synthetic */ ji(int i, c61 c61Var, my0 my0Var, long j) {
-        this.b = i;
-        this.d = c61Var;
-        this.e = my0Var;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ji(Context context, fj fjVar, cs7 cs7Var, wm0 wm0Var, xm0 xm0Var) {
+        super(context);
+        this.c = cs7Var;
+        this.e = wm0Var;
+        this.f = xm0Var;
+        this.b = false;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        setWillNotDraw(false);
+        ck9.p(textPaint, gl.M(20.0f));
+        textPaint.setColor(fjVar.a);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-                createconferencecall.random_id = Utilities.b.nextInt();
-                int i = this.b;
-                ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new gh(i, (c61) frameLayout, (my0) obj, this.c));
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.onDraw(canvas);
+                canvas.drawText(":", ((wm0) this.e).getRight() - gl.M(12.0f), (getHeight() / 2.0f) - gl.M(11.0f), (TextPaint) this.d);
                 break;
             default:
-                jk1 jk1Var = (jk1) frameLayout;
-                Activity activity = (Activity) obj;
-                if (view.isEnabled()) {
-                    c61 c61Var = jk1Var.J0;
-                    if (!c61Var.R) {
-                        c61Var.setLoading(true);
-                        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
-                        int i2 = this.b;
-                        tL_payments_getStarsRevenueAdsAccountUrl.peer = ye7.t1(i2).k1(this.c);
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new qm(jk1Var, activity, (byte) 12));
-                        break;
-                    }
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        cs7 cs7Var = this.c;
+        cs7 cs7Var2 = this.e;
+        cs7 cs7Var3 = this.f;
+        switch (b) {
+            case 0:
+                cs7 cs7Var4 = (cs7) this.d;
+                this.b = true;
+                Point point = gl.q;
+                i3 = point.x > point.y ? 3 : 5;
+                cs7Var.setItemCount(i3);
+                cs7Var4.setItemCount(i3);
+                cs7Var2.setItemCount(i3);
+                cs7Var3.setItemCount(i3);
+                cs7Var.getLayoutParams().height = gl.M(42.0f) * i3;
+                cs7Var4.getLayoutParams().height = gl.M(42.0f) * i3;
+                cs7Var2.getLayoutParams().height = gl.M(42.0f) * i3;
+                cs7Var3.getLayoutParams().height = gl.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                xm0 xm0Var = (xm0) cs7Var3;
+                wm0 wm0Var = (wm0) cs7Var2;
+                this.b = true;
+                Point point2 = gl.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                cs7Var.setItemCount(i3);
+                wm0Var.setItemCount(i3);
+                xm0Var.setItemCount(i3);
+                cs7Var.getLayoutParams().height = gl.M(42.0f) * i3;
+                wm0Var.getLayoutParams().height = gl.M(42.0f) * i3;
+                xm0Var.getLayoutParams().height = gl.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ ji(jk1 jk1Var, int i, long j, Activity activity) {
-        this.d = jk1Var;
-        this.b = i;
-        this.c = j;
-        this.e = activity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ji(Context context, cs7 cs7Var, cs7 cs7Var2, cs7 cs7Var3, cs7 cs7Var4) {
+        super(context);
+        this.c = cs7Var;
+        this.d = cs7Var2;
+        this.e = cs7Var3;
+        this.f = cs7Var4;
+        this.b = false;
     }
 }

@@ -1,36 +1,89 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mj4 implements pe0 {
-    public static final AtomicReference a = new AtomicReference();
+public final /* synthetic */ class mj4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nj4 b;
 
-    @Override // pe0
-    public final void a(boolean z) {
-        synchronized (oj4.k) {
-            ArrayList arrayList = new ArrayList(oj4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                oj4 oj4Var = (oj4) obj;
-                if (oj4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = oj4Var.i.iterator();
-                    while (it.hasNext()) {
-                        oj4 oj4Var2 = ((lj4) it.next()).a;
-                        if (!z) {
-                            ((pc3) oj4Var2.h.get()).c();
+    public /* synthetic */ mj4(nj4 nj4Var, byte b) {
+        this.a = b;
+        this.b = nj4Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        ia0 F0;
+        ia0 j;
+        int i;
+        byte b = this.a;
+        nj4 nj4Var = this.b;
+        switch (b) {
+            case 0:
+                nj4Var.c();
+                return;
+            case 1:
+                nj4Var.c();
+                return;
+            default:
+                synchronized (nj4.l) {
+                    gj4 gj4Var = nj4Var.a;
+                    gj4Var.a();
+                    th2 e = th2.e(gj4Var.a);
+                    try {
+                        F0 = nj4Var.c.F0();
+                    } finally {
+                        if (e != null) {
+                            e.Q();
                         }
                     }
                 }
-            }
+                try {
+                    int i2 = F0.b;
+                    if (!(i2 == 5)) {
+                        if (!(i2 == 3)) {
+                            if (nj4Var.d.a(F0)) {
+                                j = nj4Var.d(F0);
+                                nj4Var.g(j);
+                                nj4Var.b(F0, j);
+                                if (j.b == 4) {
+                                    nj4Var.m(j.a);
+                                }
+                                i = j.b;
+                                if (i != 5) {
+                                    nj4Var.k(new pj4());
+                                    return;
+                                } else if (i == 2 || i == 1) {
+                                    nj4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
+                                    return;
+                                } else {
+                                    nj4Var.l(j);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                    }
+                    j = nj4Var.j(F0);
+                    nj4Var.g(j);
+                    nj4Var.b(F0, j);
+                    if (j.b == 4) {
+                    }
+                    i = j.b;
+                    if (i != 5) {
+                    }
+                } catch (pj4 e2) {
+                    nj4Var.k(e2);
+                    return;
+                }
         }
     }
 }

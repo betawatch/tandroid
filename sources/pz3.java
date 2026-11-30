@@ -1,8 +1,70 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pz3 extends View {
+public final /* synthetic */ class pz3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x24 b;
+
+    public /* synthetic */ pz3(x24 x24Var, byte b) {
+        this.a = b;
+        this.b = x24Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x24 x24Var = this.b;
+        switch (b) {
+            case 0:
+                x24Var.X(false);
+                x24Var.C();
+                break;
+            case 1:
+                h14 h14Var = x24Var.S;
+                if (h14Var != null) {
+                    h14Var.F(true);
+                    break;
+                }
+                break;
+            case 2:
+                y14 y14Var = x24Var.u1;
+                if (y14Var != null) {
+                    y14Var.s(x24Var.S.h);
+                    break;
+                }
+                break;
+            case 3:
+                ArrayList<l14> emojipacks = x24Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = x24Var.S.s;
+                        char[] cArr = sx3.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        x24Var.Q.F0();
+                        x24Var.U(i2);
+                        x24Var.E(i2, gl.M(-9.0f));
+                        x24Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                y14 y14Var2 = x24Var.u1;
+                if (y14Var2 != null) {
+                    y14Var2.p();
+                    break;
+                }
+                break;
+            default:
+                x24Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", pdc.h(x24Var.d1).e());
+                x24Var.Z1.presentFragment(new w04(bundle));
+                break;
+        }
+    }
 }

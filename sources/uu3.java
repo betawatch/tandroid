@@ -2,84 +2,61 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class uu3 extends qv3 {
-    public final /* synthetic */ wqb W;
-    public final /* synthetic */ boolean a0;
-    public final /* synthetic */ xu3 b0;
+public final class uu3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uu3(xu3 xu3Var, Context context, rpa rpaVar, wqb wqbVar, boolean z) {
-        super(context, rpaVar, null, 4, true, null);
-        this.b0 = xu3Var;
-        this.W = wqbVar;
-        this.a0 = z;
+    public uu3(Context context) {
+        super(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        nrb.X(editTextBoldCursor, pqb.G6, null);
+        nrb.D(editTextBoldCursor, pqb.H6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((sc6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // qv3
-    public final boolean a() {
-        return this.b0.r && super.a();
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    @Override // qv3
-    public final boolean b() {
-        return this.b0.s;
+    public String getText() {
+        return this.a.getText().toString();
     }
 
-    @Override // qv3
-    public final int h() {
-        return this.b0.a();
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
-    @Override // qv3
-    public final void i(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
-            return;
-        }
-        menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, nd6.M0(2131744887, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nd6.M0(2131753632, null));
-        spannableStringBuilder.setSpan(new bbc(hm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(nd6.M0(2131748809, null));
-        spannableStringBuilder2.setSpan(new bbc(hm.n1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(nd6.M0(2131744058, null));
-        spb spbVar = new spb();
-        spbVar.a |= 8;
-        spannableStringBuilder3.setSpan(new tpb(spbVar, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, nd6.M0(2131746032, null));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        xu3 xu3Var = this.b0;
-        io ioVar = xu3Var.y;
-        lm lmVar = xu3Var.w;
-        if (lmVar != null) {
-            ioVar.u(lmVar.a(brb.v0(xu3Var.x <= 0 ? brb.p7 : brb.P5, this.W), false));
-        }
-        int min = Math.min(hm.L(48.0f), getHeight());
-        boolean z = this.a0;
-        float f = z ? 0.0f : -hm.L(1.0f);
-        ioVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - hm.L((z ? 0 : 44) + 12), f + getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b0.y || super.verifyDrawable(drawable);
     }
 }

@@ -1,37 +1,28 @@
 // default package
 
-import j$.util.Objects;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rn6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+public class rn6 extends z93 {
+    public final int a;
 
-    public rn6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((rn6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rn6(IllegalStateException illegalStateException, sn6 sn6Var) {
+        super(r0.toString(), illegalStateException);
+        int i;
+        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        sb.append(sn6Var == null ? null : sn6Var.a);
+        if (illegalStateException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
+            codecException.getDiagnosticInfo();
+            i = codecException.getErrorCode();
+        } else {
+            i = 0;
         }
-        if (!(obj instanceof rn6)) {
-            return false;
-        }
-        rn6 rn6Var = (rn6) obj;
-        return this.a == rn6Var.a && this.b == rn6Var.b && this.c == rn6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+        this.a = i;
     }
 }

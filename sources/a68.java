@@ -1,80 +1,169 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a68 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
+public final class a68 extends Drawable {
+    public static final /* synthetic */ int j = 0;
+    public float a = gl.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final tl i;
 
-    public /* synthetic */ a68(b68 b68Var, byte b) {
-        this.a = b;
-        this.b = b68Var;
+    public a68(int i, int i2, int i3, long j2) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        tl tlVar = new tl(gl.M(14.0f), null);
+        this.i = tlVar;
+        tlVar.j(j2, false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0077, code lost:
-    
-        if (r4.b.contains(java.lang.Long.valueOf(r9.id)) == false) goto L28;
-     */
-    @Override // rfc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        int i;
-        n68 n68Var;
-        i68 i68Var;
-        byte b = this.a;
-        b68 b68Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                i68 i68Var2 = b68Var.e;
-                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) i68Var2.N.get(num);
-                i68Var2.L = starGift;
-                p68 p68Var = i68Var2.q0;
-                yf9 yf9Var = i68Var2.K;
-                if (starGift != null) {
-                    if (yf9Var != null) {
-                        break;
-                    }
-                    i = ((e) p68Var).currentAccount;
-                    yf9 yf9Var2 = new yf9(i, i68Var2.L.id, new a68(b68Var, (byte) 2));
-                    yf9Var2.x = true;
-                    i68Var2.K = yf9Var2;
-                    yf9Var2.o(false);
-                } else if (yf9Var != null) {
-                    yf9Var.i();
-                    i68Var2.K = null;
-                }
-                i68Var2.e();
-                (p68Var.J.getCurrentPosition() == 1 ? p68Var.n : p68Var.h).d();
-                break;
-            case 1:
-                i68 i68Var3 = b68Var.e;
-                i68Var3.h = ((Integer) obj).intValue();
-                i68Var3.r = null;
-                i68Var3.s = null;
-                i68Var3.J = null;
-                i68Var3.j(true);
-                i68Var3.i();
-                i68Var3.f(true);
-                h68 h68Var = i68Var3.E;
-                if (h68Var != null) {
-                    h68Var.invalidate();
-                }
-                p68 p68Var2 = i68Var3.q0;
-                i68 i68Var4 = p68Var2.n;
-                if (i68Var4 != null && (n68Var = i68Var4.a) != null && (i68Var = p68Var2.h) != null) {
-                    n68Var.a(i68Var.h);
-                    break;
-                }
-                break;
-            default:
-                b68Var.e.d();
-                break;
+    public static a68 a(int i, int i2) {
+        if (i2 < 7) {
+            int[] iArr = pqb.r8;
+            return new a68(pqb.w0(null, iArr[i2], false), pqb.w0(null, iArr[i2], false), pqb.w0(null, iArr[i2], false));
         }
+        td7 td7Var = ce7.s1(i).F3;
+        return b(td7Var != null ? td7Var.d(i2) : null, false);
+    }
+
+    public static a68 b(sd7 sd7Var, boolean z) {
+        if (sd7Var == null) {
+            return new a68(0, 0, 0);
+        }
+        return new a68(sd7Var.f(), (!z || sd7Var.o(pqb.I.o())) ? sd7Var.g() : sd7Var.f(), z ? sd7Var.f() : sd7Var.i());
+    }
+
+    public static a68 c(int i, int i2) {
+        td7 td7Var = ce7.s1(i).G3;
+        return b(td7Var == null ? null : td7Var.d(i2), true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
+        }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = gl.P;
+            rectF.set(this.a - gl.M(3.66f), this.a - gl.M(3.66f), this.a + gl.M(3.66f), this.a + gl.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.f);
+        }
+        canvas.restore();
+        tl tlVar = this.i;
+        if (tlVar != null) {
+            int M = gl.M(14.0f) / 2;
+            tlVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            tlVar.draw(canvas);
+        }
+    }
+
+    public final void e(View view) {
+        tl tlVar = this.i;
+        if (view != null) {
+            if (tlVar != null) {
+                tlVar.l(view);
+            }
+            view.addOnAttachStateChangeListener(new wc(this, (byte) 12));
+        } else if (tlVar != null) {
+            tlVar.b();
+            tlVar.l(null);
+        }
+    }
+
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
+        }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public a68(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

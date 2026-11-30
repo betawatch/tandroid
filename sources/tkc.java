@@ -1,9 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface tkc {
-    qkc f(Class cls, k33 k33Var);
+import android.view.ViewGroup;
 
-    qkc g(rj2 rj2Var, k33 k33Var);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class tkc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
 }

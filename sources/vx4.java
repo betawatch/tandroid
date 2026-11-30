@@ -1,63 +1,47 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vx4 extends rpa {
-    public final /* synthetic */ ay4 m0;
+public final class vx4 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vx4(ay4 ay4Var, Context context) {
-        super(context, null);
-        this.m0 = ay4Var;
+    static {
+        sac.h(new vx4());
     }
 
-    @Override // rpa
-    public final boolean O() {
-        return false;
-    }
-
-    @Override // rpa
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // rpa
-    public final void T(Drawable drawable) {
-        if (drawable instanceof lj7) {
-            ((lj7) drawable).o();
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        p5a p5aVar = (p5a) view;
+        in2 in2Var = tacVar.l;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        p5aVar.x.setVisibility(8);
+        p5aVar.I = null;
+        p5aVar.J = null;
+        de0 de0Var = p5aVar.c;
+        de0Var.setRoundRadius(gl.M(20.0f));
+        de0Var.setImageDrawable(in2Var);
+        ff0 ff0Var = p5aVar.d;
+        ff0Var.k(charSequence);
+        boolean[] zArr = p5aVar.s;
+        zArr[0] = false;
+        p5aVar.setSubtitle(charSequence2);
+        nrb.W(p5aVar.e, zArr[0] ? pqb.n5 : pqb.r5, p5aVar.a);
+        xg2 xg2Var = p5aVar.w;
+        if (xg2Var != null) {
+            xg2Var.setAlpha(1.0f);
         }
-        ay4 ay4Var = this.m0;
-        ay4Var.n1.a = ay4Var.m1.c(drawable);
+        ff0Var.i(null);
+        p5aVar.setDivider(z);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.M) {
-            return super.drawChild(canvas, view, j);
-        }
-        ay4 ay4Var = this.m0;
-        f15 f15Var = ay4Var.n1.a;
-        if (f15Var instanceof g15) {
-            ((g15) f15Var).b(getWidth(), getHeight());
-        }
-        ay4Var.n1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-        return false;
-    }
-
-    @Override // rpa
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.m0.x1;
-        return drawable != null ? drawable : super.getNewDrawable();
-    }
-
-    @Override // rpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.m0.E0();
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        p5a p5aVar = new p5a(context, false, false, kqbVar, false);
+        p5aVar.setCellBackgroundVisible(false);
+        return p5aVar;
     }
 }

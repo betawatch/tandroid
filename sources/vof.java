@@ -1,127 +1,158 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vof extends yda {
-    public final /* synthetic */ e3 b;
+public abstract class vof {
+    public static final bjd a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vof(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        try {
-            return ((rq2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+    static {
+        if (tof.e && tof.d) {
+            int i = alf.a;
         }
+        a = new bjd((byte) 4);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        lfd lfdVar = (lfd) this.b.e;
-        Object key = entry.getKey();
-        rq2 rq2Var = lfdVar.c;
-        rq2Var.getClass();
-        try {
-            obj2 = rq2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection == null) {
-            return true;
-        }
-        int size = collection.size();
-        collection.clear();
-        lfdVar.d -= size;
-        return true;
-    }
-
-    @Override // yda, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return v8f.a(this, collection);
+    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 == 0) {
+            if (i5 <= -12) {
+                return i5;
             }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            Iterator it = collection.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                z |= remove(it.next());
-            }
-            return z;
+            return -1;
         }
+        if (i4 == 1) {
+            int i6 = bArr[i];
+            if (i5 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i4 != 2) {
+                kr5.f();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i5 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i3 = i8 << 16;
+            i5 ^= i7 << 8;
+        }
+        return i5 ^ i3;
     }
 
-    @Override // yda, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
+    
+        return r11 + r0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(String str, byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        char charAt;
+        int length = str.length();
+        int i6 = 0;
+        while (true) {
+            i3 = i + i2;
+            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
+                break;
             }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size >= 3) {
-                ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+            bArr[i5] = (byte) charAt;
+            i6++;
+        }
+        int i7 = i + i6;
+        while (i6 < length) {
+            char charAt2 = str.charAt(i6);
+            if (charAt2 < 128 && i7 < i3) {
+                bArr[i7] = (byte) charAt2;
+                i7++;
+            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
+                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
+                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
+                i7 += 2;
             } else {
-                if (size < 0) {
-                    no5.i(mk9.k(size, "expectedSize cannot be negative but was: "));
-                    return false;
+                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
+                    if (i7 > i3 - 4) {
+                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
+                            throw new uof(i6, length);
+                        }
+                        m6d.k(charAt2, i7);
+                        return 0;
+                    }
+                    int i8 = i6 + 1;
+                    if (i8 != str.length()) {
+                        char charAt3 = str.charAt(i8);
+                        if (Character.isSurrogatePair(charAt2, charAt3)) {
+                            int i9 = i7 + 3;
+                            int codePoint = Character.toCodePoint(charAt2, charAt3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | ep7.O3);
+                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                            i7 += 4;
+                            bArr[i9] = (byte) ((codePoint & 63) | 128);
+                            i6 = i8;
+                        } else {
+                            i6 = i8;
+                        }
+                    }
+                    throw new uof(i6 - 1, length);
                 }
-                ceil = size + 1;
+                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
+                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
+                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
+                i7 += 3;
             }
-            HashSet hashSet = new HashSet(ceil);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            lfd lfdVar = (lfd) this.b.e;
-            fdd fddVar = lfdVar.a;
-            if (fddVar == null) {
-                fddVar = new fdd(lfdVar, lfdVar.c);
-                lfdVar.a = fddVar;
-            }
-            return fddVar.retainAll(hashSet);
+            i6++;
         }
+        return i7;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return ((rq2) this.b.d).size();
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new uof(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        m6d.g(i2 + 4294967296L);
+        return 0;
     }
 }

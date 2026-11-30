@@ -1,55 +1,54 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class u9 implements c56 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ r9 b;
-    public final /* synthetic */ t9 c;
-    public final /* synthetic */ pr2 d;
+public final class u9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ s9 c;
+    public final /* synthetic */ sq2 d;
 
-    public u9(pr2 pr2Var, String str, r9 r9Var, t9 t9Var) {
-        this.d = pr2Var;
-        this.a = str;
-        this.b = r9Var;
-        this.c = t9Var;
+    public /* synthetic */ u9(sq2 sq2Var, String str, s9 s9Var, byte b) {
+        this.a = b;
+        this.d = sq2Var;
+        this.b = str;
+        this.c = s9Var;
     }
 
-    @Override // c56
-    public final void b(f56 f56Var, v46 v46Var) {
-        boolean equals = v46.ON_START.equals(v46Var);
-        String str = this.a;
-        pr2 pr2Var = this.d;
-        if (!equals) {
-            if (v46.ON_STOP.equals(v46Var)) {
-                pr2Var.e.remove(str);
-                return;
-            } else {
-                if (v46.ON_DESTROY.equals(v46Var)) {
-                    pr2Var.e(str);
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        sq2 sq2Var = this.d;
+        s9 s9Var = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) sq2Var.b.get(str);
+                if (num == null) {
+                    uj4.n("Attempting to launch an unregistered ActivityResultLauncher with contract ", s9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
                     return;
                 }
-                return;
-            }
-        }
-        HashMap hashMap = pr2Var.e;
-        Bundle bundle = pr2Var.g;
-        HashMap hashMap2 = pr2Var.f;
-        r9 r9Var = this.b;
-        t9 t9Var = this.c;
-        hashMap.put(str, new w9(r9Var, t9Var));
-        if (hashMap2.containsKey(str)) {
-            Object obj = hashMap2.get(str);
-            hashMap2.remove(str);
-            r9Var.c(obj);
-        }
-        q9 q9Var = (q9) bundle.getParcelable(str);
-        if (q9Var != null) {
-            bundle.remove(str);
-            r9Var.c(t9Var.a(q9Var.b, q9Var.a));
+                sq2Var.d.add(str);
+                try {
+                    sq2Var.b(num.intValue(), s9Var, obj);
+                    return;
+                } catch (Exception e) {
+                    sq2Var.d.remove(str);
+                    throw e;
+                }
+            default:
+                Integer num2 = (Integer) sq2Var.b.get(str);
+                if (num2 == null) {
+                    uj4.n("Attempting to launch an unregistered ActivityResultLauncher with contract ", s9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                    return;
+                }
+                sq2Var.d.add(str);
+                try {
+                    sq2Var.b(num2.intValue(), s9Var, obj);
+                    return;
+                } catch (Exception e2) {
+                    sq2Var.d.remove(str);
+                    throw e2;
+                }
         }
     }
 }

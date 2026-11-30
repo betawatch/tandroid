@@ -1,33 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vdd extends pq2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ rq2 h;
+import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vdd(rq2 rq2Var, byte b) {
-        super(rq2Var, (byte) 0);
-        this.f = b;
-        this.h = rq2Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vdd implements Continuation, c96, cr2, cpe {
+    public static final /* synthetic */ vdd b = new vdd(0);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ vdd(byte b2) {
+        this.a = b2;
     }
 
-    @Override // pq2
-    public final Object b(int i) {
-        byte b = this.f;
-        rq2 rq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = rq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new mfd(rq2Var, i);
+    @Override // c96
+    public final void R(Object obj) {
+        ((o15) obj).getClass();
+    }
+
+    @Override // cpe
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override // cr2
+    public final Object b0(jm2 jm2Var) {
+        switch (this.a) {
+            case 2:
+                synchronized (mlf.class) {
+                    mlf.a(new xjf());
+                }
+                return new pde();
             default:
-                Object[] objArr2 = rq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+                return new xla((Context) jm2Var.a(Context.class));
         }
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

@@ -1,241 +1,169 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
+import android.media.AudioDescriptor;
+import android.media.AudioDeviceInfo;
+import android.media.AudioProfile;
+import android.os.Build;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
+import j$.util.List;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ara implements zqa {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+public abstract class ara {
+    public static final rb9 a = op5.u(12);
 
-    public ara(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
-    }
-
-    @Override // zqa
-    public final void a(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.e;
-        bra braVar = (bra) this.h;
-        asShortBuffer.get(sArr, braVar.j * braVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override // zqa
-    public final void b(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.f;
-        int i2 = ((bra) this.h).b;
-        asShortBuffer.put(sArr, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override // zqa
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((bra) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
-        }
-    }
-
-    @Override // zqa
-    public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        bra braVar = (bra) this.h;
-        int i3 = braVar.h / i2;
-        int i4 = braVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
-            }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
-        }
-    }
-
-    @Override // zqa
-    public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override // zqa
-    public final void f() {
-        this.c = this.a;
-    }
-
-    @Override // zqa
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override // zqa
-    public final Object g() {
-        return (short[]) this.e;
-    }
-
-    @Override // zqa
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override // zqa
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((bra) this.h).k, i);
-    }
-
-    @Override // zqa
-    public final boolean j() {
-        int i = this.a;
-        return i != 0 && ((bra) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
-    }
-
-    @Override // zqa
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            bra braVar = (bra) this.h;
-            int i3 = braVar.b;
-            if (i2 >= i3) {
-                return;
-            }
-            short[] sArr = (short[]) this.f;
-            int i4 = (braVar.k * i3) + i2;
-            short[] sArr2 = (short[]) this.g;
-            int i5 = (i * i3) + i2;
-            short s = sArr2[i5];
-            short s2 = sArr2[i5 + i3];
-            long j3 = braVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            long j6 = j4 - (braVar.m * j2);
-            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
-            i2++;
-        }
-    }
-
-    @Override // zqa
-    public final Object l() {
-        return (short[]) this.g;
-    }
-
-    @Override // zqa
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
+    public static op5 a(AudioDeviceInfo audioDeviceInfo) {
+        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
+        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new xz((byte) 0))));
+        for (AudioProfile audioProfile : audioProfiles) {
+            if (audioProfile.getEncapsulationType() != 1 && xec.N(audioProfile.getFormat())) {
+                for (int i : audioProfile.getChannelMasks()) {
+                    treeSet.add(Integer.valueOf(i));
+                }
             }
         }
+        return op5.q(treeSet);
     }
 
-    @Override // zqa
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((bra) this.h).l, i);
-    }
-
-    @Override // zqa
-    public final int o() {
-        return 2;
-    }
-
-    @Override // zqa
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((bra) this.h).j, i);
-    }
-
-    @Override // zqa
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((bra) this.h).b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((bra) this.h).b;
-        int i5 = op7.d4;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+    public static op5 b(AudioDeviceInfo audioDeviceInfo) {
+        int type;
+        op5 op5Var;
+        int speakerLayoutChannelMask;
+        boolean a2 = ble.a(audioDeviceInfo.getType());
+        rb9 rb9Var = a;
+        if (!a2) {
+            if (audioDeviceInfo.getType() == 1) {
+                return op5.u(4);
             }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
+            int type2 = audioDeviceInfo.getType();
+            int i = Build.VERSION.SDK_INT;
+            if (type2 == 2) {
+                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
+                    return op5.u(Integer.valueOf(speakerLayoutChannelMask));
+                }
+                bid.f("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
+                return rb9Var;
             }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
+            if (i >= 31) {
+                if (audioDeviceInfo.getType() == 10) {
+                    op5 a3 = a(audioDeviceInfo);
+                    if (!a3.isEmpty()) {
+                        return a3;
+                    }
+                    op5 l = yz.l(audioDeviceInfo.getAudioDescriptors());
+                    if (!l.isEmpty()) {
+                        return l;
+                    }
+                } else {
+                    int type3 = audioDeviceInfo.getType();
+                    if (i >= 31 && type3 == 29) {
+                        op5 a4 = a(audioDeviceInfo);
+                        if (!a4.isEmpty()) {
+                            return a4;
+                        }
+                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
+                        if (i >= 34) {
+                            if (i < 34 || audioDescriptors == null) {
+                                mp5 mp5Var = op5.b;
+                                op5Var = rb9.e;
+                            } else {
+                                ArrayList arrayList = new ArrayList();
+                                Iterator<AudioDescriptor> it = audioDescriptors.iterator();
+                                while (it.hasNext()) {
+                                    AudioDescriptor a5 = wz.a(it.next());
+                                    if (a5.getStandard() == 2) {
+                                        byte[] descriptor = a5.getDescriptor();
+                                        if (descriptor.length != 3) {
+                                            bid.f("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
+                                        } else {
+                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
+                                                byte b = descriptor[0];
+                                                r10 = (b & 1) != 0 ? 12 : 0;
+                                                if ((b & 2) != 0) {
+                                                    r10 |= 32;
+                                                }
+                                                if ((b & 4) != 0) {
+                                                    r10 |= 16;
+                                                }
+                                                if ((b & 8) != 0) {
+                                                    r10 |= ep7.V2;
+                                                }
+                                                if ((b & 16) != 0) {
+                                                    r10 |= 1024;
+                                                }
+                                                if ((b & 32) != 0) {
+                                                    r10 |= 768;
+                                                }
+                                                if ((b & 128) != 0) {
+                                                    r10 |= 201326592;
+                                                }
+                                                byte b2 = descriptor[1];
+                                                if ((b2 & 1) != 0) {
+                                                    r10 |= 81920;
+                                                }
+                                                if ((b2 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_13;
+                                                }
+                                                if ((b2 & 4) != 0) {
+                                                    r10 |= 32768;
+                                                }
+                                                if ((b2 & 8) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b2 & 16) != 0) {
+                                                    r10 |= 33554432;
+                                                }
+                                                if ((b2 & 32) != 0) {
+                                                    r10 |= 262144;
+                                                }
+                                                if ((b2 & 64) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b2 & 128) != 0) {
+                                                    r10 |= 3145728;
+                                                }
+                                                byte b3 = descriptor[2];
+                                                if ((b3 & 1) != 0) {
+                                                    r10 |= 655360;
+                                                }
+                                                if ((b3 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_23;
+                                                }
+                                                if ((b3 & 4) != 0) {
+                                                    r10 |= 20971520;
+                                                }
+                                            }
+                                            arrayList.add(Integer.valueOf(r10));
+                                        }
+                                    }
+                                }
+                                List.-EL.sort(arrayList, new sa((byte) 3));
+                                op5Var = op5.q(arrayList);
+                            }
+                            if (!op5Var.isEmpty()) {
+                                return op5Var;
+                            }
+                        }
+                        op5 l2 = yz.l(audioDescriptors);
+                        if (!l2.isEmpty()) {
+                            return l2;
+                        }
+                    }
+                }
             }
-            i2++;
+            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
+                op5 a6 = a(audioDeviceInfo);
+                if (!a6.isEmpty()) {
+                    return a6;
+                }
+            }
         }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        Matrix matrix = (Matrix) this.f;
-        ArrayList arrayList = (ArrayList) this.g;
-        matrix.set((Matrix) te4.l(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        BitSet bitSet = (BitSet) this.e;
-        ArrayList arrayList = (ArrayList) this.g;
-        bitSet.set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public ara(bra braVar) {
-        this.h = braVar;
-        int i = braVar.h;
-        this.d = new short[i];
-        int i2 = i * braVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+        return rb9Var;
     }
 }

@@ -1,69 +1,55 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'd' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class kz1 implements Runnable {
-    public final /* synthetic */ s67 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ s67 d;
-    public final /* synthetic */ TLRPC.User e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final class kz1 {
+    public static final kz1 d;
+    public static final kz1 e;
+    public static final /* synthetic */ kz1[] f;
+    public final jz1 a;
+    public final jz1 b;
+    public final int c;
 
-    public kz1(ChatActivityEnterView chatActivityEnterView, s67 s67Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, s67 s67Var2, TLRPC.User user) {
-        this.f = chatActivityEnterView;
-        this.a = s67Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = s67Var2;
-        this.e = user;
+    static {
+        jz1 jz1Var = jz1.a;
+        jz1 jz1Var2 = jz1.b;
+        kz1 kz1Var = new kz1("VOICE_TO_VIDEO", 0, jz1Var, jz1Var2, R.raw.voice_and_video);
+        d = kz1Var;
+        jz1 jz1Var3 = jz1.c;
+        jz1 jz1Var4 = jz1.d;
+        kz1 kz1Var2 = new kz1("STICKER_TO_KEYBOARD", 1, jz1Var3, jz1Var4, R.raw.sticker_to_keyboard);
+        jz1 jz1Var5 = jz1.e;
+        kz1 kz1Var3 = new kz1("SMILE_TO_KEYBOARD", 2, jz1Var5, jz1Var4, R.raw.smile_to_keyboard);
+        kz1 kz1Var4 = new kz1("VIDEO_TO_VOICE", 3, jz1Var2, jz1Var, R.raw.voice_and_video);
+        e = kz1Var4;
+        kz1 kz1Var5 = new kz1("KEYBOARD_TO_STICKER", 4, jz1Var4, jz1Var3, R.raw.keyboard_to_sticker);
+        jz1 jz1Var6 = jz1.f;
+        f = new kz1[]{kz1Var, kz1Var2, kz1Var3, kz1Var4, kz1Var5, new kz1("KEYBOARD_TO_GIF", 5, jz1Var4, jz1Var6, R.raw.keyboard_to_gif), new kz1("KEYBOARD_TO_SMILE", 6, jz1Var4, jz1Var5, R.raw.keyboard_to_smile), new kz1("GIF_TO_KEYBOARD", 7, jz1Var6, jz1Var4, R.raw.gif_to_keyboard), new kz1("GIF_TO_SMILE", 8, jz1Var6, jz1Var5, R.raw.gif_to_smile), new kz1("SMILE_TO_GIF", 9, jz1Var5, jz1Var6, R.raw.smile_to_gif), new kz1("SMILE_TO_STICKER", 10, jz1Var5, jz1Var3, R.raw.smile_to_sticker), new kz1("STICKER_TO_SMILE", 11, jz1Var3, jz1Var5, R.raw.sticker_to_smile)};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        zv1 zv1Var = chatActivityEnterView.E3;
-        if (chatActivityEnterView.b2.Q() > hm.L(20.0f) || chatActivityEnterView.V0()) {
-            chatActivityEnterView.N0(false);
-            hm.t1(chatActivityEnterView);
-            hm.d3(this, 150L);
-            return;
-        }
-        if (zv1Var != null) {
-            int i = chatActivityEnterView.R;
-            long j = this.a.k.dialog_id;
-            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-            String text = keyboardButtonProto.getText();
-            String url = keyboardButtonProto.getUrl();
-            boolean c = ekb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            s67 s67Var = this.d;
-            n2d b = n2d.b(i, j, this.b, text, url, c ? 1 : 0, s67Var != null ? s67Var.k.id : 0, zv1Var == null ? 0L : zv1Var.k7(), null, false, null, null, 0, false, false);
-            LaunchActivity launchActivity = LaunchActivity.H1;
-            if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
-                eq0 eq0Var = chatActivityEnterView.m0;
-                if (eq0Var != null) {
-                    eq0Var.setOpened(false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.User user = this.e;
-            String F1 = user == null ? null : ye7.t1(chatActivityEnterView.R).F1(user.restriction_reason);
-            if (!TextUtils.isEmpty(F1)) {
-                ye7.t1(chatActivityEnterView.R);
-                ye7.g5(F1, zv1Var);
-            } else {
-                wx0 wx0Var = new wx0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
-                wx0Var.m0 = chatActivityEnterView.D3;
-                wx0Var.x(zv1Var, b);
-                wx0Var.show();
-            }
-        }
+    public kz1(String str, int i, jz1 jz1Var, jz1 jz1Var2, int i2) {
+        this.a = jz1Var;
+        this.b = jz1Var2;
+        this.c = i2;
+    }
+
+    public static kz1 valueOf(String str) {
+        return (kz1) Enum.valueOf(kz1.class, str);
+    }
+
+    public static kz1[] values() {
+        return (kz1[]) f.clone();
     }
 }

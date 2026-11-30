@@ -1,16 +1,24 @@
 // default package
 
-import android.transition.Transition;
-import android.widget.PopupWindow;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class r47 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r47 extends gm {
+    public final /* synthetic */ u47 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r47(u47 u47Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = u47Var;
     }
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
+    @Override // gm, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = i5 + i3;
+        int i7 = this.measuredSize;
+        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
     }
 }

@@ -1,35 +1,50 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vd6 {
-    public final Uri a;
-    public final String b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class vd6 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ yd6 b;
 
-    public vd6(Uri uri) {
-        this(uri, uri.toString());
+    public vd6(yd6 yd6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = yd6Var;
+        this.a = surfaceTextureListener;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
-        if (!(obj instanceof vd6)) {
-            return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
         }
-        vd6 vd6Var = (vd6) obj;
-        return Objects.equals(this.a, vd6Var.a) && Objects.equals(this.b, vd6Var.b);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public vd6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        sz4 sz4Var;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        sz4Var = ((e) this.b).glassEngine;
+        sz4Var.g();
     }
 }

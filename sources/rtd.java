@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rtd implements et7 {
-    public static final rtd a = new rtd();
+import android.os.Parcel;
+import com.google.android.gms.location.LocationResult;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rtd extends r6d implements oif {
+    public static final /* synthetic */ int c = 0;
+    public final qx b;
+
+    public rtd(qx qxVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = qxVar;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void T() {
+        this.b.j().a(new t29(this, (byte) 28));
+    }
+
+    public final void U(d96 d96Var) {
+        qx qxVar = this.b;
+        synchronized (qxVar) {
+            d96 d96Var2 = (d96) qxVar.c;
+            if (d96Var2 != d96Var) {
+                d96Var2.b = null;
+                qxVar.c = d96Var;
+            }
         }
-        throw null;
+    }
+
+    @Override // r6d
+    public final boolean e(Parcel parcel, int i) {
+        byte b = 2;
+        qx qxVar = this.b;
+        byte b2 = 1;
+        if (i == 1) {
+            LocationResult locationResult = (LocationResult) fod.a(parcel, LocationResult.CREATOR);
+            fod.b(parcel);
+            qxVar.j().a(new dcd(locationResult, b));
+            return true;
+        }
+        if (i != 2) {
+            if (i != 3) {
+                return false;
+            }
+            T();
+            return true;
+        }
+        fod.b(parcel);
+        qxVar.j().a(new vdd(b2));
+        return true;
     }
 }

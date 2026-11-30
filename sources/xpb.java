@@ -1,45 +1,97 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class xpb extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (!z) {
-                getCurrentView().setText(charSequence);
-            } else {
-                getNextView().setText(charSequence);
-                showNext();
+public final class xpb extends TextureView {
+    public static Boolean f;
+    public vpb a;
+    public final mn b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
+
+    public xpb(Context context, Runnable runnable) {
+        super(context);
+        this.b = new mn(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new ws5(this, (byte) 5));
+    }
+
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            gl.d3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(ce7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        return bool == null || !bool.booleanValue();
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            wpb wpbVar = (wpb) arrayList.get(i2);
+            if (wpbVar.a == view) {
+                Runnable runnable = wpbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    wpbVar.d = null;
+                }
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (z) {
+            return;
+        }
+        vpb vpbVar = this.a;
+        ArrayList arrayList2 = vpbVar.X;
+        if (vpbVar.b.get()) {
+            Handler handler = vpbVar.getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(5, view));
+                return;
+            }
+            while (i < arrayList2.size()) {
+                upb upbVar = (upb) arrayList2.get(i);
+                if (upbVar.a.contains(view)) {
+                    Runnable runnable2 = upbVar.f;
+                    if (runnable2 != null) {
+                        b(runnable2);
+                        upbVar.f = null;
+                    }
+                    arrayList2.remove(i);
+                    i--;
+                }
+                i++;
             }
         }
-    }
-
-    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            vr8.c();
-        }
-    }
-
-    @Override // android.widget.ViewAnimator
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
-
-    @Override // android.widget.ViewSwitcher
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
-
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
     }
 }

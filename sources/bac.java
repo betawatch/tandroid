@@ -1,97 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class bac extends t99 {
-    public final Context c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
+public final /* synthetic */ class bac implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gac b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public bac(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
-        this.d = twoStepVerificationActivity;
-        this.c = context;
+    public /* synthetic */ bac(gac gacVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = gacVar;
+        this.c = tL_error;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return xa9Var.f == 0;
-    }
-
-    @Override // aa9
-    public final int b() {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (twoStepVerificationActivity.H || twoStepVerificationActivity.J == null) {
-            return 0;
-        }
-        return twoStepVerificationActivity.U;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        return (i == twoStepVerificationActivity.Q || i == twoStepVerificationActivity.T) ? 1 : 0;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        int i2;
-        int i3;
-        int i4 = xa9Var.f;
-        View view = xa9Var.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i4 != 0) {
-            if (i4 == 1) {
-                job jobVar = (job) view;
-                if (i == twoStepVerificationActivity.Q) {
-                    jobVar.setText(nd6.M0(2131745244, null));
-                    return;
-                } else {
-                    if (i == twoStepVerificationActivity.T) {
-                        jobVar.setText(nd6.M0(2131751075, null));
-                        return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        gac gacVar = this.b;
+        switch (b) {
+            case 0:
+                gacVar.A0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                        gacVar.K0(sc6.M0(2131743578, null), tL_error.text);
+                        break;
+                    } else {
+                        int intValue = Utilities.z(tL_error.text).intValue();
+                        gacVar.K0(sc6.M0(2131743578, null), sc6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? sc6.G(intValue, "Seconds", new Object[0]) : sc6.G(intValue / 60, "Minutes", new Object[0])));
+                        break;
                     }
-                    return;
+                } else {
+                    gacVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gacVar.getParentActivity());
+                    alertDialog$Builder.j(sc6.M0(2131747550, null), new x9c(gacVar, (byte) 3));
+                    String M0 = sc6.M0(2131747155, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.U = M0;
+                    hdVar.S = sc6.M0(2131743578, null);
+                    Dialog showDialog = gacVar.showDialog(hdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        break;
+                    }
                 }
-            }
-            return;
+                break;
+            case 1:
+                gacVar.A0();
+                if (tL_error != null) {
+                    if (!tL_error.text.startsWith("CODE_INVALID")) {
+                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                            gacVar.K0(sc6.M0(R.string.AppName, null), tL_error.text);
+                            break;
+                        } else {
+                            int intValue2 = Utilities.z(tL_error.text).intValue();
+                            gacVar.K0(sc6.M0(R.string.AppName, null), sc6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? sc6.G(intValue2, "Seconds", new Object[0]) : sc6.G(intValue2 / 60, "Minutes", new Object[0])));
+                            break;
+                        }
+                    } else {
+                        gacVar.C0();
+                        break;
+                    }
+                } else if (gacVar.getParentActivity() != null) {
+                    gacVar.j0(new w9c(gacVar, (byte) 5));
+                    break;
+                }
+                break;
+            case 2:
+                gacVar.u0(tL_error);
+                break;
+            default:
+                gacVar.p0(tL_error);
+                break;
         }
-        rpb rpbVar = (rpb) view;
-        int i5 = brb.G6;
-        rpbVar.setTag(Integer.valueOf(i5));
-        asb.X(rpbVar.getTextView(), i5, null);
-        i2 = twoStepVerificationActivity.changePasswordRow;
-        if (i == i2) {
-            rpbVar.b(nd6.M0(2131752490, null), true);
-            return;
-        }
-        if (i == twoStepVerificationActivity.P) {
-            rpbVar.b(nd6.M0(2131745245, null), true);
-            return;
-        }
-        i3 = twoStepVerificationActivity.turnPasswordOffRow;
-        if (i == i3) {
-            rpbVar.b(nd6.M0(2131743565, null), true);
-        } else if (i == twoStepVerificationActivity.S) {
-            rpbVar.b(nd6.M0(2131752480, null), false);
-        } else if (i == twoStepVerificationActivity.R) {
-            rpbVar.b(nd6.M0(2131745211, null), false);
-        }
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View rpbVar;
-        Context context = this.c;
-        if (i != 0) {
-            rpbVar = new job(context);
-        } else {
-            rpbVar = new rpb(context);
-            asb.h(brb.d6, null, rpbVar);
-        }
-        return new e99(rpbVar);
     }
 }

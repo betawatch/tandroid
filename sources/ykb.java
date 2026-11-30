@@ -1,6 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface ykb {
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ykb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
+
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
+        }
+        return Math.max(1, i2);
+    }
+
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
+        }
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
+    }
 }

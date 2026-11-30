@@ -1,17 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public interface jy9 {
-    boolean C1(int i);
+public final class jy9 implements View.OnClickListener {
+    public final /* synthetic */ ox0 a;
 
-    zj6 D0();
+    public jy9(ox0 ox0Var) {
+        this.a = ox0Var;
+    }
 
-    void X1(ArrayList arrayList);
-
-    zj6 a1();
-
-    void p(int i);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ky9 ky9Var = (ky9) this.a.d;
+        for (int i = 0; i < ky9Var.e.size(); i++) {
+            y57 y57Var = (y57) ky9Var.e.get(i);
+            boolean z = ky9Var.I;
+            int i2 = pdc.t0;
+            if (z) {
+                tc4.H(k5.a(i2).a).g(y57Var.F0());
+            } else {
+                tc4.H(k5.a(i2).a).Y(y57Var.F0(), y57Var, 0, 0);
+                vq3.q(ky9Var.d).y();
+            }
+        }
+        ky9Var.d(true);
+    }
 }

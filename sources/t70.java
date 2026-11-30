@@ -1,35 +1,21 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class t70 implements us7 {
+    public static final t70 a = new t70();
+    public static final ob4 b = ob4.c("processName");
+    public static final ob4 c = ob4.c("pid");
+    public static final ob4 d = ob4.c("importance");
+    public static final ob4 e = ob4.c("defaultProcess");
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class t70 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
-
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file == null || (listFiles = file.listFiles()) == null) {
-            return;
-        }
-        for (File file2 : listFiles) {
-            if (file2.isDirectory()) {
-                a(file2, arrayList);
-            } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                arrayList.add(new s70(file2));
-            }
-        }
-    }
-
-    public static void b(File file) {
-        String absolutePath;
-        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
-            return;
-        }
-        a.remove(absolutePath);
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        sq8 sq8Var = (sq8) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, sq8Var.a);
+        vs7Var.e(c, sq8Var.b);
+        vs7Var.e(d, sq8Var.c);
+        vs7Var.d(e, sq8Var.d);
     }
 }

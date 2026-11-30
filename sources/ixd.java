@@ -1,38 +1,10 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class ixd {
-    public static RectF a;
-
-    public static void a(Path path, RectF rectF, float f) {
-        if (path == null) {
-            return;
-        }
-        if (a == null) {
-            a = new RectF();
-        }
-        float f2 = 2.0f * f;
-        path.rewind();
-        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
-        path.arcTo(a, 180.0f, 90.0f);
-        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
-        path.arcTo(a, 270.0f, 90.0f);
-        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
-        path.arcTo(a, 0.0f, 90.0f);
-        path.quadTo(f, 0.0f, f, 0.0f);
-        path.cubicTo(hm.L(7.62f), hm.L(-0.5f), hm.L(5.807f), hm.L(-1.502f), hm.L(6.02f), hm.L(-1.386f));
-        path.cubicTo(hm.L(4.814f), hm.L(-0.81f), hm.L(2.706f), hm.L(-0.133f), hm.L(3.6f), hm.L(-0.44f));
-        path.cubicTo(hm.L(1.004f), hm.L(-0.206f), hm.L(-0.047f), hm.L(-0.32f), hm.L(0.247f), hm.L(-0.29f));
-        path.cubicTo(hm.L(-0.334f), hm.L(-1.571f), 0.0f, hm.L(-1.155f), hm.L(-0.06f), hm.L(-1.154f));
-        path.cubicTo(hm.L(1.083f), hm.L(-2.123f), hm.L(1.667f), hm.L(-3.667f), hm.L(1.453f), hm.L(-3.12f));
-        path.cubicTo(hm.L(2.1f), hm.L(-4.793f), hm.L(1.24f), hm.L(-6.267f), hm.L(1.67f), hm.L(-5.53f));
-        float f3 = -f;
-        path.quadTo(0.0f, hm.L(2.187f) + f3, 0.0f, f3);
-        path.close();
-        path.offset(rectF.left, rectF.bottom);
+    public static final iy5 a(iy5 iy5Var) {
+        iy5Var.getClass();
+        return iy5Var.d().c() ? iy5Var : new wr7(iy5Var);
     }
 }

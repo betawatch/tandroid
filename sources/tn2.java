@@ -1,122 +1,136 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tn2 extends plc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class tn2 extends oy0 {
+    public ccc S1;
+    public boolean T1;
+    public final FrameLayout U1;
+    public final boolean V1;
+    public final boolean W1;
+    public int X1;
 
-    public /* synthetic */ tn2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // plc
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ((bq2) view).getClass();
-                break;
-            case 2:
-                fa3 fa3Var = (fa3) view;
-                fa3Var.g3 = i;
-                fa3Var.n3.clear();
-                fa3Var.u3 = fa3Var.B1(6) + fa3Var.D1(6) <= 0;
-                fa3Var.E1();
-                fa3Var.F1(false);
-                fa3Var.x0(0);
-                break;
-        }
-    }
-
-    @Override // plc
-    public final View d(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                zh2 zh2Var = (zh2) obj;
-                return i != 1 ? i != 2 ? (wn2) zh2Var.b : (yn2) zh2Var.d : (vn2) zh2Var.c;
-            case 1:
-                dq2 dq2Var = (dq2) obj;
-                return i == 2 ? dq2Var.w1 : i == 0 ? dq2Var.u1 : dq2Var.v1;
-            case 2:
-                ia3 ia3Var = (ia3) obj;
-                fa3 fa3Var = new fa3(ia3Var, ia3Var.getParentActivity());
-                ia3Var.e.add(fa3Var);
-                return fa3Var;
-            case 3:
-                return (View) ((ym7) obj).m1.get(i);
-            default:
-                p68 p68Var = (p68) obj;
-                if (i == 1) {
-                    return p68Var.h;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x00db  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tn2(Context context, TLRPC.Chat chat, long j, gfc gfcVar) {
+        super((kqb) null, context, false);
+        hx8 hx8Var;
+        int i;
+        int i2;
+        hx8 hx8Var2;
+        TLRPC.User X1 = ce7.s1(this.a).X1(Long.valueOf(j));
+        TLRPC.Chat M0 = ce7.s1(this.a).M0(Long.valueOf(-j));
+        this.W1 = cec.v(X1);
+        this.V1 = fd2.V(M0);
+        this.F1 = false;
+        this.E1 = gl.M(12.0f);
+        this.o1.setTitle(K0());
+        t0(pqb.a7);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.U1 = frameLayout;
+        frameLayout.setPadding(0, gl.M(3.0f), 0, gl.M(3.0f));
+        frameLayout.setLayoutParams(new z99(-1, -2));
+        hx8 hx8Var3 = new hx8(context, null);
+        if (M0 != null) {
+            hx8Var = hx8Var3;
+            i = -1;
+            hx8Var.C(M0, null, M0.title, sc6.H(' ', "Members", M0.participants_count), false, false);
+        } else {
+            hx8Var = hx8Var3;
+            i = -1;
+            if (X1 != null) {
+                i2 = -1;
+                hx8Var2 = hx8Var;
+                hx8Var2.C(X1, null, fg3.l(X1), sc6.M0(2131753141, null), false, false);
+                frameLayout.addView(hx8Var2, que.c(-2.0f, i2));
+                l99 l99Var = this.n1;
+                int i3 = this.u0;
+                l99Var.setPadding(i3, 0, i3, gl.M(64.0f) + gl.n);
+                this.n1.u1();
+                this.n1.setClipToPadding(false);
+                this.n1.setOnItemClickListener(new u(this, (byte) 15));
+                d51 d51Var = new d51(this.J0, context, true);
+                if (chat == null) {
+                    d51Var.setText(sc6.M0(fd2.w(27, chat) ? 2131751931 : 2131751928, null));
+                } else {
+                    d51Var.setText(sc6.M0(2131751896, null));
                 }
-                if (i == 0) {
-                    return p68Var.n;
-                }
-                return null;
+                d51Var.f();
+                d51Var.setOnClickListener(new c0(this, gfcVar, chat, (byte) 25));
+                this.b.addView(d51Var, que.f(48.0f, -1, 80, gl.M(12.0f) + this.u0, 0, gl.M(12.0f) + this.u0, gl.M(12.0f) + gl.n));
+                this.S1.O(false);
+            }
+        }
+        i2 = i;
+        hx8Var2 = hx8Var;
+        frameLayout.addView(hx8Var2, que.c(-2.0f, i2));
+        l99 l99Var2 = this.n1;
+        int i32 = this.u0;
+        l99Var2.setPadding(i32, 0, i32, gl.M(64.0f) + gl.n);
+        this.n1.u1();
+        this.n1.setClipToPadding(false);
+        this.n1.setOnItemClickListener(new u(this, (byte) 15));
+        d51 d51Var2 = new d51(this.J0, context, true);
+        if (chat == null) {
+        }
+        d51Var2.f();
+        d51Var2.setOnClickListener(new c0(this, gfcVar, chat, (byte) 25));
+        this.b.addView(d51Var2, que.f(48.0f, -1, 80, gl.M(12.0f) + this.u0, 0, gl.M(12.0f) + this.u0, gl.M(12.0f) + gl.n));
+        this.S1.O(false);
+    }
+
+    @Override // oy0
+    public final k99 H0(l99 l99Var) {
+        ccc cccVar = new ccc(this.n1, getContext(), this.a, 0, false, new t82(this, (byte) 7), this.J0);
+        this.S1 = cccVar;
+        cccVar.r = false;
+        return cccVar;
+    }
+
+    @Override // oy0
+    public final CharSequence K0() {
+        return sc6.M0(this.W1 ? 2131751939 : 2131751934, null);
+    }
+
+    public final void Z0(gfc gfcVar, boolean z, boolean z2) {
+        if (z2 && !z && !this.W1) {
+            ij.M(getContext(), this.J0, sc6.M0(2131751927, null), sc6.M0(this.V1 ? 2131751930 : 2131751929, null), sc6.M0(2131754479, null), new hb7((Object) this, (Object) gfcVar, z, (byte) 15)).show();
+        } else {
+            gfcVar.a(Boolean.valueOf(z));
+            dismiss();
         }
     }
 
-    @Override // plc
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 3;
-            case 1:
-                return ((dq2) obj).H1 ? 1 : 3;
-            case 2:
-                return 4;
-            case 3:
-                return ((ym7) obj).m1.size();
-            default:
-                return 2;
+    public final void a1(boolean z) {
+        boolean z2;
+        if (this.T1 != z) {
+            this.T1 = z;
+            int i = this.X1 + 1;
+            l99 l99Var = this.n1;
+            View X0 = l99Var.X0(i);
+            if (X0 instanceof p49) {
+                ((p49) X0).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View X02 = l99Var.X0(this.X1 + 2);
+            if (X02 instanceof p49) {
+                ((p49) X02).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.S1.O(true);
+            }
         }
-    }
-
-    @Override // plc
-    public final CharSequence g(int i) {
-        switch (this.a) {
-            case 0:
-                return i != 1 ? i != 2 ? nd6.M0(2131747364, null).toUpperCase() : nd6.M0(2131747363, null).toUpperCase() : nd6.M0(2131747358, null).toUpperCase();
-            case 1:
-            default:
-                return super.g(i);
-            case 2:
-                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : nd6.M0(2131748017, null) : nd6.M0(2131748015, null) : nd6.M0(2131748018, null) : nd6.M0(2131748019, null);
-        }
-    }
-
-    @Override // plc
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                return i;
-            case 1:
-                if (((dq2) this.b).H1 || i == 2) {
-                    return 2;
-                }
-                return i == 0 ? 0 : 1;
-            case 2:
-            default:
-                return super.h(i);
-            case 3:
-            case 4:
-                return i;
-        }
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
     }
 }

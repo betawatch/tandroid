@@ -1,80 +1,48 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jed extends xcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final cfd d;
+public abstract class jed {
+    public static final mf6 a = new mf6("CastDynamiteModule", null);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jed(cfd cfdVar, int i) {
-        super((byte) 5);
-        int size = cfdVar.size();
-        if (i < 0 || i > size) {
-            et3.g(ecf.c(i, size, "index"));
-            throw null;
+    public static cfd a(Context context, nd1 nd1Var, ekd ekdVar, HashMap hashMap) {
+        cfd sedVar;
+        efd b = b(context);
+        ws7 ws7Var = new ws7(context.getApplicationContext());
+        Parcel R = b.R();
+        xnd.d(R, ws7Var);
+        xnd.c(R, nd1Var);
+        xnd.d(R, ekdVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = yed.b;
+        if (readStrongBinder == null) {
+            sedVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            sedVar = queryLocalInterface instanceof cfd ? (cfd) queryLocalInterface : new sed(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
         }
-        this.b = size;
-        this.c = i;
-        this.d = cfdVar;
+        T.recycle();
+        return sedVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            no5.n();
-            return null;
+    public static efd b(Context context) {
+        try {
+            IBinder b = ft3.c(context, ft3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof efd ? (efd) queryLocalInterface : new efd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (ct3 e) {
+            throw new hi7(e);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            no5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

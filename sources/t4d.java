@@ -1,14 +1,18 @@
 // default package
 
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.Window;
-import java.util.List;
+import android.os.Build;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class t4d {
-    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
-        callback.onProvideKeyboardShortcuts(list, menu, i);
+public final class t4d {
+    public s4d a;
+
+    public t4d(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new r4d(dd3.b(i, interpolator, j));
+        } else {
+            this.a = new p4d(i, interpolator, j);
+        }
     }
 }

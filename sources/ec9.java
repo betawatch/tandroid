@@ -1,44 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ec9 extends wq5 {
-    public final transient oq5 d;
-    public final transient fc9 e;
+public final class ec9 extends c4 {
+    public static final Parcelable.Creator<ec9> CREATOR = new qy6((byte) 17);
+    public final Bundle a;
+    public ps b;
 
-    public ec9(oq5 oq5Var, fc9 fc9Var) {
-        this.d = oq5Var;
-        this.e = fc9Var;
+    public ec9(Bundle bundle) {
+        this.a = bundle;
     }
 
-    @Override // eq5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
-    }
-
-    @Override // wq5, eq5
-    public final kq5 h() {
-        return this.e;
-    }
-
-    @Override // eq5
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override // eq5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final xcc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.d.size();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.b(parcel, 2, this.a);
+        a1f.s(parcel, r);
     }
 }

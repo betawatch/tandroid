@@ -1,65 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i5a implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l5a b;
+public final class i5a extends FrameLayout {
+    public final kqb a;
+    public final TextView b;
 
-    public /* synthetic */ i5a(l5a l5aVar, byte b) {
-        this.a = b;
-        this.b = l5aVar;
+    public i5a(Context context, kqb kqbVar) {
+        super(context);
+        this.a = kqbVar;
+        nrb.h(pqb.e7, kqbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        ks2.t(textView, 1, 14.0f);
+        nrb.X(textView, pqb.f7, kqbVar);
+        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
+        addView(textView, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ArrayList arrayList = l5aVar.b2;
-                pk7 pk7Var = l5aVar.q2;
-                l5aVar.i2 = str;
-                byte b2 = l5aVar.m2;
-                if (b2 == 1) {
-                    hm.r(pk7Var);
-                    hm.d3(pk7Var, 350L);
-                    break;
-                } else if (b2 == 2) {
-                    if (!TextUtils.isEmpty(str)) {
-                        hm.r(pk7Var);
-                        hm.d3(pk7Var, 350L);
-                        break;
-                    } else {
-                        hm.r(pk7Var);
-                        arrayList.clear();
-                        arrayList.addAll(oo0.f(l5aVar.l2.id));
-                        l5aVar.i1(false, true);
-                        l5aVar.f1(true);
-                        break;
-                    }
-                } else if (b2 == 3) {
-                    l5aVar.i1(false, true);
-                    l5aVar.f1(true);
-                    break;
-                }
-                break;
-            default:
-                List list = (List) obj;
-                ArrayList arrayList2 = l5aVar.b2;
-                if (!TextUtils.isEmpty(l5aVar.i2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    l5aVar.j1(true, true);
-                    l5aVar.f1(true);
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        nrb.X(this.b, i, this.a);
     }
 }

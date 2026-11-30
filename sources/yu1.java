@@ -1,66 +1,20 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yu1 implements ofc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ seb b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ my0 d;
+public final class yu1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ pi7 a;
 
-    public /* synthetic */ yu1(my0 my0Var, seb sebVar, View view, byte b) {
-        this.a = b;
-        this.d = my0Var;
-        this.b = sebVar;
-        this.c = view;
+    public yu1(pi7 pi7Var) {
+        this.a = pi7Var;
     }
 
-    @Override // ofc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        leb lebVar = null;
-        View view = this.c;
-        seb sebVar = this.b;
-        my0 my0Var = this.d;
-        switch (b) {
-            case 0:
-                dv1 dv1Var = (dv1) my0Var;
-                Runnable runnable = (Runnable) obj2;
-                Long l = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    hm.c3(new vj1(dv1Var, l, (byte) 24));
-                    dv1Var.dismiss();
-                    sebVar.Y(null);
-                } else {
-                    if ((view instanceof hha) && view.isAttachedToWindow()) {
-                        lebVar = neb.b((hha) view);
-                    }
-                    sebVar.Y(lebVar);
-                }
-                hm.c3(runnable);
-                break;
-            default:
-                sxa sxaVar = (sxa) my0Var;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    hm.c3(new naa(sxaVar, l2, (byte) 14));
-                    sebVar.Y(null);
-                    uva uvaVar = sxaVar.U2;
-                    if (uvaVar != null) {
-                        uvaVar.dismiss();
-                        sxaVar.U2 = null;
-                    }
-                } else {
-                    if ((view instanceof hha) && view.isAttachedToWindow()) {
-                        lebVar = neb.b((hha) view);
-                    }
-                    sebVar.Y(lebVar);
-                }
-                hm.c3(runnable2);
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.q(1.0f);
     }
 }

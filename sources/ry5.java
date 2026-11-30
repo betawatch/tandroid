@@ -1,72 +1,39 @@
 // default package
 
-import java.util.Date;
-import java.util.HashMap;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ry5 implements r44 {
-    public static final py5 f;
-    public static final py5 h;
-    public final HashMap a;
-    public final HashMap b;
-    public final oy5 c;
-    public boolean d;
-    public static final oy5 e = new oy5((byte) 0);
-    public static final qy5 n = new qy5();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ry5 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ sy5 c;
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [py5] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [py5] */
-    static {
-        final byte b = 0;
-        f = new agc() { // from class: py5
-            @Override // q44
-            public final void a(Object obj, Object obj2) {
-                switch (b) {
-                    case 0:
-                        ((bgc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((bgc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        h = new agc() { // from class: py5
-            @Override // q44
-            public final void a(Object obj, Object obj2) {
-                switch (b2) {
-                    case 0:
-                        ((bgc) obj2).b((String) obj);
-                        break;
-                    default:
-                        ((bgc) obj2).c(((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        };
+    public ry5(sy5 sy5Var, boolean z, View view) {
+        this.c = sy5Var;
+        this.a = z;
+        this.b = view;
     }
 
-    public ry5() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, h);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, n);
-        hashMap.remove(Date.class);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        sy5 sy5Var = this.c;
+        if (z) {
+            sy5Var.b = view.getRootView();
+        }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(sy5Var.j);
+        view2.addOnLayoutChangeListener(sy5Var.i);
     }
 
-    @Override // r44
-    public final r44 a(Class cls, et7 et7Var) {
-        this.a.put(cls, et7Var);
-        this.b.remove(cls);
-        return this;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        sy5 sy5Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(sy5Var.j);
+        view2.removeOnLayoutChangeListener(sy5Var.i);
     }
 }

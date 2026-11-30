@@ -1,51 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jnf extends fff {
-    public static final jnf r = new jnf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
-
-    public jnf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+public final class jnf extends lnf {
+    @Override // lnf
+    public final void a(long j, Object obj) {
+        ykf ykfVar = (ykf) ((qmf) tof.g(obj, j));
+        if (ykfVar.a) {
+            ykfVar.a = false;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        s9f.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // fff, zgd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // zgd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // zgd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // zgd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // lnf
+    public final void b(long j, Object obj, Object obj2) {
+        qmf qmfVar = (qmf) tof.g(obj, j);
+        qmf qmfVar2 = (qmf) tof.g(obj2, j);
+        int size = qmfVar.size();
+        int size2 = qmfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((ykf) qmfVar).a) {
+                qmfVar = qmfVar.zzg(size2 + size);
+            }
+            qmfVar.addAll(qmfVar2);
+        }
+        if (size > 0) {
+            qmfVar2 = qmfVar;
+        }
+        tof.i(obj, j, qmfVar2);
     }
 }

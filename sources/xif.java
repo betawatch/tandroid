@@ -1,13 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xif {
-    public final mdf a;
-    public final nkf b;
+public final class xif extends imf {
+    private static final xif zzb;
+    private int zzd;
+    private String zze = "";
+    private long zzf;
+    private long zzg;
+    private yif zzh;
 
-    public /* synthetic */ xif(ufb ufbVar) {
-        this.a = (mdf) ufbVar.b;
-        this.b = (nkf) ufbVar.c;
+    static {
+        xif xifVar = new xif();
+        zzb = xifVar;
+        imf.e(xif.class, xifVar);
+    }
+
+    @Override // imf
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new fof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new xif();
+        }
+        if (i2 == 4) {
+            return new jgf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

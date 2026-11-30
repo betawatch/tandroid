@@ -1,26 +1,31 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class wd5 extends j66 {
-    public final /* synthetic */ xd5 S2;
+public final class wd5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wd5(xd5 xd5Var, xd5 xd5Var2, Activity activity, int i, int i2, wqb wqbVar) {
-        super(i, i2, wqbVar, activity, xd5Var2);
-        this.S2 = xd5Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - gl.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
-    @Override // my0, android.app.Dialog, android.content.DialogInterface, bh0
-    public final void dismiss() {
-        super.dismiss();
-        this.S2.C0 = false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(40.0f), TLObject.FLAG_30));
     }
 
-    @Override // my0
-    public final void w() {
-        this.S2.C0 = false;
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

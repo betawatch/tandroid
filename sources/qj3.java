@@ -1,32 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qj3 extends sm0 {
-    @Override // sm0
-    public final int B1() {
-        return hm.L(48.0f);
+public final class qj3 extends or4 {
+    public final /* synthetic */ byte L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qj3(Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.L = b;
     }
 
-    @Override // u99, android.view.ViewGroup, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // sm0, u99, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+        switch (this.L) {
+            case 0:
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
+                break;
+            default:
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,66 +1,72 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class l09 extends c4 {
-    public static final Parcelable.Creator<l09> CREATOR;
-    public final p09 a;
-    public final qie b;
-    public final ArrayList c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class l09 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    static {
-        mqd.y(2, opd.a, opd.b);
-        CREATOR = new vcd((byte) 27);
+    public l09() {
+        a();
     }
 
-    public l09(String str, byte[] bArr, ArrayList arrayList) {
-        qie qieVar = qie.c;
-        qie o = qie.o(bArr.length, bArr);
-        hze.h(str);
-        try {
-            this.a = p09.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (o09 e) {
-            throw new IllegalArgumentException(e);
+    public final void a() {
+        int M = gl.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, gl.O(4.98f));
+        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(f, gl.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.O(1.0f));
+        this.c = gl.p;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c != gl.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
+        canvas.restore();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l09)) {
-            return false;
-        }
-        l09 l09Var = (l09) obj;
-        ArrayList arrayList = l09Var.c;
-        if (!this.a.equals(l09Var.a) || !fye.a(this.b, l09Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = awd.b(this.b.p());
-        return b10.k(yqb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        this.a.getClass();
-        m1f.l(parcel, 2, "public-key");
-        m1f.c(parcel, 3, this.b.p());
-        m1f.p(parcel, 4, this.c);
-        m1f.s(parcel, r);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

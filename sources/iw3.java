@@ -1,22 +1,46 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class iw3 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ nw3 a;
+public final class iw3 extends a0f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public iw3(nw3 nw3Var) {
-        this.a = nw3Var;
+    public /* synthetic */ iw3(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        nw3 nw3Var = this.a;
-        p1d p1dVar = nw3Var.m1;
-        if (nw3Var.I0() && p1dVar.f()) {
-            p1dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
+    @Override // a0f
+    public final void a() {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                ((mw3) viewGroup).j3 = false;
+                break;
+            case 1:
+                ((x19) viewGroup).w = false;
+                break;
+            default:
+                ((y3a) viewGroup).y1 = false;
+                break;
+        }
+    }
+
+    @Override // a0f
+    public final void b() {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                ((mw3) viewGroup).j3 = true;
+                break;
+            case 2:
+                ((y3a) viewGroup).y1 = true;
+                break;
         }
     }
 }

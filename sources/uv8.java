@@ -1,51 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xia b;
+public final class uv8 extends xga {
+    public final /* synthetic */ e U2;
+    public final /* synthetic */ pia V2;
 
-    public /* synthetic */ uv8(xia xiaVar, byte b) {
-        this.a = b;
-        this.b = xiaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uv8(pia piaVar, Context context, String str, String str2, kqb kqbVar, e eVar) {
+        super(context, null, str, false, str2, false, kqbVar);
+        this.V2 = piaVar;
+        this.U2 = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xia xiaVar = this.b;
-        switch (b) {
-            case 0:
-                uza uzaVar = xiaVar.e;
-                uzaVar.getClass();
-                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
-                int i = uzaVar.a;
-                reorderstargiftcollections.peer = ye7.t1(i).k1(uzaVar.b);
-                ArrayList arrayList = uzaVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
+    @Override // xga
+    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        e31 b0;
+        if (!z || (b0 = e31.b0(this.U2)) == null) {
+            return;
+        }
+        if (ej6Var.m() == 1) {
+            long j = ej6Var.j(0);
+            if (j == pdc.h(this.a).n) {
+                w21 G = b0.G(R.raw.saved_messages, 5000, gl.T2(sc6.a0(null, null, 2131749740, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = this.a;
+                if (j < 0) {
+                    w21 G2 = b0.G(R.raw.forward, 5000, gl.T2(sc6.a0(null, null, 2131749744, tL_forumTopic != null ? tL_forumTopic.title : ce7.s1(i2).M0(Long.valueOf(-j)).title)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    w21 G3 = b0.G(R.raw.forward, 5000, gl.T2(sc6.a0(null, null, 2131749744, ce7.s1(i2).X1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
                 }
-                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
-                uzaVar.j();
-                break;
-            case 1:
-                xiaVar.setReorderingCollections(true);
-                break;
-            case 2:
-                xiaVar.a();
-                break;
-            default:
-                xiaVar.p();
-                break;
+            }
+        } else {
+            w21 Q = b0.Q(R.raw.forward, 36, gl.T2(sc6.G(ej6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(ej6Var.m()))));
+            Q.s = false;
+            Q.j();
+        }
+        try {
+            this.V2.performHapticFeedback(3);
+        } catch (Exception unused) {
         }
     }
 }

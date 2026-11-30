@@ -1,93 +1,54 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class g82 extends t99 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public String e;
-    public final /* synthetic */ i82 f;
+public final class g82 extends f9b {
+    public final /* synthetic */ byte S = 0;
+    public final /* synthetic */ View T;
 
-    public g82(i82 i82Var, Context context) {
-        this.f = i82Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g82(mdc mdcVar) {
+        super(null, false);
+        this.T = mdcVar;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return xa9Var.f == 0;
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.d.size() + 2;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        return i == b() - 1 ? 2 : 0;
-    }
-
-    @Override // aa9
-    public final void f() {
-        super.f();
-        this.f.P();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
-    @Override // aa9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(xa9 xa9Var, int i) {
-        Object obj;
-        if (xa9Var.f != 0) {
-            return;
-        }
-        l39 l39Var = (l39) xa9Var.a;
-        boolean z = i != b() + (-2);
-        int i2 = i - 1;
-        if (i2 >= 0) {
-            ArrayList arrayList = this.d;
-            if (i2 < arrayList.size()) {
-                obj = arrayList.get(i2);
-                if (obj instanceof p39) {
-                    return;
+    @Override // f9b
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                h82 h82Var = (h82) view;
+                h82Var.I.getOrCreateStoryViewer().H(h82Var.getContext(), j, new td1(this, (byte) 21));
+                break;
+            case 1:
+                ((m59) view).b(j);
+                break;
+            default:
+                mdc mdcVar = (mdc) view;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.getOrCreateStoryViewer().getClass();
+                    Q.getOrCreateStoryViewer().H(mdcVar.getContext(), j, a9b.a((l99) mdcVar.getParent()));
+                    break;
                 }
-                p39 p39Var = (p39) obj;
-                l39Var.a(p39Var, this.e, z);
-                l39Var.d.a(this.f.x.contains(Integer.valueOf(p39Var.a)), false);
-                return;
-            }
-        }
-        obj = null;
-        if (obj instanceof p39) {
+                break;
         }
     }
 
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View l39Var;
-        Context context = this.c;
-        if (i == 0) {
-            l39Var = new l39(this.f.a, context, false);
-        } else if (i != 1) {
-            l39Var = new View(context);
-            l39Var.setTag(-33024);
-        } else {
-            l39Var = new View(context);
-            l39Var.setLayoutParams(new ja9(-1, hm.L(56.0f)));
-            l39Var.setTag(-33024);
-        }
-        return new e99(l39Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g82(m59 m59Var, kqb kqbVar) {
+        super(kqbVar, false);
+        this.T = m59Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g82(h82 h82Var) {
+        super(null, true);
+        this.T = h82Var;
     }
 }

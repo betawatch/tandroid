@@ -1,46 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oq1 extends j57 {
-    public final /* synthetic */ zv1 f;
+public final /* synthetic */ class oq1 implements lg7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oq1(zv1 zv1Var, Context context, int i, s67 s67Var) {
-        super(context);
-        this.f = zv1Var;
-        this.a = null;
-        if (!s67Var.g4()) {
-            s67Var.O4();
+    public /* synthetic */ oq1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+    }
+
+    @Override // lg7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                cv1 cv1Var = ((qq1) obj).b;
+                if (i > 0 && cv1Var.getParentActivity() != null) {
+                    e31.b0(cv1Var).m(this.b ? d31.H : d31.J, i, 0, 0, cv1Var.Ca).j();
+                    break;
+                }
+                break;
+            default:
+                pq1 pq1Var = (pq1) obj;
+                cv1 cv1Var2 = pq1Var.b.b;
+                if (i < 50) {
+                    cv1Var2.Ha(cv1Var2.s4, true);
+                    break;
+                } else {
+                    TLRPC.Chat chat = cv1Var2.e;
+                    TLRPC.User user = cv1Var2.f;
+                    boolean z = this.b;
+                    ij.r(cv1Var2, true, chat, user, false, false, false, z, new td1(pq1Var, z));
+                    break;
+                }
         }
-        xl4 xl4Var = new xl4(context, null);
-        this.c = xl4Var;
-        xl4Var.e(brb.G8, brb.i6, -1);
-        xl4Var.setViewType(13);
-        xl4Var.setIsSingleCell(false);
-        addView(xl4Var, dve.c(-1.0f, -2));
-        n86 n86Var = new n86(context, null);
-        this.b = n86Var;
-        n86Var.setTextSize(1, 14.0f);
-        n86Var.setGravity(19);
-        asb.X(n86Var, brb.E8, null);
-        asb.G(n86Var, brb.Xc, null);
-        n86Var.setEllipsize(TextUtils.TruncateAt.END);
-        n86Var.setSingleLine();
-        n86Var.setLines(1);
-        n86Var.setMaxLines(1);
-        addView(n86Var, dve.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = ye7.t1(i).i1(-s67.B0(s67Var.k));
-        tL_channels_getMessageAuthor.id = s67Var.e1();
-        n86Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new c32(this, i, (byte) 3));
-        setBackground(brb.Y(brb.w0(null, brb.I5, false), 6, 0));
-        setEnabled(false);
     }
 }

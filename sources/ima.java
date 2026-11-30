@@ -1,103 +1,127 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Map;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ima {
-    public final e93 a;
-    public final jma b;
-    public final Context c;
-    public final String d;
-    public final tjb e;
-    public final LinkedHashSet f;
+public final class ima extends oib implements ft4 {
+    public final /* synthetic */ byte a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ kma c;
 
-    public ima(Context context, String str, Set set, e93 e93Var, jma jmaVar) {
-        set.getClass();
-        km8 km8Var = new km8((byte) 1, context, str);
-        this.a = e93Var;
-        this.b = jmaVar;
-        this.c = context;
-        this.d = str;
-        this.e = new tjb(km8Var);
-        this.f = set == lma.a ? null : new LinkedHashSet(set);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ima(kma kmaVar, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
+        this.a = b;
+        this.c = kmaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
-    
-        if (r4.isEmpty() == false) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(Object obj, gy2 gy2Var) {
-        hma hmaVar;
-        Object obj2;
-        int i;
-        if (gy2Var instanceof hma) {
-            hmaVar = (hma) gy2Var;
-            int i2 = hmaVar.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                hmaVar.d = i2 - TLObject.FLAG_31;
-                obj2 = hmaVar.b;
-                i = hmaVar.d;
-                boolean z = true;
-                if (i != 0) {
-                    w0f.b(obj2);
-                    hmaVar.a = this;
-                    hmaVar.d = 1;
-                    obj2 = this.a.invoke(obj, hmaVar);
-                    bz2 bz2Var = bz2.a;
-                    if (obj2 == bz2Var) {
-                        return bz2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        okb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    this = hmaVar.a;
-                    w0f.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    return Boolean.FALSE;
-                }
-                LinkedHashSet linkedHashSet = this.f;
-                tjb tjbVar = this.e;
-                if (linkedHashSet != null) {
-                    SharedPreferences sharedPreferences = (SharedPreferences) tjbVar.getValue();
-                    if (!linkedHashSet.isEmpty()) {
-                        Iterator it = linkedHashSet.iterator();
-                        while (it.hasNext()) {
-                            if (sharedPreferences.contains((String) it.next())) {
-                                break;
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        byte b = this.a;
+        kma kmaVar = this.c;
+        switch (b) {
+            case 0:
+                ima imaVar = new ima(kmaVar, ix2Var, (byte) 0);
+                imaVar.b = obj;
+                return imaVar;
+            default:
+                ima imaVar2 = new ima(kmaVar, ix2Var, (byte) 1);
+                imaVar2.b = obj;
+                return imaVar2;
+        }
+    }
+
+    @Override // ft4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        bca bcaVar = (bca) obj;
+        ix2 ix2Var = (ix2) obj2;
+        switch (b) {
+        }
+        return ((ima) create(bcaVar, ix2Var)).invokeSuspend(xbcVar);
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        boolean z;
+        byte b = this.a;
+        kma kmaVar = this.c;
+        switch (b) {
+            case 0:
+                k0f.b(obj);
+                bca bcaVar = (bca) this.b;
+                kmaVar.d.getClass();
+                return bca.a(bcaVar, null, iub.a(), null, 5);
+            default:
+                k0f.b(obj);
+                bca bcaVar2 = (bca) this.b;
+                qq8 qq8Var = kmaVar.f;
+                boolean d = kmaVar.d(bcaVar2);
+                Map map = bcaVar2.c;
+                if (map != null) {
+                    qq8Var.getClass();
+                    z = false;
+                    if (!qq8Var.f) {
+                        ArrayList c = t4.c(qq8Var.a);
+                        ArrayList arrayList = new ArrayList();
+                        int size = c.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = c.get(i);
+                            i++;
+                            sq8 sq8Var = (sq8) obj2;
+                            oq8 oq8Var = (oq8) map.get(sq8Var.a);
+                            oz7 oz7Var = oq8Var != null ? new oz7(sq8Var, oq8Var) : null;
+                            if (oz7Var != null) {
+                                arrayList.add(oz7Var);
                             }
                         }
+                        if (!arrayList.isEmpty()) {
+                            int size2 = arrayList.size();
+                            int i2 = 0;
+                            while (i2 < size2) {
+                                Object obj3 = arrayList.get(i2);
+                                i2++;
+                                oz7 oz7Var2 = (oz7) obj3;
+                                sq8 sq8Var2 = (sq8) oz7Var2.a;
+                                oq8 oq8Var2 = (oq8) oz7Var2.b;
+                                boolean a = us5.a(qq8Var.a(), sq8Var2.a);
+                                int i3 = sq8Var2.b;
+                                if (a) {
+                                    if (i3 == oq8Var2.a && us5.a((String) qq8Var.d.getValue(), oq8Var2.b)) {
+                                    }
+                                } else if (i3 != oq8Var2.a) {
+                                }
+                            }
+                        }
+                        z = true;
                     }
-                    z = false;
-                    return Boolean.valueOf(z);
+                    if (z) {
+                        Log.d("FirebaseSessions", "Cold app start detected");
+                    }
+                } else {
+                    Log.d("FirebaseSessions", "No process data map");
+                    z = true;
                 }
-                Map<String, ?> all = ((SharedPreferences) tjbVar.getValue()).getAll();
-                all.getClass();
-            }
-        }
-        hmaVar = new hma(this, gy2Var);
-        obj2 = hmaVar.b;
-        i = hmaVar.d;
-        boolean z2 = true;
-        if (i != 0) {
-        }
-        if (((Boolean) obj2).booleanValue()) {
+                boolean c2 = kmaVar.c(bcaVar2);
+                if (z) {
+                    map = qq8Var.b(h34.a);
+                } else if (c2) {
+                    map = qq8Var.b(map);
+                }
+                fca fcaVar = z ? null : bcaVar2.a;
+                if (!d && !z) {
+                    return c2 ? bca.a(bcaVar2, null, null, qq8Var.b(map), 3) : bcaVar2;
+                }
+                fca a2 = kmaVar.b.a(fcaVar);
+                lca lcaVar = kmaVar.c;
+                cxd.b(uge.a(lcaVar.e), new jca(lcaVar, a2, null));
+                qq8Var.f = true;
+                return new bca(a2, null, map);
         }
     }
 }

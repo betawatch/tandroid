@@ -1,257 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.Serializable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Random;
-import java.util.TimeZone;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class gf0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class gf0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Object c;
 
-    public gf0(ik2 ik2Var, byte[] bArr) {
-        this.f = ik2Var;
-        this.a = ik2Var.e;
-        this.c = ik2Var.d;
-        this.d = ik2Var.f;
-        tke tkeVar = new tke();
-        tkeVar.a = 0L;
-        tkeVar.b = 0L;
-        tkeVar.c = 0;
-        if (yke.a == null) {
-            synchronized (kde.a) {
-                if (yke.a == null) {
-                    yke.a = new yke[0];
-                }
-            }
-        }
-        tkeVar.d = yke.a;
-        byte[] bArr2 = xmd.b;
-        tkeVar.e = bArr2;
-        tkeVar.f = bArr2;
-        tkeVar.h = "";
-        tkeVar.n = "";
-        tkeVar.r = "";
-        tkeVar.s = 180000L;
-        tkeVar.w = bArr2;
-        tkeVar.x = "";
-        tkeVar.y = xmd.a;
-        tkeVar.E = false;
-        this.e = tkeVar;
-        this.b = false;
-        tkeVar.E = idd.a(ik2Var.a);
-        ik2Var.h.getClass();
-        tkeVar.a = System.currentTimeMillis();
-        ik2Var.h.getClass();
-        tkeVar.b = SystemClock.elapsedRealtime();
-        tkeVar.s = TimeZone.getDefault().getOffset(tkeVar.a) / 1000;
-        tkeVar.f = bArr;
+    public gf0(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        this.b = -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0165  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        List e;
-        String str;
-        String str2;
-        int i;
-        long parseLong;
-        long parseLong2;
-        boolean g;
-        fje fjeVar;
-        ik2 ik2Var = (ik2) this.f;
-        if (this.b) {
-            okb.g("do not reuse LogEventBuilder");
-            return;
-        }
-        boolean z = true;
-        z = true;
-        z = true;
-        z = true;
-        this.b = true;
-        ejf ejfVar = new ejf(ik2Var.b, ik2Var.c, this.a, (String) this.c, (hfe) this.d);
-        tke tkeVar = (tke) this.e;
-        m1e m1eVar = new m1e(ejfVar, tkeVar);
-        Context context = ik2Var.i.a;
-        byte b = 0;
-        int i2 = tkeVar != null ? tkeVar.c : 0;
-        boolean booleanValue = ((Boolean) off.i.a()).booleanValue();
-        x9d x9dVar = null;
-        String str3 = ejfVar.h;
-        int i3 = ejfVar.c;
-        if (booleanValue) {
-            if (str3 == null || str3.isEmpty()) {
-                str3 = i3 >= 0 ? String.valueOf(i3) : null;
-            }
-            if (str3 != null) {
-                if (context == null) {
-                    e = Collections.EMPTY_LIST;
-                } else {
-                    ConcurrentHashMap concurrentHashMap = off.e;
-                    ied iedVar = (ied) concurrentHashMap.get(str3);
-                    if (iedVar == null) {
-                        gq9 gq9Var = off.c;
-                        gje f = gje.f();
-                        gq9Var.getClass();
-                        cgd cgdVar = new cgd(gq9Var, str3, f);
-                        iedVar = (ied) concurrentHashMap.putIfAbsent(str3, cgdVar);
-                        if (iedVar == null) {
-                            iedVar = cgdVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int currentPage;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                jf0 jf0Var = (jf0) obj;
+                if (jf0Var.a && jf0Var.getParent() != null && this.b == jf0Var.c) {
+                    jf0Var.a = false;
+                    if (jf0Var.q()) {
+                        try {
+                            jf0Var.performHapticFeedback(0);
+                        } catch (Exception unused) {
                         }
-                    }
-                    e = ((gje) iedVar.a()).e();
-                }
-                Iterator it = e.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
+                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                        jf0Var.onTouchEvent(obtain);
+                        obtain.recycle();
                         break;
                     }
-                    fje fjeVar2 = (fje) it.next();
-                    if (!fjeVar2.f() || fjeVar2.e() == 0 || fjeVar2.e() == i2) {
-                        if (!off.b(off.a(off.d(context), fjeVar2.g()), fjeVar2.h(), fjeVar2.i())) {
-                            z = false;
-                            break;
+                }
+                break;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                py1 py1Var = chatActivityEnterView.V0;
+                if (py1Var != null && (currentPage = py1Var.getCurrentPage()) != this.b) {
+                    this.b = currentPage;
+                    boolean z = chatActivityEnterView.m4;
+                    boolean z2 = currentPage == 1 || currentPage == 2;
+                    chatActivityEnterView.m4 = z2;
+                    boolean z3 = chatActivityEnterView.n4;
+                    chatActivityEnterView.n4 = currentPage == 0;
+                    if (chatActivityEnterView.o4) {
+                        if (chatActivityEnterView.G2 != 0) {
+                            chatActivityEnterView.Z1(currentPage != 0 ? 1 : 2, true);
+                            chatActivityEnterView.Q();
+                        } else if (!z2) {
+                            chatActivityEnterView.a2(false, true, false, true);
                         }
                     }
-                }
-            }
-        } else {
-            if (str3 == null || str3.isEmpty()) {
-                str3 = i3 >= 0 ? String.valueOf(i3) : null;
-            }
-            if (str3 != null) {
-                if (context == null || !off.c(context)) {
-                    str = null;
-                } else {
-                    HashMap hashMap = off.f;
-                    ied iedVar2 = (ied) hashMap.get(str3);
-                    if (iedVar2 == null) {
-                        gq9 gq9Var2 = off.d;
-                        gq9Var2.getClass();
-                        rfd rfdVar = new rfd(gq9Var2, str3, x9dVar, z ? (byte) 1 : (byte) 0);
-                        hashMap.put(str3, rfdVar);
-                        iedVar2 = rfdVar;
-                    }
-                    str = (String) iedVar2.a();
-                }
-                if (str != null) {
-                    int indexOf = str.indexOf(44);
-                    if (indexOf >= 0) {
-                        str2 = str.substring(0, indexOf);
-                        i = indexOf + 1;
-                    } else {
-                        str2 = "";
-                        i = 0;
-                    }
-                    int indexOf2 = str.indexOf(47, i);
-                    if (indexOf2 <= 0) {
-                        Log.e("LogSamplerImpl", str.length() != 0 ? "Failed to parse the rule: ".concat(str) : new String("Failed to parse the rule: "));
-                    } else {
-                        try {
-                            parseLong = Long.parseLong(str.substring(i, indexOf2));
-                            parseLong2 = Long.parseLong(str.substring(indexOf2 + 1));
-                        } catch (NumberFormatException e2) {
-                            Log.e("LogSamplerImpl", str.length() != 0 ? "parseLong() failed while parsing: ".concat(str) : new String("parseLong() failed while parsing: "), e2);
-                        }
-                        if (parseLong < 0 || parseLong2 < 0) {
-                            StringBuilder sb = new StringBuilder(72);
-                            sb.append("negative values not supported: ");
-                            sb.append(parseLong);
-                            sb.append("/");
-                            sb.append(parseLong2);
-                            Log.e("LogSamplerImpl", sb.toString());
-                        } else {
-                            eje j = fje.j();
-                            j.b();
-                            ((fje) j.b).k(str2);
-                            j.b();
-                            ((fje) j.b).l(parseLong);
-                            j.b();
-                            ((fje) j.b).m(parseLong2);
-                            vqd c = j.c();
-                            byte byteValue = ((Byte) c.a(1)).byteValue();
-                            if (byteValue == 1) {
-                                g = true;
-                            } else if (byteValue == 0) {
-                                g = false;
-                            } else {
-                                t1e t1eVar = t1e.c;
-                                t1eVar.getClass();
-                                g = t1eVar.a(c.getClass()).g(c);
-                                c.a(2);
-                            }
-                            if (!g) {
-                                throw new fr2();
-                            }
-                            fjeVar = (fje) c;
-                            if (fjeVar != null) {
-                                z = off.b(off.a(off.d(context), fjeVar.g()), fjeVar.h(), fjeVar.i());
-                            }
-                        }
+                    if (z != chatActivityEnterView.m4 || z3 != chatActivityEnterView.n4) {
+                        chatActivityEnterView.P(true);
+                        break;
                     }
                 }
-                fjeVar = null;
-                if (fjeVar != null) {
+                break;
+            case 2:
+                int i = this.b;
+                xe2 xe2Var = (xe2) obj;
+                y99 layoutManager = xe2Var.v1.getLayoutManager();
+                if (layoutManager != null) {
+                    int min = i > xe2Var.J1 ? Math.min(i + 1, xe2Var.q1.d.size() - 1) : Math.max(i - 1, 0);
+                    se2 se2Var = xe2Var.A1;
+                    se2Var.a = min;
+                    layoutManager.v0(se2Var);
                 }
-            }
+                xe2Var.J1 = i;
+                break;
+            case 3:
+                int i2 = this.b;
+                z08 z08Var = (z08) obj;
+                if (((gf0) z08Var.f) == this) {
+                    ArrayList arrayList = new ArrayList();
+                    TextView textView = (TextView) ((ArrayList) z08Var.b).get(i2);
+                    Property property = View.SCALE_X;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
+                    Property property2 = View.SCALE_Y;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
+                    Property property3 = View.ALPHA;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
+                    TextView textView2 = (TextView) ((ArrayList) z08Var.c).get(i2);
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 1.0f));
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    z08Var.e = animatorSet;
+                    animatorSet.setDuration(150L);
+                    ((AnimatorSet) z08Var.e).playTogether(arrayList);
+                    ((AnimatorSet) z08Var.e).addListener(new yd5((Object) this, (byte) 25));
+                    ((AnimatorSet) z08Var.e).start();
+                    break;
+                }
+                break;
+            case 4:
+                pha phaVar = (pha) obj;
+                if (phaVar.a && phaVar.getParent() != null && this.b == phaVar.c) {
+                    phaVar.a = false;
+                    try {
+                        phaVar.performHapticFeedback(0);
+                    } catch (Exception unused2) {
+                    }
+                    int i3 = phaVar.h;
+                    if (i3 >= 0) {
+                        phaVar.y.c(((CharSequence) phaVar.F.get(i3)).toString(), true);
+                    }
+                    MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    phaVar.onTouchEvent(obtain2);
+                    obtain2.recycle();
+                    break;
+                }
+                break;
+            case 5:
+                ((i9d) obj).b(this.b);
+                break;
+            default:
+                ((lof) obj).H.b(this.b);
+                break;
         }
-        if (!z) {
-            new y4b(x9dVar, b).a(Status.e);
-            return;
-        }
-        tb4 tb4Var = ik2Var.g;
-        tb4Var.getClass();
-        tb4Var.d(2, new bke(m1eVar, tb4Var.i));
     }
 
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
-            return null;
-        }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
-            }
-        }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
+    public /* synthetic */ gf0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public gf0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+    public /* synthetic */ gf0(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.c = viewGroup;
     }
 }

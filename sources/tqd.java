@@ -1,52 +1,51 @@
 // default package
 
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class tqd implements Cloneable {
-    public final vqd a;
-    public vqd b;
-    public boolean c = false;
+public final class tqd extends aqd {
+    public final /* synthetic */ brd s;
 
-    public tqd(vqd vqdVar) {
-        this.a = vqdVar;
-        this.b = (vqd) vqdVar.a(4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tqd(brd brdVar) {
+        super((byte) 4);
+        this.s = brdVar;
     }
 
-    public final void a(vqd vqdVar) {
-        b();
-        vqd vqdVar2 = this.b;
-        t1e t1eVar = t1e.c;
-        t1eVar.getClass();
-        t1eVar.a(vqdVar2.getClass()).d(vqdVar2, vqdVar);
+    @Override // aqd
+    public final lpd B() {
+        return new nqd(this);
     }
 
-    public final void b() {
-        if (this.c) {
-            vqd vqdVar = (vqd) this.b.a(4);
-            vqd vqdVar2 = this.b;
-            t1e t1eVar = t1e.c;
-            t1eVar.getClass();
-            t1eVar.a(vqdVar.getClass()).d(vqdVar, vqdVar2);
-            this.b = vqdVar;
-            this.c = false;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
         }
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
     }
 
-    public final vqd c() {
-        boolean z = this.c;
-        vqd vqdVar = this.b;
-        if (z) {
-            return vqdVar;
-        }
-        t1e t1eVar = t1e.c;
-        t1eVar.getClass();
-        t1eVar.a(vqdVar.getClass()).b(vqdVar);
-        this.c = true;
-        return this.b;
+    @Override // aqd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return s8f.a(this.s.entrySet());
     }
 
-    public final /* synthetic */ Object clone() {
-        tqd tqdVar = (tqd) this.a.a(5);
-        tqdVar.a(c());
-        return tqdVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override // y6d
+    public final mcc u() {
+        return A().listIterator(0);
     }
 }

@@ -1,90 +1,131 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bxc implements mfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jxc b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+public final class bxc {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public /* synthetic */ bxc(jxc jxcVar, c cVar, long j, byte b) {
-        this.a = b;
-        this.b = jxcVar;
-        this.c = cVar;
-        this.d = j;
+    public bxc() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override // mfc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        final jxc jxcVar = this.b;
-        switch (b) {
-            case 0:
-                final rfc rfcVar = (rfc) obj3;
-                final byte b2 = 0;
-                this.c.n0(jxcVar.f, jxcVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? jxcVar.n0() : null, null, jxcVar.n, new rfc() { // from class: dxc
-                    @Override // rfc
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        rfc rfcVar2 = rfcVar;
-                        jxc jxcVar2 = jxcVar;
-                        String str = (String) obj4;
-                        jxcVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                rfcVar2.a(str);
-                                if (!c.K(str) && str == null) {
-                                    jxcVar2.fragmentView.postDelayed(new xwc(jxcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                rfcVar2.a(str);
-                                if (!c.K(str) && str == null) {
-                                    jxcVar2.fragmentView.postDelayed(new xwc(jxcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new axc(jxcVar, (byte) 2));
-                break;
-            default:
-                String str = (String) obj;
-                final rfc rfcVar2 = (rfc) obj3;
-                final byte b3 = 1;
-                this.c.n0(jxcVar.f, jxcVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? jxcVar.n0() : null, null, jxcVar.n, new rfc() { // from class: dxc
-                    @Override // rfc
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        rfc rfcVar22 = rfcVar2;
-                        jxc jxcVar2 = jxcVar;
-                        String str2 = (String) obj4;
-                        jxcVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                rfcVar22.a(str2);
-                                if (!c.K(str2) && str2 == null) {
-                                    jxcVar2.fragmentView.postDelayed(new xwc(jxcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                rfcVar22.a(str2);
-                                if (!c.K(str2) && str2 == null) {
-                                    jxcVar2.fragmentView.postDelayed(new xwc(jxcVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new axc(jxcVar, (byte) 3));
-                break;
+    public final axc a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
+        axc axcVar = new axc();
+        axcVar.l = 1.0f;
+        axcVar.a = f2;
+        axcVar.b = f3;
+        double d = f4;
+        axcVar.c = ((float) Math.cos(d)) * f5;
+        axcVar.d = ((float) Math.sin(d)) * f5;
+        axcVar.e = f6;
+        axcVar.f = f7;
+        axcVar.g = f8;
+        axcVar.k = f[this.b.nextInt(6)];
+        axcVar.h = e(0.0f, 90.0f);
+        axcVar.i = e(-180.0f, 180.0f);
+        arrayList.add(axcVar);
+        return axcVar;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = gl.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            axc axcVar = (axc) arrayList.get(size);
+            float f2 = axcVar.j + min;
+            axcVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= axcVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-axcVar.g) * min);
+                    float f3 = axcVar.c * exp;
+                    axcVar.c = f3;
+                    float f4 = axcVar.d * exp;
+                    axcVar.d = f4;
+                    axcVar.a = (f3 * min) + axcVar.a;
+                    axcVar.b = (f4 * min) + axcVar.b;
+                    axcVar.h = (axcVar.i * min) + axcVar.h;
+                    float f5 = axcVar.j / axcVar.f;
+                    float max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.35f) / 0.65f));
+                    float min2 = (1.0f - ((3.0f - (max * 2.0f)) * (max * max))) * Math.min(1.0f, 8.0f * f5) * axcVar.l;
+                    float B = mqb.B(f5, 0.5f, 1.0f, axcVar.e);
+                    int save = canvas.save();
+                    canvas.translate(axcVar.a, axcVar.b);
+                    canvas.rotate(axcVar.h);
+                    canvas.scale(B, B);
+                    int i = axcVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return me4.A(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = gl.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                bxc bxcVar = this;
+                axc a = bxcVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = bxcVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = bxcVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = gl.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

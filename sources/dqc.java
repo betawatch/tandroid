@@ -1,39 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dqc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gqc b;
-
-    public /* synthetic */ dqc(gqc gqcVar, byte b) {
-        this.a = b;
-        this.b = gqcVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gqc gqcVar = this.b;
-        switch (b) {
-            case 0:
-                gqcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gqcVar.invalidate();
-                break;
-            case 1:
-                gqcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gqcVar.invalidate();
-                break;
-            case 2:
-                gqcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gqcVar.invalidate();
-                break;
-            default:
-                gqcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gqcVar.invalidate();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class dqc {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

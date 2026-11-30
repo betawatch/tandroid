@@ -1,88 +1,126 @@
 // default package
 
+import android.app.KeyguardManager;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class fj0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public final ej0 a;
+    public final BiometricManager b;
+    public final aj4 c;
 
-    public fj0(Context context, dj0 dj0Var, nmb nmbVar) {
-        this.a = context;
-        this.c = dj0Var;
-        this.d = nmbVar;
-        this.e = new gjf(this, true);
-        this.f = new gjf(this, false);
+    public fj0(ej0 ej0Var) {
+        Context context = ej0Var.a;
+        this.a = ej0Var;
+        int i = Build.VERSION.SDK_INT;
+        this.b = i >= 29 ? cj0.b(context) : null;
+        this.c = i <= 29 ? new aj4(context) : null;
     }
 
-    public final void a() {
-        this.a = null;
-        if (((d8a) this.f) != null) {
-            Utilities.e.a((d8a) this.f);
-        }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(hp5 hp5Var) {
-        if (hp5Var == null) {
-            return null;
-        }
-        return c(hp5Var.c, hp5Var.a, hp5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return null;
-        }
-        if (TextUtils.equals((String) this.a, str)) {
-            Bitmap bitmap2 = (Bitmap) this.c;
-            if (bitmap2 != null) {
-                return bitmap2;
+    public final int a(int i) {
+        BiometricPrompt.CryptoObject b;
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = 1;
+        if (i2 >= 30) {
+            BiometricManager biometricManager = this.b;
+            if (biometricManager != null) {
+                return dj0.a(biometricManager, i);
             }
-            if (((d8a) this.f) != null) {
-                return null;
+            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+            return 1;
+        }
+        if (!kud.c(i)) {
+            return -2;
+        }
+        if (i != 0) {
+            ej0 ej0Var = this.a;
+            Context context = ej0Var.a;
+            if (uy5.a(context) != null) {
+                int i4 = 0;
+                if (kud.b(i)) {
+                    KeyguardManager a = uy5.a(context);
+                    return a == null ? false : uy5.b(a) ? 0 : 11;
+                }
+                if (i2 != 29) {
+                    if (i2 != 28) {
+                        return b();
+                    }
+                    if (context == null || context.getPackageManager() == null || !mw7.a(context.getPackageManager())) {
+                        return 12;
+                    }
+                    KeyguardManager a2 = uy5.a(ej0Var.a);
+                    return !(a2 == null ? false : uy5.b(a2)) ? b() : b() == 0 ? 0 : -1;
+                }
+                if ((i & ep7.d4) == 255) {
+                    BiometricManager biometricManager2 = this.b;
+                    if (biometricManager2 != null) {
+                        return cj0.a(biometricManager2);
+                    }
+                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                    return 1;
+                }
+                Method c = cj0.c();
+                if (c != null && (b = eie.b(eie.a())) != null) {
+                    try {
+                        Object invoke = c.invoke(this.b, b);
+                        if (invoke instanceof Integer) {
+                            return ((Integer) invoke).intValue();
+                        }
+                        Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
+                    } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
+                        Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
+                    }
+                }
+                BiometricManager biometricManager3 = this.b;
+                if (biometricManager3 == null) {
+                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
+                } else {
+                    i3 = cj0.a(biometricManager3);
+                }
+                String str = Build.MODEL;
+                if (Build.VERSION.SDK_INT < 30 && str != null) {
+                    for (String str2 : context.getResources().getStringArray(R.array.assume_strong_biometrics_models)) {
+                        if (str.equals(str2)) {
+                            return i3;
+                        }
+                    }
+                }
+                if (i3 != 0) {
+                    return i3;
+                }
+                KeyguardManager a3 = uy5.a(ej0Var.a);
+                if (!(a3 == null ? false : uy5.b(a3))) {
+                    i4 = b();
+                } else if (b() != 0) {
+                    i4 = -1;
+                }
+                return i4;
             }
         }
-        if (((d8a) this.f) != null) {
-            Utilities.e.a((d8a) this.f);
-        }
-        this.a = str;
-        aq3 aq3Var = Utilities.e;
-        d8a d8aVar = new d8a(this, bitmap, i, i2, str, z);
-        this.f = d8aVar;
-        aq3Var.c(d8aVar);
-        return (Bitmap) this.c;
+        return 12;
     }
 
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
+    public final int b() {
+        aj4 aj4Var = this.c;
+        if (aj4Var == null) {
+            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
+            return 1;
         }
-        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public fj0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        Context context = aj4Var.a;
+        FingerprintManager c = zi4.c(context);
+        if (c == null || !zi4.e(c)) {
+            return 12;
+        }
+        FingerprintManager c2 = zi4.c(context);
+        return (c2 == null || !zi4.d(c2)) ? 11 : 0;
     }
 }

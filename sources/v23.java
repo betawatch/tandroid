@@ -1,35 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v23 extends wt4 implements kt4 {
-    public final /* synthetic */ byte a;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.CancellationSignal;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
+import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
+import java.util.concurrent.Executor;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v23 implements rs4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ v23(Object obj, Object obj2, byte b) {
         this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // rs4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
             case 0:
-                ((s33) this.receiver).getClass();
-                break;
+                CancellationSignal cancellationSignal = (CancellationSignal) obj3;
+                x23 x23Var = (x23) obj2;
+                Context context = x23Var.e;
+                jh0 jh0Var = (jh0) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!m33.a(cancellationSignal)) {
+                    Intent intent = new Intent(context, (Class<?>) HiddenActivity.class);
+                    z23.a(x23Var.i, intent, "BEGIN_SIGN_IN");
+                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", jh0Var.a);
+                    try {
+                        context.startActivity(intent);
+                    } catch (Exception unused) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!m33.a(cancellationSignal)) {
+                            x23Var.f().execute(new ee2(x23Var, (byte) 20));
+                        }
+                    }
+                }
+                return xbcVar;
             case 1:
-                ((s33) this.receiver).getClass();
-                break;
+                CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
+                e33 e33Var = (e33) obj2;
+                Context context2 = e33Var.e;
+                PendingIntent pendingIntent = (PendingIntent) obj;
+                pendingIntent.getClass();
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!m33.a(cancellationSignal2)) {
+                    Intent intent2 = new Intent(context2, (Class<?>) HiddenActivity.class);
+                    z23.a(e33Var.i, intent2, "CREATE_PUBLIC_KEY_CREDENTIAL");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
+                    try {
+                        context2.startActivity(intent2);
+                    } catch (Exception unused2) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!m33.a(cancellationSignal2)) {
+                            Executor executor = e33Var.g;
+                            if (executor == null) {
+                                us5.e("executor");
+                                throw null;
+                            }
+                            executor.execute(new c33(e33Var, (byte) 0));
+                        }
+                    }
+                }
+                return xbcVar;
             case 2:
-                ((s33) this.receiver).getClass();
-                break;
-            case 3:
-                ((s33) this.receiver).getClass();
-                break;
+                j33 j33Var = (j33) obj2;
+                Context context3 = j33Var.e;
+                n88 n88Var = (n88) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!m33.a((CancellationSignal) obj3)) {
+                    Intent intent3 = new Intent(context3, (Class<?>) IdentityCredentialApiHiddenActivity.class);
+                    intent3.setFlags(65536);
+                    intent3.putExtra("RESULT_RECEIVER", z23.c(j33Var.i));
+                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", n88Var.a);
+                    intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
+                    context3.startActivity(intent3);
+                }
+                return xbcVar;
             default:
-                ((s33) this.receiver).getClass();
-                break;
+                ((jf5) obj3).c.removeCallbacks((ftd) obj2);
+                return xbcVar;
         }
-        return s33.b((String) obj, (String) obj2);
     }
 }

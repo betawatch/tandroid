@@ -1,31 +1,21 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ou5 extends jw5 {
+    public final rs4 e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ou5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu5 b;
-
-    public /* synthetic */ ou5(qu5 qu5Var, byte b) {
-        this.a = b;
-        this.b = qu5Var;
+    public ou5(rs4 rs4Var) {
+        this.e = rs4Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        qu5 qu5Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new gu5(qu5Var, tL_error, tLObject, (byte) 1));
-                break;
-            default:
-                hm.c3(new hi5(qu5Var, tL_error, (byte) 12));
-                break;
-        }
+    @Override // jw5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // jw5
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

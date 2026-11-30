@@ -1,23 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface vca {
-    void a(oba obaVar, int i);
+public final class vca {
+    public static final vca a;
+    public static final vca b;
+    public static final /* synthetic */ vca[] c;
 
-    void b(oba obaVar);
+    static {
+        vca vcaVar = new vca("CRASHLYTICS", 0);
+        a = vcaVar;
+        vca vcaVar2 = new vca("PERFORMANCE", 1);
+        b = vcaVar2;
+        c = new vca[]{vcaVar, vcaVar2, new vca("MATT_SAYS_HI", 2)};
+    }
 
-    void d(oba obaVar, int i);
+    public static vca valueOf(String str) {
+        return (vca) Enum.valueOf(vca.class, str);
+    }
 
-    void e(oba obaVar);
-
-    void f(oba obaVar, boolean z);
-
-    void j(oba obaVar, int i);
-
-    void k(oba obaVar, int i);
-
-    void p(oba obaVar, String str);
-
-    void q(oba obaVar, String str);
+    public static vca[] values() {
+        return (vca[]) c.clone();
+    }
 }

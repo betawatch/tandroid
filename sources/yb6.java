@@ -1,40 +1,30 @@
 // default package
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yb6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ac6 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yb6 extends FrameLayout {
+    public final int a;
 
-    public /* synthetic */ yb6(ac6 ac6Var, byte b) {
-        this.a = b;
-        this.b = ac6Var;
+    public yb6(Context context, int i, int i2) {
+        super(context);
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, que.e(-2, -2, 17));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xg8 xg8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        ac6 ac6Var = this.b;
-        switch (b) {
-            case 0:
-                xg8 xg8Var2 = ac6Var.a;
-                if (xg8Var2 != null) {
-                    xg8Var2.e();
-                    break;
-                }
-                break;
-            default:
-                lfb lfbVar = ac6Var.c;
-                if (lfbVar != null && ac6Var.P() && (xg8Var = ac6Var.a) != null && xg8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    lfbVar.S();
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    }
+
+    public yb6(Context context) {
+        this(context, gl.M(40.0f), gl.M(54.0f));
     }
 }

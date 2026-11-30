@@ -1,27 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ln4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final /* synthetic */ mn4 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ln4 extends jx2 {
+    public kn4 a;
+    public yq8 b;
+    public z01 c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public int f;
 
-    public ln4(mn4 mn4Var, Context context, int i) {
-        this.e = mn4Var;
-        this.d = context;
-        this.b = i;
-        int L = hm.L(18.0f);
-        this.c = L;
-        on4 on4Var = mn4Var.Q;
-        bn4 bn4Var = on4.p;
-        LinearLayout b = on4Var.b(context, null, true, false, false);
-        b.setPadding(L, 0, L, 0);
-        this.a = b;
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= TLObject.FLAG_31;
+        return qoe.a(null, null, false, this);
     }
 }

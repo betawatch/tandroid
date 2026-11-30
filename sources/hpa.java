@@ -1,26 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hpa implements s1a {
-    @Override // s1a
-    public final boolean c() {
-        return true;
-    }
+import android.graphics.Canvas;
 
-    @Override // s1a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // s1a
-    public final r1a e(long j) {
-        u1a u1aVar = new u1a(j, 0L);
-        return new r1a(u1aVar, u1aVar);
-    }
-
-    @Override // s1a
-    public final long h() {
-        return -9223372036854775807L;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class hpa extends Canvas {
 }

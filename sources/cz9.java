@@ -1,61 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cz9 extends EditTextBoldCursor {
-    public final lm N1;
-    public int O1;
-    public final io P1;
-    public final /* synthetic */ wqb Q1;
+public final class cz9 implements TextWatcher {
+    public final q10 a;
+    public final l7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz9(Context context, wqb wqbVar) {
-        super(context);
-        this.Q1 = wqbVar;
-        this.N1 = new lm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, r53.h);
-        ioVar.w(hm.L(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+    public cz9(l7 l7Var, q10 q10Var) {
+        this.a = q10Var;
+        this.b = l7Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.N1.a(brb.v0(this.O1 < 0 ? brb.p7 : brb.P5, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
+    public final void a() {
+        this.e = true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(36.0f), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
+        }
+        this.c = obj;
+        this.a.l(this.b);
+        if (isEmpty || !isEmpty2 || this.e) {
+            return;
+        }
+        b(false);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 12 - charSequence.length();
-            ioVar.a();
-            ioVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
+    public final void b(boolean z) {
+        if (this.d != z) {
+            q10 q10Var = this.a;
+            if (q10Var.c()) {
+                if (z) {
+                    q10Var.i();
+                } else {
+                    q10Var.h();
+                }
+                this.d = z;
+            }
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

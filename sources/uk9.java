@@ -1,103 +1,88 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class uk9 implements jm9 {
-    public final /* synthetic */ n27 a;
-    public final /* synthetic */ ml0 b;
-    public final /* synthetic */ hl9 c;
+public final class uk9 {
+    public final mk0 a;
+    public final int b;
+    public final /* synthetic */ xk9 c;
 
-    public uk9(hl9 hl9Var, n27 n27Var, ml0 ml0Var) {
-        this.c = hl9Var;
-        this.a = n27Var;
-        this.b = ml0Var;
+    public uk9(xk9 xk9Var, mk0 mk0Var, int i) {
+        this.c = xk9Var;
+        this.a = mk0Var;
+        this.b = i;
     }
 
-    @Override // jm9
-    public final void a() {
-        n27 n27Var = this.a;
-        n27Var.a = (byte) 3;
-        hl9 hl9Var = this.c;
-        hl9Var.h4.remove(n27Var);
-        hl9Var.t4(this.b, n27Var);
-        hl9Var.p3.onContentChanged();
-    }
-
-    @Override // jm9
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            n27 n27Var = this.a;
-            n27Var.j = i;
-            n27Var.k = i2;
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        if (TextUtils.isEmpty(str) || !ll9.c(inlineButtonType) || (d = d()) == null) {
+            return;
         }
-        View E1 = this.c.E1(this.b);
-        if (E1 instanceof em9) {
-            E1.requestLayout();
-            E1.invalidate();
+        int i = this.b;
+        boolean z = i >= 0 && i < d.buttons.size();
+        if (z || d.buttons.size() < 8) {
+            xk9 xk9Var = this.c;
+            kj9 kj9Var = xk9Var.R3;
+            if (kj9Var != null) {
+                kj9Var.d();
+            }
+            TL_keyboard.PageButton pageButton = z ? d.buttons.get(i) : new TL_keyboard.PageButton();
+            pageButton.text = uo9.f(str);
+            pageButton.type = inlineButtonType;
+            if (pageButton.style == null) {
+                pageButton.style = new TL_keyboard.RichButtonStyle();
+            }
+            if (!z) {
+                d.buttons.add(pageButton);
+            }
+            xk9Var.g3.O(false);
+            kj9 kj9Var2 = xk9Var.R3;
+            if (kj9Var2 != null) {
+                kj9Var2.h();
+            }
+            xk9Var.p3.onContentChanged();
         }
     }
 
-    @Override // jm9
-    public final void c(TLRPC.Photo photo) {
+    public final void b() {
         int i;
-        int i2;
-        n27 n27Var = this.a;
-        n27Var.g = photo;
-        n27Var.a = (byte) 2;
-        TLRPC.PhotoSize w = ad4.w(photo.sizes, hm.Y0(false), false, null, false);
-        if (w != null && (i = w.w) > 0 && (i2 = w.h) > 0) {
-            n27Var.j = i;
-            n27Var.k = i2;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d == null || (i = this.b) < 0 || i >= d.buttons.size()) {
+            return;
         }
-        ml0 ml0Var = this.b;
-        TL_iv.PageBlock L3 = hl9.L3(ml0Var, n27Var);
-        if (L3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) L3).photo_id = photo.id;
+        xk9 xk9Var = this.c;
+        kj9 kj9Var = xk9Var.R3;
+        if (kj9Var != null) {
+            kj9Var.d();
         }
-        hl9 hl9Var = this.c;
-        hl9Var.h4.remove(n27Var);
-        hl9Var.q4(ml0Var);
-        hl9Var.p3.onContentChanged();
+        d.buttons.remove(i);
+        xk9Var.g3.O(false);
+        kj9 kj9Var2 = xk9Var.R3;
+        if (kj9Var2 != null) {
+            kj9Var2.h();
+        }
+        xk9Var.p3.onContentChanged();
     }
 
-    @Override // jm9
-    public final void d(TLRPC.Document document) {
-        n27 n27Var = this.a;
-        n27Var.h = document;
-        n27Var.a = (byte) 2;
-        ml0 ml0Var = this.b;
-        TL_iv.PageBlock L3 = hl9.L3(ml0Var, n27Var);
-        if (L3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) L3).video_id = document.id;
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        return d != null && (i = this.b) >= 0 && i < d.buttons.size();
+    }
+
+    public final TL_iv.pageBlockButtonRow d() {
+        mk0 mk0Var = this.a;
+        if (mk0Var == null) {
+            return null;
         }
-        hl9 hl9Var = this.c;
-        hl9Var.h4.remove(n27Var);
-        hl9Var.q4(ml0Var);
-        hl9Var.p3.onContentChanged();
-    }
-
-    @Override // jm9
-    public final void g(float f) {
-        this.a.f = f;
-        ml0 ml0Var = this.b;
-        hl9 hl9Var = this.c;
-        View E1 = hl9Var.E1(ml0Var);
-        if (E1 instanceof em9) {
-            E1.requestLayout();
-            E1.invalidate();
+        TL_iv.PageBlock pageBlock = mk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+            return (TL_iv.pageBlockButtonRow) pageBlock;
         }
-        hl9Var.p3.onContentChanged();
-    }
-
-    @Override // jm9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // jm9
-    public final void f(TLRPC.Document document) {
+        return null;
     }
 }

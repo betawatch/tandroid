@@ -1,24 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class l69 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ x69 b;
+public final class l69 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o69 b;
 
-    public l69(x69 x69Var, float f) {
-        this.b = x69Var;
-        this.a = f;
+    public /* synthetic */ l69(o69 o69Var, byte b) {
+        this.a = b;
+        this.b = o69Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        x69 x69Var = this.b;
-        x69Var.p0 = floatValue;
-        x69Var.o0 = (1.0f - floatValue) * this.a;
-        x69Var.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
+                    this.b.a.getImageReceiver().y().start();
+                }
+                this.b.F = false;
+                break;
+            default:
+                o69 o69Var = this.b;
+                q69 q69Var = o69Var.Q;
+                try {
+                    o69Var.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                q69Var.n0 = q69Var.U.indexOf(o69Var.e);
+                q69Var.m0 = o69Var.e;
+                q69Var.invalidate();
+                break;
+        }
     }
 }

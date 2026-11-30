@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ard implements et7 {
-    public static final ard a = new ard();
+import java.util.concurrent.Executor;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ard {
+    public static final ard d = new ard();
+    public final Runnable a;
+    public final Executor b;
+    public ard c;
+
+    public ard() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public ard(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,35 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mu2 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mu2 implements lg7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kfc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ TLRPC.TL_error d;
+    public final /* synthetic */ ContactsActivity b;
 
-    public /* synthetic */ mu2(kfc kfcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ mu2(ContactsActivity contactsActivity, byte b) {
         this.a = b;
-        this.b = kfcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+        this.b = contactsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // lg7
+    public final void a(int i) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        kfc kfcVar = this.b;
+        ContactsActivity contactsActivity = this.b;
         switch (b) {
             case 0:
-                kfcVar.a(tLObject, tL_error);
+                contactsActivity.Y = i != 0;
+                if (i != 0) {
+                    contactsActivity.a0(false);
+                    break;
+                }
                 break;
             default:
-                kfcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                contactsActivity.h0(i);
                 break;
         }
     }

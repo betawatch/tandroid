@@ -1,28 +1,34 @@
 // default package
 
-import android.opengl.GLES20;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public class wq9 extends rd0 {
-    public final int d;
+public final /* synthetic */ class wq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ar9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wq9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                break;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                break;
-        }
+    public /* synthetic */ wq9(ar9 ar9Var, byte b) {
+        this.a = b;
+        this.b = ar9Var;
     }
 
-    public wq9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", br9.G);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ar9 ar9Var = this.b;
+        switch (b) {
+            case 0:
+                ar9Var.c();
+                break;
+            default:
+                ar9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(t43.h).setDuration(280L).start();
+                ar9Var.c = System.currentTimeMillis();
+                ar9Var.invalidate();
+                try {
+                    ar9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                gl.e3(ar9Var.h, 59500L);
+                break;
+        }
     }
 }

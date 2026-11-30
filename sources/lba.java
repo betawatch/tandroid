@@ -1,13 +1,21 @@
 // default package
 
-import java.io.FileInputStream;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface lba {
-    Object e();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class lba implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ sba b;
 
-    void n(Object obj, rbc rbcVar);
+    public lba(sba sbaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = sbaVar;
+        this.a = tL_authorization;
+    }
 
-    Object p(FileInputStream fileInputStream);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.E0(this.a.country);
+    }
 }

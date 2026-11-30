@@ -1,66 +1,69 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vqa {
-    public final SocketFactory a;
-    public final ra b;
-    public final short c;
-    public final int d;
-    public final short e;
+public final class vqa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vqa(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = raVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public vqa(Object obj) {
+        this.a = obj;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        nba nbaVar = new nba();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int i = 0;
-        ee eeVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                ee eeVar2 = new ee(i4, (byte) 17);
-                arrayList.add(new uqa(nbaVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, eeVar, eeVar2));
-                eeVar = eeVar2;
-                i2 = i4;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof pac)) {
+            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+        }
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() <= 0 || !(obj instanceof pac)) {
+            if (Build.VERSION.SDK_INT < 28) {
+                if (i > i2) {
+                    i = 0;
+                }
+                if (i3 > i4) {
+                    i5 = i;
+                    i6 = 0;
+                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                }
             }
+            i5 = i;
+            i6 = i3;
+            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
         }
-        nbaVar.b = arrayList;
-        nbaVar.a = new CountDownLatch(((ArrayList) nbaVar.b).size());
-        ArrayList arrayList2 = (ArrayList) nbaVar.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((uqa) obj).start();
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof pac)) {
+            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
         }
-        ((CountDownLatch) nbaVar.a).await();
-        Socket socket = (Socket) nbaVar.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) nbaVar.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new z1d(44, "No viable interface to connect");
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

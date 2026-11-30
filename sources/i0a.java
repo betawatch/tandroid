@@ -1,58 +1,126 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowManager;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class i0a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p0a b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public /* synthetic */ i0a(p0a p0aVar, long j, byte b) {
+    public /* synthetic */ i0a(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
-        this.b = p0aVar;
-        this.c = j;
+        this.b = secretMediaViewer;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        Locale locale;
+        String format;
         byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        p0a p0aVar = this.b;
+        byte b2 = 4;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                zj6 zj6Var = p0aVar.getMessagesController().R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) zj6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    p0aVar.getMessagesController().S.l(dialog.id);
-                }
-                p0aVar.getMessagesStorage().a.c(new i0a(p0aVar, j2, b3));
-                nh7 messagesStorage = p0aVar.getMessagesStorage();
-                messagesStorage.a.c(new mf7(messagesStorage, 1, j2, (byte) 0));
-                p0aVar.getNotificationCenter().k(3, new Object[0]);
-                p0aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.l0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.M = null;
+                secretMediaViewer.L = false;
+                secretMediaViewer.j();
+                gl.e3(new i0a(secretMediaViewer, b2), 50L);
                 break;
             case 1:
-                hm.c3(new i0a(p0aVar, j, b2));
+                st stVar = secretMediaViewer.e;
+                if (stVar != null) {
+                    stVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.l0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.M = null;
+                    secretMediaViewer.L = false;
+                    secretMediaViewer.j();
+                    gl.e3(new i0a(secretMediaViewer, b2), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
+                    break;
+                }
                 break;
             case 2:
-                nr7 notificationsController = p0aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                p0aVar.getNotificationsController().J(longSparseIntArray);
+                ae8 ae8Var = secretMediaViewer.E;
+                if (ae8Var != null) {
+                    long S = ae8Var.S();
+                    long U = secretMediaViewer.E.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        jic jicVar = secretMediaViewer.P;
+                        if (!jicVar.f) {
+                            jicVar.h(false, S / U);
+                            secretMediaViewer.Q.invalidate();
+                        }
+                    }
+                    int[] iArr = secretMediaViewer.i1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.j1;
+                    Arrays.fill(iArr2, 0);
+                    ae8 ae8Var2 = secretMediaViewer.E;
+                    if (ae8Var2 != null) {
+                        long max = Math.max(0L, ae8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.E.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
+                    } else {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
+                    }
+                    int i2 = iArr2[0];
+                    String format2 = i2 >= 60 ? String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1])) : String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    secretMediaViewer.R.l(format + " / " + format2, false);
+                    if (secretMediaViewer.E.c0()) {
+                        gl.e3(secretMediaViewer.h1, 17L);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                secretMediaViewer.n(false, true);
                 break;
             default:
-                p0aVar.getMessagesController().V(0, j, false);
+                lo5 lo5Var = secretMediaViewer.h0;
+                if (lo5Var != null) {
+                    lo5Var.a();
+                    secretMediaViewer.h0 = null;
+                }
+                secretMediaViewer.h.g0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                }
+                secretMediaViewer.i0 = false;
                 break;
         }
+    }
+
+    public /* synthetic */ i0a(SecretMediaViewer secretMediaViewer, ff8 ff8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

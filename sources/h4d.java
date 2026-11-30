@@ -1,30 +1,17 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class h4d implements lp4 {
-    public final /* synthetic */ Context a;
-
-    public h4d(Context context) {
-        this.a = context;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class h4d {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    @Override // lp4
-    public final void a() {
-        x xVar = x.v;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
-    }
-
-    @Override // lp4
-    public final void b() {
-        Utilities.e.c(new xg1(this.a, (byte) 29));
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

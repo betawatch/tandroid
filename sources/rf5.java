@@ -1,72 +1,52 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rf5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class rf5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ sf5 c;
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.d) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.a;
-            int length = bArr2.length;
-            int i4 = this.b + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.a = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.b, i3);
-            this.b += i3;
-        }
+    public /* synthetic */ rf5(sf5 sf5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = sf5Var;
+        this.b = z;
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
-            this.d = true;
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        jv1 jv1Var;
+        fu fuVar;
+        byte b = this.a;
+        boolean z = this.b;
+        sf5 sf5Var = this.c;
+        switch (b) {
+            case 0:
+                f = z ? 1.0f : 0.0f;
+                sf5Var.x = f;
+                sf5Var.e.setTranslationY(f * gl.M(48.0f));
+                sf5Var.e.setPadding(0, 0, 0, (int) (sf5Var.x * gl.M(48.0f)));
+                break;
+            default:
+                f = z ? 1.0f : 0.0f;
+                sf5Var.F = f;
+                sf5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
+                sf5Var.n.setScaleY(gl.S1(0.95f, 1.0f, sf5Var.F));
+                lr1 lr1Var = sf5Var.f;
+                if (lr1Var != null && (jv1Var = lr1Var.a) != null && (fuVar = jv1Var.a4) != null) {
+                    fuVar.setScaleX(gl.S1(1.0f, 0.95f, sf5Var.F));
+                    sf5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, sf5Var.F));
+                }
+                sf5Var.h.setAlpha(sf5Var.F);
+                if (!z) {
+                    sf5Var.h.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        byte[] bArr = this.a;
-        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.c = i2;
-        return i3;
-    }
-
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (this.d || (i = this.c) >= (i2 = this.b)) {
-            this.d = true;
-            return null;
-        }
-        byte[] bArr = this.a;
-        int i4 = bArr[i] & 255;
-        if (i4 != 254) {
-            i3 = 1;
-        } else {
-            if (i + 4 > i2) {
-                this.d = true;
-                return null;
-            }
-            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-            i3 = 4;
-        }
-        int i5 = (i3 + i4 + 3) & (-4);
-        if (i + i5 > i2) {
-            this.d = true;
-            return null;
-        }
-        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-        this.c += i5;
-        return str;
     }
 }

@@ -1,16 +1,23 @@
 // default package
 
-import android.text.Spannable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class l2f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+public final class l2f implements us7 {
+    public static final l2f a = new l2f();
+    public static final ob4 b = new ob4("inferenceCommonLogEvent", b00.n(mqb.p(upd.class, new pnd(1))));
+    public static final ob4 c = new ob4("imageInfo", b00.n(mqb.p(upd.class, new pnd(2))));
+    public static final ob4 d = new ob4("subjectSegmenterOptions", b00.n(mqb.p(upd.class, new pnd(3))));
+    public static final ob4 e = new ob4("subjectInfos", b00.n(mqb.p(upd.class, new pnd(4))));
+    public static final ob4 f = new ob4("qualityScores", b00.n(mqb.p(upd.class, new pnd(5))));
+
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        wif wifVar = (wif) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, wifVar.a);
+        vs7Var.a(c, wifVar.b);
+        vs7Var.a(d, wifVar.c);
+        vs7Var.a(e, wifVar.d);
+        vs7Var.a(f, wifVar.e);
     }
 }

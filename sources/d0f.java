@@ -1,19 +1,19 @@
 // default package
 
-import java.util.Arrays;
+import java.util.AbstractCollection;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class d0f extends wue {
-    public final byte[] c;
-
-    public d0f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
-    }
-
-    @Override // wue
-    public final byte[] T() {
-        return this.c;
-    }
+public final class d0f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

@@ -14,57 +14,57 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 final class aj {
-    final h7d a;
-    private final q8d b;
+    final v6d a;
+    private final e8d b;
     private final String c;
     private final Context d;
     private final at e;
     private final k f;
 
-    public aj(Context context, q8d q8dVar, at atVar, k kVar) {
-        q8d q8dVar2;
+    public aj(Context context, e8d e8dVar, at atVar, k kVar) {
+        e8d e8dVar2;
         this.c = context.getPackageName();
-        this.b = q8dVar;
+        this.b = e8dVar;
         this.e = atVar;
         this.f = kVar;
         this.d = context;
-        q8d q8dVar3 = j7d.a;
+        e8d e8dVar3 = x6d.a;
         try {
             if (context.getPackageManager().getApplicationInfo("com.android.vending", 0).enabled) {
                 try {
-                    if (j7d.b(context.getPackageManager().getPackageInfo("com.android.vending", 64).signatures)) {
-                        this.a = new h7d(context, q8dVar, "IntegrityService", ak.a, new y8d() { // from class: com.google.android.play.core.integrity.ae
-                            @Override // y8d
+                    if (x6d.b(context.getPackageManager().getPackageInfo("com.android.vending", 64).signatures)) {
+                        this.a = new v6d(context, e8dVar, "IntegrityService", ak.a, new m8d() { // from class: com.google.android.play.core.integrity.ae
+                            @Override // m8d
                             public final Object a(IBinder iBinder) {
-                                int i = l8d.i;
+                                int i = z7d.i;
                                 if (iBinder == null) {
                                     return null;
                                 }
                                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.play.core.integrity.protocol.IIntegrityService");
-                                return queryLocalInterface instanceof m8d ? (m8d) queryLocalInterface : new i8d(iBinder, "com.google.android.play.core.integrity.protocol.IIntegrityService", (byte) 0);
+                                return queryLocalInterface instanceof a8d ? (a8d) queryLocalInterface : new w7d(iBinder, "com.google.android.play.core.integrity.protocol.IIntegrityService", (byte) 0);
                             }
                         });
                         return;
                     }
                 } catch (PackageManager.NameNotFoundException unused) {
-                    q8dVar2 = q8dVar;
-                    q8dVar3.c("Play Store package is not found.", new Object[0]);
+                    e8dVar2 = e8dVar;
+                    e8dVar3.c("Play Store package is not found.", new Object[0]);
                 }
             } else {
-                q8dVar3.c("Play Store package is disabled.", new Object[0]);
+                e8dVar3.c("Play Store package is disabled.", new Object[0]);
             }
-            q8dVar2 = q8dVar;
+            e8dVar2 = e8dVar;
         } catch (PackageManager.NameNotFoundException unused2) {
-            q8dVar2 = q8dVar;
-            q8dVar3.c("Play Store package is not found.", new Object[0]);
+            e8dVar2 = e8dVar;
+            e8dVar3.c("Play Store package is not found.", new Object[0]);
         }
         Object[] objArr = new Object[0];
-        q8dVar2.getClass();
+        e8dVar2.getClass();
         if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", q8d.d(q8dVar2.a, "Phonesky is not installed.", objArr));
+            Log.e("PlayCore", e8d.d(e8dVar2.a, "Phonesky is not installed.", objArr));
         }
         this.a = null;
     }
@@ -83,8 +83,8 @@ final class aj {
             bundle.putParcelable("network", parcelable);
         }
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new z7d(3, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(y6f.a(arrayList)));
+        arrayList.add(new n7d(3, System.currentTimeMillis()));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(m6f.a(arrayList)));
         return bundle;
     }
 
@@ -103,7 +103,7 @@ final class aj {
         if (this.a == null) {
             return Tasks.forException(new IntegrityServiceException(-2, null));
         }
-        if (j7d.a(this.d) < 82380000) {
+        if (x6d.a(this.d) < 82380000) {
             return Tasks.forException(new IntegrityServiceException(-14, null));
         }
         try {

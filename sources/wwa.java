@@ -1,40 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class wwa extends FrameLayout {
-    public final int[] a;
-    public final /* synthetic */ xwa b;
+public final class wwa {
+    public final gxa a;
+    public bxa b;
+    public bxa c;
+    public bxa d;
+    public swa h;
+    public swa i;
+    public swa j;
+    public swa k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public vta r;
+    public vta s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wwa(xwa xwaVar, Context context) {
-        super(context);
-        this.b = xwaVar;
-        this.a = new int[2];
+    public wwa(gxa gxaVar) {
+        this.a = gxaVar;
+        gxaVar.c.addOnAttachStateChangeListener(new wc(this, (byte) 20));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        xwa xwaVar = this.b;
-        tj5 tj5Var = xwaVar.i;
-        if (tj5Var == null || tj5Var.d.getChildCount() < 2 || xwaVar.u == null || (frameLayout = xwaVar.n) == null) {
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        swa swaVar = this.h;
+        if (swaVar != null) {
+            swaVar.a();
+        }
+        swa swaVar2 = this.i;
+        if (swaVar2 != null) {
+            swaVar2.a();
+        }
+        swa swaVar3 = this.j;
+        if (swaVar3 != null) {
+            swaVar3.a();
+        }
+        swa swaVar4 = this.k;
+        if (swaVar4 != null) {
+            swaVar4.a();
+        }
+        c();
+    }
+
+    public final void b() {
+        if (!this.o || this.v) {
             return;
         }
-        int[] iArr = this.a;
-        frameLayout.getLocationInWindow(iArr);
-        float translationX = iArr[0] - xwaVar.n.getTranslationX();
-        float translationY = iArr[1] - xwaVar.n.getTranslationY();
-        View childAt = tj5Var.d.getChildAt(1);
-        childAt.getLocationInWindow(iArr);
-        float translationX2 = iArr[0] - childAt.getTranslationX();
-        float translationY2 = iArr[1] - childAt.getTranslationY();
-        xwaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - tj5Var.getMeasuredHeight());
-        xwaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - hm.L(12.0f));
+        this.v = true;
+        gl.d3(new qwa(this, (byte) 1));
+    }
+
+    public final void c() {
+        if (this.o) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((uwa) obj).a();
+        }
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

@@ -1,55 +1,23 @@
 // default package
 
-import android.media.AudioRecord;
-import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
-    public final /* synthetic */ boolean c;
+public final class cp6 implements Runnable {
+    public final /* synthetic */ MediaController a;
 
-    public /* synthetic */ cp6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
-        this.b = mediaController;
-        this.c = z;
+    public cp6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                aq3 aq3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            aq3Var.c(new cp6(mediaController, z, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        aq3Var.a(mediaController.P1);
-                        aq3Var.c(new bp6(mediaController, (byte) 5));
-                        break;
-                    }
-                }
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
-                break;
+        MediaController mediaController = this.a;
+        y57 y57Var = mediaController.v0;
+        if (y57Var == null) {
+            return;
         }
+        tc4.H(y57Var.K1).c0(mediaController.v0.F0(), true, false);
     }
 }

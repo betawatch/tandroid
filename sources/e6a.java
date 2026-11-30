@@ -1,42 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class e6a extends uy9 {
-    public op9 f;
-    public final /* synthetic */ r6a h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class e6a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g6a b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e6a(r6a r6aVar, Context context, f73 f73Var) {
-        super(context, 13.0f, f73Var);
-        this.h = r6aVar;
+    public /* synthetic */ e6a(g6a g6aVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = g6aVar;
     }
 
-    @Override // uy9
-    public final void a(String str) {
-        op9 op9Var = this.f;
-        if (op9Var != null) {
-            hm.r(op9Var);
-        }
-        this.f = new op9(this, str, (byte) 24);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        op9 op9Var2 = this.f;
-        if (isEmpty) {
-            op9Var2.run();
-        } else {
-            hm.d3(op9Var2, 300L);
-        }
-        if (this.f != null) {
-            r6a r6aVar = this.h;
-            if (r6aVar.R) {
-                return;
-            }
-            r6aVar.R = true;
-            r6aVar.x.E();
-            r6aVar.y.g1(0, -r6aVar.r.getPaddingTop());
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        g6a g6aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(g6aVar.d.e), TLObject.FLAG_30));
+                break;
+            default:
+                k6a k6aVar = g6aVar.d;
+                int i3 = k6aVar.y.J;
+                if (i3 >= k6aVar.r.getPaddingTop() && !k6aVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+                break;
         }
     }
 }

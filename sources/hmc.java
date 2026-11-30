@@ -1,34 +1,18 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class hmc {
-    public static final Method a;
-    public static final boolean b;
+public final class hmc implements Runnable {
+    public final /* synthetic */ qpb a;
 
-    static {
-        b = Build.VERSION.SDK_INT >= 27;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    public hmc(qpb qpbVar) {
+        this.a = qpbVar;
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = lkc.a;
-        return view.getLayoutDirection() == 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        synchronized (this.a.c) {
+            this.a.d = null;
+        }
     }
 }

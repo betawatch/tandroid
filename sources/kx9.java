@@ -1,30 +1,44 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kx9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px9 b;
+public final class kx9 extends fm {
+    public final lm d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ScrollSlidingTextTabStrip f;
 
-    public /* synthetic */ kx9(px9 px9Var, byte b) {
-        this.a = b;
-        this.b = px9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kx9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new lm(360L, this, t43.h);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        px9 px9Var = this.b;
-        switch (b) {
-            case 0:
-                px9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
-            default:
-                px9Var.f.a(((Integer) view.getTag(R.id.index_tag)).intValue());
-                break;
+    @Override // fm, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        if (d > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (gl.S1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (d > 0.0f) {
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setSelected(this.f.r == this.e);
     }
 }

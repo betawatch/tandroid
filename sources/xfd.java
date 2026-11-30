@@ -1,16 +1,34 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class xfd {
-    public static final yo a = new yo();
+public final class xfd extends hed {
+    public final /* synthetic */ bgd r;
 
-    static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = re1.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xfd(bgd bgdVar) {
+        super((byte) 2);
+        this.r = bgdVar;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        bgd bgdVar = this.r;
+        ccf.a(i, bgdVar.w);
+        Object[] objArr = bgdVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.w;
     }
 }

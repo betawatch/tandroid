@@ -1,45 +1,39 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class cf5 implements TextWatcher {
-    public final /* synthetic */ df5 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class cf5 {
+    public final o4c a;
+    public final boolean b;
+    public final boolean c;
+    public final aj6 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
+    public long l;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public bf5 m = new bf5();
+    public bf5 n = new bf5();
+    public boolean k = false;
+    public boolean o = false;
 
-    public cf5(df5 df5Var) {
-        this.a = df5Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        df5 df5Var = this.a;
-        gf5 gf5Var = df5Var.h;
-        if (df5Var.c != 0) {
-            gf5Var.getConnectionsManager().cancelRequest(df5Var.c, true);
-            df5Var.c = 0;
-        }
-        vf4 vf4Var = df5Var.d;
-        if (vf4Var != null) {
-            hm.r(vf4Var);
-        }
-        df5Var.e = null;
-        if (trim.isEmpty()) {
-            gf5Var.i0(null);
-            return;
-        }
-        vf4 vf4Var2 = new vf4(this, trim, (byte) 28);
-        df5Var.d = vf4Var2;
-        hm.d3(vf4Var2, 300L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public cf5(o4c o4cVar, boolean z, boolean z2) {
+        this.a = o4cVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new aj6(bArr, 0, 0);
+        bf5 bf5Var = this.n;
+        bf5Var.b = false;
+        bf5Var.a = false;
     }
 }

@@ -1,24 +1,20 @@
 // default package
 
-import android.content.Context;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class h06 extends fy3 {
-    public final /* synthetic */ t06 D1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class h06 {
+    public static final h06 a = new h06();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h06(t06 t06Var, Context context, uz5 uz5Var) {
-        super(uz5Var, context, false, false);
-        this.D1 = t06Var;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof h06) && txe.a(null, null) && txe.a(null, null);
+        }
+        return true;
     }
 
-    @Override // fy3
-    public final boolean F0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
-        }
-        id1 id1Var = this.D1.P1;
-        return id1Var != null && id1Var.c();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

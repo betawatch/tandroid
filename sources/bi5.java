@@ -1,35 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class bi5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fi5 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class bi5 extends ci5 {
+    public final String x;
+    public final op5 y;
 
-    public /* synthetic */ bi5(fi5 fi5Var, byte b) {
-        this.a = b;
-        this.b = fi5Var;
+    public bi5(String str, bi5 bi5Var, String str2, long j, int i, long j2, rr3 rr3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, bi5Var, j, i, j2, rr3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = op5.q(list);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fi5 fi5Var = this.b;
-        switch (b) {
-            case 0:
-                fi5Var.d = null;
-                na5 na5Var = new na5(this, (byte) 11);
-                fi5Var.e = na5Var;
-                hm.d3(na5Var, fi5Var.w);
-                break;
-            default:
-                fi5Var.setVisibility(4);
-                fi5Var.c = null;
-                fi5Var.d = null;
-                break;
-        }
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public bi5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, rb9.e);
+        mp5 mp5Var = op5.b;
     }
 }

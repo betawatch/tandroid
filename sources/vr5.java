@@ -1,51 +1,61 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vr5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ hj8 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ v11 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ bd9 e;
-    public final /* synthetic */ wr5 f;
+public final class vr5 extends zr5 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ r c;
 
-    public vr5(wr5 wr5Var, hj8 hj8Var, float f, v11 v11Var, boolean z, bd9 bd9Var) {
-        this.f = wr5Var;
-        this.a = hj8Var;
-        this.b = f;
-        this.c = v11Var;
-        this.d = z;
-        this.e = bd9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vr5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        gd9 gd9Var;
-        wr5 wr5Var = this.f;
-        wr5Var.x = null;
-        r38 r38Var = new r38(new hj8[]{this.a});
-        hd9 hd9Var = wr5Var.a;
-        int currentColor = hd9Var.getCurrentColor();
-        float f = this.b * 1.0f;
-        r38Var.c = currentColor;
-        r38Var.d = f;
-        v11 v11Var = this.c;
-        r38Var.e = v11Var;
-        v11Var.getClass();
-        int currentColor2 = v11Var instanceof r11 ? -1 : hd9Var.getCurrentColor();
-        wz7 painting = hd9Var.getPainting();
-        boolean z = this.d;
-        painting.c(r38Var, currentColor2, z, null);
-        if (z && (gd9Var = hd9Var.a) != null) {
-            gd9Var.x();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        vq9 vq9Var = rVar.x;
+        ur5 ur5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
-        bd9 bd9Var = this.e;
-        if (bd9Var != null) {
-            bd9Var.run();
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
         }
+        canvas.save();
+        canvas.translate(ur5Var.getLeft() + frameLayout.getLeft() + vq9Var.getLeft(), ur5Var.getTop() + frameLayout.getTop() + vq9Var.getTop());
+        if (this.a.N0 != ur5Var.getWidth()) {
+            float width = ur5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.h(canvas, null);
+        this.a.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override // zr5
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

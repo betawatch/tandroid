@@ -1,80 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class c59 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
+public final class c59 implements Parcelable {
+    public static final Parcelable.Creator<c59> CREATOR = new qy6((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public c59(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
+    public c59(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    public final c59 a(c59 c59Var, String str) {
-        c59 c59Var2;
-        long j;
-        String c = n5f.c(str, this.c);
-        if (c59Var == null) {
-            return null;
+    public static c59 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new c59(6, f);
         }
-        long j2 = c59Var.b;
-        if (!c.equals(n5f.c(str, c59Var.c))) {
-            return null;
-        }
-        long j3 = this.b;
-        if (j3 != -1) {
-            j = j2;
-            long j4 = this.a;
-            c59Var2 = null;
-            if (j4 + j3 == c59Var.a) {
-                return new c59(j4, j != -1 ? j3 + j : -1L, c);
-            }
+        bid.c("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static c59 d(float f, int i) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
         } else {
-            c59Var2 = null;
-            j = j2;
-        }
-        if (j != -1) {
-            long j5 = c59Var.a;
-            if (j5 + j == this.a) {
-                return new c59(j5, j3 != -1 ? j + j3 : -1L, c);
+            if (i != 5) {
+                bid.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+                return null;
             }
+            f2 = 5.0f;
         }
-        return c59Var2;
+        if (f >= 0.0f && f <= f2) {
+            return new c59(i, f);
+        }
+        bid.c("Rating", "Trying to set out of range star-based rating");
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
         }
-        if (obj != null && c59.class == obj.getClass()) {
-            c59 c59Var = (c59) obj;
-            if (this.a == c59Var.a && this.b == c59Var.b && this.c.equals(c59Var.c)) {
-                return true;
-            }
-        }
-        return false;
+        return -1.0f;
     }
 
-    public final int hashCode() {
-        int i = this.d;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-        this.d = hashCode;
-        return hashCode;
+    public final boolean b() {
+        return this.b >= 0.0f;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return this.a;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
+        StringBuilder sb = new StringBuilder("Rating:style=");
         sb.append(this.a);
-        sb.append(", length=");
-        return ow6.p(sb, this.b, ")");
+        sb.append(" rating=");
+        float f = this.b;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

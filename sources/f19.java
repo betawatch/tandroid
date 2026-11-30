@@ -1,36 +1,33 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class f19 {
-    public static final f19[] f = new f19[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+public final class f19 extends l99 {
+    public ez2 f3;
+    public s19 g3;
 
-    public f19(int i) {
-        this.a = i;
-        String string = ye7.t1(i).Y3.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
+    @Override // l99, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-            }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            fd4.g(e, true);
+        ez2 ez2Var = this.f3;
+        if (ez2Var != null) {
+            ez2Var.x(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        s19 s19Var = this.g3;
+        if (s19Var != null) {
+            s19Var.x(canvas2);
+            canvas2.restoreToCount(i);
         }
     }
 }

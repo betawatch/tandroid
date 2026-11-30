@@ -1,27 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pl9 implements fe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ el9 b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ pl9(el9 el9Var, byte b) {
-        this.a = b;
-        this.b = el9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class pl9 extends sac {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        sac.h(new pl9());
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        el9 el9Var = this.b;
-        switch (b) {
-            case 1:
-                el9Var.b();
-                break;
-            default:
-                el9Var.b();
-                break;
-        }
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ql9) view).g((mk0) tacVar.H, (dk9) tacVar.I);
+    }
+
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ql9(context, kqbVar);
+    }
+
+    @Override // sac
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,123 +1,30 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class gcb extends ka {
-    public byte c;
-    public BitmapDrawable d;
-    public CharSequence e;
-    public CharSequence f;
-    public TLRPC.User g;
-    public TLRPC.Chat h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public int o;
-    public int p;
-    public byte q;
+public final /* synthetic */ class gcb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hcb b;
 
-    public gcb(int i, boolean z) {
-        super(i, z);
-        this.p = -1;
+    public /* synthetic */ gcb(hcb hcbVar, byte b) {
+        this.a = b;
+        this.b = hcbVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static gcb b(String str, CharSequence charSequence, int i) {
-        gcb gcbVar = new gcb(9, false);
-        gcbVar.e = str;
-        gcbVar.f = charSequence;
-        gcbVar.q = i;
-        return gcbVar;
-    }
-
-    public static gcb c() {
-        return new gcb(0, false);
-    }
-
-    public static gcb d() {
-        gcb gcbVar = new gcb(-1, false);
-        gcbVar.o = -1;
-        return gcbVar;
-    }
-
-    public static gcb e() {
-        return new gcb(1, false);
-    }
-
-    public static gcb f() {
-        return new gcb(2, false);
-    }
-
-    public static gcb g(CharSequence charSequence) {
-        gcb gcbVar = new gcb(6, false);
-        gcbVar.e = charSequence;
-        return gcbVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static gcb h(int i, int i2, boolean z) {
-        gcb gcbVar = new gcb(3, false);
-        gcbVar.i = i;
-        gcbVar.k = z;
-        gcbVar.j = i2;
-        return gcbVar;
-    }
-
-    public static gcb i(TLRPC.User user, boolean z, boolean z2) {
-        gcb gcbVar = new gcb(3, true);
-        gcbVar.g = user;
-        gcbVar.k = z;
-        gcbVar.l = z2;
-        return gcbVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hcb hcbVar = this.b;
+        switch (b) {
+            case 0:
+                hcbVar.b(valueAnimator);
+                break;
+            default:
+                hcbVar.getClass();
+                hcbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        if (obj == null || gcb.class != obj.getClass()) {
-            return false;
-        }
-        gcb gcbVar = (gcb) obj;
-        int i = this.a;
-        if (i != gcbVar.a) {
-            return false;
-        }
-        if (i == -1 && (this.o != gcbVar.o || this.p != gcbVar.p)) {
-            return false;
-        }
-        if (i == 3 && (this.g != gcbVar.g || this.h != gcbVar.h || this.i != gcbVar.i || this.j != gcbVar.j || this.k != gcbVar.k || this.m != gcbVar.m || this.n != gcbVar.n)) {
-            return false;
-        }
-        if (i == 0 && this.c != gcbVar.c) {
-            return false;
-        }
-        if (i == 2 && !TextUtils.equals(this.e, gcbVar.e)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.e, gcbVar.e)) {
-            return false;
-        }
-        int i2 = this.a;
-        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, gcbVar.e) && TextUtils.equals(this.f, gcbVar.f))) {
-            return false;
-        }
-        if (this.a == 6 && (!TextUtils.equals(this.e, gcbVar.e) || this.c != gcbVar.c)) {
-            return false;
-        }
-        if (this.a == 7 && (this.c != gcbVar.c || !TextUtils.equals(this.e, gcbVar.e) || this.k != gcbVar.k)) {
-            return false;
-        }
-        if (this.a != 9 || (this.q == gcbVar.q && this.d == gcbVar.d && TextUtils.equals(this.e, gcbVar.e) && TextUtils.equals(this.f, gcbVar.f))) {
-            return this.a != 10 || this.q == gcbVar.q;
-        }
-        return false;
     }
 }

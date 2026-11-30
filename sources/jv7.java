@@ -1,61 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jv7 implements kp7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ fv7 d;
+public final class jv7 implements TextWatcher {
+    public final /* synthetic */ kv7 a;
 
-    public /* synthetic */ jv7(String str, int i, long j, fv7 fv7Var) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = fv7Var;
+    public jv7(kv7 kv7Var) {
+        this.a = kv7Var;
     }
 
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        TLRPC.Message message;
-        if (i != 1 || objArr.length < 2) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable == null ? "" : editable.toString();
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
             return;
         }
-        Object obj = objArr[1];
-        if (obj instanceof ArrayList) {
-            ArrayList arrayList = (ArrayList) obj;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                if ((obj2 instanceof s67) && (message = ((s67) obj2).k) != null) {
-                    TLRPC.MessageAction messageAction = message.action;
-                    if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                        TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift;
-                        if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                            String str = ((TL_stars.TL_starGiftUnique) starGift).slug;
-                            String str2 = this.a;
-                            if (TextUtils.equals(str2, str)) {
-                                e0b v = e0b.v(this.b, false);
-                                v.O(str2);
-                                v.M(this.c);
-                                this.d.run();
-                                return;
-                            }
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        continue;
-                    }
-                }
-            }
+        boolean z = obj.isEmpty() || ".".equals(obj);
+        nj i = z ? null : nj.i(obj, oj.b);
+        if (z || i != null) {
+            this.a.F0(z ? 0L : i.b);
+        } else {
+            editable.delete(obj.length() - 1, obj.length());
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

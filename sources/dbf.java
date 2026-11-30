@@ -1,21 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class dbf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+    public final abf a;
+    public final Integer b;
 
-    public /* synthetic */ dbf(hxe hxeVar) {
-        this.a = hxeVar.a;
-        this.b = hxeVar.b;
-        this.c = hxeVar.c;
-        this.d = hxeVar.d;
-        this.e = hxeVar.e;
-        this.f = hxeVar.f;
+    public /* synthetic */ dbf(qkc qkcVar) {
+        this.a = (abf) qkcVar.b;
+        this.b = (Integer) qkcVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof dbf)) {
+            return false;
+        }
+        dbf dbfVar = (dbf) obj;
+        return txe.a(this.a, dbfVar.a) && txe.a(this.b, dbfVar.b) && txe.a(null, null) && txe.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

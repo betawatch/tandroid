@@ -1,38 +1,46 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class iy3 extends ene {
-    public final /* synthetic */ tk a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class iy3 extends yo {
+    public final /* synthetic */ uy3 c;
 
-    public iy3(tk tkVar) {
-        this.a = tkVar;
+    public iy3(uy3 uy3Var) {
+        this.c = uy3Var;
     }
 
-    @Override // ene
-    public final void a(Throwable th) {
-        ((my3) this.a.b).d(th);
-    }
-
-    @Override // ene
-    public final void b(nba nbaVar) {
-        tk tkVar = this.a;
-        tkVar.c = nbaVar;
-        tkVar.a = new si2((nba) tkVar.c, new yk2((byte) 19), ((my3) tkVar.b).h);
-        my3 my3Var = (my3) tkVar.b;
-        ArrayList arrayList = new ArrayList();
-        my3Var.a.writeLock().lock();
-        try {
-            my3Var.c = (byte) 1;
-            arrayList.addAll(my3Var.b);
-            my3Var.b.clear();
-            my3Var.a.writeLock().unlock();
-            my3Var.d.post(new ky3(arrayList, my3Var.c, null));
-        } catch (Throwable th) {
-            my3Var.a.writeLock().unlock();
-            throw th;
+    @Override // yo
+    public final int i(int i) {
+        TLRPC.StickerSet stickerSet;
+        uy3 uy3Var = this.c;
+        r65 r65Var = uy3Var.x1;
+        gy3 gy3Var = uy3Var.o1;
+        hw hwVar = uy3Var.q1;
+        if (hwVar.getAdapter() == null || hwVar.getAdapter().d(i) != 1) {
+            return r65Var.J;
         }
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = gy3Var.c;
+            if (i2 >= arrayListArr.length) {
+                break;
+            }
+            int size = arrayListArr[i2].size();
+            if (gy3Var.c.length > 1) {
+                size = Math.min(r65Var.J << 1, size);
+            }
+            i3 += size + 2;
+            if (i < i3) {
+                break;
+            }
+            i2++;
+        }
+        ArrayList arrayList = gy3Var.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) gy3Var.b.get(i2);
+        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
     }
 }

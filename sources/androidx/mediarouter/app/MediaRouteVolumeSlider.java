@@ -9,9 +9,9 @@ import android.graphics.drawable.LayerDrawable;
 import android.util.AttributeSet;
 import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class MediaRouteVolumeSlider extends rq {
+public class MediaRouteVolumeSlider extends rp {
     public final float b;
     public boolean c;
     public Drawable d;
@@ -20,7 +20,7 @@ public class MediaRouteVolumeSlider extends rq {
 
     public MediaRouteVolumeSlider(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.b = xwe.c(context);
+        this.b = kwe.c(context);
     }
 
     public final void a(int i, int i2) {
@@ -46,10 +46,10 @@ public class MediaRouteVolumeSlider extends rq {
         super.setThumb(z ? null : this.d);
     }
 
-    @Override // rq, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    @Override // rp, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        int i = isEnabled() ? op7.d4 : (int) (this.b * 255.0f);
+        int i = isEnabled() ? ep7.d4 : (int) (this.b * 255.0f);
         Drawable drawable = this.d;
         int i2 = this.e;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;

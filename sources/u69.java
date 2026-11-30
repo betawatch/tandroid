@@ -2,144 +2,79 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class u69 extends df0 {
-    public final /* synthetic */ byte H;
-    public final /* synthetic */ v69 I;
+public final class u69 extends FrameLayout {
+    public final tl a;
+    public final /* synthetic */ v69 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u69(v69 v69Var, Context context, byte b) {
+    public u69(v69 v69Var, Context context) {
         super(context);
-        this.H = b;
-        this.I = v69Var;
+        this.b = v69Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        nrb.X(textView, pqb.G6, v69Var.getResourceProvider());
+        textView.setText(sc6.M0(2131751307, null));
+        addView(textView, que.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new tl(gl.M(24.0f), this);
     }
 
-    @Override // df0
-    public final ImageReceiver c() {
-        switch (this.H) {
-            case 0:
-                return new t69(this, (byte) 0);
-            case 1:
-                return new t69(this, (byte) 1);
-            default:
-                return super.c();
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        v69 v69Var = this.b;
+        i = ((e) v69Var).currentAccount;
+        String S = ot6.d0(i).S();
+        tl tlVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                tlVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        i2 = ((e) v69Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ot6.d0(i2).r.get(S);
+        if (tL_availableReaction != null) {
+            tlVar.i(tL_availableReaction.static_icon, z);
         }
     }
 
-    @Override // android.view.View
+    public final void b() {
+        int width = getWidth();
+        tl tlVar = this.a;
+        tlVar.setBounds((width - tlVar.s) - gl.M(21.0f), (getHeight() - tlVar.s) / 2, getWidth() - gl.M(21.0f), (getHeight() + tlVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        switch (this.H) {
-            case 0:
-                v69 v69Var = this.I;
-                u69 u69Var = v69Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.y() != null && !v69Var.F) {
-                    this.a.y().start();
-                }
-                if (v69Var.s && !v69Var.w && this.a.y() != null && this.a.y().v() && u69Var.a.y() != null && u69Var.a.y().p()) {
-                    v69Var.w = true;
-                    u69Var.a.y().I(0, false, true);
-                    u69Var.setVisibility(0);
-                    Runnable runnable = v69Var.Q.Q0;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    hm.c3(new aj8(this, (byte) 27));
-                }
-                invalidate();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.H;
-        v69 v69Var = this.I;
-        switch (b) {
-            case 0:
-                x69 x69Var = v69Var.Q;
-                if (!lk5.c(this, x69Var)) {
-                    super.invalidate();
-                    x69Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                if (!lk5.c(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                v69Var.Q.invalidate();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
     }
 
-    @Override // df0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.H) {
-            case 1:
-                this.I.a();
-                super.onDraw(canvas);
-                break;
-            case 2:
-                wm wmVar = this.e;
-                ImageReceiver imageReceiver = wmVar != null ? wmVar.k : this.a;
-                if (imageReceiver != null && imageReceiver.y() != null) {
-                    imageReceiver.y().start();
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.H) {
-            case 0:
-                if (!lk5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            case 1:
-                if (!lk5.c(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        switch (this.H) {
-            case 0:
-                x69 x69Var = this.I.Q;
-                if (!lk5.c(this, x69Var)) {
-                    super.invalidate(rect);
-                    x69Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate(rect);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
     }
 }

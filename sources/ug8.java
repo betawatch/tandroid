@@ -1,89 +1,11 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public interface ug8 {
-    void B0(int i);
-
-    boolean D();
-
-    boolean F(boolean z, float f, v1a v1aVar);
-
-    boolean G();
-
-    void I(Rect rect);
-
-    View J(LaunchActivity launchActivity);
-
-    void K(View view);
-
-    void M(View view);
-
-    View O();
-
-    boolean P();
-
-    void Q(yg8 yg8Var);
-
-    int R();
-
-    void S();
-
-    int T();
-
-    void U(float f);
-
-    boolean W();
-
-    boolean X();
-
-    oi8 Z();
-
-    void b();
-
-    boolean b0();
-
-    void e0();
-
-    void g(long j);
-
-    long getDuration();
-
-    boolean i();
-
-    void j();
-
-    long k();
-
-    void l(View view);
-
-    void m0(View view);
-
-    void n0();
-
-    int o0();
-
-    float p0();
-
-    int q();
-
-    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    void r0(int i, ArrayList arrayList);
-
-    boolean v();
-
-    void v0(Canvas canvas, int i, int i2);
-
-    boolean y0();
-
-    boolean z0();
+public final class ug8 {
+    public StaticLayout a;
+    public float b;
+    public float c;
 }

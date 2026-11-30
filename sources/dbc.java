@@ -1,61 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class dbc {
-    public final int a;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class dbc implements Executor {
+    public static final dbc a;
+    public static final Handler b;
+    public static final /* synthetic */ dbc[] c;
 
-    public dbc() {
-        int i = ebc.K;
-        ebc.K = i + 1;
-        this.a = i;
+    static {
+        dbc dbcVar = new dbc("INSTANCE", 0);
+        a = dbcVar;
+        c = new dbc[]{dbcVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    public static void h(dbc dbcVar) {
-        if (ebc.M == null) {
-            ebc.M = new HashMap();
-        }
-        if (ebc.L == null) {
-            ebc.L = new LongSparseArray();
-        }
-        Class<?> cls = dbcVar.getClass();
-        if (ebc.M.containsKey(cls)) {
-            return;
-        }
-        ebc.M.put(cls, dbcVar);
-        ebc.L.put(dbcVar.a, dbcVar);
+    public static dbc valueOf(String str) {
+        return (dbc) Enum.valueOf(dbc.class, str);
     }
 
-    public boolean c(ebc ebcVar, ebc ebcVar2) {
-        return ebcVar.I(ebcVar2);
+    public static dbc[] values() {
+        return (dbc[]) c.clone();
     }
 
-    public View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        o5 o5Var = new o5(i, wqbVar, context);
-        o5Var.setLayoutParams(dve.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(ebc ebcVar, ebc ebcVar2) {
-        return ebcVar.J(ebcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof qm9);
-    }
-
-    public boolean g() {
-        return this instanceof w22;
-    }
-
-    public void a(u99 u99Var, View view, ebc ebcVar) {
-    }
-
-    public void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

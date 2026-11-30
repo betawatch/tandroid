@@ -1,57 +1,58 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class ev4 implements Cloneable {
+    public final gv4 a;
+    public gv4 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class ev4 extends AbstractList implements RandomAccess {
-    public final ou4[] a;
-    public final ci4 b;
-
-    public ev4(ou4[] ou4VarArr, ci4 ci4Var) {
-        this.a = ou4VarArr;
-        this.b = ci4Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.M(this.a[i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        ou4 O = obj instanceof lq6 ? this.b.O((lq6) obj) : null;
-        if (O == null) {
-            return -1;
+    public ev4(gv4 gv4Var) {
+        this.a = gv4Var;
+        if (gv4Var.g()) {
+            kr5.i("Default instance must be immutable.");
+            throw null;
         }
-        k13 k13Var = ou4.k;
-        ou4[] ou4VarArr = this.a;
-        int binarySearch = Arrays.binarySearch(ou4VarArr, O, k13Var);
-        if (binarySearch >= 0 && ou4VarArr[binarySearch] == O) {
-            return binarySearch;
-        }
-        for (int i = 0; i < ou4VarArr.length; i++) {
-            if (ou4VarArr[i].a == O.a) {
-                return i;
-            }
-        }
-        return -1;
+        this.b = gv4Var.i();
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
+    public final gv4 a() {
+        gv4 b = b();
+        b.getClass();
+        if (gv4.f(b, true)) {
+            return b;
+        }
+        throw new wbc();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length;
+    public final gv4 b() {
+        boolean g = this.b.g();
+        gv4 gv4Var = this.b;
+        if (!g) {
+            return gv4Var;
+        }
+        gv4Var.getClass();
+        uy8 uy8Var = uy8.c;
+        uy8Var.getClass();
+        uy8Var.a(gv4Var.getClass()).c(gv4Var);
+        gv4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        gv4 i = this.a.i();
+        gv4 gv4Var = this.b;
+        uy8 uy8Var = uy8.c;
+        uy8Var.getClass();
+        uy8Var.a(i.getClass()).b(i, gv4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        ev4 ev4Var = (ev4) this.a.c(5);
+        ev4Var.b = b();
+        return ev4Var;
     }
 }

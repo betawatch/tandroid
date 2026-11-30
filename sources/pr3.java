@@ -1,96 +1,222 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pr3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr3 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ s67 d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class pr3 implements ap7 {
+    public static dd M;
+    public final ep3 E;
+    public boolean F;
+    public final or3 G;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final or3 I = new or3(this, 1);
 
-    public /* synthetic */ pr3(sr3 sr3Var, TLRPC.Document document, s67 s67Var, byte b) {
-        this.a = b;
-        this.b = sr3Var;
-        this.c = document;
-        this.d = s67Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pr3() {
+        byte b = 0;
+        this.G = new or3(this, b);
+        dd ddVar = M;
+        if (ddVar == null) {
+            ddVar = new dd((byte) 7);
+            M = ddVar;
+        }
+        int i = ddVar.b + 1;
+        ddVar.b = i;
+        if (i > 1) {
+            ddVar.b = 0;
+        } else {
+            b = i;
+        }
+        ep3[] ep3VarArr = (ep3[]) ddVar.c;
+        ep3 ep3Var = ep3VarArr[b];
+        if (ep3Var == null) {
+            ep3Var = new ep3("draw_background_queue_" + ddVar.b, true);
+            ep3VarArr[b] = ep3Var;
+        }
+        this.E = ep3Var;
+        this.L = M.b;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        TLRPC.Document F0;
-        TLRPC.Document F02;
-        byte b2 = this.a;
-        s67 s67Var = this.d;
-        TLRPC.Document document = this.c;
-        sr3 sr3Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                ArrayList arrayList = sr3Var.I;
-                ArrayList arrayList2 = sr3Var.H;
-                int i = 0;
-                while (true) {
-                    if (i < arrayList.size()) {
-                        s67 s67Var2 = (s67) arrayList.get(i);
-                        if (s67Var2 == null || (F02 = s67Var2.F0()) == null || F02.id != document.id) {
-                            i++;
-                        } else {
-                            b = 1;
-                        }
-                    } else {
-                        b = 0;
-                    }
-                }
-                if (b == 0) {
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        s67 s67Var3 = (s67) arrayList2.get(i2);
-                        if (s67Var3 != null && (F0 = s67Var3.F0()) != null && F0.id == document.id) {
-                            if (b3 == 0) {
-                                arrayList2.add(0, s67Var);
-                                sr3Var.getMessagesStorage().a.c(new nr3(sr3Var, s67Var, (byte) 2));
-                            }
-                            sr3Var.getNotificationCenter().k(op7.e5, new Object[0]);
-                            break;
-                        }
-                    }
-                }
-                b3 = b;
-                if (b3 == 0) {
-                }
-                sr3Var.getNotificationCenter().k(op7.e5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = sr3Var.I;
-                ArrayList arrayList4 = sr3Var.H;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    if (((s67) arrayList4.get(i3)).F0() != null && ((s67) arrayList4.get(i3)).F0().id == document.id) {
-                        arrayList4.remove(i3);
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList3.size()) {
-                                arrayList3.add(0, s67Var);
-                                sr3Var.J.put(s67Var.e1(), s67Var);
-                                p1 p1Var = sr3Var.T;
-                                hm.r(p1Var);
-                                hm.d3(p1Var, 60000L);
-                            } else if (((s67) arrayList3.get(i4)).F0() == null || ((s67) arrayList3.get(i4)).F0().id != document.id) {
-                                i4++;
-                            }
-                        }
-                        sr3Var.getNotificationCenter().k(op7.e5, new Object[0]);
-                        sr3Var.getMessagesStorage().a.c(new nr3(sr3Var, s67Var, b3));
-                        break;
-                    }
-                }
-                break;
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = g11.a;
+            return;
         }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                gl.y2(arrayList);
+                this.d = null;
+            }
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
+            } else {
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
+            }
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
+        }
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
+        }
+    }
+
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    public abstract void c(Canvas canvas);
+
+    public abstract void d(Canvas canvas, float f);
+
+    @Override // ap7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == ep7.j1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || kha.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue == 0 || this.r) {
+                        return;
+                    }
+                    this.r = true;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == ep7.k1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
+                return;
+            }
+            int i4 = i3 & (~num2.intValue());
+            this.n = i4;
+            if (i4 == 0 && this.r) {
+                this.r = false;
+            }
+        }
+    }
+
+    public final void e() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        this.F = false;
+        int i = ep7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
+        }
+        ep7.e().b(this, ep7.j1);
+        ep7.e().b(this, ep7.k1);
+    }
+
+    public final void f() {
+        if (this.a) {
+            if (!this.f) {
+                j();
+            }
+            this.a = false;
+            ep7.e().n(this, ep7.j1);
+            ep7.e().n(this, ep7.k1);
+        }
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        gl.y2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            gl.y2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = ep7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
     }
 }

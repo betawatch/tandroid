@@ -1,24 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class h1a extends TLObject {
-    public final i1a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+public final class h1a {
+    public final jz9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    public h1a(i1a i1aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = i1aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    public h1a(jz9 jz9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = jz9Var;
+        paint.setStrokeWidth(gl.M(1.33f));
     }
 }

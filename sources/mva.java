@@ -1,28 +1,40 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mva implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class mva implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sxa b;
+    public final /* synthetic */ kxa b;
 
-    public /* synthetic */ mva(sxa sxaVar, byte b) {
+    public /* synthetic */ mva(kxa kxaVar, byte b) {
         this.a = b;
-        this.b = sxaVar;
+        this.b = kxaVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        sxa sxaVar = this.b;
+        kxa kxaVar = this.b;
         switch (b) {
             case 0:
-                sxaVar.f2.setLoading(false);
+                kxaVar.e2();
+                break;
+            case 1:
+                kxaVar.onBackPressed();
+                break;
+            case 2:
+                kxaVar.U1(false);
+                break;
+            case 3:
+                kxaVar.g2();
+                break;
+            case 4:
+                kxaVar.onBackPressed();
                 break;
             default:
-                sxaVar.f2.setLoading(false);
+                kxaVar.Y1();
                 break;
         }
     }

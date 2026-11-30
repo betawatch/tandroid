@@ -1,81 +1,62 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oa5 implements tp5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public ep5 d;
-    public final long e;
-    public final /* synthetic */ db5 f;
+public abstract class oa5 extends FrameLayout {
+    public int a;
+    public qc5 b;
+    public hb5 c;
+    public ed2 d;
+    public boolean e;
+    public final boolean f;
 
-    public oa5(db5 db5Var, long j) {
-        this.f = db5Var;
-        this.e = j;
+    public oa5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override // tp5
-    public final void H(float f) {
-        this.f.l1.O(this.d, f);
-        a(f);
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
     }
 
-    @Override // tp5
-    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        hm.c3(new yi1((tp5) this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
+    public ed2 getParticipant() {
+        return this.d;
     }
 
-    public final void a(float f) {
-        this.a = f;
-        la5 la5Var = this.f.J1;
-        if (la5Var != null) {
-            for (int i = 0; i < la5Var.getChildCount(); i++) {
-                View childAt = la5Var.getChildAt(i);
-                if (childAt instanceof td5) {
-                    td5 td5Var = (td5) childAt;
-                    if (td5Var.c()) {
-                        pd5 pd5Var = td5Var.y;
-                        pd5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            hm.T3(pd5Var, true, 1.0f, true, true);
-                        } else {
-                            hm.T3(pd5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
-            }
+    public hb5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = ha5.u5 ? 3.0f : 2.0f;
+            float M = (gl.q.x - (gl.M(14.0f) << 1)) + (ha5.u5 ? -gl.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((ha5.v5 ? M / 2.0f : M / f) + gl.M(4.0f)), TLObject.FLAG_30));
         }
     }
 
-    @Override // tp5
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // tp5
-    public final pf8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // tp5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // tp5
-    public final boolean w() {
-        return false;
-    }
-
-    @Override // tp5
-    public final void T() {
-    }
-
-    @Override // tp5
-    public final void O(boolean z, boolean z2) {
+    public void setRenderer(hb5 hb5Var) {
+        this.c = hb5Var;
     }
 }

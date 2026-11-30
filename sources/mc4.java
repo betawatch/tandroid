@@ -1,47 +1,40 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mc4 implements Runnable {
-    public final /* synthetic */ ad4 a;
-    public final /* synthetic */ kc4[] b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ ep5 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ lc4 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ CountDownLatch w;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tc4 b;
 
-    public /* synthetic */ mc4(ad4 ad4Var, kc4[] kc4VarArr, TLRPC.Document document, ep5 ep5Var, Object obj, int i, lc4 lc4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = ad4Var;
-        this.b = kc4VarArr;
-        this.c = document;
-        this.d = ep5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = lc4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public /* synthetic */ mc4(tc4 tc4Var, byte b) {
+        this.a = b;
+        this.b = tc4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.Document document = this.c;
-        ep5 ep5Var = this.d;
-        String str = null;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || ep5Var == null) ? null : ep5Var.f;
-        if (document == null && ep5Var != null) {
-            str = "mp4";
+        byte b = this.a;
+        tc4 tc4Var = this.b;
+        switch (b) {
+            case 0:
+                vc4[] vc4VarArr = tc4Var.c;
+                vc4[] vc4VarArr2 = tc4Var.b;
+                for (int i = 0; i < vc4VarArr2.length; i++) {
+                    if (((ArrayList) vc4VarArr2[i].d).size() > 0 || ((ArrayList) vc4VarArr[i].d).size() > 0) {
+                        yc4.b("download queue: dc" + (i + 1) + " account=" + tc4Var.currentAccount + " small_operations=" + ((ArrayList) vc4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) vc4VarArr[i].d).size());
+                    }
+                }
+                if (g11.a) {
+                    tc4.K.a(tc4Var.I);
+                    tc4.K.d(tc4Var.I, 10000L);
+                    break;
+                }
+                break;
+            default:
+                tc4Var.getNotificationCenter().k(ep7.e5, new Object[0]);
+                break;
         }
-        this.b[0] = this.a.Y(document, null, null, tL_fileLocationToBeDeprecated, ep5Var, this.e, str, (document != null || ep5Var == null) ? 0L : ep5Var.r, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
     }
 }

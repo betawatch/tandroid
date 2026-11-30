@@ -1,393 +1,279 @@
 // default package
 
-import android.text.SpannableString;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowManager;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bdb implements Runnable {
+public final /* synthetic */ class bdb implements CameraView.CameraViewDelegate, it7, ed, n6d, ahc, xbb, pab {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ seb b;
+    public final /* synthetic */ jeb b;
 
-    public /* synthetic */ bdb(seb sebVar, byte b) {
+    public /* synthetic */ bdb(jeb jebVar, byte b) {
         this.a = b;
-        this.b = sebVar;
+        this.b = jebVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:203:0x02e5  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        ArrayList arrayList;
-        reb rebVar;
-        heb hebVar;
-        byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 2;
-        seb sebVar = this.b;
-        switch (b) {
-            case 0:
-            case 15:
-                sebVar.q();
-                break;
-            case 1:
-                if (sebVar.u2 >= 0) {
-                    ye7.f1().edit().putFloat("frontflash_warmth", sebVar.s.o).putFloat("frontflash_intensity", sebVar.s.p).apply();
-                }
-                sebVar.s.e(0.0f, 240L, null);
-                sebVar.F0.setSelected(false);
-                break;
-            case 2:
-                sebVar.getClass();
-                sebVar.e(1.0f, true, new bdb(sebVar, (byte) 5));
-                sebVar.c1.b(true, true);
-                break;
-            case 3:
-                sebVar.k();
-                sebVar.X1 = false;
-                int i2 = sebVar.c;
-                if (sebVar.L1 == null) {
-                    sebVar.p(true);
-                    break;
-                } else {
-                    sebVar.x();
-                    ddb ddbVar = new ddb(sebVar, b2);
-                    if (sebVar.I1 == null) {
-                        zab zabVar = sebVar.L1;
-                        if (zabVar.K && !zabVar.v() && !zabVar.g) {
-                            long j = zabVar.h0;
-                            if (j > 0 && !zabVar.n) {
-                                long j2 = (long) ((zabVar.a0 - zabVar.Z) * j);
-                                if (j2 < 68999) {
-                                    arrayList = null;
-                                } else {
-                                    arrayList = new ArrayList();
-                                    zabVar.a0 = (59000.0f / zabVar.h0) + zabVar.Z;
-                                    arrayList.add(zabVar);
-                                    long j3 = 59000;
-                                    long j4 = 59000;
-                                    while (j4 < j2) {
-                                        if (Math.min(j3, j2 - j4) >= 1000) {
-                                            long j5 = j3;
-                                            zab g = zabVar.g();
-                                            float f = zabVar.Z;
-                                            float f2 = zabVar.h0;
-                                            g.Z = (j4 / f2) + f;
-                                            g.a0 = ((r5 + j4) / f2) + zabVar.Z;
-                                            g.C0 = "";
-                                            j4 += j5;
-                                            arrayList.add(g);
-                                            j3 = j5;
-                                            r7 = r7;
-                                            j2 = j2;
-                                        }
-                                    }
-                                }
-                                i = r7;
-                                sebVar.I1 = arrayList;
-                                if (arrayList != null) {
-                                    sebVar.J1 = new ArrayList();
-                                    sebVar.K1 = new ArrayList();
-                                    for (int i3 = i; i3 < sebVar.I1.size(); i3 = te4.g(i3, i3, 1, sebVar.K1)) {
-                                        sebVar.J1.add(Integer.valueOf(i3));
-                                    }
-                                }
-                            }
-                        }
-                        i = 0;
-                        arrayList = null;
-                        sebVar.I1 = arrayList;
-                        if (arrayList != null) {
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    if (sebVar.I1 != null) {
-                        ArrayList arrayList2 = sebVar.K1;
+    @Override // it7
+    public final i5d S(View view, i5d i5dVar) {
+        lr5 I0 = gl.I0(i5dVar, false);
+        int i = I0.a;
+        jeb jebVar = this.b;
+        jebVar.Z = i;
+        jebVar.a0 = I0.b;
+        jebVar.b0 = I0.c;
+        jebVar.c0 = I0.d;
+        jebVar.n.requestLayout();
+        return i5d.b;
+    }
+
+    @Override // ahc
+    public final void a(og4 og4Var) {
+        rab rabVar;
+        tp6 tp6Var;
+        if (og4Var == null || (rabVar = this.b.L1) == null || (tp6Var = rabVar.a1) == null) {
+            return;
+        }
+        og4Var.c(new wj6(tp6Var, (byte) 29));
+    }
+
+    @Override // n6d
+    public final void b(float f) {
+        jeb jebVar = this.b;
+        odb odbVar = jebVar.C0;
+        if (odbVar != null) {
+            jebVar.U1 = f;
+            odbVar.setZoom(f);
+        }
+        jebVar.j0(true);
+    }
+
+    @Override // xbb
+    public final void c(final mcb mcbVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final TLRPC.InputPeer inputPeer, final int i, pbb pbbVar, final ibb ibbVar) {
+        int i2 = 0;
+        switch (this.a) {
+            case 9:
+                ArrayList arrayList = mcbVar.b;
+                jeb jebVar = this.b;
+                if (jebVar.L1 != null) {
+                    jebVar.Y0.x(5, true);
+                    jebVar.L1.E0 = mcbVar;
+                    int i3 = jebVar.c;
+                    int i4 = qcb.a;
+                    SerializedData serializedData = new SerializedData(true);
+                    qcb.c(serializedData, mcbVar);
+                    SerializedData serializedData2 = new SerializedData(serializedData.length());
+                    serializedData.cleanup();
+                    qcb.c(serializedData2, mcbVar);
+                    ce7.s1(i3).Y3.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
+                    serializedData2.cleanup();
+                    rab rabVar = jebVar.L1;
+                    rabVar.G0 = z3;
+                    rabVar.H0 = z2;
+                    rabVar.F0.clear();
+                    jebVar.L1.F0.addAll(arrayList);
+                    rab rabVar2 = jebVar.L1;
+                    rabVar2.l = true;
+                    rabVar2.v0 = inputPeer;
+                    ArrayList arrayList2 = jebVar.I1;
+                    if (arrayList2 != null) {
                         int size = arrayList2.size();
-                        int i4 = i;
-                        while (i4 < size) {
-                            Object obj = arrayList2.get(i4);
-                            i4++;
-                            Integer num = (Integer) obj;
-                            if (sebVar.J1.contains(num)) {
-                                zab zabVar2 = (zab) sebVar.I1.get(num.intValue());
-                                zab zabVar3 = sebVar.L1;
-                                if (zabVar3 == zabVar2) {
-                                    CharSequence[] charSequenceArr = new CharSequence[1];
-                                    charSequenceArr[i] = sebVar.d1.getText();
-                                    ArrayList Y = ye7.t1(i2).m5() ? iu6.d0(i2).Y(charSequenceArr, true, true) : new ArrayList();
-                                    CharSequence[] charSequenceArr2 = new CharSequence[1];
-                                    charSequenceArr2[i] = sebVar.L1.C0;
-                                    ArrayList Y2 = ye7.t1(i2).m5() ? iu6.d0(i2).Y(charSequenceArr2, true, true) : new ArrayList();
-                                    zab zabVar4 = sebVar.L1;
-                                    zabVar4.k = (TextUtils.equals(zabVar4.C0, charSequenceArr[i]) && iu6.M(Y, Y2)) ? i : 1;
-                                    sebVar.L1.C0 = new SpannableString(sebVar.d1.getText());
-                                } else if (zabVar2.C0 == null) {
-                                    zabVar3.k = i;
-                                    zabVar3.C0 = new SpannableString("");
-                                }
-                                ddbVar.a(zabVar2);
-                                i = 0;
-                            }
+                        while (i2 < size) {
+                            Object obj = arrayList2.get(i2);
+                            i2++;
+                            rab rabVar3 = (rab) obj;
+                            rabVar3.E0 = mcbVar;
+                            ArrayList arrayList3 = rabVar3.F0;
+                            rabVar3.G0 = z3;
+                            rabVar3.H0 = z2;
+                            arrayList3.clear();
+                            arrayList3.addAll(arrayList);
+                            rabVar3.l = true;
+                            rabVar3.v0 = inputPeer;
                         }
-                    } else {
-                        CharSequence[] charSequenceArr3 = {sebVar.d1.getText()};
-                        ArrayList Y3 = ye7.t1(i2).m5() ? iu6.d0(i2).Y(charSequenceArr3, true, true) : new ArrayList();
-                        ArrayList Y4 = ye7.t1(i2).m5() ? iu6.d0(i2).Y(new CharSequence[]{sebVar.L1.C0}, true, true) : new ArrayList();
-                        zab zabVar5 = sebVar.L1;
-                        zabVar5.k = (TextUtils.equals(zabVar5.C0, charSequenceArr3[0]) && iu6.M(Y3, Y4)) ? false : true;
-                        sebVar.L1.C0 = new SpannableString(sebVar.d1.getText());
-                        ddbVar.a(sebVar.L1);
                     }
-                    long j6 = aec.h(i2).n;
-                    TLRPC.InputPeer inputPeer = sebVar.L1.v0;
-                    if (inputPeer != null && !(inputPeer instanceof TLRPC.TL_inputPeerSelf)) {
-                        j6 = fh3.m(inputPeer);
-                    }
-                    sebVar.L1 = null;
-                    sebVar.w = true;
-                    sebVar.x = j6;
-                    sebVar.D2 = true;
-                    sebVar.m();
-                    kta ktaVar = new kta(sebVar, j6, (byte) 6);
-                    jeb jebVar = sebVar.y;
-                    if (jebVar != null) {
-                        jebVar.c(j6, ktaVar);
-                    } else {
-                        ktaVar.run();
-                    }
-                    ye7.f1().edit().putInt("storyhint2", 2).apply();
+                    jebVar.g(new pbb((Object) jebVar, (Object) pbbVar, (byte) 4));
                     break;
                 }
                 break;
+            default:
+                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
+                final jeb jebVar2 = this.b;
+                kye.b(strArr, strArr, new gfc() { // from class: zcb
+                    @Override // gfc
+                    public final void a(Object obj2) {
+                        boolean z5;
+                        final boolean z6;
+                        final jeb jebVar3 = jeb.this;
+                        int i5 = jebVar3.c;
+                        boolean booleanValue = ((Boolean) obj2).booleanValue();
+                        final ibb ibbVar2 = ibbVar;
+                        if (!booleanValue) {
+                            ibbVar2.run();
+                            return;
+                        }
+                        odb odbVar = jebVar3.C0;
+                        if (odbVar == null || odbVar.isFrontface()) {
+                            z5 = true;
+                            z6 = true;
+                        } else {
+                            z6 = false;
+                            z5 = true;
+                        }
+                        final TL_stories.TL_startLive tL_startLive = new TL_stories.TL_startLive();
+                        tL_startLive.noforwards = z2 ^ z5;
+                        TLRPC.InputPeer inputPeer2 = inputPeer;
+                        tL_startLive.peer = inputPeer2 == null ? new TLRPC.TL_inputPeerSelf() : inputPeer2;
+                        final long e = (inputPeer2 == null || (inputPeer2 instanceof TLRPC.TL_inputPeerSelf)) ? pdc.h(i5).e() : fg3.m(inputPeer2);
+                        tL_startLive.privacy_rules.addAll(mcbVar.b);
+                        tL_startLive.random_id = Utilities.b.nextLong();
+                        final boolean z7 = z4;
+                        tL_startLive.rtmp_stream = z7;
+                        tL_startLive.messages_enabled = Boolean.valueOf(z);
+                        tL_startLive.send_paid_messages_stars = Long.valueOf(i);
+                        ConnectionsManager.getInstance(i5).sendRequest(tL_startLive, new RequestDelegate() { // from class: adb
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                gl.d3(new yya(jeb.this, tLObject, tL_startLive, z7, e, z6, tL_error, ibbVar2));
+                            }
+                        });
+                    }
+                });
+                break;
+        }
+    }
+
+    @Override // pab
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b.L1.L.getAbsolutePath(), options);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        jeb jebVar = this.b;
+        String B = jebVar.B();
+        if (TextUtils.equals(B, jebVar.E())) {
+            B = null;
+        }
+        jebVar.e0(jebVar.g0 == 0 ? B : null);
+        o6d o6dVar = jebVar.W0;
+        if (o6dVar != null) {
+            jebVar.U1 = 0.0f;
+            o6dVar.b(false, 0.0f);
+        }
+        jebVar.m0(true);
+    }
+
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        rab rabVar = null;
+        jeb jebVar = this.b;
+        switch (b) {
+            case 2:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    jebVar.b.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            case 3:
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    jebVar.b.startActivity(intent2);
+                    break;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
+                }
             case 4:
-                zab zabVar6 = sebVar.L1;
-                if (zabVar6 != null) {
-                    zabVar6.y0 = !zabVar6.y0;
-                    heb hebVar2 = sebVar.Y0;
-                    if (hebVar2 != null) {
-                        hebVar2.u(zabVar6);
-                    }
-                    wdb wdbVar = sebVar.w1;
-                    if (wdbVar != null && wdbVar.H0 != null) {
-                        while (r7 < sebVar.w1.H0.getChildCount()) {
-                            View childAt = sebVar.w1.H0.getChildAt(r7);
-                            if (childAt instanceof c67) {
-                                ((c67) childAt).setupTheme(sebVar.L1);
-                            }
-                            r7++;
+            case 6:
+            default:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    jebVar.b.startActivity(intent3);
+                    break;
+                } catch (Exception e3) {
+                    yc4.g(e3, true);
+                    return;
+                }
+            case 5:
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    jebVar.b.startActivity(intent4);
+                    break;
+                } catch (Exception e4) {
+                    yc4.g(e4, true);
+                    return;
+                }
+            case 7:
+                int i2 = jebVar.c;
+                rab rabVar2 = jebVar.L1;
+                if (rabVar2 != null) {
+                    rabVar2.D0 = ce7.s1(i2).l5();
+                    jebVar.W1 = !jebVar.L1.c;
+                    jebVar.g(null);
+                    jebVar.j();
+                    jebVar.k();
+                    jebVar.x();
+                    rab rabVar3 = jebVar.L1;
+                    rabVar3.i(true);
+                    rabVar3.C0 = jebVar.d1.getText();
+                    jebVar.L1 = null;
+                    jebVar.W(rabVar3, true);
+                    kr3 kr3Var = ce7.s1(i2).O1().w;
+                    if (rabVar3.c) {
+                        kr3Var.d(rabVar3);
+                    } else {
+                        ArrayList arrayList = kr3Var.b;
+                        if (!rabVar3.u) {
+                            kr3Var.e(rabVar3);
+                            rabVar3.b = Utilities.b.nextLong();
+                            jr3 jr3Var = new jr3(rabVar3);
+                            arrayList.remove(rabVar3);
+                            arrayList.add(0, rabVar3);
+                            kr3Var.a(jr3Var);
                         }
                     }
-                    sebVar.o0(true);
-                    break;
-                }
-                break;
-            case 5:
-            case 27:
-                sebVar.O();
-                break;
-            case 6:
-                sebVar.p(true);
-                break;
-            case 7:
-                sebVar.d = false;
-                hm.K3(sebVar.b);
-                if (sebVar.C0 != null) {
-                    if (sebVar.R1) {
-                        CameraController.getInstance().stopVideoRecording(sebVar.C0.getCameraSession(), false);
-                    }
-                    sebVar.u(false);
-                }
-                heb hebVar3 = sebVar.Y0;
-                if (hebVar3 != null) {
-                    hebVar3.set(null);
-                }
-                sebVar.y();
-                sebVar.x();
-                File file = sebVar.H1;
-                if (file != null && !sebVar.w) {
-                    try {
-                        file.delete();
-                    } catch (Exception unused) {
-                    }
-                }
-                sebVar.H1 = null;
-                hm.d3(new bdb(sebVar, (byte) 16), 16L);
-                neb nebVar = sebVar.G;
-                if (nebVar != null) {
-                    nebVar.f(false);
-                }
-                if (sebVar.y2 != null) {
-                    sebVar.y2 = null;
-                }
-                sebVar.m2 = null;
-                seb sebVar2 = seb.H2;
-                if (sebVar2 != null) {
-                    sebVar2.p(false);
-                }
-                seb.H2 = null;
-                reb rebVar2 = sebVar.n;
-                if (rebVar2 != null) {
-                    rebVar2.setTag(R.id.bulletin_delegate_tag, null);
-                }
-                ebb ebbVar = sebVar.m0;
-                if (ebbVar != null) {
-                    ebbVar.setTag(R.id.bulletin_delegate_tag, null);
-                }
-                geb gebVar = sebVar.B0;
-                if (gebVar != null) {
-                    gebVar.b();
+                    jebVar.J(0, true);
                     break;
                 }
                 break;
             case 8:
-                sebVar.a0(false);
-                break;
-            case 9:
-                sebVar.B0.setCameraThumb(sebVar.z());
-                xdb xdbVar = sebVar.C0;
-                if (xdbVar != null) {
-                    xdbVar.destroy(true, null);
-                    hm.B2(sebVar.C0);
-                    geb gebVar2 = sebVar.B0;
-                    if (gebVar2 != null) {
-                        gebVar2.setCameraView(null);
-                    }
-                    sebVar.C0 = null;
+                rab rabVar4 = jebVar.L1;
+                if (rabVar4 == null || rabVar4.g || ((rabVar4.n && !rabVar4.u) || !rabVar4.c)) {
+                    rabVar = rabVar4;
+                } else {
+                    ce7.s1(jebVar.c).O1().w.b(jebVar.L1);
+                    jebVar.L1 = null;
+                }
+                if (rabVar != null && (rabVar.o || rabVar.g || (rabVar.n && !rabVar.u))) {
+                    jebVar.p(true);
+                    break;
+                } else {
+                    jebVar.J(0, true);
                     break;
                 }
-                break;
-            case 10:
-                sebVar.B0.setCameraThumb(sebVar.z());
-                break;
-            case 11:
-                sebVar.B0.setCameraThumb(sebVar.z());
-                break;
-            case 12:
-                reb rebVar3 = sebVar.n;
-                f73 f73Var = sebVar.a;
-                new d41(rebVar3, f73Var).Q(R.raw.voip_invite, 36, hm.N2(nd6.M0(2131744203, null), brb.Xc, 0, new mdb(sebVar, (byte) 2), f73Var)).k(true);
-                break;
-            case 13:
-                sebVar.l0(-1, false, true);
-                break;
-            case 14:
-                sebVar.l0(-1, false, true);
-                break;
-            case 16:
-                WindowManager windowManager = sebVar.f;
-                if (windowManager != null && (rebVar = sebVar.n) != null && rebVar.getParent() != null) {
-                    windowManager.removeView(sebVar.n);
-                    break;
-                }
-                break;
-            case 17:
-                sebVar.d(false);
-                sebVar.n2 = null;
-                break;
-            case 18:
-                if (sebVar.g0 == 1) {
-                    sebVar.l0(2, false, true);
-                    break;
-                }
-                break;
-            case 19:
-                odb odbVar = sebVar.e1;
-                if (odbVar != null) {
-                    int i5 = -(hm.L(24.0f) + sebVar.d1.getEditTextHeight());
-                    odbVar.setTranslationY(i5 - (sebVar.a1 != null ? r0.getContentHeight() - hm.L(5.0f) : 0));
-                    break;
-                }
-                break;
-            case 20:
-                sebVar.e(1.0f, true, new bdb(sebVar, (byte) 27));
-                break;
-            case 21:
-                geb gebVar3 = sebVar.B0;
-                if (gebVar3 != null) {
-                    gebVar3.c.b(sebVar.E0.E ? (b19) sebVar.D0.d : null);
-                    break;
-                }
-                break;
-            case 22:
-                sebVar.m0(true);
-                break;
-            case 23:
-                sebVar.r();
-                break;
-            case 24:
-                ieb iebVar = sebVar.d1;
-                if (iebVar != null) {
-                    iebVar.m();
-                    break;
-                }
-                break;
-            case 25:
-                if (sebVar.h0 == -1 && sebVar.g0 == 1) {
-                    ieb iebVar2 = sebVar.d1;
-                    if (!iebVar2.p0 && !iebVar2.O1) {
-                        mvb mvbVar = sebVar.a1;
-                        if (!mvbVar.Q) {
-                            odb odbVar2 = sebVar.e1;
-                            if (odbVar2.N) {
-                                odbVar2.d(false, true);
-                                break;
-                            } else {
-                                sebVar.l0(0, false, true);
-                                wdb wdbVar2 = sebVar.w1;
-                                if (wdbVar2 != null) {
-                                    wdbVar2.Q0(2);
-                                    wdbVar2.f2 = true;
-                                    wdbVar2.l0(true);
-                                    sebVar.w1.C0 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            mvbVar.Q = false;
-                            if (mvbVar.F && mvbVar.h == null) {
-                                mvbVar.H = true;
-                                gvb gvbVar = mvbVar.a;
-                                if (gvbVar != null) {
-                                    gvbVar.e1(true);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                break;
-            case 26:
-                sebVar.O1 = true;
-                sebVar.c1.setShareEnabled(false);
-                mr3 mr3Var = sebVar.f1;
-                mr3Var.getClass();
-                mr3Var.c(nd6.N0("VideoConvertFail"));
-                break;
-            case 28:
-                wcb wcbVar = sebVar.r0;
-                if (wcbVar != null) {
-                    wcbVar.dismiss();
-                }
-                sebVar.J(2, true);
-                break;
-            default:
-                if (!sebVar.L1.b0 && sebVar.r0 != null && (hebVar = sebVar.Y0) != null) {
-                    hebVar.g(new ddb(sebVar, b3), hebVar, sebVar.x1, sebVar.A1);
-                }
-                sebVar.J(1, true);
                 break;
         }
     }

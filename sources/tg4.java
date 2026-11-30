@@ -1,124 +1,30 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.os.Looper;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.FloatBuffer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tg4 implements Runnable {
+public final /* synthetic */ class tg4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vg4 b;
+    public final /* synthetic */ ah4 b;
 
-    public /* synthetic */ tg4(vg4 vg4Var, byte b) {
+    public /* synthetic */ tg4(ah4 ah4Var, byte b) {
         this.a = b;
-        this.b = vg4Var;
+        this.b = ah4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xg4 xg4Var;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        vg4 vg4Var = this.b;
+        ah4 ah4Var = this.b;
         switch (b) {
             case 0:
-                vg4Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            case 1:
-                if (vg4Var.f) {
-                    vg4Var.a();
-                    if (vg4Var.y) {
-                        vg4Var.x.updateTexImage();
-                        vg4Var.x.getTransformMatrix(vg4Var.E);
-                        vg4Var.d();
-                        vg4Var.y = false;
-                        yg4 yg4Var = vg4Var.K;
-                        yg4Var.P0 = vg4Var.E;
-                        yg4Var.W0 = false;
-                        vg4Var.G = true;
-                    }
-                    if (vg4Var.a0) {
-                        if (!vg4Var.h || ((xg4Var = vg4Var.K.f1) != null && !xg4Var.g())) {
-                            if (vg4Var.c0 == null || vg4Var.G) {
-                                GLES20.glViewport(0, 0, vg4Var.V, vg4Var.W);
-                                vg4Var.K.f();
-                                vg4Var.K.d();
-                                if (vg4Var.c0 == null) {
-                                    vg4Var.K.e();
-                                }
-                                vg4Var.K.c();
-                                vg4Var.U = vg4Var.K.b();
-                                vg4Var.d0 = true;
-                            }
-                            if (vg4Var.d0) {
-                                GLES20.glViewport(0, 0, vg4Var.n, vg4Var.r);
-                                GLES20.glBindFramebuffer(36160, 0);
-                                int g = vg4Var.K.g(!vg4Var.U ? 1 : 0);
-                                GLES20.glUseProgram(vg4Var.L);
-                                GLES20.glActiveTexture(33984);
-                                GLES20.glBindTexture(3553, g);
-                                GLES20.glUniform1i(vg4Var.O, 0);
-                                GLES20.glEnableVertexAttribArray(vg4Var.N);
-                                int i = vg4Var.N;
-                                FloatBuffer floatBuffer = vg4Var.Z;
-                                if (floatBuffer == null) {
-                                    floatBuffer = vg4Var.K.a1;
-                                }
-                                GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
-                                GLES20.glEnableVertexAttribArray(vg4Var.M);
-                                GLES20.glVertexAttribPointer(vg4Var.M, 2, 5126, false, 8, (Buffer) vg4Var.K.Z0);
-                                GLES20.glDrawArrays(5, 0, 4);
-                                vg4Var.b.eglSwapBuffers(vg4Var.c, vg4Var.e);
-                                ym0 ym0Var = vg4Var.J;
-                                if (ym0Var != null) {
-                                    ym0Var.a(g, vg4Var.V, vg4Var.W, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            GLES20.glViewport(0, 0, vg4Var.n, vg4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glUseProgram(vg4Var.P);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(36197, vg4Var.F[0]);
-                            GLES20.glUniform1i(vg4Var.T, 0);
-                            GLES20.glEnableVertexAttribArray(vg4Var.S);
-                            int i2 = vg4Var.S;
-                            FloatBuffer floatBuffer2 = vg4Var.Z;
-                            if (floatBuffer2 == null) {
-                                floatBuffer2 = vg4Var.K.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
-                            GLES20.glEnableVertexAttribArray(vg4Var.Q);
-                            GLES20.glVertexAttribPointer(vg4Var.Q, 2, 5126, false, 8, (Buffer) vg4Var.K.b1);
-                            GLES20.glUniformMatrix4fv(vg4Var.R, 1, false, vg4Var.E, 0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            vg4Var.b.eglSwapBuffers(vg4Var.c, vg4Var.e);
-                            ym0 ym0Var2 = vg4Var.J;
-                            if (ym0Var2 != null) {
-                                ym0Var2.a(vg4Var.F[0], vg4Var.X, vg4Var.Y, vg4Var.E);
-                                break;
-                            }
-                        }
-                    }
-                }
+                ah4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ah4Var.invalidate();
                 break;
             default:
-                lrb lrbVar = vg4Var.c0;
-                SurfaceTexture surfaceTexture = vg4Var.x;
-                mhc mhcVar = (mhc) lrbVar.b;
-                if (mhcVar.a != null) {
-                    mhcVar.a.x0(new Surface(surfaceTexture));
-                    break;
-                }
+                ah4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ah4Var.invalidate();
                 break;
         }
     }

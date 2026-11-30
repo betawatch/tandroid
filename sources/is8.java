@@ -1,55 +1,23 @@
 // default package
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class is8 implements Consumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class is8 extends xga {
+    public final /* synthetic */ js8 U2;
 
-    public /* synthetic */ is8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public is8(js8 js8Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.U2 = js8Var;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.e7;
-                HashSet hashSet = profileActivity.s5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.e4(true);
-                break;
-            default:
-                hm.c3(new e5b((o8b) obj2, (List) obj, (byte) 7));
-                break;
+    @Override // xga
+    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            gl.e3(new wp8(this, ej6Var, i, (byte) 13), 250L);
         }
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

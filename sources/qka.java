@@ -1,82 +1,87 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qka implements jy9, kl6 {
-    public final /* synthetic */ ska a;
+public final class qka extends FrameLayout implements hqb {
+    public final kqb a;
+    public final hx8 b;
+    public final View c;
 
-    public /* synthetic */ qka(ska skaVar) {
-        this.a = skaVar;
+    public qka(int i, Context context, boolean z, kqb kqbVar, jz9 jz9Var) {
+        super(context);
+        this.a = kqbVar;
+        hx8 hx8Var = new hx8(context, kqbVar);
+        this.b = hx8Var;
+        int i2 = pqb.i6;
+        hf0 f0 = pqb.f0(pqb.v0(i2, kqbVar), 2, -1);
+        jrb M = nrb.M(i2);
+        hx8Var.setBackground(f0);
+        nrb.j(hx8Var, f0, null, M, kqbVar);
+        addView(hx8Var, que.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = pqb.d6;
+        view.setBackground(new GradientDrawable(orientation, new int[]{pqb.p1(0.4f, pqb.v0(i3, kqbVar)), pqb.v0(i3, kqbVar)}));
+        addView(view, que.c(60.0f, -1));
+        d51 d51Var = new d51(kqbVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) sc6.M0(z ? 2131748075 : 2131748073, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new fn2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        d51Var.i(spannableStringBuilder, false, true);
+        addView(d51Var, que.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        d51Var.setOnClickListener(new up8(jz9Var, (byte) 26));
+        s76 s76Var = new s76(context, kqbVar);
+        s76Var.setTextSize(1, 13.0f);
+        s76Var.setTextAlignment(4);
+        s76Var.setGravity(17);
+        nrb.X(s76Var, pqb.G6, kqbVar);
+        nrb.G(s76Var, pqb.n6, kqbVar);
+        s76Var.setLineSpacing(gl.M(3.0f), 1.0f);
+        SpannableStringBuilder O2 = gl.O2(sc6.M0(z ? 2131748074 : 2131748072, null), -1, 2, new jz9(jz9Var, (byte) 25), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(ce7.s1(i).l4.Z1.f()));
+        spannableString2.setSpan(new qac(gl.o()), 0, spannableString2.length(), 33);
+        s76Var.setText(gl.H2(O2, spannableString2, "%s"));
+        addView(s76Var, que.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    @Override // jy9
-    public final boolean C1(int i) {
-        return true;
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.d6));
     }
 
-    @Override // jy9
-    public final zj6 D0() {
-        return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(145.0f), TLObject.FLAG_30));
     }
 
-    @Override // kl6
-    public final boolean a(ll6 ll6Var, boolean z) {
-        int intValue = ((Integer) ll6Var.getTag()).intValue();
-        ska skaVar = this.a;
-        TLObject E = skaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = s67.B1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return skaVar.s.G1.g(tL_chatChannelParticipant, true, !z, ll6Var);
-    }
-
-    @Override // jy9
-    public final zj6 a1() {
-        return null;
-    }
-
-    @Override // jy9
-    public final void p(int i) {
-        ska skaVar = this.a;
-        skaVar.f();
-        if (i != 1) {
-            return;
-        }
-        int i2 = skaVar.r - 1;
-        skaVar.r = i2;
-        if (i2 != 0) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            zla zlaVar = skaVar.s;
-            uka[] ukaVarArr = zlaVar.n0;
-            if (i3 >= ukaVarArr.length) {
-                return;
-            }
-            uka ukaVar = ukaVarArr[i3];
-            if (ukaVar.F == 7) {
-                if (skaVar.h == 0) {
-                    ukaVar.w.e(false, true);
-                } else {
-                    zlaVar.i(ukaVar.h, 0, null);
+    @Override // hqb
+    public final void updateColors() {
+        kqb kqbVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
+                    int i = pqb.d6;
+                    gradientDrawable.setColors(new int[]{pqb.p1(0.4f, pqb.v0(i, kqbVar)), pqb.v0(i, kqbVar)});
                 }
+            } catch (Exception e) {
+                yc4.g(e, true);
             }
-            i3++;
         }
-    }
-
-    @Override // jy9
-    public final void X1(ArrayList arrayList) {
     }
 }

@@ -1,454 +1,200 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import android.content.res.Resources;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class z86 implements Iterable {
-    public final v86 a;
-    public final w94 c;
-    public final y86 d;
-    public boolean f;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList e = new ArrayList();
+public final class z86 implements View.OnTouchListener {
+    public static final int H = ViewConfiguration.getTapTimeout();
+    public boolean E;
+    public boolean F;
+    public final fs3 G;
+    public final p70 a;
+    public final AccelerateInterpolator b;
+    public final fs3 c;
+    public p1 d;
+    public final float[] e;
+    public final float[] f;
+    public final int h;
+    public final float[] n;
+    public final float[] r;
+    public final float[] s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public z86(v86 v86Var, Interpolator interpolator, long j) {
-        this.a = v86Var;
-        this.d = new y86(this, v86Var);
-        if (interpolator == null || j <= 0) {
-            this.c = null;
+    public z86(fs3 fs3Var) {
+        p70 p70Var = new p70();
+        p70Var.d = Long.MIN_VALUE;
+        p70Var.f = -1L;
+        p70Var.e = 0L;
+        this.a = p70Var;
+        this.b = new AccelerateInterpolator();
+        float[] fArr = {0.0f, 0.0f};
+        this.e = fArr;
+        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.f = fArr2;
+        float[] fArr3 = {0.0f, 0.0f};
+        this.n = fArr3;
+        float[] fArr4 = {0.0f, 0.0f};
+        this.r = fArr4;
+        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.s = fArr5;
+        this.c = fs3Var;
+        float f = Resources.getSystem().getDisplayMetrics().density;
+        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
+        fArr5[0] = f2;
+        fArr5[1] = f2;
+        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
+        fArr4[0] = f3;
+        fArr4[1] = f3;
+        fArr2[0] = Float.MAX_VALUE;
+        fArr2[1] = Float.MAX_VALUE;
+        fArr[0] = 0.2f;
+        fArr[1] = 0.2f;
+        fArr3[0] = 0.001f;
+        fArr3[1] = 0.001f;
+        this.h = H;
+        p70Var.a = (short) 500;
+        p70Var.b = (short) 500;
+        this.G = fs3Var;
+    }
+
+    public static float b(float f, float f2, float f3) {
+        return f > f3 ? f3 : f < f2 ? f2 : f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:7:0x003b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a(float f, float f2, float f3, int i) {
+        float f4;
+        float interpolation;
+        float b = b(this.e[i] * f2, 0.0f, this.f[i]);
+        float c = c(f2 - f, b) - c(f, b);
+        AccelerateInterpolator accelerateInterpolator = this.b;
+        if (c < 0.0f) {
+            interpolation = -accelerateInterpolator.getInterpolation(-c);
         } else {
-            this.c = new w94(0, new tk3((Object) this, (byte) 14), interpolator, j);
-        }
-    }
-
-    public final void h(float f) {
-        y86 y86Var = this.d;
-        boolean z = y86Var.a.n(f) || (y86Var.c.a(f) || (y86Var.g.a(f) || (y86Var.f.a(f) || (y86Var.e.a(f) || (y86Var.d.a(f) || y86Var.b.a(f))))));
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            w86 w86Var = (w86) obj;
-            boolean z2 = w86Var.f.a(f) || (w86Var.e.a(f) || (w86Var.d.a(f) || w86Var.c.a(f)));
-            Object obj2 = w86Var.a;
-            if (obj2 instanceof dgc) {
-                z2 = ((dgc) obj2).a(f) || z2;
-            }
-            z = z2 || z;
-        }
-        if (z) {
-            this.a.A();
-            if (f == 1.0f) {
-                l(true);
-            }
-        }
-    }
-
-    public final w86 i(int i) {
-        return (w86) this.b.get(i);
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.b.iterator();
-    }
-
-    public final void j(boolean z) {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList2.get(i5);
-            i5++;
-            w86 w86Var = (w86) obj;
-            Object obj2 = w86Var.a;
-            cgc cgcVar = w86Var.f;
-            dgc dgcVar = w86Var.e;
-            if (obj2 instanceof x86) {
-                x86 x86Var = (x86) obj2;
-                boolean z2 = w86Var.b == 0;
-                arrayList2.size();
-                int b = x86Var.b(z2);
-                int width = x86Var.getWidth();
-                int height = x86Var.getHeight();
-                int i6 = b + width + i;
-                int i7 = i2 + b + height;
-                if (!z || w86Var.c() <= 0.0f) {
-                    arrayList = arrayList2;
-                    dgcVar.d(i, i2, i6, i7);
-                    cgcVar.d(b);
-                } else {
-                    float f = i;
-                    float f2 = i2;
-                    float f3 = i6;
-                    arrayList = arrayList2;
-                    float f4 = i7;
-                    if (dgcVar.b(f, f2, f3, f4)) {
-                        k();
-                        dgcVar.e(f, f2, f3, f4);
-                    }
-                    float f5 = b;
-                    if (cgcVar.b(f5)) {
-                        k();
-                        cgcVar.c = f5;
-                    }
+            if (c <= 0.0f) {
+                f4 = 0.0f;
+                if (f4 != 0.0f) {
+                    return 0.0f;
                 }
-                i3 = Math.max(i3, width);
-                i4 = Math.max(i4, height);
-                i2 = i7;
-                i = i6;
-            } else {
-                arrayList = arrayList2;
+                float f5 = this.n[i];
+                float f6 = this.r[i];
+                float f7 = this.s[i];
+                float f8 = f5 * f3;
+                return f4 > 0.0f ? b(f4 * f8, f6, f7) : -b((-f4) * f8, f6, f7);
             }
-            arrayList2 = arrayList;
+            interpolation = accelerateInterpolator.getInterpolation(c);
         }
-        ArrayList arrayList3 = this.b;
-        if (z) {
-            int size2 = arrayList3.size();
-            int i8 = 0;
-            while (i8 < size2) {
-                Object obj3 = arrayList3.get(i8);
-                i8++;
-                Object obj4 = ((w86) obj3).a;
-            }
-        }
-        int size3 = arrayList3.size();
-        int i9 = 0;
-        while (i9 < size3) {
-            Object obj5 = arrayList3.get(i9);
-            i9++;
-            Object obj6 = ((w86) obj5).a;
-        }
-        y86 y86Var = this.d;
-        if (!z) {
-            y86Var.f.d(i);
-            y86Var.g.d(i2);
-            y86Var.d.d(i3);
-            y86Var.e.d(i4);
-            y86Var.a.c();
-            return;
-        }
-        cgc cgcVar2 = y86Var.f;
-        v86 v86Var = y86Var.a;
-        cgc cgcVar3 = y86Var.e;
-        cgc cgcVar4 = y86Var.d;
-        cgc cgcVar5 = y86Var.g;
-        float f6 = i;
-        if (cgcVar2.b(f6)) {
-            k();
-            y86Var.f.c = f6;
-        }
-        float f7 = i2;
-        if (cgcVar5.b(f7)) {
-            k();
-            cgcVar5.c = f7;
-        }
-        float f8 = i3;
-        if (cgcVar4.b(f8)) {
-            k();
-            cgcVar4.c = f8;
-        }
-        float f9 = i4;
-        if (cgcVar3.b(f9)) {
-            k();
-            cgcVar3.c = f9;
-        }
-        if (v86Var.l()) {
-            k();
-            v86Var.p();
+        f4 = b(interpolation, -1.0f, 1.0f);
+        if (f4 != 0.0f) {
         }
     }
 
-    public final void k() {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        w94 w94Var = this.c;
-        if (w94Var == null) {
-            l(false);
-            return;
-        }
-        w94Var.b();
-        l(false);
-        w94Var.c(0.0f);
-    }
-
-    public final void l(boolean z) {
-        ArrayList arrayList = this.b;
-        boolean z2 = false;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            w86 w86Var = (w86) arrayList.get(size);
-            w86Var.a(z);
-            if (w86Var.c() == 0.0f && w86Var.h) {
-                arrayList.remove(size);
-                Object obj = w86Var.a;
-                if (obj instanceof eg3) {
-                    ((eg3) obj).a();
-                }
-                z2 = true;
+    public final float c(float f, float f2) {
+        if (f2 != 0.0f && f < f2) {
+            if (f >= 0.0f) {
+                return 1.0f - (f / f2);
+            }
+            if (this.E) {
+                return 1.0f;
             }
         }
-        if (z2) {
-            arrayList.trimToSize();
-        }
-        y86 y86Var = this.d;
-        y86Var.b.c(z);
-        y86Var.d.c(z);
-        y86Var.e.c(z);
-        y86Var.f.c(z);
-        y86Var.g.c(z);
-        y86Var.c.c(z);
-        y86Var.a.k(z);
+        return 0.0f;
     }
 
-    public final void m(List list, boolean z) {
-        boolean isEmpty;
-        boolean z2;
-        boolean z3;
+    public final void d() {
+        int i = 0;
+        if (this.x) {
+            this.E = false;
+            return;
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        p70 p70Var = this.a;
+        int i2 = (int) (currentAnimationTimeMillis - p70Var.d);
+        short s = p70Var.b;
+        if (i2 > s) {
+            i = s;
+        } else if (i2 >= 0) {
+            i = i2;
+        }
+        p70Var.h = i;
+        p70Var.g = p70Var.a(currentAnimationTimeMillis);
+        p70Var.f = currentAnimationTimeMillis;
+    }
+
+    public final boolean e() {
+        fs3 fs3Var;
+        int count;
+        float f = this.a.c;
+        int abs = (int) (f / Math.abs(f));
+        if (abs != 0 && (count = (fs3Var = this.G).getCount()) != 0) {
+            int childCount = fs3Var.getChildCount();
+            int firstVisiblePosition = fs3Var.getFirstVisiblePosition();
+            int i = firstVisiblePosition + childCount;
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && fs3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && fs3Var.getChildAt(childCount - 1).getBottom() <= fs3Var.getHeight())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0012, code lost:
+    
+        if (r0 == 3) goto L11;
+     */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         int i;
-        boolean z4;
-        w94 w94Var = this.c;
-        y86 y86Var = this.d;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.b;
-        if (!z) {
-            if (w94Var != null) {
-                w94Var.b();
-                l(false);
-                w94Var.c(0.0f);
-            } else {
-                l(false);
-            }
-            for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                Object obj = ((w86) arrayList2.get(size)).a;
-                if (obj instanceof eg3) {
-                    ((eg3) obj).a();
-                }
-            }
-            arrayList2.clear();
-            arrayList.clear();
-            int size2 = list != null ? list.size() : 0;
-            if (size2 > 0) {
-                arrayList2.ensureCapacity(size2);
-                arrayList.ensureCapacity(size2);
-                Iterator it = list.iterator();
-                while (it.hasNext()) {
-                    w86 w86Var = new w86(arrayList.size(), it.next(), true);
-                    arrayList2.add(w86Var);
-                    arrayList.add(w86Var);
-                }
-                arrayList2.trimToSize();
-                arrayList.trimToSize();
-            }
-            y86Var.a(size2, false);
-            j(false);
-            this.a.A();
-            return;
-        }
-        if (list != null && !list.isEmpty()) {
-            if (arrayList.size() == list.size()) {
-                for (int i2 = 0; i2 < list.size(); i2++) {
-                    if (((w86) arrayList.get(i2)).equals(list.get(i2))) {
+        if (this.F) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
                     }
                 }
-                isEmpty = true;
+                d();
+                return false;
             }
-            isEmpty = false;
-            break;
-        }
-        isEmpty = arrayList.isEmpty();
-        if (isEmpty) {
-            return;
-        }
-        k();
-        if (list == null || list.isEmpty()) {
-            if (!this.f) {
-                int size3 = arrayList2.size();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= size3) {
-                        break;
-                    }
-                    Object obj2 = arrayList2.get(i3);
-                    i3++;
-                    if (((w86) obj2).d.b(0.0f)) {
-                        k();
-                        break;
-                    }
+            this.y = true;
+            this.w = false;
+            float x = motionEvent.getX();
+            float width = view.getWidth();
+            fs3 fs3Var = this.c;
+            a(x, width, fs3Var.getWidth(), 0);
+            this.a.c = a(motionEvent.getY(), view.getHeight(), fs3Var.getHeight(), 1);
+            if (!this.E && e()) {
+                p1 p1Var = this.d;
+                if (p1Var == null) {
+                    p1Var = new p1(this, (byte) 6);
+                    this.d = p1Var;
                 }
-            }
-            if (this.f) {
-                int size4 = arrayList2.size();
-                int i4 = 0;
-                while (i4 < size4) {
-                    Object obj3 = arrayList2.get(i4);
-                    i4++;
-                    w86 w86Var2 = (w86) obj3;
-                    if (w86Var2.d.b(0.0f)) {
-                        k();
-                        w86Var2.d.c = 0.0f;
-                        w86Var2.h = true;
-                        int binarySearch = Collections.binarySearch(arrayList, w86Var2);
-                        if (binarySearch >= 0) {
-                            arrayList.remove(binarySearch);
-                        }
-                        y86Var.a(arrayList.size(), true);
-                    }
-                }
-            }
-            z2 = true;
-            z3 = false;
-        } else {
-            boolean z5 = false;
-            int i5 = 0;
-            boolean z6 = false;
-            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                w86 w86Var3 = (w86) arrayList2.get(i6);
-                Object obj4 = w86Var3.a;
-                cgc cgcVar = w86Var3.d;
-                cgc cgcVar2 = w86Var3.c;
-                int indexOf = list.indexOf(obj4);
-                if (indexOf != -1) {
-                    i5++;
-                    float f = indexOf;
-                    if (cgcVar2.b(f)) {
-                        k();
-                        cgcVar2.c = f;
-                    }
-                    if (w86Var3.b != indexOf) {
-                        w86Var3.b = indexOf;
-                        z5 = z5 || !w86Var3.h;
-                        z6 = true;
-                    }
-                    if (cgcVar.b(1.0f)) {
-                        k();
-                        cgcVar.c = 1.0f;
-                        w86Var3.h = false;
-                        arrayList.add(w86Var3);
-                        y86Var.a(arrayList.size(), true);
-                        z5 = true;
-                    }
-                } else if (cgcVar.b(0.0f)) {
-                    k();
-                    cgcVar.c = 0.0f;
-                    w86Var3.h = true;
-                    if (z5) {
-                        z4 = arrayList.remove(w86Var3);
-                    } else {
-                        int binarySearch2 = Collections.binarySearch(arrayList, w86Var3);
-                        if (binarySearch2 >= 0) {
-                            arrayList.remove(binarySearch2);
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                    }
-                    if (!z4) {
-                        vr8.c();
-                        return;
-                    }
-                    y86Var.a(arrayList.size(), true);
+                this.E = true;
+                this.x = true;
+                if (this.w || (i = this.h) <= 0) {
+                    p1Var.run();
                 } else {
-                    continue;
+                    long j = i;
+                    WeakHashMap weakHashMap = zjc.a;
+                    fs3Var.postOnAnimationDelayed(p1Var, j);
                 }
-            }
-            if (z5) {
-                Collections.sort(arrayList);
-            }
-            if (i5 < list.size()) {
-                arrayList2.ensureCapacity((list.size() - i5) + arrayList2.size());
-                int i7 = 0;
-                for (Object obj5 : list) {
-                    if (obj5 == null) {
-                        int size5 = arrayList2.size();
-                        i = 0;
-                        int i8 = 0;
-                        while (i8 < size5) {
-                            Object obj6 = arrayList2.get(i8);
-                            i8++;
-                            if (((w86) obj6).a == null) {
-                                break;
-                            } else {
-                                i++;
-                            }
-                        }
-                        i = -1;
-                    } else {
-                        int size6 = arrayList2.size();
-                        i = 0;
-                        int i9 = 0;
-                        while (i9 < size6) {
-                            Object obj7 = arrayList2.get(i9);
-                            i9++;
-                            if (obj5.equals(((w86) obj7).a)) {
-                                break;
-                            } else {
-                                i++;
-                            }
-                        }
-                        i = -1;
-                    }
-                    if (i == -1) {
-                        if (i7 != arrayList2.size()) {
-                            z6 = true;
-                        }
-                        k();
-                        w86 w86Var4 = new w86(i7, obj5, false);
-                        w86Var4.d.c = 1.0f;
-                        w86Var4.h = false;
-                        arrayList2.add(w86Var4);
-                        int binarySearch3 = Collections.binarySearch(arrayList, w86Var4);
-                        if (binarySearch3 >= 0) {
-                            no5.i("Element already exists in list");
-                            return;
-                        } else {
-                            arrayList.add((-binarySearch3) - 1, w86Var4);
-                            y86Var.a(arrayList.size(), true);
-                        }
-                    }
-                    i7++;
-                }
-            }
-            z3 = z6;
-            z2 = true;
-        }
-        if (z3) {
-            Collections.sort(arrayList2);
-        }
-        j(z2);
-        if (this.f) {
-            this.f = false;
-            if (w94Var != null) {
-                w94Var.a(1.0f);
-                return;
-            }
-            return;
-        }
-        if (w94Var == null) {
-            int size7 = arrayList2.size();
-            int i10 = 0;
-            while (i10 < size7) {
-                Object obj8 = arrayList2.get(i10);
-                i10++;
-                w86 w86Var5 = (w86) obj8;
-                cgc cgcVar3 = w86Var5.d;
-                cgcVar3.b = cgcVar3.a;
-                cgc cgcVar4 = w86Var5.c;
-                cgcVar4.b = cgcVar4.a;
+                this.w = true;
             }
         }
+        return false;
     }
 }

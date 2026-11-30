@@ -1,215 +1,50 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class q2d extends e {
-    public WebView a;
-    public r7 b;
-    public cy2 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final s67 n;
-    public final String r;
-    public mpa s;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class q2d {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public q2d(String str, String str2, String str3, String str4, s67 s67Var) {
-        super(null);
-        this.s = new mpa((Object) this, (byte) 17);
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.n = s67Var;
-        this.r = str4;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(ye7.t1(this.currentAccount).N2);
-        sb.append("/");
-        sb.append(str2);
-        sb.append(TextUtils.isEmpty(str4) ? "" : b10.i("?game=", str4));
-        this.h = sb.toString();
+    public static boolean a(b08 b08Var) {
+        String n = b08Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    public static void a0(String str, s67 s67Var, Activity activity, String str2, String str3) {
-        String str4;
-        try {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
-            String string = sharedPreferences.getString(String.valueOf(s67Var.e1()), null);
-            StringBuilder sb = new StringBuilder(string != null ? string : "");
-            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
-            if (string == null) {
-                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-                for (int i = 0; i < 20; i++) {
-                    sb.append(cArr[Utilities.b.nextInt(52)]);
-                }
-            }
-            sb2.append((CharSequence) sb);
-            int indexOf = str.indexOf(35);
-            if (indexOf < 0) {
-                str4 = str + "#" + ((Object) sb2);
-            } else {
-                String substring = str.substring(indexOf + 1);
-                if (substring.indexOf(61) >= 0 || substring.indexOf(63) >= 0) {
-                    str4 = str + "&" + ((Object) sb2);
-                } else if (substring.length() > 0) {
-                    str4 = str + "?" + ((Object) sb2);
-                } else {
-                    str4 = str + ((Object) sb2);
-                }
-            }
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
-            SerializedData serializedData = new SerializedData(s67Var.k.getObjectSize());
-            s67Var.k.serializeToStream(serializedData);
-            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
-            String str5 = ((Object) sb) + "_link";
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append("https://");
-            sb3.append(ye7.t1(s67Var.K1).N2);
-            sb3.append("/");
-            sb3.append(str3);
-            sb3.append(TextUtils.isEmpty(str2) ? "" : "?game=" + str2);
-            edit.putString(str5, sb3.toString());
-            edit.commit();
-            m11.q(activity, str4, false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
+        throw new NumberFormatException("Percentages must end with %");
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(brb.I7));
-        hashSet.add(Integer.valueOf(brb.H7));
-        hashSet.add(Integer.valueOf(brb.d6));
-        hashSet.add(Integer.valueOf(brb.E7));
-        hashSet.add(Integer.valueOf(brb.D7));
-        hashSet.add(Integer.valueOf(brb.t8));
-        hashSet.add(Integer.valueOf(brb.A8));
-        hashSet.add(Integer.valueOf(brb.v8));
-        hashSet.add(Integer.valueOf(brb.s8));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new o2d(this));
-        r6 u = this.actionBar.u();
-        this.b = u.g(1, R.drawable.share, hm.L(54.0f));
-        u.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, nd6.M0(2131747491, null));
-        this.actionBar.setTitle(this.f);
-        this.actionBar.setSubtitle("@" + this.e);
-        cy2 cy2Var = new cy2(context, 1);
-        this.c = cy2Var;
-        this.b.addView(cy2Var, dve.c(-1.0f, -1));
-        this.c.setAlpha(0.0f);
-        this.c.setScaleX(0.1f);
-        this.c.setScaleY(0.1f);
-        this.c.setVisibility(4);
-        hm.u(context, true);
-        WebView webView = new WebView(context);
-        this.a = webView;
-        webView.getSettings().setJavaScriptEnabled(true);
-        this.a.getSettings().setDomStorageEnabled(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.a.setLayerType(2, null);
-        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
-        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        this.a.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
-        this.a.addJavascriptInterface(new p2d(this), "TelegramWebviewProxy");
-        this.a.setWebViewClient(new sv(this, (byte) 4));
-        frameLayout.addView(this.a, dve.c(-1.0f, -1));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new csb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.G8));
-        arrayList.add(new csb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.E8));
-        arrayList.add(new csb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (bsb) null, brb.F8));
-        return arrayList;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        hm.u(getParentActivity(), false);
-        hm.r(this.s);
-        this.a.setLayerType(0, null);
-        this.s = null;
-        try {
-            ViewParent parent = this.a.getParent();
-            if (parent != null) {
-                ((FrameLayout) parent).removeView(this.a);
-            }
-            this.a.stopLoading();
-            this.a.loadUrl("about:blank");
-            this.a.destroy();
-            this.a = null;
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public static long c(String str) {
+        String str2 = xec.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        hm.r(this.s);
-        this.s.run();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.J(brb.w0(null, brb.G8, false), false);
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                kr5.i("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
+            j2 += Long.parseLong(trim);
         }
+        return j2 * 1000;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        WebView webView;
-        if (!z || z2 || (webView = this.a) == null) {
+    public static void d(b08 b08Var) {
+        int i = b08Var.b;
+        if (a(b08Var)) {
             return;
         }
-        webView.loadUrl(this.d);
+        b08Var.N(i);
+        throw e08.a("Expected WEBVTT. Got " + b08Var.n(StandardCharsets.UTF_8), null);
     }
 }

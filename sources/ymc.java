@@ -1,43 +1,23 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ymc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pnc b;
-    public final /* synthetic */ VoIPService c;
+public final class ymc extends lq8 {
+    public final /* synthetic */ enc W;
 
-    public /* synthetic */ ymc(pnc pncVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = pncVar;
-        this.c = voIPService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ymc(enc encVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = encVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        pnc pncVar = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new anc(pncVar, (byte) 8));
-                int i = pncVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
-                }
-                break;
-            default:
-                hm.c3(new anc(pncVar, (byte) 10));
-                int i2 = pncVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
-                }
-                break;
-        }
+    @Override // lq8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        enc encVar = this.W;
+        encVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], encVar.Z.getMeasuredWidth()};
     }
 }

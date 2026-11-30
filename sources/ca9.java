@@ -1,21 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class ca9 {
-    public abstract void a();
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public interface ca9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public abstract void d(int i, int i2);
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
-    }
+    void c(boolean z);
 }

@@ -1,80 +1,62 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class fdd extends yda {
-    public final rq2 b;
-    public final /* synthetic */ lfd c;
+public final class fdd {
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final c53 c = new c53(this);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fdd(lfd lfdVar, rq2 rq2Var) {
-        super((byte) 2);
-        this.c = lfdVar;
-        rq2Var.getClass();
-        this.b = rq2Var;
+    public fdd(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (!d3Var.hasNext()) {
-                return;
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query == null) {
+                return hashMap;
             }
-            d3Var.next();
-            d3Var.remove();
+            while (query.moveToNext()) {
+                try {
+                    hashMap.put(query.getString(0), query.getString(1));
+                } finally {
+                    query.close();
+                }
+            }
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
+            return null;
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return this == obj || this.b.keySet().equals(obj);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection == null) {
-            return false;
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
         }
-        int size = collection.size();
-        collection.clear();
-        this.c.d -= size;
-        return size > 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.b.size();
     }
 }

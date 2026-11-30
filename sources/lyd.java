@@ -1,56 +1,76 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class lyd {
-    public static final xb1 a(fy2 fy2Var) {
-        Unsafe unsafe;
-        xb1 xb1Var;
-        xb1 xb1Var2;
-        if (!(fy2Var instanceof fq3)) {
-            return new xb1(1, fy2Var);
-        }
-        fq3 fq3Var = (fq3) fy2Var;
-        long j = fq3.n;
-        loop0: while (true) {
-            unsafe = fy.a;
-            Object objectVolatile = unsafe.getObjectVolatile(fq3Var, j);
-            xb1Var = null;
-            ky5 ky5Var = tac.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(fq3Var, j, ky5Var);
-                xb1Var2 = null;
+public final class lyd {
+    public static final lyd b = new lyd(0);
+    public static final lyd c = new lyd(1);
+    public static final lyd d = new lyd(2);
+    public static final lyd e = new lyd(3);
+    public static final lyd f = new lyd(4);
+    public static final lyd g = new lyd(5);
+    public static final lyd h = new lyd(6);
+    public static final lyd i = new lyd(7);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ lyd(byte b2) {
+        this.a = b2;
+    }
+
+    public final boolean a(int i2) {
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                        }
+                }
                 break;
-            }
-            if (objectVolatile instanceof xb1) {
-                do {
-                    unsafe = fy.a;
-                    if (unsafe.compareAndSwapObject(fq3Var, fq3.n, objectVolatile, ky5Var)) {
-                        xb1Var2 = (xb1) objectVolatile;
-                        break loop0;
-                    }
-                } while (unsafe.getObjectVolatile(fq3Var, j) == objectVolatile);
-            } else if (objectVolatile != ky5Var && !(objectVolatile instanceof Throwable)) {
-                no5.h(objectVolatile, "Inconsistent state ");
-                return null;
-            }
+            case 2:
+                if (mqb.d(i2) != 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : rre.e : rre.d : rre.c : rre.b) != null) {
+                    break;
+                }
+                break;
+            case 4:
+                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
+                    break;
+                }
+            case 5:
+                switch (i2) {
+                }
+            case 6:
+                switch (i2) {
+                }
+            default:
+                if (i2 == 0 || i2 == 1) {
+                    break;
+                }
         }
-        if (xb1Var2 != null) {
-            long j2 = xb1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(xb1Var2, j2);
-            if (!(objectVolatile2 instanceof cr2) || ((cr2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(xb1Var2, xb1.f, 536870911);
-                unsafe.putObjectVolatile(xb1Var2, j2, h9.a);
-                xb1Var = xb1Var2;
-            } else {
-                xb1Var2.n();
-            }
-            if (xb1Var != null) {
-                return xb1Var;
-            }
-        }
-        return new xb1(2, fy2Var);
+        return true;
     }
 }

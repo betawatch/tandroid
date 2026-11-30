@@ -1,58 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ny4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py4 b;
+    public final /* synthetic */ boolean c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class ny4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
-
-    public ny4(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(hm.n1("fonts/rmono.ttf"));
-        textPaint.setTextSize(hm.L(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(brb.p1(0.08f, i));
+    public /* synthetic */ ny4(py4 py4Var, boolean z, byte b) {
+        this.a = b;
+        this.b = py4Var;
+        this.c = z;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - hm.L(9.5f), f + measureText + hm.L(8.0f), hm.L(9.5f) + f2);
-        canvas.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int p1 = brb.p1(0.0f, color);
-            float L = f + hm.L(4.0f);
-            textPaint.setShader(new LinearGradient(L, 0.0f, L + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        py4 py4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    py4Var.H.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    py4Var.w.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + hm.L(4.0f), f2 - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), textPaint);
-        textPaint.setShader(null);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return hm.L(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

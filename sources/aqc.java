@@ -1,103 +1,126 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class aqc extends ei5 {
-    public final /* synthetic */ byte X0 = 1;
-    public final Object Y0;
-    public final Object Z0;
+public final /* synthetic */ class aqc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eqc b;
 
-    public aqc(Activity activity) {
-        super(activity, 3);
-        this.Y0 = new q49[2];
-        this.Z0 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        while (i < 2) {
-            ((q49[]) this.Y0)[i] = new q49(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, hm.L(24.0f), hm.L(24.0f));
-            ((q49[]) this.Y0)[i].setCallback(this);
-            if (i > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new bi2(((q49[]) this.Y0)[i]), length, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) nd6.M0(i == 0 ? 2131749020 : 2131749021, null));
-            i++;
-        }
-        u(spannableStringBuilder);
+    public /* synthetic */ aqc(eqc eqcVar, byte b) {
+        this.a = b;
+        this.b = eqcVar;
     }
 
-    @Override // ei5
-    public final void c(Canvas canvas, float f) {
-        switch (this.X0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        eqc eqcVar;
+        byte b = this.a;
+        eqc eqcVar2 = this.b;
+        switch (b) {
             case 0:
-                Paint paint = (Paint) this.Y0;
-                mmc mmcVar = (mmc) this.Z0;
-                paint.setShader(mmcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), mmcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (mmcVar.e) {
-                    paint.setShader(((Paint) mmcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+                if (!eqcVar2.R && eqcVar2.W <= 0.0f && (eqcVar = ((mqc) eqcVar2.a.e).L) != null) {
+                    gl.C2(eqcVar);
+                    break;
                 }
-                canvas.restore();
                 break;
             default:
-                super.c(canvas, f);
+                if (eqcVar2.f0 == 0) {
+                    eqcVar2.f0 = -1;
+                    eqcVar2.invalidate();
+                    try {
+                        eqcVar2.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    mqc mqcVar = (mqc) eqcVar2.a.e;
+                    String trim = mqcVar.n.trim();
+                    if (!trim.isEmpty() && mqcVar.c == 4) {
+                        c cVar = mqcVar.b;
+                        fqc fqcVar = new fqc(mqcVar, (byte) 1);
+                        eqc eqcVar3 = mqcVar.L;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        int i = ChatActivityEnterView.X7;
+                        kqb kqbVar = chatActivityEnterView.K4;
+                        cv1 cv1Var = chatActivityEnterView.E3;
+                        ex1 ex1Var = chatActivityEnterView.K0;
+                        if (ex1Var != null && ex1Var.getWidth() > 0) {
+                            x77 x77Var = chatActivityEnterView.M0;
+                            if (x77Var != null) {
+                                x77Var.f(false);
+                            }
+                            gl.r(chatActivityEnterView.p6);
+                            by1 by1Var = new by1(chatActivityEnterView, chatActivityEnterView.getContext(), kqbVar, eqcVar3);
+                            chatActivityEnterView.M0 = by1Var;
+                            by1Var.setOnDismissListener(new dw1(chatActivityEnterView, (byte) 0));
+                            qx qxVar = eqcVar3 != null ? new qx(eqcVar3) : null;
+                            boolean[] zArr = new boolean[1];
+                            if (qxVar != null) {
+                                x77 x77Var2 = chatActivityEnterView.M0;
+                                si4 si4Var = new si4();
+                                si4Var.c = zArr;
+                                si4Var.d = qxVar;
+                                si4Var.b = new float[4];
+                                x77Var2.m0 = si4Var;
+                                x77Var2.n0 = qxVar;
+                            }
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            tL_message.out = true;
+                            tL_message.peer_id = ce7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
+                            tL_message.from_id = ce7.s1(chatActivityEnterView.R).y1(pdc.h(chatActivityEnterView.R).e());
+                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
+                            y57.d(charSequenceArr[0], true);
+                            tL_message.entities.addAll(ot6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
+                            tL_message.message = charSequenceArr[0].toString();
+                            y57 y57Var = chatActivityEnterView.I3;
+                            if (y57Var != null && !y57Var.p) {
+                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                                y57 y57Var2 = chatActivityEnterView.J3;
+                                if (y57Var2 != null) {
+                                    tL_messageReplyHeader.flags |= 2;
+                                    tL_messageReplyHeader.reply_to_top_id = y57Var2.e1();
+                                }
+                                tL_messageReplyHeader.flags |= 16;
+                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.e1();
+                                tL_message.reply_to = tL_messageReplyHeader;
+                            }
+                            y57 y57Var3 = new y57(chatActivityEnterView.R, tL_message, false, false);
+                            y57 y57Var4 = chatActivityEnterView.I3;
+                            if (y57Var4 != null && !y57Var4.p) {
+                                y57Var3.C = y57Var4;
+                            }
+                            y57Var3.B0 = true;
+                            y57Var3.W2 = Boolean.TRUE;
+                            y57Var3.D = 0;
+                            y57Var3.n0(null);
+                            y57Var3.w1 = true;
+                            chatActivityEnterView.M0.r(me4.t(y57Var3));
+                            ew1 ew1Var = new ew1(chatActivityEnterView, zArr, fqcVar, trim, (byte) 0);
+                            chatActivityEnterView.M0.s(ex1Var, true, new t81(ew1Var, (byte) 10));
+                            if (chatActivityEnterView.F3 >= 0) {
+                                chatActivityEnterView.M0.a(cv1Var);
+                                chatActivityEnterView.M0.p(chatActivityEnterView.o7);
+                            }
+                            gv5 I = gv5.I(chatActivityEnterView, kqbVar, ex1Var);
+                            byte b2 = (cv1Var == null || !cec.D(cv1Var.h())) ? (byte) 0 : (byte) 1;
+                            if (cv1Var != null && cv1Var.L4()) {
+                                I.b(R.drawable.msg_calendar2, sc6.M0(b2 != 0 ? 2131745234 : 2131745579, null), new lj1(chatActivityEnterView, ew1Var, (byte) 26), false);
+                            }
+                            if (b2 == 0 && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
+                                I.b(R.drawable.input_notify_off, sc6.M0(2131745303, null), new io1(ew1Var, (byte) 11), false);
+                            }
+                            I.b0();
+                            chatActivityEnterView.M0.q(I);
+                            chatActivityEnterView.M0.show();
+                            break;
+                        }
+                    }
+                }
                 break;
-        }
-    }
-
-    @Override // ei5, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.X0) {
-            case 0:
-                ((mmc) this.Z0).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // ei5, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.X0) {
-            case 1:
-                q49[] q49VarArr = (q49[]) this.Y0;
-                return (q49VarArr != null && (drawable == q49VarArr[0] || drawable == q49VarArr[1])) || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public aqc(Activity activity, int i, mmc mmcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.Y0 = paint;
-        this.Z0 = mmcVar;
-        mmcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
         }
     }
 }

@@ -8,15 +8,15 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public class HiddenActivity extends Activity {
     public ResultReceiver a;
     public boolean b;
 
     public final void a(ResultReceiver resultReceiver, String str, String str2) {
-        s33 s33Var = x33.a;
-        s33.c(resultReceiver, str, str2);
+        u23 u23Var = z23.a;
+        u23.c(resultReceiver, str, str2);
         finish();
     }
 
@@ -25,8 +25,8 @@ public class HiddenActivity extends Activity {
         super.onActivityResult(i, i2, intent);
         ResultReceiver resultReceiver = this.a;
         if (resultReceiver != null) {
-            s33 s33Var = x33.a;
-            Bundle j = te4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
+            u23 u23Var = z23.a;
+            Bundle j = me4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
             j.putParcelable("RESULT_DATA", intent);
             resultReceiver.send(i2, j);
         }

@@ -1,60 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y78 implements dfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h88 b;
+    public final /* synthetic */ k88 c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class y78 implements ts5 {
-    public final /* synthetic */ x88 a;
-
-    public y78(x88 x88Var) {
-        this.a = x88Var;
+    public /* synthetic */ y78(h88 h88Var, k88 k88Var, byte b) {
+        this.a = b;
+        this.b = h88Var;
+        this.c = k88Var;
     }
 
-    @Override // ts5
-    public final void G(lq6 lq6Var, qhc qhcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        x88 x88Var = this.a;
-        TL_stories.StoryItem storyItem = x88Var.E1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // dfc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        k88 k88Var = this.c;
+        h88 h88Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                m88 m88Var = h88Var.x;
+                c30 c30Var = m88Var.w2;
+                bfb bfbVar = (bfb) c30Var.c;
+                if (bfbVar != null) {
+                    bfbVar.firstFrameRendered = false;
+                    c30Var.a = false;
+                    bfbVar.setOnReadyListener(new y68(runnable, currentTimeMillis, (byte) 1));
+                    ((teb) m88Var.A1).g(false);
+                    m49 m49Var = m88Var.j0;
+                    if (m49Var != null) {
+                        m49Var.setAnimation(k88Var.u);
+                    }
+                    if (m88Var.B2 > 0 && l.longValue() > m88Var.B2 - 1400) {
+                        l = 0L;
+                    }
+                    m88Var.O0(l.longValue(), true);
+                    m88Var.D3 = false;
+                    gl.e3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        m88Var.c1(false);
+                        break;
+                    }
+                } else {
+                    ((teb) m88Var.A1).g(false);
+                    m88Var.setActive(true);
+                    m88Var.D3 = false;
+                    m88Var.S0 = new mt2(runnable, (byte) 6);
+                    if (bool.booleanValue()) {
+                        m88Var.c1(false);
+                    }
+                    gl.e3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                m88 m88Var2 = h88Var.x;
+                c30 c30Var2 = m88Var2.w2;
+                bfb bfbVar2 = (bfb) c30Var2.c;
+                if (bfbVar2 != null) {
+                    bfbVar2.firstFrameRendered = false;
+                    c30Var2.a = false;
+                    bfbVar2.setOnReadyListener(new y68(runnable2, currentTimeMillis2, (byte) 2));
+                    ((teb) m88Var2.A1).g(false);
+                    m49 m49Var2 = m88Var2.j0;
+                    if (m49Var2 != null) {
+                        m49Var2.setAnimation(k88Var.u);
+                    }
+                    if (m88Var2.B2 > 0 && l2.longValue() > m88Var2.B2 - 1400) {
+                        l2 = 0L;
+                    }
+                    m88Var2.O0(l2.longValue(), true);
+                    m88Var2.D3 = false;
+                    gl.e3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        m88Var2.c1(false);
+                        break;
+                    }
+                } else {
+                    ((teb) m88Var2.A1).g(false);
+                    m88Var2.setActive(true);
+                    m88Var2.D3 = false;
+                    m88Var2.S0 = new mt2(runnable2, (byte) 7);
+                    if (bool2.booleanValue()) {
+                        m88Var2.c1(false);
+                    }
+                    gl.e3(runnable2, 400L);
+                    break;
+                }
+                break;
         }
-        storyItem.dialogId = x88Var.r1;
-        if (lq6Var.b) {
-            accountInstance3 = x88Var.getAccountInstance();
-            String str = lq6Var.I;
-            jaa.a0(lq6Var.x, i, x88Var.r1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, qhcVar, lq6Var.a, str, null, lq6Var.n, null, storyItem, z, false, lq6Var.M);
-        } else if (lq6Var.h != null) {
-            accountInstance2 = x88Var.getAccountInstance();
-            jaa.Y(accountInstance2, lq6Var.h, lq6Var.c, null, x88Var.r1, null, null, null, lq6Var.n, lq6Var.r, null, lq6Var.x, null, qhcVar, z, i, false, lq6Var.a, null, 0L, j, 0L, null);
-        } else if (lq6Var.I != null) {
-            accountInstance = x88Var.getAccountInstance();
-            jaa.Y(accountInstance, lq6Var.I, lq6Var.c, null, x88Var.r1, null, null, null, lq6Var.n, lq6Var.r, null, lq6Var.x, null, qhcVar, z, i, false, lq6Var.a, null, 0L, j, 0L, null);
-        }
-        x88Var.a0(j <= 0);
-    }
-
-    @Override // ts5
-    public final int getClassGuid() {
-        return this.a.p2;
-    }
-
-    @Override // ts5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // ts5
-    public final Activity getParentActivity() {
-        return hm.W(this.a.getContext());
-    }
-
-    @Override // ts5
-    public final boolean x() {
-        return false;
     }
 }

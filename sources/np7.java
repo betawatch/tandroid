@@ -1,39 +1,25 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class np7 implements kp7 {
-    public final op7 a;
-    public final WeakReference b;
-    public final int c;
-
-    public np7(op7 op7Var, kp7 kp7Var) {
-        this.a = op7Var;
-        this.b = new WeakReference(kp7Var);
-        this.c = System.identityHashCode(kp7Var);
-    }
-
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        kp7 kp7Var = (kp7) this.b.get();
-        if (kp7Var != null) {
-            kp7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
+public abstract class np7 {
+    public static Notification.BubbleMetadata a(pp7 pp7Var) {
+        PendingIntent pendingIntent;
+        if (pp7Var == null || (pendingIntent = pp7Var.a) == null) {
+            return null;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        kp7 kp7Var;
-        if (this != obj) {
-            return (obj instanceof np7) && (kp7Var = (kp7) this.b.get()) != null && kp7Var == ((np7) obj).b.get();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = pp7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(gse.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((pp7Var.d & 1) != 0).setSuppressNotification((pp7Var.d & 2) != 0);
+        int i = pp7Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+        return suppressNotification.build();
     }
 }

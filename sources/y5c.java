@@ -1,34 +1,22 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class y5c implements Iterator {
-    public final Iterator a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class y5c extends i6c {
+    public final /* synthetic */ Runnable T1;
 
-    public y5c(Iterator it) {
-        it.getClass();
-        this.a = it;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y5c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.T1 = runnable;
     }
 
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        this.a.remove();
+    @Override // i6c, nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        super.dismiss();
+        this.T1.run();
     }
 }

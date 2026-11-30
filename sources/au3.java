@@ -1,14 +1,63 @@
 // default package
 
-import dalvik.system.DelegateLastClassLoader;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class au3 {
-    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class au3 extends ShapeDrawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public au3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
+        super(rectShape);
+        this.b = editTextBoldCursor;
     }
 
-    public static /* synthetic */ void b() {
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                super.draw(canvas);
+                editTextBoldCursor.H0 = true;
+                break;
+            default:
+                if (!editTextBoldCursor.e1) {
+                    super.draw(canvas);
+                    break;
+                } else {
+                    editTextBoldCursor.H0 = true;
+                    break;
+                }
+        }
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return gl.M(this.b.j0 + 20);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.ShapeDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return gl.M(this.b.F0);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    public au3(EditTextBoldCursor editTextBoldCursor) {
+        this.b = editTextBoldCursor;
     }
 }

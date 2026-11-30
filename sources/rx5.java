@@ -1,55 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rx5 {
+    public static final rx5 d = new rx5();
+    public final zm3 a = new zm3((byte) 13);
+    public final pmf b = hkd.a;
+    public final kp9 c = new kp9((byte) 27);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rx5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ xx5 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rx5(xx5 xx5Var, Context context) {
-        super(context);
-        this.b = xx5Var;
+    public final Object a(iy5 iy5Var, String str) {
+        byte b;
+        iy5Var.getClass();
+        u4c u4cVar = new u4c(str);
+        Object l = new vnf(this, h6d.c, u4cVar, iy5Var.d()).l(iy5Var);
+        String str2 = (String) u4cVar.f;
+        int i = u4cVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                u4cVar.b = i2;
+                b = isd.a(charAt);
+                break;
+            }
+            i = i2;
+        }
+        u4cVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        u4c.m(u4cVar, "Expected EOF after parsing, but had " + str.charAt(u4cVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        xx5 xx5Var = this.b;
-        ArrayList arrayList = xx5Var.s1;
-        if (xx5Var.v1 == 0) {
-            int size = View.MeasureSpec.getSize(i);
-            int L = hm.L(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) xx5Var.p1.getLayoutParams();
-            if (L > size) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = xx5Var.w1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, xx5Var.w1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (xx5Var.w1 != null) {
-                        int max = arrayList.size() % 2 == 0 ? Math.max(0, (arrayList.size() / 2) - 1) : arrayList.size() / 2;
-                        arrayList.remove(xx5Var.w1);
-                        arrayList.add(max, xx5Var.w1);
-                    }
-                    this.a = true;
-                }
+    public final String b(iy5 iy5Var, Object obj) {
+        char[] cArr;
+        iy5Var.getClass();
+        yj1 yj1Var = new yj1((byte) 1);
+        xj1 xj1Var = xj1.c;
+        synchronized (xj1Var) {
+            ks ksVar = xj1Var.a;
+            cArr = null;
+            char[] cArr2 = (char[]) (ksVar.isEmpty() ? null : ksVar.removeLast());
+            if (cArr2 != null) {
+                xj1Var.b -= cArr2.length;
+                cArr = cArr2;
             }
         }
-        super.onMeasure(i, i2);
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        yj1Var.b = cArr;
+        try {
+            new c30(new o31(yj1Var, (byte) 3), this, h6d.c, new c30[h6d.n.h()]).j(iy5Var, obj);
+            return yj1Var.toString();
+        } finally {
+            yj1Var.b();
+        }
     }
 }

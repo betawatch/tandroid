@@ -1,24 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class hhb {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+    public static final hhb c = new hhb(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-    public hhb(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public hhb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
+    }
+
+    public final void a(long j) {
+        this.a = ot6.r(this.a, j);
+    }
+
+    public final void b(boolean z) {
+        a(z ? 1L : 0L);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

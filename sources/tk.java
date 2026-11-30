@@ -1,35 +1,71 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class tk {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class tk extends ClickableSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public tk(fw7 fw7Var) {
-        i7f i7fVar = new i7f((byte) 18);
-        jh5 jh5Var = new jh5((byte) 28);
-        this.c = i7fVar;
-        this.b = new ArrayList();
-        this.a = jh5Var;
-        fw7Var.a(new bh(this));
+    public tk(hd[] hdVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = hdVarArr;
+        this.d = context;
+        this.c = str;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            xod.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                xh0 xh0Var = (xh0) this.b;
+                if (xh0Var != null) {
+                    xh0Var.run();
+                }
+                n01.u(a.b, (String) this.c);
+                break;
+            case 1:
+                ((wj5) this.b).a((dx) this.c, (eob) this.d);
+                break;
+            default:
+                hd hdVar = ((hd[]) this.b)[0];
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                break;
         }
     }
 
-    public /* synthetic */ tk(Object obj) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(pqb.v0(pqb.Xc, (kqb) this.d));
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+        }
+    }
+
+    public /* synthetic */ tk(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
         this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

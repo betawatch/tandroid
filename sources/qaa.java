@@ -1,27 +1,17 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class qaa implements kn4 {
+    public final yq8 a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class qaa extends na9 {
-    public final /* synthetic */ jy1 a;
-
-    public qaa(jy1 jy1Var) {
-        this.a = jy1Var;
+    public qaa(yq8 yq8Var) {
+        this.a = yq8Var;
     }
 
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        jy1 jy1Var = this.a;
-        View view = jy1Var.u;
-        boolean z = jy1Var.w.H0() != 0;
-        Boolean bool = jy1Var.x;
-        if (bool == null || z != bool.booleanValue()) {
-            view.animate().cancel();
-            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
-            jy1Var.x = Boolean.valueOf(z);
-        }
+    @Override // kn4
+    public final Object c(Object obj, ix2 ix2Var) {
+        Object a = this.a.e.a(ix2Var, obj);
+        return a == ey2.a ? a : xbc.a;
     }
 }

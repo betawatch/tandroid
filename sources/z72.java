@@ -1,58 +1,53 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class z72 implements TextWatcher {
-    public final /* synthetic */ y72 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ s30 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class z72 implements p32 {
+    public final /* synthetic */ s12 a;
+    public final /* synthetic */ b82 b;
 
-    public z72(s30 s30Var, y72 y72Var, int i) {
-        this.c = s30Var;
-        this.a = y72Var;
-        this.b = i;
+    public z72(b82 b82Var, s12 s12Var) {
+        this.b = b82Var;
+        this.a = s12Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        d82 d82Var = (d82) this.c.e;
-        y72 y72Var = this.a;
-        if (y72Var.getTag() != null) {
-            return;
-        }
-        int i = this.b;
-        int i2 = i == 11 ? d82Var.o0 : d82Var.n0;
-        xa9 L = d82Var.s.L(i2);
-        if (L != null && d82Var.y != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
+    @Override // p32
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        xk9 xk9Var = this.b.r;
+        if (!arrayList.isEmpty()) {
+            xk9Var.a2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            y57 y57Var = (y57) arrayList3.get(0);
+            xk9Var.getClass();
+            if (y57Var != null && y57Var.F0() != null) {
+                TLRPC.Document F0 = y57Var.F0();
+                TLRPC.Message message = y57Var.k;
+                xk9Var.b2(F0, message != null ? message.attachPath : null);
             }
-            uw3.l(editable, y72Var.getEditField().getPaint().getFontMetricsInt(), false);
-            d82Var.y.setDirection(1);
-            d82Var.y.setDelegate(y72Var);
-            d82Var.y.setTranslationY(L.a.getY());
-            d82Var.y.e();
         }
-        if (i == 11) {
-            d82Var.P = editable;
-        } else {
-            d82Var.O = editable;
-        }
-        if (L != null) {
-            d82Var.i0(i2, L.a);
-        }
-        d82Var.S();
+        this.a.a(true);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // p32
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.b.Z1.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // p32
+    public final void R() {
+    }
+
+    @Override // p32
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

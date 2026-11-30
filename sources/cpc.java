@@ -1,32 +1,31 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cpc implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cpc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ AudioManager c;
+    public final /* synthetic */ dpc b;
 
-    public /* synthetic */ cpc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public /* synthetic */ cpc(dpc dpcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = dpcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        dpc dpcVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                dpcVar.getClass();
+                dpcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dpcVar.a(dpcVar.S, dpcVar.T);
                 break;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                dpcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dpcVar.invalidate();
                 break;
         }
     }

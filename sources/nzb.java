@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public enum nzb extends szb {
-    public nzb() {
-        super("CdataSection", 66);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class nzb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rzb b;
+
+    public /* synthetic */ nzb(rzb rzbVar, byte b) {
+        this.a = b;
+        this.b = rzbVar;
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        String c;
-        StringBuilder sb = cxbVar.h;
-        String[] strArr = il1Var.h;
-        char[] cArr = il1Var.a;
-        int p = il1Var.p("]]>");
-        if (p != -1) {
-            c = il1.c(cArr, strArr, il1Var.e, p);
-            il1Var.e += p;
-        } else {
-            il1Var.b();
-            int i = il1Var.e;
-            c = il1.c(cArr, strArr, i, il1Var.c - i);
-            il1Var.e = il1Var.c;
-        }
-        sb.append(c);
-        if (il1Var.k("]]>") || il1Var.j()) {
-            String sb2 = sb.toString();
-            qwb qwbVar = new qwb(5, (byte) 2);
-            qwbVar.e = sb2;
-            cxbVar.g(qwbVar);
-            cxbVar.c = szb.a;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rzb rzbVar = this.b;
+        switch (b) {
+            case 0:
+                rzbVar.w = 0;
+                rzbVar.n.setVisibility(8);
+                break;
+            case 1:
+                rzbVar.w = 0;
+                break;
+            default:
+                rzbVar.G.setVisibility(8);
+                break;
         }
     }
 }

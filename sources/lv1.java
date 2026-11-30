@@ -1,100 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class lv1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final /* synthetic */ zv1 c;
+public final class lv1 {
+    public yq1 a;
+    public int b;
+    public long c;
+    public int d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lv1(zv1 zv1Var, Context context) {
-        super(context);
-        this.c = zv1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        zv1 zv1Var = this.c;
-        arrayList.add(zv1Var.Z1);
-        arrayList.add(zv1Var.A0);
-        arrayList.add(zv1Var.Z);
-        arrayList.add(zv1Var.Z3);
-        arrayList.add(zv1Var.X1);
-        arrayList.add(zv1Var.m3);
-        arrayList.add(zv1Var.a0);
-        arrayList.add(zv1Var.y1);
-        arrayList.add(zv1Var.U);
-        arrayList.add(zv1Var.g2);
-        arrayList.removeAll(Collections.singleton(null));
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zv1 zv1Var = this.c;
-        zv1Var.qd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
+    public final boolean a(y57 y57Var) {
+        if (y57Var == null) {
+            return false;
         }
-        arrayList.clear();
-        zv1Var.qd = false;
+        if (y57Var.e1() != this.b) {
+            return this.c != 0 && y57Var.c1() == this.c;
+        }
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        zv1 zv1Var = this.c;
-        zv1Var.qd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
+    public final boolean b(int i, long j) {
+        if (this.b == i && this.c == j) {
+            return false;
         }
-        zv1Var.qd = false;
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
         }
+        this.e = false;
+        return true;
     }
 }

@@ -1,184 +1,57 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qo {
+public final class qo implements Runnable {
     public final /* synthetic */ byte a;
-    public int[] b;
-    public int c;
-    public int d;
-    public int e;
+    public final /* synthetic */ bp b;
 
-    public qo(byte b) {
+    public /* synthetic */ qo(bp bpVar, byte b) {
         this.a = b;
+        this.b = bpVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        bp bpVar = this.b;
+        byte b2 = 0;
         switch (b) {
-            case 3:
+            case 0:
+                if ((bpVar.j0 & 1) != 0) {
+                    bpVar.j(0);
+                }
+                if ((bpVar.j0 & TLObject.FLAG_12) != 0) {
+                    bpVar.j(ep7.s1);
+                }
+                bpVar.i0 = false;
+                bpVar.j0 = 0;
                 break;
             default:
-                this.e = 7;
-                this.b = new int[8];
+                bpVar.F.showAtLocation(bpVar.E, 55, 0, 0);
+                qlc qlcVar = bpVar.H;
+                if (qlcVar != null) {
+                    qlcVar.b();
+                }
+                if (bpVar.J && (viewGroup = bpVar.K) != null) {
+                    WeakHashMap weakHashMap = zjc.a;
+                    if (viewGroup.isLaidOut()) {
+                        bpVar.E.setAlpha(0.0f);
+                        qlc a = zjc.a(bpVar.E);
+                        a.a(1.0f);
+                        bpVar.H = a;
+                        a.d(new ro(this, b2));
+                        break;
+                    }
+                }
+                bpVar.E.setAlpha(1.0f);
+                bpVar.E.setVisibility(0);
                 break;
         }
-    }
-
-    public final void a(int i) {
-        int[] iArr = this.b;
-        int i2 = this.d;
-        iArr[i2] = i;
-        int i3 = (i2 + 1) & this.e;
-        this.d = i3;
-        int i4 = this.c;
-        if (i3 == i4) {
-            int length = iArr.length;
-            int i5 = length - i4;
-            int i6 = length << 1;
-            int[] iArr2 = new int[i6];
-            System.arraycopy(iArr, i4, iArr2, 0, i5);
-            System.arraycopy(this.b, 0, iArr2, i5, this.c);
-            this.b = iArr2;
-            this.c = 0;
-            this.d = length;
-            this.e = i6 - 1;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        if (i < 0) {
-            no5.i("Layout positions must be non-negative");
-            return;
-        }
-        if (i2 < 0) {
-            no5.i("Pixel distance must be non-negative");
-            return;
-        }
-        int i3 = this.e;
-        int i4 = i3 << 1;
-        int[] iArr = this.b;
-        if (iArr == null) {
-            int[] iArr2 = new int[4];
-            this.b = iArr2;
-            Arrays.fill(iArr2, -1);
-        } else if (i4 >= iArr.length) {
-            int[] iArr3 = new int[i3 << 2];
-            this.b = iArr3;
-            System.arraycopy(iArr, 0, iArr3, 0, iArr.length);
-        }
-        int[] iArr4 = this.b;
-        iArr4[i4] = i;
-        iArr4[i4 + 1] = i2;
-        this.e++;
-    }
-
-    public final void c(RecyclerView recyclerView, boolean z) {
-        boolean z2;
-        int i;
-        this.e = 0;
-        int[] iArr = this.b;
-        if (iArr != null) {
-            Arrays.fill(iArr, -1);
-        }
-        ia9 ia9Var = recyclerView.y;
-        if (recyclerView.x == null || ia9Var == null || !ia9Var.h) {
-            return;
-        }
-        if (z) {
-            if (!recyclerView.d.g()) {
-                int b = recyclerView.x.b();
-                v66 v66Var = (v66) ia9Var;
-                u66 u66Var = v66Var.B;
-                if (u66Var == null || (i = u66Var.a) < 0) {
-                    v66Var.e1();
-                    z2 = v66Var.v;
-                    i = v66Var.y;
-                    if (i == -1) {
-                        i = z2 ? b - 1 : 0;
-                    }
-                } else {
-                    z2 = u66Var.c;
-                }
-                int i2 = z2 ? -1 : 1;
-                for (int i3 = 0; i3 < v66Var.E && i >= 0 && i < b; i3++) {
-                    b(i, 0);
-                    i += i2;
-                }
-            }
-        } else if (!recyclerView.b0()) {
-            int i4 = this.c;
-            int i5 = this.d;
-            ua9 ua9Var = recyclerView.v0;
-            v66 v66Var2 = (v66) ia9Var;
-            if (v66Var2.o) {
-                i4 = i5;
-            }
-            if (v66Var2.r() != 0 && i4 != 0) {
-                v66Var2.F0();
-                v66Var2.l1(i4 > 0 ? 1 : -1, Math.abs(i4), true, ua9Var);
-                v66Var2.z0(ua9Var, v66Var2.p, this);
-            }
-        }
-        int i6 = this.e;
-        if (i6 > ia9Var.i) {
-            ia9Var.i = i6;
-            ia9Var.j = z;
-            recyclerView.b.m();
-        }
-    }
-
-    public final void d() {
-        int[] iArr = this.b;
-        int i = aec.t0;
-        if (this.c != i) {
-            op7.f(i).j(this.d);
-            this.d = -1;
-            this.c = i;
-        }
-        this.d = op7.f(i).p(iArr, this.d, true);
-        this.e = op7.e().p(iArr, this.e, true);
-    }
-
-    public final void e() {
-        op7.f(this.c).j(this.d);
-        op7.e().j(this.e);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                int[] iArr = this.b;
-                StringBuilder sb = new StringBuilder("GalleryDiff[");
-                for (int i = 0; i < this.c; i++) {
-                    if (i > 0) {
-                        sb.append(", ");
-                    }
-                    int i2 = i * 3;
-                    sb.append("RIC".charAt(iArr[i2]));
-                    sb.append(iArr[i2 + 1]);
-                    sb.append('x');
-                    sb.append(iArr[i2 + 2]);
-                }
-                sb.append(']');
-                return sb.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public qo(int i, int i2, int i3, int[] iArr) {
-        this.a = (byte) 2;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-    }
-
-    public qo(int[] iArr) {
-        this.a = (byte) 0;
-        this.c = aec.t0;
-        this.d = -1;
-        this.e = -1;
-        this.b = iArr;
     }
 }

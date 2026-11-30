@@ -1,30 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nr1 implements fh7 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ or1 b;
+public final class nr1 implements Runnable {
+    public final /* synthetic */ cv1 a;
 
-    public nr1(or1 or1Var, boolean z) {
-        this.b = or1Var;
-        this.a = z;
+    public nr1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
-    @Override // fh7
-    public final void A(boolean z) {
-        zv1 zv1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = zv1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                nh7 messagesStorage = zv1Var.getMessagesStorage();
-                messagesStorage.a.c(new og7(messagesStorage, zv1Var.l6, new mr1((byte) 1, this, z2), (byte) 0));
-                return;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        cv1 cv1Var = this.a;
+        y57 y57Var = cv1Var.v5;
+        if (y57Var == null || cv1Var.m9 == null) {
+            return;
         }
-        zv1Var.Ia(zv1Var.s4, z);
+        int max = Math.max(0, y57Var.k.ttl_period - (cv1Var.getConnectionsManager().getCurrentTime() - cv1Var.v5.k.date));
+        cv1Var.m9.setSubtext(sc6.a0(null, null, 2131753838, max < 86400 ? gl.h0(max, false, true) : sc6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        gl.e3(cv1Var.n9, 1000L);
     }
 }

@@ -1,20 +1,47 @@
 // default package
 
-import android.content.Context;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class wh5 extends v2b {
-    public final /* synthetic */ rfc[] n0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class wh5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wh5(Context context, f73 f73Var, rfc[] rfcVarArr) {
-        super(context, f73Var);
-        this.n0 = rfcVarArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wh5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
+        }
+        yye.p(z);
+        this.a = str;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override // v2b
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wh5)) {
+            return false;
+        }
+        wh5 wh5Var = (wh5) obj;
+        return this.b == wh5Var.b && Double.compare(this.c, wh5Var.c) == 0 && this.a.equals(wh5Var.a) && Objects.equals(this.d, wh5Var.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public wh5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

@@ -1,106 +1,45 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class dy {
-    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
-        if (webPage != null && webPage.cached_page != null) {
-            TLRPC.Document document = webPage.document;
-            if (document != null && document.id == j) {
-                return document;
-            }
-            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
-                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
-                if (document2.id == j) {
-                    return document2;
-                }
-            }
-        }
-        return null;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public enum dy implements Parcelable {
+    b("none"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF19("indirect"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF29("direct");
+
+    public static final Parcelable.Creator<dy> CREATOR = new zgd((byte) 10);
+    public final String a;
+
+    dy(String str) {
+        this.a = str;
     }
 
-    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
-        if (richMessage == null) {
-            return null;
-        }
-        for (int i = 0; i < richMessage.documents.size(); i++) {
-            TLRPC.Document document = richMessage.documents.get(i);
-            if (document.id == j) {
-                return document;
+    public static dy a(String str) {
+        for (dy dyVar : values()) {
+            if (str.equals(dyVar.a)) {
+                return dyVar;
             }
         }
-        return null;
+        throw new cy(me4.y("Attestation conveyance preference ", str, " not supported"));
     }
 
-    public static File c(TLObject tLObject) {
-        ad4.G(aec.t0);
-        File J = ad4.J(tLObject, null, false, true);
-        if (J != null && J.exists()) {
-            return J;
-        }
-        File J2 = ad4.J(tLObject, null, true, true);
-        return (J2 == null || !J2.exists()) ? J != null ? J : J2 : J2;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public static TLRPC.Photo d(long j, TLObject tLObject) {
-        if (tLObject instanceof TL_iv.RichMessage) {
-            return f((TL_iv.RichMessage) tLObject, j);
-        }
-        if (!(tLObject instanceof TL_iv.Page)) {
-            if (tLObject instanceof TLRPC.WebPage) {
-                return e((TLRPC.WebPage) tLObject, j);
-            }
-            return null;
-        }
-        TL_iv.Page page = (TL_iv.Page) tLObject;
-        for (int i = 0; i < page.photos.size(); i++) {
-            TLRPC.Photo photo = page.photos.get(i);
-            if (photo.id == j) {
-                return photo;
-            }
-        }
-        return null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
-    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
-        if (webPage != null && webPage.cached_page != null) {
-            TLRPC.Photo photo = webPage.photo;
-            if (photo != null && photo.id == j) {
-                return photo;
-            }
-            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
-                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
-                if (photo2.id == j) {
-                    return photo2;
-                }
-            }
-        }
-        return null;
-    }
-
-    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
-        if (richMessage == null) {
-            return null;
-        }
-        for (int i = 0; i < richMessage.photos.size(); i++) {
-            TLRPC.Photo photo = richMessage.photos.get(i);
-            if (photo.id == j) {
-                return photo;
-            }
-        }
-        return null;
-    }
-
-    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
-        TLRPC.Document a;
-        if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
-            return false;
-        }
-        return s67.J4(a);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

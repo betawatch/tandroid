@@ -1,158 +1,244 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class f59 extends FrameLayout {
-    public final t49 a;
-    public final t49 b;
-    public final hg0 c;
-    public va8 d;
-    public e59 e;
-    public int f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class f59 extends sf0 {
+    public final Context a;
+    public w73 b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public f59(Activity activity) {
-        super(activity);
-        this.f = 0;
-        setWillNotDraw(false);
-        t49 t49Var = new t49(activity);
-        this.a = t49Var;
-        t49 t49Var2 = new t49(activity);
-        this.b = t49Var2;
-        t49Var.f(R.raw.star_stroke, 37, 37, null);
-        t49Var2.f(R.raw.star_fill, 37, 37, null);
-        t49Var2.setAlpha(0.0f);
-        addView(t49Var, dve.c(37.0f, 37));
-        addView(t49Var2, dve.c(37.0f, 37));
-        hg0 h0 = brb.h0(hm.L(37.0f), 0, co2.p(-1, 76));
-        this.c = h0;
-        h0.setCallback(this);
-        setClickable(true);
+    public f59(Context context) {
+        super(false);
+        this.a = context.getApplicationContext();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        e59 e59Var;
-        int action = motionEvent.getAction();
-        byte b = 0;
-        if (action == 0) {
-            e59 e59Var2 = this.e;
-            if (e59Var2 != null) {
-                f59[] f59VarArr = (f59[]) ((jp0) ((ez7) e59Var2).b).d;
-                while (true) {
-                    if (b > this.f) {
-                        break;
+    @Deprecated
+    public static Uri buildRawResourceUri(int i) {
+        return Uri.parse("rawresource:///" + i);
+    }
+
+    @Override // q73
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new e59(null, e, 2000);
                     }
-                    f59 f59Var = f59VarArr[b];
-                    t49 t49Var = f59Var.a;
-                    t49 t49Var2 = f59Var.b;
-                    t49Var.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    t49Var2.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    b++;
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
                 }
-                for (int i = r7 + 1; i < f59VarArr.length; i++) {
-                    f59 f59Var2 = f59VarArr[i];
-                    t49 t49Var3 = f59Var2.a;
-                    t49 t49Var4 = f59Var2.b;
-                    t49Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    t49Var4.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
+            } catch (IOException e2) {
+                throw new e59(null, e2, 2000);
             }
-        } else if (action == 1) {
-            e59 e59Var3 = this.e;
-            if (e59Var3 != null) {
-                f59[] f59VarArr2 = (f59[]) ((jp0) ((ez7) e59Var3).b).d;
-                for (int i2 = 0; i2 <= this.f; i2++) {
-                    f59 f59Var3 = f59VarArr2[i2];
-                    t49 t49Var5 = f59Var3.a;
-                    t49 t49Var6 = f59Var3.b;
-                    t49Var5.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    t49Var6.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new e59(null, e3, 2000);
                 }
-            }
-            if (this.d != null) {
-                int[] iArr = new int[2];
-                getLocationOnScreen(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                va8 va8Var = this.d;
-                float width = (getWidth() / 2.0f) + i3;
-                float height = (getHeight() / 2.0f) + i4;
-                int i5 = this.f + 1;
-                jp0 jp0Var = (jp0) va8Var.b;
-                Activity activity = (Activity) va8Var.c;
-                if (i5 >= 4) {
-                    t49 t49Var7 = new t49(activity);
-                    int L = hm.L(133.0f);
-                    t49Var7.f(R.raw.rate, op7.Q1, op7.Q1, null);
-                    int[] iArr2 = new int[2];
-                    jp0Var.getLocationOnScreen(iArr2);
-                    int i6 = iArr2[0];
-                    int i7 = iArr2[1];
-                    jp0Var.addView(t49Var7, dve.c(133.0f, op7.Q1));
-                    float f = L / 2.0f;
-                    t49Var7.setTranslationX((width - i6) - f);
-                    t49Var7.setTranslationY((height - i7) - f);
-                    t49Var7.setOnAnimationEndListener(new d59(jp0Var, t49Var7, b));
-                    t49Var7.d();
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
                 }
-                zmc zmcVar = (zmc) jp0Var.e;
-                if (zmcVar != null) {
-                    zmcVar.b.M = i5;
-                }
-            }
-        } else if (action == 3 && (e59Var = this.e) != null) {
-            for (f59 f59Var4 : (f59[]) ((jp0) ((ez7) e59Var).b).d) {
-                t49 t49Var8 = f59Var4.a;
-                t49 t49Var9 = f59Var4.b;
-                t49Var8.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                t49Var9.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        hg0 hg0Var = this.c;
-        if (hg0Var != null) {
-            hg0Var.setState(getDrawableState());
+    @Override // q73
+    public final Uri getUri() {
+        w73 w73Var = this.b;
+        if (w73Var != null) {
+            return w73Var.a;
+        }
+        return null;
+    }
+
+    @Override // q73
+    public final long open(w73 w73Var) {
+        Resources resourcesForApplication;
+        int parseInt;
+        int i;
+        Resources resources;
+        long j;
+        this.b = w73Var;
+        transferInitializing(w73Var);
+        Uri uri = w73Var.a;
+        long j2 = w73Var.f;
+        long j3 = w73Var.e;
+        Uri normalizeScheme = uri.normalizeScheme();
+        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
+        Context context = this.a;
+        if (equals) {
+            resources = context.getResources();
+            List<String> pathSegments = normalizeScheme.getPathSegments();
+            if (pathSegments.size() != 1) {
+                throw new e59("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
+            }
+            try {
+                i = Integer.parseInt(pathSegments.get(0));
+            } catch (NumberFormatException unused) {
+                throw new e59("Resource identifier must be an integer.", null, 1004);
+            }
+        } else {
+            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
+                throw new e59("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+            }
+            String path = normalizeScheme.getPath();
+            path.getClass();
+            if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
+            if (packageName.equals(context.getPackageName())) {
+                resourcesForApplication = context.getResources();
+            } else {
+                try {
+                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new e59("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
+                }
+            }
+            if (path.matches("\\d+")) {
+                try {
+                    parseInt = Integer.parseInt(path);
+                } catch (NumberFormatException unused2) {
+                    throw new e59("Resource identifier must be an integer.", null, 1004);
+                }
+            } else {
+                parseInt = resourcesForApplication.getIdentifier(me4.y(packageName, ":", path), "raw", null);
+                if (parseInt == 0) {
+                    throw new e59("Resource not found.", null, 2005);
+                }
+            }
+            i = parseInt;
+            resources = resourcesForApplication;
+        }
+        try {
+            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
+            if (openRawResourceFd == null) {
+                throw new e59("Resource is compressed: " + normalizeScheme, null, 2000);
+            }
+            this.c = openRawResourceFd;
+            long length = openRawResourceFd.getLength();
+            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
+            this.d = fileInputStream;
+            try {
+                if (length != -1 && j3 > length) {
+                    throw new e59(null, null, 2008);
+                }
+                long startOffset = this.c.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new e59(null, null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    if (channel.size() == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = channel.size() - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new e59(null, null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new t73(2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(w73Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (e59 e2) {
+                throw e2;
+            } catch (IOException e3) {
+                throw new e59(null, e3, 2000);
+            }
+        } catch (Resources.NotFoundException e4) {
+            throw new e59(null, e4, 2005);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        hg0 hg0Var = this.c;
-        if (hg0Var != null) {
-            hg0Var.jumpToCurrentState();
+    @Override // i73
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        hg0 hg0Var = this.c;
-        hg0Var.setBounds(0, 0, width, height);
-        hg0Var.draw(canvas);
-    }
-
-    public void setAllStarsProvider(e59 e59Var) {
-        this.e = e59Var;
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new e59(null, e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = xec.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            long j2 = this.e;
+            if (read != -1) {
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+            if (j2 != -1) {
+                throw new e59("End of stream reached having not read sufficient data.", new EOFException(), 2000);
+            }
+        }
+        return -1;
     }
 }

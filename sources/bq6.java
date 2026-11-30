@@ -1,36 +1,25 @@
 // default package
 
-import java.util.AbstractList;
+import android.content.Context;
+import android.media.session.MediaController;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class bq6 {
-    public final int a;
-    public final boolean b;
-    public final String c;
-    public final lq6 d;
-    public final AbstractList e;
-    public final lu4 f;
-    public final ci4 g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class bq6 {
+    public final MediaController a;
+    public final Object b = new Object();
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ty6 e;
 
-    public bq6(lu4 lu4Var, ci4 ci4Var) {
-        this.a = lu4Var.b;
-        this.c = lu4Var.c;
-        this.b = lu4Var.a == 2;
-        ou4 ou4Var = lu4Var.d;
-        this.d = ou4Var != null ? ci4Var.M(ou4Var) : null;
-        this.e = new ev4(lu4Var.e, ci4Var);
-        this.f = lu4Var;
-        this.g = ci4Var;
-    }
-
-    public bq6() {
-        this.a = -1;
-        this.c = null;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = null;
-        this.g = null;
+    public bq6(Context context, ty6 ty6Var) {
+        this.e = ty6Var;
+        MediaController mediaController = new MediaController(context, ty6Var.b);
+        this.a = mediaController;
+        if (ty6Var.a() == null) {
+            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new z13(this));
+        }
     }
 }

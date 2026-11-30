@@ -1,23 +1,25 @@
 // default package
 
-import android.content.Context;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class tx5 extends u99 {
-    public final /* synthetic */ xx5 f3;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tx5 implements us7 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tx5(xx5 xx5Var, Context context) {
-        super(context, null);
-        this.f3 = xx5Var;
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.f3.t1) {
-            return;
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                throw new x34("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                vs7 vs7Var = (vs7) obj2;
+                vs7Var.a(wy8.f, entry.getKey());
+                vs7Var.a(wy8.g, entry.getValue());
+                return;
+            default:
+                throw new x34("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
-        super.requestLayout();
     }
 }

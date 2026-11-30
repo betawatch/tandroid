@@ -1,19 +1,50 @@
 // default package
 
 import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface r33 {
-    boolean isAvailableOnDevice();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class r33 extends k43 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ FrameLayout R;
 
-    void onCreateCredential(Context context, h23 h23Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r33(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
+    }
 
-    void onGetCredential(Context context, so8 so8Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    @Override // k43
+    public final int getCurrentHeight() {
+        int currentHeight;
+        int currentHeight2;
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                currentHeight = ((u33) frameLayout).getCurrentHeight();
+                return currentHeight;
+            default:
+                currentHeight2 = ((z33) frameLayout).getCurrentHeight();
+                return currentHeight2;
+        }
+    }
 
-    void onGetCredential(Context context, sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
-
-    void onPrepareCredential(sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, o33 o33Var);
+    @Override // k43
+    public final int getCurrentWidth() {
+        int currentWidth;
+        int currentWidth2;
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                currentWidth = ((u33) frameLayout).getCurrentWidth();
+                return currentWidth;
+            default:
+                currentWidth2 = ((z33) frameLayout).getCurrentWidth();
+                return currentWidth2;
+        }
+    }
 }

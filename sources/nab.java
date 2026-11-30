@@ -1,70 +1,70 @@
 // default package
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class nab extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile ke4 c;
-    public long d = -1;
-    public volatile boolean e;
+public final /* synthetic */ class nab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rab b;
+    public final /* synthetic */ sj7 c;
 
-    public nab(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public /* synthetic */ nab(rab rabVar, sj7 sj7Var, byte b) {
+        this.a = b;
+        this.b = rabVar;
+        this.c = sj7Var;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.e = true;
-        ke4 ke4Var = this.c;
-        if (ke4Var != null) {
-            try {
-                ke4Var.close();
-            } catch (Throwable unused) {
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        nab nabVar;
+        byte b = this.a;
+        sj7 sj7Var = this.c;
+        rab rabVar = this.b;
+        switch (b) {
+            case 0:
+                sj7Var.a(rabVar.d1);
+                return;
+            default:
+                rabVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        qab qabVar = rabVar.d1;
+                        if (qabVar == null) {
+                            qabVar = new qab();
+                            rabVar.d1 = qabVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(rabVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            qabVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            qabVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        rabVar.d1 = rabVar.d1;
+                        nabVar = new nab(rabVar, sj7Var, b2);
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        rabVar.d1 = rabVar.d1;
+                        nabVar = new nab(rabVar, sj7Var, b2);
+                    }
+                    gl.d3(nabVar);
+                    return;
+                } catch (Throwable th) {
+                    rabVar.d1 = rabVar.d1;
+                    gl.d3(new nab(rabVar, sj7Var, b2));
+                    throw th;
+                }
         }
-    }
-
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (j >= this.b) {
-            return -1;
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.c == null || j != this.d) {
-            ke4 ke4Var = this.c;
-            this.c = null;
-            if (ke4Var != null) {
-                ke4Var.close();
-            }
-            ke4 ke4Var2 = new ke4();
-            ke4Var2.open(new v83(j, this.a));
-            this.c = ke4Var2;
-            this.d = j;
-        }
-        int read = this.c.read(bArr, i, i2);
-        if (this.e) {
-            throw new IOException("closed");
-        }
-        if (read <= 0) {
-            return read == 0 ? 0 : -1;
-        }
-        this.d += read;
-        return read;
     }
 }

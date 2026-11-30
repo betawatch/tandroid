@@ -1,32 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.InputStream;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum u49 implements kk {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(-257),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-258),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-259),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-262),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(-37),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-38),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(-39),
-    b(-65535);
+public final class u49 extends j51 {
+    public final long d;
 
-    public final int a;
-
-    u49(int i) {
-        this.a = i;
+    public u49(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // kk
-    public final int a() {
-        return this.a;
+    public final long e() {
+        return this.d - this.b;
+    }
+
+    @Override // j51, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
+        }
+        return -1;
+    }
+
+    @Override // j51, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override // j51, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

@@ -1,24 +1,14 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum pxe {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(sqe.class, sqe.c),
-    s(Integer.class, null),
-    w(Object.class, null);
-
-    public final Class a;
-
-    pxe(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class pxe {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                m6d.h(ck9.k(i2, "at index "));
+                return;
+            }
+        }
     }
 }

@@ -1,9 +1,62 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public interface nfc {
-    void h(Object obj, TLRPC.Document document, Boolean bool);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class nfc extends c4 {
+    public static final Parcelable.Creator<nfc> CREATOR = new zgd((byte) 22);
+    public final ArrayList a;
+
+    public nfc(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ofc ofcVar = (ofc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) ofcVar.c);
+                    jSONArray2.put((int) ofcVar.b);
+                    jSONArray2.put((int) ofcVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            wtb.j("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof nfc)) {
+            return false;
+        }
+        ArrayList arrayList = ((nfc) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.p(parcel, 1, this.a);
+        a1f.s(parcel, r);
+    }
 }

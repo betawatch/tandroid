@@ -1,61 +1,55 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c53 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i53 b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float[] d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class c53 extends ContentObserver {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ c53(i53 i53Var, float f, float[] fArr, float f2, float f3, byte b) {
-        this.a = b;
-        this.b = i53Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c53(whb whbVar) {
+        super(new Handler());
+        this.b = whbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        i53 i53Var = this.b;
-        switch (b) {
+    @Override // android.database.ContentObserver
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
             case 0:
-                float A = te4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = A / f4;
-                fArr[0] = f4 * f5;
-                i53Var.M.f(f5, f2, f);
-                i53Var.r(false);
-                break;
+                return true;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                g53 g53Var = i53Var.M;
-                float f10 = fArr[0];
-                g53Var.g(f7 * f10, f9 * f10);
-                float f11 = ((f - 1.0f) * floatValue) + 1.0f;
-                float f12 = fArr[0];
-                float f13 = f11 / f12;
-                fArr[0] = f12 * f13;
-                i53Var.M.f(f13, 0.0f, 0.0f);
-                i53Var.r(false);
-                break;
+                return super.deliverSelfNotifications();
         }
+    }
+
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                whb whbVar = (whb) this.b;
+                if (!whbVar.b || (cursor = whbVar.c) == null || cursor.isClosed()) {
+                    return;
+                }
+                whbVar.a = whbVar.c.requery();
+                return;
+            default:
+                fdd fddVar = (fdd) this.b;
+                synchronized (fddVar.d) {
+                    fddVar.e = null;
+                }
+                ((fdd) this.b).b();
+                return;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c53(fdd fddVar) {
+        super(null);
+        this.b = fddVar;
     }
 }

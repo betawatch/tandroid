@@ -8,34 +8,34 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ExpandedMenuView extends ListView implements c47, a57, AdapterView.OnItemClickListener {
+public final class ExpandedMenuView extends ListView implements i37, g47, AdapterView.OnItemClickListener {
     public static final int[] b = {R.attr.background, R.attr.divider};
-    public d47 a;
+    public j37 a;
 
     public ExpandedMenuView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         setOnItemClickListener(this);
-        gq9 v = gq9.v(context, attributeSet, b, R.attr.listViewStyle);
+        uq9 v = uq9.v(context, attributeSet, b, R.attr.listViewStyle);
         TypedArray typedArray = (TypedArray) v.c;
         if (typedArray.hasValue(0)) {
-            setBackgroundDrawable(v.o(0));
+            setBackgroundDrawable(v.n(0));
         }
         if (typedArray.hasValue(1)) {
-            setDivider(v.o(1));
+            setDivider(v.n(1));
         }
         v.y();
     }
 
-    @Override // c47
-    public final boolean a(h47 h47Var) {
-        return this.a.q(h47Var, null, 0);
+    @Override // i37
+    public final boolean a(n37 n37Var) {
+        return this.a.q(n37Var, null, 0);
     }
 
-    @Override // a57
-    public final void b(d47 d47Var) {
-        this.a = d47Var;
+    @Override // g47
+    public final void b(j37 j37Var) {
+        this.a = j37Var;
     }
 
     public int getWindowAnimations() {
@@ -50,6 +50,6 @@ public final class ExpandedMenuView extends ListView implements c47, a57, Adapte
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        a((h47) getAdapter().getItem(i));
+        a((n37) getAdapter().getItem(i));
     }
 }

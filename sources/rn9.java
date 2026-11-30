@@ -1,191 +1,58 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class rn9 extends vm9 {
-    public final yn9 X;
-    public final yn9 Y;
-    public final yn9[] Z;
-    public final boolean a0;
+public final class rn9 {
+    public final pn9 a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final sn9 e;
+    public int f;
+    public int g;
+    public sn9 h;
 
-    public rn9(zn9 zn9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(zn9Var, rect, i);
-        this.a0 = alignment == Layout.Alignment.ALIGN_CENTER;
-        yn9 yn9Var = new yn9(zn9Var, spannableStringBuilder, this.c, alignment);
-        this.X = yn9Var;
-        yn9 yn9Var2 = !TextUtils.isEmpty(spannableStringBuilder2) ? new yn9(zn9Var, spannableStringBuilder2, this.c, alignment) : null;
-        this.Y = yn9Var2;
-        this.Z = yn9Var2 == null ? new yn9[]{yn9Var} : new yn9[]{yn9Var, yn9Var2};
+    public rn9(pn9 pn9Var, ArrayList arrayList, int i, int i2, sn9 sn9Var, int i3, int i4, sn9 sn9Var2) {
+        this.a = pn9Var;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = sn9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = sn9Var2;
     }
 
-    @Override // vm9
-    public final int H() {
-        Rect rect = this.b;
-        int h0 = h0() + this.X.b.getHeight() + rect.top;
-        yn9 yn9Var = this.Y;
-        return h0 + (yn9Var != null ? yn9Var.b.getHeight() : 0) + rect.bottom;
+    public final TL_iv.RichText a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
     }
 
-    @Override // vm9
-    public final int I() {
-        yn9 yn9Var = this.Y;
-        if (yn9Var == null) {
-            yn9Var = this.X;
+    public final sn9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-        Rect rect = this.b;
-        return yn9Var.q() + rect.left + rect.right;
-    }
-
-    @Override // vm9
-    public final int J() {
-        Rect rect = this.b;
-        int i = rect.left;
-        int r = this.X.r();
-        yn9 yn9Var = this.Y;
-        return Math.max(r, yn9Var != null ? yn9Var.r() : 0) + i + rect.right;
-    }
-
-    @Override // vm9
-    public final mpb[] K() {
-        return this.Z;
-    }
-
-    @Override // vm9
-    public final void S() {
-        this.X.i(this.W);
-        yn9 yn9Var = this.Y;
-        if (yn9Var != null) {
-            yn9Var.i(this.W);
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        pn9 pn9Var = this.a;
+        if (i != i2) {
+            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new sn9(richText, identityHashMap, pn9Var.o(richText, 0, identityHashMap).length(), 0);
         }
-    }
-
-    @Override // vm9
-    public final void U() {
-        this.X.f(this.W);
-        yn9 yn9Var = this.Y;
-        if (yn9Var != null) {
-            yn9Var.f(this.W);
+        sn9 sn9Var = this.h;
+        if (sn9Var != null) {
+            return sn9Var;
         }
-    }
-
-    @Override // vm9
-    public final void V(Canvas canvas) {
-        canvas.save();
-        yn9 yn9Var = this.X;
-        canvas.translate(i0(yn9Var), 0.0f);
-        yn9Var.d(canvas, yn9Var.T);
-        canvas.restore();
-        yn9 yn9Var2 = this.Y;
-        if (yn9Var2 != null) {
-            canvas.save();
-            canvas.translate(i0(yn9Var2), h0() + yn9Var.b.getHeight());
-            yn9Var2.d(canvas, yn9Var2.T);
-            canvas.restore();
-        }
-    }
-
-    @Override // vm9
-    public final boolean X(MotionEvent motionEvent) {
-        int i;
-        yn9 yn9Var = this.X;
-        int height = yn9Var.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y < 0.0f || y >= height) {
-            yn9Var = this.Y;
-            if (yn9Var == null || y < h0() + height) {
-                return false;
-            }
-            int i0 = i0(yn9Var);
-            i2 = h0() + height;
-            i = i0;
-        } else {
-            i = i0(yn9Var);
-        }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = yn9Var.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
-        return t;
-    }
-
-    @Override // vm9
-    public final void Y(int i, int i2, int i3) {
-        yn9 yn9Var = this.X;
-        yn9Var.c = (i0(yn9Var) + i) - yn9Var.f;
-        yn9Var.d = i2;
-        yn9Var.e = i3;
-        yn9 yn9Var2 = this.Y;
-        if (yn9Var2 != null) {
-            yn9Var2.c = (i0(yn9Var2) + i) - yn9Var2.f;
-            yn9Var2.d = h0() + yn9Var.b.getHeight() + i2;
-            yn9Var2.e = i3;
-        }
-    }
-
-    @Override // vm9, xk7
-    public final Layout a() {
-        return this.X.b;
-    }
-
-    public final int h0() {
-        if (this.Y != null) {
-            return hm.L(2.0f);
-        }
-        return 0;
-    }
-
-    public final int i0(yn9 yn9Var) {
-        int L;
-        int r;
-        Rect rect = this.b;
-        boolean z = this.a0;
-        zn9 zn9Var = this.a;
-        if (z) {
-            L = (((zn9Var.C + zn9Var.T) - zn9Var.S) - yn9Var.r()) / 2;
-            r = rect.left;
-        } else {
-            if (!zn9Var.H()) {
-                return 0;
-            }
-            L = (((zn9Var.C + zn9Var.T) - hm.L(14.0f)) - rect.right) - rect.left;
-            r = yn9Var.r();
-        }
-        return L - r;
-    }
-
-    @Override // vm9
-    public final void j(SpannableStringBuilder spannableStringBuilder) {
-        vm9.k(spannableStringBuilder, null, this.Z);
-    }
-
-    @Override // vm9
-    public final boolean t(CharacterStyle characterStyle, int i, nm9 nm9Var) {
-        boolean o = this.X.o(characterStyle, nm9Var);
-        Rect rect = this.b;
-        if (o) {
-            nm9Var.e = (i0(r0) + rect.left) - r0.f;
-            nm9Var.f = i + rect.top;
-            return true;
-        }
-        yn9 yn9Var = this.Y;
-        if (yn9Var == null || !yn9Var.o(characterStyle, nm9Var)) {
-            return false;
-        }
-        nm9Var.e = (i0(yn9Var) + rect.left) - yn9Var.f;
-        nm9Var.f = h0() + r0.b.getHeight() + i + rect.top;
-        return true;
-    }
-
-    @Override // vm9
-    public final boolean u() {
-        return this.a0;
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        sn9 sn9Var2 = new sn9(richText2, identityHashMap2, pn9Var.o(richText2, 0, identityHashMap2).length(), 0);
+        this.h = sn9Var2;
+        return sn9Var2;
     }
 }

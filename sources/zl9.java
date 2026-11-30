@@ -1,29 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class zl9 extends dbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface zl9 {
+    void a();
 
-    static {
-        dbc.h(new zl9());
-    }
+    void b(int i, int i2);
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ((am9) view).g((ml0) ebcVar.H, (nk9) ebcVar.I);
-    }
+    void c(TLRPC.Photo photo);
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new am9(context, wqbVar);
-    }
+    void d(TLRPC.Document document);
 
-    @Override // dbc
-    public final boolean f() {
-        return false;
-    }
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

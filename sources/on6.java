@@ -1,27 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class on6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j == -1 || j == 0) {
-            return -9223372036854775807L;
-        }
-        hk7 hk7Var = (hk7) this.d;
-        long j2 = j * hk7Var.g;
-        if (this.b != -1 && (i = this.c) != -1) {
-            j2 -= r5 + i;
-        }
-        if (j2 > 0) {
-            return ifc.Z(hk7Var.d, j2 - 1);
-        }
-        return -9223372036854775807L;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public interface on6 {
+    void a(int i, p43 p43Var, long j, int i2);
+
+    void b(int i, int i2, int i3, long j);
+
+    void c(int i);
+
+    boolean d(jj3 jj3Var);
+
+    void e();
+
+    void f(int i, long j);
+
+    void flush();
+
+    int g();
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    int h(MediaCodec.BufferInfo bufferInfo);
+
+    void i(ztb ztbVar);
+
+    void j(int i);
+
+    void k(Surface surface);
+
+    void l(ArrayList arrayList);
+
+    void m(fo6 fo6Var, Handler handler);
+
+    void n(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

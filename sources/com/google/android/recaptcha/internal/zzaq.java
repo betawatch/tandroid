@@ -1,25 +1,25 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-final class zzaq extends yib implements kt4 {
-    public zzaq(fy2 fy2Var) {
-        super(2, fy2Var);
+final class zzaq extends oib implements ft4 {
+    public zzaq(ix2 ix2Var) {
+        super(2, ix2Var);
     }
 
-    @Override // qg0
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        return new zzaq(fy2Var);
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        return new zzaq(ix2Var);
     }
 
-    @Override // kt4
+    @Override // ft4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaq) create((zzhk) obj, (fy2) obj2)).invokeSuspend(icc.a);
+        return ((zzaq) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
     }
 
-    @Override // qg0
+    @Override // qf0
     public final Object invokeSuspend(Object obj) {
-        w0f.b(obj);
-        return icc.a;
+        k0f.b(obj);
+        return xbc.a;
     }
 }

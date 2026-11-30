@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class r extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -17,7 +17,7 @@ public final class r extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.q8) {
+        if (this.b.b.p8) {
             PhotoViewer photoViewer = this.b.b;
             if (photoViewer.s1) {
                 photoViewer.P2();
@@ -40,14 +40,14 @@ public final class r extends AnimatorListenerAdapter {
         }
         photoViewer.G.setVisibility(0);
         if (photoViewer.j2) {
-            gf8 gf8Var = photoViewer.R1;
-            gf8Var.setVisibility(gf8Var.getTag() != null ? 0 : 4);
+            we8 we8Var = photoViewer.R1;
+            we8Var.setVisibility(we8Var.getTag() != null ? 0 : 4);
         }
         if (photoViewer.e2 || photoViewer.f2) {
             return;
         }
         int i = photoViewer.d2;
-        if ((i == 0 || i == 4 || ((i == 2 || i == 5) && photoViewer.g7.size() > 1)) && !photoViewer.f4) {
+        if ((i == 0 || i == 4 || ((i == 2 || i == 5) && photoViewer.f7.size() > 1)) && !photoViewer.f4) {
             photoViewer.O0.setVisibility(0);
             photoViewer.P0.setVisibility(0);
             photoViewer.D2();

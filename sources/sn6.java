@@ -1,90 +1,518 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Point;
+import android.media.MediaCodecInfo;
+import android.os.Build;
+import android.util.Pair;
+import android.util.Range;
+import j$.util.Objects;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sn6 implements s1a {
-    public final zi2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
+public final class sn6 {
+    public static final cib m = n2f.a(new l40(4));
+    public final String a;
+    public final String b;
+    public final String c;
+    public final MediaCodecInfo.CodecCapabilities d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public int j;
+    public int k;
+    public float l;
 
-    public sn6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        zi2 zi2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list == null || list.isEmpty()) {
-            zi2Var = null;
-        } else {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                rn6 rn6Var = (rn6) list.get(i4);
-                jArr3[i4] = rn6Var.a;
-                jArr[i4] = rn6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                rid.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            zi2Var = new zi2(iArr, jArr, jArr2, jArr3);
+    public sn6(String str, String str2, String str3, MediaCodecInfo.CodecCapabilities codecCapabilities, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        str.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = codecCapabilities;
+        this.g = z;
+        this.e = z4;
+        this.f = z5;
+        this.h = z6;
+        this.i = lh7.m(str2);
+        this.l = -3.4028235E38f;
+        this.j = -1;
+        this.k = -1;
+    }
+
+    public static boolean a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
+        Range<Double> achievableFrameRatesFor;
+        int widthAlignment = videoCapabilities.getWidthAlignment();
+        int heightAlignment = videoCapabilities.getHeightAlignment();
+        Point point = new Point(xec.g(i, widthAlignment) * widthAlignment, xec.g(i2, heightAlignment) * heightAlignment);
+        int i3 = point.x;
+        int i4 = point.y;
+        if (d == -1.0d || d < 1.0d) {
+            return videoCapabilities.isSizeSupported(i3, i4);
         }
-        this.a = zi2Var;
-    }
-
-    @Override // s1a
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        return (list == null || list.isEmpty()) ? false : true;
-    }
-
-    @Override // s1a
-    public final boolean d() {
+        double floor = Math.floor(d);
+        if (videoCapabilities.areSizeAndRateSupported(i3, i4, floor)) {
+            return Build.VERSION.SDK_INT < 24 || (achievableFrameRatesFor = videoCapabilities.getAchievableFrameRatesFor(i3, i4)) == null || floor <= achievableFrameRatesFor.getUpper().doubleValue();
+        }
         return false;
     }
 
-    @Override // s1a
-    public final r1a e(long j) {
-        zi2 zi2Var = this.a;
-        if (zi2Var != null) {
-            return zi2Var.e(j);
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x007a, code lost:
+    
+        if (r3.equals("Fairphone") == false) goto L37;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static sn6 i(String str, String str2, String str3, MediaCodecInfo.CodecCapabilities codecCapabilities, boolean z, boolean z2, boolean z3, boolean z4) {
+        boolean z5;
+        String str4;
+        String str5;
+        MediaCodecInfo.CodecCapabilities codecCapabilities2;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        String str6;
+        boolean z9 = codecCapabilities != null && codecCapabilities.isFeatureSupported("adaptive-playback");
+        if (codecCapabilities != null) {
+            codecCapabilities.isFeatureSupported("tunneled-playback");
         }
-        u1a u1aVar = u1a.c;
-        return new r1a(u1aVar, u1aVar);
+        boolean z10 = z4 || (codecCapabilities != null && codecCapabilities.isFeatureSupported("secure-playback"));
+        if (Build.VERSION.SDK_INT >= 35 && codecCapabilities != null && codecCapabilities.isFeatureSupported("detached-surface")) {
+            Integer num = (Integer) m.get();
+            if (num != null && num.intValue() <= 202604) {
+                String str7 = Build.MANUFACTURER;
+                if (!str7.equals("Xiaomi")) {
+                    if (!str7.equals("OPPO")) {
+                        if (!str7.equals("realme")) {
+                            if (!str7.equals("motorola")) {
+                                if (!str7.equals("LENOVO")) {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            z5 = true;
+            str6 = str;
+            str5 = str3;
+            codecCapabilities2 = codecCapabilities;
+            z6 = z;
+            z7 = z2;
+            z8 = z3;
+            str4 = str2;
+            return new sn6(str6, str4, str5, codecCapabilities2, z6, z7, z8, z9, z10, z5);
+        }
+        z5 = false;
+        str4 = str2;
+        str5 = str3;
+        codecCapabilities2 = codecCapabilities;
+        z6 = z;
+        z7 = z2;
+        z8 = z3;
+        str6 = str;
+        return new sn6(str6, str4, str5, codecCapabilities2, z6, z7, z8, z9, z10, z5);
     }
 
-    @Override // s1a
-    public final long h() {
-        return this.c;
+    public final fa3 b(ip4 ip4Var, ip4 ip4Var2) {
+        ip4 ip4Var3;
+        ip4 ip4Var4;
+        int i;
+        String str = ip4Var.t;
+        km2 km2Var = ip4Var.L;
+        String str2 = ip4Var2.t;
+        km2 km2Var2 = ip4Var2.L;
+        int i2 = !Objects.equals(str, str2) ? 8 : 0;
+        if (this.i) {
+            if (ip4Var.G != ip4Var2.G) {
+                i2 |= 1024;
+            }
+            boolean z = (ip4Var.A == ip4Var2.A && ip4Var.B == ip4Var2.B) ? false : true;
+            if (!this.e && z) {
+                i2 |= 512;
+            }
+            if ((!km2.e(km2Var) || !km2.e(km2Var2)) && !Objects.equals(km2Var, km2Var2)) {
+                i2 |= 2048;
+            }
+            HashSet hashSet = ku6.a;
+            if (Build.MODEL.startsWith("SM-T230") && "OMX.MARVELL.VIDEO.HW.CODA7542DECODER".equals(this.a) && !ip4Var.b(ip4Var2)) {
+                i2 |= 2;
+            }
+            int i3 = ip4Var.D;
+            if (i3 != -1 && (i = ip4Var.E) != -1 && i3 == ip4Var2.D && i == ip4Var2.E && z) {
+                i2 |= 2;
+            }
+            if (i2 == 0 && Objects.equals(ip4Var2.t, "video/dolby-vision")) {
+                Pair b = al2.b(ip4Var);
+                Pair b2 = al2.b(ip4Var2);
+                if (b == null || b2 == null || !((Integer) b.first).equals(b2.first)) {
+                    i2 |= 2;
+                }
+            }
+            if (i2 == 0) {
+                return new fa3(this.a, ip4Var, ip4Var2, ip4Var.b(ip4Var2) ? 3 : 2, 0);
+            }
+            ip4Var3 = ip4Var;
+            ip4Var4 = ip4Var2;
+        } else {
+            ip4Var3 = ip4Var;
+            ip4Var4 = ip4Var2;
+            if (ip4Var3.N != ip4Var4.N) {
+                i2 |= TLObject.FLAG_12;
+            }
+            if (ip4Var3.P != ip4Var4.P) {
+                i2 |= TLObject.FLAG_13;
+            }
+            if (ip4Var3.Q != ip4Var4.Q) {
+                i2 |= TLObject.FLAG_14;
+            }
+            String str3 = this.b;
+            if (i2 == 0 && (str3.equals("audio/mp4a-latm") || str3.equals("audio/ac4"))) {
+                Pair b3 = al2.b(ip4Var3);
+                Pair b4 = al2.b(ip4Var4);
+                if (b3 != null && b4 != null) {
+                    int intValue = ((Integer) b3.first).intValue();
+                    int intValue2 = ((Integer) b4.first).intValue();
+                    if (intValue == 42 && intValue2 == 42) {
+                        return new fa3(this.a, ip4Var3, ip4Var4, 3, 0);
+                    }
+                    if (str3.equals("audio/ac4") && b3.equals(b4)) {
+                        return new fa3(this.a, ip4Var3, ip4Var4, 3, 0);
+                    }
+                }
+            }
+            if (i2 == 0 && (str3.equals("audio/eac3-joc") || str3.equals("audio/eac3"))) {
+                return new fa3(this.a, ip4Var3, ip4Var4, 3, 0);
+            }
+            if (!ip4Var3.b(ip4Var4)) {
+                i2 |= 32;
+            }
+            if ("audio/opus".equals(str3)) {
+                i2 |= 2;
+            }
+            if (i2 == 0) {
+                return new fa3(this.a, ip4Var3, ip4Var4, 1, 0);
+            }
+        }
+        return new fa3(this.a, ip4Var3, ip4Var4, 0, i2);
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:160:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00df  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(Context context, ip4 ip4Var, boolean z) {
+        char c;
+        boolean z2;
+        MediaCodecInfo.CodecProfileLevel[] codecProfileLevelArr;
+        int i;
+        MediaCodecInfo.VideoCapabilities videoCapabilities;
+        MediaCodecInfo.AudioCapabilities audioCapabilities;
+        zk2 zk2Var;
+        boolean z3;
+        String str;
+        zk2 d = al2.d(ip4Var);
+        String str2 = ip4Var.t;
+        int i2 = 3;
+        String str3 = this.c;
+        if (str2 != null && str2.equals("video/mv-hevc")) {
+            String n = lh7.n(str3);
+            if (n.equals("video/mv-hevc")) {
+                return true;
+            }
+            if (n.equals("video/hevc")) {
+                HashMap hashMap = bo6.a;
+                List list = ip4Var.w;
+                int i3 = 0;
+                loop0: while (true) {
+                    if (i3 >= list.size()) {
+                        zk2Var = null;
+                        z3 = false;
+                        str = null;
+                        break;
+                    }
+                    byte[] bArr = (byte[]) list.get(i3);
+                    int length = bArr.length;
+                    if (length > i2) {
+                        boolean[] zArr = new boolean[i2];
+                        z3 = false;
+                        lp5 p = op5.p();
+                        int i4 = 0;
+                        while (i4 < bArr.length) {
+                            int b = oid.b(bArr, i4, bArr.length, zArr);
+                            if (b != bArr.length) {
+                                p.c(Integer.valueOf(b));
+                            }
+                            i4 = b + 3;
+                        }
+                        rb9 f = p.f();
+                        int i5 = 0;
+                        while (i5 < f.d) {
+                            if (((Integer) f.get(i5)).intValue() + i2 < length) {
+                                aj6 aj6Var = new aj6(bArr, ((Integer) f.get(i5)).intValue() + i2, length);
+                                rc0 f2 = oid.f(aj6Var);
+                                if (f2.a == 33 && f2.b == 0) {
+                                    aj6Var.k(4);
+                                    int e = aj6Var.e(3);
+                                    aj6Var.j();
+                                    zk2Var = null;
+                                    kl7 g = oid.g(aj6Var, true, e, null);
+                                    str = al2.a(g.a, g.c, g.d, g.f, g.b, g.e);
+                                    break loop0;
+                                }
+                            }
+                            i5++;
+                            i2 = 3;
+                        }
+                    }
+                    i3++;
+                    i2 = 3;
+                }
+                if (str == null) {
+                    d = zk2Var;
+                    c = 65535;
+                    z2 = z3;
+                } else {
+                    String trim = str.trim();
+                    String str4 = xec.a;
+                    c = 65535;
+                    d = al2.c(str, trim.split("\\.", -1), ip4Var.L);
+                    z2 = z3;
+                }
+                if (d != null) {
+                    return true;
+                }
+                boolean z4 = d.c;
+                if (!z4) {
+                    return z2;
+                }
+                yye.p(z4);
+                int i6 = d.a;
+                yye.p(z4);
+                int i7 = d.b;
+                boolean equals = "video/dolby-vision".equals(str2);
+                String str5 = this.b;
+                if (equals) {
+                    str5.getClass();
+                    switch (str5.hashCode()) {
+                        case -1662735862:
+                            if (str5.equals("video/av01")) {
+                                c = z2;
+                                break;
+                            }
+                            break;
+                        case -1662541442:
+                            if (str5.equals("video/hevc")) {
+                                c = 1;
+                                break;
+                            }
+                            break;
+                        case 1331836730:
+                            if (str5.equals("video/avc")) {
+                                c = 2;
+                                break;
+                            }
+                            break;
+                    }
+                    switch (c) {
+                        case 0:
+                        case 1:
+                            i6 = 2;
+                            i7 = z2;
+                            break;
+                        case 2:
+                            i7 = z2;
+                            i6 = 8;
+                            break;
+                    }
+                }
+                if (!this.i && !str5.equals("audio/ac4") && i6 != 42) {
+                    return true;
+                }
+                MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
+                if (codecCapabilities == null || (codecProfileLevelArr = codecCapabilities.profileLevels) == null) {
+                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[z2];
+                }
+                if (str5.equals("audio/ac4") && codecProfileLevelArr.length == 0) {
+                    int i8 = ((codecCapabilities == null || (audioCapabilities = codecCapabilities.getAudioCapabilities()) == null) ? 2 : audioCapabilities.getMaxInputChannelCount()) > 18 ? 16 : 8;
+                    if (context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
+                        i = 4;
+                        codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{bo6.b(1026, i8)};
+                    } else {
+                        i = 4;
+                        codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{bo6.b(ep7.f4, i8), bo6.b(513, i8), bo6.b(514, i8), bo6.b(1026, i8), bo6.b(1028, i8)};
+                    }
+                } else {
+                    i = 4;
+                }
+                if (Build.VERSION.SDK_INT == 23 && "video/x-vnd.on2.vp9".equals(str5) && codecProfileLevelArr.length == 0) {
+                    int intValue = (codecCapabilities == null || (videoCapabilities = codecCapabilities.getVideoCapabilities()) == null) ? 0 : videoCapabilities.getBitrateRange().getUpper().intValue();
+                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[]{bo6.b(1, intValue >= 180000000 ? 1024 : intValue >= 120000000 ? 512 : intValue >= 60000000 ? 256 : intValue >= 30000000 ? 128 : intValue >= 18000000 ? 64 : intValue >= 12000000 ? 32 : intValue >= 7200000 ? 16 : intValue >= 3600000 ? 8 : intValue >= 1800000 ? i : intValue >= 800000 ? 2 : 1)};
+                }
+                for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : codecProfileLevelArr) {
+                    if (codecProfileLevel.profile == i6 && (codecProfileLevel.level >= i7 || !z)) {
+                        HashSet hashSet = ku6.a;
+                        if (!"video/hevc".equals(str5) || 2 != i6) {
+                            return true;
+                        }
+                        String str6 = Build.DEVICE;
+                        if (!"sailfish".equals(str6) && !"marlin".equals(str6)) {
+                            return true;
+                        }
+                    }
+                }
+                h("codec.profileLevel, " + ip4Var.l + ", " + str3);
+                return false;
+            }
+        }
+        c = 65535;
+        z2 = 0;
+        if (d != null) {
+        }
+    }
+
+    public final boolean d(ip4 ip4Var) {
+        return (Objects.equals(ip4Var.t, "audio/flac") && ip4Var.Q == 22 && Build.VERSION.SDK_INT < 34 && this.a.equals("c2.android.flac.decoder")) ? false : true;
+    }
+
+    public final boolean e(Context context, ip4 ip4Var) {
+        int i;
+        String str = ip4Var.t;
+        String str2 = this.b;
+        if ((!str2.equals(str) && !str2.equals(bo6.c(ip4Var))) || !c(context, ip4Var, true) || !d(ip4Var)) {
+            return false;
+        }
+        if (this.i) {
+            int i2 = ip4Var.A;
+            if (i2 > 0 && (i = ip4Var.B) > 0) {
+                return g(i2, i, ip4Var.F);
+            }
+        } else {
+            int i3 = ip4Var.P;
+            MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
+            if (i3 != -1) {
+                if (codecCapabilities == null) {
+                    h("sampleRate.caps");
+                    return false;
+                }
+                MediaCodecInfo.AudioCapabilities audioCapabilities = codecCapabilities.getAudioCapabilities();
+                if (audioCapabilities == null) {
+                    h("sampleRate.aCaps");
+                    return false;
+                }
+                if (!audioCapabilities.isSampleRateSupported(i3)) {
+                    h("sampleRate.support, " + i3);
+                    return false;
+                }
+            }
+            int i4 = ip4Var.N;
+            if (i4 != -1) {
+                if (codecCapabilities == null) {
+                    h("channelCount.caps");
+                    return false;
+                }
+                MediaCodecInfo.AudioCapabilities audioCapabilities2 = codecCapabilities.getAudioCapabilities();
+                if (audioCapabilities2 == null) {
+                    h("channelCount.aCaps");
+                    return false;
+                }
+                int maxInputChannelCount = audioCapabilities2.getMaxInputChannelCount();
+                if (maxInputChannelCount <= 1 && ((Build.VERSION.SDK_INT < 26 || maxInputChannelCount <= 0) && !"audio/mpeg".equals(str2) && !"audio/3gpp".equals(str2) && !"audio/amr-wb".equals(str2) && !"audio/mp4a-latm".equals(str2) && !"audio/vorbis".equals(str2) && !"audio/opus".equals(str2) && !"audio/raw".equals(str2) && !"audio/flac".equals(str2) && !"audio/g711-alaw".equals(str2) && !"audio/g711-mlaw".equals(str2) && !"audio/gsm".equals(str2))) {
+                    int i5 = "audio/ac3".equals(str2) ? 6 : "audio/eac3".equals(str2) ? 16 : 30;
+                    bid.f("MediaCodecInfo", "AssumedMaxChannelAdjustment: " + this.a + ", [" + maxInputChannelCount + " to " + i5 + "]");
+                    maxInputChannelCount = i5;
+                }
+                if (maxInputChannelCount < i4) {
+                    h("channelCount.support, " + i4);
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    public final boolean f(ip4 ip4Var) {
+        boolean z;
+        if (this.i) {
+            return this.e;
+        }
+        zk2 d = al2.d(ip4Var);
+        if (d == null || !(z = d.c)) {
+            return false;
+        }
+        yye.p(z);
+        return d.a == 42;
+    }
+
+    public final boolean g(int i, int i2, double d) {
+        Boolean bool;
+        MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
+        if (codecCapabilities == null) {
+            h("sizeAndRate.caps");
+            return false;
+        }
+        MediaCodecInfo.VideoCapabilities videoCapabilities = codecCapabilities.getVideoCapabilities();
+        if (videoCapabilities == null) {
+            h("sizeAndRate.vCaps");
+            return false;
+        }
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 >= 29) {
+            int a = (i3 < 29 || ((bool = cwe.a) != null && bool.booleanValue())) ? 0 : rr.a(videoCapabilities, i, i2, d);
+            if (a != 2) {
+                if (a == 1) {
+                    StringBuilder p = ks2.p("sizeAndRate.cover, ", i, "x", i2, "@");
+                    p.append(d);
+                    h(p.toString());
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (!a(videoCapabilities, i, i2, d)) {
+            if (i < i2) {
+                HashSet hashSet = ku6.a;
+                String str = this.a;
+                if ((!"OMX.MTK.VIDEO.DECODER.HEVC".equals(str) || !"mcv5a".equals(Build.DEVICE)) && a(videoCapabilities, i2, i, d)) {
+                    StringBuilder p2 = ks2.p("sizeAndRate.rotated, ", i, "x", i2, "@");
+                    p2.append(d);
+                    StringBuilder l = mqb.l("AssumedSupport [", p2.toString(), "] [", str, ", ");
+                    l.append(this.b);
+                    l.append("] [");
+                    l.append(xec.a);
+                    l.append("]");
+                    bid.b("MediaCodecInfo", l.toString());
+                    return true;
+                }
+            }
+            StringBuilder p3 = ks2.p("sizeAndRate.support, ", i, "x", i2, "@");
+            p3.append(d);
+            h(p3.toString());
+            return false;
+        }
+        return true;
+    }
+
+    public final void h(String str) {
+        StringBuilder p = km8.p("NoSupport [", str, "] [");
+        p.append(this.a);
+        p.append(", ");
+        p.append(this.b);
+        p.append("] [");
+        p.append(xec.a);
+        p.append("]");
+        bid.b("MediaCodecInfo", p.toString());
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

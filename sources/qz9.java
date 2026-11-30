@@ -1,26 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qz9 extends x1 {
-    public static final Parcelable.Creator<qz9> CREATOR = new w1((byte) 2);
-    public boolean c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qz9 extends cg5 {
+    public final /* synthetic */ kj3 f0;
 
-    public qz9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qz9(kj3 kj3Var, l99 l99Var, Activity activity, int i) {
+        super(l99Var, activity, i);
+        this.f0 = kj3Var;
     }
 
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
-    }
-
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
+    @Override // ccc
+    public final void O(boolean z) {
+        super.O(z);
+        mz9 mz9Var = this.f0.v0;
+        mz9Var.e(false, z);
+        mz9Var.d.setText(sc6.M0(2131747890, null));
+        mz9Var.e.setVisibility(8);
     }
 }

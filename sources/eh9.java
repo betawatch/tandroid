@@ -1,35 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class eh9 {
-    public final float a;
-    public final float b;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public eh9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class eh9 implements TextWatcher {
+    public final /* synthetic */ fh9 a;
+
+    public eh9(fh9 fh9Var) {
+        this.a = fh9Var;
     }
 
-    public static float a(eh9 eh9Var, eh9 eh9Var2) {
-        return nwe.a(eh9Var.a, eh9Var.b, eh9Var2.a, eh9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof eh9) {
-            eh9 eh9Var = (eh9) obj;
-            if (this.a == eh9Var.a && this.b == eh9Var.b) {
-                return true;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        fh9 fh9Var = this.a;
+        if (fh9Var.d2 != null) {
+            fh9Var.d2 = null;
+            fh9Var.a2.i(sc6.M0(2131754044, null), true, true);
+            ccc cccVar = fh9Var.U1;
+            if (cccVar != null) {
+                cccVar.O(true);
             }
         }
-        return false;
+        fh9Var.Z0();
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

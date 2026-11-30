@@ -1,45 +1,126 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
-import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class mn2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class mn2 extends FrameLayout {
+    public final ImageView a;
+    public final gn b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    public /* synthetic */ mn2(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public mn2(Context context, cl0 cl0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        g1f.a(this);
+        gn gnVar = new gn(false, true, true);
+        this.b = gnVar;
+        gnVar.u(-9866632);
+        gnVar.w(gl.M(9.0f));
+        gnVar.setCallback(this);
+        gnVar.x(gl.o1("fonts/num.otf"));
+        gnVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        jgb jgbVar = new jgb();
+        jgbVar.a = cl0Var;
+        jgbVar.a();
+        jgbVar.g.setColor(-14670806);
+        jgbVar.invalidateSelf();
+        jgbVar.f = gl.M(1.0f);
+        frameLayout.setBackground(jgbVar);
+        addView(frameLayout, que.e(40, 40, 17));
+        ImageView k = me4.k(context, R.drawable.menu_comments);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(k, que.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.menu_comments_arrow);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, que.e(20, 20, 17));
+        imageView.setPivotX(gl.M(10.27f));
+        imageView.setPivotY(gl.M(9.58f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.L == pVar.M) {
-                    pVar.H.setVisibility(4);
-                }
-                pVar.E = null;
-                break;
-            default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
-                if (pVar.L == 1) {
-                    pVar.G.setVisibility(4);
-                }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
-                    }
-                }
-                pVar.E = null;
-                break;
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
         }
+        this.e = z;
+        ImageView imageView = this.a;
+        if (z2) {
+            km8.t(imageView.animate().rotation(z ? 0.0f : 180.0f), t43.h, 420L);
+        } else {
+            imageView.setRotation(z ? 0.0f : 180.0f);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        gn gnVar = this.b;
+        float i = gnVar.i() * f;
+        float max = Math.max(gl.M(12.0f), gnVar.c() + gl.M(6.0f));
+        canvas.save();
+        RectF rectF = gl.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-gl.M(2.0f), -gl.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - gnVar.c()) / 2.0f) + rectF.left, gl.M(7.0f));
+        gnVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public void setCount(int i) {
+        this.b.t(i <= 0 ? "" : sc6.E(i, ','), true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new dz1(this, (byte) 14));
+            this.n.addListener(new ln2(this, (byte) 0));
+            b00.o(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.b || super.verifyDrawable(drawable);
     }
 }

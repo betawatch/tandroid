@@ -1,40 +1,43 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class sod {
-    public static final /* synthetic */ int a = 0;
+public final class sod implements OnCompleteListener, Runnable {
+    public static final jb9 d = new jb9(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public uud b;
+    public Task c;
 
-    static {
-        sod.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    public final void a() {
+        if (this.c == null || this.b == null) {
+            return;
+        }
+        e.delete(this.a);
+        d.removeCallbacks(this);
+        uud uudVar = this.b;
+        if (uudVar != null) {
+            Task task = this.c;
+            int i = uud.d;
+            uudVar.a(task);
         }
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        e.delete(this.a);
     }
 }

@@ -1,24 +1,10 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t85 extends UndoView {
-    public final /* synthetic */ db5 k0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t85(db5 db5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = db5Var;
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.k0.t2 != null) {
-            return;
-        }
-        super.k(j, i, obj, obj2, runnable, runnable2);
+public final class t85 extends cs7 {
+    @Override // cs7
+    public final CharSequence d(int i) {
+        return sc6.G(i, "Minutes", new Object[0]);
     }
 }

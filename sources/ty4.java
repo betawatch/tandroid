@@ -1,35 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.drawable.NinePatchDrawable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ty4 extends dbc {
-    public static final /* synthetic */ int b = 0;
+public final class ty4 {
+    public NinePatchDrawable b;
+    public NinePatchDrawable d;
+    public NinePatchDrawable f;
+    public final float[] g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public final Bitmap[] a = new Bitmap[1];
+    public final Bitmap[] c = new Bitmap[1];
+    public final Bitmap[] e = new Bitmap[1];
 
-    static {
-        dbc.h(new ty4());
-    }
-
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        w5a w5aVar = (w5a) view;
-        w5aVar.setUser((TLRPC.User) ebcVar.H);
-        CharSequence charSequence = ebcVar.n;
-        if (charSequence != null) {
-            w5aVar.setSubtitle(charSequence);
-            w5aVar.setSubtitleColorKey(brb.r5);
-        }
-        w5aVar.setOptions(ebcVar.E);
-        w5aVar.setDivider(z);
-    }
-
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        w5a w5aVar = new w5a(context, false, false, wqbVar, false);
-        w5aVar.setCellBackgroundVisible(false);
-        return w5aVar;
+    public ty4() {
+        float[] fArr = new float[8];
+        this.g = fArr;
+        Arrays.fill(fArr, gl.M(11.0f));
     }
 }

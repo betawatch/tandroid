@@ -1,75 +1,93 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.accounts.Account;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dw4 {
-    public static final dw4 h = new dw4(4201, TLObject.FLAG_12, 1);
-    public static final dw4 i = new dw4(1033, 1024, 1);
-    public static final dw4 j = new dw4(67, 64, 1);
-    public static final dw4 k = new dw4(19, 16, 1);
-    public static final dw4 l = new dw4(op7.H4, 256, 0);
-    public static final dw4 m = new dw4(op7.X4, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final ew4 c;
-    public final ew4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+public final class dw4 extends c4 {
+    public static final Parcelable.Creator<dw4> CREATOR = new q7f((byte) 1);
+    public static final Scope[] F = new Scope[0];
+    public static final j94[] G = new j94[0];
+    public final String E;
+    public final int a;
+    public final int b;
+    public final int c;
+    public String d;
+    public IBinder e;
+    public Scope[] f;
+    public Bundle h;
+    public Account n;
+    public j94[] r;
+    public j94[] s;
+    public final boolean w;
+    public final int x;
+    public boolean y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dw4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
+    public dw4(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, j94[] j94VarArr, j94[] j94VarArr2, boolean z, int i4, boolean z2, String str2) {
+        Account account2;
+        Scope[] scopeArr2 = scopeArr == null ? F : scopeArr;
+        Bundle bundle2 = bundle == null ? new Bundle() : bundle;
+        j94[] j94VarArr3 = G;
+        j94[] j94VarArr4 = j94VarArr == null ? j94VarArr3 : j94VarArr;
+        j94VarArr3 = j94VarArr2 != null ? j94VarArr2 : j94VarArr3;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        if ("com.google.android.gms".equals(str)) {
+            this.d = "com.google.android.gms";
+        } else {
+            this.d = str;
+        }
+        if (i < 2) {
+            account2 = null;
+            if (iBinder != null) {
+                int i5 = f5.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                vj5 xlfVar = queryLocalInterface instanceof vj5 ? (vj5) queryLocalInterface : new xlf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                long clearCallingIdentity = Binder.clearCallingIdentity();
+                try {
+                    try {
+                        xlf xlfVar2 = (xlf) xlfVar;
+                        Parcel P = xlfVar2.P(xlfVar2.R(), 2);
+                        Account account3 = (Account) aod.a(P, Account.CREATOR);
+                        P.recycle();
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
+                        account2 = account3;
+                    } catch (RemoteException unused) {
+                        Log.w("AccountAccessor", "Remote account accessor probably died");
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
+                    }
+                } catch (Throwable th) {
+                    Binder.restoreCallingIdentity(clearCallingIdentity);
+                    throw th;
+                }
             }
+        } else {
+            this.e = iBinder;
+            account2 = account;
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
-        }
-        this.c = new ew4(this, new int[]{0});
-        this.d = new ew4(this, new int[]{1});
+        this.n = account2;
+        this.f = scopeArr2;
+        this.h = bundle2;
+        this.r = j94VarArr4;
+        this.s = j94VarArr3;
+        this.w = z;
+        this.x = i4;
+        this.y = z2;
+        this.E = str2;
     }
 
-    public final ew4 a(int i2, int i3) {
-        if (i2 < 0) {
-            vr8.c();
-            return null;
-        }
-        if (i3 == 0) {
-            return this.c;
-        }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new ew4(this, iArr);
-    }
-
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
-        }
-        return this.a[(this.e - this.b[i2]) - 1];
-    }
-
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
-            return 0;
-        }
-        int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-    }
-
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        q7f.a(this, parcel, i);
     }
 }

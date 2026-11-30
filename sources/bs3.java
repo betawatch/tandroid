@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bs3 implements sy2 {
-    public final /* synthetic */ sy2 a;
-    public final Throwable b;
+public abstract class bs3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    public bs3(sy2 sy2Var, Throwable th) {
-        this.a = sy2Var;
-        this.b = th;
-    }
-
-    @Override // sy2
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return this.a.fold(obj, kt4Var);
-    }
-
-    @Override // sy2
-    public final qy2 get(ry2 ry2Var) {
-        return this.a.get(ry2Var);
-    }
-
-    @Override // sy2
-    public final sy2 minusKey(ry2 ry2Var) {
-        return this.a.minusKey(ry2Var);
-    }
-
-    @Override // sy2
-    public final sy2 plus(sy2 sy2Var) {
-        return this.a.plus(sy2Var);
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
     }
 }

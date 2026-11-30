@@ -1,167 +1,271 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ld7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class ld7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ ce7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public /* synthetic */ ld7(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
+    public ld7(ce7 ce7Var, long j) {
+        this.h = ce7Var;
+        this.a = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = 0;
-        int i2 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ye7 ye7Var = (ye7) obj2;
-                String str = (String) obj;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    if (f21.a) {
-                        fd4.b("account " + ye7Var.currentAccount + " registered for push, push type: " + i2);
-                    }
-                    ye7Var.getUserConfig().d = true;
-                    rha.f = str;
-                    rha.e = i2;
-                    ye7Var.getUserConfig().u(false);
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
+        }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        ce7 ce7Var = this.h;
+        if (j < 0) {
+            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+            tL_messages_search.add_offset = i;
+            tL_messages_search.limit = i2;
+            tL_messages_search.offset_id = 0;
+            tL_messages_search.q = "";
+            tL_messages_search.peer = ce7Var.j1(j);
+            ce7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: kd7
+                public final /* synthetic */ ld7 b;
+
+                {
+                    this.b = this;
                 }
-                hm.c3(new tc7(ye7Var, (byte) 18));
-                break;
-            case 1:
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                rfc rfcVar = (rfc) obj;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    while (i < vector.objects.size()) {
-                        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) vector.objects.get(i);
-                        arrayList.add(tL_premiumGiftCodeOption);
-                        String str2 = tL_premiumGiftCodeOption.store_product;
-                        if (str2 != null) {
-                            j5 j5Var = new j5();
-                            j5Var.b = "inapp";
-                            j5Var.a = str2;
-                            arrayList2.add(j5Var.a());
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                ld7 ld7Var = this.b;
+                                ld7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                                gl.d3(new cq1(ld7Var, photos_photos, i, i2, (byte) 8));
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                ld7 ld7Var2 = this.b;
+                                ld7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                                gl.d3(new cq1(ld7Var2, messages_messages, i, i2, (byte) 9));
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        TLRPC.User X1 = ce7Var.X1(Long.valueOf(j));
+        if (X1 == null) {
+            this.e = false;
+            return;
+        }
+        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
+        tL_photos_getUserPhotos.offset = i;
+        tL_photos_getUserPhotos.limit = i2;
+        tL_photos_getUserPhotos.max_id = 0L;
+        tL_photos_getUserPhotos.user_id = ce7Var.q1(X1);
+        ce7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: kd7
+            public final /* synthetic */ ld7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                            ld7 ld7Var = this.b;
+                            ld7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
+                            gl.d3(new cq1(ld7Var, photos_photos, i, i2, (byte) 8));
+                            break;
                         }
-                        i++;
-                    }
-                    boolean isEmpty = arrayList2.isEmpty();
-                    int i3 = this.b;
-                    if (!isEmpty && oo0.j()) {
-                        dj0.h().o(arrayList2, new ao(arrayList, chat, i3, rfcVar));
                         break;
-                    } else {
-                        hm.c3(new go0(chat, i3, arrayList, rfcVar, (byte) 1));
+                    default:
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            ld7 ld7Var2 = this.b;
+                            ld7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                            gl.d3(new cq1(ld7Var2, messages_messages, i, i2, (byte) 9));
+                            break;
+                        }
                         break;
-                    }
                 }
-                break;
-            case 2:
-                hm.c3(new er6((e) obj2, tLObject, this.b, obj, (byte) 9));
-                break;
-            case 3:
-                hm.c3(new o97((Object) tLObject, this.b, obj2, (Object) tL_error, obj, (byte) 6));
-                break;
-            case 4:
-                a0a a0aVar = (a0a) obj2;
-                a0aVar.getClass();
-                hm.c3(new er6((t99) a0aVar, this.b, tLObject, (String) obj, (byte) 21));
-                break;
-            case 5:
-                hm.c3(new cb4((int[]) obj2, i2));
-                ((RequestDelegate) obj).run(tLObject, tL_error);
-                break;
-            case 6:
-                kc4 kc4Var = (kc4) obj2;
-                jc4 jc4Var = (jc4) obj;
-                kc4Var.z0 = false;
-                if (!(tLObject instanceof Vector)) {
-                    if (tL_error != null) {
-                        if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
-                            kc4Var.h(0, false);
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
                             break;
                         } else {
-                            kc4Var.u0 = false;
-                            kc4Var.c(jc4Var, false, false);
-                            kc4Var.q(i2);
-                            break;
+                            i2++;
                         }
                     }
-                } else {
-                    Vector vector2 = (Vector) tLObject;
-                    if (!vector2.objects.isEmpty()) {
-                        if (kc4Var.q0 == null) {
-                            kc4Var.q0 = new HashMap();
-                        }
-                        while (i < vector2.objects.size()) {
-                            TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector2.objects.get(i);
-                            kc4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
-                            i++;
-                        }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
                     }
-                    kc4Var.q(i2);
-                    break;
+                    return;
                 }
-                break;
-            case 7:
-                hm.c3(new er6((e) obj2, tLObject, this.b, obj, (byte) 24));
-                break;
-            case 8:
-                hm.c3(new er6((t99) obj2, this.b, tLObject, (String) obj, (byte) 28));
-                break;
-            case 9:
-                iu6 iu6Var = (iu6) obj2;
-                rfc rfcVar2 = (rfc) obj;
-                boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
-                int i4 = this.b;
-                if (!z) {
-                    iu6Var.B1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new jo0(rfcVar2, (byte) 8));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    arrayList3.add((TLRPC.TL_messages_stickerSet) tLObject);
-                    iu6Var.B1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), iu6.s(arrayList3), new jo0(rfcVar2, (byte) 7));
-                    break;
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
                 }
-            case 10:
-                hm.c3(new v56(obj2, (Object) tLObject, this.b, obj, (byte) 11));
-                break;
-            case 11:
-                hm.c3(new v56(obj2, this.b, (Object) tLObject, obj, (byte) 29));
-                break;
-            case 12:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$37(i2, (String) obj, tLObject, tL_error);
-                break;
-            default:
-                ((VoIPService) obj2).lambda$editCallMember$87(i2, (Runnable) obj, tLObject, tL_error);
-                break;
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
+            }
         }
     }
 
-    public /* synthetic */ ld7(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(ep7.g3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(ep7.g3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(ep7.g3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.c(new jd7(this, (byte) 1));
     }
 }

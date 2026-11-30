@@ -1,356 +1,466 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.Property;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.widget.ImageView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class l24 extends FrameLayout implements tqb, kp7 {
-    public Paint E;
-    public byte F;
-    public AnimatorSet G;
-    public final /* synthetic */ t34 H;
-    public int a;
-    public int b;
-    public final t49 c;
-    public final yoa d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public final TextView n;
-    public final an8 r;
-    public TLRPC.TL_inputStickerSetID s;
-    public TLRPC.TL_inputStickerSetID w;
-    public h24 x;
+public abstract class l24 extends FrameLayout implements hqb, b94 {
+    public ValueAnimator E;
+    public uw3 F;
+    public boolean G;
+    public final /* synthetic */ x24 H;
+    public final fm0 a;
+    public final byte b;
+    public final ny9 c;
+    public final j24 d;
+    public final View e;
+    public final View f;
+    public final ImageView h;
+    public final FrameLayout n;
+    public final k24 r;
+    public final st s;
+    public final View w;
+    public float x;
     public boolean y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l24(t34 t34Var, Context context) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public l24(x24 x24Var, Context context, int i) {
         super(context);
-        this.H = t34Var;
-        zrb zrbVar = asb.a;
-        t49 t49Var = new t49(context);
-        this.c = t49Var;
-        t49Var.f(R.raw.unlock_icon, 24, 24, null);
-        int i = brb.Lf;
-        wqb wqbVar = t34Var.a2;
-        asb.s(t49Var, i, wqbVar, PorterDuff.Mode.SRC_ATOP);
-        addView(t49Var, dve.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
-        yoa yoaVar = new yoa(context);
-        this.d = yoaVar;
-        yoaVar.setTextSize(15);
-        asb.W(yoaVar, i, wqbVar);
-        yoaVar.setTypeface(hm.o());
-        yoaVar.setOnClickListener(new k24(this, (byte) 0));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 11.0f);
-        asb.X(textView, i, wqbVar);
-        textView.setTypeface(hm.o());
-        int L = hm.L(8.0f);
-        int i2 = brb.Ef;
-        ShapeDrawable b0 = brb.b0(L, brb.p1(0.12f, t34Var.x(i2)));
-        wrb K = asb.K(0.12f, i2);
-        textView.setBackground(b0);
-        asb.j(textView, b0, K, null, wqbVar);
-        textView.setPadding(hm.L(6.0f), hm.L(1.5f), hm.L(6.0f), hm.L(1.5f));
-        textView.setText(nd6.M0(2131749166, null));
-        yoaVar.setEllipsizeByGradient(true);
-        addView(yoaVar, dve.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
-        addView(textView, dve.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        frameLayout.setPadding(hm.L(11.0f), hm.L(11.0f), hm.L(11.0f), 0);
-        frameLayout.setClipToPadding(false);
-        frameLayout.setOnClickListener(new k24(this, (byte) 1));
-        addView(frameLayout, dve.h(-2.0f, -1.0f, 8388725));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(hm.o());
-        textView2.setText(nd6.M0(2131754479, null));
-        asb.X(textView2, brb.Ji, wqbVar);
-        int i3 = brb.Fi;
-        textView2.setBackground(sqb.d(t34Var.x(i3), t34Var.x(brb.Hi), 16.0f));
-        textView2.setPadding(hm.L(14.0f), 0, hm.L(14.0f), 0);
-        textView2.setGravity(17);
-        textView2.setOnClickListener(new k24(this, (byte) 2));
-        frameLayout.addView(textView2, dve.h(-2.0f, 26.0f, 8388661));
-        TextView textView3 = new TextView(context);
-        this.n = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(hm.o());
-        textView3.setText(nd6.M0(2131744480, null));
-        asb.X(textView3, brb.Ii, wqbVar);
-        textView3.setBackground(sqb.d(0, t34Var.x(i3) & 452984831, 16.0f));
-        textView3.setPadding(hm.L(12.0f), 0, hm.L(12.0f), 0);
-        textView3.setGravity(17);
-        textView3.setTranslationX(hm.L(4.0f));
-        textView3.setOnClickListener(new k24(this, (byte) 3));
-        frameLayout.addView(textView3, dve.h(-2.0f, 26.0f, 8388661));
-        an8 an8Var = new an8(hm.L(16.0f), wqbVar, context, false);
-        this.r = an8Var;
-        an8Var.setIcon(R.raw.unlock_icon);
-        an8Var.b(nd6.M0(2131743499, null), new k24(this, (byte) 4), false);
-        try {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) an8Var.getIconView().getLayoutParams();
-            marginLayoutParams.leftMargin = hm.L(1.0f);
-            marginLayoutParams.topMargin = hm.L(1.0f);
-            int L2 = hm.L(20.0f);
-            marginLayoutParams.height = L2;
-            marginLayoutParams.width = L2;
-            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) an8Var.getTextView().getLayoutParams();
-            marginLayoutParams2.leftMargin = hm.L(5.0f);
-            marginLayoutParams2.topMargin = hm.L(-0.5f);
-            an8Var.getChildAt(0).setPadding(hm.L(8.0f), 0, hm.L(8.0f), 0);
-        } catch (Exception unused) {
-        }
-        this.f.addView(this.r, dve.h(-2.0f, 26.0f, 8388661));
-        setWillNotDraw(false);
-    }
-
-    public final void a(boolean z) {
-        char c;
+        j24 j24Var;
+        ImageView.ScaleType scaleType;
+        int i2;
         float f;
-        h24 h24Var = this.x;
-        if (h24Var == null) {
-            return;
+        this.H = x24Var;
+        this.a = new fm0(0, this, t43.g, 200L, false);
+        final byte b = 0;
+        this.y = false;
+        mrb mrbVar = nrb.a;
+        this.b = i;
+        View view = new View(context);
+        this.e = view;
+        view.setVisibility(4);
+        int i3 = pqb.Cf;
+        kqb kqbVar = x24Var.a2;
+        boolean z = x24Var.j2;
+        nrb.h(i3, kqbVar, view);
+        addView(view, new FrameLayout.LayoutParams(-1, gl.f1(), 83));
+        View view2 = new View(context);
+        this.f = view2;
+        if (x24Var.v0) {
+            nrb.h(pqb.zf, kqbVar, view2);
         }
-        boolean z2 = h24Var.f;
-        t34 t34Var = this.H;
-        byte b = (this.x.e || aec.h(t34Var.d1).p() || t34Var.V0) ? this.x.g ? z2 || t34Var.q1.contains(Long.valueOf(h24Var.b.id)) ? (byte) 3 : (byte) 2 : (byte) 0 : (byte) 1;
-        if ((b == 0) != (this.F == 0)) {
-            requestLayout();
-        }
-        this.F = b;
-        AnimatorSet animatorSet = this.G;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.G = null;
-        }
-        boolean z3 = b == 1;
-        an8 an8Var = this.r;
-        an8Var.setEnabled(z3);
-        boolean z4 = b == 2;
-        TextView textView = this.h;
-        textView.setEnabled(z4);
-        boolean z5 = b == 3;
-        TextView textView2 = this.n;
-        textView2.setEnabled(z5);
-        yoa yoaVar = this.d;
-        t49 t49Var = this.c;
-        if (!z) {
-            t49Var.setAlpha(b == 1 ? 1.0f : 0.0f);
-            t49Var.setTranslationX(b == 1 ? 0.0f : -hm.L(16.0f));
-            yoaVar.setTranslationX(b == 1 ? hm.L(16.0f) : 0.0f);
-            an8Var.setAlpha(b == 1 ? 1.0f : 0.0f);
-            an8Var.setScaleX(b == 1 ? 1.0f : 0.6f);
-            an8Var.setScaleY(b == 1 ? 1.0f : 0.6f);
-            an8Var.setVisibility(b == 1 ? 0 : 8);
-            textView.setAlpha(b == 2 ? 1.0f : 0.0f);
-            textView.setScaleX(b == 2 ? 1.0f : 0.6f);
-            textView.setScaleY(b == 2 ? 1.0f : 0.6f);
-            textView.setVisibility(b == 2 ? 0 : 8);
-            textView2.setAlpha(b == 3 ? 1.0f : 0.0f);
-            textView2.setScaleX(b == 3 ? 1.0f : 0.6f);
-            textView2.setScaleY(b == 3 ? 1.0f : 0.6f);
-            textView2.setVisibility(b == 3 ? 0 : 8);
-            return;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.G = animatorSet2;
-        if (b == 1) {
-            f = 0.0f;
-            c = 0;
+        addView(view2, new FrameLayout.LayoutParams(-1, x24Var.c1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n = frameLayout;
+        frameLayout.setBackground(pqb.b0(gl.M(18.0f), z ? x24Var.u(0.06f) : x24Var.y(pqb.Af)));
+        frameLayout.setClipToOutline(true);
+        float M = gl.M(18.0f);
+        xi xiVar = pkc.a;
+        frameLayout.setOutlineProvider(new nkc(0, M));
+        if (i == 2) {
+            addView(frameLayout, que.d(-1, 36.0f, ep7.D1, 10.0f, 8.0f, 10.0f, 8.0f));
         } else {
-            c = 0;
-            f = -hm.L(16.0f);
+            addView(frameLayout, que.d(-1, 36.0f, ep7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
         }
-        float[] fArr = new float[1];
-        fArr[c] = f;
-        Property property = FrameLayout.TRANSLATION_X;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(t49Var, (Property<t49, Float>) property, fArr);
-        float[] fArr2 = new float[1];
-        fArr2[c] = b == 1 ? 1.0f : 0.0f;
-        Property property2 = FrameLayout.ALPHA;
-        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(t49Var, (Property<t49, Float>) property2, fArr2);
-        float[] fArr3 = new float[1];
-        fArr3[c] = b == 1 ? hm.L(16.0f) : 0.0f;
-        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(yoaVar, (Property<yoa, Float>) property, fArr3);
-        float[] fArr4 = new float[1];
-        fArr4[c] = b == 1 ? 1.0f : 0.0f;
-        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(an8Var, (Property<an8, Float>) property2, fArr4);
-        float[] fArr5 = new float[1];
-        fArr5[c] = b == 1 ? 1.0f : 0.6f;
-        Property property3 = FrameLayout.SCALE_X;
-        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(an8Var, (Property<an8, Float>) property3, fArr5);
-        float[] fArr6 = new float[1];
-        fArr6[c] = b == 1 ? 1.0f : 0.6f;
-        Property property4 = FrameLayout.SCALE_Y;
-        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(an8Var, (Property<an8, Float>) property4, fArr6);
-        float[] fArr7 = new float[1];
-        fArr7[c] = b == 2 ? 1.0f : 0.0f;
-        ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr7);
-        float[] fArr8 = new float[1];
-        fArr8[c] = b == 2 ? 1.0f : 0.6f;
-        ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, fArr8);
-        float[] fArr9 = new float[1];
-        fArr9[c] = b == 2 ? 1.0f : 0.6f;
-        ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property4, fArr9);
-        float[] fArr10 = new float[1];
-        fArr10[c] = b == 3 ? 1.0f : 0.0f;
-        ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, fArr10);
-        float[] fArr11 = new float[1];
-        fArr11[c] = b == 3 ? 1.0f : 0.6f;
-        ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, fArr11);
-        float[] fArr12 = new float[1];
-        fArr12[c] = b == 3 ? 1.0f : 0.6f;
-        ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property4, fArr12);
-        Animator[] animatorArr = new Animator[12];
-        animatorArr[c] = ofFloat;
-        animatorArr[1] = ofFloat2;
-        animatorArr[2] = ofFloat3;
-        animatorArr[3] = ofFloat4;
-        animatorArr[4] = ofFloat5;
-        animatorArr[5] = ofFloat6;
-        animatorArr[6] = ofFloat7;
-        animatorArr[7] = ofFloat8;
-        animatorArr[8] = ofFloat9;
-        animatorArr[9] = ofFloat10;
-        animatorArr[10] = ofFloat11;
-        animatorArr[11] = ofFloat12;
-        animatorSet2.playTogether(animatorArr);
-        this.G.addListener(new rz1(this, b, (byte) 1));
-        this.G.setDuration(250L);
-        this.G.setInterpolator(new OvershootInterpolator(1.02f));
-        this.G.start();
+        st stVar = new st((byte) 13, context, (Object) this);
+        this.s = stVar;
+        frameLayout.addView(stVar, que.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ny9 ny9Var = new ny9();
+        this.c = ny9Var;
+        ny9Var.c(0, false, false);
+        ny9Var.a(z ? x24Var.u(0.4f) : x24Var.y(pqb.Bf));
+        ImageView.ScaleType scaleType2 = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType2);
+        imageView.setImageDrawable(ny9Var);
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: h24
+            public final /* synthetic */ l24 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b2 = b;
+                l24 l24Var = this.b;
+                switch (b2) {
+                    case 0:
+                        k24 k24Var = l24Var.r;
+                        j24 j24Var2 = l24Var.d;
+                        if (l24Var.c.k == 1) {
+                            j24Var2.setText("");
+                            l24Var.b(null, false);
+                            if (k24Var != null) {
+                                k24Var.J1();
+                                k24Var.L1(null);
+                                k24Var.M1(true, true);
+                            }
+                            l24Var.f(false);
+                            j24Var2.clearAnimation();
+                            j24Var2.animate().translationX(0.0f).setInterpolator(t43.h).start();
+                            l24Var.c(false);
+                            break;
+                        }
+                        break;
+                    default:
+                        j24 j24Var3 = l24Var.d;
+                        j24Var3.setText("");
+                        l24Var.b(null, false);
+                        k24 k24Var2 = l24Var.r;
+                        if (k24Var2 != null) {
+                            k24Var2.J1();
+                            k24Var2.L1(null);
+                            k24Var2.M1(true, true);
+                        }
+                        l24Var.f(false);
+                        j24Var3.clearAnimation();
+                        j24Var3.animate().translationX(0.0f).setInterpolator(t43.h).start();
+                        l24Var.c(false);
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(imageView, que.e(36, 36, 51));
+        j24 j24Var2 = new j24(this, context, i);
+        this.d = j24Var2;
+        j24Var2.setTextSize(1, 16.0f);
+        j24Var2.setHintTextColor(z ? x24Var.u(0.45f) : x24Var.y(pqb.Bf));
+        j24Var2.setTextColor(z ? x24Var.u(0.8f) : x24Var.y(pqb.G6));
+        j24Var2.setBackgroundDrawable(null);
+        j24Var2.setPadding(0, 0, 0, 0);
+        j24Var2.setMaxLines(1);
+        j24Var2.setLines(1);
+        j24Var2.setSingleLine(true);
+        j24Var2.setImeOptions(268435459);
+        j24Var2.setHint(sc6.M0(2131745556, null));
+        nrb.l(j24Var2, 30, pqb.Di, kqbVar);
+        j24Var2.setCursorSize(gl.M(20.0f));
+        j24Var2.setCursorWidth(1.5f);
+        j24Var2.setTranslationY(gl.M(-2.0f));
+        stVar.addView(j24Var2, que.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        j24Var2.addTextChangedListener(new b7(this, (byte) 21));
+        if (x24Var.v0) {
+            View view3 = new View(context);
+            this.w = view3;
+            Drawable e = b00.e(context, R.drawable.gradient_right);
+            jrb p = nrb.p(pqb.zf, pqb.Af);
+            j24Var = j24Var2;
+            scaleType = scaleType2;
+            i2 = 3;
+            f = 16.0f;
+            nrb.k(this, e, p.a, p.b, 4, 0.0f, kqbVar, PorterDuff.Mode.MULTIPLY);
+            view3.setBackground(e);
+            view3.setAlpha(0.0f);
+            stVar.addView(view3, que.e(18, -1, 3));
+        } else {
+            j24Var = j24Var2;
+            scaleType = scaleType2;
+            i2 = 3;
+            f = 16.0f;
+        }
+        ImageView imageView2 = new ImageView(context);
+        this.h = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageDrawable(new d7(this));
+        int i4 = pqb.i6;
+        final byte b2 = 1;
+        hf0 f0 = pqb.f0(pqb.v0(i4, kqbVar), 1, gl.M(15.0f));
+        jrb M2 = nrb.M(i4);
+        imageView2.setBackground(f0);
+        nrb.j(imageView2, f0, null, M2, kqbVar);
+        imageView2.setAlpha(0.0f);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: h24
+            public final /* synthetic */ l24 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view32) {
+                byte b22 = b2;
+                l24 l24Var = this.b;
+                switch (b22) {
+                    case 0:
+                        k24 k24Var = l24Var.r;
+                        j24 j24Var22 = l24Var.d;
+                        if (l24Var.c.k == 1) {
+                            j24Var22.setText("");
+                            l24Var.b(null, false);
+                            if (k24Var != null) {
+                                k24Var.J1();
+                                k24Var.L1(null);
+                                k24Var.M1(true, true);
+                            }
+                            l24Var.f(false);
+                            j24Var22.clearAnimation();
+                            j24Var22.animate().translationX(0.0f).setInterpolator(t43.h).start();
+                            l24Var.c(false);
+                            break;
+                        }
+                        break;
+                    default:
+                        j24 j24Var3 = l24Var.d;
+                        j24Var3.setText("");
+                        l24Var.b(null, false);
+                        k24 k24Var2 = l24Var.r;
+                        if (k24Var2 != null) {
+                            k24Var2.J1();
+                            k24Var2.L1(null);
+                            k24Var2.M1(true, true);
+                        }
+                        l24Var.f(false);
+                        j24Var3.clearAnimation();
+                        j24Var3.animate().translationX(0.0f).setInterpolator(t43.h).start();
+                        l24Var.c(false);
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(imageView2, que.e(36, 36, 53));
+        if (i != 1 || (x24Var.d2 && pdc.h(pdc.t0).p())) {
+            k24 k24Var = new k24(this, context, i == 0 ? i2 : 0, x24Var.a2, i);
+            this.r = k24Var;
+            k24Var.E3 = z;
+            k24Var.setDontOccupyWidth(gl.M(f) + ((int) j24Var.getPaint().measureText(((Object) j24Var.getHint()) + "")));
+            if (x24Var.v0) {
+                nrb.i(k24Var, nrb.p(pqb.zf, pqb.Af), kqbVar);
+            }
+            final byte b3 = 0;
+            k24Var.setOnScrollIntoOccupiedWidth(new gfc(this) { // from class: i24
+                public final /* synthetic */ l24 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // gfc
+                public final void a(Object obj) {
+                    byte b4 = b3;
+                    l24 l24Var = this.b;
+                    switch (b4) {
+                        case 0:
+                            Integer num = (Integer) obj;
+                            l24Var.d.setTranslationX(-Math.max(0, num.intValue()));
+                            l24Var.c(num.intValue() > 0);
+                            l24Var.g(false);
+                            break;
+                        default:
+                            f5b f5bVar = (f5b) obj;
+                            x24 x24Var2 = l24Var.H;
+                            k24 k24Var2 = l24Var.r;
+                            if (f5bVar != null) {
+                                if (k24Var2.getSelectedCategory() != f5bVar) {
+                                    l24Var.b(f5bVar.a, false);
+                                    k24Var2.L1(f5bVar);
+                                    break;
+                                } else {
+                                    l24Var.b(null, false);
+                                    k24Var2.L1(null);
+                                    break;
+                                }
+                            } else {
+                                l24Var.c(false);
+                                k24Var2.L1(null);
+                                x24Var2.p0.d.setText("");
+                                x24Var2.j0.g1(0, 0);
+                                break;
+                            }
+                    }
+                }
+            });
+            final byte b4 = 1;
+            k24Var.setOnTouchListener(new t14(this, b4));
+            k24Var.setOnCategoryClick(new gfc(this) { // from class: i24
+                public final /* synthetic */ l24 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // gfc
+                public final void a(Object obj) {
+                    byte b42 = b4;
+                    l24 l24Var = this.b;
+                    switch (b42) {
+                        case 0:
+                            Integer num = (Integer) obj;
+                            l24Var.d.setTranslationX(-Math.max(0, num.intValue()));
+                            l24Var.c(num.intValue() > 0);
+                            l24Var.g(false);
+                            break;
+                        default:
+                            f5b f5bVar = (f5b) obj;
+                            x24 x24Var2 = l24Var.H;
+                            k24 k24Var2 = l24Var.r;
+                            if (f5bVar != null) {
+                                if (k24Var2.getSelectedCategory() != f5bVar) {
+                                    l24Var.b(f5bVar.a, false);
+                                    k24Var2.L1(f5bVar);
+                                    break;
+                                } else {
+                                    l24Var.b(null, false);
+                                    k24Var2.L1(null);
+                                    break;
+                                }
+                            } else {
+                                l24Var.c(false);
+                                k24Var2.L1(null);
+                                x24Var2.p0.d.setText("");
+                                x24Var2.j0.g1(0, 0);
+                                break;
+                            }
+                    }
+                }
+            });
+            frameLayout.addView(k24Var, que.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+        }
     }
 
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.TL_messages_stickerSet p0;
-        TLRPC.TL_messages_stickerSet p02;
-        t34 t34Var = this.H;
-        int i3 = t34Var.d1;
-        if (i == op7.B0) {
-            if (this.s != null && (p02 = iu6.d0(i3).p0(this.s.id)) != null && p02.set != null) {
-                e eVar = t34Var.Z1;
-                if (eVar == null) {
-                    eVar = new qv0(this, (byte) 5);
+    public final void a() {
+        gl.u1(this.d);
+    }
+
+    public final void b(String str, boolean z) {
+        x24 x24Var = this.H;
+        byte b = this.b;
+        if (b != 0) {
+            if (b == 1) {
+                x24Var.T.E(str, z);
+                return;
+            } else {
+                if (b == 2) {
+                    x24Var.k0.G(str, z);
+                    return;
                 }
-                qz3.F0(eVar, p02, true, null, new zw3(this, (byte) 8));
-                this.s = null;
-            }
-            if (this.w == null || (p0 = iu6.d0(i3).p0(this.w.id)) == null || p0.set == null) {
                 return;
             }
-            e eVar2 = t34Var.Z1;
-            if (eVar2 == null) {
-                eVar2 = new qv0(this, (byte) 5);
-            }
-            e eVar3 = eVar2;
-            lx3 lx3Var = new lx3(this, p0, (byte) 4);
-            Pattern pattern = qz3.P1;
-            if (eVar3.getFragmentView() != null) {
-                iu6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), p0, null, 0, eVar3, null, true, true, lx3Var, false);
-            }
-            this.w = null;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        op7.f(this.H.d1).n(this, op7.B0);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.y) {
-            if (this.E == null) {
-                Paint paint = new Paint(1);
-                this.E = paint;
-                paint.setStrokeWidth(1.0f);
-                this.E.setColor(this.H.x(brb.d7));
+        s24 s24Var = x24Var.A0;
+        r24 r24Var = s24Var.P;
+        x24 x24Var2 = s24Var.R;
+        j04 j04Var = x24Var2.H0;
+        f04 f04Var = x24Var2.E0;
+        if (s24Var.M != 0) {
+            ConnectionsManager.getInstance(x24Var2.d1).cancelRequest(s24Var.M, true);
+            s24Var.M = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            s24Var.O = null;
+            s24Var.F.clear();
+            s24Var.I.clear();
+            s24Var.L = new ArrayList();
+            r99 adapter = f04Var.getAdapter();
+            p24 p24Var = x24Var2.z0;
+            if (adapter != p24Var) {
+                f04Var.setAdapter(p24Var);
             }
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, this.E);
+            s24Var.d = 0L;
+            x24Var2.a.a(false, true);
+            s24Var.f();
+            j04Var.d(false);
         } else {
-            canvas2 = canvas;
+            s24Var.O = str.toLowerCase();
+            j04Var.d(true);
         }
-        super.onDraw(canvas2);
+        gl.r(r24Var);
+        gl.e3(r24Var, 300L);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int L = hm.L(11.0f) + this.f.getWidth();
-        TextView textView = this.e;
-        int measuredWidth = L + (textView.getVisibility() == 0 ? textView.getMeasuredWidth() : 0);
-        yoa yoaVar = this.d;
-        yoaVar.setRightPadding(measuredWidth);
-        if (textView.getVisibility() == 0) {
-            textView.setTranslationX(hm.L(4.0f) + yoaVar.getTextWidth());
-            float L2 = hm.L(4.0f) + (yoaVar.getMaxTextWidth() - measuredWidth);
-            if (textView.getTranslationX() > L2) {
-                textView.setTranslationX(L2);
+    public final void c(boolean z) {
+        if (z == this.y) {
+            return;
+        }
+        this.y = z;
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new dz1(this, (byte) 25));
+        this.E.setDuration(120L);
+        this.E.setInterpolator(t43.h);
+        this.E.start();
+    }
+
+    public final void d(boolean z) {
+        this.G = z;
+        if (z) {
+            this.c.b(2);
+        } else {
+            g(true);
+        }
+    }
+
+    public final void e(boolean z, boolean z2) {
+        this.a.a(z, z2);
+    }
+
+    public final void f(boolean z) {
+        uw3 uw3Var = this.F;
+        if (!z) {
+            if (uw3Var != null) {
+                gl.r(uw3Var);
+                this.F = null;
             }
+            gl.Q3(this.h, false, true);
+            return;
+        }
+        if (uw3Var == null) {
+            uw3 uw3Var2 = new uw3((Object) this, (byte) 7);
+            this.F = uw3Var2;
+            gl.e3(uw3Var2, 340L);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ((ViewGroup.MarginLayoutParams) this.d.getLayoutParams()).topMargin = hm.L(this.F == 0 ? 10.0f : 15.0f);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.F == 0 ? 32.0f : 42.0f), TLObject.FLAG_30));
+    public final void g(boolean z) {
+        boolean z2 = this.G;
+        j24 j24Var = this.d;
+        k24 k24Var = this.r;
+        if (!z2 || ((j24Var.length() == 0 && (k24Var == null || k24Var.getSelectedCategory() == null)) || z)) {
+            this.c.b((j24Var.length() > 0 || (k24Var != null && k24Var.w3 > 0.5f && (k24Var.r3 || k24Var.getSelectedCategory() != null))) ? 1 : 0);
+            this.G = false;
+        }
     }
 
-    @Override // tqb
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        if (i == 0) {
+            View view = this.e;
+            view.setAlpha(f);
+            view.setVisibility(f > 0.0f ? 0 : 4);
+        }
+    }
+
+    @Override // hqb
     public final void updateColors() {
-        t34 t34Var = this.H;
         try {
-            int x = t34Var.x(brb.Fi);
-            int x2 = t34Var.x(brb.Hi);
-            if (x != this.a || x2 != this.b) {
-                this.a = x;
-                this.b = x2;
-                TextView textView = this.h;
-                if (textView != null) {
-                    brb.F1(textView.getBackground(), x, false);
-                    brb.F1(textView.getBackground(), x2, true);
-                    textView.invalidate();
-                }
-                TextView textView2 = this.n;
-                if (textView2 != null) {
-                    brb.F1(textView2.getBackground(), x & 452984831, true);
-                    textView2.invalidate();
-                }
-            }
+            this.d.setCursorColor(this.H.y(pqb.Di));
             invalidate();
         } catch (Exception e) {
-            fd4.g(e, true);
+            yc4.g(e, true);
         }
     }
 
-    @Override // tqb
+    @Override // hqb
     public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // b94
+    public final void v0(float f, int i) {
     }
 }

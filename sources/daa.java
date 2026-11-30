@@ -1,22 +1,39 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class daa implements RequestDelegate {
-    public final /* synthetic */ TLRPC.TL_stickers_createStickerSet a;
-    public final /* synthetic */ eaa b;
-
-    public daa(eaa eaaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
-        this.b = eaaVar;
-        this.a = tL_stickers_createStickerSet;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hm.c3(new as8(this, tL_error, this.a, tLObject));
-    }
+public final class daa {
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public fhc k;
+    public vp6 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public rp6 y;
+    public long z;
 }

@@ -1,24 +1,31 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class ekc {
-    public static t5d a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
+    public final fkc a = new fkc();
+
+    public final void a() {
+        fkc fkcVar = this.a;
+        if (!fkcVar.d) {
+            fkcVar.d = true;
+            synchronized (fkcVar.a) {
+                Iterator it = fkcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    fkc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = fkcVar.c.iterator();
+                while (it2.hasNext()) {
+                    fkc.a((AutoCloseable) it2.next());
+                }
+                fkcVar.c.clear();
+            }
         }
-        t5d h = t5d.h(null, rootWindowInsets);
-        q5d q5dVar = h.a;
-        q5dVar.r(h);
-        q5dVar.d(view.getRootView());
-        return h;
+        b();
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    public void b() {
     }
 }

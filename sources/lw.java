@@ -1,209 +1,195 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Intro;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class lw implements flc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class lw implements bf8 {
+    public final TLRPC.WebPage a;
+    public final List b;
+    public final /* synthetic */ o c;
 
-    public /* synthetic */ lw(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public lw(o oVar, TLRPC.WebPage webPage, List list) {
+        this.c = oVar;
+        this.a = webPage;
+        this.b = list;
     }
 
-    @Override // flc
-    public final void a(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pw pwVar = (pw) obj;
-                pwVar.x = i;
-                pwVar.d.invalidate();
-                break;
-            case 1:
-                ((tt5) obj).I = i;
-                break;
-            case 2:
-                ex7 ex7Var = (ex7) obj;
-                LinearLayout linearLayout = ex7Var.d;
-                flc flcVar = ex7Var.c;
-                if (flcVar != null) {
-                    flcVar.a(i);
+    @Override // bf8
+    public final boolean a(int i) {
+        return i < this.b.size() && i >= 0 && cx.g(this.a, get(i));
+    }
+
+    @Override // bf8
+    public final File b(int i) {
+        TLRPC.Document a;
+        TLRPC.PhotoSize x;
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                TLRPC.Photo e = cx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (e != null && (x = tc4.x(e.sizes, gl.Z0(false), false, null, false)) != null) {
+                    return cx.c(x);
                 }
-                int i2 = 0;
-                while (i2 < linearLayout.getChildCount()) {
-                    linearLayout.getChildAt(i2).setSelected(i2 == i);
-                    i2++;
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                return cx.c(a);
+            }
+        }
+        return null;
+    }
+
+    @Override // bf8
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = tc4.x(((TLRPC.Photo) d).sizes, gl.Z0(false), false, null, false);
+        }
+        return tc4.s(null, d);
+    }
+
+    @Override // bf8
+    public final TLObject d(int i) {
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                return cx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return cx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+            }
+        }
+        return null;
+    }
+
+    @Override // bf8
+    public final boolean e(int i) {
+        if (i < this.b.size() && i >= 0 && !cx.g(this.a, get(i))) {
+            dx dxVar = this.c.v0[0].c;
+            TL_iv.PageBlock pageBlock = get(i);
+            dxVar.getClass();
+            if (dx.I(pageBlock) == 5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // bf8
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        TLRPC.PhotoSize x;
+        if (!(tLObject instanceof TLRPC.Photo)) {
+            if (!(tLObject instanceof TLRPC.Document) || (x = tc4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+                return null;
+            }
+            int i = x.size;
+            iArr[0] = i;
+            if (i == 0) {
+                iArr[0] = -1;
+            }
+            return x;
+        }
+        TLRPC.PhotoSize x2 = tc4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false);
+        if (x2 == null) {
+            iArr[0] = -1;
+            return null;
+        }
+        int i2 = x2.size;
+        iArr[0] = i2;
+        if (i2 == 0) {
+            iArr[0] = -1;
+        }
+        return x2;
+    }
+
+    @Override // bf8
+    public final Object g() {
+        return this.a;
+    }
+
+    @Override // bf8
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override // bf8
+    public final List getAll() {
+        return this.b;
+    }
+
+    @Override // bf8
+    public final void h(TL_iv.PageBlock pageBlock) {
+        o oVar = this.c;
+        int childCount = oVar.v0[0].b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = oVar.v0[0].b.getChildAt(i);
+            if (childAt instanceof pv) {
+                pv pvVar = (pv) childAt;
+                int indexOf = pvVar.e.items.indexOf(pageBlock);
+                if (indexOf != -1) {
+                    pvVar.b.x(indexOf, false);
+                    return;
                 }
-                break;
-            case 3:
-            case 4:
-                break;
-            default:
-                ((stb) obj).c0.invalidate();
-                break;
+            }
         }
     }
 
-    @Override // flc
-    public final void b(float f, int i, int i2) {
-        float f2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pw pwVar = (pw) obj;
-                float measuredWidth = pwVar.b.getMeasuredWidth();
-                if (measuredWidth != 0.0f) {
-                    pwVar.w = b10.c(pwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
-                    pwVar.d.invalidate();
-                    break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
+    @Override // bf8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence i(int i) {
+        SpannableStringBuilder spannableStringBuilder;
+        TL_iv.PageBlock pageBlock = get(i);
+        Object[] objArr = 0;
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            String str = ((TL_iv.pageBlockPhoto) pageBlock).url;
+            if (!TextUtils.isEmpty(str)) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+                spannableStringBuilder.setSpan(new kw(this, str, objArr == true ? 1 : 0), 0, str.length(), 34);
+                if (spannableStringBuilder == null) {
+                    return spannableStringBuilder;
                 }
-                break;
-            case 1:
-                tt5 tt5Var = (tt5) obj;
-                yx0 yx0Var = tt5Var.e;
-                yx0Var.b = f;
-                yx0Var.c = i;
-                yx0Var.invalidate();
-                float measuredWidth2 = tt5Var.d.getMeasuredWidth();
-                if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (tt5Var.I * measuredWidth2)) / measuredWidth2);
-                    break;
+                o oVar = this.c;
+                oVar.getClass();
+                TL_iv.RichText t = o.t(2, pageBlock);
+                CharSequence z = o.z(oVar, this.a, null, t, t, pageBlock, -gl.M(100.0f));
+                if (!(z instanceof Spannable)) {
+                    return z;
                 }
-                break;
-            case 2:
-                ex7 ex7Var = (ex7) obj;
-                ex7Var.h = i;
-                ex7Var.n = f;
-                if (ex7Var.d.getChildAt(i) != null) {
-                    ex7Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
-                    ex7Var.invalidate();
-                    flc flcVar = ex7Var.c;
-                    if (flcVar != null) {
-                        flcVar.b(f, i, i2);
-                        break;
+                Spannable spannable = (Spannable) z;
+                eob[] eobVarArr = (eob[]) spannable.getSpans(0, z.length(), eob.class);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
+                if (eobVarArr != null && eobVarArr.length > 0) {
+                    for (int i2 = 0; i2 < eobVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new kw(this, eobVarArr[i2].b, (byte) 1), spannable.getSpanStart(eobVarArr[i2]), spannable.getSpanEnd(eobVarArr[i2]), 33);
                     }
                 }
-                break;
-            case 3:
-                lv8 lv8Var = (lv8) obj;
-                if (!lv8Var.a && Math.abs(i - lv8Var.x) == 1) {
-                    int i3 = lv8Var.x;
-                    if (i > i3) {
-                        lv8Var.i(0, 1, 1);
-                    } else if (i < i3) {
-                        lv8Var.i(1, 0, 0);
-                        lv8Var.i(2, 0, -1);
-                    }
-                }
-                int i4 = lv8Var.x;
-                int i5 = lv8Var.y;
-                lv8Var.x = i;
-                lv8Var.y = i2;
-                if (i4 != i || i5 != i2) {
-                    lv8Var.I = true;
-                    lv8Var.postInvalidateOnAnimation();
-                    break;
-                }
-                break;
-            case 4:
-                y6a y6aVar = (y6a) obj;
-                if (y6aVar.x) {
-                    s6a s6aVar = y6aVar.h;
-                    s6aVar.d.abortAnimation();
-                    if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = s6aVar.N;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            s6aVar.N = null;
-                        }
-                        float f3 = (s6aVar.s / 2.0f) + ((-s6aVar.getMeasuredWidth()) / 2.0f) + ((r4 + s6aVar.n) * i);
-                        if (f > 0.0f) {
-                            f2 = (s6aVar.s / 2.0f) + ((-s6aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + s6aVar.n));
-                        } else {
-                            f2 = (s6aVar.s / 2.0f) + ((-s6aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + s6aVar.n));
-                            f = -f;
-                        }
-                        if (f == 0.0f) {
-                            s6aVar.e = f3;
-                        } else {
-                            s6aVar.e = hm.R1(f3, f2, f);
-                        }
-                        s6aVar.M = false;
-                        s6aVar.invalidate();
-                        break;
-                    }
-                }
-                break;
+                return spannableStringBuilder2;
+            }
+        }
+        spannableStringBuilder = null;
+        if (spannableStringBuilder == null) {
         }
     }
 
-    @Override // flc
-    public final void c(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                tt5 tt5Var = (tt5) obj;
-                if (i != 1) {
-                    if (i == 0 || i == 2) {
-                        if (tt5Var.L) {
-                            tt5Var.L = false;
-                        }
-                        if (tt5Var.x != tt5Var.d.getCurrentItem()) {
-                            tt5Var.x = tt5Var.d.getCurrentItem();
-                            break;
-                        }
-                    }
-                } else {
-                    tt5Var.L = true;
-                    tt5Var.d.getCurrentItem();
-                    tt5Var.d.getMeasuredWidth();
-                    break;
-                }
-                break;
-            case 2:
-                ex7 ex7Var = (ex7) obj;
-                if (i == 0) {
-                    ex7Var.d(ex7Var.e.getCurrentItem(), 0);
-                }
-                flc flcVar = ex7Var.c;
-                if (flcVar != null) {
-                    flcVar.c(i);
-                    break;
-                }
-                break;
-            case 4:
-                y6a y6aVar = (y6a) obj;
-                if (i == 1) {
-                    y6aVar.x = true;
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
-    }
-
-    private final void h(int i) {
-    }
-
-    private final void i(int i) {
-    }
-
-    private final void g(float f, int i, int i2) {
+    @Override // bf8
+    public final int j() {
+        return this.b.size();
     }
 }

@@ -1,34 +1,22 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class gy4 implements TextWatcher {
-    public final /* synthetic */ hy4 a;
+public final class gy4 extends l7a {
+    public final /* synthetic */ vy4 u2;
 
-    public gy4(hy4 hy4Var) {
-        this.a = hy4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gy4(vy4 vy4Var, Context context, int i, TL_stars.StarGift starGift, long j, by4 by4Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, by4Var, z, z2);
+        this.u2 = vy4Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        int indexOf;
-        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
-        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-        }
-        hy4 hy4Var = this.a;
-        hy4Var.F0(!z ? ok.i(editable.toString(), hy4Var.A1.a) : ok.j(0L, hy4Var.A1.a), false, false, true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // l7a
+    public final e31 a1() {
+        vy4 vy4Var = this.u2;
+        return new e31(vy4Var.c, vy4Var.J0);
     }
 }

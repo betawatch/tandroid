@@ -1,49 +1,52 @@
 // default package
 
-import android.os.Build;
-import java.util.ArrayList;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class yk {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final zq8 d;
-    public final ArrayList e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class yk extends CharacterStyle {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public yk(String str, String str2, String str3, zq8 zq8Var, ArrayList arrayList) {
-        String str4 = Build.MANUFACTURER;
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = zq8Var;
-        this.e = arrayList;
+    public yk(z39 z39Var) {
+        this.a = (byte) 1;
+        this.b = z39Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                textPaint.setTypeface(gl.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(pqb.v0(pqb.n6, (kqb) obj));
+                textPaint.setAlpha(alpha);
+                break;
+            case 1:
+                textPaint.setColor(pqb.v(pqb.p1(0.55f, textPaint.getColor()), pqb.p1(0.4f, ((z39) obj).J)));
+                break;
+            case 2:
+                textPaint.setColor(pqb.v(pqb.p1(0.55f, textPaint.getColor()), pqb.p1(0.4f, pqb.v0(pqb.Fi, ((so9) obj).a))));
+                break;
+            case 3:
+                textPaint.setColor(((trc) obj).t0);
+                break;
+            default:
+                float[] fArr = ((auc) obj).b0;
+                int i = -9577217;
+                if (fArr != null) {
+                    i = en2.f(fArr[8], ivc.p(-9577217, 0, fArr), ivc.p(-9577217, 3, fArr));
+                }
+                textPaint.setColor(i);
+                break;
         }
-        if (!(obj instanceof yk)) {
-            return false;
-        }
-        yk ykVar = (yk) obj;
-        if (!this.a.equals(ykVar.a) || !pt5.a(this.b, ykVar.b) || !pt5.a(this.c, ykVar.c)) {
-            return false;
-        }
-        String str = Build.MANUFACTURER;
-        return pt5.a(str, str) && this.d.equals(ykVar.d) && this.e.equals(ykVar.e);
     }
 
-    public final int hashCode() {
-        return this.e.hashCode() + ((this.d.hashCode() + ht2.j(ht2.j(ht2.j(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
-    }
-
-    public final String toString() {
-        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
+    public /* synthetic */ yk(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

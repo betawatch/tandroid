@@ -1,21 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class pyc {
-    public final jk5 a;
-    public final String b;
-    public String c;
-    public final ArrayList d = new ArrayList();
-    public TLRPC.Document e;
-    public Object f;
-    public boolean g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class pyc implements lyc {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public pyc(jk5 jk5Var, String str) {
-        this.a = jk5Var;
-        this.b = str;
+    public pyc(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override // lyc
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        ftb ftbVar = new ftb(new vyc(file, file, ""), bitmap, false);
+        ftbVar.g1(0L);
+        this.a.presentFragment(ftbVar, z);
+    }
+
+    @Override // lyc
+    public final void a() {
     }
 }

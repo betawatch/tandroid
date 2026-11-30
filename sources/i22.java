@@ -1,53 +1,89 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class i22 extends j22 {
-    public byte b;
-    public final /* synthetic */ o22 c;
+public class i22 extends View implements hqb {
+    public final noa a;
+    public final Paint b;
+    public float c;
+    public hsa d;
+    public final kqb e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i22(o22 o22Var, Context context) {
+    public i22(Context context, kqb kqbVar) {
         super(context);
-        this.c = o22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        int i = o22.G4;
-        wqb wqbVar = o22Var.J0;
-        n15 n15Var = new n15(context);
-        n15Var.d = wqbVar;
-        n15Var.R = true;
-        TextView textView = n15Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(hm.L(8.0f), 0, hm.L(8.0f), 0);
-        n15Var.b(false);
-        n15Var.b.setLayoutParams(dve.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n15Var.x = brb.v0(brb.Tl, wqbVar);
-        n15Var.s = brb.v0(brb.Rl, wqbVar);
-        n15Var.w = brb.v0(brb.Sl, wqbVar);
-        n15Var.a();
-        this.a = n15Var;
-        addView(n15Var, dve.c(-1.0f, -1));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, m15 m15Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(m15Var);
-        this.b = i;
+        noa noaVar = new noa(new h22((byte) 0), new h22((byte) 1));
+        noaVar.c = 100.0f;
+        this.a = noaVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = kqbVar;
+        paint.setColor(pqb.v0(pqb.Fi, kqbVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            float height = getHeight();
+            Paint paint = this.b;
+            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.a.f(((long) this.b) == this.c.T2, false);
+        hsa hsaVar = new hsa(this, this.a);
+        isa isaVar = new isa();
+        isaVar.b(400.0f);
+        isaVar.a(1.0f);
+        hsaVar.m = isaVar;
+        this.d = hsaVar;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        hsa hsaVar = this.d;
+        if (hsaVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        hsaVar.m.i = f * 100.0f;
+        hsaVar.h();
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            this.b.setColor(pqb.v0(pqb.Fi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

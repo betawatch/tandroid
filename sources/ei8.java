@@ -1,307 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import android.os.Trace;
-import android.util.Pair;
-import android.view.Surface;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ei8 implements hjc {
-    public kq5 a;
-    public np4 b;
-    public long c;
-    public int d;
-    public Executor e;
-    public final /* synthetic */ ii8 f;
+public final class ei8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final ju6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public ei8(ii8 ii8Var, Context context) {
-        this.f = ii8Var;
-        ifc.O(context);
-        iq5 iq5Var = kq5.b;
-        this.a = bc9.e;
-        this.e = ii8.q;
+    static {
+        String str = xec.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override // hjc
-    public final boolean a() {
-        return false;
+    public ei8(Object obj, int i, ju6 ju6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        yye.f(i >= 0);
+        yye.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = ju6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
     }
 
-    @Override // hjc
-    public final Surface b() {
-        kze.p(false);
-        throw null;
+    public final boolean a(ei8 ei8Var) {
+        return this.b == ei8Var.b && this.e == ei8Var.e && this.f == ei8Var.f && this.g == ei8Var.g && this.h == ei8Var.h && this.i == ei8Var.i && Objects.equals(this.c, ei8Var.c);
     }
 
-    @Override // hjc
-    public final void c(Surface surface, lpa lpaVar) {
-        ii8 ii8Var = this.f;
-        Pair pair = ii8Var.l;
-        if (pair != null && ((Surface) pair.first).equals(surface) && ((lpa) ii8Var.l.second).equals(lpaVar)) {
-            return;
-        }
-        ii8Var.l = Pair.create(surface, lpaVar);
-        int i = lpaVar.a;
-    }
-
-    @Override // hjc
-    public final void d(float f) {
-        ii8 ii8Var = this.f;
-        ii8Var.i.c(f);
-        ii8Var.e.d(f);
-    }
-
-    @Override // hjc
-    public final void e() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.e();
-        }
-    }
-
-    @Override // hjc
-    public final void f() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.f();
-        }
-    }
-
-    @Override // hjc
-    public final void g(ci4 ci4Var) {
-        this.e = tp3.a;
-    }
-
-    @Override // hjc
-    public final void h(np4 np4Var, long j, int i, List list) {
-        kze.p(false);
-        this.a = kq5.q(list);
-        this.b = np4Var;
-        mp4 a = np4Var.a();
-        in2 in2Var = np4Var.L;
-        if (in2Var == null || !in2Var.d()) {
-            in2Var = in2.h;
-        }
-        a.K = in2Var;
-        new np4(a);
-        throw null;
-    }
-
-    @Override // hjc
-    public final void i(long j) {
-        this.c = j;
-    }
-
-    @Override // hjc
-    public final void j() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.o >= -9223372036854775807L) {
-            ii8Var.e.j();
-        }
-    }
-
-    @Override // hjc
-    public final void k(int i) {
-        this.f.e.k(i);
-    }
-
-    @Override // hjc
-    public final void l() {
-        int i = lpa.c.a;
-        this.f.l = null;
-    }
-
-    @Override // hjc
-    public final boolean m(long j, xo6 xo6Var) {
+    public final ei8 b(boolean z, boolean z2) {
+        long j2;
+        long j3;
         int i;
-        kze.p(false);
-        long j2 = j + this.c;
-        ii8 ii8Var = this.f;
-        xhc xhcVar = ii8Var.i;
-        long j3 = xhcVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * xhcVar.c) + xhcVar.b);
-        if (j3 != -9223372036854775807L) {
-            long j4 = ii8Var.h;
-            if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {
-                this.d = i + 1;
-                ap6 ap6Var = xo6Var.c;
-                ho6 ho6Var = xo6Var.a;
-                int i2 = xo6Var.b;
-                Trace.beginSection("dropVideoBuffer");
-                ho6Var.c(i2);
-                Trace.endSection();
-                ap6Var.Y0(0, 1);
+        int i2;
+        if (z && z2) {
+            return this;
+        }
+        int i3 = z2 ? this.b : 0;
+        ju6 ju6Var = z ? this.c : null;
+        int i4 = z2 ? this.e : 0;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i = this.h;
+            i2 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i = -1;
+            i2 = -1;
+        }
+        return new ei8(this.a, i3, ju6Var, this.d, i4, j2, j3, i, i2);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        ju6 ju6Var = this.c;
+        if (ju6Var != null) {
+            bundle.putBundle(k, ju6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ei8.class == obj.getClass()) {
+            ei8 ei8Var = (ei8) obj;
+            if (a(ei8Var) && Objects.equals(this.a, ei8Var.a) && Objects.equals(this.d, ei8Var.d)) {
                 return true;
             }
         }
-        int i3 = ii8Var.p;
-        if (i3 == -1 || i3 != 0) {
-            return false;
-        }
-        throw null;
-    }
-
-    @Override // hjc
-    public final boolean n(np4 np4Var) {
-        ii8 ii8Var = this.f;
-        boolean z = true;
-        kze.p(ii8Var.n == 0);
-        in2 in2Var = np4Var.L;
-        if (in2Var == null || !in2Var.d()) {
-            in2Var = in2.h;
-        }
-        int i = in2Var.c;
-        if (i == 7) {
-            try {
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 34) {
-                    if (i2 >= 33 && are.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                        vjb vjbVar = ii8Var.f;
-                        Looper myLooper = Looper.myLooper();
-                        myLooper.getClass();
-                        ii8Var.k = vjbVar.a(myLooper, null);
-                        ii8Var.b.a();
-                        throw null;
-                    }
-                }
-            } catch (zz4 e) {
-                throw new gjc(e, np4Var);
-            }
-        }
-        if (i == 6) {
-            if (Build.VERSION.SDK_INT < 33 || !are.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
-                z = false;
-            }
-        } else if (i == 7) {
-            z = are.b("EGL_EXT_gl_colorspace_bt2020_hlg");
-        }
-        if (!z && Build.VERSION.SDK_INT >= 29) {
-            Locale locale = Locale.US;
-            rid.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
-            in2 in2Var2 = in2.h;
-        } else if (i == 2 || i == 10) {
-            in2 in2Var3 = in2.h;
-        }
-        vjb vjbVar2 = ii8Var.f;
-        Looper myLooper2 = Looper.myLooper();
-        myLooper2.getClass();
-        ii8Var.k = vjbVar2.a(myLooper2, null);
-        ii8Var.b.a();
-        throw null;
-    }
-
-    @Override // hjc
-    public final void o(boolean z) {
-        ir irVar;
-        ii8 ii8Var = this.f;
-        ze3 ze3Var = ii8Var.e;
-        if (ii8Var.n == 1) {
-            ii8Var.m++;
-            ze3Var.o(z);
-            while (true) {
-                int p = ii8Var.j.p();
-                irVar = ii8Var.j;
-                if (p <= 1) {
-                    break;
-                } else {
-                    irVar.i();
-                }
-            }
-            if (irVar.p() == 1) {
-                ((hi8) ii8Var.j.i()).getClass();
-                throw null;
-            }
-            ii8Var.o = -9223372036854775807L;
-            xjb xjbVar = ii8Var.k;
-            xjbVar.getClass();
-            xjbVar.e(new z48(ii8Var, (byte) 29));
-        }
-    }
-
-    @Override // hjc
-    public final void p(List list) {
-        if (this.a.equals(list)) {
-            return;
-        }
-        this.a = kq5.q(list);
-        np4 np4Var = this.b;
-        if (np4Var == null) {
-            return;
-        }
-        mp4 a = np4Var.a();
-        in2 in2Var = np4Var.L;
-        if (in2Var == null || !in2Var.d()) {
-            in2Var = in2.h;
-        }
-        a.K = in2Var;
-        new np4(a);
-        throw null;
-    }
-
-    @Override // hjc
-    public final void q(long j, long j2) {
-        this.f.e.q(j + this.c, j2);
-    }
-
-    @Override // hjc
-    public final void r(boolean z) {
-        ii8 ii8Var = this.f;
-        if (ii8Var.d) {
-            ii8Var.e.r(z);
-        }
-    }
-
-    @Override // hjc
-    public final void release() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.n == 2) {
-            return;
-        }
-        xjb xjbVar = ii8Var.k;
-        if (xjbVar != null) {
-            xjbVar.f();
-        }
-        ii8Var.l = null;
-        ii8Var.n = (byte) 2;
-    }
-
-    @Override // hjc
-    public final boolean s(boolean z) {
-        return this.f.e.a.b(false);
-    }
-
-    @Override // hjc
-    public final void t(uhc uhcVar) {
-        this.f.e.k = uhcVar;
-    }
-
-    @Override // hjc
-    public final boolean v() {
         return false;
     }
 
-    @Override // hjc
-    public final void w() {
-        ii8 ii8Var = this.f;
-        if (ii8Var.j.p() == 0) {
-            ii8Var.e.w();
-            return;
-        }
-        ir irVar = new ir();
-        if (ii8Var.j.p() <= 0) {
-            ii8Var.j = irVar;
-        } else {
-            ((hi8) ii8Var.j.i()).getClass();
-            throw null;
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
     }
 
-    @Override // hjc
-    public final void u() {
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
+        }
+        StringBuilder l2 = b00.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

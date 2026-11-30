@@ -1,36 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.DialogInterface;
+import android.view.View;
+import android.widget.AdapterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sc b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class oc implements AdapterView.OnItemClickListener {
+    public final /* synthetic */ sc a;
+    public final /* synthetic */ pc b;
 
-    public /* synthetic */ oc(sc scVar, byte b) {
-        this.a = b;
-        this.b = scVar;
+    public oc(pc pcVar, sc scVar) {
+        this.b = pcVar;
+        this.a = scVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sc scVar = this.b;
-        switch (b) {
-            case 0:
-                scVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scVar.invalidate();
-                break;
-            case 1:
-                scVar.f(valueAnimator);
-                break;
-            case 2:
-                scVar.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            default:
-                scVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        pc pcVar = this.b;
+        DialogInterface.OnClickListener onClickListener = pcVar.j;
+        sc scVar = this.a;
+        onClickListener.onClick(scVar.b, i);
+        if (pcVar.l) {
+            return;
         }
+        scVar.b.dismiss();
     }
 }

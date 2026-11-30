@@ -1,54 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class zmd extends end {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ end e;
+public final class zmd implements us7 {
+    public static final zmd a = new zmd();
 
-    public zmd(end endVar, int i, int i2) {
-        this.e = endVar;
-        this.c = i;
-        this.d = i2;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        v7f.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override // nmd
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // nmd
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // nmd
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // nmd
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override // end, java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final end subList(int i, int i2) {
-        v7f.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

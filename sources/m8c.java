@@ -1,75 +1,48 @@
 // default package
 
-import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class m8c extends na9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
+public final class m8c extends da9 {
+    public final /* synthetic */ t8c a;
 
-    public m8c(bo0 bo0Var, int i) {
-        this.c = bo0Var;
-        this.b = i;
+    public m8c(t8c t8cVar) {
+        this.a = t8cVar;
     }
 
-    @Override // na9
+    @Override // da9
     public final void a(RecyclerView recyclerView, int i) {
-        twc twcVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (twcVar = ((ytc) ((bo0) this.c).c).j0) != null) {
-                    twcVar.a();
-                    break;
-                }
-                break;
+        da9 da9Var = this.a.E;
+        if (da9Var != null) {
+            da9Var.a(recyclerView, i);
         }
     }
 
-    @Override // na9
+    @Override // da9
     public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                p8c p8cVar = (p8c) obj;
-                e9c e9cVar = p8cVar.n1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > hm.L(96.0f)) {
-                    View findFocus = e9cVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = e9cVar;
-                    }
-                    hm.t1(findFocus);
-                }
-                if (i2 != 0 && e9cVar.c()) {
-                    p8cVar.o1 = e9cVar.getContentTopOffset();
-                    p8cVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                ytc ytcVar = (ytc) ((bo0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new gsc(ytcVar, (byte) 3));
-                    break;
-                } else {
-                    ytcVar.G0();
-                    break;
-                }
+        t8c t8cVar = this.a;
+        s8c s8cVar = t8cVar.s;
+        j8c j8cVar = t8cVar.n;
+        da9 da9Var = t8cVar.E;
+        if (da9Var != null) {
+            da9Var.b(j8cVar, i, i2);
         }
-    }
-
-    public m8c(p8c p8cVar) {
-        this.c = p8cVar;
+        if (i2 <= 0 || j8cVar.getAdapter() != s8cVar || !t8cVar.K || s8cVar.r || s8cVar.s) {
+            return;
+        }
+        if (t8cVar.r.M0() >= ((s8cVar.x + 1) - ((s8cVar.w + 1) * 10)) - 1) {
+            t8c t8cVar2 = s8cVar.y;
+            if (!t8cVar2.K || s8cVar.r || s8cVar.s) {
+                return;
+            }
+            s8cVar.r = true;
+            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+            tL_messages_getOldFeaturedStickers.offset = s8cVar.n.size();
+            tL_messages_getOldFeaturedStickers.limit = 40;
+            ConnectionsManager.getInstance(t8cVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new is9(s8cVar, (byte) 18));
+        }
     }
 }

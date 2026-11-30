@@ -1,59 +1,100 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import java.util.Random;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qha {
-    public yz8 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+public final class qha extends View implements hqb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    public qha(yz8 yz8Var) {
-        this.a = yz8Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ep7.d4, 31);
+        float f2 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(3.0f);
+        int M = gl.M(1.0f) + ((gl.M(1.0f) + measuredWidth) * 7);
+        t43 t43Var = t43.g;
+        float f3 = this.f;
+        float interpolation = t43Var.getInterpolation(f3 > 0.4f ? (f3 - 0.4f) / 0.6f : 0.0f);
+        float f4 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-ck9.f(4.0f, getMeasuredHeight(), M)) * f4);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((gl.M(1.0f) + measuredWidth) * i) + gl.M(f2);
+            RectF rectF = gl.P;
+            float f5 = M2;
+            float f6 = M2 + measuredWidth;
+            rectF.set(0.0f, f5, measuredWidth, f6);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            rectF.set(gl.M(1.0f) + measuredWidth, f5, ck9.w(1.0f, measuredWidth, measuredWidth), f6);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            i++;
+            f2 = f2;
+        }
+        float f7 = f2;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - gl.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - gl.M(21.0f)) * f4) + gl.M(f7);
+        RectF rectF2 = gl.P;
+        rectF2.set(getMeasuredWidth() - gl.M(f7), measuredHeight, getMeasuredWidth(), gl.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, gl.M(1.5f), gl.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = gl.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - gl.M(8.0f), centerY - gl.M(f7), M3 + gl.M(8.0f), centerY + gl.M(f7));
+        canvas.drawRoundRect(rectF2, gl.M(f7), gl.M(f7), paint);
+        float f8 = this.f + 0.016f;
+        this.f = f8;
+        if (f8 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f = abs + 0.3f;
+                this.n = f;
+            } else {
+                f = abs - 0.3f;
+                this.n = f;
+            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f));
+            this.f = 0.0f;
+        }
+        invalidate();
     }
 
-    public static qha a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        k86 a = yz8.a();
-        String readString = serializedData.readString(false);
-        if (readString == null) {
-            readString = "";
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = pqb.gg;
+            paint.setColor(en2.o(pqb.w0(null, i, false), 76));
+            this.c.setColor(pqb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        a.f = readString4 != null ? readString4 : "";
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(yz8.f(serializedData.readInt32(false)));
-        } else {
-            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
-        }
-        qha qhaVar = new qha(a.c());
-        qhaVar.e = j2;
-        qhaVar.b = j;
-        qhaVar.d = j > 0;
-        return qhaVar;
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,49 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum tyb extends szb {
+public enum tyb extends izb {
     public tyb() {
-        super("CommentEnd", 48);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        swb swbVar = cxbVar.n;
-        char d = il1Var.d();
-        ryb rybVar = szb.k0;
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        jwb jwbVar = swbVar.m;
+        char d = kk1Var.d();
         if (d == 0) {
-            cxbVar.m(this);
-            StringBuilder sb = swbVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            cxbVar.c = rybVar;
+            swbVar.m(this);
+            jwbVar.f.append((char) 65533);
             return;
         }
-        if (d == '!') {
-            cxbVar.m(this);
-            cxbVar.c = szb.n0;
+        if (d == '\'') {
+            swbVar.c = izb.w0;
             return;
         }
-        if (d == '-') {
-            cxbVar.m(this);
-            swbVar.e.append('-');
-            return;
-        }
-        nxb nxbVar = szb.a;
+        dxb dxbVar = izb.a;
         if (d == '>') {
-            cxbVar.i();
-            cxbVar.c = nxbVar;
-        } else if (d == 65535) {
-            cxbVar.l(this);
-            cxbVar.i();
-            cxbVar.c = nxbVar;
+            swbVar.m(this);
+            swbVar.j();
+            swbVar.c = dxbVar;
         } else {
-            cxbVar.m(this);
-            StringBuilder sb2 = swbVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            cxbVar.c = rybVar;
+            if (d != 65535) {
+                jwbVar.f.append(d);
+                return;
+            }
+            swbVar.l(this);
+            swbVar.j();
+            swbVar.c = dxbVar;
         }
     }
 }

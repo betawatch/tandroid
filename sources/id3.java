@@ -1,40 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class id3 {
-    public static final /* synthetic */ int[] a;
+public final class id3 extends yo {
+    public final /* synthetic */ byte c;
 
-    static {
-        int[] iArr = new int[v46.values().length];
-        try {
-            iArr[v46.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override // yo
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
         }
-        try {
-            iArr[v46.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[v46.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[v46.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[v46.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[v46.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[v46.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+    }
+
+    @Override // yo
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

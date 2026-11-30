@@ -1,112 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qa4 extends dbc {
-    public static final /* synthetic */ int b = 0;
+public final class qa4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
 
-    static {
-        dbc.h(new qa4());
+    public qa4(float f) {
+        this.a = f;
     }
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        Drawable drawable;
-        ta4 ta4Var = (ta4) view;
-        ra4 ra4Var = (ra4) ebcVar.H;
-        int i = ta4.e;
-        ArrayList arrayList = ta4Var.d;
-        int i2 = 0;
-        if (arrayList != null) {
-            ArrayList arrayList2 = ra4Var.a;
-            if (arrayList.equals(arrayList2)) {
-                while (i2 < arrayList2.size()) {
-                    int i3 = i2 + 1;
-                    sa4 sa4Var = (sa4) ta4Var.getChildAt(i3);
-                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
-                    sa4Var.a(ra4Var.b.contains(Integer.valueOf(i4)), true);
-                    sa4Var.setOnClickListener(new w0(ra4Var, i4, (byte) 7));
-                    i2 = i3;
-                }
-                return;
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= gl.M(10.0f);
+                fontMetricsInt.top -= gl.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = gl.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = gl.M(10.0f) + fontMetricsInt.bottom;
             }
         }
-        ta4Var.d = new ArrayList(ra4Var.a);
-        while (ta4Var.getChildCount() > 1) {
-            ta4Var.removeViewAt(ta4Var.getChildCount() - 1);
-        }
-        ArrayList arrayList3 = ra4Var.a;
-        int size = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList3.get(i5);
-            i5++;
-            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-            sa4 sa4Var2 = new sa4(ta4Var, ta4Var.getContext());
-            sa4Var2.setTextSize(13.0f);
-            sa4Var2.setTypeface(hm.o());
-            sa4Var2.setIncludeFontPadding(false);
-            sa4Var2.setGravity(17);
-            sa4Var2.setText(interestCategory.title);
-            sa4Var2.setPadding(hm.L(8.0f), 0, hm.L(11.0f), 0);
-            if (interestCategory.emoji_document_id != 0) {
-                um umVar = new um(hm.L(19.0f), sa4Var2);
-                sa4Var2.a = umVar;
-                umVar.y = Integer.valueOf(ta4Var.c);
-                sa4Var2.a.j(interestCategory.emoji_document_id, false);
-                drawable = sa4Var2.a;
-            } else {
-                String str = interestCategory.emoji;
-                if (str != null) {
-                    drawable = uw3.g(str);
-                    if (drawable == null) {
-                        drawable = uw3.g(interestCategory.emoji.replace("️", ""));
-                    }
-                    if (drawable == null) {
-                        sa4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
-                    }
-                } else {
-                    drawable = null;
-                }
-            }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, hm.L(19.0f), hm.L(19.0f));
-                sa4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                sa4Var2.setCompoundDrawablePadding(hm.L(5.0f));
-            }
-            sa4Var2.a(ra4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            s1f.a(sa4Var2);
-            sa4Var2.setContentDescription(interestCategory.title);
-            sa4Var2.setOnClickListener(new sf3(ra4Var, interestCategory, (byte) 11));
-            ta4Var.addView(sa4Var2);
-        }
     }
 
-    @Override // dbc
-    public final boolean c(ebc ebcVar, ebc ebcVar2) {
-        ra4 ra4Var = (ra4) ebcVar.H;
-        ra4 ra4Var2 = (ra4) ebcVar2.H;
-        return ra4Var.a.equals(ra4Var2.a) && ra4Var.b.equals(ra4Var2.b);
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return gl.M(2.0f);
     }
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new ta4(i, wqbVar, context);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
     }
 
-    @Override // dbc
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        return true;
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
     }
 
-    @Override // dbc
-    public final boolean f() {
-        return false;
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

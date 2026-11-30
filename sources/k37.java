@@ -1,50 +1,68 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class k37 implements Comparator {
-    public final /* synthetic */ zj6 a;
-    public final /* synthetic */ ArrayList b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class k37 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, c47 {
+    public j37 a;
+    public id b;
+    public p86 c;
 
-    public k37(zj6 zj6Var, ArrayList arrayList) {
-        this.a = zj6Var;
-        this.b = arrayList;
+    @Override // c47
+    public final void f(j37 j37Var, boolean z) {
+        id idVar;
+        if ((z || j37Var == this.a) && (idVar = this.b) != null) {
+            idVar.dismiss();
+        }
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        TLObject tLObject = (TLObject) obj;
-        TLObject tLObject2 = (TLObject) obj2;
-        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
-        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
-        zj6 zj6Var = this.a;
-        if (zj6Var.h(j) >= 0 && zj6Var.h(j2) >= 0) {
-            return 0;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        j37 j37Var = this.a;
+        p86 p86Var = this.c;
+        o86 o86Var = p86Var.f;
+        if (o86Var == null) {
+            o86Var = new o86(p86Var);
+            p86Var.f = o86Var;
         }
-        if (zj6Var.h(j) < 0) {
-            if (zj6Var.h(j2) >= 0) {
-                return 1;
-            }
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList = this.b;
-            int indexOf = arrayList.indexOf(valueOf);
-            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
-            if (indexOf == -1) {
-                return indexOf2 != -1 ? 1 : 0;
-            }
-            if (indexOf2 != -1) {
-                if (indexOf >= indexOf2) {
-                    return indexOf == indexOf2 ? 0 : 1;
+        j37Var.q(o86Var.getItem(i), null, 0);
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.f(this.a, true);
+    }
+
+    @Override // android.content.DialogInterface.OnKeyListener
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        j37 j37Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
                 }
-            } else if (indexOf2 != -1) {
-                return 0;
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                j37Var.c(true);
+                dialogInterface.dismiss();
+                return true;
             }
         }
-        return -1;
+        return j37Var.performShortcut(i, keyEvent, 0);
+    }
+
+    @Override // c47
+    public final boolean z0(j37 j37Var) {
+        return false;
     }
 }

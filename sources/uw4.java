@@ -1,30 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class uw4 extends q33 {
-    public final String e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uw4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ww4 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public uw4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, f44.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public /* synthetic */ uw4(ww4 ww4Var, byte b) {
+        this.a = b;
+        this.b = ww4Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ww4 ww4Var = this.b;
+        switch (b) {
+            case 0:
+                ww4Var.c(null);
+                break;
+            default:
+                ww4Var.d();
+                break;
         }
-        no5.i("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
     }
 }

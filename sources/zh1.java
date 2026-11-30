@@ -1,61 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zh1 implements mfc {
-    public final /* synthetic */ wi1 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ View c;
+public final /* synthetic */ class zh1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ii1 b;
 
-    public /* synthetic */ zh1(wi1 wi1Var, int i, View view) {
-        this.a = wi1Var;
-        this.b = i;
-        this.c = view;
+    public /* synthetic */ zh1(ii1 ii1Var, byte b) {
+        this.a = b;
+        this.b = ii1Var;
     }
 
-    @Override // mfc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        wi1 wi1Var = this.a;
-        int i = wi1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            wi1Var.n = l.longValue();
-            wi1Var.h1(true);
-        } else if (i2 == wi1Var.d0) {
-            wi1Var.x = l.longValue();
-            wi1Var.i1();
-        } else if (i2 == wi1Var.g0) {
-            if (l.longValue() == 0) {
-                wi1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = ye7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ii1 ii1Var = this.b;
+        switch (b) {
+            case 0:
+                ii1Var.k0(true);
+                break;
+            case 1:
+                ii1Var.l0 = true;
+                ii1Var.l0();
+                break;
+            case 2:
+                ii1Var.E = null;
+                ii1Var.F = null;
+                ii1Var.n0 = null;
+                ii1Var.o0 = null;
+                ii1Var.q0 = null;
+                ii1Var.p0 = null;
+                ii1Var.r0 = 0.0d;
+                ii1Var.h0(false, true);
+                ii1Var.f.n(null, null, ii1Var.w, null);
+                ii1Var.n.setAnimation(ii1Var.L);
+                ii1Var.L.H(0);
+                break;
+            default:
+                ii1Var.l0 = true;
+                if (ii1Var.y.length() > 0) {
+                    ii1Var.c0(ii1Var.y.getText().toString());
                 }
-                wi1Var.E = p0;
-                wi1Var.s = -1;
-                wi1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                wi1Var.E = tL_emojiStatus;
-            }
-            wi1Var.i1();
+                ii1Var.l0();
+                break;
         }
-        wi1Var.e1(true);
-        ((ki1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        wi1Var.g1(true);
     }
 }

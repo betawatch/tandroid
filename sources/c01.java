@@ -1,68 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.view.Surface;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class c01 extends FrameLayout {
-    public final byte a;
-    public final ImageView b;
-    public final ImageView c;
-    public final b01 d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c01 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e01 b;
 
-    public c01(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, dve.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
-        b01 b01Var = new b01(context, true, null, (byte) 0);
-        this.d = b01Var;
-        b01Var.setReportChanges(true);
-        b01Var.setDelegate(new rk6(this, (byte) 11));
-        b01Var.setImportantForAccessibility(2);
-        addView(b01Var, dve.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        addView(imageView2, dve.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
-        imageView.setImageResource(R.drawable.msg_brightness_low);
-        imageView2.setImageResource(R.drawable.msg_brightness_high);
-        this.a = (byte) 48;
+    public /* synthetic */ c01(e01 e01Var, byte b) {
+        this.a = b;
+        this.b = e01Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = brb.m6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        asb.s(this.b, i, null, mode);
-        asb.s(this.c, i, null, mode);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.a), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
-    }
-
-    public void setProgress(float f) {
-        this.d.setProgress(f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        e01 e01Var = this.b;
+        switch (b) {
+            case 0:
+                e01Var.u = true;
+                e01Var.c.removeCallbacksAndMessages(null);
+                MediaExtractor mediaExtractor = e01Var.n;
+                if (mediaExtractor != null) {
+                    mediaExtractor.release();
+                    e01Var.n = null;
+                }
+                e01Var.m = -1L;
+                e01Var.r.clear();
+                MediaCodec mediaCodec = e01Var.g;
+                if (mediaCodec != null) {
+                    try {
+                        mediaCodec.stop();
+                    } catch (Throwable unused) {
+                    }
+                    e01Var.g.release();
+                    e01Var.g = null;
+                }
+                e01Var.h = null;
+                SurfaceTextureHelper surfaceTextureHelper = e01Var.d;
+                if (surfaceTextureHelper != null) {
+                    surfaceTextureHelper.stopListening();
+                    e01Var.d.dispose();
+                    e01Var.d = null;
+                }
+                Surface surface = e01Var.e;
+                if (surface != null) {
+                    surface.release();
+                    e01Var.e = null;
+                }
+                e01Var.b.quitSafely();
+                return;
+            case 1:
+                try {
+                    EglBase eglBase = VideoCapturerDevice.getEglBase();
+                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+                    e01Var.d = create;
+                    if (create == null) {
+                        throw new IllegalStateException("no SurfaceTextureHelper");
+                    }
+                    e01Var.e = new Surface(e01Var.d.getSurfaceTexture());
+                    e01Var.d.startListening(new d01(e01Var, b2));
+                    return;
+                } catch (Throwable th) {
+                    e01Var.v.b(e01Var.a, th);
+                    return;
+                }
+            default:
+                e01Var.t = false;
+                if (e01Var.u || e01Var.e == null) {
+                    return;
+                }
+                try {
+                    e01Var.a();
+                    if (e01Var.f.isEmpty() || e01Var.t || e01Var.u) {
+                        return;
+                    }
+                    e01Var.t = true;
+                    e01Var.c.postDelayed(new c01(e01Var, (byte) 2), 16L);
+                    return;
+                } catch (Throwable th2) {
+                    e01Var.v.b(e01Var.a, th2);
+                    return;
+                }
+        }
     }
 }

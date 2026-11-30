@@ -1,32 +1,32 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class u90 {
-    public w90 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public w03 e;
-    public List f;
-    public int g;
-    public byte h;
+public final class u90 extends l84 {
+    public final Integer a;
 
-    public final v90 a() {
-        w90 w90Var;
-        if (this.h == 1 && (w90Var = this.a) != null) {
-            return new v90(w90Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public u90(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
+        if (!(obj instanceof l84)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        okb.g(ht2.o("Missing required properties:", sb));
-        return null;
+        Integer num = this.a;
+        u90 u90Var = (u90) ((l84) obj);
+        return num == null ? u90Var.a == null : num.equals(u90Var.a);
+    }
+
+    public final int hashCode() {
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

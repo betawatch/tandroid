@@ -1,6 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xp5 extends q2 {
+public final class xp5 extends aq5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ yp5 e;
+
+    public /* synthetic */ xp5(yp5 yp5Var, byte b) {
+        this.d = b;
+        this.e = yp5Var;
+    }
+
+    @Override // ip5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        yp5 yp5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof qs7) {
+                    qs7 qs7Var = (qs7) obj;
+                    if (qs7Var.a() > 0) {
+                        if (((xb9) yp5Var).e.b(qs7Var.a) == qs7Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((xb9) yp5Var).contains(obj);
+        }
+    }
+
+    @Override // aq5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // ip5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override // ip5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final mcc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // aq5
+    public final op5 r() {
+        return new mq5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        yp5 yp5Var = this.e;
+        switch (b) {
+            case 0:
+                xb9 xb9Var = (xb9) yp5Var;
+                xp5 xp5Var = xb9Var.h;
+                if (xp5Var == null) {
+                    xp5Var = new xp5(xb9Var, (byte) 1);
+                    xb9Var.h = xp5Var;
+                }
+                return xp5Var.size();
+            default:
+                return ((xb9) yp5Var).e.c;
+        }
+    }
 }

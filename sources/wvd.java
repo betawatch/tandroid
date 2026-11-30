@@ -1,46 +1,131 @@
 // default package
 
-import j$.util.DesugarCollections;
+import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.WorkSource;
+import com.google.android.gms.location.LocationRequest;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wvd extends tud {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class wvd extends c4 {
+    public static final Parcelable.Creator<wvd> CREATOR = new wnd((byte) 28);
+    public final LocationRequest a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // tud
-    public final void b(vqd vqdVar, vqd vqdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) v7e.l(j, vqdVar2);
-        int size = list.size();
-        List list2 = (List) v7e.l(j, vqdVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof oud ? new cud(size) : new ArrayList(size);
-            v7e.d(j, vqdVar, list2);
+    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0075  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x008a  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00b2  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x006a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wvd(LocationRequest locationRequest, ArrayList arrayList, boolean z, boolean z2, String str, boolean z3, boolean z4, String str2, long j) {
+        pud pudVar;
+        long j2;
+        int i = locationRequest.a;
+        long j3 = locationRequest.b;
+        long j4 = locationRequest.c;
+        long j5 = locationRequest.d;
+        long j6 = locationRequest.e;
+        int i2 = locationRequest.f;
+        float f = locationRequest.h;
+        boolean z5 = locationRequest.n;
+        long j7 = locationRequest.r;
+        boolean z6 = z5;
+        int i3 = locationRequest.s;
+        int i4 = locationRequest.w;
+        String str3 = locationRequest.x;
+        boolean z7 = locationRequest.y;
+        WorkSource workSource = locationRequest.E;
+        pud pudVar2 = locationRequest.F;
+        if (arrayList == null) {
+            pudVar = pudVar2;
         } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof f7e) {
-                f7e f7eVar = (f7e) list2;
-                cud cudVar = new cud(f7eVar.a.size() + size);
-                cudVar.addAll(f7eVar);
-                arrayList = cudVar;
+            if (!arrayList.isEmpty()) {
+                workSource = new WorkSource();
+                pudVar = pudVar2;
+                j2 = j6;
+                int i5 = 0;
+                for (int size = arrayList.size(); i5 < size; size = size) {
+                    Object obj = arrayList.get(i5);
+                    i5++;
+                    nj2 nj2Var = (nj2) obj;
+                    d6d.a(workSource, nj2Var.a, nj2Var.b);
+                }
+                boolean z8 = true;
+                i3 = z ? 1 : i3;
+                i4 = z2 ? 2 : i4;
+                if (str == null) {
+                    if (Build.VERSION.SDK_INT < 30) {
+                        str3 = str;
+                    }
+                } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
+                    str3 = str2;
+                }
+                z7 = z3 ? true : z7;
+                z6 = z4 ? true : z6;
+                if (j != Long.MAX_VALUE) {
+                    if (j != -1 && j < 0) {
+                        z8 = false;
+                    }
+                    vye.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
+                    j7 = j;
+                }
+                if (j4 != -1) {
+                    j4 = j3;
+                } else if (i != 105) {
+                    j4 = Math.min(j4, j3);
+                }
+                this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), pudVar);
             }
-            v7e.d(j, vqdVar, arrayList);
-            list2 = arrayList;
+            pudVar = pudVar2;
+            workSource = null;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        j2 = j6;
+        boolean z82 = true;
+        if (z) {
         }
-        if (size2 > 0) {
-            list = list2;
+        if (z2) {
         }
-        v7e.d(j, vqdVar, list);
+        if (str == null) {
+        }
+        if (z3) {
+        }
+        if (z4) {
+        }
+        if (j != Long.MAX_VALUE) {
+        }
+        if (j4 != -1) {
+        }
+        this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), pudVar);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof wvd) {
+            return txe.a(this.a, ((wvd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

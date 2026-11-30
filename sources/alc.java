@@ -1,32 +1,61 @@
 // default package
 
-import android.graphics.Outline;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class alc extends ViewOutlineProvider {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public final /* synthetic */ class alc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mlc b;
 
-    public alc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public /* synthetic */ alc(mlc mlcVar, byte b) {
+        this.a = b;
+        this.b = mlcVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i = this.b;
-        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mlc mlcVar = this.b;
+        switch (b) {
+            case 0:
+                mlcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = mlcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (mlcVar.E) {
+                        mlcVar.G(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        mlcVar.G(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
+                    } else {
+                        mlcVar.G(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        mlcVar.G(viewArr[0], r0.getMeasuredWidth() * floatValue);
+                    }
+                    mlcVar.c = floatValue;
+                    mlcVar.y(true);
+                    clc clcVar = mlcVar.N;
+                    if (clcVar != null) {
+                        clcVar.w.invalidate();
+                        mlcVar.N.w.k1();
+                        mlcVar.N.invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 2:
+                mlcVar.O.onAnimationUpdate(valueAnimator);
+                mlcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mlcVar.N.w.k1();
+                mlcVar.N.invalidate();
+                break;
+            default:
+                mlcVar.getClass();
+                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+        }
     }
 }

@@ -1,50 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class i38 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class i38 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(nd6.a0 ? 0.0f : hm.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(20.0f) : 0), getMeasuredHeight() - 1, brb.j0);
+    public static String a(ry0 ry0Var, String str) {
+        zv2 parent = ry0Var.getParent();
+        ArrayList arrayList = ((zg0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ry0 ry0Var2 = (ry0) obj;
+            if (ry0Var2.getType().equals(ry0Var.getType())) {
+                if (ry0Var2 == ry0Var) {
+                    break;
+                }
+                i++;
+            }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.c.setVisibility(z ? 0 : 4);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        String concat = String.format("/%s[%d]", ry0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof ry0 ? a((ry0) parent, concat) : concat;
     }
 }

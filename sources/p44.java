@@ -1,692 +1,226 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.nio.charset.UnsupportedCharsetException;
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.DashPathEffect;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class p44 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class p44 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public int d;
+    public final lm e;
+    public boolean f;
+    public final /* synthetic */ q44 h;
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x004d A[LOOP:0: B:13:0x0022->B:20:0x004d, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x005c A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void a(String str, ti7 ti7Var, qk0 qk0Var, Charset charset) {
-        int i;
-        int ordinal = ti7Var.ordinal();
-        int i2 = 0;
-        if (ordinal == 1) {
-            int length = str.length();
-            while (i2 < length) {
-                int charAt = str.charAt(i2) - '0';
-                int i3 = i2 + 2;
-                if (i3 < length) {
-                    qk0Var.b(((str.charAt(i2 + 1) - '0') * 10) + (charAt * 100) + (str.charAt(i3) - '0'), 10);
-                    i2 += 3;
-                } else {
-                    i2++;
-                    if (i2 < length) {
-                        qk0Var.b((charAt * 10) + (str.charAt(i2) - '0'), 7);
-                        i2 = i3;
-                    } else {
-                        qk0Var.b(charAt, 4);
-                    }
-                }
-            }
-            return;
-        }
-        if (ordinal == 2) {
-            int length2 = str.length();
-            while (i2 < length2) {
-                char charAt2 = str.charAt(i2);
-                int[] iArr = a;
-                int i4 = charAt2 < '`' ? iArr[charAt2] : -1;
-                if (i4 == -1) {
-                    throw new v40();
-                }
-                int i5 = i2 + 1;
-                if (i5 < length2) {
-                    char charAt3 = str.charAt(i5);
-                    int i6 = charAt3 < '`' ? iArr[charAt3] : -1;
-                    if (i6 == -1) {
-                        throw new v40();
-                    }
-                    qk0Var.b((i4 * 45) + i6, 11);
-                    i2 += 2;
-                } else {
-                    qk0Var.b(i4, 6);
-                    i2 = i5;
-                }
-            }
-            return;
-        }
-        if (ordinal == 4) {
-            byte[] bytes = str.getBytes(charset);
-            int length3 = bytes.length;
-            while (i2 < length3) {
-                qk0Var.b(bytes[i2], 8);
-                i2++;
-            }
-            return;
-        }
-        if (ordinal != 6) {
-            throw new v40("Invalid mode: " + ti7Var);
-        }
-        Charset charset2 = cgb.b;
-        if (charset2 == null) {
-            throw new v40("SJIS Charset not supported on this platform");
-        }
-        byte[] bytes2 = str.getBytes(charset2);
-        if (bytes2.length % 2 != 0) {
-            throw new v40("Kanji byte size not even");
-        }
-        int length4 = bytes2.length - 1;
-        while (i2 < length4) {
-            int i7 = ((bytes2[i2] & 255) << 8) | (bytes2[i2 + 1] & 255);
-            int i8 = 33088;
-            if (i7 < 33088 || i7 > 40956) {
-                if (i7 < 57408 || i7 > 60351) {
-                    i = -1;
-                    if (i != -1) {
-                        throw new v40("Invalid byte sequence");
-                    }
-                    qk0Var.b(((i >> 8) * op7.V2) + (i & op7.d4), 13);
-                    i2 += 2;
-                } else {
-                    i8 = 49472;
-                }
-            }
-            i = i7 - i8;
-            if (i != -1) {
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p44(q44 q44Var, Context context) {
+        super(context);
+        this.h = q44Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.e = new lm(this, 0L, 250L, t43.h);
+        this.f = true;
+        setWillNotDraw(false);
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setPathEffect(new DashPathEffect(new float[]{gl.M(10.0f), gl.M(10.0f)}, 0.5f));
+        paint.setShadowLayer(gl.O(0.75f), 0.0f, 0.0f, 1342177280);
+        paint2.setColor(-15033089);
+        paint3.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(gl.O(2.66f));
+        paint3.setShadowLayer(gl.O(0.75f), 0.0f, 0.0f, 1342177280);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:170:0x0473, code lost:
+    public int a(float f, float f2) {
+        float M = gl.M(1.0f);
+        float M2 = gl.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float z = dp1.z(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > z - M2 && f < f3 + M2 && f2 < z + M2) {
+            return 1;
+        }
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= z - M2 || f >= f5 + M2 || f2 >= z + M2) ? 0 : 2;
+    }
+
+    public final void b() {
+        q44 q44Var = this.h;
+        i89 selectionBounds = q44Var.getSelectionBounds();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
+        layoutParams.leftMargin = (int) selectionBounds.a;
+        layoutParams.topMargin = (int) selectionBounds.b;
+        layoutParams.width = (int) selectionBounds.c;
+        layoutParams.height = (int) selectionBounds.d;
+        setLayoutParams(layoutParams);
+        setRotation(q44Var.getRotation());
+    }
+
+    public float getShowAlpha() {
+        return this.e.d(this.f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0093, code lost:
     
-        if (r9 < 8) goto L204;
+        if (r0 != 3) goto L67;
      */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:318:0x063a  */
-    /* JADX WARN: Removed duplicated region for block: B:322:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x02a1 A[LOOP:2: B:49:0x029f->B:50:0x02a1, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x02b2  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0065  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x008e  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0152  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0059  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static e5c b(String str, w54 w54Var, AbstractMap abstractMap) {
-        Charset forName;
-        int i;
-        int i2;
-        ti7 ti7Var;
-        int i3;
-        zgc zgcVar;
-        zgc zgcVar2;
-        qk0 qk0Var;
-        jl1 a2;
-        int length;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        byte[][] bArr;
-        n44 n44Var = n44.x;
-        int i9 = 0;
-        int i10 = 1;
-        boolean z = abstractMap.containsKey(n44Var) && Boolean.parseBoolean(abstractMap.get(n44Var).toString());
-        n44 n44Var2 = n44.w;
-        boolean z2 = abstractMap.containsKey(n44Var2) && Boolean.parseBoolean(abstractMap.get(n44Var2).toString());
-        n44 n44Var3 = n44.b;
-        boolean containsKey = abstractMap.containsKey(n44Var3);
-        Charset charset = b;
-        if (containsKey) {
-            try {
-                forName = Charset.forName(abstractMap.get(n44Var3).toString());
-            } catch (UnsupportedCharsetException unused) {
-            }
-            ti7 ti7Var2 = ti7.h;
-            int i11 = 8;
-            int i12 = 4;
-            if (z2) {
-                i = 0;
-                i2 = 1;
-                Charset charset2 = cgb.b;
-                if (charset2 != null && charset2.equals(forName) && c(str)) {
-                    ti7Var = ti7.r;
-                } else {
-                    boolean z3 = false;
-                    boolean z4 = false;
-                    int i13 = 0;
-                    while (true) {
-                        if (i13 < str.length()) {
-                            char charAt = str.charAt(i13);
-                            if (charAt < '0' || charAt > '9') {
-                                if ((charAt < '`' ? a[charAt] : -1) == -1) {
-                                    break;
-                                }
-                                z3 = true;
-                            } else {
-                                z4 = true;
-                            }
-                            i13++;
-                        } else if (z3) {
-                            ti7Var = ti7.e;
-                        } else if (z4) {
-                            ti7Var = ti7.d;
-                        }
-                    }
-                    ti7Var = ti7Var2;
-                }
-                qk0 qk0Var2 = new qk0();
-                if (ti7Var == ti7Var2 && containsKey && (a2 = jl1.a(forName)) != null) {
-                    i3 = 4;
-                    qk0Var2.b(7, 4);
-                    qk0Var2.b(a2.a[0], 8);
-                } else {
-                    i3 = 4;
-                }
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        double atan2;
+        o44 o44Var;
+        int actionMasked = motionEvent.getActionMasked();
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        q44 q44Var = this.h;
+        o44 o44Var2 = q44Var.H;
+        l44 l44Var = q44Var.K;
+        float[] fArr = q44Var.h0;
+        float[] fArr2 = q44Var.g0;
+        o44Var2.u(rawX, rawY, fArr2);
+        boolean z3 = motionEvent.getPointerCount() > 1 && this.d == 3;
+        if (z3) {
+            if (Build.VERSION.SDK_INT < 29) {
+                z = false;
+                float[] fArr3 = q44Var.i0;
                 if (z) {
-                    qk0Var2.b(5, i3);
-                }
-                qk0Var2.b(ti7Var.b, i3);
-                qk0 qk0Var3 = new qk0();
-                a(str, ti7Var, qk0Var3, forName);
-                n44 n44Var4 = n44.r;
-                if (!abstractMap.containsKey(n44Var4)) {
-                    int a3 = ti7Var.a(zgc.c(1)) + qk0Var2.b + qk0Var3.b;
-                    int i14 = 1;
-                    while (i14 <= 40) {
-                        zgc c = zgc.c(i14);
-                        if (d(a3, c, w54Var)) {
-                            int a4 = ti7Var.a(c) + qk0Var2.b + qk0Var3.b;
-                            int i15 = 1;
-                            while (i15 <= 40) {
-                                zgc c2 = zgc.c(i15);
-                                if (d(a4, c2, w54Var)) {
-                                    zgcVar = c2;
-                                } else {
-                                    i15++;
-                                    i11 = 8;
-                                    i = 0;
-                                }
-                            }
-                            throw new v40("Data too big");
-                        }
-                        i14++;
-                        i11 = 8;
-                        i = 0;
-                    }
-                    throw new v40("Data too big");
-                }
-                zgcVar = zgc.c(Integer.parseInt(abstractMap.get(n44Var4).toString()));
-                if (!d(ti7Var.a(zgcVar) + qk0Var2.b + qk0Var3.b, zgcVar, w54Var)) {
-                    throw new v40("Data too big for requested version");
-                }
-                qk0 qk0Var4 = new qk0();
-                int i16 = qk0Var2.b;
-                qk0Var4.c(i16);
-                for (int i17 = i; i17 < i16; i17++) {
-                    qk0Var4.a(qk0Var2.d(i17));
-                }
-                int e = ti7Var == ti7Var2 ? qk0Var3.e() : str.length();
-                int a5 = ti7Var.a(zgcVar);
-                int i18 = 1 << a5;
-                if (e >= i18) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(e);
-                    sb.append(" is bigger than ");
-                    sb.append(i18 - 1);
-                    throw new v40(sb.toString());
-                }
-                qk0Var4.b(e, a5);
-                int i19 = qk0Var3.b;
-                qk0Var4.c(qk0Var4.b + i19);
-                for (int i20 = i; i20 < i19; i20++) {
-                    qk0Var4.a(qk0Var3.d(i20));
-                }
-                ti7Var2 = ti7Var;
-                zgcVar2 = zgcVar;
-                qk0Var = qk0Var4;
-            } else {
-                if (forName.equals(charset)) {
-                    forName = null;
-                }
-                bj4 bj4Var = new bj4();
-                bj4Var.b = str;
-                bj4Var.a = z;
-                bj4Var.c = new gu3(str, forName);
-                bj4Var.d = w54Var;
-                w54 w54Var2 = (w54) bj4Var.d;
-                zgc[] zgcVarArr = {bj4.v(1), bj4.v(2), bj4.v(3)};
-                wn3[] wn3VarArr = {bj4Var.n(zgcVarArr[0]), bj4Var.n(zgcVarArr[1]), bj4Var.n(zgcVarArr[2])};
-                int i21 = 0;
-                int i22 = -1;
-                int i23 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int i24 = 3; i21 < i24; i24 = 3) {
-                    wn3 wn3Var = wn3VarArr[i21];
-                    int i25 = i10;
-                    int x = wn3Var.x((zgc) wn3Var.b);
-                    if (d(x, zgcVarArr[i21], w54Var2) && x < i23) {
-                        i22 = i21;
-                        i23 = x;
-                    }
-                    i21++;
-                    i10 = i25;
-                }
-                i2 = i10;
-                if (i22 < 0) {
-                    throw new v40("Data too big for any version");
-                }
-                wn3 wn3Var2 = wn3VarArr[i22];
-                qk0 qk0Var5 = new qk0();
-                ArrayList arrayList = (ArrayList) wn3Var2.d;
-                int size = arrayList.size();
-                int i26 = 0;
-                while (i26 < size) {
-                    Object obj = arrayList.get(i26);
-                    i26++;
-                    ki7 ki7Var = (ki7) obj;
-                    int i27 = ki7Var.c;
-                    wn3 wn3Var3 = ki7Var.e;
-                    int i28 = i9;
-                    bj4 bj4Var2 = (bj4) wn3Var3.c;
-                    ti7 ti7Var3 = ki7Var.a;
-                    qk0Var5.b(ti7Var3.b, i12);
-                    int i29 = ki7Var.d;
-                    if (i29 > 0) {
-                        qk0Var5.b(ki7Var.a(), ti7Var3.a((zgc) wn3Var3.b));
-                    }
-                    if (ti7Var3 == ti7.n) {
-                        qk0Var5.b(jl1.a(((gu3) bj4Var2.c).a[i27].charset()).a[i28], 8);
-                    } else if (i29 > 0) {
-                        String str2 = (String) bj4Var2.b;
-                        int i30 = ki7Var.b;
-                        a(str2.substring(i30, i29 + i30), ti7Var3, qk0Var5, ((gu3) bj4Var2.c).a[i27].charset());
-                    }
-                    i9 = i28;
-                    i12 = 4;
-                }
-                i = i9;
-                zgcVar2 = (zgc) wn3Var2.b;
-                qk0Var = qk0Var5;
-            }
-            nnd nndVar = zgcVar2.c[w54Var.ordinal()];
-            int i31 = zgcVar2.d;
-            int i32 = nndVar.a;
-            ygc[] ygcVarArr = (ygc[]) nndVar.b;
-            length = ygcVarArr.length;
-            i4 = i;
-            int i33 = i4;
-            while (i4 < length) {
-                i33 += ygcVarArr[i4].a;
-                i4++;
-            }
-            int i34 = i31 - (i33 * i32);
-            i5 = i34 << 3;
-            if (qk0Var.b <= i5) {
-                throw new v40("data bits cannot fit in the QR Code" + qk0Var.b + " > " + i5);
-            }
-            for (int i35 = i; i35 < 4 && qk0Var.b < i5; i35++) {
-                qk0Var.a(i);
-            }
-            boolean z5 = i;
-            int i36 = qk0Var.b & 7;
-            if (i36 > 0) {
-                while (i36 < i11) {
-                    qk0Var.a(z5);
-                    i36++;
-                    z5 = 0;
-                }
-            }
-            int e2 = i34 - qk0Var.e();
-            for (int i37 = 0; i37 < e2; i37++) {
-                qk0Var.b((i37 & 1) == 0 ? 236 : 17, i11);
-            }
-            if (qk0Var.b != i5) {
-                throw new v40("Bits size does not equal capacity");
-            }
-            int i38 = 0;
-            for (ygc ygcVar : ygcVarArr) {
-                i38 += ygcVar.a;
-            }
-            if (qk0Var.e() != i34) {
-                throw new v40("Number of bits and data bytes does not match");
-            }
-            ArrayList arrayList2 = new ArrayList(i38);
-            int i39 = 0;
-            int i40 = 0;
-            int i41 = 0;
-            int i42 = 0;
-            while (i39 < i38) {
-                int i43 = i2;
-                int[] iArr = new int[i43];
-                int[] iArr2 = new int[i43];
-                if (i39 >= i38) {
-                    throw new v40("Block ID too large");
-                }
-                int i44 = i31 % i38;
-                int i45 = i38 - i44;
-                int i46 = i31 / i38;
-                int i47 = i34 / i38;
-                int i48 = i47 + 1;
-                int i49 = i46 - i47;
-                int i50 = (i46 + 1) - i48;
-                if (i49 != i50) {
-                    throw new v40("EC bytes mismatch");
-                }
-                if (i38 != i45 + i44) {
-                    throw new v40("RS blocks mismatch");
-                }
-                if (i31 != ((i48 + i50) * i44) + ((i47 + i49) * i45)) {
-                    throw new v40("Total bytes mismatch");
-                }
-                if (i39 < i45) {
-                    iArr[0] = i47;
-                    iArr2[0] = i49;
+                    fArr3[0] = fArr2[0];
+                    fArr3[1] = fArr2[1];
                 } else {
-                    iArr[0] = i48;
-                    iArr2[0] = i50;
+                    fArr3[0] = (fArr2[0] + fArr[0]) / 2.0f;
+                    fArr3[1] = (fArr2[1] + fArr[1]) / 2.0f;
                 }
-                int i51 = iArr[0];
-                byte[] bArr2 = new byte[i51];
-                int i52 = i40 << 3;
-                int i53 = i39;
-                int i54 = 0;
-                while (i54 < i51) {
-                    int i55 = i54;
-                    int i56 = i38;
-                    int i57 = 0;
-                    for (int i58 = 0; i58 < 8; i58++) {
-                        if (qk0Var.d(i52)) {
-                            i57 |= 1 << (7 - i58);
-                        }
-                        i52++;
-                    }
-                    bArr2[i55] = (byte) i57;
-                    i54 = i55 + 1;
-                    i38 = i56;
+                if (q44Var.e0 != z) {
+                    q44Var.b = fArr2[0];
+                    q44Var.c = fArr2[1];
+                    q44Var.d = fArr[0];
+                    q44Var.e = fArr[1];
+                    q44Var.f = fArr3[0];
+                    q44Var.h = fArr3[1];
+                    this.f = !z;
+                    invalidate();
                 }
-                int i59 = i38;
-                int i60 = iArr2[0];
-                int[] iArr3 = new int[i51 + i60];
-                for (int i61 = 0; i61 < i51; i61++) {
-                    iArr3[i61] = bArr2[i61] & 255;
-                }
-                new do4(dw4.l).W(iArr3, i60);
-                byte[] bArr3 = new byte[i60];
-                int i62 = 0;
-                while (i62 < i60) {
-                    int[] iArr4 = iArr3;
-                    bArr3[i62] = (byte) iArr4[i51 + i62];
-                    i62++;
-                    iArr3 = iArr4;
-                }
-                arrayList2.add(new il0(bArr2, bArr3));
-                i41 = Math.max(i41, i51);
-                i42 = Math.max(i42, i60);
-                i40 += iArr[0];
-                i39 = i53 + 1;
-                i38 = i59;
-                i2 = 1;
-            }
-            if (i34 != i40) {
-                throw new v40("Data bytes does not match offset");
-            }
-            qk0 qk0Var6 = new qk0();
-            for (int i63 = 0; i63 < i41; i63++) {
-                int size2 = arrayList2.size();
-                int i64 = 0;
-                while (i64 < size2) {
-                    Object obj2 = arrayList2.get(i64);
-                    i64++;
-                    byte[] bArr4 = ((il0) obj2).a;
-                    if (i63 < bArr4.length) {
-                        qk0Var6.b(bArr4[i63], 8);
-                    }
-                }
-            }
-            for (int i65 = 0; i65 < i42; i65++) {
-                int size3 = arrayList2.size();
-                int i66 = 0;
-                while (i66 < size3) {
-                    Object obj3 = arrayList2.get(i66);
-                    i66++;
-                    byte[] bArr5 = ((il0) obj3).b;
-                    if (i65 < bArr5.length) {
-                        qk0Var6.b(bArr5[i65], 8);
-                    }
-                }
-            }
-            if (i31 != qk0Var6.e()) {
-                StringBuilder m = mk9.m(i31, "Interleaving error: ", " and ");
-                m.append(qk0Var6.e());
-                m.append(" differ.");
-                throw new v40(m.toString());
-            }
-            e5c e5cVar = new e5c();
-            e5cVar.b = -1;
-            e5cVar.d = w54Var;
-            e5cVar.c = ti7Var2;
-            e5cVar.e = zgcVar2;
-            int i67 = (zgcVar2.a << 2) + 17;
-            sk0 sk0Var = new sk0(i67, i67);
-            n44 n44Var5 = n44.s;
-            if (abstractMap.containsKey(n44Var5)) {
-                i7 = Integer.parseInt(abstractMap.get(n44Var5).toString());
-                i6 = 8;
-                if (i7 >= 0) {
-                }
-            } else {
-                i6 = 8;
-            }
-            i7 = -1;
-            if (i7 == -1) {
-                int i68 = -1;
-                int i69 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i70 = 0;
-                while (i70 < i6) {
-                    vid.a(qk0Var6, w54Var, zgcVar2, i70, sk0Var);
-                    int i71 = 0;
-                    int a6 = lwe.a(sk0Var, false) + lwe.a(sk0Var, true);
-                    byte[][] bArr6 = (byte[][]) sk0Var.d;
-                    int i72 = sk0Var.b;
-                    int i73 = sk0Var.c;
-                    int i74 = 0;
-                    int i75 = 0;
-                    while (i74 < i73 - 1) {
-                        byte[] bArr7 = bArr6[i74];
-                        int i76 = i75;
-                        int i77 = i71;
-                        while (i77 < i72 - 1) {
-                            byte b2 = bArr7[i77];
-                            int i78 = i77 + 1;
-                            int i79 = a6;
-                            if (b2 == bArr7[i78]) {
-                                byte[] bArr8 = bArr6[i74 + 1];
-                                if (b2 == bArr8[i77] && b2 == bArr8[i78]) {
-                                    i76++;
+                q44Var.e0 = z;
+                float[] fArr4 = q44Var.i0;
+                float f = fArr4[0];
+                float f2 = fArr4[1];
+                if (actionMasked == 0) {
+                    if (actionMasked != 1) {
+                        if (actionMasked == 2) {
+                            int i = this.d;
+                            if (i == 3) {
+                                float[] fArr5 = q44Var.g0;
+                                float f3 = fArr5[0];
+                                float f4 = fArr5[1];
+                                float[] fArr6 = q44Var.h0;
+                                z2 = q44Var.c(f3, f4, fArr6[0], fArr6[1], z);
+                            } else if (i != 0) {
+                                float f5 = f - q44Var.b;
+                                float f6 = f2 - q44Var.c;
+                                if (q44Var.w || Math.abs(f5) > gl.M(2.0f) || Math.abs(f6) > gl.M(2.0f)) {
+                                    if (!q44Var.w && (o44Var = q44Var.H) != null) {
+                                        o44Var.x();
+                                    }
+                                    q44Var.w = true;
+                                    gl.r(l44Var);
+                                    int[] v = q44Var.H.v(q44Var);
+                                    float a = awe.a(v[0], v[1], q44Var.b, q44Var.c);
+                                    float a2 = awe.a(v[0], v[1], f, f2);
+                                    float f7 = 0.0f;
+                                    if (a > 0.0f) {
+                                        q44Var.j(a2 / a);
+                                    }
+                                    int i2 = this.d;
+                                    if (i2 == 1) {
+                                        atan2 = Math.atan2(v[1] - f2, v[0] - f);
+                                    } else {
+                                        if (i2 == 2) {
+                                            atan2 = Math.atan2(f2 - v[1], f - v[0]);
+                                        }
+                                        q44Var.f((float) Math.toDegrees(f7));
+                                        q44Var.b = f;
+                                        q44Var.c = f2;
+                                    }
+                                    f7 = (float) atan2;
+                                    q44Var.f((float) Math.toDegrees(f7));
+                                    q44Var.b = f;
+                                    q44Var.c = f2;
                                 }
-                            }
-                            a6 = i79;
-                            i77 = i78;
-                        }
-                        i74++;
-                        i75 = i76;
-                        i71 = 0;
-                    }
-                    int i80 = (i75 * 3) + a6;
-                    int i81 = 0;
-                    int i82 = 0;
-                    while (i81 < i73) {
-                        int i83 = i82;
-                        int i84 = 0;
-                        while (i84 < i72) {
-                            byte[] bArr9 = bArr6[i81];
-                            int i85 = i70;
-                            int i86 = i84 + 6;
-                            if (i86 < i72) {
-                                i8 = i68;
-                                if (bArr9[i84] == 1 && bArr9[i84 + 1] == 0 && bArr9[i84 + 2] == 1 && bArr9[i84 + 3] == 1 && bArr9[i84 + 4] == 1 && bArr9[i84 + 5] == 0 && bArr9[i86] == 1) {
-                                    int i87 = i84 - 4;
-                                    if (i87 >= 0 && bArr9.length >= i84) {
-                                        while (i87 < i84) {
-                                            int i88 = i87;
-                                            if (bArr9[i87] != 1) {
-                                                i87 = i88 + 1;
-                                            }
-                                        }
-                                        i83++;
-                                    }
-                                    int i89 = i84 + 7;
-                                    int i90 = i84 + 11;
-                                    if (i89 >= 0 && bArr9.length >= i90) {
-                                        int i91 = i89;
-                                        while (i91 < i90) {
-                                            int i92 = i91;
-                                            int i93 = i90;
-                                            if (bArr9[i92] == 1) {
-                                                break;
-                                            }
-                                            i91 = i92 + 1;
-                                            i90 = i93;
-                                        }
-                                        i83++;
-                                    }
-                                }
-                            } else {
-                                i8 = i68;
-                            }
-                            int i94 = i81 + 6;
-                            if (i94 < i73) {
-                                byte b3 = 1;
-                                if (bArr6[i81][i84] == 1 && bArr6[i81 + 1][i84] == 0 && bArr6[i81 + 2][i84] == 1 && bArr6[i81 + 3][i84] == 1 && bArr6[i81 + 4][i84] == 1 && bArr6[i81 + 5][i84] == 0 && bArr6[i94][i84] == 1) {
-                                    int i95 = i81 - 4;
-                                    if (i95 >= 0 && bArr6.length >= i81) {
-                                        while (i95 < i81) {
-                                            if (bArr6[i95][i84] != b3) {
-                                                i95++;
-                                                b3 = 1;
-                                            }
-                                        }
-                                        bArr = bArr6;
-                                        i83++;
-                                        i84++;
-                                        bArr6 = bArr;
-                                        i68 = i8;
-                                        i70 = i85;
-                                    }
-                                    int i96 = i81 + 7;
-                                    int i97 = i81 + 11;
-                                    if (i96 >= 0 && bArr6.length >= i97) {
-                                        while (i96 < i97) {
-                                            bArr = bArr6;
-                                            if (bArr6[i96][i84] != 1) {
-                                                i96++;
-                                                bArr6 = bArr;
-                                            }
-                                        }
-                                        bArr = bArr6;
-                                        i83++;
-                                        i84++;
-                                        bArr6 = bArr;
-                                        i68 = i8;
-                                        i70 = i85;
-                                    }
-                                }
-                            }
-                            bArr = bArr6;
-                            i84++;
-                            bArr6 = bArr;
-                            i68 = i8;
-                            i70 = i85;
-                        }
-                        i81++;
-                        i82 = i83;
-                    }
-                    byte[][] bArr10 = bArr6;
-                    int i98 = i70;
-                    int i99 = i68;
-                    int i100 = (i82 * 40) + i80;
-                    int i101 = 0;
-                    for (int i102 = 0; i102 < i73; i102++) {
-                        byte[] bArr11 = bArr10[i102];
-                        for (int i103 = 0; i103 < i72; i103++) {
-                            if (bArr11[i103] == 1) {
-                                i101++;
+                                z2 = true;
                             }
                         }
+                        z2 = false;
                     }
-                    int i104 = i73 * i72;
-                    int abs = (((Math.abs((i101 << 1) - i104) * 10) / i104) * 10) + i100;
-                    if (abs < i69) {
-                        i69 = abs;
-                        i68 = i98;
-                    } else {
-                        i68 = i99;
+                    q44Var.d(actionMasked == 3);
+                    this.d = 0;
+                    this.f = true;
+                    invalidate();
+                    z2 = true;
+                } else {
+                    q44Var.f0 = false;
+                    int a3 = a(motionEvent.getX(), motionEvent.getY());
+                    if (a3 != 0) {
+                        this.d = a3;
+                        q44Var.b = fArr2[0];
+                        q44Var.c = fArr2[1];
+                        q44Var.f = f;
+                        q44Var.h = f2;
+                        q44Var.r = false;
+                        q44Var.s = true;
+                        if (getParent() instanceof j44) {
+                            ((j44) getParent()).invalidate();
+                        }
+                        if (a3 == 3 && (q44Var instanceof a69)) {
+                            gl.e3(l44Var, ViewConfiguration.getLongPressTimeout());
+                        }
+                        z2 = true;
                     }
-                    i70 = i98 + 1;
-                    i6 = 8;
+                    z2 = false;
                 }
-                i7 = i68;
+                q44Var.f0 = z;
+                return !super.onTouchEvent(motionEvent) || z2;
             }
-            e5cVar.b = i7;
-            vid.a(qk0Var6, w54Var, zgcVar2, i7, sk0Var);
-            e5cVar.f = sk0Var;
-            return e5cVar;
+            q44Var.H.u(motionEvent.getRawX(1), motionEvent.getRawY(1), fArr);
         }
-        forName = charset;
-        ti7 ti7Var22 = ti7.h;
-        int i112 = 8;
-        int i122 = 4;
-        if (z2) {
+        z = z3;
+        float[] fArr32 = q44Var.i0;
+        if (z) {
         }
-        nnd nndVar2 = zgcVar2.c[w54Var.ordinal()];
-        int i312 = zgcVar2.d;
-        int i322 = nndVar2.a;
-        ygc[] ygcVarArr2 = (ygc[]) nndVar2.b;
-        length = ygcVarArr2.length;
-        i4 = i;
-        int i332 = i4;
-        while (i4 < length) {
+        if (q44Var.e0 != z) {
         }
-        int i342 = i312 - (i332 * i322);
-        i5 = i342 << 3;
-        if (qk0Var.b <= i5) {
+        q44Var.e0 = z;
+        float[] fArr42 = q44Var.i0;
+        float f8 = fArr42[0];
+        float f22 = fArr42[1];
+        if (actionMasked == 0) {
         }
-    }
-
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(cgb.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
+        q44Var.f0 = z;
+        if (super.onTouchEvent(motionEvent)) {
         }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static boolean d(int i, zgc zgcVar, w54 w54Var) {
-        int i2 = zgcVar.d;
-        nnd nndVar = zgcVar.c[w54Var.ordinal()];
-        byte b2 = nndVar.a;
-        int i3 = 0;
-        for (ygc ygcVar : (ygc[]) nndVar.b) {
-            i3 += ygcVar.a;
-        }
-        return i2 - (i3 * b2) >= (i + 7) / 8;
     }
 }

@@ -1,76 +1,80 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fb2 implements Runnable {
+public final class fb2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rb2 b;
-    public final /* synthetic */ ie[] c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ gc3 b;
+    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ View d;
+    public final /* synthetic */ ib2 e;
 
-    public /* synthetic */ fb2(rb2 rb2Var, ie[] ieVarArr, int i, byte b) {
+    public /* synthetic */ fb2(ib2 ib2Var, gc3 gc3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
         this.a = b;
-        this.b = rb2Var;
-        this.c = ieVarArr;
-        this.d = i;
+        this.e = ib2Var;
+        this.b = gc3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        final int i = this.d;
-        ie[] ieVarArr = this.c;
-        final rb2 rb2Var = this.b;
-        final byte b2 = 0;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        ib2 ib2Var = this.e;
+        gc3 gc3Var = this.b;
         switch (b) {
             case 0:
-                ie ieVar = ieVarArr[0];
-                if (ieVar != null) {
-                    final byte b3 = 1;
-                    ieVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: gb2
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            rb2 rb2Var2 = rb2Var;
-                            switch (b4) {
-                                case 0:
-                                    rb2Var2.c0(i2);
-                                    break;
-                                default:
-                                    rb2Var2.a0(i2);
-                                    break;
-                            }
-                        }
-                    });
-                    rb2Var.showDialog(ieVarArr[0]);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ec2) {
+                    ((ec2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (ib2Var.B.remove(gc3Var.a)) {
+                    ib2Var.d(gc3Var.a);
+                    ib2Var.G();
                     break;
                 }
                 break;
             default:
-                ie ieVar2 = ieVarArr[0];
-                if (ieVar2 != null) {
-                    ieVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: gb2
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            rb2 rb2Var2 = rb2Var;
-                            switch (b4) {
-                                case 0:
-                                    rb2Var2.c0(i2);
-                                    break;
-                                default:
-                                    rb2Var2.a0(i2);
-                                    break;
-                            }
-                        }
-                    });
-                    rb2Var.showDialog(ieVarArr[0]);
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ec2) {
+                    ((ec2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (ib2Var.B.remove(gc3Var.b)) {
+                    ib2Var.d(gc3Var.b);
+                    ib2Var.G();
                     break;
                 }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                na9 na9Var = this.b.a;
+                break;
+            default:
+                na9 na9Var2 = this.b.b;
                 break;
         }
     }

@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class MessageTemplate implements lnb {
+public final class MessageTemplate implements zmb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mDebugMessage;
@@ -81,7 +81,7 @@ public final class MessageTemplate implements lnb {
         return "MessageTemplate";
     }
 
-    public MessageTemplate(f97 f97Var) {
+    public MessageTemplate(j87 j87Var) {
         throw null;
     }
 }

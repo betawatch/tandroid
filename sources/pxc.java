@@ -1,55 +1,37 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pxc implements ym3, fe {
-    public final /* synthetic */ rxc a;
+public final class pxc extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ pxc(rxc rxcVar) {
-        this.a = rxcVar;
+    static {
+        sac.h(new pxc());
     }
 
-    @Override // ym3
-    public final void a(zj6 zj6Var, ArrayList arrayList) {
-        rxc rxcVar = this.a;
-        ArrayList arrayList2 = rxcVar.s;
-        if (rxcVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            zm3 zm3Var = (zm3) obj;
-            TLObject tLObject = zm3Var.a;
-            if ((tLObject instanceof TLRPC.User) && rxc.e0((TLRPC.User) tLObject)) {
-                arrayList2.add((TLRPC.User) zm3Var.a);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        qxc qxcVar = (qxc) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) tacVar.H;
+        qxcVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                qxcVar.b.q(io5.p(g0d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
             }
-        }
-        wa waVar = rxcVar.a;
-        if (waVar != null) {
-            waVar.g3.O(true);
+            qxcVar.c.setText(tonconnectsession.manifest.name);
+            qxcVar.d.setText(gl.K0(tonconnectsession.manifest.url, false));
         }
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        rxc rxcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            rxcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new qxc(context, kqbVar);
     }
 }

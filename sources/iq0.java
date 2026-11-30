@@ -1,68 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class iq0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class iq0 extends gq0 {
+    public final byte a;
+    public final int b;
     public final int c;
-    private final Path d;
-    public boolean e;
-    public int f;
-    public final mn g;
-    public final mn h;
 
-    public iq0(int i) {
-        Path path = new Path();
-        this.d = path;
-        f00 f00Var = new f00(this, (byte) 20);
-        r53 r53Var = r53.h;
-        this.g = new mn(f00Var, 320L, r53Var, 0);
-        this.h = new mn(new f00(this, (byte) 20), 320L, r53Var, 0);
-        this.c = i;
-        path.moveTo(-hm.L(6.5f), 0.0f);
-        path.lineTo(hm.L(6.5f), 0.0f);
-        path.lineTo(0.0f, -hm.L(6.16f));
-        path.close();
+    /* JADX WARN: Multi-variable type inference failed */
+    public iq0(int i, int i2, int i3) {
+        this.a = i;
+        this.c = i2;
+        this.b = i3;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(hm.L(8.0f), hm.L(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float d = this.g.d(this.e);
-        float L = (rectF.right + hm.L(8.0f)) - this.h.e(false, this.f);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(L, te4.A(1.0f, d, hm.L(6.16f), hm.L(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-        }
+    @Override // gq0
+    public final int c() {
+        return this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // gq0
+    public final String d() {
+        return sc6.M0(this.c, null);
     }
 }

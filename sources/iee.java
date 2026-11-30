@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class iee implements et7 {
-    public static final iee a = new iee();
+public final class iee extends zee {
+    public final char[] e;
 
-    static {
-        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+    public iee(cee ceeVar) {
+        super(ceeVar, (Character) null);
+        this.e = new char[512];
+        if (ceeVar.b.length != 16) {
+            q09.c();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = ceeVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // zee
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        a8f.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw null;
     }
 }

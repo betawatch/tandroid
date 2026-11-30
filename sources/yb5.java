@@ -1,48 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yb5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ec5 b;
+public final class yb5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ zb5 a;
 
-    public /* synthetic */ yb5(ec5 ec5Var, byte b) {
-        this.a = b;
-        this.b = ec5Var;
+    public yb5(zb5 zb5Var) {
+        this.a = zb5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        ec5 ec5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ec5Var.a0 = floatValue;
-                ec5Var.b0.setAlpha(floatValue);
-                ec5Var.a.invalidate();
-                break;
-            default:
-                ac5 ac5Var = ec5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !ec5Var.I0) {
-                    ec5Var.x0.setAlpha(1.0f);
-                    ec5Var.I0 = true;
-                    ac5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                ec5Var.x0.setRotationY(f);
-                ac5Var.d.setRotationY(f);
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        gl.d3(new ib5(this.a, (byte) 1));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        gl.d3(new ib5(this.a, (byte) 1));
     }
 }

@@ -1,97 +1,236 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pma extends yib implements kt4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ tma c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class pma extends nx0 implements ap7 {
+    public final ry9 l1;
+    public final s20 m1;
+    public final Drawable n1;
+    public TextView o1;
+    public int p1;
+    public boolean q1;
+    public final oma r1;
+    public int s1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pma(tma tmaVar, fy2 fy2Var, byte b) {
-        super(2, fy2Var);
-        this.a = b;
-        this.c = tmaVar;
+    public pma(Context context, oma omaVar, kqb kqbVar) {
+        super(1, kqbVar, context, false);
+        final byte b = 1;
+        final byte b2 = 0;
+        ep7.e().b(this, ep7.G4);
+        this.r1 = omaVar;
+        J();
+        Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.n1 = mutate;
+        int i = pqb.h5;
+        mutate.setColorFilter(new PorterDuffColorFilter(pqb.v0(i, this.J0), PorterDuff.Mode.MULTIPLY));
+        f36 f36Var = new f36((byte) 24, context, this);
+        this.b = f36Var;
+        f36Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.u0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        ry9 ry9Var = new ry9((byte) 3, context, this);
+        this.l1 = ry9Var;
+        getContext();
+        ry9Var.setLayoutManager(new a66(1, false));
+        s20 s20Var = new s20(this, context, (byte) 15);
+        this.m1 = s20Var;
+        ry9Var.setAdapter(s20Var);
+        ry9Var.setVerticalScrollBarEnabled(false);
+        ry9Var.setClipToPadding(false);
+        ry9Var.setEnabled(true);
+        nrb.l(ry9Var, 21, pqb.A5, kqbVar);
+        ry9Var.setOnScrollListener(new cb8(this, (byte) 22));
+        ry9Var.setOnItemClickListener(new b69(this, (byte) 9));
+        this.b.addView(ry9Var, que.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        View view = new View(context);
+        view.setBackgroundResource(R.drawable.header_shadow_reverse);
+        this.b.addView(view, que.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+        b6 b6Var = new b6(context, (byte) 26);
+        nrb.h(pqb.d6, null, b6Var);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        int i3 = pqb.Zi;
+        nrb.X(textView, i3, null);
+        textView.setGravity(17);
+        hf0 f0 = pqb.f0(pqb.w0(null, i3, false) & 268435455, 0, -1);
+        jrb g = nrb.g(i3, 15);
+        textView.setBackground(f0);
+        nrb.j(textView, f0, null, g, null);
+        textView.setPadding(gl.M(33.0f), 0, gl.M(33.0f), 0);
+        textView.setText(sc6.M0(2131752562, null).toUpperCase());
+        textView.setTypeface(gl.o());
+        b6Var.addView(textView, que.e(-2, -1, 51));
+        LinearLayout j = ck9.j(context, 0);
+        hf0 f02 = pqb.f0(pqb.w0(null, i3, false) & 268435455, 0, -1);
+        jrb g2 = nrb.g(i3, 15);
+        j.setBackground(f02);
+        nrb.j(j, f02, null, g2, null);
+        j.setPadding(gl.M(33.0f), 0, gl.M(33.0f), 0);
+        b6Var.addView(j, que.e(-2, -1, 53));
+        TextView textView2 = new TextView(context);
+        km8.v(textView2, 1, 13.0f);
+        nrb.X(textView2, pqb.cj, null);
+        textView2.setGravity(17);
+        int M = gl.M(11.0f);
+        int i4 = pqb.bj;
+        ShapeDrawable b0 = pqb.b0(M, pqb.w0(null, i4, false));
+        jrb M2 = nrb.M(i4);
+        textView2.setBackground(b0);
+        nrb.j(textView2, b0, M2, null, null);
+        textView2.setMinWidth(gl.M(23.0f));
+        textView2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
+        TextView m = km8.m(j, textView2, que.t(-2, 23, 16, 0, 0, 10, 0), context);
+        m.setTextSize(1, 14.0f);
+        nrb.X(m, i3, null);
+        m.setGravity(17);
+        m.setCompoundDrawablePadding(gl.M(8.0f));
+        m.setText(sc6.M0(2131745360, null).toUpperCase());
+        m.setTypeface(gl.o());
+        j.addView(m, que.r(-2, -2, 16));
+        nrb.h(i, kqbVar, b6Var);
+        this.b.addView(b6Var, que.e(-1, 48, 83));
+        textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        nrb.X(textView, pqb.q7, kqbVar);
+        textView.setText(sc6.M0(2131744489, null));
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: nma
+            public final /* synthetic */ pma b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b2;
+                pma pmaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        for (int i5 = 0; i5 < 4; i5++) {
+                            Utilities.d.c(new de6(me6.f(i5), (byte) 5));
+                        }
+                        pmaVar.dismiss();
+                        break;
+                    default:
+                        pmaVar.dismiss();
+                        break;
+                }
+            }
+        });
+        nrb.X(m, pqb.n5, kqbVar);
+        m.setText(sc6.M0(2131751998, null).toUpperCase());
+        j.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        j.setOnClickListener(new View.OnClickListener(this) { // from class: nma
+            public final /* synthetic */ pma b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b3 = b;
+                pma pmaVar = this.b;
+                switch (b3) {
+                    case 0:
+                        for (int i5 = 0; i5 < 4; i5++) {
+                            Utilities.d.c(new de6(me6.f(i5), (byte) 5));
+                        }
+                        pmaVar.dismiss();
+                        break;
+                    default:
+                        pmaVar.dismiss();
+                        break;
+                }
+            }
+        });
+        textView2.setVisibility(8);
+        s20Var.f();
     }
 
-    @Override // qg0
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        byte b = this.a;
-        tma tmaVar = this.c;
-        switch (b) {
-            case 0:
-                return new pma(tmaVar, fy2Var, (byte) 0);
-            default:
-                return new pma(tmaVar, fy2Var, (byte) 1);
+    public static le6 E0(int i) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            ArrayList arrayList = me6.f(i2).J;
+            if (i < arrayList.size()) {
+                return (le6) arrayList.get(i);
+            }
+            i -= arrayList.size();
+        }
+        return null;
+    }
+
+    @Override // nx0
+    public final boolean D() {
+        return false;
+    }
+
+    public final void F0() {
+        ry9 ry9Var = this.l1;
+        if (ry9Var.getChildCount() <= 0) {
+            int paddingTop = ry9Var.getPaddingTop();
+            this.p1 = paddingTop;
+            ry9Var.setTopGlowOffset(paddingTop);
+            this.b.invalidate();
+            return;
+        }
+        int i = 0;
+        View childAt = ry9Var.getChildAt(0);
+        v89 v89Var = (v89) ry9Var.H(childAt);
+        int top = childAt.getTop() - gl.M(8.0f);
+        if (top > 0 && v89Var != null && v89Var.b() == 0) {
+            i = top;
+        }
+        if (this.p1 != i) {
+            this.p1 = i;
+            ry9Var.setTopGlowOffset(i);
+            this.b.invalidate();
         }
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        icc iccVar = icc.a;
-        az2 az2Var = (az2) obj;
-        fy2 fy2Var = (fy2) obj2;
-        switch (b) {
+    @Override // ap7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ep7.G4) {
+            if (me6.g() == 0) {
+                dismiss();
+            } else {
+                this.m1.f();
+            }
         }
-        return ((pma) create(az2Var, fy2Var)).invokeSuspend(iccVar);
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = icc.a;
-        Object obj3 = bz2.a;
-        tma tmaVar = this.c;
-        fy2 fy2Var = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        w0f.b(obj);
-                        return obj2;
-                    }
-                    okb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                w0f.b(obj);
-                nz6 nz6Var = new nz6(tmaVar.e.getData(), new oma(tmaVar, null), (byte) 29);
-                h93 h93Var = new h93(tmaVar, (byte) 2);
-                this.b = true;
-                return nz6Var.j(h93Var, this) == obj3 ? obj3 : obj2;
-            default:
-                boolean z2 = this.b;
-                try {
-                    if (!z2) {
-                        w0f.b(obj);
-                        w83 w83Var = tmaVar.e;
-                        rma rmaVar = new rma(tmaVar, fy2Var, (byte) 0);
-                        this.b = true;
-                        if (w83Var.a(rmaVar, this) == obj3) {
-                            obj2 = obj3;
-                        }
-                    } else {
-                        if (!z2) {
-                            okb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        w0f.b(obj);
-                    }
-                    return obj2;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    hca hcaVar = tmaVar.h;
-                    if (hcaVar == null) {
-                        pt5.e("localSessionData");
-                        throw null;
-                    }
-                    tmaVar.d.getClass();
-                    tmaVar.h = hca.a(hcaVar, null, uub.a(), null, 5);
-                    return obj2;
-                }
+    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        super.dismiss();
+        ep7.e().n(this, ep7.G4);
+    }
+
+    @Override // nx0
+    public final void p0() {
+        try {
+            super.p0();
+            int v0 = pqb.v0(pqb.h5, this.J0);
+            Drawable drawable = this.n1;
+            if (drawable == null || v0 == this.s1) {
+                return;
+            }
+            this.s1 = v0;
+            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 }

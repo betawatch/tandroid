@@ -1,21 +1,27 @@
 // default package
 
-import java.util.HashMap;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ba4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ la4 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ba4 extends hv9 {
-    public final HashMap e = new HashMap();
-
-    @Override // hv9
-    public final ev9 h(Object obj) {
-        return (ev9) this.e.get(obj);
+    public /* synthetic */ ba4(la4 la4Var, byte b) {
+        this.a = b;
+        this.b = la4Var;
     }
 
-    @Override // hv9
-    public final Object i(Object obj) {
-        Object i = super.i(obj);
-        this.e.remove(obj);
-        return i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        la4 la4Var = this.b;
+        switch (b) {
+            case 0:
+                la4Var.t();
+                break;
+            default:
+                la4Var.requestLayout();
+                break;
+        }
     }
 }

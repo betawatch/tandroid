@@ -1,28 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class jme {
-    public static final Class a;
-    public static final boolean b;
-
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = ls3.d;
+        int i2 = ns3.a;
+        return j2;
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = ls3.d;
+        int i2 = ns3.a;
+        return j2;
+    }
+
+    public static final long c(int i, ps3 ps3Var) {
+        if (ps3Var.compareTo(ps3.d) > 0) {
+            return d(i, ps3Var);
+        }
+        return b(TimeUnit.NANOSECONDS.convert(i, ps3Var.a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, ps3 ps3Var) {
+        TimeUnit timeUnit = ps3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
+        }
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
     }
 }

@@ -1,39 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class si0 {
-    public static final byte[] e = new byte[1792];
-    public final CharSequence a;
-    public final int b;
-    public int c;
-    public char d;
+public final class si0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bj0 b;
 
-    static {
-        for (int i = 0; i < 1792; i++) {
-            e[i] = Character.getDirectionality(i);
-        }
+    public /* synthetic */ si0(bj0 bj0Var, byte b) {
+        this.a = b;
+        this.b = bj0Var;
     }
 
-    public si0(CharSequence charSequence) {
-        this.a = charSequence;
-        this.b = charSequence.length();
-    }
-
-    public final byte a() {
-        int i = this.c - 1;
-        CharSequence charSequence = this.a;
-        char charAt = charSequence.charAt(i);
-        this.d = charAt;
-        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
-        int i2 = this.c;
-        if (isLowSurrogate) {
-            int codePointBefore = Character.codePointBefore(charSequence, i2);
-            this.c -= Character.charCount(codePointBefore);
-            return Character.getDirectionality(codePointBefore);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bj0 bj0Var = this.b;
+        switch (b) {
+            case 0:
+                mj0 mj0Var = bj0Var.m0;
+                ovd ovdVar = mj0Var.c;
+                if (ovdVar == null) {
+                    ovdVar = new jj0();
+                    mj0Var.c = ovdVar;
+                }
+                ovdVar.b();
+                break;
+            default:
+                bj0Var.m0.u = false;
+                break;
         }
-        this.c = i2 - 1;
-        char c = this.d;
-        return c < 1792 ? e[c] : Character.getDirectionality(c);
     }
 }

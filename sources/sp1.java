@@ -1,64 +1,83 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ s67 h;
-    public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
-    public final /* synthetic */ TLRPC.Chat r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ s67 w;
+public final class sp1 implements c99 {
+    public final /* synthetic */ cv1 a;
 
-    public /* synthetic */ sp1(zv1 zv1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, s67 s67Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, s67 s67Var2, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = s67Var;
-        this.n = tL_messages_getDiscussionMessage;
-        this.r = chat;
-        this.s = i3;
-        this.w = s67Var2;
+    public sp1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zv1 zv1Var = this.b;
-                zv1Var.z6(new sp1(zv1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                break;
-            default:
-                zv1 zv1Var2 = this.b;
-                if (this.c == zv1Var2.dd) {
-                    zv1Var2.fd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject == null) {
-                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                            ye7.g5(nd6.M0(2131752387, null), zv1Var2);
-                            zv1Var2.gd = 0;
-                            zv1Var2.hd = false;
-                            zv1Var2.A0.j1();
-                            break;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // c99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(float f, float f2, int i, View view) {
+        boolean z;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        cv1 cv1Var = this.a;
+        rt1 rt1Var = cv1Var.v9;
+        if ((rt1Var == null || !rt1Var.z) && !cv1Var.A7()) {
+            z = ((e) cv1Var).inPreviewMode;
+            if (!z && !cv1Var.nb) {
+                cv1Var.R4 = true;
+                if (view instanceof fl1) {
+                    fl1 fl1Var = (fl1) view;
+                    y57 messageObject = fl1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && fl1Var.getMessageObject().D != 21 && !fl1Var.getMessageObject().W4() && fl1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) cv1Var).actionBar;
+                            if (!aVar.z() || (cv1Var.b8() && !z2)) {
+                                view2 = view;
+                                cv1Var.Ra(view2, f, f2, view2 instanceof ec2 ? !((ec2) view2).E2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = cv1Var.X5(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof ec2) {
+                                ec2 ec2Var = (ec2) view2;
+                                if (ec2Var.getMessageObject() != null && ec2Var.getMessageObject().D != 27) {
+                                    cv1Var.Ec(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
                         }
-                    } else {
-                        zv1Var2.kd = (TLRPC.messages_Messages) tLObject;
                     }
-                    zv1Var2.Qa(zv1Var2.jd, zv1Var2.kd, this.f, this.h, this.n, this.r, this.s, this.w);
-                    break;
                 }
-                break;
+                z2 = true;
+                aVar = ((e) cv1Var).actionBar;
+                if (aVar.z()) {
+                }
+                view2 = view;
+                cv1Var.Ra(view2, f, f2, view2 instanceof ec2 ? !((ec2) view2).E2(f) : false);
+                z3 = true;
+                if (view2 instanceof ec2) {
+                }
+                return z3;
+            }
         }
+        return false;
+    }
+
+    @Override // c99
+    public final void f() {
+    }
+
+    @Override // c99
+    public final void h(float f) {
     }
 }

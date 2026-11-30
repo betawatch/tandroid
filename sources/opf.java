@@ -1,108 +1,47 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
+import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Matcher;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class opf extends tb9 {
-    public final /* synthetic */ ms9 a;
+public final class opf extends c4 {
+    public static final Parcelable.Creator<opf> CREATOR = new jcd((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public opf(ms9 ms9Var, Looper looper) {
-        super(looper);
-        this.a = ms9Var;
-        Looper.getMainLooper();
+    public opf(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        ms9 ms9Var = this.a;
-        ms9Var.getClass();
-        if (message != null) {
-            Object obj = message.obj;
-            if (obj instanceof Intent) {
-                Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new cpd());
-                if (intent.hasExtra("google.messenger")) {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
-                    if (parcelableExtra instanceof ivd) {
-                        ms9Var.g = (ivd) parcelableExtra;
-                    }
-                    if (parcelableExtra instanceof Messenger) {
-                        ms9Var.f = (Messenger) parcelableExtra;
-                    }
-                }
-                Intent intent2 = (Intent) message.obj;
-                String action = intent2.getAction();
-                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
-                        return;
-                    }
-                    return;
-                }
-                String stringExtra = intent2.getStringExtra("registration_id");
-                if (stringExtra == null) {
-                    stringExtra = intent2.getStringExtra("unregistered");
-                }
-                if (stringExtra != null) {
-                    Matcher matcher = ms9.j.matcher(stringExtra);
-                    if (!matcher.matches()) {
-                        if (Log.isLoggable("Rpc", 3)) {
-                            Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
-                            return;
-                        }
-                        return;
-                    }
-                    String group = matcher.group(1);
-                    String group2 = matcher.group(2);
-                    if (group != null) {
-                        Bundle extras = intent2.getExtras();
-                        extras.putString("registration_id", group2);
-                        ms9Var.b(group, extras);
-                        return;
-                    }
-                    return;
-                }
-                String stringExtra2 = intent2.getStringExtra("error");
-                if (stringExtra2 == null) {
-                    Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
-                    return;
-                }
-                if (Log.isLoggable("Rpc", 3)) {
-                    Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
-                }
-                if (!stringExtra2.startsWith("|")) {
-                    poa poaVar = ms9Var.a;
-                    synchronized (poaVar) {
-                        for (int i = 0; i < poaVar.c; i++) {
-                            ms9Var.b((String) poaVar.f(i), intent2.getExtras());
-                        }
-                    }
-                    return;
-                }
-                String[] split = stringExtra2.split("\\|");
-                if (split.length <= 2 || !Objects.equals(split[1], "ID")) {
-                    Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
-                    return;
-                }
-                String str = split[2];
-                String str2 = split[3];
-                if (str2.startsWith(":")) {
-                    str2 = str2.substring(1);
-                }
-                ms9Var.b(str, intent2.putExtra("error", str2).getExtras());
-                return;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        Log.w("Rpc", "Dropping invalid message");
+        if (!(obj instanceof opf)) {
+            return false;
+        }
+        opf opfVar = (opf) obj;
+        return this.a == opfVar.a && this.b == opfVar.b && this.c == opfVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

@@ -1,21 +1,44 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class a33 extends j23 {
-    public a33(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
+public final /* synthetic */ class a33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e33 b;
+    public final /* synthetic */ JSONException c;
+
+    public /* synthetic */ a33(e33 e33Var, JSONException jSONException, byte b) {
+        this.a = b;
+        this.b = e33Var;
+        this.c = jSONException;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        JSONException jSONException = this.c;
+        e33 e33Var = this.b;
+        switch (b) {
+            case 0:
+                q23 q23Var = e33Var.f;
+                if (q23Var != null) {
+                    q23Var.B(new b23(new i1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            default:
+                q23 q23Var2 = e33Var.f;
+                if (q23Var2 == null) {
+                    us5.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                q23Var2.B((message == null || message.length() <= 0) ? new b23(new i1((byte) 4), "Unknown error") : new b23(new i1((byte) 4), message));
                 return;
-            } catch (Exception unused) {
-            }
         }
-        no5.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
     }
 }

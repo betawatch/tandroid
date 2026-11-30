@@ -1,124 +1,205 @@
 // default package
 
-import android.os.Handler;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.util.AttributeSet;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class oo implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class oo {
+    public Parcelable a;
+    public Object b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final Object f;
 
-    public /* synthetic */ oo(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ oo(TextView textView) {
+        this.a = null;
+        this.b = null;
+        this.c = false;
+        this.d = false;
+        this.f = textView;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        boolean z;
-        float f;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                po poVar = (po) ((p15) ((oz6) this.b).b).a;
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = poVar.b;
-                long uptimeMillis2 = SystemClock.uptimeMillis();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    qsa qsaVar = (qsa) arrayList.get(i);
-                    if (qsaVar != null) {
-                        poa poaVar = poVar.a;
-                        Long l = (Long) poaVar.get(qsaVar);
-                        if (l != null) {
-                            if (l.longValue() < uptimeMillis2) {
-                                poaVar.remove(qsaVar);
-                            }
-                        }
-                        long j2 = qsaVar.i;
-                        if (j2 == 0) {
-                            qsaVar.i = uptimeMillis;
-                            qsaVar.g(qsaVar.b);
-                        } else {
-                            long j3 = uptimeMillis - j2;
-                            qsaVar.i = uptimeMillis;
-                            float f2 = qsaVar.n;
-                            rsa rsaVar = qsaVar.m;
-                            if (f2 != Float.MAX_VALUE) {
-                                double d = rsaVar.i;
-                                z = true;
-                                long j4 = j3 / 2;
-                                s1 c = rsaVar.c(qsaVar.b, qsaVar.a, j4);
-                                rsa rsaVar2 = qsaVar.m;
-                                rsaVar2.i = qsaVar.n;
-                                qsaVar.n = Float.MAX_VALUE;
-                                s1 c2 = rsaVar2.c(c.a, c.b, j4);
-                                f = c2.a;
-                                qsaVar.b = f;
-                                qsaVar.a = c2.b;
-                            } else {
-                                z = true;
-                                s1 c3 = rsaVar.c(qsaVar.b, qsaVar.a, j3);
-                                f = c3.a;
-                                qsaVar.b = f;
-                                qsaVar.a = c3.b;
-                            }
-                            float max = Math.max(f, qsaVar.h);
-                            qsaVar.b = max;
-                            qsaVar.b = Math.min(max, qsaVar.g);
-                            float f3 = qsaVar.a;
-                            rsa rsaVar3 = qsaVar.m;
-                            if (Math.abs(f3) >= rsaVar3.e || Math.abs(r9 - ((float) rsaVar3.i)) >= rsaVar3.d) {
-                                z2 = false;
-                            } else {
-                                qsaVar.b = (float) qsaVar.m.i;
-                                qsaVar.a = 0.0f;
-                                z2 = z;
-                            }
-                            float min = Math.min(qsaVar.b, qsaVar.g);
-                            qsaVar.b = min;
-                            float max2 = Math.max(min, qsaVar.h);
-                            qsaVar.b = max2;
-                            qsaVar.g(max2);
-                            if (z2) {
-                                qsaVar.e(false);
-                            }
-                        }
-                    }
+    public final void a() {
+        CompoundButton compoundButton = (CompoundButton) this.f;
+        Drawable buttonDrawable = compoundButton.getButtonDrawable();
+        if (buttonDrawable != null) {
+            if (this.c || this.d) {
+                Drawable mutate = buttonDrawable.mutate();
+                if (this.c) {
+                    mutate.setTintList((ColorStateList) this.a);
                 }
-                if (poVar.e) {
-                    for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        if (arrayList.get(size) == null) {
-                            arrayList.remove(size);
-                        }
-                    }
-                    poVar.e = false;
+                if (this.d) {
+                    mutate.setTintMode((PorterDuff.Mode) this.b);
                 }
-                if (arrayList.size() > 0) {
-                    oz6 oz6Var = poVar.d;
-                    if (oz6Var == null) {
-                        oz6Var = new oz6(poVar.c);
-                        poVar.d = oz6Var;
-                    }
-                    ((Choreographer) oz6Var.c).postFrameCallback((oo) oz6Var.d);
-                    break;
+                if (mutate.isStateful()) {
+                    mutate.setState(compoundButton.getDrawableState());
                 }
-                break;
-            default:
-                gqb gqbVar = ((iqb) this.b).a;
-                if (gqbVar != null) {
-                    Handler handler = gqbVar.getHandler();
-                    if (handler != null && gqbVar.b.get()) {
-                        handler.sendMessage(handler.obtainMessage(0));
-                    }
-                    if (((iqb) this.b).a.T) {
-                        Choreographer.getInstance().postFrameCallback(this);
-                        break;
-                    }
-                }
-                break;
+                compoundButton.setButtonDrawable(mutate);
+            }
         }
+    }
+
+    public final void b() {
+        no noVar = (no) this.f;
+        Drawable checkMarkDrawable = noVar.getCheckMarkDrawable();
+        if (checkMarkDrawable != null) {
+            if (this.c || this.d) {
+                Drawable mutate = checkMarkDrawable.mutate();
+                if (this.c) {
+                    mutate.setTintList((ColorStateList) this.a);
+                }
+                if (this.d) {
+                    mutate.setTintMode((PorterDuff.Mode) this.b);
+                }
+                if (mutate.isStateful()) {
+                    mutate.setState(noVar.getDrawableState());
+                }
+                noVar.setCheckMarkDrawable(mutate);
+            }
+        }
+    }
+
+    public final Bundle c(String str) {
+        if (!this.d) {
+            wtb.i("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
+            return null;
+        }
+        Bundle bundle = (Bundle) this.a;
+        if (bundle == null) {
+            return null;
+        }
+        Bundle bundle2 = bundle.getBundle(str);
+        Bundle bundle3 = (Bundle) this.a;
+        if (bundle3 != null) {
+            bundle3.remove(str);
+        }
+        Bundle bundle4 = (Bundle) this.a;
+        if (bundle4 != null && !bundle4.isEmpty()) {
+            return bundle2;
+        }
+        this.a = null;
+        return bundle2;
+    }
+
+    public final dw9 d() {
+        String str;
+        dw9 dw9Var;
+        Iterator it = ((xu9) this.f).iterator();
+        do {
+            tu9 tu9Var = (tu9) it;
+            if (!tu9Var.hasNext()) {
+                return null;
+            }
+            Map.Entry entry = (Map.Entry) tu9Var.next();
+            entry.getClass();
+            str = (String) entry.getKey();
+            dw9Var = (dw9) entry.getValue();
+        } while (!us5.a(str, "androidx.lifecycle.internal.SavedStateHandlesProvider"));
+        return dw9Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x005a A[Catch: all -> 0x0079, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0068 A[Catch: all -> 0x0079, TRY_LEAVE, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void e(AttributeSet attributeSet, int i) {
+        int resourceId;
+        int resourceId2;
+        CompoundButton compoundButton = (CompoundButton) this.f;
+        Context context = compoundButton.getContext();
+        int[] iArr = e49.m;
+        uq9 v = uq9.v(context, attributeSet, iArr, i);
+        TypedArray typedArray = (TypedArray) v.c;
+        zjc.k(compoundButton, compoundButton.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        try {
+            if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
+                try {
+                    compoundButton.setButtonDrawable(vtd.a(compoundButton.getContext(), resourceId2));
+                } catch (Resources.NotFoundException unused) {
+                }
+                if (typedArray.hasValue(2)) {
+                    compoundButton.setButtonTintList(v.k(2));
+                }
+                if (typedArray.hasValue(3)) {
+                    compoundButton.setButtonTintMode(mr3.b(typedArray.getInt(3, -1), null));
+                }
+            }
+            if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
+                compoundButton.setButtonDrawable(vtd.a(compoundButton.getContext(), resourceId));
+            }
+            if (typedArray.hasValue(2)) {
+            }
+            if (typedArray.hasValue(3)) {
+            }
+        } finally {
+            v.y();
+        }
+    }
+
+    public final void f(String str, dw9 dw9Var) {
+        Object obj;
+        dw9Var.getClass();
+        xu9 xu9Var = (xu9) this.f;
+        uu9 h = xu9Var.h(str);
+        if (h != null) {
+            obj = h.b;
+        } else {
+            uu9 uu9Var = new uu9(str, dw9Var);
+            xu9Var.d++;
+            uu9 uu9Var2 = xu9Var.b;
+            if (uu9Var2 == null) {
+                xu9Var.a = uu9Var;
+                xu9Var.b = uu9Var;
+            } else {
+                uu9Var2.c = uu9Var;
+                uu9Var.d = uu9Var2;
+                xu9Var.b = uu9Var;
+            }
+            obj = null;
+        }
+        if (((dw9) obj) == null) {
+            return;
+        }
+        kr5.i("SavedStateProvider with the given key is already registered");
+    }
+
+    public final void g() {
+        if (!this.e) {
+            wtb.i("Can not perform this action after onSaveInstanceState");
+            return;
+        }
+        g89 g89Var = (g89) this.b;
+        if (g89Var == null) {
+            g89Var = new g89(this);
+        }
+        this.b = g89Var;
+        try {
+            q36.class.getDeclaredConstructor(null);
+            g89 g89Var2 = (g89) this.b;
+            if (g89Var2 != null) {
+                g89Var2.a.add(q36.class.getName());
+            }
+        } catch (NoSuchMethodException e) {
+            throw new IllegalArgumentException("Class " + q36.class.getSimpleName() + " must have default constructor in order to be automatically recreated", e);
+        }
+    }
+
+    public oo() {
+        this.f = new xu9();
+        this.e = true;
     }
 }

@@ -1,23 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.content.ContextWrapper;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class pvb extends cx9 implements Runnable {
-    public final long f;
+public abstract class pvb extends ContextWrapper {
+    public static final Object a = null;
 
-    public pvb(long j, fy2 fy2Var) {
-        super(fy2Var, fy2Var.getContext());
-        this.f = j;
-    }
-
-    @Override // c2, ox5
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        mle.b(this.d);
-        i(new ovb("Timed out waiting for " + this.f + " ms", this));
+    public static void a(Context context) {
+        if (context.getResources() instanceof qvb) {
+            return;
+        }
+        context.getResources();
+        int i = jgc.a;
     }
 }

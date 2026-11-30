@@ -1,177 +1,229 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gsb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ stb b;
+public final class gsb implements kqb {
+    public kqb a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final Paint c = new Paint(3);
+    public final Paint d = new Paint(3);
+    public final Paint e;
+    public final TextPaint f;
+    public final TextPaint g;
+    public final TextPaint h;
+    public Bitmap i;
+    public BitmapShader j;
+    public Matrix k;
+    public final /* synthetic */ ftb l;
+    public final /* synthetic */ ftb m;
 
-    public /* synthetic */ gsb(stb stbVar, byte b) {
-        this.a = b;
-        this.b = stbVar;
+    public gsb(ftb ftbVar) {
+        this.m = ftbVar;
+        this.l = ftbVar;
+        Paint paint = new Paint(3);
+        this.e = paint;
+        TextPaint textPaint = new TextPaint();
+        this.f = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.g = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.h = textPaint3;
+        textPaint.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
+        textPaint2.setTextSize(gl.M(Math.max(16, kha.S0) - 2));
+        textPaint3.setTextSize(gl.M(15.0f));
+        textPaint3.setTypeface(gl.o());
+        paint.setColor(352321536);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        stb stbVar = this.b;
-        switch (b) {
-            case 0:
-                stbVar.b0 = false;
-                int i = stbVar.Y;
-                int i2 = stbVar.Z;
-                zqb zqbVar = stbVar.w;
-                int i3 = stbVar.n;
-                if (i3 == 1) {
-                    if (i2 == 0) {
-                        zqbVar.c = i;
-                        brb.r1(false, false);
-                    } else if (i2 == 1) {
-                        zqbVar.d = i;
-                        brb.r1(true, true);
-                        stbVar.w0.j1();
-                        stbVar.X.setHasChanges(stbVar.V0(stbVar.n));
-                        stbVar.r1(true);
-                    }
-                } else if (i3 == 2) {
-                    if (i2 == 0) {
-                        zqbVar.j = i;
-                    } else if (i2 == 1) {
-                        int C0 = brb.C0(brb.Fe);
-                        if (i != 0 || C0 == 0) {
-                            zqbVar.k = i;
-                        } else {
-                            zqbVar.k = 4294967296L;
-                        }
-                    } else if (i2 == 2) {
-                        int C02 = brb.C0(brb.Ge);
-                        if (i != 0 || C02 == 0) {
-                            zqbVar.l = i;
-                        } else {
-                            zqbVar.l = 4294967296L;
-                        }
-                    } else if (i2 == 3) {
-                        int C03 = brb.C0(brb.He);
-                        if (i != 0 || C03 == 0) {
-                            zqbVar.m = i;
-                        } else {
-                            zqbVar.m = 4294967296L;
-                        }
-                    }
-                    brb.r1(true, false);
-                    stbVar.X.setHasChanges(stbVar.V0(stbVar.n));
-                    stbVar.r1(true);
-                } else if (i3 == 3) {
-                    if (i2 == 0) {
-                        zqbVar.e = i;
-                    } else if (i2 == 1) {
-                        zqbVar.f = i;
-                    } else if (i2 == 2) {
-                        int i4 = zqbVar.g;
-                        zqbVar.g = i;
-                        if (i4 != 0) {
-                            if (i == 0) {
-                                stbVar.x0.s(0);
-                            }
-                        } else if (i != 0) {
-                            stbVar.x0.i(0);
-                            stbVar.j1();
-                        }
-                    } else {
-                        zqbVar.h = i;
-                    }
-                    int i5 = stbVar.Z;
-                    if (i5 >= 0) {
-                        stbVar.M0[1].b(i5, i);
-                    }
-                    brb.r1(true, true);
-                    stbVar.w0.j1();
-                    stbVar.X.setHasChanges(stbVar.V0(stbVar.n));
-                    stbVar.r1(true);
-                }
-                int size = stbVar.k0.size();
-                for (int i6 = 0; i6 < size; i6++) {
-                    csb csbVar = (csb) stbVar.k0.get(i6);
-                    csbVar.e(stbVar.getThemedColor(csbVar.e), false, false);
-                }
-                stbVar.p0.j1();
-                stbVar.w0.j1();
-                b91 b91Var = stbVar.c0;
-                if (b91Var != null) {
-                    b91Var.invalidate();
-                }
-                stbVar.Z = -1;
-                break;
-            case 1:
-                stbVar.presentFragment(q4b.e0(stbVar.getMessagesController().N0(Long.valueOf(-stbVar.L1)), true));
-                break;
-            case 2:
-                stbVar.r1.w(false);
-                boolean a = stbVar.a.a();
-                q49 q49Var = stbVar.P1;
-                q49Var.K(a ? q49Var.e[0] : 0);
-                q49 q49Var2 = stbVar.P1;
-                if (q49Var2 != null) {
-                    q49Var2.start();
-                }
-                stbVar.g1(false);
-                stbVar.X0();
-                stbVar.n1();
-                if (stbVar.k0 != null) {
-                    for (int i7 = 0; i7 < stbVar.k0.size(); i7++) {
-                        ((csb) stbVar.k0.get(i7)).e(stbVar.getThemedColor(((csb) stbVar.k0.get(i7)).e), false, false);
-                    }
-                }
-                if (stbVar.O1) {
-                    ktb ktbVar = stbVar.r1;
-                    if (ktbVar == null || !ktbVar.a()) {
-                        stbVar.T1.a(0.0f);
-                    } else {
-                        stbVar.T1.setVisibility(0);
-                        stbVar.T1.a(stbVar.p1);
-                    }
-                    ValueAnimator valueAnimator = stbVar.R1;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        stbVar.R1.cancel();
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(stbVar.q1, stbVar.r1.a() ? 1.0f : 0.0f);
-                    stbVar.R1 = ofFloat;
-                    ofFloat.addUpdateListener(new pia(stbVar, (byte) 24));
-                    stbVar.R1.addListener(new xsb(stbVar, (byte) 5));
-                    stbVar.R1.setDuration(250L);
-                    stbVar.R1.setInterpolator(r53.f);
-                    stbVar.R1.start();
-                    break;
-                }
-                break;
-            default:
-                if (stbVar.getParentActivity() != null && stbVar.getParentActivity() != null) {
-                    boolean z = rha.a;
-                    SharedPreferences.Editor edit = ye7.f1().edit();
-                    int i8 = rha.R + 1;
-                    rha.R = i8;
-                    edit.putInt("dayNightWallpaperSwitchHint", i8);
-                    edit.apply();
-                    fi5 fi5Var = new fi5(7, null, stbVar.getParentActivity(), true);
-                    fi5Var.setAlpha(0.0f);
-                    fi5Var.setVisibility(4);
-                    fi5Var.setShowingDuration(4000L);
-                    stbVar.m0.addView(fi5Var, dve.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
-                    if (stbVar.r1.a()) {
-                        fi5Var.setText(nd6.M0(2131746575, null));
-                    } else {
-                        fi5Var.setText(nd6.M0(2131746574, null));
-                    }
-                    fi5Var.b();
-                    fi5Var.c(stbVar.Q1);
-                    fi5Var.setExtraTranslationY(-hm.L(14.0f));
-                    break;
-                }
-                break;
+    @Override // kqb
+    public final boolean a() {
+        xsb xsbVar = this.m.r1;
+        if (xsbVar != null) {
+            return xsbVar.a();
         }
+        xsb xsbVar2 = this.l.r1;
+        if (xsbVar2 != null) {
+            return xsbVar2.a();
+        }
+        kqb kqbVar = this.a;
+        return kqbVar != null ? kqbVar.a() : pqb.I.o();
+    }
+
+    @Override // kqb
+    public final void b(float f, float f2, int i, int i2) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.i;
+        if (bitmap == null || (bitmapShader = this.j) == null) {
+            pqb.q(f, f2, i, i2);
+        } else {
+            pqb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
+        }
+    }
+
+    @Override // kqb
+    public final ColorFilter c() {
+        return pqb.v3;
+    }
+
+    @Override // kqb
+    public final Paint d(String str) {
+        str.getClass();
+        switch (str) {
+            case "paintChatActionText2":
+                return this.g;
+            case "paintChatActionBackground":
+                return this.c;
+            case "paintChatBotButton":
+                return this.h;
+            case "paintChatActionBackgroundDarken":
+                return this.e;
+            case "paintChatActionBackgroundSelected":
+                return this.d;
+            case "paintChatActionText":
+                return this.f;
+            default:
+                kqb kqbVar = this.a;
+                return kqbVar != null ? kqbVar.d(str) : pqb.T0(str);
+        }
+    }
+
+    @Override // kqb
+    public final boolean e() {
+        return kha.D0;
+    }
+
+    @Override // kqb
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // kqb
+    public final boolean g() {
+        kqb kqbVar = this.a;
+        return kqbVar != null ? kqbVar.g() : pqb.b1();
+    }
+
+    @Override // kqb
+    public final Drawable getDrawable(String str) {
+        kqb kqbVar = this.a;
+        return kqbVar != null ? kqbVar.getDrawable(str) : pqb.P0(str);
+    }
+
+    @Override // kqb
+    public final int h(int i) {
+        kqb kqbVar = this.a;
+        return kqbVar != null ? kqbVar.h(i) : pqb.w0(null, i, false);
+    }
+
+    @Override // kqb
+    public final int j(int i) {
+        kqb kqbVar = this.a;
+        return kqbVar != null ? kqbVar.j(i) : h(i);
+    }
+
+    public final void k(Drawable drawable, Drawable drawable2, Float f) {
+        int i = pqb.cd;
+        int h = h(i);
+        int h2 = h(pqb.dd);
+        if (drawable == null) {
+            drawable = drawable2;
+        }
+        boolean z = drawable instanceof pi7;
+        TextPaint textPaint = this.g;
+        TextPaint textPaint2 = this.f;
+        if ((z || (drawable instanceof BitmapDrawable)) && kha.o() != 0 && l96.e(32)) {
+            Bitmap bitmap = z ? ((pi7) drawable).k : drawable instanceof BitmapDrawable ? ((BitmapDrawable) drawable).getBitmap() : null;
+            if (this.i != bitmap) {
+                this.i = bitmap;
+                Bitmap bitmap2 = this.i;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
+                if (this.k == null) {
+                    this.k = new Matrix();
+                }
+            }
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.h.setColor(-1);
+        } else {
+            this.i = null;
+            this.j = null;
+            int i2 = pqb.Zc;
+            textPaint2.setColor(h(i2));
+            textPaint.setColor(h(i2));
+            textPaint2.linkColor = h(pqb.ad);
+        }
+        Paint paint = this.c;
+        paint.setColor(h);
+        Paint paint2 = this.d;
+        paint2.setColor(h2);
+        if (this.j == null || !(this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            paint.setColorFilter(null);
+            paint.setShader(null);
+            paint2.setColorFilter(null);
+            paint2.setShader(null);
+            return;
+        }
+        ColorMatrix colorMatrix = new ColorMatrix();
+        if (z) {
+            if (((pi7) drawable).q >= 0.0f) {
+                colorMatrix.setSaturation(1.6f);
+                gl.m2(colorMatrix, a() ? 0.97f : 0.92f);
+                gl.h(colorMatrix, a() ? 0.12f : -0.06f);
+            } else {
+                colorMatrix.setSaturation(1.1f);
+                gl.m2(colorMatrix, a() ? 0.4f : 0.8f);
+                gl.h(colorMatrix, a() ? 0.08f : -0.06f);
+            }
+        } else {
+            colorMatrix.setSaturation(1.6f);
+            gl.m2(colorMatrix, a() ? 0.9f : 0.84f);
+            gl.h(colorMatrix, a() ? -0.04f : 0.06f);
+        }
+        if (z) {
+            float f2 = ((pi7) drawable).q;
+            if (f != null) {
+                f2 = f.floatValue();
+            }
+            if (f2 >= 0.0f) {
+                colorMatrix.setSaturation(1.8f);
+                gl.m2(colorMatrix, 0.97f);
+                gl.h(colorMatrix, 0.03f);
+            } else {
+                colorMatrix.setSaturation(0.5f);
+                gl.m2(colorMatrix, 0.35f);
+                gl.h(colorMatrix, 0.03f);
+            }
+        } else {
+            colorMatrix.setSaturation(1.6f);
+            gl.m2(colorMatrix, 0.97f);
+            gl.h(colorMatrix, 0.06f);
+        }
+        paint.setShader(this.j);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        paint.setAlpha(ep7.d4);
+        paint2.setShader(this.j);
+        ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+        gl.m2(colorMatrix2, 0.85f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
+        paint2.setAlpha(ep7.d4);
+    }
+
+    @Override // kqb
+    public final void i(int i, int i2) {
     }
 }

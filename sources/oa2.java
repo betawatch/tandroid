@@ -1,71 +1,14 @@
 // default package
 
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oa2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ya2 b;
-
-    public /* synthetic */ oa2(ya2 ya2Var, byte b) {
-        this.a = b;
-        this.b = ya2Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ya2 ya2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((kb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ya2Var.getParentActivity());
-                String M0 = nd6.M0(R.string.AppName, null);
-                ie ieVar = alertDialog$Builder.a;
-                ieVar.S = M0;
-                byte b2 = 2;
-                if (ya2Var.b0) {
-                    ieVar.U = hm.S2(nd6.a0("RevokeLinkAlertChannel", null, 2131745716, ya2Var.getMessagesController().N2 + "/" + de2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    ieVar.U = hm.S2(nd6.a0("RevokeLinkAlert", null, 2131745717, ya2Var.getMessagesController().N2 + "/" + de2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                alertDialog$Builder.j(nd6.M0(2131745719, null), new t82(ya2Var, currentChannel, b2));
-                ya2Var.showDialog(ieVar);
-                break;
-            case 1:
-                if (!ya2Var.W) {
-                    ya2Var.W = true;
-                    ya2Var.h0();
-                    break;
-                }
-                break;
-            case 2:
-                if (ya2Var.W) {
-                    if (!ya2Var.d0) {
-                        ya2Var.f0();
-                        break;
-                    } else {
-                        ya2Var.W = false;
-                        ya2Var.h0();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                cm6 cm6Var = new cm6(ya2Var.a0, 0, 0L);
-                cm6Var.m0(ya2Var.Z, ya2Var.m0);
-                ya2Var.presentFragment(cm6Var);
-                break;
-            default:
-                boolean z = !ya2Var.c0;
-                ya2Var.c0 = z;
-                ((xnb) view).setChecked(z);
-                break;
-        }
+public final class oa2 extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

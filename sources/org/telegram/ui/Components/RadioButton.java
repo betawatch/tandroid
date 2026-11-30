@@ -12,7 +12,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public class RadioButton extends View {
     public static Paint s;
@@ -30,11 +30,11 @@ public class RadioButton extends View {
 
     public RadioButton(Context context) {
         super(context);
-        this.h = hm.L(16.0f);
+        this.h = gl.M(16.0f);
         if (s == null) {
             Paint paint = new Paint(1);
             s = paint;
-            paint.setStrokeWidth(hm.L(2.0f));
+            paint.setStrokeWidth(gl.M(2.0f));
             s.setStyle(Paint.Style.STROKE);
             x = new Paint(1);
             Paint paint2 = new Paint(1);
@@ -108,20 +108,20 @@ public class RadioButton extends View {
             s.setColor(rgb);
             x.setColor(rgb);
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
-        float f4 = (this.h / 2) - ((f + 1.0f) * hm.p);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
+        float f4 = (this.h / 2) - ((f + 1.0f) * gl.p);
         canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, f4, s);
         if (this.r == null) {
             if (this.c <= 0.5f) {
-                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, f4 - hm.L(1.0f), x);
-                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, (1.0f - f) * (f4 - hm.L(1.0f)), w);
+                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, f4 - gl.M(1.0f), x);
+                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, (1.0f - f) * (f4 - gl.M(1.0f)), w);
             } else {
-                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, te4.A(f4 - hm.L(1.0f), this.h / 4, f, this.h / 4), x);
+                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, me4.A(f4 - gl.M(1.0f), this.h / 4, f, this.h / 4), x);
             }
         }
         canvas.restore();
         if (this.r != null) {
-            int f5 = co2.f(Utilities.i(this.c, 1.0f, 0.0f), this.b, this.a);
+            int f5 = en2.f(Utilities.i(this.c, 1.0f, 0.0f), this.b, this.a);
             if (this.n != f5) {
                 Drawable drawable = this.r;
                 this.n = f5;

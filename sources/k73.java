@@ -1,28 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class k73 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final np4 i;
+import org.telegram.ui.DataSettingsActivity;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public k73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, np4 np4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = np4Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k73 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
+
+    public /* synthetic */ k73(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
+    }
+
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                break;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.q0(r9 == true ? 1 : 0);
+                    break;
+                }
+                break;
+            default:
+                a71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                k73 k73Var = new k73(dataSettingsActivity2, b2);
+                gl.e3(k73Var, 100L);
+                a71.b0(new g7c((Object) dataSettingsActivity2, (Object) k73Var, System.currentTimeMillis(), (byte) 1));
+                break;
+        }
     }
 }

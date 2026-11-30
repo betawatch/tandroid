@@ -1,72 +1,79 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class d3a extends i3a {
-    public final /* synthetic */ int n3;
-    public final /* synthetic */ g4a o3;
+public final class d3a extends FrameLayout {
+    public final TextView a;
+    public final m49 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final /* synthetic */ y3a f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d3a(g4a g4aVar, Context context, int i) {
-        super(g4aVar, context);
-        this.o3 = g4aVar;
-        this.n3 = i;
+    public d3a(y3a y3aVar, Context context, boolean z) {
+        super(context);
+        this.f = y3aVar;
+        LinearLayout j = ck9.j(context, 0);
+        addView(j, que.e(-2, -2, z ? 3 : 17));
+        m49 m49Var = new m49(context);
+        this.b = m49Var;
+        m49Var.f(R.raw.unlock_icon, 20, 20, null);
+        int i = pqb.Lf;
+        kqb kqbVar = y3aVar.a1;
+        nrb.s(m49Var, i, kqbVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView(m49Var, que.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nrb.X(textView, i, kqbVar);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, que.r(-2, -2, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(R.drawable.msg_close);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        nrb.s(imageView, pqb.Nf, kqbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, que.e(24, 24, 21));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void m0(int i) {
-        g4a g4aVar = this.o3;
-        x2a x2aVar = g4aVar.g0;
-        if (i == 0) {
-            g4aVar.y1 = false;
-            if (g4aVar.a == -1 || x2aVar.getVisibility() != 0 || x2aVar.getTranslationY() <= (-hm.L(51.0f))) {
-                return;
-            }
-            g4aVar.u(x2aVar.getTranslationY() > ((float) (-hm.L(16.0f))) ? 0 : 1, 0);
-        }
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        int i2;
-        g4a g4aVar = this.o3;
-        g4aVar.f();
-        if (!g4aVar.y1) {
-            int H0 = g4aVar.s0.H0();
-            ArrayList arrayList = g4aVar.E0;
-            SparseIntArray sparseIntArray = g4aVar.x0;
-            if (H0 != -1) {
-                if (H0 > ((arrayList.size() <= 40 || g4aVar.D0) ? arrayList.size() + (g4aVar.O0 ? 1 : 0) : 40) && H0 > g4aVar.J0.size()) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i3);
-                        int valueAt = sparseIntArray.valueAt(i3);
-                        h24 h24Var = valueAt >= 0 ? (h24) g4aVar.N0.get(valueAt) : null;
-                        if (h24Var != null) {
-                            boolean z = h24Var.h;
-                            ArrayList arrayList2 = h24Var.c;
-                            int size = z ? arrayList2.size() : Math.min(24, arrayList2.size());
-                            if (H0 > keyAt && H0 <= keyAt + 1 + size) {
-                                c04 c04Var = g4aVar.e0;
-                                c04Var.j(((c04Var.E == null || !c04Var.b0) ? 0 : 1) + (c04Var.y != null ? 1 : 0) + valueAt, true);
-                            }
-                        }
-                        i3++;
-                    }
-                } else {
-                    g4aVar.e0.j(0, true);
-                }
-            }
+    public final void b(boolean z) {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
         }
-        g4aVar.C();
-        hm.T3(g4aVar.f0, g4aVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.n3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6, 1.0f, true, true);
-        g4aVar.l();
+        this.d = z ? 1.0f : 0.0f;
+        float M = (1.0f - this.d) * gl.M(-8.0f);
+        m49 m49Var = this.b;
+        m49Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * gl.M(-8.0f));
+        m49Var.setAlpha(this.d);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), TLObject.FLAG_30));
     }
 }

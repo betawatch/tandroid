@@ -1,23 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ls1 implements Runnable {
-    public final /* synthetic */ zv1 a;
+public final /* synthetic */ class ls1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms1 b;
 
-    public ls1(zv1 zv1Var) {
-        this.a = zv1Var;
+    public /* synthetic */ ls1(ms1 ms1Var, byte b) {
+        this.a = b;
+        this.b = ms1Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        zv1 zv1Var = this.a;
-        s67 s67Var = zv1Var.v5;
-        if (s67Var == null || zv1Var.m9 == null) {
-            return;
+        byte b = this.a;
+        ms1 ms1Var = this.b;
+        switch (b) {
+            case 0:
+                pr1 pr1Var = ms1Var.I.a0;
+                if (pr1Var != null) {
+                    pr1Var.o1();
+                    break;
+                }
+                break;
+            default:
+                pr1 pr1Var2 = ms1Var.I.a0;
+                if (pr1Var2 != null) {
+                    pr1Var2.U0 = false;
+                    py1 py1Var = pr1Var2.V0;
+                    if (py1Var != null) {
+                        py1Var.s(false);
+                        break;
+                    }
+                }
+                break;
         }
-        int max = Math.max(0, s67Var.k.ttl_period - (zv1Var.getConnectionsManager().getCurrentTime() - zv1Var.v5.k.date));
-        zv1Var.m9.setSubtext(nd6.a0(null, null, 2131753814, max < 86400 ? hm.g0(max, false, true) : nd6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
-        hm.d3(zv1Var.n9, 1000L);
     }
 }

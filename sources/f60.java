@@ -1,45 +1,26 @@
 // default package
 
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f60 extends AbstractAccountAuthenticator {
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+public final class f60 implements us7 {
+    public static final f60 a = new f60();
+    public static final ob4 b = ob4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final ob4 c = ob4.c("reason");
+    public static final ob4 d = ob4.c("frames");
+    public static final ob4 e = ob4.c("causedBy");
+    public static final ob4 f = ob4.c("overflowCount");
 
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override // android.accounts.AbstractAccountAuthenticator
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        vz2 vz2Var = (vz2) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((y80) vz2Var).a);
+        y80 y80Var = (y80) vz2Var;
+        vs7Var.a(c, y80Var.b);
+        vs7Var.a(d, y80Var.c);
+        vs7Var.a(e, y80Var.d);
+        vs7Var.e(f, y80Var.e);
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class u5 extends r6 {
     public final /* synthetic */ a h;
@@ -35,18 +35,18 @@ public final class u5 extends r6 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        rpa rpaVar = this.h.L0;
-        if (rpaVar != null) {
-            rpaVar.P.add(this);
+        jpa jpaVar = this.h.L0;
+        if (jpaVar != null) {
+            jpaVar.P.add(this);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        rpa rpaVar = this.h.L0;
-        if (rpaVar != null) {
-            rpaVar.P.remove(this);
+        jpa jpaVar = this.h.L0;
+        if (jpaVar != null) {
+            jpaVar.P.remove(this);
         }
     }
 

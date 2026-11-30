@@ -1,193 +1,245 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class l72 implements u24 {
-    public final /* synthetic */ d82 a;
+public final class l72 extends k12 implements hqb, ap7, b94 {
+    public final j72 E;
+    public final k34 F;
+    public final o12 G;
+    public final fm0 n;
+    public final FrameLayout r;
+    public final fu s;
+    public final v22 w;
+    public final HashSet x;
+    public final i72 y;
 
-    public l72(d82 d82Var) {
-        this.a = d82Var;
+    public l72(s12 s12Var, kqb kqbVar, Context context) {
+        super(s12Var, kqbVar, context);
+        this.n = new fm0(0, this, t43.h, 380L, false);
+        this.x = new HashSet();
+        this.E = new j72(this, context);
+        r12 r12Var = new r12(pqb.d6, kqbVar, context);
+        r12Var.setVisibility(4);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.r = frameLayout;
+        o12 o12Var = new o12(this.b, kqbVar, context);
+        this.G = o12Var;
+        o12Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        byte b = 9;
+        b7 b7Var = new b7(this, b);
+        l7 l7Var = o12Var.r;
+        l7Var.addTextChangedListener(b7Var);
+        l7Var.setHint(sc6.M0(2131752629, null));
+        frameLayout.addView(r12Var, que.g());
+        FrameLayout.LayoutParams d = que.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        ((ViewGroup.MarginLayoutParams) d).topMargin += gl.m;
+        frameLayout.addView(o12Var, d);
+        k34 k34Var = new k34(context, kqbVar);
+        this.F = k34Var;
+        k34Var.c();
+        addView(k34Var, que.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        fu fuVar = new fu(this, context, kqbVar, (byte) 11);
+        this.s = fuVar;
+        fuVar.u1();
+        setBlur3Capture(fuVar);
+        this.d = fuVar;
+        this.h = true;
+        this.f = true;
+        ep7.e().h(fuVar, ep7.l4, new cf2(this, (byte) 19));
+        fuVar.setClipToPadding(false);
+        getContext();
+        v22 v22Var = new v22(this, gl.M(9.0f), fuVar, (byte) 4);
+        this.w = v22Var;
+        fuVar.setLayoutManager(v22Var);
+        v22Var.P = false;
+        fuVar.setHorizontalScrollBarEnabled(false);
+        fuVar.setVerticalScrollBarEnabled(false);
+        fuVar.setClipToPadding(false);
+        addView(fuVar, que.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        i72 i72Var = new i72(this, context);
+        this.y = i72Var;
+        fuVar.setAdapter(i72Var);
+        nrb.l(fuVar, 21, pqb.A5, kqbVar);
+        fuVar.setOnItemClickListener(new u(this, b));
+        fuVar.setOnScrollListener(new y(this, (byte) 22));
+        FrameLayout.LayoutParams e = que.e(-1, 60, 51);
+        ((ViewGroup.MarginLayoutParams) e).height += gl.m;
+        addView(frameLayout, e);
+        P();
     }
 
-    @Override // u24
-    public final boolean A() {
-        return false;
+    /* JADX INFO: Access modifiers changed from: private */
+    public int getCurrentTop() {
+        fu fuVar = this.s;
+        if (fuVar.getChildCount() == 0) {
+            return -1000;
+        }
+        int i = 0;
+        View childAt = fuVar.getChildAt(0);
+        v89 v89Var = (v89) fuVar.H(childAt);
+        if (v89Var == null) {
+            return -1000;
+        }
+        int paddingTop = fuVar.getPaddingTop();
+        if (v89Var.b() == 0 && childAt.getTop() >= 0) {
+            i = childAt.getTop();
+        }
+        return paddingTop - i;
     }
 
-    @Override // u24
-    public final long a() {
-        return 0L;
+    @Override // k12
+    public final void C(int i, int i2) {
+        int i3;
+        s12 s12Var = this.b;
+        if (s12Var.o3.Q() > gl.M(20.0f)) {
+            i3 = gl.M(8.0f);
+            s12Var.r0 = false;
+        } else {
+            if (!gl.P1()) {
+                Point point = gl.q;
+                if (point.x > point.y) {
+                    i3 = (int) (i2 / 3.5f);
+                    s12Var.r0 = true;
+                }
+            }
+            i3 = (i2 / 5) << 1;
+            s12Var.r0 = true;
+        }
+        this.s.t1(0, i3 + gl.m, 0, this.e);
     }
 
-    @Override // u24
-    public final boolean b() {
-        return false;
+    @Override // k12
+    public final void H(k12 k12Var) {
+        this.w.g1(0, 0);
     }
 
-    @Override // u24
-    public final boolean c() {
-        return false;
+    @Override // k12
+    public final void J() {
+        this.s.B0(0);
     }
 
-    @Override // u24
-    public final int f() {
+    public final void P() {
+        this.F.setVisibility(this.s.getAdapter().b() == 2 ? 0 : 8);
+        Q();
+    }
+
+    public final void Q() {
+        View childAt;
+        k34 k34Var = this.F;
+        if (k34Var.getVisibility() != 0 || (childAt = this.s.getChildAt(0)) == null) {
+            return;
+        }
+        k34Var.setTranslationY((childAt.getTop() + (k34Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.U7));
+        hashSet.add(Integer.valueOf(pqb.T7));
+        hashSet.add(Integer.valueOf(pqb.S7));
+        hashSet.add(Integer.valueOf(pqb.R7));
+        hashSet.add(Integer.valueOf(pqb.Q7));
+        hashSet.add(Integer.valueOf(pqb.P7));
+        hashSet.add(Integer.valueOf(pqb.O7));
+        hashSet.add(Integer.valueOf(pqb.J7));
+        hashSet.add(Integer.valueOf(pqb.q5));
+        hashSet.add(Integer.valueOf(pqb.d7));
+        hashSet.add(Integer.valueOf(pqb.i6));
+    }
+
+    @Override // k12
+    public int getCurrentItemTop() {
+        fu fuVar = this.s;
+        if (fuVar.getChildCount() <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        View childAt = fuVar.getChildAt(0);
+        v89 v89Var = (v89) fuVar.H(childAt);
+        int top = (childAt.getTop() - gl.m) - gl.M(8.0f);
+        int i = (top <= 0 || v89Var == null || v89Var.b() != 0) ? 0 : top;
+        fm0 fm0Var = this.n;
+        if (top < 0 || v89Var == null || v89Var.b() != 0) {
+            fm0Var.a(true, true);
+            top = i;
+        } else {
+            fm0Var.a(false, true);
+        }
+        this.r.setTranslationY(top);
+        return gl.M(12.0f) + top;
+    }
+
+    @Override // k12
+    public int getFirstOffset() {
+        return gl.M(4.0f) + getListTopPadding();
+    }
+
+    @Override // k12
+    public int getListTopPadding() {
+        return this.s.getPaddingTop();
+    }
+
+    @Override // k12
+    public int getSelectedItemsCount() {
         return 0;
     }
 
-    @Override // u24
-    public final boolean h() {
-        return false;
+    @Override // k12
+    public ArrayList<prb> getThemeDescriptions() {
+        ArrayList<prb> arrayList = new ArrayList<>();
+        arrayList.add(new prb(this.F, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.c7));
+        arrayList.add(new prb(this.F, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.h6));
+        int i = pqb.q5;
+        arrayList.add(new prb(this.s, 0, new Class[]{k72.class}, new String[]{"nameTextView"}, (Drawable[]) null, (orb) null, i));
+        return arrayList;
     }
 
-    @Override // u24
-    public final void j(int i) {
-        boolean z = i != 0;
-        d82 d82Var = this.a;
-        d82Var.i1 = z;
-        d82Var.b.o3.requestLayout();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Q();
     }
 
-    @Override // u24
-    public final boolean k() {
-        return false;
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.b.b.invalidate();
     }
 
-    @Override // u24
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        lk8 lk8Var = this.a.h1;
-        if (lk8Var == null || (editField = lk8Var.getEditField()) == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // u24
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        lk8 lk8Var = this.a.h1;
-        if (lk8Var == null || (editField = lk8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = uw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            fd4.g(e, true);
+    public void setupBlurredSearchField(ll0 ll0Var) {
+        o12 o12Var = this.G;
+        if (o12Var != null) {
+            o12Var.setupBlurredBackground(ll0Var.c(o12Var, awd.a(this.a), false));
         }
     }
 
-    @Override // u24
-    public final void n() {
-        d82 d82Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, d82Var.a, d82Var.getContext());
-        String M0 = nd6.M0(2131752001, null);
-        ie ieVar = alertDialog$Builder.a;
-        ieVar.S = M0;
-        ieVar.U = nd6.M0(2131752002, null);
-        alertDialog$Builder.j(nd6.M0(2131752032, null), new yc1(this, (byte) 22));
-        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // u24
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // u24
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        lk8 lk8Var = this.a.h1;
-        if (lk8Var == null || (editField = lk8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            hn hnVar = document != null ? new hn(document, editField.getPaint().getFontMetricsInt()) : new hn(j, editField.getPaint().getFontMetricsInt());
-            hnVar.cacheType = 3;
-            spannableString.setSpan(hnVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    @Override // u24
-    public final boolean z() {
-        return this.a.i1;
-    }
-
-    @Override // u24
+    @Override // k12
     public final void p() {
     }
 
-    @Override // u24
-    public final void t() {
+    @Override // hqb
+    public final void updateColors() {
     }
 
-    @Override // u24
-    public final void v() {
+    @Override // b94
+    public final void v0(float f, int i) {
     }
 
-    @Override // u24
-    public final void g(e9c e9cVar) {
+    @Override // ap7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 
-    @Override // u24
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // u24
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // u24
-    public final void r(int i) {
-    }
-
-    @Override // u24
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // u24
-    public final void y(long j) {
-    }
-
-    @Override // u24
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // u24
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // u24
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // u24
-    public final void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i) {
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
     }
 }

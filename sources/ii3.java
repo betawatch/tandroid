@@ -1,43 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ii3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bl3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+public final class ii3 extends FragmentContextView {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ dk3 Y0;
 
-    public /* synthetic */ ii3(bl3 bl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = bl3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ii3(dk3 dk3Var, Context context, dk3 dk3Var2, byte b) {
+        super(context, dk3Var2, true);
+        this.X0 = b;
+        switch (b) {
+            case 1:
+                this.Y0 = dk3Var;
+                super(context, dk3Var2, false);
                 break;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                this.Y0 = dk3Var;
                 break;
         }
     }
 
-    public /* synthetic */ ii3(bl3 bl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = bl3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        dk3 dk3Var = this.Y0;
+        switch (b) {
+            case 0:
+                dk3Var.L1.j(dk3Var.I1, i == 0, true);
+                break;
+            default:
+                dk3Var.L1.j(dk3Var.K1, i == 0, true);
+                break;
+        }
     }
 }

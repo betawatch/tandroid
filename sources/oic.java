@@ -1,41 +1,27 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oic implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerHolderBase b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class oic extends in2 {
+    public final /* synthetic */ pic E;
 
-    public /* synthetic */ oic(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oic(pic picVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = picVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$new$13();
-                break;
-            case 1:
-                videoPlayerHolderBase.lambda$start$1();
-                break;
-            case 2:
-                videoPlayerHolderBase.lambda$new$14();
-                break;
-            case 3:
-                videoPlayerHolderBase.lambda$play$6();
-                break;
-            case 4:
-                videoPlayerHolderBase.lambda$pause$4();
-                break;
-            default:
-                videoPlayerHolderBase.lambda$loopBack$9();
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        pic picVar = this.E;
+        boolean z = picVar.d;
+        float f = picVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

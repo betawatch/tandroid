@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class ioe {
-    public static jb4 a(long j, int i, long j2, float f, float f2, float f3, float f4, ib4 ib4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
+    public static ch7 a(lb3 lb3Var, boolean z, boolean z2) {
+        ch7 c0 = new jj3((byte) 12).c0(lb3Var, !z ? um5.b : z2 ? um5.c : null, 0);
+        if (c0 == null || c0.a.length == 0) {
             return null;
         }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new jb4(j, i, j2, max - f, min - f, f6, f5, ib4Var);
-        }
-        return null;
+        return c0;
     }
 
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
+    public static th2 b(b08 b08Var) {
+        b08Var.O(1);
+        int D = b08Var.D();
+        long j = b08Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
+            }
+            long u = b08Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = b08Var.u();
+            b08Var.O(2);
+            i2++;
         }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
-        }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
+        b08Var.O((int) (j - b08Var.b));
+        return new th2(jArr, jArr2, (byte) 29);
     }
 }

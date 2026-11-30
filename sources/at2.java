@@ -1,63 +1,67 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class at2 extends et2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class at2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cz6 b;
+    public final /* synthetic */ by6 c;
 
-    public at2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
+    public /* synthetic */ at2(cz6 cz6Var, by6 by6Var, byte b) {
+        this.a = b;
+        this.b = cz6Var;
+        this.c = by6Var;
     }
 
-    @Override // et2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 27;
+        by6 by6Var = this.c;
+        cz6 cz6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!cz6Var.i()) {
+                    if (cz6Var.x) {
+                        if (!cz6.j(by6Var)) {
+                            if (cz6Var.h(by6Var)) {
+                                cz6Var.x = false;
+                            }
+                        }
+                    }
+                    cz6Var.e.getClass();
+                    break;
+                }
+                break;
+            case 1:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 1, w07.X(new wr6(b2)));
+                break;
+            case 2:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 9, w07.X(new l07((byte) 2)));
+                break;
+            case 3:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 7, w07.X(new wr6((byte) 29)));
+                break;
+            case 4:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 12, w07.X(new l07((byte) 1)));
+                break;
+            case 5:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 11, w07.X(new wr6((byte) 28)));
+                break;
+            case 6:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 3, w07.X(new l07((byte) 3)));
+                break;
+            case 7:
+                cz6Var.g.S(by6Var, TLObject.FLAG_31, 1, w07.X(new wr6(b2)));
+                break;
+            case 8:
+                cz6Var.g.Q(by6Var, TLObject.FLAG_31);
+                break;
+            default:
+                cz6Var.g.Q(by6Var, TLObject.FLAG_31);
+                break;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
-    }
-
-    @Override // et2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        boolean z = this.f;
-        boolean z2 = this.d;
-        if (z == z2) {
-            return false;
-        }
-        this.f = z2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // et2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            fd4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final boolean f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

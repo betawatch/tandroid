@@ -1,48 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class bwa extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sxa b;
+public final class bwa {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final hwa g;
+    public final i59 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bwa(sxa sxaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = sxaVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        sxa sxaVar = this.b;
-        switch (b) {
-            case 0:
-                if (sxaVar.W2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (sxaVar.W2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (sxaVar.W2.c(2)) {
-                    break;
-                }
-                break;
-            default:
-                if (sxaVar.W2.c(3)) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    /* JADX WARN: Multi-variable type inference failed */
+    public bwa(int i, float f, float f2, int i2, int i3, float f3, hwa hwaVar, i59 i59Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = hwaVar;
+        this.h = i59Var;
     }
 }

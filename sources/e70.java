@@ -1,26 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class e70 implements et7 {
+public final class e70 implements us7 {
     public static final e70 a = new e70();
-    public static final vb4 b = vb4.c("threads");
-    public static final vb4 c = vb4.c("exception");
-    public static final vb4 d = vb4.c("appExitInfo");
-    public static final vb4 e = vb4.c("profilingManagerInfo");
-    public static final vb4 f = vb4.c("signal");
-    public static final vb4 g = vb4.c("binaries");
+    public static final ob4 b = new ob4("storageMetrics", b00.n(b00.m(ty8.class, new vx(1))));
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        v03 v03Var = (v03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((w90) v03Var).a);
-        w90 w90Var = (w90) v03Var;
-        ft7Var.a(c, w90Var.b);
-        ft7Var.a(d, w90Var.c);
-        ft7Var.a(e, w90Var.d);
-        ft7Var.a(f, w90Var.e);
-        ft7Var.a(g, w90Var.f);
+        ((vs7) obj2).a(b, ((y05) obj).a);
     }
 }

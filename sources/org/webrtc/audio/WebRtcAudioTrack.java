@@ -12,7 +12,7 @@ import org.webrtc.Logging;
 import org.webrtc.ThreadUtils;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
 class WebRtcAudioTrack {
     private static final int AUDIO_TRACK_START = 0;
@@ -39,7 +39,7 @@ class WebRtcAudioTrack {
     private boolean useLowLatency;
     private final VolumeLogger volumeLogger;
 
-    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
     private class AudioTrackThread extends Thread {
         private final LowLatencyAudioBufferManager bufferManager;
         private volatile boolean keepAlive;
@@ -70,7 +70,7 @@ class WebRtcAudioTrack {
                     Logging.e(WebRtcAudioTrack.TAG, "AudioTrack.write played invalid number of bytes: " + write);
                     if (write < 0) {
                         this.keepAlive = false;
-                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(mk9.k(write, "AudioTrack.write failed: "));
+                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(ck9.k(write, "AudioTrack.write failed: "));
                     }
                 }
                 if (WebRtcAudioTrack.this.useLowLatency) {
@@ -86,7 +86,7 @@ class WebRtcAudioTrack {
         }
     }
 
-    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
     interface Natives {
         void cacheDirectBufferAddress(long j, ByteBuffer byteBuffer);
 
@@ -127,7 +127,7 @@ class WebRtcAudioTrack {
         if (z) {
             return;
         }
-        c17.c("Expected condition to be true");
+        l07.e("Expected condition to be true");
     }
 
     private int channelCountToConfiguration(int i) {
@@ -202,7 +202,7 @@ class WebRtcAudioTrack {
         AudioTrack createAudioTrackBeforeOreo;
         try {
             this.threadChecker.checkIsOnValidThread();
-            StringBuilder p = ht2.p("initPlayout(sampleRate=", i, ", channels=", i2, ", bufferSizeFactor=");
+            StringBuilder p = ks2.p("initPlayout(sampleRate=", i, ", channels=", i2, ", bufferSizeFactor=");
             p.append(d);
             p.append(")");
             Logging.d(TAG, p.toString());

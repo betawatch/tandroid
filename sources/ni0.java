@@ -1,27 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ni0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pi0 b;
+public final class ni0 {
+    public static final ni0 d = new ni0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-    public /* synthetic */ ni0(pi0 pi0Var, byte b) {
-        this.a = b;
-        this.b = pi0Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pi0 pi0Var = this.b;
-        switch (b) {
-            case 0:
-                pi0Var.a(null, false);
-                break;
-            default:
-                pi0Var.b(true);
-                break;
-        }
+    public ni0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

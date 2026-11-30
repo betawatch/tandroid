@@ -1,39 +1,60 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class if4 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class if4 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ LongSparseIntArray b;
 
-    public /* synthetic */ if4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ if4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = longSparseIntArray;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                hm.c3(new l(editTextBoldCursor, (byte) 1));
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i <= i2) {
+                    if (i < i2) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
             case 1:
-                editTextBoldCursor.requestFocus();
-                hm.E3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                break;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                hm.E3(editTextBoldCursor);
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 <= i4) {
+                    if (i3 < i4) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
             default:
-                hm.c3(new l(editTextBoldCursor, (byte) 7));
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 >= i6) {
+                    if (i5 > i6) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
         }
+        return -1;
     }
 }

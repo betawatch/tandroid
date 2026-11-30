@@ -1,17 +1,55 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class e9f {
-    public static int a(mqd mqdVar) {
-        Iterator it = mqdVar.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    public static String a(skd skdVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(skdVar.size());
+        for (int i = 0; i < skdVar.size(); i++) {
+            int j = skdVar.j(i);
+            if (j == 34) {
+                str = "\\\"";
+            } else if (j == 39) {
+                str = "\\'";
+            } else if (j != 92) {
+                switch (j) {
+                    case 7:
+                        str = "\\a";
+                        break;
+                    case 8:
+                        str = "\\b";
+                        break;
+                    case 9:
+                        str = "\\t";
+                        break;
+                    case 10:
+                        str = "\\n";
+                        break;
+                    case 11:
+                        str = "\\v";
+                        break;
+                    case 12:
+                        str = "\\f";
+                        break;
+                    case 13:
+                        str = "\\r";
+                        break;
+                    default:
+                        if (j < 32 || j > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((j >>> 6) & 3) + 48));
+                            sb.append((char) (((j >>> 3) & 7) + 48));
+                            j = (j & 7) + 48;
+                        }
+                        sb.append((char) j);
+                        continue;
+                }
+            } else {
+                str = "\\\\";
+            }
+            sb.append(str);
         }
-        return i;
+        return sb.toString();
     }
 }

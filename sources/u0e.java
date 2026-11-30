@@ -1,31 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class u0e extends c4 {
-    public static final Parcelable.Creator<u0e> CREATOR = new rxd((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class u0e {
+    public static final u0e b;
+    public static final u0e c;
+    public final CancellationException a;
 
-    public u0e(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        if (mcf.d) {
+            c = null;
+            b = null;
+        } else {
+            c = new u0e(null);
+            b = new u0e(null);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m1f.s(parcel, r);
+    public u0e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

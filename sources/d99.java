@@ -1,44 +1,55 @@
 // default package
 
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class d99 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public final class d99 implements Runnable {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ e99 e;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
+    public d99(e99 e99Var, View view, int i, float f, float f2) {
+        this.e = e99Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        hv5 hv5Var = this.e.b;
+        l99 l99Var = (l99) hv5Var.b;
+        if (this == l99Var.R1) {
+            l99Var.R1 = null;
+        }
+        View view = this.a;
+        if (view != null) {
+            l99Var.n1(view, 0.0f, 0.0f, false);
+            if (((l99) hv5Var.b).Q1) {
+                return;
             }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
+            try {
+                view.playSoundEffect(0);
+            } catch (Exception unused) {
+            }
+            view.sendAccessibilityEvent(1);
+            int i = this.b;
+            if (i != -1) {
+                l99 l99Var2 = (l99) hv5Var.b;
+                z89 z89Var = l99Var2.U0;
+                if (z89Var != null) {
+                    z89Var.e(i, view);
+                    return;
                 }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
+                a99 a99Var = l99Var2.V0;
+                if (a99Var != null) {
+                    a99Var.d(this.c - view.getX(), this.d - view.getY(), i, view);
+                }
             }
         }
-        return false;
     }
 }

@@ -1,43 +1,21 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d1b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w1b b;
+public final class d1b implements ap7 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ nx0[] b;
 
-    public /* synthetic */ d1b(w1b w1bVar, byte b) {
-        this.a = b;
-        this.b = w1bVar;
+    public d1b(boolean[] zArr, nx0[] nx0VarArr) {
+        this.a = zArr;
+        this.b = nx0VarArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        w1b w1bVar = this.b;
-        switch (b) {
-            case 0:
-                if (w1bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    ch0 ch0Var = new ch0();
-                    ch0Var.a = true;
-                    Q.showAsSheet(new h2b(), ch0Var);
-                    break;
-                }
-                break;
-            default:
-                if (w1bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    ch0 ch0Var2 = new ch0();
-                    ch0Var2.a = true;
-                    Q2.showAsSheet(new h2b(), ch0Var2);
-                    break;
-                }
-                break;
+    @Override // ap7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        nx0 nx0Var;
+        if (i == ep7.C3 && this.a[0] && (nx0Var = this.b[0]) != null) {
+            nx0Var.dismiss();
         }
     }
 }

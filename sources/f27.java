@@ -1,158 +1,101 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class f27 {
-    public final ti8 a;
-    public final tb3 b;
-    public final f84 f;
-    public final mb3 i;
-    public final xjb j;
-    public boolean l;
-    public kna k = new kna();
-    public final IdentityHashMap d = new IdentityHashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList c = new ArrayList();
-    public final HashMap g = new HashMap();
-    public final HashSet h = new HashSet();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class f27 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public f27(f84 f84Var, mb3 mb3Var, xjb xjbVar, ti8 ti8Var, tb3 tb3Var) {
-        this.a = ti8Var;
-        this.b = tb3Var;
-        this.f = f84Var;
-        this.i = mb3Var;
-        this.j = xjbVar;
+    public /* synthetic */ f27(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
-    public final cvb a(int i, ArrayList arrayList, kna knaVar) {
-        if (!arrayList.isEmpty()) {
-            this.k = knaVar;
-            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
-                e27 e27Var = (e27) arrayList.get(i2 - i);
-                ArrayList arrayList2 = this.c;
-                if (i2 > 0) {
-                    e27 e27Var2 = (e27) arrayList2.get(i2 - 1);
-                    e27Var.d = e27Var2.a.o.e.o() + e27Var2.d;
-                    e27Var.e = false;
-                    e27Var.c.clear();
-                } else {
-                    e27Var.d = 0;
-                    e27Var.e = false;
-                    e27Var.c.clear();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    break;
                 }
-                int o = e27Var.a.o.e.o();
-                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
-                    ((e27) arrayList2.get(i3)).d += o;
+                break;
+            default:
+                hx9 hx9Var = (hx9) callback;
+                drb drbVar = hx9Var.e;
+                hx9Var.i0 = null;
+                hx9Var.j0 = z ? 1.0f : 0.0f;
+                for (int i = 0; i < drbVar.getChildCount(); i++) {
+                    drbVar.getChildAt(i).invalidate();
                 }
-                arrayList2.add(i2, e27Var);
-                this.e.put(e27Var.b, e27Var);
-                if (this.l) {
-                    e(e27Var);
-                    if (this.d.isEmpty()) {
-                        this.h.add(e27Var);
-                    } else {
-                        d27 d27Var = (d27) this.g.get(e27Var);
-                        if (d27Var != null) {
-                            d27Var.a.d(d27Var.b);
-                        }
+                drbVar.invalidate();
+                hx9Var.p();
+                if (!z) {
+                    float childCount = hx9Var.l0 * drbVar.getChildCount();
+                    float scrollX = hx9Var.getScrollX();
+                    float f = this.c;
+                    float childCount2 = (scrollX + f) / (hx9Var.k0 * drbVar.getChildCount());
+                    float measuredWidth = (childCount - hx9Var.getMeasuredWidth()) / childCount;
+                    if (childCount2 > measuredWidth) {
+                        f = 0.0f;
+                        childCount2 = measuredWidth;
                     }
+                    float f2 = childCount * childCount2;
+                    if (f2 - f < 0.0f) {
+                        f2 = f;
+                    }
+                    hx9Var.m0 = (hx9Var.getScrollX() + f) - f2;
+                    int i2 = (int) (f2 - f);
+                    hx9Var.n0 = i2;
+                    if (i2 < 0) {
+                        hx9Var.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < drbVar.getChildCount(); i3++) {
+                        View childAt = drbVar.getChildAt(i3);
+                        if (childAt instanceof k6b) {
+                            ((k6b) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = gl.M(33.0f);
+                    }
+                    hx9Var.h0 = false;
+                    hx9Var.getLayoutParams().height = gl.M(36.0f);
+                    drbVar.requestLayout();
+                    break;
                 }
-            }
+                break;
         }
-        return b();
     }
 
-    public final cvb b() {
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty()) {
-            return cvb.a;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            e27 e27Var = (e27) arrayList.get(i2);
-            e27Var.d = i;
-            i += e27Var.a.o.e.o();
-        }
-        return new dj8(arrayList, this.k);
-    }
-
-    public final void c() {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            e27 e27Var = (e27) it.next();
-            if (e27Var.c.isEmpty()) {
-                d27 d27Var = (d27) this.g.get(e27Var);
-                if (d27Var != null) {
-                    d27Var.a.d(d27Var.b);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                g27 g27Var = ((h27) this.d).E;
+                g27Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    g27Var.setScaleX(f);
+                    g27Var.setScaleY(f);
+                    break;
                 }
-                it.remove();
-            }
-        }
-    }
-
-    public final void d(e27 e27Var) {
-        if (e27Var.e && e27Var.c.isEmpty()) {
-            d27 d27Var = (d27) this.g.remove(e27Var);
-            d27Var.getClass();
-            c27 c27Var = d27Var.c;
-            sh0 sh0Var = d27Var.a;
-            sh0Var.p(d27Var.b);
-            sh0Var.s(c27Var);
-            sh0Var.r(c27Var);
-            this.h.remove(e27Var);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v0, types: [t17, y17] */
-    public final void e(e27 e27Var) {
-        ln6 ln6Var = e27Var.a;
-        ?? r1 = new t17() { // from class: y17
-            @Override // t17
-            public final void a(sh0 sh0Var, cvb cvbVar) {
-                xjb xjbVar = f27.this.f.h;
-                xjbVar.g(2);
-                xjbVar.h(22);
-            }
-        };
-        c27 c27Var = new c27(this, e27Var);
-        this.g.put(e27Var, new d27(ln6Var, r1, c27Var));
-        Handler handler = new Handler(ifc.z(), null);
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ln6Var.c.d;
-        v17 v17Var = new v17();
-        v17Var.a = handler;
-        v17Var.b = c27Var;
-        copyOnWriteArrayList.add(v17Var);
-        Handler handler2 = new Handler(ifc.z(), null);
-        CopyOnWriteArrayList copyOnWriteArrayList2 = ln6Var.d.c;
-        ts3 ts3Var = new ts3();
-        ts3Var.a = handler2;
-        ts3Var.b = c27Var;
-        copyOnWriteArrayList2.add(ts3Var);
-        ln6Var.l(r1, this.a, this.b);
-    }
-
-    public final void f(int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            ArrayList arrayList = this.c;
-            e27 e27Var = (e27) arrayList.remove(i3);
-            this.e.remove(e27Var.b);
-            int i4 = -e27Var.a.o.e.o();
-            for (int i5 = i3; i5 < arrayList.size(); i5++) {
-                ((e27) arrayList.get(i5)).d += i4;
-            }
-            e27Var.e = true;
-            if (this.l) {
-                d(e27Var);
-            }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

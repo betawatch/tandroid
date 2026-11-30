@@ -1,105 +1,148 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b28 implements View.OnClickListener {
+public final class b28 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j38 b;
+    public final Object b;
+    public String c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ b28(j38 j38Var, byte b) {
-        this.a = b;
-        this.b = j38Var;
+    public b28(an2 an2Var) {
+        this.a = (byte) 3;
+        this.d = an2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00b7  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
         byte b = this.a;
-        j38 j38Var = this.b;
+        boolean z = true;
+        Object obj = this.b;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                j38Var.T0 = (byte) 2;
-                j38Var.G1();
+                ((z28) obj2).O0((EditTextBoldCursor) obj, this.c, editable, false);
                 break;
             case 1:
-                j38Var.W0();
-                break;
-            case 2:
-                j38Var.T0 = (byte) 3;
-                j38Var.G1();
-                break;
-            case 3:
-                j38Var.T0 = (byte) 1;
-                j38Var.G1();
-                break;
-            case 4:
-                j38Var.T0 = (byte) 4;
-                j38Var.G1();
-                break;
-            case 5:
-                if (j38Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                    nb1 nb1Var = new nb1(0);
-                    nb1Var.O = new dj4(j38Var, (byte) 23);
-                    j38Var.presentFragment(nb1Var);
+                z28 z28Var = (z28) obj2;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < editable.length()) {
+                        char charAt = editable.charAt(i2);
+                        if ((charAt >= '0' && charAt <= '9') || ((charAt >= 'a' && charAt <= 'z') || ((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
+                            i2++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !z28Var.v0) {
+                    editTextBoldCursor.setErrorText(sc6.M0(2131747168, null));
                     break;
                 } else {
-                    j38Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
-                    break;
-                }
-            case 6:
-                j38Var.f = true;
-                j38Var.M.callOnClick();
-                j38Var.f = false;
-                break;
-            case 7:
-                j38Var.T0 = (byte) 0;
-                j38Var.G1();
-                break;
-            case 8:
-                j38Var.T0 = (byte) 4;
-                j38Var.G1();
-                break;
-            case 9:
-                j38Var.W0();
-                break;
-            case 10:
-                j38Var.t1();
-                break;
-            case 11:
-                j38Var.s1();
-                break;
-            case 12:
-                j38Var.F1();
-                break;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(j38Var.getParentActivity());
-                String M0 = nd6.M0(2131743853, null);
-                ie ieVar = alertDialog$Builder.a;
-                ieVar.S = M0;
-                ieVar.U = nd6.M0(2131743854, null);
-                alertDialog$Builder.j(nd6.M0(2131751531, null), new d28(j38Var, (byte) 5));
-                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                j38Var.showDialog(ieVar);
-                TextView textView = (TextView) ieVar.c(-1);
-                if (textView != null) {
-                    asb.X(textView, brb.q7, null);
+                    z28Var.u0[intValue] = z;
+                    z28Var.O0(editTextBoldCursor, this.c, editable, false);
                     break;
                 }
                 break;
-            case 14:
-                j38Var.F1();
-                break;
-            case 15:
-                j38Var.v1();
+            case 2:
+                ((z28) obj2).O0((EditTextBoldCursor) obj, this.c, editable, false);
                 break;
             default:
-                j38Var.f = true;
-                j38Var.M.callOnClick();
-                j38Var.f = false;
+                an2 an2Var = (an2) obj2;
+                bn2 bn2Var = an2Var.f;
+                EditTextBoldCursor editTextBoldCursor2 = an2Var.d;
+                if (!an2Var.e && this.c != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(this.c.toString(), editable.toString())) {
+                    String obj3 = editable.toString();
+                    if (obj3.length() > 8) {
+                        editTextBoldCursor2.setText(obj3.substring(2, 8).toUpperCase());
+                        editTextBoldCursor2.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj3.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj3, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = bn2Var.p1;
+                            } else {
+                                parseLong = Long.parseLong(obj3, 16);
+                            }
+                            if (i == bn2Var.p1) {
+                                bn2Var.F0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj3.charAt(0) + obj3.charAt(0) + obj3.charAt(1) + obj3.charAt(1) + obj3.charAt(2) + obj3.charAt(2), 16);
+                        }
+                        i = (int) parseLong;
+                        if (i == bn2Var.p1) {
+                        }
+                    }
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            default:
+                this.c = charSequence.toString();
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public /* synthetic */ b28(z28 z28Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+        this.a = b;
+        this.d = z28Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,275 +1,241 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.Build;
-import android.view.View;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class sqa {
-    public final e5c a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public int g;
-    public final boolean h;
-    public final short i;
-    public Bitmap j;
-    public long k;
+    public final int a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final qqa i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
     public int n;
-    public final Paint e = new Paint();
-    public final int f = brb.A8;
-    public final ArrayList l = new ArrayList();
-    public final ArrayList m = new ArrayList();
+    public int o;
+    public int p;
+    public double q;
+
+    public sqa(int i, int i2, float f, float f2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+        this.d = f2;
+        this.e = i / i3;
+        this.f = i / 400;
+        int i4 = i / 65;
+        this.g = i4;
+        this.h = i4 << 1;
+        this.i = z ? new pqa(this) : new rqa(this);
+    }
+
+    public final void a(int i, int i2) {
+        qqa qqaVar = this.i;
+        qqaVar.i(i2);
+        Object g = qqaVar.g();
+        int i3 = this.b;
+        System.arraycopy(g, i * i3, qqaVar.h(), this.k * i3, i3 * i2);
+        this.k += i2;
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public sqa(int i) {
-        this.h = i;
-        short s = i == 0 ? (short) 100 : (short) 300;
-        this.i = s;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStrokeWidth(hm.L(1.5f));
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setStrokeWidth(hm.L(0.5f));
-        paint2.setStrokeCap(cap);
-        paint2.setStyle(style);
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a = new e5c(s);
-            this.b = t4.a(a(true));
-        } else {
-            this.a = null;
-            this.b = null;
-        }
-        c();
-        for (int i2 = 0; i2 < 20; i2++) {
-            this.m.add(new rqa(this));
-        }
-    }
-
-    public static Bitmap a(boolean z) {
-        Paint paint = new Paint(1);
-        paint.setStrokeWidth(hm.L(0.5f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
-        Bitmap createBitmap = Bitmap.createBitmap(z ? hm.L(20.0f) : hm.L(10.0f), hm.L(10.0f), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        float N = hm.N(2.0f) * 2.0f;
-        float f = (-hm.N(0.57f)) * 2.0f;
-        float N2 = hm.N(1.55f) * 2.0f;
-        float f2 = 5.0f;
-        float L = hm.L(5.0f);
-        float L2 = hm.L(5.0f);
-        float f3 = -1.5707964f;
-        int i = 0;
-        while (i < 6) {
-            double d = f3;
-            float f4 = f2;
-            float f5 = f3;
-            float cos = ((float) Math.cos(d)) * N;
-            Bitmap bitmap = createBitmap;
-            float sin = ((float) Math.sin(d)) * N;
-            float f6 = cos * 0.66f;
-            float f7 = 0.66f * sin;
-            canvas.drawLine(L, L2, cos + L, sin + L2, paint);
-            float f8 = L;
-            float f9 = L2;
-            double d2 = (float) (d - 1.5707963267948966d);
-            double d3 = f;
-            double d4 = N2;
-            float f10 = f8 + f6;
-            float f11 = f9 + f7;
-            canvas.drawLine(f10, f11, f8 + ((float) ((Math.cos(d2) * d3) - (Math.sin(d2) * d4))), ((float) um8.d(d2, d4, Math.sin(d2) * d3)) + f9, paint);
-            canvas.drawLine(f10, f11, f8 + ((float) (((-Math.cos(d2)) * d3) - (Math.sin(d2) * d4))), ((float) um8.d(d2, d4, (-Math.sin(d2)) * d3)) + f9, paint);
-            f3 = f5 + 1.0471976f;
-            i++;
-            L2 = f9;
-            f2 = f4;
-            createBitmap = bitmap;
-            L = f8;
-        }
-        Bitmap bitmap2 = createBitmap;
-        float f12 = f2;
-        if (z) {
-            Paint paint2 = new Paint(1);
-            paint2.setStrokeWidth(hm.L(1.5f));
-            paint2.setStrokeCap(Paint.Cap.ROUND);
-            paint2.setStyle(Paint.Style.STROKE);
-            paint2.setColor(-1);
-            canvas.drawPoint(hm.L(15.0f), hm.L(f12), paint2);
-        }
-        return bitmap2;
-    }
-
-    public final void b(Canvas canvas, View view) {
-        short s;
-        rqa rqaVar;
+    public final void b() {
         float f;
-        float f2;
-        if (view == null || canvas == null || !ga6.e(32)) {
-            return;
-        }
-        c();
-        short s2 = this.i;
-        e5c e5cVar = this.a;
-        int i = 0;
-        ArrayList arrayList = this.l;
-        if (e5cVar != null) {
-            int min = Math.min((int) s2, arrayList.size());
-            int L = hm.L(10.0f);
-            for (int i2 = 0; i2 < min; i2++) {
-                rqa rqaVar2 = (rqa) arrayList.get(i2);
-                float f3 = rqaVar2.a;
-                float f4 = rqaVar2.b;
-                if (rqaVar2.j == 0) {
-                    f = L / 2.0f;
-                    f2 = L;
-                } else {
-                    f = (L / 2.0f) * rqaVar2.i;
-                    f2 = 0.0f;
-                }
-                e5cVar.s(i2, co2.p(this.n, (int) (rqaVar2.f * 255.0f)));
-                e5c.d((float[]) e5cVar.c, i2, f3 - f, f4 - f, f3 + f, f4 + f);
-                float f5 = L;
-                e5c.d((float[]) e5cVar.d, i2, f2, 0.0f, f2 + f5, f5);
-            }
-            t4.b(canvas, e5cVar, min, this.b);
-        } else {
-            int size = arrayList.size();
-            for (int i3 = 0; i3 < size; i3++) {
-                rqa rqaVar3 = (rqa) arrayList.get(i3);
-                int i4 = rqaVar3.j;
-                sqa sqaVar = rqaVar3.k;
-                if (i4 != 0) {
-                    Bitmap bitmap = sqaVar.j;
-                    Paint paint = sqaVar.e;
-                    if (bitmap == null) {
-                        sqaVar.j = a(false);
-                    }
-                    paint.setAlpha((int) (rqaVar3.f * 255.0f));
-                    canvas.save();
-                    float f6 = rqaVar3.i;
-                    canvas.scale(f6, f6, rqaVar3.a, rqaVar3.b);
-                    canvas.drawBitmap(sqaVar.j, rqaVar3.a, rqaVar3.b, paint);
-                    canvas.restore();
-                } else {
-                    sqaVar.c.setAlpha((int) (rqaVar3.f * 255.0f));
-                    canvas.drawPoint(rqaVar3.a, rqaVar3.b, sqaVar.c);
-                }
-            }
-        }
-        boolean z = this.h;
-        int i5 = !z ? 1 : 10;
-        int size2 = arrayList.size();
-        int i6 = 40;
-        ArrayList arrayList2 = this.m;
-        if (size2 < s2) {
-            int i7 = 0;
-            while (i7 < i5) {
-                if (arrayList.size() < s2) {
-                    SecureRandom secureRandom = Utilities.b;
-                    if (secureRandom.nextFloat() > 0.7f) {
-                        int i8 = hm.m;
-                        float nextFloat = secureRandom.nextFloat() * view.getMeasuredWidth();
-                        float nextFloat2 = !z ? (secureRandom.nextFloat() * ow6.x(20.0f, view.getMeasuredHeight(), i8)) + i8 : secureRandom.nextFloat() * view.getMeasuredHeight();
-                        double nextInt = (secureRandom.nextInt(40) + 70) * 0.017453292519943295d;
-                        s = s2;
-                        float cos = (float) Math.cos(nextInt);
-                        float sin = (float) Math.sin(nextInt);
-                        if (arrayList2.isEmpty()) {
-                            rqaVar = new rqa(this);
-                        } else {
-                            rqaVar = (rqa) arrayList2.get(0);
-                            arrayList2.remove(0);
-                        }
-                        rqaVar.a = nextFloat;
-                        rqaVar.b = nextFloat2;
-                        rqaVar.c = cos;
-                        rqaVar.d = sin;
-                        rqaVar.f = 0.0f;
-                        rqaVar.h = 0.0f;
-                        rqaVar.i = secureRandom.nextFloat() * 1.2f;
-                        rqaVar.j = secureRandom.nextInt(2);
-                        if (z) {
-                            rqaVar.g = secureRandom.nextInt(2000) + 3000;
-                        } else {
-                            rqaVar.g = secureRandom.nextInt(100) + 2000;
-                        }
-                        rqaVar.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-                        arrayList.add(rqaVar);
-                        i7++;
-                        s2 = s;
-                    }
-                }
-                s = s2;
-                i7++;
-                s2 = s;
-            }
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long min2 = Math.min(17L, currentTimeMillis - this.k);
-        int size3 = arrayList.size();
-        while (i < size3) {
-            rqa rqaVar4 = (rqa) arrayList.get(i);
-            float f7 = rqaVar4.h;
-            float f8 = rqaVar4.g;
-            if (f7 >= f8) {
-                if (arrayList2.size() < i6) {
-                    arrayList2.add(rqaVar4);
-                }
-                arrayList.remove(i);
-                i--;
-                size3--;
-            } else {
-                if (z) {
-                    if (f7 < 200.0f) {
-                        rqaVar4.f = hm.G.getInterpolation(f7 / 200.0f);
+        int i;
+        double d;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        long j;
+        long j2;
+        int i9;
+        int i10 = this.k;
+        float f2 = this.c;
+        float f3 = this.d;
+        double d2 = f2 / f3;
+        float f4 = this.e * f3;
+        int i11 = this.a;
+        int i12 = 1;
+        qqa qqaVar = this.i;
+        int i13 = this.b;
+        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
+            int i14 = this.j;
+            int i15 = this.h;
+            if (i14 >= i15) {
+                int i16 = 0;
+                while (true) {
+                    int i17 = this.o;
+                    if (i17 > 0) {
+                        int min = Math.min(i15, i17);
+                        a(i16, min);
+                        this.o -= min;
+                        i16 += min;
+                        f = f4;
+                        d = d2;
+                        i4 = i12;
+                        i2 = i15;
                     } else {
-                        float f9 = f8 - f7;
-                        if (f9 < 2000.0f) {
-                            rqaVar4.f = hm.F.getInterpolation(f9 / 2000.0f);
+                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
+                        int i19 = this.g;
+                        int i20 = this.f;
+                        if (i13 == i12 && i18 == i12) {
+                            i = qqaVar.e(i16, i20, i19);
+                            f = f4;
+                        } else {
+                            qqaVar.d(i16, i18);
+                            f = f4;
+                            int q = qqaVar.q(i20 / i18, i19 / i18);
+                            if (i18 != i12) {
+                                int i21 = q * i18;
+                                int i22 = i18 << 2;
+                                int i23 = i21 - i22;
+                                int i24 = i21 + i22;
+                                if (i23 >= i20) {
+                                    i20 = i23;
+                                }
+                                if (i24 <= i19) {
+                                    i19 = i24;
+                                }
+                                if (i13 == i12) {
+                                    i = qqaVar.e(i16, i20, i19);
+                                } else {
+                                    qqaVar.d(i16, i12);
+                                    i = qqaVar.q(i20, i19);
+                                }
+                            } else {
+                                i = q;
+                            }
+                        }
+                        int i25 = qqaVar.j() ? this.p : i;
+                        qqaVar.f();
+                        this.p = i;
+                        double d3 = this.q;
+                        if (d2 > 1.0d) {
+                            if (d2 >= 2.0d) {
+                                i5 = i12;
+                                double d4 = (i25 / (d2 - 1.0d)) + d3;
+                                i6 = (int) Math.round(d4);
+                                d = d2;
+                                this.q = d4 - i6;
+                                qqaVar = qqaVar;
+                            } else {
+                                d = d2;
+                                i5 = i12;
+                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
+                                int round = (int) Math.round(d5);
+                                this.o = round;
+                                this.q = d5 - round;
+                                i6 = i25;
+                            }
+                            qqaVar.i(i6);
+                            int i26 = i15;
+                            int i27 = i6;
+                            qqaVar.m(i27, this.b, this.k, i16, i16 + i25);
+                            this.k += i27;
+                            i16 = i25 + i27 + i16;
+                            i2 = i26;
+                            i4 = i5;
+                        } else {
+                            d = d2;
+                            int i28 = i12;
+                            i2 = i15;
+                            if (d < 0.5d) {
+                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
+                                i3 = (int) Math.round(d6);
+                                this.q = d6 - i3;
+                            } else {
+                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
+                                int round2 = (int) Math.round(d7);
+                                this.o = round2;
+                                this.q = d7 - round2;
+                                i3 = i25;
+                            }
+                            int i29 = i25 + i3;
+                            qqaVar.i(i29);
+                            i4 = i28;
+                            System.arraycopy(qqaVar.g(), i16 * i13, qqaVar.h(), this.k * i13, i25 * i13);
+                            int i30 = i16;
+                            qqaVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
+                            this.k += i29;
+                            i16 = i30 + i3;
                         }
                     }
-                } else if (f7 < 200.0f) {
-                    rqaVar4.f = hm.G.getInterpolation(f7 / 200.0f);
-                } else {
-                    rqaVar4.f = 1.0f - hm.F.getInterpolation((f7 - 200.0f) / (f8 - 200.0f));
+                    if (i16 + i2 > i14) {
+                        break;
+                    }
+                    i15 = i2;
+                    f4 = f;
+                    i12 = i4;
+                    d2 = d;
                 }
-                float f10 = rqaVar4.a;
-                float f11 = rqaVar4.c;
-                float f12 = rqaVar4.e;
-                float f13 = min2;
-                rqaVar4.a = ow6.d(f11 * f12, f13, 500.0f, f10);
-                rqaVar4.b = (((rqaVar4.d * f12) * f13) / 500.0f) + rqaVar4.b;
-                rqaVar4.h += f13;
+                int i31 = this.j - i16;
+                System.arraycopy(qqaVar.g(), i16 * i13, qqaVar.g(), 0, i31 * i13);
+                this.j = i31;
+                if (f != 1.0f || this.k == i10) {
+                }
+                long j3 = (long) (i11 / f);
+                long j4 = i11;
+                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
+                    j3 /= 2;
+                    j4 /= 2;
+                }
+                int i32 = this.k - i10;
+                qqaVar.n(i32);
+                System.arraycopy(qqaVar.h(), i10 * i13, qqaVar.l(), this.l * i13, i32 * i13);
+                this.k = i10;
+                this.l += i32;
+                int i33 = 0;
+                while (true) {
+                    i7 = this.l - 1;
+                    if (i33 >= i7) {
+                        break;
+                    }
+                    while (true) {
+                        i8 = this.m + 1;
+                        j = i8;
+                        long j5 = j * j3;
+                        j2 = this.n;
+                        i9 = i4;
+                        if (j5 <= j2 * j4) {
+                            break;
+                        }
+                        qqaVar.i(i9);
+                        qqaVar.k(j4, i33, j3);
+                        this.n += i9;
+                        this.k += i9;
+                    }
+                    this.m = i8;
+                    if (j == j4) {
+                        this.m = 0;
+                        yye.p(j2 == j3 ? i9 : 0);
+                        this.n = 0;
+                    }
+                    i33++;
+                    i4 = i9;
+                }
+                if (i7 != 0) {
+                    System.arraycopy(qqaVar.l(), i7 * i13, qqaVar.l(), 0, (this.l - i7) * i13);
+                    this.l -= i7;
+                    return;
+                }
+                return;
             }
-            i++;
-            i6 = 40;
+        } else {
+            a(0, this.j);
+            this.j = 0;
         }
-        this.k = currentTimeMillis;
-        view.invalidate();
-    }
-
-    public final void c() {
-        int i = this.g;
-        if (i == 0) {
-            i = brb.w0(null, this.f, false) & (-1644826);
-        }
-        if (this.n != i) {
-            this.n = i;
-            this.c.setColor(i);
-            this.d.setColor(i);
+        f = f4;
+        i4 = 1;
+        if (f != 1.0f) {
         }
     }
 }

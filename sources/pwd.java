@@ -1,67 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class pwd {
-    public static final hg6 j = new hg6("ConnectivityMonitor", null);
-    public final mkf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final iwd b = new iwd(this);
+    public final m0f a;
+    public final Boolean b;
+    public final y4f c;
 
-    public pwd(Context context, mkf mkfVar) {
-        this.a = mkfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    public /* synthetic */ pwd(ewd ewdVar) {
+        this.a = (m0f) ewdVar.b;
+        this.b = (Boolean) ewdVar.c;
+        this.c = (y4f) ewdVar.d;
     }
 
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d == null || this.e == null) {
-                return;
-            }
-            j.b("a new network is available", new Object[0]);
-            if (this.d.containsKey(network)) {
-                this.e.remove(network);
-            }
-            this.d.put(network, linkProperties);
-            this.e.add(network);
-            b();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof pwd)) {
+            return false;
+        }
+        pwd pwdVar = (pwd) obj;
+        return txe.a(this.a, pwdVar.a) && txe.a(this.b, pwdVar.b) && txe.a(null, null) && txe.a(this.c, pwdVar.c);
     }
 
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            Iterator it = this.i.iterator();
-            while (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                if (!this.a.a.isShutdown()) {
-                    this.a.execute(new cwd((Object) this, (byte) 0));
-                }
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

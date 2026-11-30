@@ -2,47 +2,40 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class llb {
-    public final /* synthetic */ byte a;
+    public static final llb e = new llb(false, new ilb(TLObject.FLAG_31, -2147483647), olb.U, 0.0f);
+    public final boolean a;
+    public final ilb b;
+    public final alb c;
+    public final float d;
 
-    public /* synthetic */ llb(byte b) {
-        this.a = b;
+    public llb(boolean z, ilb ilbVar, alb albVar, float f) {
+        this.a = z;
+        this.b = ilbVar;
+        this.c = albVar;
+        this.d = f;
     }
 
-    public final int a(slb slbVar, int i) {
-        switch (this.a) {
-            case 0:
-            case 3:
-            default:
-                return TLObject.FLAG_31;
-            case 1:
-                return 0;
-            case 2:
-                return i;
-        }
+    public final alb a(boolean z) {
+        alb albVar = olb.U;
+        alb albVar2 = this.c;
+        return albVar2 != albVar ? albVar2 : this.d == 0.0f ? z ? olb.V : olb.W : olb.a0;
     }
 
-    public final int b(slb slbVar, int i) {
-        switch (this.a) {
-            case 0:
-                return TLObject.FLAG_31;
-            case 1:
-            case 3:
-            default:
-                return 0;
-            case 2:
-                return i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || llb.class != obj.getClass()) {
+            return false;
+        }
+        llb llbVar = (llb) obj;
+        return this.c.equals(llbVar.c) && this.b.equals(llbVar.b);
     }
 
-    public final int c(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                return i2;
-            default:
-                return i;
-        }
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

@@ -1,62 +1,82 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class ko9 implements mpb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ po9 d;
+public final /* synthetic */ class ko9 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ so9 b;
 
-    public ko9(po9 po9Var, Layout layout, int i, int i2) {
-        this.d = po9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ ko9(so9 so9Var, byte b) {
+        this.a = b;
+        this.b = so9Var;
     }
 
-    @Override // mpb, xk7
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // mpb
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // mpb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // mpb
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // mpb
-    public final CharSequence getText() {
-        TL_iv.RichText richText;
-        ml0 ml0Var = this.d.a;
-        if (ml0Var == null) {
-            return "";
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Set set;
+        byte b = this.a;
+        so9 so9Var = this.b;
+        switch (b) {
+            case 0:
+                mk0 mk0Var = so9Var.y;
+                if (mk0Var != null && mk0Var.e) {
+                    boolean z = !mk0Var.f;
+                    mk0Var.f = z;
+                    ((CheckBoxBase) so9Var.e.b).f(-1, z, true);
+                    po9 po9Var = so9Var.E;
+                    if (po9Var != null) {
+                        mk0 mk0Var2 = so9Var.y;
+                        boolean z2 = mk0Var2.f;
+                        xk9 xk9Var = ((hk9) po9Var).a;
+                        mk0Var2.f = z2;
+                        kj9 kj9Var = xk9Var.R3;
+                        if (kj9Var != null) {
+                            kj9Var.d();
+                            xk9Var.R3.h();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                po9 po9Var2 = so9Var.E;
+                if (po9Var2 != null) {
+                    mk0 mk0Var3 = so9Var.y;
+                    xk9 xk9Var2 = ((hk9) po9Var2).a;
+                    if (mk0Var3 != null && (mk0Var3.b instanceof TL_iv.pageBlockPreformatted) && (set = vk2.a.r) != null) {
+                        ArrayList arrayList = new ArrayList(set);
+                        Collections.sort(arrayList);
+                        TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) mk0Var3.b;
+                        gv5 O = xk9Var2.p3.O(view);
+                        O.Z(pqb.b0(gl.M(3.0f), pqb.v0(pqb.d6, xk9Var2.o3)));
+                        O.k0 = true;
+                        O.i0 = gl.M(350.0f);
+                        O.h(new rj9(xk9Var2, mk0Var3, (byte) 22), sc6.M0(2131753984, null), TextUtils.isEmpty(pageblockpreformatted.language));
+                        if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
+                            O.h(null, v57.b(pageblockpreformatted.language), true);
+                        }
+                        O.k();
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj = arrayList.get(i);
+                            i++;
+                            String str = (String) obj;
+                            O.h(new a88(xk9Var2, mk0Var3, str, (byte) 28), v57.b(str), TextUtils.equals(str, pageblockpreformatted.language));
+                        }
+                        O.c0();
+                        break;
+                    }
+                }
+                break;
         }
-        TL_iv.PageBlock pageBlock = ml0Var.b;
-        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : ep9.r(richText, null, true);
-    }
-
-    @Override // mpb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // mpb
-    public final int getY() {
-        return this.c;
     }
 }

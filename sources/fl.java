@@ -1,24 +1,131 @@
 // default package
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fl extends gg6 {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class fl {
+    public int c;
+    public final ArrayList a = new ArrayList();
+    public String b = "";
+    public boolean d = true;
 
-    @Override // gg6
-    public final void b(String str) {
-        switch (this.a) {
-            case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
-                break;
-            default:
-                ((Logger) this.b).log(Level.FINE, str);
-                break;
+    public final String a(boolean z) {
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
         }
+        String substring = this.b.substring(0, indexOf);
+        if (this.c == 20) {
+            String[] split = substring.substring(2).split(";");
+            return z ? split[0] : split.length > 1 ? split[split.length - 1] : "";
+        }
+        String[] split2 = substring.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (split2[i].indexOf(61) < 0) {
+                substring = split2[i];
+            }
+        }
+        return substring;
+    }
+
+    public final String[] b() {
+        byte[] I;
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return new String[0];
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = gl.I(gl.h1(split2[i]))) != null && I.length != 0) {
+                try {
+                    split2[i] = new String(I, str2);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return split2;
+    }
+
+    public final String c(boolean z) {
+        byte[] I;
+        StringBuilder sb = new StringBuilder();
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
+        }
+        if (sb.length() > 0) {
+            sb.append(", ");
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        boolean z2 = false;
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i])) {
+                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = gl.I(gl.h1(split2[i]))) != null && I.length != 0) {
+                    try {
+                        split2[i] = new String(I, str2);
+                    } catch (Exception unused) {
+                    }
+                }
+                if (z2 && sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(split2[i]);
+                if (!z2) {
+                    z2 = split2[i].length() > 0;
+                }
+            }
+        }
+        if (z) {
+            int i2 = this.c;
+            if (i2 == 0) {
+                return d98.f().e(sb.toString());
+            }
+            if (i2 == 5) {
+                String[] split3 = sb.toString().split("T");
+                if (split3.length > 0) {
+                    String[] split4 = split3[0].split("-");
+                    if (split4.length == 3) {
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.set(1, Utilities.z(split4[0]).intValue());
+                        calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
+                        calendar.set(5, Utilities.z(split4[2]).intValue());
+                        return sc6.D0().C0().format(calendar.getTime());
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

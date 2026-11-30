@@ -1,33 +1,57 @@
 // default package
 
-import java.util.AbstractMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class iof extends fff {
-    public final /* synthetic */ uof h;
+public final class iof extends gkf {
+    public final transient ved h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iof(uof uofVar) {
+    public iof(ved vedVar, Object[] objArr) {
         super((byte) 2);
-        this.h = uofVar;
+        this.h = vedVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        uof uofVar = this.h;
-        s9f.a(i, uofVar.r ? 1 : 0);
-        Object[] objArr = uofVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // ngd
+    public final int h(Object[] objArr) {
+        tef tefVar = this.f;
+        if (tefVar == null) {
+            tefVar = new wnf(this);
+            this.f = tefVar;
+        }
+        return tefVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        tef tefVar = this.f;
+        if (tefVar == null) {
+            tefVar = new wnf(this);
+            this.f = tefVar;
+        }
+        return tefVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.r ? 1 : 0;
     }
 }

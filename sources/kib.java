@@ -1,128 +1,52 @@
 // default package
 
-import android.graphics.RenderEffect;
-import android.graphics.RuntimeShader;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class kib extends k33 {
-    public final ArrayList b;
-    public final RuntimeShader c;
-    public RenderEffect d;
-    public int e;
-    public int f;
-    public int g;
-    public float h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public interface kib extends MenuItem {
+    kib a(o37 o37Var);
 
-    public kib(View view) {
-        super(view);
-        this.b = new ArrayList();
-        this.i = new float[7];
-        this.j = new float[7];
-        this.k = new float[7];
-        this.l = new float[7];
-        RuntimeShader b = mo3.b(hm.v2(null, R.raw.superripple_effect));
-        this.c = b;
-        h(true);
-        this.d = RenderEffect.createRuntimeShaderEffect(b, "img");
-    }
+    o37 b();
 
-    public final void h(boolean z) {
-        RoundedCorner roundedCorner;
-        RoundedCorner roundedCorner2;
-        RoundedCorner roundedCorner3;
-        RoundedCorner roundedCorner4;
-        View view = (View) this.a;
-        if (z || this.f != view.getWidth() || this.g != view.getHeight() || Math.abs(this.h - hm.p) > 0.01f) {
-            RuntimeShader runtimeShader = this.c;
-            int width = view.getWidth();
-            this.f = width;
-            int height = view.getHeight();
-            this.g = height;
-            runtimeShader.setFloatUniform("size", width, height);
-            RuntimeShader runtimeShader2 = this.c;
-            float f = hm.p;
-            this.h = f;
-            runtimeShader2.setFloatUniform("density", f);
-            WindowInsets rootWindowInsets = view.getRootWindowInsets();
-            if (rootWindowInsets == null) {
-                roundedCorner4 = null;
-                roundedCorner = null;
-                roundedCorner2 = null;
-                roundedCorner3 = null;
-            } else {
-                roundedCorner = rootWindowInsets.getRoundedCorner(0);
-                roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
-                roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
-                roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
-            }
-            this.c.setFloatUniform("radius", (roundedCorner4 == null || (view != view.getRootView() && hm.n > 0)) ? 0.0f : roundedCorner4.getRadius(), roundedCorner2 == null ? 0.0f : roundedCorner2.getRadius(), (roundedCorner3 == null || (view != view.getRootView() && hm.n > 0)) ? 0.0f : roundedCorner3.getRadius(), roundedCorner != null ? roundedCorner.getRadius() : 0.0f);
-        }
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
 
-    public final void i() {
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        View view = (View) this.a;
-        ArrayList arrayList = this.b;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            boolean z2 = true;
-            boolean z3 = this.e != Math.min(7, arrayList.size());
-            this.e = Math.min(7, arrayList.size());
-            int i = 0;
-            while (true) {
-                int i2 = this.e;
-                fArr = this.l;
-                fArr2 = this.k;
-                fArr3 = this.j;
-                fArr4 = this.i;
-                if (i >= i2) {
-                    break;
-                }
-                jib jibVar = (jib) arrayList.get(i);
-                boolean z4 = z3 || Math.abs(fArr4[i] - jibVar.d) > 0.001f;
-                float f = jibVar.d;
-                float f2 = jibVar.c;
-                float f3 = jibVar.b;
-                float f4 = jibVar.a;
-                fArr4[i] = f;
-                boolean z5 = z4 || Math.abs(fArr3[i] - f4) > 0.001f;
-                fArr3[i] = f4;
-                boolean z6 = z5 || Math.abs(fArr2[i] - f3) > 0.001f;
-                fArr2[i] = f3;
-                z3 = z6 || Math.abs(fArr[i] - f2) > 0.001f;
-                fArr[i] = f2;
-                i++;
-            }
-            if (!z3 && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - hm.p) <= 0.01f) {
-                z2 = false;
-            }
-            if (z2) {
-                this.c.setIntUniform("count", this.e);
-                this.c.setFloatUniform("t", fArr4);
-                this.c.setFloatUniform("centerX", fArr3);
-                this.c.setFloatUniform("centerY", fArr2);
-                this.c.setFloatUniform("intensity", fArr);
-                h(false);
-                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
-            }
-            z = z2;
-        }
-        view.setRenderEffect(arrayList.isEmpty() ? null : this.d);
-        if (z) {
-            view.invalidate();
-        }
-    }
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
+
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    kib setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    kib setTooltipText(CharSequence charSequence);
 }

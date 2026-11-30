@@ -1,31 +1,63 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j3b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q4b b;
+public final class j3b extends elc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ k4b e;
 
-    public /* synthetic */ j3b(q4b q4bVar, byte b) {
-        this.a = b;
-        this.b = q4bVar;
+    public j3b(k4b k4bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = k4bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        q4b q4bVar = this.b;
-        switch (b) {
-            case 0:
-                q4bVar.i0(tLObject);
-                break;
-            default:
-                q4bVar.j0(tLObject);
-                break;
+    @Override // elc
+    public final View d(int i) {
+        k4b k4bVar = this.e;
+        if (k4bVar.o0) {
+            return k4bVar.j0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return k4bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return k4bVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override // elc
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // elc
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // elc
+    public final void b(View view, int i, int i2) {
     }
 }

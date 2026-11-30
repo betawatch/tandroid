@@ -1,47 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public interface gvb {
-    void B0(float f, int i);
+import java.util.ArrayList;
 
-    void C(long j, boolean z);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class gvb {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
 
-    void E1(float f);
+    public gvb(String str) {
+        this.b = str;
+    }
 
-    void H0(float f);
+    public static void a(fvb fvbVar) {
+        if (fvbVar != null) {
+            if (fvbVar.b < 0) {
+                gvb gvbVar = fvbVar.e;
+                int i = gvbVar.a;
+                gvbVar.a = i - 1;
+                fvbVar.d = i;
+            }
+            fvbVar.b = System.currentTimeMillis();
+        }
+    }
 
-    void O1(float f, int i);
+    public static void b(gvb gvbVar) {
+        if (gvbVar != null) {
+            ArrayList arrayList = gvbVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - gvbVar.c;
+            StringBuilder sb = new StringBuilder(gvbVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((fvb) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
+            }
+            yc4.b(sb.toString());
+        }
+    }
 
-    void P1(float f);
+    public static void c(gvb gvbVar, String str) {
+        if (gvbVar != null) {
+            gvbVar.d.add(new evb(gvbVar, str));
+        }
+    }
 
-    void S1();
-
-    void V();
-
-    void X(boolean z, float f);
-
-    void Z1(float f);
-
-    void b2(int i, long j);
-
-    void c1(long j);
-
-    void e1(boolean z);
-
-    void f(int i);
-
-    void g2(long j);
-
-    void m0(float f);
-
-    void p1(float f, int i);
-
-    void s(float f);
-
-    void s1(float f);
-
-    void v0(boolean z);
-
-    void y(float f);
+    public static fvb d(gvb gvbVar, String str) {
+        if (gvbVar == null) {
+            return null;
+        }
+        fvb fvbVar = new fvb(gvbVar, str);
+        gvbVar.d.add(fvbVar);
+        return fvbVar;
+    }
 }

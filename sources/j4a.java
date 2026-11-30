@@ -1,31 +1,22 @@
 // default package
 
-import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j4a implements l05, k05 {
-    public final /* synthetic */ k4a a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class j4a extends da9 {
+    public final /* synthetic */ m4a a;
 
-    public /* synthetic */ j4a(k4a k4aVar) {
-        this.a = k4aVar;
+    public j4a(m4a m4aVar) {
+        this.a = m4aVar;
     }
 
-    @Override // l05
-    public final int i() {
-        return brb.v0(brb.d6, this.a.J0);
-    }
-
-    @Override // k05
-    public final void p(int i) {
-        k4a k4aVar = this.a;
-        as3 as3Var = k4aVar.g2;
-        if (Build.VERSION.SDK_INT < 31 || as3Var == null) {
-            return;
+    @Override // da9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        m4a m4aVar = this.a;
+        if (m4aVar.n1.J1) {
+            gl.u1(m4aVar.X1);
         }
-        if (nwd.a(i, 4)) {
-            as3Var.h(k4aVar.X0.e());
-        }
-        as3Var.e(k4aVar.i2, k4aVar.b.getWidth(), k4aVar.b.getHeight());
+        m4aVar.b1();
     }
 }

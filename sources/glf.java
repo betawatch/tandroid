@@ -1,32 +1,26 @@
 // default package
 
-import android.content.Context;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class glf {
-    public static final xgd b = xgd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
-    public final String a;
+public final class glf extends klf {
+    @Override // klf
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) >= 0) {
+            return this.b[i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(me4.n(i, "Index > length: ", ", 47"));
+    }
 
-    public glf(Context context, fma fmaVar) {
-        context.getPackageName();
-        oo2.a(context);
-        synchronized (dmf.class) {
-            byte b2 = 0;
-            if (dmf.b == null) {
-                dmf.b = new dmf(b2);
-            }
-        }
-        this.a = "common";
-        rk6.q();
-        rk6.F(new xi7(this, (byte) 8));
-        rk6.q();
-        Objects.requireNonNull(fmaVar);
-        rk6.F(new i5f(fmaVar, (byte) 3));
-        xgd xgdVar = b;
-        if (xgdVar.containsKey("common")) {
-            eu3.d(context, (String) xgdVar.get("common"), false);
-        }
+    @Override // klf
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // klf
+    public final int j() {
+        return 47;
     }
 }

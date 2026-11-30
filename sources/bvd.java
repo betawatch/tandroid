@@ -1,129 +1,76 @@
 // default package
 
+import android.os.Bundle;
+import android.os.IBinder;
 import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.Process;
-import java.util.Arrays;
-import java.util.List;
+import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bvd extends c4 {
-    public static final Parcelable.Creator<bvd> CREATOR = new rxd(14);
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public final String f;
-    public final bvd h;
-    public final nzd n;
+public final class bvd extends r6d {
+    public hg0 b;
+    public final int c;
 
-    static {
-        Process.myUid();
-        Process.myPid();
+    public bvd(hg0 hg0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = hg0Var;
+        this.c = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bvd(int i, int i2, String str, String str2, String str3, int i3, List list, bvd bvdVar) {
-        tzd tzdVar;
-        tzd tzdVar2;
-        nzd nzdVar;
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.f = str3;
-        this.e = i3;
-        fzd fzdVar = nzd.b;
-        if (list instanceof azd) {
-            nzdVar = (nzd) ((azd) list);
-            if (nzdVar.k()) {
-                Object[] array = nzdVar.toArray(azd.a);
-                int length = array.length;
-                if (length == 0) {
-                    tzdVar2 = tzd.e;
-                    nzdVar = tzdVar2;
-                } else {
-                    tzdVar = new tzd(length, array);
-                    nzdVar = tzdVar;
-                }
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
+    
+        if (r5.a >= r9.a) goto L24;
+     */
+    @Override // r6d
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            int readInt = parcel.readInt();
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            Bundle bundle = (Bundle) aod.a(parcel, Bundle.CREATOR);
+            aod.c(parcel);
+            vye.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt, readStrongBinder, bundle, this.c);
+            this.b = null;
+        } else if (i == 2) {
+            parcel.readInt();
+            aod.c(parcel);
+            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
         } else {
-            Object[] array2 = list.toArray();
-            int length2 = array2.length;
-            for (int i4 = 0; i4 < length2; i4++) {
-                if (array2[i4] == null) {
-                    w3d.j(mk9.k(i4, "at index "));
-                    throw null;
+            if (i != 3) {
+                return false;
+            }
+            int readInt2 = parcel.readInt();
+            IBinder readStrongBinder2 = parcel.readStrongBinder();
+            lue lueVar = (lue) aod.a(parcel, lue.CREATOR);
+            aod.c(parcel);
+            hg0 hg0Var = this.b;
+            vye.i(hg0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            vye.h(lueVar);
+            hg0Var.B = lueVar;
+            if (hg0Var.x()) {
+                ht2 ht2Var = lueVar.d;
+                kp9 I0 = kp9.I0();
+                lp9 lp9Var = ht2Var == null ? null : ht2Var.a;
+                synchronized (I0) {
+                    if (lp9Var == null) {
+                        lp9Var = kp9.d;
+                    } else {
+                        lp9 lp9Var2 = (lp9) I0.b;
+                        if (lp9Var2 != null) {
+                        }
+                    }
+                    I0.b = lp9Var;
                 }
             }
-            if (length2 == 0) {
-                tzdVar2 = tzd.e;
-                nzdVar = tzdVar2;
-            } else {
-                tzdVar = new tzd(length2, array2);
-                nzdVar = tzdVar;
-            }
+            Bundle bundle2 = lueVar.a;
+            vye.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
+            this.b = null;
         }
-        this.n = nzdVar;
-        this.h = bvdVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bvd)) {
-            return false;
-        }
-        bvd bvdVar = (bvd) obj;
-        return this.a == bvdVar.a && this.b == bvdVar.b && this.e == bvdVar.e && this.c.equals(bvdVar.c) && j9f.a(this.d, bvdVar.d) && j9f.a(this.f, bvdVar.f) && j9f.a(this.h, bvdVar.h) && this.n.equals(bvdVar.n);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.c, this.d, this.f});
-    }
-
-    public final String toString() {
-        String str = this.c;
-        int length = str.length() + 18;
-        String str2 = this.d;
-        if (str2 != null) {
-            length += str2.length();
-        }
-        StringBuilder sb = new StringBuilder(length);
-        sb.append(this.a);
-        sb.append("/");
-        sb.append(str);
-        if (str2 != null) {
-            sb.append("[");
-            if (str2.startsWith(str)) {
-                sb.append((CharSequence) str2, str.length(), str2.length());
-            } else {
-                sb.append(str2);
-            }
-            sb.append("]");
-        }
-        String str3 = this.f;
-        if (str3 != null) {
-            sb.append("/");
-            sb.append(Integer.toHexString(str3.hashCode()));
-        }
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        m1f.l(parcel, 3, this.c);
-        m1f.l(parcel, 4, this.d);
-        m1f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        m1f.l(parcel, 6, this.f);
-        m1f.k(parcel, 7, this.h, i);
-        m1f.p(parcel, 8, this.n);
-        m1f.s(parcel, r);
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -1,231 +1,404 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class x7f extends yda {
-    public final /* synthetic */ byte b = 0;
-    public final AbstractMap c;
+public abstract class x7f {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final tcc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public x7f(upf upfVar, rq2 rq2Var) {
-        super((byte) 1);
-        rq2Var.getClass();
-        this.c = rq2Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        switch (this.b) {
-            case 0:
-                ((e3) this.c).clear();
-                break;
-            default:
-                Iterator it = iterator();
-                while (true) {
-                    gff gffVar = (gff) it;
-                    if (!gffVar.hasNext()) {
-                        break;
-                    } else {
-                        gffVar.next();
-                        gffVar.remove();
-                    }
-                }
+    /* JADX WARN: Removed duplicated region for block: B:20:0x012a  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x028b  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x029c  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x029f  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0130 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    static {
+        Unsafe unsafe;
+        Class<?> cls;
+        Class<?> cls2;
+        Class<?> cls3;
+        boolean z;
+        Unsafe unsafe2;
+        boolean z2;
+        boolean z3;
+        Class<?> cls4;
+        Field m;
+        tcc tccVar;
+        tcc tccVar2 = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 5));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
+        a = unsafe;
+        b = xle.a;
+        Class<?> cls5 = Long.TYPE;
+        boolean k = k(cls5);
+        Class<?> cls6 = Integer.TYPE;
+        boolean k2 = k(cls6);
+        if (unsafe != null) {
+            if (!xle.a()) {
+                tccVar2 = new u7f(unsafe);
+            } else if (k) {
+                tccVar2 = new t7f(unsafe, (byte) 1);
+            } else if (k2) {
+                tccVar2 = new t7f(unsafe, (byte) 0);
+            }
+        }
+        c = tccVar2;
+        Class<?> cls7 = Byte.TYPE;
+        if (unsafe == null) {
+            cls = cls5;
+        } else {
+            try {
+                cls3 = unsafe.getClass();
+                cls = cls5;
                 try {
-                    return ((rq2) ((e3) abstractMap).d).entrySet().contains(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
+                    cls3.getMethod("objectFieldOffset", Field.class);
+                    cls3.getMethod("getLong", Object.class, cls);
+                } catch (Throwable th) {
+                    th = th;
+                    Logger logger = Logger.getLogger(x7f.class.getName());
+                    Level level = Level.WARNING;
+                    String valueOf = String.valueOf(th);
+                    cls2 = cls6;
+                    StringBuilder sb = new StringBuilder(valueOf.length() + 71);
+                    sb.append("platform method missing - proto runtime falling back to safer methods: ");
+                    sb.append(valueOf);
+                    logger.logp(level, "com.google.protobuf.UnsafeUtil", "supportsUnsafeByteBufferOperations", sb.toString());
+                    z = false;
+                    d = z;
+                    unsafe2 = a;
+                    if (unsafe2 == null) {
+                    }
+                    z2 = true;
+                    e = z3;
+                    f = f(byte[].class);
+                    f(boolean[].class);
+                    i(boolean[].class);
+                    f(int[].class);
+                    i(int[].class);
+                    f(long[].class);
+                    i(long[].class);
+                    f(float[].class);
+                    i(float[].class);
+                    f(double[].class);
+                    i(double[].class);
+                    f(Object[].class);
+                    i(Object[].class);
+                    m = m();
+                    if (m != null) {
+                    }
+                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
                 }
-            default:
-                return ((rq2) abstractMap).containsKey(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        switch (this.b) {
-            case 1:
-                return ((rq2) this.c).keySet().containsAll(collection);
-            default:
-                return super.containsAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        switch (this.b) {
-            case 1:
-                return this == obj || ((rq2) this.c).keySet().equals(obj);
-            default:
-                return super.equals(obj);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.b) {
-            case 1:
-                return ((rq2) this.c).keySet().hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((e3) abstractMap).isEmpty();
-            default:
-                return ((rq2) abstractMap).isEmpty();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return new d3((e3) abstractMap, (byte) 0);
-            default:
-                return new gff(this, ((rq2) abstractMap).entrySet().iterator());
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                if (contains(obj)) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    entry.getClass();
-                    Object key = entry.getKey();
-                    rq2 rq2Var = ((upf) ((e3) abstractMap).e).c;
-                    rq2Var.getClass();
+            } catch (Throwable th2) {
+                th = th2;
+                cls = cls5;
+            }
+            if (m() != null) {
+                if (!xle.a()) {
+                    cls3.getMethod("getByte", cls);
+                    cls3.getMethod("putByte", cls, cls7);
+                    cls3.getMethod("getInt", cls);
+                    cls3.getMethod("putInt", cls, cls6);
+                    cls3.getMethod("getLong", cls);
+                    cls3.getMethod("putLong", cls, cls);
+                    cls3.getMethod("copyMemory", cls, cls, cls);
+                    cls3.getMethod("copyMemory", Object.class, cls, Object.class, cls, cls);
+                }
+                cls2 = cls6;
+                z = true;
+                d = z;
+                unsafe2 = a;
+                if (unsafe2 == null) {
+                    z3 = false;
+                } else {
                     try {
-                        obj2 = rq2Var.remove(key);
-                    } catch (ClassCastException | NullPointerException unused) {
-                        obj2 = null;
-                    }
-                    Collection collection = (Collection) obj2;
-                    if (collection != null) {
-                        collection.size();
-                        collection.clear();
-                    }
-                    break;
-                }
-                break;
-            default:
-                Collection collection2 = (Collection) ((rq2) abstractMap).remove(obj);
-                if (collection2 != null) {
-                    int size = collection2.size();
-                    collection2.clear();
-                    if (size > 0) {
-                        break;
-                    }
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // yda, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return r8f.a(this, collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    Iterator it = collection.iterator();
-                    boolean z = false;
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                    return z;
-                }
-            default:
-                return super.removeAll(collection);
-        }
-    }
-
-    @Override // yda, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return super.retainAll(collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    int size = collection.size();
-                    if (size >= 3) {
-                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    } else {
-                        if (size < 0) {
-                            no5.i(mk9.k(size, "expectedSize cannot be negative but was: "));
-                            return false;
+                        cls4 = unsafe2.getClass();
+                        try {
+                            cls4.getMethod("objectFieldOffset", Field.class);
+                            cls4.getMethod("arrayBaseOffset", Class.class);
+                            cls4.getMethod("arrayIndexScale", Class.class);
+                            cls4.getMethod("getInt", Object.class, cls);
+                            cls4.getMethod("putInt", Object.class, cls, cls2);
+                            cls4.getMethod("getLong", Object.class, cls);
+                            Class<?>[] clsArr = new Class[3];
+                            clsArr[0] = Object.class;
+                            clsArr[1] = cls;
+                            clsArr[2] = cls;
+                            cls4.getMethod("putLong", clsArr);
+                            Class<?>[] clsArr2 = new Class[2];
+                            clsArr2[0] = Object.class;
+                            z2 = true;
+                            try {
+                                clsArr2[1] = cls;
+                                cls4.getMethod("getObject", clsArr2);
+                                Class<?>[] clsArr3 = new Class[3];
+                                clsArr3[0] = Object.class;
+                                clsArr3[1] = cls;
+                                clsArr3[2] = Object.class;
+                                cls4.getMethod("putObject", clsArr3);
+                            } catch (Throwable th3) {
+                                th = th3;
+                                Logger logger2 = Logger.getLogger(x7f.class.getName());
+                                Level level2 = Level.WARNING;
+                                String valueOf2 = String.valueOf(th);
+                                StringBuilder sb2 = new StringBuilder(valueOf2.length() + 71);
+                                sb2.append("platform method missing - proto runtime falling back to safer methods: ");
+                                sb2.append(valueOf2);
+                                logger2.logp(level2, "com.google.protobuf.UnsafeUtil", "supportsUnsafeArrayOperations", sb2.toString());
+                                z3 = false;
+                                e = z3;
+                                f = f(byte[].class);
+                                f(boolean[].class);
+                                i(boolean[].class);
+                                f(int[].class);
+                                i(int[].class);
+                                f(long[].class);
+                                i(long[].class);
+                                f(float[].class);
+                                i(float[].class);
+                                f(double[].class);
+                                i(double[].class);
+                                f(Object[].class);
+                                i(Object[].class);
+                                m = m();
+                                if (m != null) {
+                                }
+                                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            z2 = true;
                         }
-                        ceil = size + 1;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        z2 = true;
                     }
-                    HashSet hashSet = new HashSet(ceil);
-                    for (Object obj : collection) {
-                        if (contains(obj) && (obj instanceof Map.Entry)) {
-                            hashSet.add(((Map.Entry) obj).getKey());
+                    if (!xle.a()) {
+                        Class<?>[] clsArr4 = new Class[2];
+                        clsArr4[0] = Object.class;
+                        clsArr4[1] = cls;
+                        cls4.getMethod("getByte", clsArr4);
+                        Class<?>[] clsArr5 = new Class[3];
+                        clsArr5[0] = Object.class;
+                        clsArr5[1] = cls;
+                        clsArr5[2] = cls7;
+                        cls4.getMethod("putByte", clsArr5);
+                        Class<?>[] clsArr6 = new Class[2];
+                        clsArr6[0] = Object.class;
+                        clsArr6[1] = cls;
+                        cls4.getMethod("getBoolean", clsArr6);
+                        Class<?>[] clsArr7 = new Class[3];
+                        clsArr7[0] = Object.class;
+                        clsArr7[1] = cls;
+                        clsArr7[2] = Boolean.TYPE;
+                        cls4.getMethod("putBoolean", clsArr7);
+                        Class<?>[] clsArr8 = new Class[2];
+                        clsArr8[0] = Object.class;
+                        clsArr8[1] = cls;
+                        cls4.getMethod("getFloat", clsArr8);
+                        Class<?>[] clsArr9 = new Class[3];
+                        clsArr9[0] = Object.class;
+                        clsArr9[1] = cls;
+                        clsArr9[2] = Float.TYPE;
+                        cls4.getMethod("putFloat", clsArr9);
+                        Class<?>[] clsArr10 = new Class[2];
+                        clsArr10[0] = Object.class;
+                        z2 = true;
+                        clsArr10[1] = cls;
+                        cls4.getMethod("getDouble", clsArr10);
+                        cls4.getMethod("putDouble", Object.class, cls, Double.TYPE);
+                        z3 = true;
+                        e = z3;
+                        f = f(byte[].class);
+                        f(boolean[].class);
+                        i(boolean[].class);
+                        f(int[].class);
+                        i(int[].class);
+                        f(long[].class);
+                        i(long[].class);
+                        f(float[].class);
+                        i(float[].class);
+                        f(double[].class);
+                        i(double[].class);
+                        f(Object[].class);
+                        i(Object[].class);
+                        m = m();
+                        if (m != null && (tccVar = c) != null) {
+                            tccVar.a.objectFieldOffset(m);
                         }
+                        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
                     }
-                    upf upfVar = (upf) ((e3) this.c).e;
-                    x7f x7fVar = upfVar.a;
-                    if (x7fVar == null) {
-                        x7fVar = new x7f(upfVar, upfVar.c);
-                        upfVar.a = x7fVar;
-                    }
-                    return x7fVar.retainAll(hashSet);
+                    z3 = true;
                 }
-            default:
-                return super.retainAll(collection);
+                z2 = true;
+                e = z3;
+                f = f(byte[].class);
+                f(boolean[].class);
+                i(boolean[].class);
+                f(int[].class);
+                i(int[].class);
+                f(long[].class);
+                i(long[].class);
+                f(float[].class);
+                i(float[].class);
+                f(double[].class);
+                i(double[].class);
+                f(Object[].class);
+                i(Object[].class);
+                m = m();
+                if (m != null) {
+                    tccVar.a.objectFieldOffset(m);
+                }
+                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
+            }
+        }
+        cls2 = cls6;
+        z = false;
+        d = z;
+        unsafe2 = a;
+        if (unsafe2 == null) {
+        }
+        z2 = true;
+        e = z3;
+        f = f(byte[].class);
+        f(boolean[].class);
+        i(boolean[].class);
+        f(int[].class);
+        i(int[].class);
+        f(long[].class);
+        i(long[].class);
+        f(float[].class);
+        i(float[].class);
+        f(double[].class);
+        i(double[].class);
+        f(Object[].class);
+        i(Object[].class);
+        m = m();
+        if (m != null) {
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
+    }
+
+    public static byte a(long j, byte[] bArr) {
+        return c.j(f + j, bArr);
+    }
+
+    public static int b(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static void c(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void d(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static void e(byte[] bArr, long j, byte b2) {
+        c.l(f + j, bArr, b2);
+    }
+
+    public static int f(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static void h(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int b3 = b(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        c(j2, obj, (b3 & (~(ep7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void i(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((rq2) ((e3) abstractMap).d).size();
-            default:
-                return ((rq2) abstractMap).size();
+    public static void j(Object obj, long j, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        c(j2, obj, (b(j2, obj) & (~(ep7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean k(Class cls) {
+        if (!xle.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x7f(e3 e3Var) {
-        super((byte) 1);
-        this.c = e3Var;
+    public static Object l(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static Field m() {
+        Field field;
+        Field field2;
+        if (xle.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    public static byte n(long j, Object obj) {
+        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    }
+
+    public static byte o(long j, Object obj) {
+        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
     }
 }

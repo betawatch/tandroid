@@ -1,16 +1,26 @@
 // default package
 
-import java.nio.ShortBuffer;
+import android.media.AudioTrack;
+import android.media.AudioTrack$StreamEventCallback;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface i40 {
-    public static final iaf i = new iaf((byte) 18);
-    public static final dee j = new dee();
-    public static final jh5 k = new jh5(23);
-    public static final yk2 l = new yk2(27);
+public final class i40 extends AudioTrack$StreamEventCallback {
+    public final /* synthetic */ j40 a;
 
-    void i0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
+    public i40(j40 j40Var) {
+        this.a = j40Var;
+    }
 
-    int s1(int i2, int i3, int i4);
+    public final void onDataRequest(AudioTrack audioTrack, int i) {
+        this.a.c.i.e(-1, new wz((byte) 4));
+    }
+
+    public final void onPresentationEnded(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new wz((byte) 5));
+    }
+
+    public final void onTearDown(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new wz((byte) 4));
+    }
 }

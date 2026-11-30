@@ -1,26 +1,30 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y01 implements BiFunction {
-    public final /* synthetic */ byte a;
+public final class y01 {
+    public static final y01 a;
+    public static final y01 b;
+    public static final y01 c;
+    public static final /* synthetic */ y01[] d;
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
+    static {
+        y01 y01Var = new y01("SUSPEND", 0);
+        a = y01Var;
+        y01 y01Var2 = new y01("DROP_OLDEST", 1);
+        b = y01Var2;
+        y01 y01Var3 = new y01("DROP_LATEST", 2);
+        c = y01Var3;
+        d = new y01[]{y01Var, y01Var2, y01Var3};
     }
 
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
+    public static y01 valueOf(String str) {
+        return (y01) Enum.valueOf(y01.class, str);
+    }
+
+    public static y01[] values() {
+        return (y01[]) d.clone();
     }
 }

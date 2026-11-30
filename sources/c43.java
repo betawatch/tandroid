@@ -1,278 +1,341 @@
 // default package
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Base64;
-import com.google.android.gms.fido.common.Transport;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.concurrent.Executor;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class c43 extends x33 {
-    public final Context e;
-    public o33 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final w23 i;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class c43 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+    public String f;
+    public final TextPaint h;
+    public float n;
+    public final RectF r;
+    public float s;
+    public b43 w;
 
     public c43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new w23(this, new Handler(Looper.getMainLooper()), (byte) 2);
+        super(context);
+        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setAlpha(ep7.d4);
+        final byte b = 1;
+        paint.setAntiAlias(true);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setStyle(style);
+        paint2.setColor(-11420173);
+        paint2.setAlpha(ep7.d4);
+        paint2.setAntiAlias(true);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_photo_flip);
+        imageView.setBackgroundDrawable(pqb.f0(1090519039, 1, -1));
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        final byte b2 = 0;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: a43
+            public final /* synthetic */ c43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                c43 c43Var = this.b;
+                switch (b3) {
+                    case 0:
+                        b43 b43Var = c43Var.w;
+                        if (b43Var != null) {
+                            c43Var.setMirrored(b43Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        b43 b43Var2 = c43Var.w;
+                        if (b43Var2 != null) {
+                            b43Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        b43 b43Var3 = c43Var.w;
+                        if (b43Var3 != null) {
+                            c43Var.setRotated(b43Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView.setOnLongClickListener(new ys(this, (byte) 3));
+        imageView.setContentDescription(sc6.M0(2131754835, null));
+        addView(imageView, que.e(70, 64, 19));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(R.drawable.msg_photo_cropfix);
+        imageView2.setBackgroundDrawable(pqb.f0(1090519039, 1, -1));
+        imageView2.setScaleType(scaleType);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: a43
+            public final /* synthetic */ c43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                c43 c43Var = this.b;
+                switch (b3) {
+                    case 0:
+                        b43 b43Var = c43Var.w;
+                        if (b43Var != null) {
+                            c43Var.setMirrored(b43Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        b43 b43Var2 = c43Var.w;
+                        if (b43Var2 != null) {
+                            b43Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        b43 b43Var3 = c43Var.w;
+                        if (b43Var3 != null) {
+                            c43Var.setRotated(b43Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView2.setVisibility(8);
+        imageView2.setContentDescription(sc6.M0(2131754918, null));
+        addView(imageView2, que.e(70, 64, 19));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(R.drawable.msg_photo_rotate);
+        imageView3.setBackgroundDrawable(pqb.f0(1090519039, 1, -1));
+        imageView3.setScaleType(scaleType);
+        final byte b3 = 2;
+        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: a43
+            public final /* synthetic */ c43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                c43 c43Var = this.b;
+                switch (b32) {
+                    case 0:
+                        b43 b43Var = c43Var.w;
+                        if (b43Var != null) {
+                            c43Var.setMirrored(b43Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        b43 b43Var2 = c43Var.w;
+                        if (b43Var2 != null) {
+                            b43Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        b43 b43Var3 = c43Var.w;
+                        if (b43Var3 != null) {
+                            c43Var.setRotated(b43Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView3.setContentDescription(sc6.M0(2131754778, null));
+        addView(imageView3, que.e(70, 64, 21));
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(gl.M(14.0f));
+        setWillNotDraw(false);
+        b(0.0f);
     }
 
-    public static a33 e(i09 i09Var) {
-        JSONObject jSONObject;
-        try {
-            c60 c60Var = i09Var.f;
-            qie qieVar = i09Var.c;
-            try {
-                JSONObject jSONObject2 = new JSONObject();
-                if (qieVar != null && qieVar.p().length > 0) {
-                    jSONObject2.put("rawId", awd.b(qieVar.p()));
-                }
-                String str = i09Var.n;
-                if (str != null) {
-                    jSONObject2.put("authenticatorAttachment", str);
-                }
-                String str2 = i09Var.b;
-                if (str2 != null && c60Var == null) {
-                    jSONObject2.put(TeXSymbolParser.TYPE_ATTR, str2);
-                }
-                String str3 = i09Var.a;
-                if (str3 != null) {
-                    jSONObject2.put("id", str3);
-                }
-                String str4 = "response";
-                a60 a60Var = i09Var.e;
-                boolean z = true;
-                if (a60Var != null) {
-                    jSONObject = a60Var.b();
-                } else {
-                    b60 b60Var = i09Var.d;
-                    if (b60Var != null) {
-                        jSONObject = b60Var.b();
-                    } else {
-                        z = false;
-                        if (c60Var != null) {
-                            try {
-                                JSONObject jSONObject3 = new JSONObject();
-                                jSONObject3.put("code", (int) c60Var.a.a);
-                                String str5 = c60Var.b;
-                                if (str5 != null) {
-                                    jSONObject3.put("message", str5);
-                                }
-                                str4 = "error";
-                                jSONObject = jSONObject3;
-                            } catch (JSONException e) {
-                                throw new RuntimeException("Error encoding AuthenticatorErrorResponse to JSON object", e);
-                            }
-                        } else {
-                            jSONObject = null;
-                        }
-                    }
-                }
-                if (jSONObject != null) {
-                    jSONObject2.put(str4, jSONObject);
-                }
-                y50 y50Var = i09Var.h;
-                if (y50Var != null) {
-                    jSONObject2.put("clientExtensionResults", y50Var.b());
-                } else if (z) {
-                    jSONObject2.put("clientExtensionResults", new JSONObject());
-                }
-                String jSONObject4 = jSONObject2.toString();
-                jSONObject4.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON", jSONObject4);
-                return new a33(jSONObject4, bundle);
-            } catch (JSONException e2) {
-                throw new RuntimeException("Error encoding PublicKeyCredential to JSON object", e2);
+    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
+        int M;
+        int i4;
+        int M2 = (int) ((i2 / 2.0f) - gl.M(70.0f));
+        int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
+        float abs = Math.abs(r8) / M2;
+        int min = Math.min(ep7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        if (z) {
+            paint = this.b;
+        }
+        Paint paint2 = paint;
+        paint2.setAlpha(min);
+        if (z) {
+            M = gl.M(16.0f);
+            i4 = 4;
+        } else {
+            M = gl.M(12.0f);
+            i4 = 2;
+        }
+        int i5 = i4 / 2;
+        canvas.drawRect(cos - i5, (i3 - M) / 2, cos + i5, (i3 + M) / 2, paint2);
+    }
+
+    public final void b(float f) {
+        this.n = f;
+        if (Math.abs(f) < 0.099d) {
+            f = Math.abs(f);
+        }
+        this.f = String.format("%.1fº", Float.valueOf(f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public float getRotation() {
+        return this.n;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        float f = ((-this.n) * 2.0f) % 5.0f;
+        int floor = (int) Math.floor(r0 / 5.0f);
+        int i = 0;
+        while (true) {
+            Paint paint = this.b;
+            if (i >= 16) {
+                c43 c43Var = this;
+                Canvas canvas2 = canvas;
+                paint.setAlpha(ep7.d4);
+                float M = (width - gl.M(2.5f)) / 2;
+                RectF rectF = c43Var.r;
+                rectF.left = M;
+                rectF.top = km8.D(22.0f, height, 2);
+                rectF.right = (gl.M(2.5f) + width) / 2;
+                rectF.bottom = (gl.M(22.0f) + height) / 2;
+                canvas2.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint);
+                String str = c43Var.f;
+                TextPaint textPaint = c43Var.h;
+                canvas2.drawText(c43Var.f, (width - textPaint.measureText(str)) / 2.0f, gl.M(14.0f), textPaint);
+                return;
             }
-        } catch (Throwable th) {
-            throw new a23("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
+            Paint paint2 = this.a;
+            c43 c43Var2 = this;
+            Canvas canvas3 = canvas;
+            c43Var2.a(canvas3, i, f, width, height, i == floor || (i == 0 && floor == -1), (i < floor || (i == 0 && f < 0.0f)) ? paint : paint2);
+            int i2 = i;
+            if (i2 != 0) {
+                int i3 = -i2;
+                c43Var2.a(canvas3, i3, f, width, height, i3 == floor + 1, i3 > floor ? paint : paint2);
+            }
+            i = i2 + 1;
+            this = c43Var2;
+            canvas = canvas3;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final k09 d(z23 z23Var) {
-        x50 x50Var;
-        e60 e60Var;
-        x50 x50Var2;
-        JSONArray jSONArray;
-        String str;
-        ArrayList arrayList;
-        long j;
-        LinkedHashMap linkedHashMap = j09.a;
-        String str2 = z23Var.d;
-        Context context = this.e;
-        context.getClass();
-        if (a25.e.c(context, b25.a) == 0) {
-            PackageManager packageManager = context.getPackageManager();
-            packageManager.getClass();
-            if (Build.VERSION.SDK_INT >= 28) {
-                PackageInfo packageInfo = packageManager.getPackageInfo("com.google.android.gms", 0);
-                packageInfo.getClass();
-                j = gp.u(packageInfo);
-            } else {
-                j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), gl.M(400.0f)), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        if (actionMasked == 0) {
+            this.s = x;
+            b43 b43Var = this.w;
+            if (b43Var != null) {
+                b43Var.e();
+                return true;
             }
-            if (j > 241217000) {
-                return new k09(str2);
-            }
-        }
-        JSONObject jSONObject = new JSONObject(str2);
-        byte[] a = h0f.a(jSONObject);
-        JSONObject jSONObject2 = jSONObject.getJSONObject("user");
-        String str3 = "id";
-        String string = jSONObject2.getString("id");
-        string.getClass();
-        int i = 11;
-        byte[] decode = Base64.decode(string, 11);
-        decode.getClass();
-        String string2 = jSONObject2.getString("name");
-        String string3 = jSONObject2.getString("displayName");
-        String optString = jSONObject2.optString("icon", "");
-        string3.getClass();
-        if (string3.length() == 0) {
-            throw new JSONException("PublicKeyCredentialCreationOptions UserEntity missing displayName or they are unexpectedly empty");
-        }
-        if (decode.length == 0) {
-            throw new JSONException("PublicKeyCredentialCreationOptions UserEntity missing user id or they are unexpectedly empty");
-        }
-        string2.getClass();
-        if (string2.length() == 0) {
-            throw new JSONException("PublicKeyCredentialCreationOptions UserEntity missing user name or they are unexpectedly empty");
-        }
-        q09 q09Var = new q09(string2, decode, optString, string3);
-        JSONObject jSONObject3 = jSONObject.getJSONObject("rp");
-        String string4 = jSONObject3.getString("id");
-        String optString2 = jSONObject3.optString("name", "");
-        String optString3 = jSONObject3.optString("icon", "");
-        optString3.getClass();
-        if (optString3.length() == 0) {
-            optString3 = null;
-        }
-        optString2.getClass();
-        if (optString2.length() == 0) {
-            throw new JSONException("PublicKeyCredentialCreationOptions rp name is missing or unexpectedly empty");
-        }
-        string4.getClass();
-        if (string4.length() == 0) {
-            throw new JSONException("PublicKeyCredentialCreationOptions rp ID is missing or unexpectedly empty");
-        }
-        n09 n09Var = new n09(string4, optString2, optString3);
-        JSONArray jSONArray2 = jSONObject.getJSONArray("pubKeyCredParams");
-        ArrayList arrayList2 = new ArrayList();
-        int length = jSONArray2.length();
-        int i2 = 0;
-        while (i2 < length) {
-            JSONObject jSONObject4 = jSONArray2.getJSONObject(i2);
-            LinkedHashMap linkedHashMap2 = j09.a;
-            int i3 = i2;
-            int i4 = (int) jSONObject4.getLong("alg");
-            String optString4 = jSONObject4.optString(TeXSymbolParser.TYPE_ATTR, "");
-            optString4.getClass();
-            if (optString4.length() == 0) {
-                throw new JSONException("PublicKeyCredentialCreationOptions PublicKeyCredentialParameter type missing or unexpectedly empty");
-            }
-            try {
-                t61.a(i4);
-                arrayList2.add(new m09(optString4, i4));
-            } catch (Throwable unused) {
-            }
-            i2 = i3 + 1;
-        }
-        ArrayList arrayList3 = new ArrayList();
-        LinkedHashMap linkedHashMap3 = j09.a;
-        if (jSONObject.has("excludeCredentials")) {
-            JSONArray jSONArray3 = jSONObject.getJSONArray("excludeCredentials");
-            int length2 = jSONArray3.length();
-            int i5 = 0;
-            while (i5 < length2) {
-                JSONObject jSONObject5 = jSONArray3.getJSONObject(i5);
-                LinkedHashMap linkedHashMap4 = j09.a;
-                String string5 = jSONObject5.getString(str3);
-                string5.getClass();
-                byte[] decode2 = Base64.decode(string5, i);
-                decode2.getClass();
-                String string6 = jSONObject5.getString(TeXSymbolParser.TYPE_ATTR);
-                string6.getClass();
-                if (string6.length() == 0) {
-                    throw new JSONException("PublicKeyCredentialDescriptor type value is not found or unexpectedly empty");
+        } else {
+            if (actionMasked == 1 || actionMasked == 3) {
+                b43 b43Var2 = this.w;
+                if (b43Var2 != null) {
+                    b43Var2.c();
                 }
-                if (decode2.length == 0) {
-                    throw new JSONException("PublicKeyCredentialDescriptor id value is not found or unexpectedly empty");
-                }
-                if (jSONObject5.has("transports")) {
-                    jSONArray = jSONArray3;
-                    arrayList = new ArrayList();
-                    JSONArray jSONArray4 = jSONObject5.getJSONArray("transports");
-                    int length3 = jSONArray4.length();
-                    str = str3;
-                    int i6 = 0;
-                    while (i6 < length3) {
-                        try {
-                            int i7 = i6;
-                            arrayList.add(Transport.a(jSONArray4.getString(i6)));
-                            i6 = i7 + 1;
-                        } catch (c8c e) {
-                            throw new y23(new i1((byte) 4), e.getMessage());
+                gl.h2(String.format("%.1f°", Float.valueOf(this.n)));
+                return true;
+            }
+            if (actionMasked == 2) {
+                float f = mqb.f(this.n, (float) ((((this.s - x) / gl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                if (Build.VERSION.SDK_INT >= 27) {
+                    try {
+                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
+                            performHapticFeedback(3, 1);
+                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
+                            gl.X3(this);
                         }
+                    } catch (Exception unused) {
                     }
-                } else {
-                    jSONArray = jSONArray3;
-                    str = str3;
-                    arrayList = null;
                 }
-                arrayList3.add(new l09(string6, decode2, arrayList));
-                i5++;
-                jSONArray3 = jSONArray;
-                str3 = str;
-                i = 11;
+                if (Math.abs(f - this.n) > 0.001d) {
+                    if (Math.abs(f) < 0.05d) {
+                        f = 0.0f;
+                    }
+                    b(f);
+                    b43 b43Var3 = this.w;
+                    if (b43Var3 != null) {
+                        b43Var3.f(this.n);
+                    }
+                    this.s = x;
+                }
             }
         }
-        LinkedHashMap linkedHashMap5 = j09.a;
-        String optString5 = jSONObject.optString("attestation", "none");
-        optString5.getClass();
-        dz a2 = dz.a(optString5.length() != 0 ? optString5 : "none");
-        Double valueOf = jSONObject.has("timeout") ? Double.valueOf(jSONObject.getLong("timeout") / 1000.0d) : null;
-        if (jSONObject.has("authenticatorSelection")) {
-            JSONObject jSONObject6 = jSONObject.getJSONObject("authenticatorSelection");
-            boolean optBoolean = jSONObject6.optBoolean("requireResidentKey", false);
-            String optString6 = jSONObject6.optString("residentKey", "");
-            optString6.getClass();
-            jg9 a3 = optString6.length() > 0 ? jg9.a(optString6) : null;
-            Boolean valueOf2 = Boolean.valueOf(optBoolean);
-            String optString7 = jSONObject6.optString("authenticatorAttachment", "");
-            optString7.getClass();
-            bz a4 = optString7.length() > 0 ? bz.a(optString7) : null;
-            x50Var = null;
-            e60Var = new e60(a4 == null ? null : a4.a, valueOf2, null, a3 == null ? null : a3.a);
-        } else {
-            x50Var = null;
-            e60Var = null;
-        }
-        if (jSONObject.has("extensions")) {
-            JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
-            String optString8 = jSONObject7.optString("appid", "");
-            optString8.getClass();
-            x50Var2 = new x50(optString8.length() > 0 ? new ub4(optString8) : x50Var, null, jSONObject7.optBoolean("uvm", false) ? new vec(true) : x50Var, null, null, null, null, null, jSONObject7.optBoolean("thirdPartyPayment", false) ? new z25(true) : x50Var, null, null, null);
-        } else {
-            x50Var2 = x50Var;
-        }
-        return new k09(n09Var, q09Var, a, arrayList2, valueOf, arrayList3, e60Var, null, null, a2.a, x50Var2, null, null);
+        return true;
+    }
+
+    public void setAspectLock(boolean z) {
+        this.c.setColorFilter(z ? new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setListener(b43 b43Var) {
+        this.w = b43Var;
+    }
+
+    public void setMirrored(boolean z) {
+        this.e.setColorFilter(z ? new PorterDuffColorFilter(pqb.w0(null, pqb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setRotated(boolean z) {
+        this.d.setColorFilter(z ? new PorterDuffColorFilter(pqb.w0(null, pqb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setFreeform(boolean z) {
     }
 }

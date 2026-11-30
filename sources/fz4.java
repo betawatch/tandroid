@@ -1,44 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class fz4 extends sxa {
-    public final /* synthetic */ byte y3 = 0;
-    public final /* synthetic */ nz0 z3;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class fz4 implements j05, tz4 {
+    public final int a;
+    public final /* synthetic */ gz4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz4(rz4 rz4Var, Context context, int i, long j, wqb wqbVar) {
-        super(context, i, j, wqbVar, null);
-        this.z3 = rz4Var;
+    public fz4(gz4 gz4Var, int i) {
+        this.b = gz4Var;
+        this.a = i;
     }
 
-    @Override // my0
-    public final int O() {
-        switch (this.y3) {
-            case 1:
-                return ((sxa) this.z3).O();
-            default:
-                return super.O();
-        }
+    @Override // tz4
+    public final int a() {
+        boolean c = me4.c(this.a);
+        gz4 gz4Var = this.b;
+        return c ? gz4Var.s : gz4Var.q;
     }
 
-    @Override // sxa, my0, bh0
-    public final d41 j() {
-        switch (this.y3) {
-            case 0:
-                rz4 rz4Var = (rz4) this.z3;
-                return new d41(rz4Var.c, rz4Var.J0);
-            default:
-                return super.j();
-        }
+    @Override // tz4
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz4(sxa sxaVar, Context context, int i, long j, wqb wqbVar, View view) {
-        super(context, i, j, wqbVar, view);
-        this.z3 = sxaVar;
+    @Override // j05
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
+    }
+
+    @Override // tz4
+    public final int f() {
+        boolean c = me4.c(this.a);
+        gz4 gz4Var = this.b;
+        return c ? gz4Var.n : gz4Var.m;
+    }
+
+    @Override // tz4
+    public final int g() {
+        boolean c = me4.c(this.a);
+        gz4 gz4Var = this.b;
+        return c ? gz4Var.r : gz4Var.p;
+    }
+
+    @Override // tz4
+    public final boolean h() {
+        return true;
     }
 }

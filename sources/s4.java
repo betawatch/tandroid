@@ -5,7 +5,7 @@ import android.os.Build;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class s4 {
     public static final s4 e;
@@ -17,7 +17,7 @@ public final class s4 {
     public final Object a;
     public final int b;
     public final Class c;
-    public final z44 d;
+    public final d44 d;
 
     static {
         new s4(1, (String) null);
@@ -67,9 +67,9 @@ public final class s4 {
         new s4(i2 >= 34 ? u4.e() : null, R.id.accessibilityActionScrollInDirection, null, null, null);
     }
 
-    public s4(Object obj, int i2, String str, z44 z44Var, Class cls) {
+    public s4(Object obj, int i2, String str, d44 d44Var, Class cls) {
         this.b = i2;
-        this.d = z44Var;
+        this.d = d44Var;
         if (obj == null) {
             this.a = new AccessibilityNodeInfo.AccessibilityAction(i2, str);
         } else {

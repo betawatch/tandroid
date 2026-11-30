@@ -1,53 +1,39 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nnc implements n4 {
-    public final /* synthetic */ pnc a;
+public final class nnc extends ex5 {
+    public final /* synthetic */ TLRPC.User m1;
+    public final /* synthetic */ TLRPC.Chat n1;
+    public final /* synthetic */ String o1;
+    public final /* synthetic */ TLRPC.InputPeer p1;
+    public final /* synthetic */ boolean q1;
+    public final /* synthetic */ boolean r1;
+    public final /* synthetic */ Activity s1;
+    public final /* synthetic */ e t1;
+    public final /* synthetic */ k5 u1;
 
-    public nnc(pnc pncVar) {
-        this.a = pncVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nnc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
+        super(context, chat);
+        this.m1 = user;
+        this.n1 = chat2;
+        this.o1 = str;
+        this.p1 = inputPeer;
+        this.q1 = z;
+        this.r1 = z2;
+        this.s1 = activity;
+        this.t1 = eVar;
+        this.u1 = k5Var;
     }
 
-    public final void a() {
-        pnc pncVar = this.a;
-        if (pncVar.p0 != 17) {
-            if (pncVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                pncVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    pncVar.i(new l0c(this, (byte) 29));
-                    return;
-                }
-                return;
-            }
-        }
-        Intent intent = new Intent(pncVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", pncVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", pncVar.U0);
-        intent.putExtra("can_video_call", pncVar.U0);
-        intent.putExtra("account", pncVar.a);
-        try {
-            pncVar.b.startService(intent);
-        } catch (Throwable th) {
-            fd4.g(th, true);
-        }
-    }
-
-    public final void b() {
-        pnc pncVar = this.a;
-        if (pncVar.p0 == 17) {
-            pncVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            pncVar.u0.b();
-        }
+    @Override // ex5
+    public final void E0() {
+        pnc.b(this.m1, this.n1, this.o1, this.p1, true, this.q1, this.r1, false, this.s1, this.t1, this.u1, false, false, false);
     }
 }

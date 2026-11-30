@@ -1,38 +1,20 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class mh7 {
-    public long a;
-    public long b;
+    public final char a;
+    public final int b;
+    public final mh7 c;
+    public final int d;
 
-    public static mh7 a(long j, long j2) {
-        mh7 mh7Var = new mh7();
-        mh7Var.a = j;
-        mh7Var.b = j2;
-        return mh7Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mh7.class == obj.getClass()) {
-            mh7 mh7Var = (mh7) obj;
-            if (this.a == mh7Var.a && this.b == mh7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    public mh7(char c, ht3 ht3Var, int i, mh7 mh7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
+        this.b = i;
+        this.c = mh7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(ht3Var.a[i].charset()).length;
+        length = (mh7Var == null ? 0 : mh7Var.b) != i ? length + 3 : length;
+        this.d = mh7Var != null ? length + mh7Var.d : length;
     }
 }

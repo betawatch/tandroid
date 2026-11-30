@@ -1,24 +1,80 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r49 extends ImageReceiver {
-    public final /* synthetic */ t49 K1;
+public final class r49 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r49(t49 t49Var) {
-        super(null);
-        this.K1 = t49Var;
+    public r49(Context context, kqb kqbVar) {
+        super(context);
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        nrb.O(radioButton, pqb.D5, pqb.E5, kqbVar);
+        boolean z = sc6.a0;
+        addView(radioButton, que.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nrb.X(textView, pqb.j5, kqbVar);
+        km8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
+        boolean z2 = sc6.a0;
+        addView(textView, que.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        nrb.X(textView2, pqb.y6, kqbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((sc6.a0 ? 5 : 3) | 16);
+        textView2.setVisibility(8);
+        boolean z3 = sc6.a0;
+        addView(textView2, que.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - gl.M(72.0f), TLObject.FLAG_30), i2);
         }
-        return super.h0(drawable, str, i, z, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        int M = gl.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + gl.M(4.0f);
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

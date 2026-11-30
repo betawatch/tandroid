@@ -1,139 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class oo8 extends View {
-    public final /* synthetic */ po8 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class oo8 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final c81 c;
+    public final FrameLayout d;
+    public final v9b e;
+    public boolean f;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oo8(po8 po8Var, Context context) {
-        super(context);
-        this.a = po8Var;
+    public oo8(Activity activity, int i, g63 g63Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = pdc.h(i).f();
+        c81 c81Var = new c81(this, getContext());
+        this.c = c81Var;
+        j88 j88Var = new j88(getContext(), null);
+        mb0 mb0Var = j88Var.a;
+        mb0Var.getAvatarDrawable().q(f);
+        mb0Var.g(f, mb0Var.getAvatarDrawable());
+        String r = cec.r(f);
+        ff0 ff0Var = j88Var.b;
+        ff0Var.l(yv3.m(r, ff0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        j88Var.b(sc6.M0(2131745717, null), false);
+        c81Var.addView(j88Var, que.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+        c81Var.addView(imageView, que.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(c81Var, que.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        v9b v9bVar = new v9b(getContext(), g63Var);
+        this.e = v9bVar;
+        v9bVar.s0 = true;
+        v9bVar.setTranslationY(gl.M(8.0f));
+        frameLayout.addView(v9bVar, que.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, que.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(pqb.b0(gl.M(22.0f), en2.o(-16777216, ep7.F1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(sc6.M0(2131745974, null));
+        frameLayout2.addView(textView, que.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, que.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, que.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, que.c(-1.0f, -1));
+        c81Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        po8 po8Var = this.a;
-        dn8 dn8Var = po8Var.w;
-        ImageReceiver imageReceiver2 = po8Var.c;
-        ImageReceiver imageReceiver3 = po8Var.d;
-        if (po8Var.s) {
-            imageReceiver2.d0(ep5.b(po8Var.r), null, sq3.f(po8Var.r, brb.a7, 0.5f, null), "webp", null, 1);
-            if (s67.W3(po8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.b0(ep5.d(s67.F1(po8Var.r), po8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!po8Var.e) {
-                    if (po8Var.h == 0.0f) {
-                        po8Var.h = 1.0f;
-                        if (imageReceiver.y() != null) {
-                            imageReceiver.y().I(0, false, false);
-                        }
-                    }
-                    if (imageReceiver.y() != null) {
-                        imageReceiver.y().start();
-                    }
-                    if (imageReceiver.y() != null && imageReceiver.y().v() && dn8Var.v3) {
-                        hm.r(dn8Var.m3);
-                        hm.d3(dn8Var.m3, 0L);
-                    }
-                } else if (imageReceiver.y() != null) {
-                    imageReceiver.y().stop();
-                }
-                if (po8Var.f) {
-                    if (imageReceiver2.y() != null) {
-                        imageReceiver2.y().stop();
-                    }
-                } else if (imageReceiver2.y() != null) {
-                    imageReceiver2.y().start();
-                }
-                z = po8Var.f;
-                float f = po8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        po8Var.n = f - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f != 1.0f) {
-                    po8Var.n = f + 0.10666667f;
-                    invalidate();
-                }
-                po8Var.n = Utilities.i(po8Var.n, 1.0f, 0.0f);
-                z2 = po8Var.e;
-                float f2 = po8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        po8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    po8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                po8Var.h = Utilities.i(po8Var.h, 1.0f, 0.0f);
-                float f3 = dn8Var.s3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((po8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.h(canvas, null);
-                if (po8Var.h == 0.0f) {
-                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(po8Var.h);
-                    imageReceiver.h(canvas, null);
-                    return;
-                }
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
                 return;
             }
+            this.f = z2;
+            view = this.c;
+        } else {
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
         }
-        imageReceiver = imageReceiver3;
-        if (!po8Var.e) {
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
         }
-        if (po8Var.f) {
-        }
-        z = po8Var.f;
-        float f6 = po8Var.n;
-        if (z) {
-        }
-        po8Var.n = Utilities.i(po8Var.n, 1.0f, 0.0f);
-        z2 = po8Var.e;
-        float f22 = po8Var.h;
-        if (z2) {
-        }
-        po8Var.h = Utilities.i(po8Var.h, 1.0f, 0.0f);
-        float f32 = dn8Var.s3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((po8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.h(canvas, null);
-        if (po8Var.h == 0.0f) {
-        }
+    }
+
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(gm.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

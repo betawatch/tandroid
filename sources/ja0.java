@@ -1,37 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ja0 extends a13 {
-    public final String a;
-    public final String b;
+public final class ja0 {
+    public final Integer a;
 
-    public ja0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public ja0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a13) {
-            ja0 ja0Var = (ja0) ((a13) obj);
-            if (this.a.equals(ja0Var.a) && this.b.equals(ja0Var.b)) {
-                return true;
-            }
+        if (obj instanceof ja0) {
+            return this.a.equals(((ja0) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return b10.k(sb, this.b, "}");
+        return "ProductData{productId=" + this.a + "}";
     }
 }

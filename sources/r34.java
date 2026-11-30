@@ -1,123 +1,68 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class r34 {
+    public static final r34 E;
+    public static final /* synthetic */ r34[] F;
+    public static final r34 a;
+    public static final r34 b;
+    public static final r34 c;
+    public static final r34 d;
+    public static final r34 e;
+    public static final r34 f;
+    public static final r34 h;
+    public static final r34 n;
+    public static final r34 r;
+    public static final r34 s;
+    public static final r34 w;
+    public static final r34 x;
+    public static final r34 y;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class r34 extends t99 {
-    public final boolean c;
-    public final /* synthetic */ t34 d;
-
-    public r34(t34 t34Var, boolean z) {
-        this.d = t34Var;
-        this.c = z;
+    static {
+        r34 r34Var = new r34("ERROR_CORRECTION", 0);
+        a = r34Var;
+        r34 r34Var2 = new r34("CHARACTER_SET", 1);
+        b = r34Var2;
+        r34 r34Var3 = new r34("DATA_MATRIX_SHAPE", 2);
+        r34 r34Var4 = new r34("DATA_MATRIX_COMPACT", 3);
+        r34 r34Var5 = new r34("MIN_SIZE", 4);
+        r34 r34Var6 = new r34("MAX_SIZE", 5);
+        r34 r34Var7 = new r34("MARGIN", 6);
+        c = r34Var7;
+        r34 r34Var8 = new r34("PDF417_COMPACT", 7);
+        d = r34Var8;
+        r34 r34Var9 = new r34("PDF417_COMPACTION", 8);
+        e = r34Var9;
+        r34 r34Var10 = new r34("PDF417_DIMENSIONS", 9);
+        f = r34Var10;
+        r34 r34Var11 = new r34("PDF417_AUTO_ECI", 10);
+        h = r34Var11;
+        r34 r34Var12 = new r34("AZTEC_LAYERS", 11);
+        n = r34Var12;
+        r34 r34Var13 = new r34("QR_VERSION", 12);
+        r = r34Var13;
+        r34 r34Var14 = new r34("QR_MASK_PATTERN", 13);
+        s = r34Var14;
+        r34 r34Var15 = new r34("QR_COMPACT", 14);
+        w = r34Var15;
+        r34 r34Var16 = new r34("GS1_FORMAT", 15);
+        x = r34Var16;
+        r34 r34Var17 = new r34("FORCE_CODE_SET", 16);
+        y = r34Var17;
+        r34 r34Var18 = new r34("FORCE_C40", 17);
+        r34 r34Var19 = new r34("CODE128_COMPACT", 18);
+        E = r34Var19;
+        F = new r34[]{r34Var, r34Var2, r34Var3, r34Var4, r34Var5, r34Var6, r34Var7, r34Var8, r34Var9, r34Var10, r34Var11, r34Var12, r34Var13, r34Var14, r34Var15, r34Var16, r34Var17, r34Var18, r34Var19};
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return true;
+    public static r34 valueOf(String str) {
+        return (r34) Enum.valueOf(r34.class, str);
     }
 
-    @Override // aa9
-    public final int b() {
-        boolean z = this.c;
-        t34 t34Var = this.d;
-        return (z ? t34Var.o1 : t34Var.n1).size();
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        ArrayList<TLRPC.Document> arrayList;
-        ep5 k;
-        df0 df0Var = (df0) xa9Var.a;
-        boolean z = this.c;
-        t34 t34Var = this.d;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) (z ? t34Var.o1 : t34Var.n1).get(i);
-        df0Var.setTag(stickerSetCovered);
-        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-            arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-        } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-            TLRPC.TL_messages_stickerSet n0 = iu6.d0(t34Var.d1).n0(iu6.b0(stickerSetCovered.set), false);
-            arrayList = n0 == null ? null : n0.documents;
-        } else {
-            arrayList = stickerSetCovered.covers;
-        }
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null) {
-            if (arrayList == null || arrayList.isEmpty()) {
-                document = null;
-            } else {
-                if (stickerSetCovered.set != null) {
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        if (arrayList.get(i2).id == stickerSetCovered.set.thumb_document_id) {
-                            document = arrayList.get(i2);
-                            break;
-                        }
-                    }
-                }
-                document = null;
-                if (document == null) {
-                    document = arrayList.get(0);
-                }
-            }
-        }
-        if (document != null) {
-            if (z) {
-                df0Var.setColorFilter(s67.B4(document) ? brb.n0(t34Var.a2) : null);
-            }
-            TLObject w = ad4.w(stickerSetCovered.set.thumbs, 90, false, null, false);
-            gjb d = sq3.d(stickerSetCovered.set.thumbs, brb.c7, 0.2f, false);
-            if (d != null) {
-                d.e = 512;
-                d.f = 512;
-            }
-            if (w == null || s67.M4(document)) {
-                w = document;
-            }
-            boolean z2 = w instanceof TLRPC.Document;
-            if (z2) {
-                k = ep5.c(ad4.w(document.thumbs, 90, false, null, false), document);
-            } else if (!(w instanceof TLRPC.PhotoSize)) {
-                return;
-            } else {
-                k = ep5.k((TLRPC.PhotoSize) w, document, stickerSetCovered.set.thumb_version);
-            }
-            ep5 ep5Var = k;
-            if (ep5Var != null) {
-                String str = !ga6.e(z ? 16388 : 1) ? "30_30_firstframe" : "30_30";
-                if (z2 && (s67.K2(document, true) || s67.M4(document))) {
-                    if (d != null) {
-                        df0Var.q(ep5.b(document), str, d, stickerSetCovered);
-                        return;
-                    } else {
-                        df0Var.j(ep5.b(document), str, ep5Var, null, 0, stickerSetCovered);
-                        return;
-                    }
-                }
-                if (ep5Var.p == 1) {
-                    df0Var.o(ep5Var, str, "tgs", d, stickerSetCovered);
-                } else {
-                    df0Var.o(ep5Var, null, "webp", d, stickerSetCovered);
-                }
-            }
-        }
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        q34 q34Var = new q34(this, this.d.getContext());
-        q34Var.u(hm.L(24.0f), hm.L(24.0f));
-        q34Var.setLayerNum(1);
-        q34Var.setAspectFit(true);
-        q34Var.setLayoutParams(new ja9(hm.L(34.0f), hm.L(34.0f)));
-        return new e99(q34Var);
+    public static r34[] values() {
+        return (r34[]) F.clone();
     }
 }

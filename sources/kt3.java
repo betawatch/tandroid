@@ -1,200 +1,169 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class kt3 implements Comparable {
-    public static final long b;
-    public static final long c;
-    public static final /* synthetic */ int d = 0;
-    public final long a;
+public final class kt3 extends tf0 {
+    public static final Logger p = Logger.getLogger(kt3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public x93 m;
+    public iu9 n;
+    public ArrayList o;
 
-    static {
-        int i = mt3.a;
-        b = wme.a(4611686018427387903L);
-        c = wme.a(-4611686018427387903L);
-    }
-
-    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
-        CharSequence charSequence;
-        sb.append(i);
-        if (i2 != 0) {
-            sb.append('.');
-            String valueOf = String.valueOf(i2);
-            valueOf.getClass();
-            if (i3 < 0) {
-                no5.i(te4.n(i3, "Desired length ", " is less than zero."));
-                return;
-            }
-            if (i3 <= valueOf.length()) {
-                charSequence = valueOf.subSequence(0, valueOf.length());
-            } else {
-                StringBuilder sb2 = new StringBuilder(i3);
-                int length = i3 - valueOf.length();
-                int i4 = 1;
-                if (1 <= length) {
-                    while (true) {
-                        sb2.append('0');
-                        if (i4 == length) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-                sb2.append((CharSequence) valueOf);
-                charSequence = sb2;
-            }
-            String obj = charSequence.toString();
-            int i5 = -1;
-            int length2 = obj.length() - 1;
-            if (length2 >= 0) {
-                while (true) {
-                    int i6 = length2 - 1;
-                    if (obj.charAt(length2) == '0') {
-                        if (i6 < 0) {
-                            break;
-                        } else {
-                            length2 = i6;
-                        }
-                    } else {
-                        i5 = length2;
-                        break;
-                    }
-                }
-            }
-            int i7 = i5 + 1;
-            if (z || i7 >= 3) {
-                sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
-            } else {
-                sb.append((CharSequence) obj, 0, i7);
+    @Override // tf0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = wse.f(byteBuffer);
+        int a = wse.a(byteBuffer.get());
+        int i = a >>> 7;
+        this.e = i;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i == 1) {
+            this.k = wse.f(byteBuffer);
+        }
+        if (this.f == 1) {
+            int a2 = wse.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
         }
-        sb.append(str);
-    }
-
-    public static int b(long j, long j2) {
-        long j3 = j ^ j2;
-        if (j3 >= 0 && (((int) j3) & 1) != 0) {
-            int i = (((int) j) & 1) - (((int) j2) & 1);
-            return j < 0 ? -i : i;
+        if (this.g == 1) {
+            this.l = wse.f(byteBuffer);
         }
-        if (j < j2) {
-            return -1;
+        int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i3 = i2 + 2;
+        Logger logger = p;
+        if (a3 > i3) {
+            tf0 a4 = ts7.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i2 += a5;
+            if (a4 instanceof x93) {
+                this.m = (x93) a4;
+            }
         }
-        return j == j2 ? 0 : 1;
-    }
-
-    public static final boolean c(long j) {
-        return j == b || j == c;
-    }
-
-    public static final long d(long j, ot3 ot3Var) {
-        if (j == b) {
-            return Long.MAX_VALUE;
+        int position2 = byteBuffer.position();
+        if (a() > i2 + 2) {
+            tf0 a6 = ts7.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i2 += a7;
+            if (a6 instanceof iu9) {
+                this.n = (iu9) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
         }
-        if (j == c) {
-            return Long.MIN_VALUE;
+        while (a() - i2 > 2) {
+            int position3 = byteBuffer.position();
+            tf0 a8 = ts7.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i2 += a9;
+            this.o.add(a8);
         }
-        return ot3Var.a.convert(j >> 1, ((((int) j) & 1) == 0 ? ot3.b : ot3.c).a);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return b(this.a, ((kt3) obj).a);
+    public final int c() {
+        int i = this.e > 0 ? 7 : 5;
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        y30 y30Var = this.m.j;
+        int i2 = 0;
+        if (y30Var != null) {
+            if (y30Var.e != 2) {
+                n1d.c("can't serialize that yet");
+                return 0;
+            }
+            i2 = 4;
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0057, code lost:
+    
+        if (r2 == null) goto L34;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final boolean equals(Object obj) {
-        if (obj instanceof kt3) {
-            return this.a == ((kt3) obj).a;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && kt3.class == obj.getClass()) {
+            kt3 kt3Var = (kt3) obj;
+            if (this.f == kt3Var.f && this.i == kt3Var.i && this.k == kt3Var.k && this.d == kt3Var.d && this.l == kt3Var.l && this.g == kt3Var.g && this.e == kt3Var.e && this.h == kt3Var.h) {
+                String str = this.j;
+                String str2 = kt3Var.j;
+                if (str == null ? str2 == null : str.equals(str2)) {
+                    x93 x93Var = this.m;
+                    x93 x93Var2 = kt3Var.m;
+                    if (x93Var != null) {
+                        if (x93Var != x93Var2) {
+                            return false;
+                        }
+                    }
+                    ArrayList arrayList = this.o;
+                    ArrayList arrayList2 = kt3Var.o;
+                    if (arrayList == null ? arrayList2 == null : arrayList.equals(arrayList2)) {
+                        iu9 iu9Var = this.n;
+                        iu9 iu9Var2 = kt3Var.n;
+                        if (iu9Var != null) {
+                            if (iu9Var.equals(iu9Var2)) {
+                                return true;
+                            }
+                        } else if (iu9Var2 == null) {
+                            return true;
+                        }
+                    }
+                }
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
+        int i = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int hashCode = (((((i + (str != null ? str.hashCode() : 0)) * 961) + this.k) * 31) + this.l) * 31;
+        x93 x93Var = this.m;
+        int hashCode2 = (hashCode + (x93Var != null ? x93Var.hashCode() : 0)) * 31;
+        iu9 iu9Var = this.n;
+        int i2 = (hashCode2 + (iu9Var != null ? iu9Var.d : 0)) * 31;
+        ArrayList arrayList = this.o;
+        return i2 + (arrayList != null ? arrayList.hashCode() : 0);
     }
 
     public final String toString() {
-        int i;
-        long j = this.a;
-        if (j == 0) {
-            return "0s";
-        }
-        if (j == b) {
-            return "Infinity";
-        }
-        if (j == c) {
-            return "-Infinity";
-        }
-        int i2 = 0;
-        boolean z = j < 0;
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            sb.append('-');
-        }
-        if (j < 0) {
-            j = (((int) j) & 1) + ((-(j >> 1)) << 1);
-            int i3 = mt3.a;
-        }
-        long d2 = d(j, ot3.h);
-        int d3 = c(j) ? 0 : (int) (d(j, ot3.f) % 24);
-        int d4 = c(j) ? 0 : (int) (d(j, ot3.e) % 60);
-        int d5 = c(j) ? 0 : (int) (d(j, ot3.d) % 60);
-        if (c(j)) {
-            i = 0;
-        } else {
-            int i4 = ((int) j) & 1;
-            long j2 = j >> 1;
-            i = (int) (i4 == 1 ? (j2 % 1000) * 1000000 : j2 % 1000000000);
-        }
-        boolean z2 = d2 != 0;
-        boolean z3 = d3 != 0;
-        boolean z4 = d4 != 0;
-        boolean z5 = (d5 == 0 && i == 0) ? false : true;
-        if (z2) {
-            sb.append(d2);
-            sb.append('d');
-            i2 = 1;
-        }
-        if (z3 || (z2 && (z4 || z5))) {
-            int i5 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d3);
-            sb.append('h');
-            i2 = i5;
-        }
-        if (z4 || (z5 && (z3 || z2))) {
-            int i6 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d4);
-            sb.append('m');
-            i2 = i6;
-        }
-        if (z5) {
-            int i7 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            if (d5 != 0 || z2 || z3 || z4) {
-                a(sb, d5, i, 9, "s", false);
-            } else if (i >= 1000000) {
-                a(sb, i / 1000000, i % 1000000, 6, "ms", false);
-            } else if (i >= 1000) {
-                a(sb, i / 1000, i % 1000, 3, "us", false);
-            } else {
-                sb.append(i);
-                sb.append("ns");
-            }
-            i2 = i7;
-        }
-        if (z && i2 > 1) {
-            sb.insert(1, '(').append(')');
-        }
-        return sb.toString();
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

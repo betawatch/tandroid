@@ -1,46 +1,32 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class uk {
-    public final long a;
-    public final cvb b;
-    public final int c;
-    public final s17 d;
-    public final long e;
-    public final cvb f;
-    public final int g;
-    public final s17 h;
-    public final long i;
-    public final long j;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class uk extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public uk(long j, cvb cvbVar, int i, s17 s17Var, long j2, cvb cvbVar2, int i2, s17 s17Var2, long j3, long j4) {
-        this.a = j;
-        this.b = cvbVar;
-        this.c = i;
-        this.d = s17Var;
-        this.e = j2;
-        this.f = cvbVar2;
-        this.g = i2;
-        this.h = s17Var2;
-        this.i = j3;
-        this.j = j4;
+    public /* synthetic */ uk(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                break;
+            case 1:
+                gl.C2(this.b);
+                break;
+            default:
+                gl.C2(this.b);
+                break;
         }
-        if (obj == null || uk.class != obj.getClass()) {
-            return false;
-        }
-        uk ukVar = (uk) obj;
-        return this.a == ukVar.a && this.c == ukVar.c && this.e == ukVar.e && this.g == ukVar.g && this.i == ukVar.i && this.j == ukVar.j && this.b.equals(ukVar.b) && Objects.equals(this.d, ukVar.d) && Objects.equals(this.f, ukVar.f) && Objects.equals(this.h, ukVar.h);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

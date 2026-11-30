@@ -1,301 +1,32 @@
 // default package
 
-import android.hardware.Camera;
-import android.widget.TextView;
-import java.io.File;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraInfo;
-import org.telegram.messenger.camera.CameraSession;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ms6 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ms6 implements gfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ ot6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    public /* synthetic */ ms6(rw2 rw2Var, HashMap hashMap, HashMap hashMap2, boolean z, HashMap hashMap3, ArrayList arrayList, HashMap hashMap4, boolean[] zArr) {
-        this.a = (byte) 2;
-        this.c = rw2Var;
-        this.e = hashMap;
-        this.f = hashMap2;
-        this.b = z;
-        this.h = hashMap3;
-        this.d = arrayList;
-        this.n = hashMap4;
-        this.r = zArr;
+    public /* synthetic */ ms6(ot6 ot6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = ot6Var;
+        this.c = stickerSet;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        boolean z;
-        switch (this.a) {
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        ot6 ot6Var = this.b;
+        switch (b) {
             case 0:
-                iu6 iu6Var = (iu6) this.c;
-                ArrayList arrayList = (ArrayList) this.d;
-                boolean z2 = this.b;
-                ArrayList arrayList2 = (ArrayList) this.e;
-                ArrayList arrayList3 = (ArrayList) this.f;
-                ArrayList arrayList4 = (ArrayList) this.h;
-                zj6 zj6Var = (zj6) this.n;
-                zj6 zj6Var2 = (zj6) this.r;
-                iu6Var.getMessagesController().k4(arrayList, z2);
-                iu6Var.getMessagesController().d4(arrayList2, z2);
-                int size = arrayList3.size();
-                int i = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    TLRPC.Message message = (TLRPC.Message) arrayList3.get(i2);
-                    if ((s67.n1(message) instanceof TLRPC.TL_messageMediaDocument) || (s67.n1(message) instanceof TLRPC.TL_messageMediaPhoto)) {
-                        i++;
-                    }
-                    arrayList4.add(new s67(iu6Var.currentAccount, message, zj6Var, zj6Var2, false, i < 30));
-                }
-                hm.c3(new xs6(iu6Var, arrayList4, r4));
-                break;
-            case 1:
-                ((CameraController) this.c).lambda$recordVideo$14((Camera) this.d, (CameraSession) this.e, this.b, (File) this.f, (CameraInfo) this.h, (CameraController.VideoTakeCallback) this.n, (Runnable) this.r);
-                break;
-            case 2:
-                rw2 rw2Var = (rw2) this.c;
-                HashMap hashMap = (HashMap) this.e;
-                HashMap hashMap2 = (HashMap) this.f;
-                boolean z3 = this.b;
-                HashMap hashMap3 = (HashMap) this.h;
-                ArrayList arrayList5 = (ArrayList) this.d;
-                HashMap hashMap4 = (HashMap) this.n;
-                boolean[] zArr = (boolean[]) this.r;
-                rw2Var.a0 = hashMap;
-                rw2Var.Z = hashMap2;
-                rw2Var.e = false;
-                rw2Var.r = true;
-                if (z3) {
-                    rw2Var.h = true;
-                }
-                if (!rw2Var.x.isEmpty() && rw2Var.h) {
-                    rw2Var.c(rw2Var.x, null, null, null);
-                    rw2Var.x.clear();
-                }
-                hm.c3(new dw2(rw2Var, hashMap3, arrayList5, hashMap4, (byte) 3));
-                if (zArr[0]) {
-                    Utilities.e.d(new vv2(rw2Var, (byte) 8), 300000L);
-                    break;
-                }
-                break;
-            case 3:
-                boolean z4 = this.b;
-                c61 c61Var = (c61) this.c;
-                c cVar = (c) this.d;
-                s65 s65Var = cVar.g;
-                TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.e;
-                n65 n65Var = (n65) this.f;
-                TextView textView = (TextView) this.h;
-                df0 df0Var = (df0) this.n;
-                TextView textView2 = (TextView) this.r;
-                if (z4) {
-                    c61Var.setEnabled((!cVar.M() || cVar.x() == null || cVar.D() == null || c61Var.R) ? false : true);
-                    break;
-                } else {
-                    ArrayList arrayList6 = s65Var.d;
-                    int size2 = arrayList6.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 < size2) {
-                            Object obj = arrayList6.get(i3);
-                            i3++;
-                            TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
-                            if (tonconnectsession2.id == tonconnectsession.id) {
-                                n65Var.e = tonconnectsession2;
-                            }
-                        }
-                    }
-                    TL_wallet.tonConnectSession tonconnectsession3 = n65Var.e;
-                    boolean z5 = (tonconnectsession3.manifest == null || tonconnectsession3.manifest_error != null || tonconnectsession3.closed || tonconnectsession3.closing) ? false : true;
-                    c61Var.setEnabled(z5 && !n65Var.f);
-                    TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession3.manifest;
-                    if (tonconnectmanifest != null) {
-                        str = null;
-                        textView.setText(nd6.V(null, null, 2131742779, tonconnectmanifest.name));
-                        TLRPC.WebDocument webDocument = tonconnectsession3.manifest.icon;
-                        if (webDocument != null) {
-                            df0Var.q(ep5.p(r0d.c(webDocument)), "76_76", null, tonconnectsession3.manifest);
-                        }
-                    } else {
-                        str = null;
-                    }
-                    Integer num = tonconnectsession3.manifest_error;
-                    if (num != null) {
-                        textView2.setText(nd6.a0(str, str, 2131742601, num));
-                        break;
-                    } else if (z5) {
-                        s65Var.getClass();
-                        textView2.setText(nd6.M0(s65.w(n65Var) ? 2131742780 : 2131742782, str));
-                        break;
-                    } else {
-                        textView2.setText(nd6.M0((tonconnectsession3.closed || tonconnectsession3.closing) ? 2131742591 : 2131748501, str));
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                p37 p37Var = (p37) this.c;
-                String str2 = (String) this.d;
-                boolean z6 = this.b;
-                TLObject tLObject = (TLObject) this.e;
-                TLRPC.User user = (TLRPC.User) this.f;
-                String str3 = (String) this.h;
-                nh7 nh7Var = (nh7) this.n;
-                String str4 = (String) this.r;
-                u37 u37Var = p37Var.W;
-                if (str2.equals(p37Var.s0)) {
-                    p37Var.v0 = 0;
-                    if (z6 && tLObject == null) {
-                        p37Var.T(false, user, str2, str3);
-                    } else if (u37Var != null) {
-                        u37Var.b(false);
-                    }
-                    if (tLObject instanceof TLRPC.TL_messages_botResults) {
-                        TLRPC.TL_messages_botResults tL_messages_botResults = (TLRPC.TL_messages_botResults) tLObject;
-                        if (!z6 && tL_messages_botResults.cache_time != 0) {
-                            nh7Var.w1(str4, tL_messages_botResults);
-                        }
-                        p37Var.t0 = tL_messages_botResults.next_offset;
-                        if (p37Var.U == null) {
-                            p37Var.U = tL_messages_botResults.switch_pm;
-                        }
-                        p37Var.V = tL_messages_botResults.switch_webview;
-                        int i4 = 0;
-                        while (i4 < tL_messages_botResults.results.size()) {
-                            TLRPC.BotInlineResult botInlineResult = tL_messages_botResults.results.get(i4);
-                            if (!(botInlineResult.document instanceof TLRPC.TL_document) && !(botInlineResult.photo instanceof TLRPC.TL_photo) && !"game".equals(botInlineResult.type) && botInlineResult.content == null && (botInlineResult.send_message instanceof TLRPC.TL_botInlineMessageMediaAuto)) {
-                                tL_messages_botResults.results.remove(i4);
-                                i4--;
-                            }
-                            botInlineResult.query_id = tL_messages_botResults.query_id;
-                            i4++;
-                        }
-                        if (p37Var.S == null || str3.length() == 0) {
-                            p37Var.S = tL_messages_botResults.results;
-                            p37Var.y0 = tL_messages_botResults.gallery;
-                            z = false;
-                        } else {
-                            p37Var.S.addAll(tL_messages_botResults.results);
-                            if (tL_messages_botResults.results.isEmpty()) {
-                                p37Var.t0 = "";
-                            }
-                            z = true;
-                        }
-                        aj6 aj6Var = p37Var.q0;
-                        if (aj6Var != null) {
-                            hm.r(aj6Var);
-                            p37Var.q0 = null;
-                        }
-                        p37Var.J = null;
-                        p37Var.B0 = null;
-                        p37Var.y = null;
-                        p37Var.E = null;
-                        p37Var.K = null;
-                        p37Var.R = null;
-                        p37Var.N = null;
-                        p37Var.O = null;
-                        p37Var.L = null;
-                        p37Var.Q = null;
-                        p37Var.p0 = false;
-                        u37Var.a((p37Var.S.isEmpty() && p37Var.U == null && p37Var.V == null) ? false : true);
-                        if (z) {
-                            r4 = (p37Var.U == null && p37Var.V == null) ? (byte) 0 : (byte) 1;
-                            p37Var.g(((p37Var.S.size() - tL_messages_botResults.results.size()) + r4) - 1);
-                            p37Var.p((p37Var.S.size() - tL_messages_botResults.results.size()) + r4, tL_messages_botResults.results.size());
-                            break;
-                        } else {
-                            p37Var.f();
-                            break;
-                        }
-                    }
-                }
+                ot6Var.h1(stickerSet.id, false);
                 break;
             default:
-                jaa jaaVar = (jaa) this.c;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-                TLObject tLObject2 = (TLObject) this.e;
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.f;
-                boolean z7 = this.b;
-                s67 s67Var = (s67) this.h;
-                TL_keyboard.KeyboardButtonProto keyboardButtonProto = (TL_keyboard.KeyboardButtonProto) this.n;
-                zv1 zv1Var = (zv1) this.r;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    twoStepVerificationActivity.J = password;
-                    TwoStepVerificationActivity.f0(password);
-                    jaaVar.m0(z7, s67Var, keyboardButtonProto, twoStepVerificationActivity.e0(), twoStepVerificationActivity, zv1Var);
-                    break;
-                }
+                ot6Var.i1(stickerSet.id, false);
                 break;
         }
-    }
-
-    public /* synthetic */ ms6(jaa jaaVar, TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, s67 s67Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, zv1 zv1Var) {
-        this.a = (byte) 5;
-        this.c = jaaVar;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = twoStepVerificationActivity;
-        this.b = z;
-        this.h = s67Var;
-        this.n = keyboardButtonProto;
-        this.r = zv1Var;
-    }
-
-    public /* synthetic */ ms6(Object obj, Serializable serializable, boolean z, Object obj2, Object obj3, Serializable serializable2, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = serializable;
-        this.b = z;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = serializable2;
-        this.n = obj4;
-        this.r = obj5;
-    }
-
-    public /* synthetic */ ms6(CameraController cameraController, Camera camera, CameraSession cameraSession, boolean z, File file, CameraInfo cameraInfo, CameraController.VideoTakeCallback videoTakeCallback, Runnable runnable) {
-        this.a = (byte) 1;
-        this.c = cameraController;
-        this.d = camera;
-        this.e = cameraSession;
-        this.b = z;
-        this.f = file;
-        this.h = cameraInfo;
-        this.n = videoTakeCallback;
-        this.r = runnable;
-    }
-
-    public /* synthetic */ ms6(boolean z, c61 c61Var, c cVar, TL_wallet.tonConnectSession tonconnectsession, n65 n65Var, TextView textView, df0 df0Var, TextView textView2) {
-        this.a = (byte) 3;
-        this.b = z;
-        this.c = c61Var;
-        this.d = cVar;
-        this.e = tonconnectsession;
-        this.f = n65Var;
-        this.h = textView;
-        this.n = df0Var;
-        this.r = textView2;
     }
 }

@@ -1,44 +1,33 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class n5b extends b81 {
-    @Override // b81
-    public final void e(int i, Object obj, kfc kfcVar) {
-        nh7.a0(i).a.c(new p59(i, obj, kfcVar, (byte) 16));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class n5b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o5b b;
+
+    public /* synthetic */ n5b(o5b o5bVar, byte b) {
+        this.a = b;
+        this.b = o5bVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // b81
-    public final void f(int i, Object obj, long j, a81 a81Var) {
-        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
-        Integer num = (Integer) obj;
-        byte b = 2;
-        if (num.intValue() == 1) {
-            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
-            tL_messages_getEmojiStatusGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
-        } else if (num.intValue() == 2) {
-            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
-            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
-        } else if (num.intValue() == 3) {
-            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
-            tL_messages_getEmojiStickerGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
-        } else {
-            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
-            tL_messages_getEmojiGroups2.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o5b o5bVar = this.b;
+        switch (b) {
+            case 0:
+                o5bVar.s.setVisibility(8);
+                break;
+            case 1:
+                o5bVar.s.setVisibility(8);
+                break;
+            default:
+                o5bVar.s.setVisibility(8);
+                break;
         }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new vd7(a81Var, b));
-    }
-
-    @Override // b81
-    public final void g(int i, Object obj, Object obj2) {
-        nh7.a0(i).a.c(new p59(i, obj2, obj, (byte) 17));
     }
 }

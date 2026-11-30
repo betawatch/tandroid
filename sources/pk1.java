@@ -1,27 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class pk1 {
-    public static final ok1 b = new ok1();
-    public final Object a;
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pk1) {
-            return this.a.equals(((pk1) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof nk1) {
-            return ((nk1) obj).toString();
-        }
-        return "Value(" + obj + ')';
-    }
+    public long[] a;
+    public vn4 b;
+    public String c;
+    public String d;
+    public int g;
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public int h = -16777216;
+    public int i = -1;
 }

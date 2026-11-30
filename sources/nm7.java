@@ -1,34 +1,15 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nm7 {
-    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
-    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface nm7 {
+    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 
-    public nm7(String str) {
-        String str2;
-        this.a = str;
-        str2 = "";
-        if (str != null) {
-            Matcher matcher = c.matcher(str);
-            str2 = matcher.find() ? matcher.group(1) : "";
-            Matcher matcher2 = d.matcher(str);
-            this.b = matcher2.find() ? matcher2.group(2) : null;
-        } else {
-            this.b = "UTF-8";
-        }
-        if ("multipart/form-data".equalsIgnoreCase(str2)) {
-            Matcher matcher3 = e.matcher(str);
-            if (matcher3.find()) {
-                matcher3.group(2);
-            }
-        }
-    }
+    int getMeasuredHeight();
+
+    int getTop();
+
+    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 }

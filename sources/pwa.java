@@ -1,228 +1,209 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import android.text.Layout;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pwa extends FrameLayout {
-    public final iz4 a;
-    public final FrameLayout b;
-    public final df0 c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public TL_stars.StarGift h;
-    public boolean n;
+public final class pwa {
+    public final TL_stars.TL_starGiftUnique a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final String e;
+    public final boolean f;
+    public final kqb g;
+    public final hd h;
+    public final yi5 i;
+    public final TextView j;
+    public us0 k;
+    public ie0 l;
+    public TextView m;
+    public FrameLayout n;
+    public m01 o;
+    public TLRPC.TL_textWithEntities p;
+    public boolean q = true;
+    public final HashMap r;
+    public final HashSet s;
+    public oj t;
+    public jh5 u;
 
-    public pwa(Context context) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, dve.d(-1, -1.0f, op7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
-        frameLayout.setBackground(brb.b0(hm.L(18.0f), brb.p1(0.12f, -4530177)));
-        frameLayout.setForeground(new fxa(hm.L(18.0f), 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.filled_add_album);
-        imageView.setScaleX(1.25f);
-        imageView.setScaleY(1.25f);
-        frameLayout.addView(imageView, dve.e(24, 24, 17));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.b = frameLayout2;
-        iz4 iz4Var = new iz4(frameLayout2, null, false);
-        this.a = iz4Var;
-        frameLayout2.setBackground(iz4Var);
-        iz4Var.t = hm.L(18.0f);
-        iz4Var.w = false;
-        frameLayout.addView(frameLayout2, dve.e(-1, -1, op7.D1));
-        frameLayout2.setAlpha(0.0f);
-        frameLayout2.setScaleX(0.6f);
-        frameLayout2.setScaleY(0.6f);
-        df0 df0Var = new df0(context);
-        this.c = df0Var;
-        frameLayout2.addView(df0Var, dve.e(52, 52, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setPadding(hm.L(5.0f), 0, hm.L(5.0f), 0);
-        textView.setGravity(17);
-        textView.setTypeface(hm.o());
-        textView.setTextSize(1, 10.0f);
-        textView.setTextColor(-1);
-        textView.setAlpha(0.0f);
-        addView(textView, dve.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        this.e = frameLayout3;
-        frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, dve.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setImageResource(R.drawable.msg_close);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout3.addView(imageView2, dve.e(12, 12, 17));
-        b(false, false);
-    }
-
-    public final void a(TL_stars.StarGift starGift, boolean z) {
-        boolean z2;
-        this.h = starGift;
-        if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) e0b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) e0b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) e0b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            iz4 iz4Var = this.a;
-            iz4Var.d(stargiftattributebackdrop);
-            iz4Var.e(stargiftattributepattern);
-            h2b.e1(this.c.getImageReceiver(), stargiftattributemodel.document, 52);
-            int a = brb.a(-0.05f, -0.15f, brb.p1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
-            String J0 = cc.J0(starGift.craft_chance_permille);
-            TextView textView = this.d;
-            textView.setText(J0);
-            textView.setBackground(new fxa(hm.L(10.0f), a));
-            this.e.setBackground(new fxa(hm.L(10.0f), a));
-            z2 = true;
+    public pwa(Context context, kqb kqbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, nwa nwaVar, int i, long j, String str, boolean z, zec zecVar) {
+        HashMap hashMap = new HashMap();
+        this.r = hashMap;
+        this.s = new HashSet();
+        this.b = context;
+        this.a = tL_starGiftUnique;
+        this.d = j;
+        this.c = i;
+        oj ojVar = nwaVar.a;
+        this.t = ojVar;
+        hashMap.put(ojVar, nwaVar);
+        this.g = kqbVar;
+        this.e = str;
+        boolean z2 = tL_starGiftUnique.resale_ton_only;
+        this.f = !z2;
+        TLObject X1 = j >= 0 ? ce7.s1(i).X1(Long.valueOf(j)) : ce7.s1(i).M0(Long.valueOf(-j));
+        LinearLayout j2 = ck9.j(context, 1);
+        owa owaVar = new owa(this, context);
+        owaVar.addView(j2, que.c(-2.0f, -1));
+        if (z2) {
+            this.i = null;
+            TextView textView = new TextView(context);
+            nrb.X(textView, pqb.y6, kqbVar);
+            ks2.r(14.0f, 1, 2131750228, textView, null);
+            textView.setGravity(17);
+            j2.addView(textView, que.t(-2, -2, 17, 24, 4, 24, 4));
         } else {
-            z2 = false;
+            yi5 yi5Var = new yi5(context, kqbVar);
+            this.i = yi5Var;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(sc6.M0(2131750230, null));
+            arrayList.add(sc6.M0(2131750229, null));
+            yi5Var.b(arrayList, new bf1(this, (byte) 6));
+            j2.addView(yi5Var, que.t(-2, -2, 1, 18, 0, 18, 12));
         }
-        b(z2, z);
+        j2.addView(new lwa(context, tL_starGiftUnique, X1), que.t(-1, -2, 48, 0, -4, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.j = textView2;
+        nrb.X(textView2, pqb.j5, kqbVar);
+        textView2.setTextSize(1, 16.0f);
+        j2.addView(textView2, que.t(-1, -2, 48, 24, 4, 24, 4));
+        if (z) {
+            xlb xlbVar = new xlb(context, kqbVar);
+            kxa.a1(xlbVar, wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class));
+            kxa.a1(xlbVar, wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class));
+            kxa.a1(xlbVar, wza.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class));
+            if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && (tL_starGiftUnique.flags & 256) != 0) {
+                di0.h();
+                xlbVar.g(sc6.M0(2131749354, null), b00.i("~", di0.f(tL_starGiftUnique.value_currency, di0.h().g(tL_starGiftUnique.value_currency), tL_starGiftUnique.value_amount, true)), null, null);
+            }
+            j2.addView(xlbVar, que.t(-1, -2, 48, 23, 16, 23, 4));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, context);
+        alertDialog$Builder.n(owaVar);
+        alertDialog$Builder.j("_", new dg(this, context, i, kqbVar, zecVar));
+        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+        this.h = alertDialog$Builder.a;
     }
 
-    public final void b(final boolean z, boolean z2) {
-        FrameLayout frameLayout = this.b;
-        frameLayout.animate().cancel();
-        TextView textView = this.d;
-        textView.animate().cancel();
-        FrameLayout frameLayout2 = this.e;
-        frameLayout2.animate().cancel();
-        if (!z2) {
-            frameLayout.setVisibility(z ? 0 : 8);
-            frameLayout.setScaleX(z ? 1.0f : 0.6f);
-            frameLayout.setScaleY(z ? 1.0f : 0.6f);
-            frameLayout.setAlpha(z ? 1.0f : 0.0f);
-            textView.setVisibility(z ? 0 : 8);
-            textView.setAlpha(z ? 1.0f : 0.0f);
-            frameLayout2.setVisibility(z ? (byte) 0 : (byte) 8);
-            frameLayout2.setAlpha(z ? 1.0f : 0.0f);
+    public final void a(boolean z) {
+        boolean z2;
+        jh5 jh5Var;
+        oj ojVar = this.t;
+        us0 us0Var = this.k;
+        oj ojVar2 = oj.b;
+        byte b = 1;
+        boolean z3 = us0Var != null && ojVar == ojVar2;
+        nwa nwaVar = z3 ? null : (nwa) this.r.get(ojVar);
+        TextView textView = this.j;
+        textView.animate().alpha((nwaVar != null || z3) ? 1.0f : 0.25f).start();
+        textView.setEnabled(nwaVar != null || z3);
+        this.m.setEnabled(nwaVar != null || z3);
+        ie0 ie0Var = this.l;
+        boolean z4 = this.k != null;
+        if (ie0Var.n != z4) {
+            ie0Var.n = z4;
+            ie0Var.b();
+        }
+        ie0 ie0Var2 = this.l;
+        if (ie0Var2.e != ojVar) {
+            ie0Var2.e = ojVar;
+            ie0Var2.b();
+        }
+        yi5 yi5Var = this.i;
+        if (yi5Var != null) {
+            yi5Var.a(ojVar == ojVar2 ? 1 : 0, z);
+        }
+        if (ojVar == ojVar2 && (jh5Var = this.u) != null && jh5Var.W) {
+            jh5Var.f(true);
+        }
+        ie0 ie0Var3 = this.l;
+        byte b2 = 2;
+        oj ojVar3 = oj.a;
+        if (ie0Var3 != null) {
+            if (ojVar == ojVar3) {
+                ie0Var3.setOnClickListener(new ava(this, b2));
+            } else {
+                ie0Var3.setOnClickListener(new x00(b));
+            }
+        }
+        m01 m01Var = this.o;
+        if (m01Var != null) {
+            m01Var.a(false);
+            this.o = null;
+        }
+        int i = this.c;
+        String str = this.e;
+        long j = this.d;
+        if (z3) {
+            String d = this.a.getResellAmount(ojVar2).d();
+            boolean z5 = j == pdc.h(i).e();
+            this.m.setText(b2b.U0(sc6.a0(null, null, 2131750233, d), true));
+            textView.setText(gl.T2(z5 ? sc6.a0(null, null, 2131750225, d, str) : sc6.a0(null, null, 2131750221, d, str, fg3.s(j))));
             return;
         }
-        frameLayout.setVisibility(0);
-        ViewPropertyAnimator alpha = frameLayout.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f).alpha(z ? 1.0f : 0.0f);
-        r53 r53Var = r53.h;
-        alpha.setInterpolator(r53Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: owa
-            public final /* synthetic */ pwa b;
-
-            {
-                this.b = this;
+        if (nwaVar == null) {
+            m01 g = this.h.g(-1, false, false);
+            this.o = g;
+            g.d();
+            if (this.s.add(ojVar)) {
+                wza.u(i, ojVar).E(this.a, this.d, this.p, this.q, new tw9(this, ojVar, (byte) 11));
+                return;
             }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = r3;
-                boolean z3 = z;
-                pwa pwaVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        textView.setVisibility(0);
-        final byte b = 1;
-        textView.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(r53Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: owa
-            public final /* synthetic */ pwa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                boolean z3 = z;
-                pwa pwaVar = this.b;
-                switch (b2) {
-                    case 0:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
-        frameLayout2.setVisibility(0);
-        final byte b2 = 2;
-        frameLayout2.animate().alpha(z ? 1.0f : 0.0f).setInterpolator(r53Var).setDuration(420L).withEndAction(new Runnable(this) { // from class: owa
-            public final /* synthetic */ pwa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                boolean z3 = z;
-                pwa pwaVar = this.b;
-                switch (b22) {
-                    case 0:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (!z3) {
-                            pwaVar.e.setVisibility(8);
-                            break;
-                        }
-                        break;
-                }
-            }
-        }).start();
+            return;
+        }
+        oj ojVar4 = nwaVar.a;
+        nj njVar = nwaVar.c;
+        boolean z6 = j == pdc.h(i).e();
+        if (ojVar4 == ojVar3) {
+            boolean z7 = z6;
+            this.m.setText(b2b.S0(sc6.H(',', "Gift2BuyDoPrice2", (int) njVar.a())));
+            z2 = z7;
+            textView.setText(gl.T2(z7 ? sc6.K("Gift2BuyPriceSelfText", (int) njVar.a(), ',', str) : sc6.K("Gift2BuyPriceText", (int) njVar.a(), ',', str, fg3.s(j))));
+        } else {
+            z2 = z6;
+        }
+        if (ojVar4 == ojVar2) {
+            this.m.setText(b2b.U0(sc6.a0(null, null, 2131750233, njVar.d()), true));
+            textView.setText(gl.T2(z2 ? sc6.a0(null, null, 2131750225, njVar.d(), str) : sc6.a0(null, null, 2131750221, njVar.d(), str, fg3.s(j))));
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(76.0f), TLObject.FLAG_30));
+    public final void b() {
+        hd hdVar = this.h;
+        hdVar.Y0 = true;
+        hdVar.show();
+        this.m = (TextView) hdVar.c(-1);
+        this.l = hdVar.a1;
+        this.n = hdVar.Z0;
+        yi5 yi5Var = this.i;
+        if (yi5Var != null && this.k == null) {
+            yi5Var.setVisibility(8);
+            this.t = oj.a;
+        }
+        if (this.n != null && this.f && this.k != null) {
+            jh5 jh5Var = new jh5(this.b, 3);
+            jh5Var.q(true);
+            jh5Var.L = Layout.Alignment.ALIGN_NORMAL;
+            jh5Var.d = 5000L;
+            jh5Var.u(sc6.M0(2131750227, null));
+            jh5Var.w();
+            this.u = jh5Var;
+            jh5Var.setPadding(gl.M(7.33f), 0, gl.M(7.33f), 0);
+            this.n.addView(this.u, que.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
+        }
+        a(false);
     }
 }

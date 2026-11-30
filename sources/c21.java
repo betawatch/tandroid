@@ -1,53 +1,83 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class c21 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class c21 extends s76 {
+    public final /* synthetic */ byte M;
 
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            hna.f(30);
-            hna.f(31);
-            hna.f(33);
-            hna.f(1000000);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c21(Context context, kqb kqbVar, byte b) {
+        super(context, kqbVar);
+        this.M = b;
+    }
+
+    @Override // s76
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
         }
     }
 
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
                 }
-            }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return false;
+    }
+
+    @Override // s76, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // s76, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

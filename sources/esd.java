@@ -1,20 +1,67 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class esd {
-    public static final esd a;
-    public static final /* synthetic */ esd[] b;
-
-    static {
-        esd esdVar = new esd("DEFAULT", 0);
-        a = esdVar;
-        b = new esd[]{esdVar, new esd("SIGNED", 1), new esd("FIXED", 2)};
+public abstract class esd {
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b != l2Var) {
+                return false;
+            }
+            u2Var.b = l2Var2;
+            return true;
+        }
     }
 
-    public static esd[] values() {
-        return (esd[]) b.clone();
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a != obj) {
+                return false;
+            }
+            u2Var.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c != t2Var) {
+                return false;
+            }
+            u2Var.c = t2Var2;
+            return true;
+        }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

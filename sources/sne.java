@@ -1,41 +1,35 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class sne implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
-    }
-
-    public static sne d(byte... bArr) {
-        bArr.getClass();
-        hoe hoeVar = new hoe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return maf.a(hoeVar);
-        } finally {
-            try {
-                hoeVar.close();
-            } catch (IOException unused) {
-            }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class sne {
+    public static cb4 a(long j, int i, long j2, float f, float f2, float f3, float f4, bb4 bb4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 <= 0.0f || max >= min) {
+            return null;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final sne b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (sne) cls.cast(this);
+        float f6 = f2 - f;
+        if (min - max >= Math.min(f6, f5) / 2.0f) {
+            return new cb4(j, i, j2, max - f, min - f, f6, f5, bb4Var);
         }
-        throw new ine(te4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+        return null;
     }
 
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    public static String b(String str, boolean z) {
+        if (str == null) {
+            return null;
+        }
+        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
+        String lowerCase2 = str.toLowerCase();
+        if (str.startsWith("@") || lowerCase.equals("tg")) {
+            return "in_app";
+        }
+        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
+            return null;
+        }
+        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
     }
 }

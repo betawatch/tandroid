@@ -1,66 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ay6 {
-    public static final ay6 c = new ay6(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public interface ay6 {
+    void a(int i, uba ubaVar);
 
-    public ay6(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
-    }
+    void b(int i);
 
-    public static ay6 b(Bundle bundle) {
-        if (bundle != null) {
-            return new ay6(bundle, null);
-        }
-        return null;
-    }
+    void c(int i, int i2, int i3);
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
+    void d(int i, w36 w36Var);
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
+    void e();
 
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
+    void f(int i, bi8 bi8Var);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ay6)) {
-            return false;
-        }
-        ay6 ay6Var = (ay6) obj;
-        a();
-        ay6Var.a();
-        return this.b.equals(ay6Var.b);
-    }
+    void g(int i, tca tcaVar);
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
+    void h(int i, mi8 mi8Var, bi8 bi8Var, boolean z, boolean z2);
 
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
-    }
+    void i(int i, qca qcaVar, boolean z, boolean z2, int i2);
 }

@@ -1,40 +1,40 @@
 // default package
 
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zu0 implements rfc {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zu0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qw0 b;
-    public final /* synthetic */ ow0 c;
+    public final /* synthetic */ av0 b;
 
-    public /* synthetic */ zu0(qw0 qw0Var, ow0 ow0Var, byte b) {
+    public /* synthetic */ zu0(av0 av0Var, byte b) {
         this.a = b;
-        this.b = qw0Var;
-        this.c = ow0Var;
+        this.b = av0Var;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ow0 ow0Var = this.c;
-        qw0 qw0Var = this.b;
+        av0 av0Var = this.b;
         switch (b) {
             case 0:
-                qw0Var.u(ow0Var, "location_requested", (JSONObject) obj);
-                break;
-            case 1:
-                qw0Var.u(ow0Var, "location_requested", (JSONObject) obj);
-                break;
-            default:
-                if (!((Boolean) obj).booleanValue()) {
-                    qw0Var.u(ow0Var, "home_screen_failed", qw0.x("UNSUPPORTED", "error"));
-                    break;
-                } else {
-                    qw0Var.u(ow0Var, "home_screen_added", null);
+                nv0 nv0Var = av0Var.e;
+                rv0 rv0Var = nv0Var.R;
+                if (rv0Var != null) {
+                    nv0Var.h = false;
+                    rv0Var.B(false, null);
                     break;
                 }
+                break;
+            case 1:
+                rv0 rv0Var2 = av0Var.e.R;
+                if (rv0Var2 != null) {
+                    rv0Var2.G(!r2.canGoBack(), !r2.canGoForward());
+                    break;
+                }
+                break;
+            default:
+                n01.u(av0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                break;
         }
     }
 }

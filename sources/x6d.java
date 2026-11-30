@@ -1,109 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class x6d implements x1a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
+public abstract class x6d {
+    public static final e8d a = new e8d("PhoneskyVerificationUtils");
 
-    public x6d(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = mxe.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
-    }
-
-    @Override // x1a
-    public final long a() {
-        return this.f;
-    }
-
-    @Override // x1a
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override // s1a
-    public final boolean c() {
-        return this.g != null;
-    }
-
-    @Override // s1a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // s1a
-    public final r1a e(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            u1a u1aVar = new u1a(0L, j2 + i);
-            return new r1a(u1aVar, u1aVar);
-        }
-        long j3 = ifc.j(j, 0L, this.c);
-        double d3 = (j3 * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
             }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
         }
-        long j4 = this.e;
-        u1a u1aVar2 = new u1a(j3, j2 + ifc.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new r1a(u1aVar2, u1aVar2);
     }
 
-    @Override // x1a
-    public final long f(long j) {
-        long j2 = j - this.a;
-        if (!c() || j2 <= this.b) {
-            return 0L;
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        e8d e8dVar = a;
+        if (signatureArr == null || (signatureArr.length) == 0) {
+            e8dVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+            return false;
         }
-        long[] jArr = this.g;
-        jArr.getClass();
-        double d = (j2 * 256.0d) / this.e;
-        int f = ifc.f(jArr, (long) d, true);
-        long j3 = this.c;
-        long j4 = (f * j3) / 100;
-        long j5 = jArr[f];
-        int i = f + 1;
-        long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
-    }
-
-    @Override // x1a
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // s1a
-    public final long h() {
-        return this.c;
+        ArrayList arrayList = new ArrayList();
+        for (Signature signature : signatureArr) {
+            byte[] byteArray = signature.toByteArray();
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                messageDigest.update(byteArray);
+                str = Base64.encodeToString(messageDigest.digest(), 11);
+            } catch (NoSuchAlgorithmException unused) {
+                str = "";
+            }
+            arrayList.add(str);
+            if ("8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                return true;
+            }
+            String str2 = Build.TAGS;
+            if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                return true;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            while (true) {
+                sb.append((CharSequence) it.next());
+                if (!it.hasNext()) {
+                    break;
+                }
+                sb.append((CharSequence) ", ");
+            }
+        }
+        e8dVar.c(me4.y("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+        return false;
     }
 }

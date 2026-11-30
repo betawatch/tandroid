@@ -1,38 +1,50 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class udc extends qn5 {
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class udc extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public udc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    static {
+        sac.h(new udc());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        vdc vdcVar = (vdc) view;
+        int i = tacVar.k;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        boolean z2 = tacVar.r;
+        boolean z3 = tacVar.s;
+        int i2 = tacVar.A;
+        TextView textView = vdcVar.e;
+        vdcVar.h = z2;
+        vdcVar.n = z3;
+        vdcVar.b.setImageResource(i);
+        ImageView imageView = vdcVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
-        if (obj == null || udc.class != obj.getClass()) {
-            return false;
-        }
-        udc udcVar = (udc) obj;
-        return this.a.equals(udcVar.a) && Objects.equals(this.b, udcVar.b) && this.c.equals(udcVar.c);
+        vdcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = gl.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        vdcVar.c.setPadding(0, M, 0, M);
+        vdcVar.updateColors();
     }
 
-    public final int hashCode() {
-        int j = ht2.j(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // qn5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new vdc(context, kqbVar);
     }
 }

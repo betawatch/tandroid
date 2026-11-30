@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class w1 implements Parcelable.ClassLoaderCreator {
     public final /* synthetic */ byte a;
@@ -19,16 +19,16 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(classLoader) == null) {
                     return x1.b;
                 }
-                okb.g("superState must be null");
+                wtb.i("superState must be null");
                 return null;
             case 1:
-                return new ra9(parcel, classLoader);
+                return new ha9(parcel, classLoader);
             case 2:
-                return new qz9(parcel, classLoader);
+                return new hz9(parcel, classLoader);
             case 3:
-                return new i0c(parcel, classLoader);
+                return new yzb(parcel, classLoader);
             default:
-                return new glc(parcel, classLoader);
+                return new vkc(parcel, classLoader);
         }
     }
 
@@ -38,13 +38,13 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
             case 0:
                 return new x1[i];
             case 1:
-                return new ra9[i];
+                return new ha9[i];
             case 2:
-                return new qz9[i];
+                return new hz9[i];
             case 3:
-                return new i0c[i];
+                return new yzb[i];
             default:
-                return new glc[i];
+                return new vkc[i];
         }
     }
 
@@ -55,16 +55,16 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(null) == null) {
                     return x1.b;
                 }
-                okb.g("superState must be null");
+                wtb.i("superState must be null");
                 return null;
             case 1:
-                return new ra9(parcel, null);
+                return new ha9(parcel, null);
             case 2:
-                return new qz9(parcel, null);
+                return new hz9(parcel, null);
             case 3:
-                return new i0c(parcel, null);
+                return new yzb(parcel, null);
             default:
-                return new glc(parcel, null);
+                return new vkc(parcel, null);
         }
     }
 }

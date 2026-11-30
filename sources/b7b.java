@@ -1,38 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b7b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p7b b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ b7b(p7b p7bVar, byte b) {
-        this.a = b;
-        this.b = p7bVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class b7b extends lv5 {
+    public int f;
+    public final /* synthetic */ i7b g;
+
+    public b7b(i7b i7bVar) {
+        this.g = i7bVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p7b p7bVar = this.b;
-        switch (b) {
-            case 0:
-                p7bVar.n1.f();
-                break;
-            case 1:
-                p7bVar.n1.f();
-                break;
-            case 2:
-                p7bVar.dismiss();
-                iu6.d0(p7bVar.a).i2(p7bVar.getContext(), p7bVar.M1, 1, p7bVar.F1, false, false);
-                break;
-            case 3:
-                ye7.t1(p7bVar.a).I3("stickers", p7bVar.F1, 1, null);
-                break;
-            default:
-                p7bVar.dismiss();
-                iu6.d0(p7bVar.a).i2(p7bVar.getContext(), p7bVar.M1, 1, p7bVar.F1, false, false);
-                break;
+    @Override // jv5
+    public final boolean o(RecyclerView recyclerView, na9 na9Var, na9 na9Var2) {
+        int i = na9Var.f;
+        if (i == 3 || i != na9Var2.f) {
+            return false;
         }
+        i7b i7bVar = this.g;
+        if (i7bVar.M1 == null) {
+            return false;
+        }
+        int b = na9Var.b();
+        int b2 = na9Var2.b();
+        i7bVar.M1.documents.add(b2, i7bVar.M1.documents.remove(b));
+        i7bVar.n1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // jv5
+    public final void q(na9 na9Var, int i) {
+        i7b i7bVar = this.g;
+        if (i != 0 || i7bVar.p1 == null || this.f <= 0) {
+            if (i == 2) {
+                i7bVar.p1 = ((m5b) na9Var.a).getSticker();
+            }
+        } else {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = ot6.c0(i7bVar.p1, "").document;
+            this.f = -1;
+            i7bVar.p1 = null;
+        }
+    }
+
+    @Override // jv5
+    public final void r(na9 na9Var) {
+    }
+
+    @Override // jv5
+    public final void p(RecyclerView recyclerView, na9 na9Var, na9 na9Var2, int i, int i2, int i3) {
     }
 }

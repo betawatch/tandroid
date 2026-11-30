@@ -1,34 +1,242 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import com.google.android.gms.common.data.DataHolder;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum ake implements bwe {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
+public final /* synthetic */ class ake implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ake(int i) {
-        this.a = i;
+    public /* synthetic */ ake(fmf fmfVar) {
+        this.a = (byte) 5;
+        ddf ddfVar = ddf.b;
+        this.b = fmfVar;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + ake.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        double d = 75.0d;
+        m3 m3Var = null;
+        int i = 3;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                sze szeVar = (sze) obj;
+                b4f b4fVar = szeVar.g;
+                if (b4fVar != null) {
+                    szeVar.a.a((mbf) szeVar.c.b(b4fVar).a(), ep7.z3);
+                }
+                szeVar.e();
+                break;
+            case 1:
+                long j = 0;
+                wcf wcfVar = (wcf) obj;
+                HashSet hashSet = wcfVar.f;
+                SharedPreferences sharedPreferences = wcfVar.b;
+                HashSet hashSet2 = wcfVar.g;
+                if (!hashSet.isEmpty()) {
+                    long j2 = true != hashSet2.equals(hashSet) ? 86400000L : 172800000L;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j3 = wcfVar.h;
+                    if (j3 == 0 || currentTimeMillis - j3 >= j2) {
+                        wcf.i.b("Upload the feature usage report.", new Object[0]);
+                        uaf l = xaf.l();
+                        String str = wcf.j;
+                        l.c();
+                        xaf.n((xaf) l.b, str);
+                        String str2 = wcfVar.c;
+                        l.c();
+                        xaf.m((xaf) l.b, str2);
+                        xaf xafVar = (xaf) l.a();
+                        ArrayList arrayList = new ArrayList();
+                        arrayList.addAll(hashSet);
+                        baf l2 = eaf.l();
+                        l2.c();
+                        eaf.n((eaf) l2.b, arrayList);
+                        l2.c();
+                        eaf.m((eaf) l2.b, xafVar);
+                        eaf eafVar = (eaf) l2.a();
+                        kbf m = mbf.m();
+                        m.c();
+                        mbf.s((mbf) m.b, eafVar);
+                        wcfVar.a.a((mbf) m.a(), ep7.R3);
+                        SharedPreferences.Editor edit = sharedPreferences.edit();
+                        if (!hashSet2.equals(hashSet)) {
+                            hashSet2.clear();
+                            hashSet2.addAll(hashSet);
+                            Iterator it = hashSet2.iterator();
+                            while (it.hasNext()) {
+                                String num = Integer.toString(((y8f) it.next()).a);
+                                String i2 = b00.i("feature_usage_timestamp_reported_feature_", num);
+                                if (!sharedPreferences.contains(i2)) {
+                                    i2 = b00.i("feature_usage_timestamp_detected_feature_", num);
+                                }
+                                String i3 = b00.i("feature_usage_timestamp_reported_feature_", num);
+                                if (!TextUtils.equals(i2, i3)) {
+                                    long j4 = j;
+                                    long j5 = sharedPreferences.getLong(i2, j4);
+                                    edit.remove(i2);
+                                    if (j5 != j4) {
+                                        edit.putLong(i3, j5);
+                                    }
+                                    j = j4;
+                                }
+                            }
+                        }
+                        wcfVar.h = currentTimeMillis;
+                        edit.putLong("feature_usage_last_report_time", currentTimeMillis).apply();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                nbf nbfVar = (nbf) obj;
+                HashMap hashMap = nbfVar.j;
+                s0f s0fVar = s0f.f;
+                zed zedVar = (zed) hashMap.get(s0fVar);
+                if (zedVar != null) {
+                    zed zedVar2 = zedVar;
+                    tcd tcdVar = zedVar2.a;
+                    if (tcdVar == null) {
+                        zed zedVar3 = zedVar2;
+                        tcd tcdVar2 = new tcd(zedVar3, zedVar3.c);
+                        zedVar2.a = tcdVar2;
+                        tcdVar = tcdVar2;
+                    }
+                    Iterator it2 = tcdVar.iterator();
+                    while (it2.hasNext()) {
+                        Object next = it2.next();
+                        Object obj2 = (Collection) zedVar.c.get(next);
+                        if (obj2 == null) {
+                            obj2 = new ArrayList(3);
+                        }
+                        List list = (List) obj2;
+                        ArrayList arrayList2 = new ArrayList(list instanceof RandomAccess ? new add(zedVar, next, list, null) : new m3(zedVar, next, list, (m3) null));
+                        Collections.sort(arrayList2);
+                        vwe vweVar = new vwe();
+                        int size = arrayList2.size();
+                        long j6 = 0;
+                        int i4 = 0;
+                        while (i4 < size) {
+                            Object obj3 = arrayList2.get(i4);
+                            i4++;
+                            j6 = ((Long) obj3).longValue() + j6;
+                        }
+                        vweVar.c = Long.valueOf((j6 / arrayList2.size()) & Long.MAX_VALUE);
+                        vweVar.a = Long.valueOf(nbf.a(arrayList2, 100.0d) & Long.MAX_VALUE);
+                        vweVar.f = Long.valueOf(nbf.a(arrayList2, d) & Long.MAX_VALUE);
+                        vweVar.e = Long.valueOf(nbf.a(arrayList2, 50.0d) & Long.MAX_VALUE);
+                        vweVar.d = Long.valueOf(nbf.a(arrayList2, 25.0d) & Long.MAX_VALUE);
+                        vweVar.b = Long.valueOf(nbf.a(arrayList2, 0.0d) & Long.MAX_VALUE);
+                        hxe hxeVar = new hxe(vweVar);
+                        int size2 = arrayList2.size();
+                        ep epVar = new ep();
+                        epVar.c = h0f.b;
+                        ewd ewdVar = new ewd((byte) 0);
+                        ewdVar.c = Integer.valueOf(size2 & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                        ewdVar.b = (pwd) next;
+                        ewdVar.d = hxeVar;
+                        epVar.f = new bxd(ewdVar);
+                        nbf nbfVar2 = nbfVar;
+                        mqb.c(1, new fd1(nbfVar2, new qx(epVar, 0), s0fVar, nbfVar.b(), (byte) 3));
+                        nbfVar = nbfVar2;
+                        d = 75.0d;
+                    }
+                    hashMap.remove(s0fVar);
+                    break;
+                }
+                break;
+            case 3:
+                ((xnf) obj).g(false);
+                break;
+            case 4:
+                DataHolder dataHolder = (DataHolder) obj;
+                int i5 = dataHolder.e;
+                dataHolder.close();
+                break;
+            default:
+                fmf fmfVar = (fmf) obj;
+                ddf ddfVar = ddf.O1;
+                HashMap hashMap2 = fmfVar.j;
+                ipf ipfVar = (ipf) hashMap2.get(ddfVar);
+                if (ipfVar != null) {
+                    ipf ipfVar2 = ipfVar;
+                    l7f l7fVar = ipfVar2.a;
+                    if (l7fVar == null) {
+                        ipf ipfVar3 = ipfVar2;
+                        l7f l7fVar2 = new l7f(ipfVar3, ipfVar3.c);
+                        ipfVar2.a = l7fVar2;
+                        l7fVar = l7fVar2;
+                    }
+                    Iterator it3 = l7fVar.iterator();
+                    while (it3.hasNext()) {
+                        Object next2 = it3.next();
+                        Object obj4 = (Collection) ipfVar.c.get(next2);
+                        if (obj4 == null) {
+                            obj4 = new ArrayList(i);
+                        }
+                        List list2 = (List) obj4;
+                        ArrayList arrayList3 = new ArrayList(list2 instanceof RandomAccess ? new nif(ipfVar, next2, list2, m3Var) : new m3(ipfVar, next2, list2, m3Var));
+                        Collections.sort(arrayList3);
+                        vwe vweVar2 = new vwe();
+                        int size3 = arrayList3.size();
+                        long j7 = 0;
+                        int i6 = 0;
+                        while (i6 < size3) {
+                            Object obj5 = arrayList3.get(i6);
+                            i6++;
+                            j7 = ((Long) obj5).longValue() + j7;
+                        }
+                        vweVar2.c = Long.valueOf((j7 / arrayList3.size()) & Long.MAX_VALUE);
+                        vweVar2.a = Long.valueOf(fmf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
+                        vweVar2.f = Long.valueOf(fmf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
+                        vweVar2.e = Long.valueOf(fmf.a(arrayList3, 50.0d) & Long.MAX_VALUE);
+                        vweVar2.d = Long.valueOf(fmf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
+                        vweVar2.b = Long.valueOf(fmf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
+                        raf rafVar = new raf(vweVar2);
+                        int size4 = arrayList3.size();
+                        f0c f0cVar = new f0c();
+                        f0cVar.c = jcf.b;
+                        ewd ewdVar2 = new ewd((byte) 2);
+                        ewdVar2.c = Integer.valueOf(size4 & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                        ewdVar2.b = (vzd) next2;
+                        ewdVar2.d = rafVar;
+                        f0cVar.h = new f0e(ewdVar2);
+                        fmf fmfVar2 = fmfVar;
+                        ddf ddfVar2 = ddfVar;
+                        mqb.c(1, new fd1(fmfVar2, new qx(f0cVar, 0), ddfVar2, fmfVar.c(), (byte) 4));
+                        ddfVar = ddfVar2;
+                        fmfVar = fmfVar2;
+                        m3Var = null;
+                        i = 3;
+                    }
+                    hashMap2.remove(ddfVar);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public ake(ucd ucdVar, DataHolder dataHolder) {
+        this.a = (byte) 4;
+        this.b = dataHolder;
+    }
+
+    public /* synthetic */ ake(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

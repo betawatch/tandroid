@@ -1,33 +1,72 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class og2 implements te2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ hh2 b;
+public final /* synthetic */ class og2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg2 b;
 
-    public og2(hh2 hh2Var, TLObject tLObject) {
-        this.b = hh2Var;
-        this.a = tLObject;
+    public /* synthetic */ og2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
-    @Override // te2
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override // te2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.K.manage_stories = !r1.manage_stories;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                break;
+            case 1:
+                TL_account.TL_businessBotRights tL_businessBotRights = vg2Var.K;
+                tL_businessBotRights.transfer_stars = true;
+                tL_businessBotRights.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights.change_gift_settings = true;
+                tL_businessBotRights.sell_gifts = true;
+                tL_businessBotRights.view_gifts = true;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                break;
+            case 2:
+                TL_account.TL_businessBotRights tL_businessBotRights2 = vg2Var.K;
+                tL_businessBotRights2.edit_username = true;
+                tL_businessBotRights2.edit_profile_photo = true;
+                tL_businessBotRights2.edit_bio = true;
+                tL_businessBotRights2.edit_name = true;
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                break;
+            case 3:
+                vg2Var.c.g3.O(true);
+                vg2Var.Y(true);
+                break;
+            default:
+                String obj = vg2Var.f.getText().toString();
+                String str = vg2Var.E;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    vg2Var.y = false;
+                    if (!TextUtils.isEmpty(obj)) {
+                        cy9 cy9Var = vg2Var.d;
+                        vg2Var.E = obj;
+                        int i = vg2Var.F;
+                        vg2Var.F = i + 1;
+                        cy9Var.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        break;
+                    } else {
+                        vg2Var.E = null;
+                        vg2Var.d.b();
+                        vg2Var.c.g3.O(true);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

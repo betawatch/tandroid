@@ -1,8 +1,25 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface ajf extends IInterface {
+public final class ajf {
+    public static final ajf c;
+    public static final ajf d;
+    public final boolean a;
+    public final RuntimeException b;
+
+    static {
+        if (ijf.d) {
+            d = null;
+            c = null;
+        } else {
+            d = new ajf(false, null);
+            c = new ajf(true, null);
+        }
+    }
+
+    public ajf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
+    }
 }

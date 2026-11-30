@@ -1,18 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class i60 implements et7 {
+public final class i60 implements us7 {
     public static final i60 a = new i60();
-    public static final vb4 b = vb4.c("clientType");
-    public static final vb4 c = vb4.c("androidClientInfo");
+    public static final ob4 b = ob4.c("pc");
+    public static final ob4 c = ob4.c("symbol");
+    public static final ob4 d = ob4.c("file");
+    public static final ob4 e = ob4.c("offset");
+    public static final ob4 f = ob4.c("importance");
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        ok2 ok2Var = (ok2) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ((z80) ok2Var).getClass();
-        ft7Var.a(b, nk2.a);
-        ft7Var.a(c, ((z80) ok2Var).a);
+        xz2 xz2Var = (xz2) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.g(b, ((c90) xz2Var).a);
+        c90 c90Var = (c90) xz2Var;
+        vs7Var.a(c, c90Var.b);
+        vs7Var.a(d, c90Var.c);
+        vs7Var.g(e, c90Var.d);
+        vs7Var.e(f, c90Var.e);
     }
 }

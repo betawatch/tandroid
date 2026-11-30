@@ -1,37 +1,47 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k2a implements fe, w89 {
-    public final /* synthetic */ g4a a;
+public final class k2a extends yo {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ y3a d;
 
-    public /* synthetic */ k2a(g4a g4aVar) {
-        this.a = g4aVar;
+    public /* synthetic */ k2a(y3a y3aVar, byte b) {
+        this.c = b;
+        this.d = y3aVar;
     }
 
-    @Override // w89
-    public final void f() {
-        this.a.l();
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        g4a g4aVar = this.a;
-        int i2 = g4aVar.W;
-        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
-        iu6 d0 = iu6.d0(i2);
-        ArrayList[] arrayListArr = d0.F0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    @Override // yo
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        y3a y3aVar = this.d;
+        switch (b) {
+            case 0:
+                return (y3aVar.x0.indexOfKey(i) >= 0 || y3aVar.A0.indexOfKey(i) >= 0 || i == y3aVar.f || i == y3aVar.E || i == y3aVar.n || i == y3aVar.h || i == y3aVar.w || i == y3aVar.a || i == y3aVar.y) ? y3aVar.s0.J : ((i < y3aVar.F || i >= y3aVar.G) && !y3aVar.R) ? 5 : 8;
+            default:
+                i3a i3aVar = y3aVar.r0;
+                int d = i3aVar.d(i);
+                if (d == 6) {
+                    return y3aVar.s0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                y3a y3aVar2 = i3aVar.s;
+                if (y3aVar2.a0 == 14) {
+                    ArrayList arrayList = y3aVar2.D1;
+                    if (arrayList != null && i >= (i2 = i3aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > i3aVar.c && (i - r0) - 1 < y3aVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
-        d0.E0[0] = 0;
-        d0.getMessagesStorage().a.c(new gr6(d0, (byte) 9));
-        ArrayList arrayList2 = arrayListArr[0];
-        g4aVar.B(false, true, true);
     }
 }

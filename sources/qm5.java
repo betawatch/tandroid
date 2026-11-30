@@ -1,65 +1,206 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
+import j$.util.Objects;
 import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public interface qm5 {
-    e getBackgroundFragment();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class qm5 implements ah7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+    public final int f;
 
-    my0 getBottomSheet();
+    public qm5(int i, String str, String str2, String str3, boolean z, int i2) {
+        yye.f(i2 == -1 || i2 > 0);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
+    }
 
-    List getFragmentStack();
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static qm5 d(Map map) {
+        boolean z;
+        int i;
+        List list;
+        String str;
+        List list2;
+        String str2;
+        List list3;
+        String str3;
+        List list4;
+        boolean z2;
+        List list5;
+        int i2;
+        List list6 = (List) map.get("icy-br");
+        boolean z3 = true;
+        int i3 = -1;
+        if (list6 != null) {
+            String str4 = (String) list6.get(0);
+            try {
+                i2 = Integer.parseInt(str4) * 1000;
+                if (i2 > 0) {
+                    z = true;
+                } else {
+                    try {
+                        bid.f("IcyHeaders", "Invalid bitrate: " + str4);
+                        z = false;
+                        i2 = -1;
+                    } catch (NumberFormatException unused) {
+                        dp1.s("Invalid bitrate header: ", str4, "IcyHeaders");
+                        z = false;
+                        i = i2;
+                        list = (List) map.get("icy-genre");
+                        if (list == null) {
+                        }
+                        list2 = (List) map.get("icy-name");
+                        if (list2 == null) {
+                        }
+                        list3 = (List) map.get("icy-url");
+                        if (list3 == null) {
+                        }
+                        list4 = (List) map.get("icy-pub");
+                        if (list4 == null) {
+                        }
+                        list5 = (List) map.get("icy-metaint");
+                        if (list5 != null) {
+                        }
+                        int i4 = i3;
+                        if (z) {
+                        }
+                    }
+                }
+            } catch (NumberFormatException unused2) {
+                i2 = -1;
+            }
+            i = i2;
+        } else {
+            z = false;
+            i = -1;
+        }
+        list = (List) map.get("icy-genre");
+        if (list == null) {
+            str = (String) list.get(0);
+            z = true;
+        } else {
+            str = null;
+        }
+        list2 = (List) map.get("icy-name");
+        if (list2 == null) {
+            str2 = (String) list2.get(0);
+            z = true;
+        } else {
+            str2 = null;
+        }
+        list3 = (List) map.get("icy-url");
+        if (list3 == null) {
+            str3 = (String) list3.get(0);
+            z = true;
+        } else {
+            str3 = null;
+        }
+        list4 = (List) map.get("icy-pub");
+        if (list4 == null) {
+            z2 = ((String) list4.get(0)).equals("1");
+            z = true;
+        } else {
+            z2 = false;
+        }
+        list5 = (List) map.get("icy-metaint");
+        if (list5 != null) {
+            String str5 = (String) list5.get(0);
+            try {
+                int parseInt = Integer.parseInt(str5);
+                if (parseInt > 0) {
+                    i3 = parseInt;
+                } else {
+                    try {
+                        bid.f("IcyHeaders", "Invalid metadata interval: " + str5);
+                        z3 = z;
+                    } catch (NumberFormatException unused3) {
+                        i3 = parseInt;
+                        dp1.s("Invalid metadata interval: ", str5, "IcyHeaders");
+                        int i42 = i3;
+                        if (z) {
+                        }
+                    }
+                }
+                z = z3;
+            } catch (NumberFormatException unused4) {
+            }
+        }
+        int i422 = i3;
+        if (z) {
+            return new qm5(i, str, str2, str3, z2, i422);
+        }
+        return null;
+    }
 
-    e getLastFragment();
+    @Override // ah7
+    public final ip4 a() {
+        return null;
+    }
 
-    s57 getMessageDrawableOutMediaStart();
+    @Override // ah7
+    public final void b(pu6 pu6Var) {
+        String str = this.c;
+        if (str != null) {
+            pu6Var.H = str;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            pu6Var.F = str2;
+        }
+    }
 
-    s57 getMessageDrawableOutStart();
+    @Override // ah7
+    public final byte[] c() {
+        return null;
+    }
 
-    FrameLayout getOverlayContainerView();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && qm5.class == obj.getClass()) {
+            qm5 qm5Var = (qm5) obj;
+            if (this.a == qm5Var.a && Objects.equals(this.b, qm5Var.b) && Objects.equals(this.c, qm5Var.c) && Objects.equals(this.d, qm5Var.d) && this.e == qm5Var.e && this.f == qm5Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    Activity getParentActivity();
+    public final int hashCode() {
+        int i = (527 + this.a) * 31;
+        String str = this.b;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.c;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.d;
+        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
 
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(mm5 mm5Var);
-
-    void setDrawerLayoutContainer(ls3 ls3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    }
 }

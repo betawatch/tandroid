@@ -1,25 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.app.Activity;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayDeque;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface i94 extends h83 {
-    void b(int i, int i2, byte[] bArr);
+public final class i94 implements Application.ActivityLifecycleCallbacks {
+    public final ArrayDeque a = new ArrayDeque(10);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+    public final void a(Intent intent) {
+        ArrayDeque arrayDeque = this.a;
+        Bundle bundle = null;
+        try {
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                String string = extras.getString("google.message_id");
+                if (string == null) {
+                    string = extras.getString("message_id");
+                }
+                if (!TextUtils.isEmpty(string)) {
+                    if (arrayDeque.contains(string)) {
+                        return;
+                    } else {
+                        arrayDeque.add(string);
+                    }
+                }
+                bundle = extras.getBundle("gcm.n.analytics_data");
+            }
+        } catch (RuntimeException e) {
+            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+        }
+        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
+            if (bundle != null) {
+                if ("1".equals(bundle.getString("google.c.a.tc"))) {
+                    if (gj4.c().b(qj.class) != null) {
+                        wtb.o();
+                        return;
+                    } else {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
+                        }
+                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
+                    }
+                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                }
+            }
+            owe.c("_no", bundle);
+        }
+    }
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        Intent intent = activity.getIntent();
+        if (intent == null) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT <= 25) {
+            new Handler(Looper.getMainLooper()).post(new ey3(this, intent, (byte) 14));
+        } else {
+            a(intent);
+        }
+    }
 
-    long e();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+    }
 
-    void g(int i);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+    }
 
-    long getLength();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+    }
 
-    long getPosition();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
 
-    void h();
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
 
-    void i(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    }
 }

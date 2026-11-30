@@ -1,73 +1,61 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ye4 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nf4 b;
+public abstract class ye4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public qoa b;
+    public qoa c;
+    public ImageView d;
+    public xe4 e;
+    public wb f;
+    public wb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
 
-    public /* synthetic */ ye4(nf4 nf4Var, byte b) {
-        this.a = b;
-        this.b = nf4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (frameLayout != frameLayout2) {
+            float y = frameLayout.getY() + f;
+            f2 += frameLayout.getX();
+            if (frameLayout instanceof ScrollView) {
+                y -= frameLayout.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout.getParent() instanceof View)) {
+                break;
+            }
+            frameLayout = (View) frameLayout.getParent();
+            if (!(frameLayout instanceof ViewGroup)) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nf4 nf4Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                hm.c3(new Runnable() { // from class: ze4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nf4 nf4Var2 = nf4Var;
-                        switch (b3) {
-                            case 0:
-                                nf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ht2.v(null, 2131750675, d41.b0(nf4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                nf4Var2.g0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                nf4Var.getClass();
-                final byte b3 = 1;
-                hm.c3(new Runnable() { // from class: ze4
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nf4 nf4Var2 = nf4Var;
-                        switch (b32) {
-                            case 0:
-                                nf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ht2.v(null, 2131750675, d41.b0(nf4Var2), R.raw.contact_check, 36);
-                                    break;
-                                }
-                                break;
-                            default:
-                                nf4Var2.g0(tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(127.0f), TLObject.FLAG_30));
     }
 }

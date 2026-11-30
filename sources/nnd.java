@@ -1,49 +1,19 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nnd {
-    public byte a;
-    public Object b;
+public final class nnd implements us7 {
+    public static final nnd a = new nnd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ nnd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
     }
 
-    public final String a(hff hffVar) {
-        lqd lqdVar = (lqd) this.b;
-        byte b = this.a;
-        try {
-            if (lqdVar.E == null) {
-                throw null;
-            }
-            bid bidVar = lqdVar.E;
-            String packageName = lqdVar.C.getPackageName();
-            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            vpd vpdVar = new vpd(hffVar);
-            fhd fhdVar = (fhd) bidVar;
-            Parcel X = fhdVar.X();
-            X.writeString(packageName);
-            X.writeString(str);
-            int i = dhd.a;
-            X.writeStrongBinder(vpdVar);
-            try {
-                fhdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            } catch (Throwable th) {
-                X.recycle();
-                throw th;
-            }
-        } catch (Exception e) {
-            lqdVar.E(95, 28, qrd.p);
-            xod.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            hffVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

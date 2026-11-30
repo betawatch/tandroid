@@ -1,33 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class n6b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+public final /* synthetic */ class n6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ StickersActivity b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - hm.L(24.0f))) {
-            return;
+    public /* synthetic */ n6b(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.n0();
+                break;
+            default:
+                stickersActivity.n--;
+                break;
         }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
     }
 }

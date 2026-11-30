@@ -1,56 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class v79 extends FrameLayout implements tqb {
-    public final df0 a;
-    public final kw b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final rc0 e;
+public final class v79 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public v79(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new rc0((wqb) null);
-        df0 df0Var = new df0(getContext());
-        this.a = df0Var;
-        df0Var.setRoundRadius(hm.L(30.0f));
-        kw kwVar = new kw(context);
-        Paint paint2 = new Paint(1);
-        kwVar.b = paint2;
-        kwVar.c = kwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
-        int i = brb.h5;
-        paint2.setColor(brb.w0(null, i, false));
-        this.b = kwVar;
-        kwVar.setAlpha(0.0f);
-        addView(df0Var, dve.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(kwVar, dve.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(brb.w0(null, i, false));
+    static {
+        sac.h(new v79());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - hm.L(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        g77 g77Var = (g77) view;
+        g77Var.a((TLObject) tacVar.H, tacVar.A, true);
+        g77Var.setOnClickListener(tacVar.E);
     }
 
-    @Override // tqb
-    public final void updateColors() {
-        this.c.setColor(brb.w0(null, brb.h5, false));
-        invalidate();
+    @Override // sac
+    public final boolean c(tac tacVar, tac tacVar2) {
+        return tacVar.C == tacVar2.C;
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        g77 g77Var = new g77(context);
+        g77Var.setBackground(pqb.L0(false));
+        return g77Var;
+    }
+
+    @Override // sac
+    public final boolean e(tac tacVar, tac tacVar2) {
+        return tacVar.C == tacVar2.C;
     }
 }

@@ -1,346 +1,422 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tmb extends LinearLayout {
-    public float E;
-    public final int a;
-    public final long b;
-    public final wqb c;
-    public final hla d;
-    public final rc0 e;
-    public final df0 f;
-    public final lk8 h;
-    public final jo n;
-    public s67 r;
-    public boolean s;
-    public boolean w;
-    public rfc x;
-    public boolean y;
+public final class tmb {
+    public int a;
+    public int b;
+    public float[] c;
+    public int d;
+    public int e;
+    public Object f;
+    public Object g;
 
-    public tmb(int i, long j, wqb wqbVar, Context context) {
-        super(context);
-        this.E = -6.0f;
-        this.a = i;
-        this.b = j;
-        this.c = wqbVar;
-        setOrientation(1);
-        y91 y91Var = new y91((byte) 9, context, this);
-        y91Var.U(ap8.d(null, i, j, brb.I.o()));
-        hla hlaVar = new hla(context, i);
-        this.d = hlaVar;
-        y91Var.addView(hlaVar, dve.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-        this.e = new rc0((wqb) null);
-        df0 df0Var = new df0(context);
-        this.f = df0Var;
-        df0Var.setRoundRadius(hm.L(21.0f));
-        y91Var.addView(df0Var, dve.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
-        addView(y91Var, dve.r(-1, -2, 7));
-        lk8 lk8Var = new lk8(context, 0, null, wqbVar);
-        this.h = lk8Var;
-        EditTextBoldCursor textView = lk8Var.getTextView();
-        textView.setEnabled(true);
-        textView.setSingleLine(true);
-        textView.setImeOptions(6);
-        lk8Var.setTextRight(op7.y1);
-        ImageView k = te4.k(context, R.drawable.menu_delete_old);
-        asb.s(k, brb.y6, wqbVar, PorterDuff.Mode.SRC_IN);
-        lk8Var.addView(k, dve.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
-        s1f.a(k);
-        k.setOnClickListener(new k(textView, (byte) 1));
-        jo joVar = new jo(context, false, true, false);
-        this.n = joVar;
-        joVar.n = false;
-        joVar.setTypeface(hm.o());
-        asb.U(joVar, brb.q7, wqbVar);
-        joVar.setTextSize(hm.L(14.0f));
-        joVar.setGravity(17);
-        joVar.setAllowCancel(true);
-        joVar.setScaleProperty(0.6f);
-        lk8Var.addView(joVar, dve.d(56, 50.0f, op7.B1, 0.0f, 0.0f, 44.0f, 0.0f));
-        textView.addTextChangedListener(new ti6(this, (byte) 18));
-        addView(lk8Var, dve.r(-1, -2, 7));
-        hlaVar.setDelegate(new nmb(this, textView, (byte) 0));
+    public tmb(byte b) {
+        switch (b) {
+            case 1:
+                this.a = -1;
+                this.b = 1;
+                this.f = new float[ep7.J1];
+                this.g = new byte[TLObject.FLAG_12];
+                break;
+            default:
+                this.c = new float[8];
+                break;
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x017d  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x02fc  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0319  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x011a  */
+    public final Bitmap a(String str, int i, int i2, HashMap hashMap, Bitmap bitmap, float f, int i3, int i4) {
+        char c;
+        Bitmap bitmap2;
+        char c2;
+        boolean z;
+        boolean z2;
+        int i5;
+        boolean z3;
+        int i6;
+        float f2;
+        int i7;
+        float f3;
+        int i8;
+        float f4;
+        Bitmap bitmap3;
+        Paint paint;
+        int i9 = i4;
+        float[] fArr = this.c;
+        if (str.isEmpty()) {
+            kr5.i("Found empty contents");
+            return null;
+        }
+        if (i < 0 || i2 < 0) {
+            throw new IllegalArgumentException("Requested dimensions are too small: " + i + 'x' + i2);
+        }
+        r34 r34Var = r34.a;
+        a54 valueOf = hashMap.containsKey(r34Var) ? a54.valueOf(hashMap.get(r34Var).toString()) : a54.b;
+        r34 r34Var2 = r34.c;
+        int parseInt = hashMap.containsKey(r34Var2) ? Integer.parseInt(hashMap.get(r34Var2).toString()) : 4;
+        sj0 sj0Var = (sj0) t34.b(str, valueOf, hashMap).f;
+        this.f = sj0Var;
+        if (sj0Var == null) {
+            wtb.g();
+            return null;
+        }
+        int i10 = sj0Var.b;
+        int i11 = sj0Var.c;
+        for (int i12 = 0; i12 < i10 && b(i12, 0); i12++) {
+            this.d++;
+        }
+        int i13 = parseInt << 1;
+        int i14 = i10 + i13;
+        int i15 = i13 + i11;
+        int min = Math.min(Math.max(i, i14) / i14, Math.max(i2, i15) / i15);
+        int i16 = min * i10;
+        int i17 = i16 + 32;
+        Bitmap createBitmap = (bitmap == null || bitmap.getWidth() != i17) ? Bitmap.createBitmap(i17, i17, Bitmap.Config.ARGB_8888) : bitmap;
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(i3);
+        Paint paint2 = new Paint(1);
+        paint2.setColor(i9);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setShape(0);
+        gradientDrawable.setCornerRadii(fArr);
+        float f5 = min;
+        int round = Math.round((i16 / 4.65f) / f5);
+        this.a = round;
+        if (round % 2 != i10 % 2) {
+            round++;
+            this.a = round;
+        }
+        this.b = (i10 - round) / 2;
+        int i18 = (round * min) - 24;
+        this.e = i18;
+        int i19 = (i17 - i18) / 2;
+        paint2.setColor(i9);
+        float f6 = this.d;
+        float f7 = i17;
+        boolean z4 = Color.alpha(i3) == 0;
+        gradientDrawable.setShape(0);
+        gradientDrawable.setCornerRadii(fArr);
+        Path path = new Path();
+        RectF rectF = new RectF();
+        int i20 = 0;
+        while (true) {
+            float f8 = f7;
+            c = 3;
+            if (i20 >= 3) {
+                break;
+            }
+            if (i20 == 0) {
+                i7 = i20;
+                f3 = 16.0f;
+                f2 = 16.0f;
+            } else if (i20 == 1) {
+                f2 = (f8 - (f6 * f5)) - 16.0f;
+                int i21 = i20;
+                f3 = 16.0f;
+                i7 = i21;
+            } else {
+                f2 = 16.0f;
+                i7 = i20;
+                f3 = (f8 - (f6 * f5)) - 16.0f;
+            }
+            if (z4) {
+                f4 = f6;
+                bitmap3 = createBitmap;
+                float f9 = (f4 - 1.0f) * f5;
+                paint = paint2;
+                i8 = i19;
+                rectF.set(f2 + f5, f3 + f5, f2 + f9, f3 + f9);
+                float f10 = ((f4 * f5) / 4.0f) * f;
+                path.reset();
+                path.addRoundRect(rectF, f10, f10, Path.Direction.CW);
+                path.close();
+                canvas.save();
+                canvas.clipPath(path, Region.Op.DIFFERENCE);
+            } else {
+                i8 = i19;
+                f4 = f6;
+                bitmap3 = createBitmap;
+                paint = paint2;
+            }
+            float f11 = f4 * f5;
+            Arrays.fill(fArr, (f11 / 3.0f) * f);
+            gradientDrawable.setColor(i9);
+            RectF rectF2 = rectF;
+            gradientDrawable.setBounds((int) f2, (int) f3, (int) (f2 + f11), (int) (f3 + f11));
+            gradientDrawable.draw(canvas);
+            float f12 = f2 + f5;
+            float f13 = f3 + f5;
+            float f14 = (f4 - 1.0f) * f5;
+            float f15 = f2 + f14;
+            float f16 = f3 + f14;
+            canvas.drawRect(f12, f13, f15, f16, paint);
+            if (z4) {
+                canvas.restore();
+            } else {
+                Arrays.fill(fArr, (f11 / 4.0f) * f);
+                gradientDrawable.setColor(i3);
+                gradientDrawable.setBounds((int) f12, (int) f13, (int) f15, (int) f16);
+                gradientDrawable.draw(canvas);
+            }
+            float f17 = (f4 - 2.0f) * f5;
+            Arrays.fill(fArr, (f17 / 4.0f) * f);
+            gradientDrawable.setColor(i9);
+            float f18 = f5 * 2.0f;
+            gradientDrawable.setBounds((int) (f2 + f18), (int) (f18 + f3), (int) (f2 + f17), (int) (f3 + f17));
+            gradientDrawable.draw(canvas);
+            i20 = i7 + 1;
+            f7 = f8;
+            f6 = f4;
+            rectF = rectF2;
+            paint2 = paint;
+            createBitmap = bitmap3;
+            i19 = i8;
+        }
+        int i22 = i19;
+        Bitmap bitmap4 = createBitmap;
+        Paint paint3 = paint2;
+        boolean z5 = Color.alpha(i3) == 0;
+        float f19 = (f5 / 2.0f) * f;
+        int i23 = 0;
+        int i24 = 16;
+        while (i23 < i11) {
+            int i25 = 0;
+            int i26 = 16;
+            while (i25 < i10) {
+                if (b(i25, i23)) {
+                    Arrays.fill(fArr, f19);
+                    c2 = c;
+                    if (b(i25, i23 - 1)) {
+                        fArr[1] = 0.0f;
+                        fArr[0] = 0.0f;
+                        fArr[c2] = 0.0f;
+                        fArr[2] = 0.0f;
+                    }
+                    if (b(i25, i23 + 1)) {
+                        fArr[7] = 0.0f;
+                        fArr[6] = 0.0f;
+                        fArr[5] = 0.0f;
+                        fArr[4] = 0.0f;
+                    }
+                    if (b(i25 - 1, i23)) {
+                        fArr[1] = 0.0f;
+                        fArr[0] = 0.0f;
+                        fArr[7] = 0.0f;
+                        fArr[6] = 0.0f;
+                    }
+                    if (b(i25 + 1, i23)) {
+                        fArr[c2] = 0.0f;
+                        fArr[2] = 0.0f;
+                        fArr[5] = 0.0f;
+                        fArr[4] = 0.0f;
+                    }
+                    gradientDrawable.setColor(i9);
+                    gradientDrawable.setBounds(i26, i24, i26 + min, i24 + min);
+                    gradientDrawable.draw(canvas);
+                    i6 = i23;
+                    i5 = i11;
+                } else {
+                    c2 = c;
+                    Arrays.fill(fArr, 0.0f);
+                    int i27 = i25 - 1;
+                    int i28 = i23 - 1;
+                    if (b(i27, i28) && b(i27, i23) && b(i25, i28)) {
+                        z = true;
+                        fArr[1] = f19;
+                        fArr[0] = f19;
+                        z2 = true;
+                    } else {
+                        z = true;
+                        z2 = false;
+                    }
+                    i5 = i11;
+                    int i29 = i25 + 1;
+                    if (b(i29, i28) && b(i29, i23) && b(i25, i28)) {
+                        fArr[c2] = f19;
+                        fArr[2] = f19;
+                        z3 = z;
+                    } else {
+                        z3 = z2;
+                    }
+                    int i30 = i23 + 1;
+                    if (b(i27, i30) && b(i27, i23) && b(i25, i30)) {
+                        fArr[7] = f19;
+                        fArr[6] = f19;
+                        z3 = z;
+                    }
+                    if (b(i29, i30) && b(i29, i23) && b(i25, i30)) {
+                        fArr[5] = f19;
+                        fArr[4] = f19;
+                        z3 = z;
+                    }
+                    if (!z3 || z5) {
+                        i6 = i23;
+                    } else {
+                        int i31 = i26 + min;
+                        int i32 = i24 + min;
+                        i6 = i23;
+                        canvas.drawRect(i26, i24, i31, i32, paint3);
+                        gradientDrawable.setColor(i3);
+                        gradientDrawable.setBounds(i26, i24, i31, i32);
+                        gradientDrawable.draw(canvas);
+                    }
+                }
+                i25++;
+                i26 += min;
+                i9 = i4;
+                c = c2;
+                i23 = i6;
+                i11 = i5;
+            }
+            i23++;
+            i24 += min;
+            i9 = i4;
+        }
+        ColorDrawable colorDrawable = (ColorDrawable) this.g;
+        if (colorDrawable != null) {
+            int i33 = i22 + this.e;
+            colorDrawable.setBounds(i22, i22, i33, i33);
+            ((ColorDrawable) this.g).draw(canvas);
+            bitmap2 = null;
+        } else {
+            bitmap2 = null;
+            String w2 = gl.w2(null, R.raw.qr_logo);
+            int i34 = this.e;
+            Bitmap e = xib.e(i34, i34, w2);
+            float f20 = i22;
+            canvas.drawBitmap(e, f20, f20, (Paint) null);
+            e.recycle();
+        }
+        canvas.setBitmap(bitmap2);
+        return bitmap4;
+    }
+
+    public final boolean b(int i, int i2) {
+        int i3 = this.b;
+        if (i >= i3) {
+            int i4 = this.a;
+            if (i < i3 + i4 && i2 >= i3 && i2 < i3 + i4) {
+                return false;
+            }
+        }
+        int i5 = this.d;
+        if ((i < i5 || i >= ((sj0) this.f).b - i5) && i2 < i5) {
+            return false;
+        }
+        if ((i >= i5 || i2 < ((sj0) this.f).c - i5) && i >= 0 && i2 >= 0) {
+            sj0 sj0Var = (sj0) this.f;
+            if (i < sj0Var.b && i2 < sj0Var.c && sj0Var.e(i, i2) == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x011e, code lost:
+    
+        if (r5 < (-32768)) goto L44;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(final Context context, final int i, final long j, final TLRPC.User user, final String str, final boolean z, final boolean z2, boolean z3, final wqb wqbVar) {
-        String str2;
-        int i2;
-        my0 my0Var;
-        int i3;
-        int i4;
-        boolean z4;
-        my0 my0Var2;
-        int i5;
-        int i6 = i;
-        boolean z5 = z2;
-        wqb wqbVar2 = wqbVar;
-        TLRPC.Chat N0 = ye7.t1(i6).N0(Long.valueOf(-j));
-        if (N0 == null) {
-            return;
-        }
-        my0 h = mk9.h(1, wqbVar2, context, true);
-        LinearLayout j2 = mk9.j(context, 1);
-        h.O = j2;
-        int i7 = z5 ? -6988581 : z ? -12539616 : -6905171;
-        df0 df0Var = new df0(context);
-        df0Var.setImageResource(R.drawable.large_user_tag);
-        df0Var.setBackground(brb.K(hm.L(80.0f), i7));
-        j2.addView(df0Var, dve.t(80, 80, 49, 0, 18, 0, 0));
-        int i8 = brb.G6;
-        TextView b = k3f.b(context, 20.0f, i8, true, null);
-        b.setGravity(17);
-        b.setText(nd6.M0(z5 ? 2131743898 : z ? 2131743906 : 2131743900, null));
-        j2.addView(b, dve.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
-        TextView b2 = k3f.b(context, 14.0f, i8, false, null);
-        b2.setGravity(17);
-        b2.setLineSpacing(hm.L(3.0f), 1.0f);
-        if (str == null) {
-            if (z5) {
-                i5 = 2131752140;
-            } else if (z) {
-                i5 = 2131752141;
+    public final int c(ByteBuffer byteBuffer, int i, int i2) {
+        float[] fArr = (float[]) this.f;
+        double d = 0.0d;
+        if (i2 != this.a) {
+            this.a = i2;
+            if (i2 <= 0 || i2 % qc1.AUDIO_CONTENT_SAMPLING_RATE != 0) {
+                this.b = 0;
             } else {
-                str2 = "";
-            }
-            str2 = nd6.M0(i5, null);
-        } else {
-            str2 = str;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
-        if (z5) {
-            i2 = -6988581;
-        } else {
-            if (!z) {
-                my0Var = h;
-                spannableStringBuilder.setSpan(new kp4(brb.ee, null), 0, spannableStringBuilder.length(), 33);
-                i3 = 2;
-                b2.setText(hm.G2(hm.S2(nd6.a0(null, null, !z5 ? 2131743899 : z ? 2131743907 : 2131743901, nec.k(user, true), N0.title)), spannableStringBuilder, "un1"));
-                j2.addView(b2, dve.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(0);
-                j2.addView(linearLayout, dve.t(-1, -2, 7, 16, 0, 16, 16));
-                i4 = 0;
-                while (i4 < i3) {
-                    qmb qmbVar = new qmb(context, i6);
-                    qmbVar.setDelegate(new rmb(i4 == 1, z5));
-                    smb smbVar = new smb(context, wqbVar2, qmbVar);
-                    smbVar.U(ap8.d(null, i6, j, brb.I.o()));
-                    smbVar.addView(qmbVar, dve.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-                    linearLayout.addView(smbVar, dve.q(0, -1, 1.0f, op7.D1, i4 == 1 ? 6 : 0, 0, i4 == 0 ? 6 : 0, 0));
-                    smbVar.setClipToOutline(true);
-                    smbVar.setOutlineProvider(new mmb());
-                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                    tL_message.from_id = ye7.t1(i6).z1(user.id);
-                    tL_message.peer_id = ye7.t1(i6).z1(j);
-                    tL_message.message = "";
-                    tL_message.date = ConnectionsManager.getInstance(i6).getCurrentTime();
-                    tL_message.out = false;
-                    s67 s67Var = new s67(i6, tL_message, true, false);
-                    s67Var.l2 = true;
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("_\n_  ");
-                    spannableStringBuilder2.setSpan(new m68(hm.L(200.0f)), 0, 1, 33);
-                    i3 = 2;
-                    spannableStringBuilder2.setSpan(new m68(hm.L(160.0f)), 2, 3, 33);
-                    s67Var.v = spannableStringBuilder2;
-                    qmbVar.f6 = true;
-                    qmbVar.k6 = de2.T(N0) && N0.megagroup;
-                    s67Var.n0(null);
-                    qmbVar.z3(s67Var, null, false, false, false, false);
-                    qmbVar.setTranslationX(-hm.L(140.0f));
-                    i4++;
-                    i6 = i;
-                    z5 = z2;
-                    wqbVar2 = wqbVar;
-                }
-                c61 i9 = yqb.i(24, wqbVar, context, true);
-                z4 = (!de2.w(25, N0) && (!z || ((!z2 && z3) || nec.D(user)))) || (de2.h(N0) && nec.D(user));
-                if (!z4 && !de2.w(25, N0) && !N0.creator && N0.admin_rights == null && !z2) {
-                    TextView b3 = k3f.b(context, 12.0f, brb.y6, false, null);
-                    mk9.q(b3, 1, null, 2131752512);
-                    j2.addView(b3, dve.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
-                }
-                j2.addView(i9, dve.t(-1, 48, 7, 16, 16, 16, 16));
-                final boolean[] zArr = new boolean[1];
-                if (z4) {
-                    i9.setText(sxa.l2(nd6.M0(2131743511, null)));
-                    my0 my0Var3 = my0Var;
-                    i9.setOnClickListener(new jmb((Object) my0Var3, (Object) zArr, (byte) 0));
-                    my0Var2 = my0Var3;
-                } else {
-                    final my0 my0Var4 = my0Var;
-                    i9.setText(nd6.M0(nec.D(user) ? TextUtils.isEmpty(str) ? 2131743905 : 2131743903 : TextUtils.isEmpty(str) ? 2131743904 : 2131743902, null));
-                    my0Var2 = my0Var4;
-                    i9.setOnClickListener(new View.OnClickListener() { // from class: kmb
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            my0.this.dismiss();
-                            tmb.c(context, i, j, user, str, z, z2, wqbVar);
-                            boolean[] zArr2 = zArr;
-                            if (zArr2[0]) {
-                                return;
-                            }
-                            ye7.f1().edit().putInt("showchattagsinfo", 0).apply();
-                            zArr2[0] = true;
-                        }
-                    });
-                }
-                my0Var2.Q0 = true;
-                my0Var2.u0(brb.d6);
-                my0Var2.n(new on1(zArr, (byte) 7));
-                if (ye7.f1().getInt("showchattagsinfo", 3) <= 0 || !z4) {
-                    my0Var2.show();
-                } else {
-                    c(context, i, j, user, str, z, z2, wqbVar);
-                    return;
+                this.b = i2 / qc1.AUDIO_CONTENT_SAMPLING_RATE;
+                this.d = 0;
+                this.e = 0;
+                Arrays.fill(fArr, 0.0f);
+                if (this.b != 1) {
+                    this.c = new float[63];
+                    double d2 = 7200.0d / i2;
+                    double d3 = 0.0d;
+                    for (int i3 = 0; i3 < 63; i3++) {
+                        double d4 = i3;
+                        double d5 = d4 - 31.0d;
+                        float cos = (float) (((Math.cos((d4 * 12.566370614359172d) / 62.0d) * 0.08d) + (0.42d - (Math.cos((6.283185307179586d * d4) / 62.0d) * 0.5d))) * (d5 == 0.0d ? 2.0d * d2 : Math.sin((d2 * 6.283185307179586d) * d5) / (d5 * 3.141592653589793d)));
+                        this.c[i3] = cos;
+                        d3 += cos;
+                    }
+                    for (int i4 = 0; i4 < 63; i4++) {
+                        float[] fArr2 = this.c;
+                        fArr2[i4] = fArr2[i4] / ((float) d3);
+                    }
                 }
             }
-            i2 = -12539616;
         }
-        my0Var = h;
-        Paint paint = new Paint(1);
-        paint.setColor(brb.p1(0.1f, i2));
-        spannableStringBuilder.setSpan(new pmb(i2, paint, str2), 0, spannableStringBuilder.length(), 33);
-        i3 = 2;
-        b2.setText(hm.G2(hm.S2(nd6.a0(null, null, !z5 ? 2131743899 : z ? 2131743907 : 2131743901, nec.k(user, true), N0.title)), spannableStringBuilder, "un1"));
-        j2.addView(b2, dve.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        j2.addView(linearLayout2, dve.t(-1, -2, 7, 16, 0, 16, 16));
-        i4 = 0;
-        while (i4 < i3) {
+        int i5 = this.b;
+        if (i5 <= 0) {
+            return 0;
         }
-        c61 i92 = yqb.i(24, wqbVar, context, true);
-        if (de2.w(25, N0)) {
+        int i6 = i / 2;
+        int i7 = ((i6 / i5) + 2) << 1;
+        if (((byte[]) this.g).length < i7) {
+            this.g = new byte[i7];
         }
-        if (!z4) {
-            TextView b32 = k3f.b(context, 12.0f, brb.y6, false, null);
-            mk9.q(b32, 1, null, 2131752512);
-            j2.addView(b32, dve.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
-        }
-        j2.addView(i92, dve.t(-1, 48, 7, 16, 16, 16, 16));
-        final boolean[] zArr2 = new boolean[1];
-        if (z4) {
-        }
-        my0Var2.Q0 = true;
-        my0Var2.u0(brb.d6);
-        my0Var2.n(new on1(zArr2, (byte) 7));
-        if (ye7.f1().getInt("showchattagsinfo", 3) <= 0) {
-        }
-        my0Var2.show();
-    }
-
-    public static void c(Context context, int i, long j, TLRPC.User user, String str, final boolean z, boolean z2, wqb wqbVar) {
-        ye7 t1 = ye7.t1(i);
-        t1.N0(Long.valueOf(-j));
-        my0 h = mk9.h(1, wqbVar, context, true);
-        LinearLayout j2 = mk9.j(context, 1);
-        h.O = j2;
-        LinearLayout linearLayout = new LinearLayout(context);
-        int i2 = brb.G6;
-        TextView b = k3f.b(context, 20.0f, i2, true, null);
-        b.setText(nd6.M0(2131748349, null));
-        linearLayout.addView(b, dve.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.ic_close_white);
-        asb.s(imageView, i2, wqbVar, PorterDuff.Mode.SRC_IN);
-        int i3 = brb.i6;
-        hg0 f0 = brb.f0(brb.v0(i3, wqbVar), 1, hm.L(18.0f));
-        wrb M = asb.M(i3);
-        imageView.setBackground(f0);
-        asb.j(imageView, f0, null, M, wqbVar);
-        linearLayout.addView(imageView, dve.t(32, 32, 21, 0, 0, 10, 0));
-        j2.addView(linearLayout, dve.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
-        final c61 i4 = yqb.i(24, wqbVar, context, true);
-        boolean z3 = !TextUtils.isEmpty(str) || z;
-        i4.setText(nd6.M0((TextUtils.isEmpty(str) && !z && z3) ? 2131748354 : z3 ? 2131748355 : 2131748356, null));
-        final String[] strArr = {str == null ? "" : str};
-        final boolean z4 = z3;
-        tmb tmbVar = new tmb(i, j, wqbVar, context);
-        tmbVar.setClipToOutline(true);
-        tmbVar.setOutlineProvider(new omb());
-        asb.h(brb.d6, wqbVar, tmbVar);
-        tmbVar.a(user, str, z, z2, new rfc() { // from class: imb
-            @Override // rfc
-            public final void a(Object obj) {
-                String str2 = (String) obj;
-                strArr[0] = str2;
-                boolean isEmpty = TextUtils.isEmpty(str2);
-                boolean z5 = z4;
-                i4.i(nd6.M0((isEmpty && !z && z5) ? 2131748354 : z5 ? 2131748355 : 2131748356, null), true, true);
+        int i8 = 0;
+        int i9 = 0;
+        while (i8 < i6) {
+            int i10 = i8 << 1;
+            short s = (short) ((byteBuffer.get(i10) & 255) | (byteBuffer.get(i10 + 1) << 8));
+            int i11 = this.b;
+            if (i11 == 1) {
+                byte[] bArr = (byte[]) this.g;
+                int i12 = i9 + 1;
+                bArr[i9] = (byte) s;
+                i9 += 2;
+                bArr[i12] = (byte) (s >> 8);
+            } else {
+                float f = s;
+                int i13 = this.d;
+                fArr[i13] = f;
+                fArr[i13 + 63] = f;
+                int i14 = i13 + 1;
+                this.d = i14;
+                if (i14 == 63) {
+                    this.d = 0;
+                }
+                int i15 = this.e + 1;
+                this.e = i15;
+                if (i15 >= i11) {
+                    this.e = 0;
+                    float[] fArr3 = this.c;
+                    double d6 = d;
+                    for (int i16 = 0; i16 < 63; i16++) {
+                        d6 += fArr3[i16] * fArr[this.d + i16];
+                    }
+                    int round = (int) Math.round(d6);
+                    int i17 = round <= 32767 ? -32768 : 32767;
+                    round = i17;
+                    byte[] bArr2 = (byte[]) this.g;
+                    int i18 = i9 + 1;
+                    bArr2[i9] = (byte) round;
+                    i9 += 2;
+                    bArr2[i18] = (byte) (round >> 8);
+                }
             }
-        });
-        j2.addView(tmbVar, dve.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
-        job jobVar = new job(22, wqbVar, context);
-        jobVar.setText(nec.D(user) ? nd6.M0(2131748351, null) : nd6.a0(null, null, 2131748350, nec.r(user)));
-        j2.addView(jobVar, dve.t(-1, -2, 7, 0, 0, 0, 0));
-        j2.addView(i4, dve.t(-1, 48, 7, 14, 19, 14, 12));
-        h.Q0 = true;
-        h.u0(brb.a7);
-        i4.setOnClickListener(new zg1(i4, tmbVar, t1, j, user, strArr, i, h, (!TextUtils.isEmpty(str) || z || z2) ? false : true, wqbVar));
-        imageView.setOnClickListener(new rh(h, (byte) 6));
-        h.show();
-        EditTextBoldCursor textView = tmbVar.h.getTextView();
-        textView.post(new l(textView, (byte) 8));
-    }
-
-    public final void a(TLRPC.User user, String str, boolean z, boolean z2, rfc rfcVar) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        int i = this.a;
-        tL_message.from_id = ye7.t1(i).z1(user.id);
-        ye7 t1 = ye7.t1(i);
-        long j = this.b;
-        tL_message.peer_id = t1.z1(j);
-        tL_message.message = "";
-        tL_message.date = ConnectionsManager.getInstance(i).getCurrentTime();
-        tL_message.out = false;
-        this.s = z;
-        this.w = z2;
-        s67 s67Var = new s67(i, tL_message, true, false);
-        this.r = s67Var;
-        s67Var.l2 = true;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("_\n_  ");
-        Point point = hm.q;
-        spannableStringBuilder.setSpan(new m68((int) Math.min(point.x * 0.5f, hm.L(200.0f))), 0, 1, 33);
-        spannableStringBuilder.setSpan(new m68((int) Math.min(point.x * 0.44f, hm.L(160.0f))), 2, 3, 33);
-        this.r.v = spannableStringBuilder;
-        TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-j));
-        boolean z3 = N0 != null;
-        hla hlaVar = this.d;
-        hlaVar.f6 = z3;
-        hlaVar.k6 = de2.T(N0) && N0.megagroup;
-        this.r.n0(null);
-        hlaVar.z3(this.r, null, false, false, false, false);
-        rc0 rc0Var = this.e;
-        rc0Var.q(user);
-        this.f.g(user, rc0Var);
-        this.x = rfcVar;
-        this.y = true;
-        this.h.o(str, nd6.M0((!TextUtils.isEmpty(str) || z) ? 2131748352 : 2131748353, null), false);
-        this.y = false;
+            i8++;
+            d = 0.0d;
+        }
+        return i9;
     }
 }

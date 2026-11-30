@@ -1,28 +1,25 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
 public final class nk2 {
-    public static final nk2 a;
-    public static final /* synthetic */ nk2[] b;
+    public final String a;
+    public final String b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    nk2 EF0;
-
-    static {
-        nk2 nk2Var = new nk2("UNKNOWN", 0);
-        nk2 nk2Var2 = new nk2("ANDROID_FIREBASE", 1);
-        a = nk2Var2;
-        b = new nk2[]{nk2Var, nk2Var2};
+    public nk2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static nk2 valueOf(String str) {
-        return (nk2) Enum.valueOf(nk2.class, str);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof nk2)) {
+            return false;
+        }
+        nk2 nk2Var = (nk2) obj;
+        return this.a.equals(nk2Var.a) && this.b.equals(nk2Var.b);
     }
 
-    public static nk2[] values() {
-        return (nk2[]) b.clone();
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

@@ -1,91 +1,62 @@
 // default package
 
-import android.R;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ul2 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class ul2 extends FrameLayout {
+    public final hn a;
+    public final View b;
+    public final kqb c;
 
-    public /* synthetic */ ul2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public ul2(Context context, kqb kqbVar) {
+        super(context);
+        this.c = kqbVar;
+        hn hnVar = new hn(context, false, false, false);
+        this.a = hnVar;
+        int i = pqb.G6;
+        nrb.U(hnVar, i, kqbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(sc6.a0 ? 5 : 3);
+        hnVar.setImportantForAccessibility(2);
+        hnVar.setOnWidthUpdatedListener(new ee2(this, (byte) 7));
+        addView(hnVar, que.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+        nrb.x(this, mutate, i, kqbVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, que.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                vl2 vl2Var = (vl2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    il2 il2Var = vl2Var.getParent() instanceof il2 ? (il2) vl2Var.getParent() : null;
-                    if (il2Var != null && (clipboardManager = (ClipboardManager) vl2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            il2Var.c(charSequence, true);
-                        }
-                    }
-                    vl2Var.m();
-                }
-                return true;
-            default:
-                return false;
+    public final void a() {
+        float c = this.a.getDrawable().c() + gl.M(1.0f);
+        boolean z = sc6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
         }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, R.id.paste, 0, R.string.paste);
-                break;
-        }
-        return true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(46.0f), TLObject.FLAG_30));
+        a();
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((vi9) this.b).length() == 0) {
-                    for (int size = menu.size() - 1; size >= 0; size--) {
-                        int itemId = menu.getItem(size).getItemId();
-                        if (itemId != 16908322 && itemId != 16908337) {
-                            menu.removeItem(itemId);
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
+    public void setColor(int i) {
+        kqb kqbVar = this.c;
+        int v0 = pqb.v0(i, kqbVar);
+        nrb.U(this.a, i, kqbVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
     }
 }

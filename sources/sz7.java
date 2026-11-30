@@ -1,79 +1,97 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.graphics.Color;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sz7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wz7 b;
-    public final /* synthetic */ mfa c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class sz7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public /* synthetic */ sz7(wz7 wz7Var, mfa mfaVar, byte b) {
-        this.a = b;
-        this.b = wz7Var;
-        this.c = mfaVar;
+    public sz7(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mfa mfaVar = this.c;
-        wz7 wz7Var = this.b;
-        switch (b) {
-            case 0:
-                wz7Var.c = mfaVar;
-                RectF rectF = wz7Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    wz7Var.h = rectF;
-                }
-                wz7Var.c.a(rectF);
-                dr8 dr8Var = wz7Var.a;
-                if (dr8Var != null) {
-                    dr8Var.a0();
-                    break;
-                }
-                break;
-            default:
-                if (mfaVar != null && wz7Var.q == 0) {
-                    wz7Var.q = zpb.b(wz7Var.g);
-                }
-                byte b2 = 0;
-                if (wz7Var.H == (mfaVar != null)) {
-                    if (mfaVar != wz7Var.d) {
-                        wz7Var.d = mfaVar;
-                        dr8 dr8Var2 = wz7Var.a;
-                        if (dr8Var2 != null) {
-                            dr8Var2.a0();
-                            break;
-                        }
-                    }
-                } else {
-                    wz7Var.H = mfaVar != null;
-                    ValueAnimator valueAnimator = wz7Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        wz7Var.K = null;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(wz7Var.I, wz7Var.H ? 1.0f : 0.0f);
-                    wz7Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new rz7(wz7Var, b2));
-                    wz7Var.K.addListener(new vz7(wz7Var, b2));
-                    wz7Var.K.setInterpolator(r53.h);
-                    wz7Var.K.start();
-                    wz7Var.d = mfaVar;
-                    dr8 dr8Var3 = wz7Var.a;
-                    if (dr8Var3 != null) {
-                        dr8Var3.a0();
-                    }
-                    if (wz7Var.H) {
-                        xx0.y.a();
-                        break;
-                    }
-                }
-                break;
+    public final void a() {
+        if (this.f) {
+            return;
         }
+        int i = this.d;
+        int i2 = en2.i(4.5f, -1, i);
+        int i3 = en2.i(3.0f, -1, i);
+        if (i2 != -1 && i3 != -1) {
+            this.h = en2.o(-1, i2);
+            this.g = en2.o(-1, i3);
+            this.f = true;
+            return;
+        }
+        int i4 = en2.i(4.5f, -16777216, i);
+        int i5 = en2.i(3.0f, -16777216, i);
+        if (i4 == -1 || i5 == -1) {
+            this.h = i2 != -1 ? en2.o(-1, i2) : en2.o(-16777216, i4);
+            this.g = i3 != -1 ? en2.o(-1, i3) : en2.o(-16777216, i5);
+            this.f = true;
+        } else {
+            this.h = en2.o(-16777216, i4);
+            this.g = en2.o(-16777216, i5);
+            this.f = true;
+        }
+    }
+
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
+        }
+        en2.c(this.a, this.b, this.c, fArr);
+        return this.i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && sz7.class == obj.getClass()) {
+            sz7 sz7Var = (sz7) obj;
+            if (this.e == sz7Var.e && this.d == sz7Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(sz7.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

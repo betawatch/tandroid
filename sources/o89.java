@@ -1,110 +1,89 @@
 // default package
 
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class o89 implements c56 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class o89 extends k99 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    public /* synthetic */ o89(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
+        }
+        ((lt1) this).J(false);
     }
 
-    @Override // c56
-    public final void b(f56 f56Var, v46 v46Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ow9 ow9Var = (ow9) obj;
-                if (v46Var != v46.ON_CREATE) {
-                    c17.c("Next event must be ON_CREATE");
-                    return;
-                }
-                f56Var.m().b(this);
-                Bundle c = ow9Var.g().c("androidx.savedstate.Restarter");
-                if (c != null) {
-                    ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
-                    if (stringArrayList == null) {
-                        okb.g("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
-                        return;
-                    }
-                    int size = stringArrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        String str = stringArrayList.get(i);
-                        i++;
-                        String str2 = str;
-                        try {
-                            Class<? extends U> asSubclass = Class.forName(str2, false, o89.class.getClassLoader()).asSubclass(mw9.class);
-                            asSubclass.getClass();
-                            try {
-                                Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
-                                declaredConstructor.setAccessible(true);
-                                try {
-                                    Object newInstance = declaredConstructor.newInstance(null);
-                                    newInstance.getClass();
-                                    if (!(ow9Var instanceof vkc)) {
-                                        okb.g("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
-                                        return;
-                                    }
-                                    ukc f = ((vkc) ow9Var).f();
-                                    op g = ow9Var.g();
-                                    f.getClass();
-                                    LinkedHashMap linkedHashMap = f.a;
-                                    Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
-                                    while (it.hasNext()) {
-                                        String str3 = (String) it.next();
-                                        str3.getClass();
-                                        qkc qkcVar = (qkc) linkedHashMap.get(str3);
-                                        qkcVar.getClass();
-                                        ove.a(qkcVar, g, ow9Var.m());
-                                    }
-                                    if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
-                                        g.g();
-                                    }
-                                } catch (Exception e) {
-                                    okb.h(b10.i("Failed to instantiate ", str2), e);
-                                    return;
-                                }
-                            } catch (NoSuchMethodException e2) {
-                                throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
-                            }
-                        } catch (ClassNotFoundException e3) {
-                            okb.h(te4.y("Class ", str2, " wasn't found"), e3);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                xv4[] xv4VarArr = (xv4[]) obj;
-                if (xv4VarArr.length > 0) {
-                    xv4 xv4Var = xv4VarArr[0];
-                    throw null;
-                }
-                if (xv4VarArr.length <= 0) {
-                    return;
-                }
-                xv4 xv4Var2 = xv4VarArr[0];
-                throw null;
-            default:
-                if (v46Var == v46.ON_CREATE) {
-                    f56Var.m().b(this);
-                    ((jw9) obj).a();
-                    return;
-                } else {
-                    throw new IllegalStateException(("Next event must be ON_CREATE, it was " + v46Var).toString());
-                }
+    @Override // r99
+    public void f() {
+        if (this.c) {
+            this.d = true;
+        } else {
+            super.f();
+        }
+    }
+
+    @Override // r99
+    public void g(int i) {
+        if (this.c) {
+            return;
+        }
+        super.g(i);
+    }
+
+    @Override // r99
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
+    }
+
+    @Override // r99
+    public void l(int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        super.l(i, i2);
+    }
+
+    @Override // r99
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // r99
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // r99
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
         }
     }
 }

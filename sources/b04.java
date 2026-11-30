@@ -1,70 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class b04 extends ux9 {
-    public int h;
-    public boolean n;
-    public float r;
-    public final /* synthetic */ c04 s;
+public final class b04 extends x99 {
+    public final /* synthetic */ x24 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b04(c04 c04Var, Context context) {
-        super(context);
-        this.s = c04Var;
-        boolean z = c04Var.h;
-        this.n = z;
-        this.r = z ? 1.0f : 0.0f;
-        setSmoothScrollingEnabled(true);
-        setHorizontalScrollBarEnabled(false);
-        setVerticalScrollBarEnabled(false);
-        setNestedScrollingEnabled(true);
-        qrb qrbVar = new qrb((byte) 5, context, this);
-        this.b = qrbVar;
-        qrbVar.setOrientation(0);
-        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
-        for (int i = 0; i < 8; i++) {
-            int i2 = c04.e0[i];
-            a04 a04Var = new a04(this, context, c04.f0[i]);
-            a04Var.setContentDescription(c04.f(i));
-            this.b.addView(a04Var);
-        }
+    public b04(x24 x24Var) {
+        this.a = x24Var;
     }
 
-    public final void d(MotionEvent motionEvent) {
-        if (!this.n || this.d) {
+    @Override // x99
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ka9 ka9Var) {
+        int S = RecyclerView.S(view);
+        x24 x24Var = this.a;
+        r99 adapter = x24Var.i0.getAdapter();
+        c24 c24Var = x24Var.o0;
+        if (adapter == c24Var && S == c24Var.J) {
+            rect.set(0, 0, 0, 0);
             return;
         }
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action == 1) {
-                this.a = false;
-                return;
-            } else if (action != 2) {
-                return;
-            }
+        if (S == 0) {
+            c24Var.getClass();
         }
-        this.a = true;
-        if (!this.d) {
-            this.e = -1;
-        }
-        this.s.requestDisallowInterceptTouchEvent(true);
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.U1(this.r, hm.L(30.0f), hm.L(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ux9, android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = gl.M(2.0f);
+        d24 d24Var = x24Var.j0;
+        c24Var.getClass();
+        rect.right = d24Var.C1(S) ? 0 : gl.M(2.0f);
     }
 }

@@ -1,273 +1,255 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
-import android.media.MediaDescription;
-import android.media.browse.MediaBrowser;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.service.media.MediaBrowserService;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicBrowserService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class enb {
-    public static volatile enb p;
-    public final Context a;
-    public final oz6 b;
-    public int c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public Paint m;
-    public RectF n;
-    public final ArrayList g = new ArrayList();
-    public final zj6 h = new zj6();
-    public final zj6 i = new zj6();
-    public final zj6 j = new zj6();
-    public final zj6 k = new zj6();
-    public final zj6 l = new zj6();
-    public final ArrayList o = new ArrayList();
+    public final TextPaint a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public int f;
+    public Layout.Alignment g;
+    public float h;
+    public boolean i;
+    public View j;
+    public cm k;
+    public byte l;
+    public PorterDuffColorFilter m;
+    public int n;
+    public boolean o;
+    public float p;
+    public LinearGradient q;
+    public Matrix r;
+    public Paint s;
+    public int t;
 
-    public enb(Context context) {
-        this.a = context;
-        int i = aec.t0;
-        this.c = i;
-        this.d = hm.a1(ye7.t1(i).X3, "auto_lastSelectedDialog", 0L);
-        oz6 oz6Var = new oz6(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
-        this.b = oz6Var;
-        bz6 bz6Var = (bz6) oz6Var.b;
-        bz6Var.a.setFlags(3);
-        oz6Var.l0(new dnb(this), null);
-        bz6Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, (Class<?>) LaunchActivity.class), 167772160));
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
-        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
-        bz6Var.a.setExtras(bundle);
-        oz6Var.j0(true);
-        ArrayList arrayList = new ArrayList();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        s67 s67Var = MediaController.z().v0;
-        if (s67Var != null) {
-            r3 = MediaController.z().G() ? 2477828L : 2477830L;
-            if (s67Var.I3()) {
-                r3 |= 48;
-            }
-        }
-        oz6Var.p0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
-        f();
-        oz6Var.s0(rha.J0 ? 1 : 0);
-        op7.e().a(new tw2(this, (byte) 4), op7.f4);
+    public enb(CharSequence charSequence, float f, Typeface typeface) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(gl.M(f));
+        textPaint.setTypeface(typeface);
+        p(charSequence);
     }
 
-    public static enb a(MusicBrowserService musicBrowserService) {
-        if (p == null) {
-            synchronized (enb.class) {
-                if (p == null) {
-                    p = new enb(musicBrowserService.getApplicationContext());
-                }
-            }
+    public final void a() {
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        if (this.g != alignment) {
+            this.g = alignment;
+            p(this.b.getText());
         }
-        return p;
     }
 
-    public static boolean b() {
-        int i;
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (rha.r.length() <= 0) {
-            return false;
+    public final float b() {
+        float f = 0.0f;
+        for (int i = 0; i < this.b.getLineCount(); i++) {
+            f = Math.max(f, this.b.getLineWidth(i));
         }
-        if (rha.w) {
-            return true;
-        }
-        return !(rha.x == 0 || (i = rha.A) == 0 || i + rha.x > elapsedRealtime) || elapsedRealtime + 5 < rha.A;
+        return f;
     }
 
-    public final void c(String str, lh6 lh6Var) {
-        long j;
-        if (!this.e) {
-            this.o.add(new cnb(str, lh6Var));
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            int i = this.c;
-            nh7 a0 = nh7.a0(i);
-            a0.a.c(new p59(this, a0, i, (byte) 23));
+    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
+        if (this.b == null) {
             return;
         }
-        if (str != null && str.startsWith("__CHAT_")) {
-            try {
-                j = Long.parseLong(str.substring(7));
-            } catch (Exception e) {
-                fd4.g(e, true);
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        int alpha = textPaint.getAlpha();
+        if (f3 != 1.0f) {
+            textPaint.setAlpha((int) (alpha * f3));
+        }
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        d(canvas);
+        canvas.restore();
+        textPaint.setAlpha(alpha);
+    }
+
+    public final void d(Canvas canvas) {
+        if (this.b != null) {
+            float f = this.p;
+            if (f >= 0.0f && this.c > f) {
+                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, r1.getHeight() + this.t, ep7.d4, 31);
             }
-            if (j == 0 && this.j.f(j) == null) {
-                e(new kza(this, lh6Var, str, (byte) 18), j);
-                return;
+            canvas.save();
+            canvas.translate(-this.d, 0.0f);
+            boolean z = this.o;
+            StaticLayout staticLayout = this.b;
+            TextPaint textPaint = this.a;
+            if (z) {
+                canvas.drawText(staticLayout.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
             } else {
-                ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
+                staticLayout.draw(canvas);
             }
+            if (this.i) {
+                if (this.m == null || textPaint.getColor() != this.n) {
+                    int color = textPaint.getColor();
+                    this.n = color;
+                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+                }
+                gm.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
+            }
+            canvas.restore();
+            float f2 = this.p;
+            if (f2 < 0.0f || this.c <= f2) {
+                return;
+            }
+            if (this.q == null) {
+                this.q = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.r = new Matrix();
+                Paint paint = new Paint(1);
+                this.s = paint;
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.s.setShader(this.q);
+            }
+            canvas.save();
+            this.r.reset();
+            this.r.postTranslate(this.p - gl.M(8.0f), 0.0f);
+            this.q.setLocalMatrix(this.r);
+            canvas.drawRect(this.p - gl.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
+            canvas.restore();
+            canvas.restore();
         }
-        j = 0;
-        if (j == 0) {
-        }
-        ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0062, code lost:
-    
-        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0084, code lost:
-    
-        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0090  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ArrayList d(String str) {
-        long j;
-        TLRPC.FileLocation fileLocation;
-        TLRPC.FileLocation fileLocation2;
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        if ("__ROOT__".equals(str)) {
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList2 = this.g;
-                if (i2 >= arrayList2.size()) {
-                    break;
-                }
-                long longValue = ((Long) arrayList2.get(i2)).longValue();
-                MediaDescription.Builder mediaId = new MediaDescription.Builder().setMediaId("__CHAT_" + longValue);
-                Bitmap bitmap = null;
-                if (fh3.D(longValue)) {
-                    TLRPC.User user = (TLRPC.User) this.h.f(longValue);
-                    if (user != null) {
-                        mediaId.setTitle(rw2.m(i, user.first_name, user.last_name));
-                        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-                        if (userProfilePhoto != null) {
-                            fileLocation2 = userProfilePhoto.photo_small;
-                        }
-                    } else {
-                        mediaId.setTitle("DELETED USER");
-                    }
-                    fileLocation2 = null;
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) this.i.f(-longValue);
-                    if (chat != null) {
-                        mediaId.setTitle(chat.title);
-                        TLRPC.ChatPhoto chatPhoto = chat.photo;
-                        if (chatPhoto != null) {
-                            fileLocation2 = chatPhoto.photo_small;
-                        }
-                    } else {
-                        mediaId.setTitle("DELETED CHAT");
-                    }
-                    fileLocation = null;
-                    if (fileLocation != null) {
-                        ad4.G(this.c);
-                        File J = ad4.J(fileLocation, null, true, true);
-                        try {
-                            BitmapFactory.Options options = new BitmapFactory.Options();
-                            options.inSampleSize = 2;
-                            Bitmap decodeFile = BitmapFactory.decodeFile(J.toString(), options);
-                            if (decodeFile != null) {
-                                Bitmap createBitmap = Bitmap.createBitmap(decodeFile.getWidth(), decodeFile.getHeight(), Bitmap.Config.ARGB_8888);
-                                createBitmap.eraseColor(i);
-                                Canvas canvas = new Canvas(createBitmap);
-                                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
-                                if (this.m == null) {
-                                    this.m = new Paint(1);
-                                    this.n = new RectF();
-                                }
-                                this.m.setShader(bitmapShader);
-                                this.n.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
-                                canvas.drawRoundRect(this.n, decodeFile.getWidth(), decodeFile.getHeight(), this.m);
-                                bitmap = createBitmap;
-                            }
-                        } catch (Throwable th) {
-                            fd4.g(th, true);
-                        }
-                        if (bitmap != null) {
-                            mediaId.setIconBitmap(bitmap);
-                        }
-                    }
-                    if (fileLocation != null || bitmap == null) {
-                        mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
-                    }
-                    arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
-                    i2++;
-                    i = 0;
-                }
-                fileLocation = fileLocation2;
-                if (fileLocation != null) {
-                }
-                if (fileLocation != null) {
-                }
-                mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
-                arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
-                i2++;
-                i = 0;
-            }
-        } else if (str != null && str.startsWith("__CHAT_")) {
-            try {
-                j = Long.parseLong(str.replace("__CHAT_", ""));
-            } catch (Exception e) {
-                fd4.g(e, true);
-                j = 0;
-            }
-            ArrayList arrayList3 = (ArrayList) this.j.f(j);
-            if (arrayList3 != null) {
-                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    s67 s67Var = (s67) arrayList3.get(i3);
-                    MediaDescription.Builder mediaId2 = new MediaDescription.Builder().setMediaId(j + "_" + i3);
-                    mediaId2.setTitle(s67Var.y1(true));
-                    mediaId2.setSubtitle(s67Var.w1(true));
-                    arrayList.add(new MediaBrowser.MediaItem(mediaId2.build(), 2));
-                }
-            }
-        }
-        return arrayList;
+    public final void e(Canvas canvas, float f, float f2) {
+        f(canvas, f, f2, 1.0f);
     }
 
-    public final void e(Runnable runnable, long j) {
-        zj6 zj6Var = this.l;
-        ArrayList arrayList = (ArrayList) zj6Var.f(j);
-        if (arrayList != null) {
-            arrayList.add(runnable);
+    public final void f(Canvas canvas, float f, float f2, float f3) {
+        if (this.b == null) {
             return;
         }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        zj6Var.k(j, arrayList2);
-        int i = this.c;
-        nh7 a0 = nh7.a0(i);
-        a0.a.c(new u97((Object) this, (Object) a0, j, i, (byte) 19));
+        canvas.save();
+        canvas.translate(f, f2 - (this.f > 1 ? 0.0f : this.b.getHeight() / 2.0f));
+        TextPaint textPaint = this.a;
+        int alpha = textPaint.getAlpha();
+        textPaint.setAlpha((int) (alpha * f3));
+        d(canvas);
+        textPaint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public final void f() {
-        int i = rha.O0;
-        this.b.r0(i != 1 ? i != 2 ? 0 : 1 : 2);
+    public final Paint.FontMetricsInt g() {
+        return this.a.getFontMetricsInt();
+    }
+
+    public final float h() {
+        return this.b.getHeight();
+    }
+
+    public final CharSequence i() {
+        StaticLayout staticLayout = this.b;
+        return (staticLayout == null || staticLayout.getText() == null) ? "" : this.b.getText();
+    }
+
+    public final float j() {
+        float f = this.p;
+        float f2 = this.c;
+        return f >= 0.0f ? Math.min(f, f2) : f2;
+    }
+
+    public final void k(float f) {
+        if (this.h != f) {
+            this.h = f;
+            p(this.b.getText());
+        }
+    }
+
+    public final void l(int i) {
+        this.f = i;
+        p(this.b.getText());
+    }
+
+    public final void m(int i) {
+        this.a.setColor(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void n(int i) {
+        if (this.l != i) {
+            this.l = i;
+            if (this.i) {
+                gm.release(this.j, this.k);
+                this.k = gm.update(this.l, this.j, this.k, this.b);
+            }
+        }
+    }
+
+    public final void o(float f) {
+        this.e = f;
+        p(this.b.getText());
+    }
+
+    public final void p(CharSequence charSequence) {
+        StaticLayout staticLayout;
+        if (this.f > 1) {
+            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
+            this.b = staticLayout;
+        } else {
+            StaticLayout staticLayout2 = new StaticLayout(gl.K2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
+            this.b = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        if (this.g == Layout.Alignment.ALIGN_CENTER) {
+            this.c = staticLayout.getWidth();
+            this.d = 0.0f;
+        } else {
+            this.c = 0.0f;
+            this.d = staticLayout.getWidth();
+            for (int i = 0; i < this.b.getLineCount(); i++) {
+                this.c = Math.max(this.c, this.b.getLineWidth(i));
+                this.d = Math.min(this.d, this.b.getLineLeft(i));
+            }
+        }
+        View view = this.j;
+        if (view == null || !view.isAttachedToWindow()) {
+            return;
+        }
+        this.k = gm.update(this.l, this.j, this.k, this.b);
+    }
+
+    public final void q(View view) {
+        byte b = 1;
+        this.i = true;
+        this.j = view;
+        if (view.isAttachedToWindow()) {
+            this.k = gm.update(this.l, view, this.k, this.b);
+        }
+        view.addOnAttachStateChangeListener(new vl0(this, view, b));
+    }
+
+    public enb(String str, float f) {
+        this(str, f, null);
+    }
+
+    public enb(CharSequence charSequence, TextPaint textPaint) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        this.a = textPaint;
+        p(charSequence);
     }
 }

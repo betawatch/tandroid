@@ -1,196 +1,28 @@
 // default package
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.content.res.AssetFileDescriptor;
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class zw2 extends sg0 {
-    public final ContentResolver a;
-    public Uri b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class zw2 extends LinearLayout {
+    public final de0 a;
+    public final qoa b;
+    public final kqb c;
+    public TLRPC.StickerSetCovered d;
 
-    public zw2(Context context) {
-        super(false);
-        this.a = context.getContentResolver();
-    }
-
-    @Override // p83
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new yw2(e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new yw2(e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new yw2(e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
-    }
-
-    @Override // p83
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // p83
-    public final long open(v83 v83Var) {
-        int i;
-        AssetFileDescriptor openAssetFileDescriptor;
-        long j;
-        try {
-            try {
-                Uri uri = v83Var.a;
-                long j2 = v83Var.f;
-                long j3 = v83Var.e;
-                Uri normalizeScheme = uri.normalizeScheme();
-                this.b = normalizeScheme;
-                transferInitializing(v83Var);
-                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
-                ContentResolver contentResolver = this.a;
-                if (equals) {
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
-                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
-                } else {
-                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
-                }
-                this.c = openAssetFileDescriptor;
-                if (openAssetFileDescriptor == null) {
-                    i = 2000;
-                    try {
-                        throw new yw2(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
-                    } catch (IOException e) {
-                        e = e;
-                        throw new yw2(e, e instanceof FileNotFoundException ? 2005 : i);
-                    }
-                }
-                long length = openAssetFileDescriptor.getLength();
-                FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
-                this.d = fileInputStream;
-                if (length != -1 && j3 > length) {
-                    throw new yw2(null, 2008);
-                }
-                long startOffset = openAssetFileDescriptor.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new yw2(null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    long size = channel.size();
-                    if (size == 0) {
-                        this.e = -1L;
-                        j = -1;
-                    } else {
-                        j = size - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new yw2(null, 2008);
-                        }
-                    }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new yw2(null, 2008);
-                    }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(v83Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (IOException e2) {
-                e = e2;
-                i = 2000;
-            }
-        } catch (yw2 e3) {
-            throw e3;
-        }
-    }
-
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new yw2(e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = ifc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.e;
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
+    public zw2(Context context, kqb kqbVar) {
+        super(context);
+        this.c = kqbVar;
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        qoa qoaVar = new qoa(context);
+        this.b = qoaVar;
+        qoaVar.setTextSize(16);
+        qoaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(de0Var, que.t(24, 24, 17, 17, 0, 17, 0));
+        addView(qoaVar, que.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

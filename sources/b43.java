@@ -1,51 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c43 b;
-    public final /* synthetic */ b23 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface b43 {
+    boolean a();
 
-    public /* synthetic */ b43(c43 c43Var, b23 b23Var, byte b) {
-        this.a = b;
-        this.b = c43Var;
-        this.c = b23Var;
-    }
+    void b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b23 b23Var = this.c;
-        c43 c43Var = this.b;
-        switch (b) {
-            case 0:
-                o33 o33Var = c43Var.f;
-                if (o33Var != null) {
-                    o33Var.a(b23Var);
-                    return;
-                } else {
-                    pt5.e("callback");
-                    throw null;
-                }
-            case 1:
-                o33 o33Var2 = c43Var.f;
-                if (o33Var2 != null) {
-                    o33Var2.a(b23Var);
-                    return;
-                } else {
-                    pt5.e("callback");
-                    throw null;
-                }
-            default:
-                o33 o33Var3 = c43Var.f;
-                if (o33Var3 != null) {
-                    o33Var3.a(b23Var);
-                    return;
-                } else {
-                    pt5.e("callback");
-                    throw null;
-                }
-        }
-    }
+    void c();
+
+    boolean d();
+
+    void e();
+
+    void f(float f);
 }

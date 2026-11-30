@@ -1,34 +1,82 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xh0 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+public final /* synthetic */ class xh0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd[] b;
 
-    public xh0(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ xh0(hd[] hdVarArr, byte b) {
+        this.a = b;
+        this.b = hdVarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd[] hdVarArr = this.b;
+        switch (b) {
+            case 0:
+                hd hdVar = new hd(3, null, a.b);
+                hdVarArr[0] = hdVar;
+                hdVar.q(500L);
+                break;
+            case 1:
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.dismiss();
+                    break;
+                }
+                break;
+            case 2:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                hdVarArr[0] = null;
+                break;
+            case 3:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused2) {
+                }
+                hdVarArr[0] = null;
+                break;
+            case 4:
+                gl.d3(new xh0(hdVarArr, (byte) 6));
+                break;
+            case 5:
+                gl.d3(new xh0(hdVarArr, (byte) 7));
+                break;
+            case 6:
+                hdVarArr[0].dismiss();
+                break;
+            case 7:
+                hdVarArr[0].dismiss();
+                break;
+            case 8:
+                hd hdVar3 = hdVarArr[0];
+                if (hdVar3 != null) {
+                    hdVar3.dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused3) {
+                }
+                hdVarArr[0] = null;
+                break;
+            default:
+                try {
+                    hdVarArr[0].dismiss();
+                } catch (Throwable unused4) {
+                }
+                hdVarArr[0] = null;
+                break;
         }
-        if (!(obj instanceof xh0)) {
-            return false;
-        }
-        xh0 xh0Var = (xh0) obj;
-        return this.c == xh0Var.c && this.d == xh0Var.d && Objects.equals(this.a, xh0Var.a) && Objects.equals(this.b, xh0Var.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

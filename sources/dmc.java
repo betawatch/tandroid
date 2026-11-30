@@ -1,150 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.View;
-import android.view.animation.BaseInterpolator;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class dmc implements pmf {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class dmc implements EglBase14.Context {
+    public final EGLContext a;
 
-    public dmc() {
-        this.a = -1L;
-        this.f = new cmc(this);
-        this.c = new ArrayList();
+    public dmc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    public final void a() {
-        if (this.b) {
-            ArrayList arrayList = (ArrayList) this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((bmc) obj).b();
-            }
-            this.b = false;
-        }
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
     }
 
-    public final void b() {
-        View view;
-        if (this.b) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            bmc bmcVar = (bmc) obj;
-            long j = this.a;
-            if (j >= 0) {
-                bmcVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) bmcVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((fmc) this.e) != null) {
-                bmcVar.d((cmc) this.f);
-            }
-            View view2 = (View) bmcVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
-            }
-        }
-        this.b = true;
-    }
-
-    @Override // pmf
-    public final ry zza() {
-        vue vueVar = (vue) this.c;
-        long j = this.a;
-        mdf mdfVar = (mdf) this.d;
-        boolean z = this.b;
-        es5 es5Var = (es5) this.e;
-        snf snfVar = (snf) this.f;
-        boolean z2 = false;
-        hn2 hn2Var = new hn2((byte) 22, z2);
-        dvd dvdVar = new dvd((byte) 10);
-        dvdVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        dvdVar.c = mdfVar;
-        dvdVar.d = Boolean.valueOf(z);
-        hn2Var.b = new acf(dvdVar);
-        vue.l.getClass();
-        Bitmap bitmap = es5Var.a;
-        hze.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        nmb nmbVar = new nmb((byte) 21, z2);
-        nmbVar.b = mbf.b;
-        nmbVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        hn2Var.c = new pbf(nmbVar);
-        hn2Var.d = vueVar.e.a();
-        if (snfVar != null) {
-            ArrayList arrayList = snfVar.d;
-            mhd mhdVar = cid.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            l8f.a(length, array);
-            hn2Var.f = cid.m(length, array);
-            ArrayList arrayList2 = snfVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    qnf qnfVar = (qnf) obj;
-                    t1d t1dVar = new t1d((byte) 20, z2);
-                    t1dVar.b = Integer.valueOf(qnfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t1dVar.c = Integer.valueOf(qnfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t1dVar.d = Integer.valueOf(qnfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    t1dVar.e = Integer.valueOf(qnfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
-                    kkf kkfVar = new kkf(t1dVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    objArr[i] = kkfVar;
-                    i = i3;
-                }
-                hn2Var.e = cid.m(i, objArr);
-            }
-        }
-        q0c q0cVar = new q0c();
-        q0cVar.c = vcf.b;
-        q0cVar.f = new ijf(hn2Var);
-        return new ry(q0cVar, 0);
-    }
-
-    public /* synthetic */ dmc(vue vueVar, long j, mdf mdfVar, boolean z, es5 es5Var, snf snfVar) {
-        this.c = vueVar;
-        this.a = j;
-        this.d = mdfVar;
-        this.b = z;
-        this.e = es5Var;
-        this.f = snfVar;
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

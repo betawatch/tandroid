@@ -1,55 +1,36 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class spc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xpc b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class spc {
-    public float a;
-    public float b;
-
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = rpc.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        vr8.c();
-        return 0.0f;
+    public /* synthetic */ spc(xpc xpcVar, int i, byte b) {
+        this.a = b;
+        this.b = xpcVar;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        xpc xpcVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new spc(xpcVar, i, (byte) 2));
+                break;
+            case 1:
+                gl.d3(new spc(xpcVar, i, (byte) 3));
+                break;
+            case 2:
+                xpcVar.c(i);
+                break;
+            default:
+                xpcVar.a(i);
+                break;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
-        }
-        return displaySize;
     }
 }

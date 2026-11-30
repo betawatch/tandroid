@@ -1,27 +1,43 @@
 // default package
 
-import org.telegram.messenger.a;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jjb implements js7, ls7 {
-    public final /* synthetic */ ljb a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class jjb implements j36, Serializable {
+    public ps4 a;
+    public volatile Object b;
+    public final Object c;
 
-    @Override // js7
-    public final String c(int i) {
-        return this.a.n[i];
+    public jjb(ps4 ps4Var) {
+        ps4Var.getClass();
+        this.a = ps4Var;
+        this.b = og5.d;
+        this.c = this;
     }
 
-    @Override // ls7
-    public final void e(ns7 ns7Var, int i) {
-        ljb ljbVar = this.a;
-        ljbVar.b();
-        rha.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", rha.n1).apply();
-        ljbVar.invalidate();
-        try {
-            ns7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    @Override // j36
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        og5 og5Var = og5.d;
+        if (obj2 != og5Var) {
+            return obj2;
         }
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == og5Var) {
+                ps4 ps4Var = this.a;
+                ps4Var.getClass();
+                obj = ps4Var.invoke();
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
+    }
+
+    public final String toString() {
+        return this.b != og5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

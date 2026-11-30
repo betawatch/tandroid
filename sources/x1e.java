@@ -1,12 +1,23 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class x1e {
-    public static pd6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new pd6(new sd6(li0.i(configuration))) : pd6.a(configuration.locale);
+    public static tx2 a(tx2 tx2Var, ux2 ux2Var) {
+        ux2Var.getClass();
+        if (us5.a(tx2Var.getKey(), ux2Var)) {
+            return tx2Var;
+        }
+        return null;
+    }
+
+    public static vx2 b(tx2 tx2Var, ux2 ux2Var) {
+        ux2Var.getClass();
+        return us5.a(tx2Var.getKey(), ux2Var) ? d34.a : tx2Var;
+    }
+
+    public static vx2 c(tx2 tx2Var, vx2 vx2Var) {
+        vx2Var.getClass();
+        return vx2Var == d34.a ? tx2Var : (vx2) vx2Var.fold(tx2Var, new gn2((byte) 1));
     }
 }

@@ -1,22 +1,156 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class k58 extends c4 {
-    public static final Parcelable.Creator<k58> CREATOR = new vcd(13);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class k58 extends View {
+    public final Paint E;
+    public boolean F;
+    public boolean G;
     public int a;
-    public String b;
+    public final kqb b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final kl h;
+    public final kl n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public RadialGradient y;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        m1f.l(parcel, 3, this.b);
-        m1f.s(parcel, r);
+    public k58(Context context, kqb kqbVar) {
+        super(context);
+        this.c = 0.0f;
+        t43 t43Var = t43.h;
+        this.h = new kl(this, 350L, t43Var);
+        this.n = new kl(this, 350L, t43Var);
+        this.E = new Paint(1);
+        this.b = kqbVar;
+        this.a = pqb.v0(pqb.s8, kqbVar);
+        b(-1, -1, false);
+    }
+
+    public final void b(int i, int i2, boolean z) {
+        td7 td7Var;
+        sd7 sd7Var = null;
+        if (i2 >= 0 && i >= 0 && (td7Var = ce7.s1(i).G3) != null) {
+            sd7Var = td7Var.d(i2);
+        }
+        c(sd7Var, z);
+    }
+
+    public final void c(sd7 sd7Var, boolean z) {
+        this.d = false;
+        kqb kqbVar = this.b;
+        if (sd7Var == null) {
+            this.d = true;
+            int v0 = pqb.v0(pqb.s8, kqbVar);
+            this.f = v0;
+            this.e = v0;
+        } else {
+            boolean a = kqbVar != null ? kqbVar.a() : pqb.I.o();
+            this.e = sd7Var.c(a);
+            this.f = sd7Var.d(a);
+        }
+        if (!z) {
+            this.h.a(this.e, true);
+            this.n.a(this.f, true);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int v0;
+        boolean z = this.d;
+        kl klVar = this.n;
+        kl klVar2 = this.h;
+        if (z && (this.e != (v0 = pqb.v0(pqb.s8, this.b)) || this.f != v0)) {
+            this.f = v0;
+            this.e = v0;
+            klVar2.a(v0, true);
+            klVar.a(v0, true);
+        }
+        int a = klVar2.a(this.e, false);
+        int a2 = klVar.a(this.f, false);
+        RadialGradient radialGradient = this.y;
+        Paint paint = this.E;
+        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
+            this.w = getWidth();
+            this.x = getHeight();
+            float f = this.w;
+            float f2 = f / 2.0f;
+            float f3 = this.x;
+            float f4 = f3 * 0.4f;
+            Typeface typeface = gl.a;
+            float f5 = f - 0.0f;
+            float f6 = f3 - 0.0f;
+            float sqrt = ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f;
+            this.s = a2;
+            this.r = a;
+            RadialGradient radialGradient2 = new RadialGradient(f2, f4, sqrt, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.y = radialGradient2;
+            paint.setShader(radialGradient2);
+            a();
+        }
+        if (this.c >= 1.0f || this.F) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawColor(this.a);
+        }
+        paint.setAlpha(this.F ? ep7.d4 : (int) (this.c * 255.0f));
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public int getActionBarButtonColor() {
+        int i = pqb.v8;
+        kqb kqbVar = this.b;
+        return en2.f(this.c, pqb.v0(i, kqbVar), this.d ? pqb.v0(i, kqbVar) : -1);
+    }
+
+    public int getColor() {
+        return en2.f(this.c, pqb.v0(pqb.s8, this.b), en2.f(0.75f, this.h.c, this.n.c));
+    }
+
+    public int getTabsViewBackgroundColor() {
+        int i = pqb.s8;
+        kqb kqbVar = this.b;
+        int v0 = gl.B(pqb.v0(i, kqbVar)) > 0.721f ? pqb.v0(pqb.v8, kqbVar) : pqb.a(0.08f, -0.08f, pqb.v0(i, kqbVar));
+        kl klVar = this.h;
+        int i2 = klVar.c;
+        kl klVar2 = this.n;
+        return en2.f(this.c, v0, gl.B(en2.f(0.75f, i2, klVar2.c)) > 0.721f ? pqb.v0(pqb.v6, kqbVar) : pqb.a(0.08f, -0.08f, en2.f(0.75f, klVar.c, klVar2.c)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.G) {
+            i2 = km8.E(230.0f, gl.m, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setProgressToGradient(float f) {
+        if (Math.abs(this.c - f) > 0.001f) {
+            this.c = f;
+            a();
+            invalidate();
+        }
+    }
+
+    public void a() {
     }
 }

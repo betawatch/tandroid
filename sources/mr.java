@@ -1,16 +1,62 @@
 // default package
 
-import android.os.LocaleList;
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class mr {
-    public static LocaleList a(String str) {
-        return LocaleList.forLanguageTags(str);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class mr extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
+
+    public mr(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = gl.M(5.0f);
+        this.d = gl.M(42.0f);
     }
 
-    public static void b(TextView textView, LocaleList localeList) {
-        textView.setTextLocales(localeList);
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
+    }
+
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
+    }
+
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
+    }
+
+    public void setOuterPadding(int i) {
+        this.c = i;
+    }
+
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

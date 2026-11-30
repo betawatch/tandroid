@@ -1,15 +1,131 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class rld implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+public final /* synthetic */ class rld implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hmd b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ rld(hmd hmdVar, int i, byte b) {
+        this.a = b;
+        this.b = hmdVar;
+        this.c = i;
     }
 
-    public boolean b() {
-        return false;
+    private final void a() {
+        hmd hmdVar = this.b;
+        omd omdVar = hmdVar.c;
+        omdVar.y = -1;
+        omdVar.z = -1;
+        omdVar.u = null;
+        omdVar.v = null;
+        omdVar.w = 0.0d;
+        omdVar.j();
+        omdVar.x = false;
+        omdVar.A = null;
+        omd omdVar2 = hmdVar.c;
+        omdVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (omdVar2.F) {
+            Iterator it = hmdVar.c.F.iterator();
+            while (it.hasNext()) {
+                vfd vfdVar = ((zcd) it.next()).a.e;
+                if (vfdVar != null) {
+                    try {
+                        ft2 ft2Var = new ft2(i, null, null);
+                        kfd kfdVar = (kfd) vfdVar;
+                        Parcel R = kfdVar.R();
+                        xnd.c(R, ft2Var);
+                        kfdVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        od1.m.a(e, "Unable to call %s on %s.", "onDisconnected", vfd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        hmdVar.c.h();
+        omd omdVar3 = hmdVar.c;
+        b96 b96Var = jj3.T(omdVar3.g, omdVar3.l, "castDeviceControllerListenerKey").b;
+        vye.i(b96Var, "Key must not be null");
+        omdVar3.c(b96Var, 8415);
+    }
+
+    private final void b() {
+        hmd hmdVar = this.b;
+        int i = this.c;
+        omd omdVar = hmdVar.c;
+        if (i == 0) {
+            omdVar.G = (byte) 2;
+            omdVar.n = true;
+            omdVar.o = true;
+            synchronized (omdVar.F) {
+                Iterator it = hmdVar.c.F.iterator();
+                while (it.hasNext()) {
+                    ((zcd) it.next()).a();
+                }
+            }
+            return;
+        }
+        omdVar.G = (byte) 1;
+        synchronized (omdVar.F) {
+            Iterator it2 = hmdVar.c.F.iterator();
+            while (it2.hasNext()) {
+                vfd vfdVar = ((zcd) it2.next()).a.e;
+                if (vfdVar != null) {
+                    try {
+                        ft2 ft2Var = new ft2(i, null, null);
+                        kfd kfdVar = (kfd) vfdVar;
+                        Parcel R = kfdVar.R();
+                        xnd.c(R, ft2Var);
+                        kfdVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        od1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", vfd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        hmdVar.c.h();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                hmd hmdVar = this.b;
+                omd omdVar = hmdVar.c;
+                omdVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (omdVar.F) {
+                    Iterator it = hmdVar.c.F.iterator();
+                    while (it.hasNext()) {
+                        vfd vfdVar = ((zcd) it.next()).a.e;
+                        if (vfdVar != null) {
+                            try {
+                                kfd kfdVar = (kfd) vfdVar;
+                                Parcel R = kfdVar.R();
+                                R.writeInt(i);
+                                kfdVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                od1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", vfd.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
+        }
     }
 }

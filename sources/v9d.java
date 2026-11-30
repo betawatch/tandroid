@@ -1,34 +1,20 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class v9d {
-    public final hp a;
-    public final da4 b;
+    public final d96 a;
+    public final j94[] b;
+    public final boolean c;
+    public final short d;
+    public final /* synthetic */ ob9 e;
 
-    public /* synthetic */ v9d(hp hpVar, da4 da4Var) {
-        this.a = hpVar;
-        this.b = da4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof v9d)) {
-            return false;
-        }
-        v9d v9dVar = (v9d) obj;
-        return fye.a(this.a, v9dVar.a) && fye.a(this.b, v9dVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        do4 do4Var = new do4(this);
-        do4Var.a(this.a, "key");
-        do4Var.a(this.b, "feature");
-        return do4Var.toString();
+    /* JADX WARN: Multi-variable type inference failed */
+    public v9d(ob9 ob9Var, d96 d96Var, j94[] j94VarArr, boolean z, int i) {
+        this.e = ob9Var;
+        this.a = d96Var;
+        this.b = j94VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

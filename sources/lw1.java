@@ -1,50 +1,35 @@
 // default package
 
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class lw1 extends FrameLayout {
-    public zd a;
-    public jw1 b;
-    public boolean c;
+public final /* synthetic */ class lw1 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public final void a(jw1 jw1Var, FrameLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = jw1Var;
-            jw1Var.setVisibility(8);
-            addView(jw1Var, layoutParams);
+    public /* synthetic */ lw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.X7;
+                break;
+            default:
+                int i2 = ChatActivityEnterView.X7;
+                wx1 wx1Var = chatActivityEnterView.F0;
+                if (wx1Var != null && wx1Var.length() > 0) {
+                    break;
+                }
+                break;
         }
-    }
-
-    public final void b(zd zdVar, FrameLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = zdVar;
-            addView(zdVar, layoutParams);
-        }
-    }
-
-    public jw1 getEditView() {
-        return this.b;
-    }
-
-    public View getReplyView() {
-        return this.a;
-    }
-
-    public void setEditMode(boolean z) {
-        this.c = z;
-        this.a.setVisibility(z ? 8 : 0);
-        this.b.setVisibility(z ? 0 : 8);
-    }
-
-    public void setEditSuggestionMode(boolean z) {
-        setEditMode(z);
-        if (z) {
-            this.a.setVisibility(0);
-        }
-        this.b.a[0].setOnlyIconMode(z);
-        this.b.a[1].setOnlyIconMode(z);
+        return chatActivityEnterView.k1(view);
     }
 }

@@ -1,40 +1,52 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class hqd extends xnd {
-    public final transient qqd c;
-    public final transient kqd d;
+public abstract class hqd implements Cloneable {
+    public final jqd a;
+    public jqd b;
+    public boolean c = false;
 
-    public hqd(qqd qqdVar, kqd kqdVar) {
-        this.c = qqdVar;
-        this.d = kqdVar;
+    public hqd(jqd jqdVar) {
+        this.a = jqdVar;
+        this.b = (jqd) jqdVar.a(4);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.c.get(obj) != null;
+    public final void a(jqd jqdVar) {
+        b();
+        jqd jqdVar2 = this.b;
+        g1e g1eVar = g1e.c;
+        g1eVar.getClass();
+        g1eVar.a(jqdVar2.getClass()).d(jqdVar2, jqdVar);
     }
 
-    @Override // nmd
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
+    public final void b() {
+        if (this.c) {
+            jqd jqdVar = (jqd) this.b.a(4);
+            jqd jqdVar2 = this.b;
+            g1e g1eVar = g1e.c;
+            g1eVar.getClass();
+            g1eVar.a(jqdVar.getClass()).d(jqdVar, jqdVar2);
+            this.b = jqdVar;
+            this.c = false;
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.d.listIterator(0);
+    public final jqd c() {
+        boolean z = this.c;
+        jqd jqdVar = this.b;
+        if (z) {
+            return jqdVar;
+        }
+        g1e g1eVar = g1e.c;
+        g1eVar.getClass();
+        g1eVar.a(jqdVar.getClass()).b(jqdVar);
+        this.c = true;
+        return this.b;
     }
 
-    @Override // xnd, nmd
-    public final end k() {
-        return this.d;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.c.h;
+    public final /* synthetic */ Object clone() {
+        hqd hqdVar = (hqd) this.a.a(5);
+        hqdVar.a(c());
+        return hqdVar;
     }
 }

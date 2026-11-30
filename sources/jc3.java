@@ -1,30 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class jc3 {
-    public static final ff3 a;
+public abstract /* synthetic */ class jc3 {
+    public static final /* synthetic */ int[] a;
 
     static {
-        String str;
-        ff3 ff3Var;
-        int i = ckb.a;
+        int[] iArr = new int[a46.values().length];
         try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
+            iArr[a46.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        if (str != null ? Boolean.parseBoolean(str) : false) {
-            yd3 yd3Var = iq3.a;
-            eg5 eg5Var = zk6.a;
-            eg5 eg5Var2 = eg5Var.e;
-            ff3Var = eg5Var;
-            if (eg5Var == null) {
-                ff3Var = ic3.w;
-            }
-        } else {
-            ff3Var = ic3.w;
+        try {
+            iArr[a46.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        a = ff3Var;
+        try {
+            iArr[a46.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[a46.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[a46.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[a46.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[a46.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

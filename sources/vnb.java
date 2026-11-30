@@ -1,37 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class vnb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class vnb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ xnb c;
-
-    public /* synthetic */ vnb(xnb xnbVar, int i, byte b) {
-        this.a = b;
-        this.c = xnbVar;
-        this.b = i;
+    static {
+        String str = xec.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        xnb xnbVar = this.c;
-        switch (b) {
-            case 0:
-                xnbVar.r = 0;
-                xnbVar.setBackgroundColor(i);
-                xnbVar.invalidate();
-                break;
-            default:
-                xnbVar.setBackgroundColor(i);
-                xnbVar.r = 0;
-                xnbVar.invalidate();
-                break;
-        }
+    public vnb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

@@ -1,44 +1,35 @@
 // default package
 
-import java.io.Serializable;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nib implements mib, Serializable {
-    public final transient Object a = new Object();
-    public final mib b;
-    public volatile transient boolean c;
-    public transient Object d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nib implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    public nib(mib mibVar) {
-        this.b = mibVar;
+    public /* synthetic */ nib(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // mib
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                break;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                break;
         }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
     }
 }

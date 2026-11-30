@@ -1,77 +1,17 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ljc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final /* synthetic */ ojc c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public interface ljc {
+    int A();
 
-    public ljc(ojc ojcVar) {
-        this.c = ojcVar;
-    }
+    View B(int i);
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        ojc ojcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = ojcVar.E.getFrameAtTime(ojcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
-                    }
-                    Bitmap createBitmap = Bitmap.createBitmap(ojcVar.J, ojcVar.K, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(ojcVar.J / frameAtTime.getWidth(), ojcVar.K / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                    int i = ojcVar.J;
-                    int i2 = ojcVar.K;
-                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                    frameAtTime.recycle();
-                    return createBitmap;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                fd4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
-    }
+    int C(View view);
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        ojc ojcVar = this.c;
-        ArrayList arrayList = ojcVar.G;
-        mjc mjcVar = new mjc();
-        mjcVar.a = bitmap;
-        arrayList.add(mjcVar);
-        ojcVar.invalidate();
-        int i = this.a;
-        if (i < ojcVar.L) {
-            ojcVar.d(i + 1);
-        }
-    }
+    int c(View view);
+
+    int m();
 }

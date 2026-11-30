@@ -1,20 +1,14 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class py6 {
-    public final long a;
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof py6) && this.a == ((py6) obj).a && fye.a(null, null);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+public final class py6 extends ny6 {
+    @Override // ny6, ky6
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return xk1.f(context, str, bundle);
     }
 }

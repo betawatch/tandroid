@@ -1,135 +1,26 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class pk0 {
-    public static volatile pk0[] f = new pk0[4];
-    public static final Object[] g = new Object[4];
-    public final int a;
-    public long b;
-    public nk0 c;
-    public final Set d;
-    public boolean e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class pk0 extends c2 {
+    public final Thread e;
+    public final i54 f;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            g[i] = new Object();
-        }
+    public pk0(vx2 vx2Var, Thread thread, i54 i54Var) {
+        super(vx2Var, true);
+        this.e = thread;
+        this.f = i54Var;
     }
 
-    public pk0(int i) {
-        pk0 pk0Var;
-        Exception exc;
-        ok0 ok0Var;
-        this.a = i;
-        SharedPreferences sharedPreferences = ye7.t1(i).Y3;
-        this.b = sharedPreferences.getLong("bday_check", 0L);
-        ok0 ok0Var2 = null;
-        String string = sharedPreferences.getString("bday_contacts", null);
-        if (string != null) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                int readInt32 = serializedData.readInt32(true);
-                if (readInt32 != 290452237) {
-                    try {
-                        int i2 = ok0.b;
-                    } catch (Exception e) {
-                        exc = e;
-                        pk0Var = this;
-                        fd4.g(exc, true);
-                        pk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                } else {
-                    try {
-                        ok0Var2 = new ok0();
-                    } catch (Exception e2) {
-                        pk0Var = this;
-                        exc = e2;
-                        fd4.g(exc, true);
-                        pk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
-                }
-                ok0Var = (ok0) TLObject.TLdeserialize(ok0.class, ok0Var2, serializedData, readInt32, true);
-            } catch (Exception e3) {
-                e = e3;
-                pk0Var = this;
-            }
-            if (ok0Var != null && !ok0Var.a.isEmpty()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i3 = 0; i3 < ok0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) ok0Var.a.get(i3)).contact_id));
-                }
-                pk0Var = this;
-                try {
-                    nh7.a0(i).a.c(new er6((Object) pk0Var, i, (Object) arrayList, (Object) ok0Var, (byte) 6));
-                } catch (Exception e4) {
-                    e = e4;
-                    exc = e;
-                    fd4.g(exc, true);
-                    pk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                }
-                pk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-            }
+    @Override // tw5
+    public final void f(Object obj) {
+        Thread currentThread = Thread.currentThread();
+        Thread thread = this.e;
+        if (us5.a(currentThread, thread)) {
+            return;
         }
-        pk0Var = this;
-        pk0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-    }
-
-    public static pk0 a(int i) {
-        pk0 pk0Var;
-        pk0 pk0Var2 = f[i];
-        if (pk0Var2 != null) {
-            return pk0Var2;
-        }
-        synchronized (g[i]) {
-            pk0Var = f[i];
-            if (pk0Var == null) {
-                pk0[] pk0VarArr = f;
-                pk0 pk0Var3 = new pk0(i);
-                pk0VarArr[i] = pk0Var3;
-                pk0Var = pk0Var3;
-            }
-        }
-        return pk0Var;
-    }
-
-    public static boolean d(TLRPC.UserFull userFull) {
-        return (userFull == null || !e(userFull.birthday) || nec.c(userFull)) ? false : true;
-    }
-
-    public static boolean e(TL_account.TL_birthday tL_birthday) {
-        if (tL_birthday == null) {
-            return false;
-        }
-        Calendar calendar = Calendar.getInstance();
-        return tL_birthday.day == calendar.get(5) && tL_birthday.month == calendar.get(2) + 1;
-    }
-
-    public final nk0 b() {
-        nk0 nk0Var = this.c;
-        if (nk0Var == null || this.d.contains(nk0Var.a)) {
-            return null;
-        }
-        return this.c;
-    }
-
-    public final boolean c(long j) {
-        nk0 nk0Var = this.c;
-        if (nk0Var != null && nk0Var.a(j)) {
-            return true;
-        }
-        TLRPC.UserFull Z1 = ye7.t1(this.a).Z1(j);
-        return (Z1 == null || !e(Z1.birthday) || nec.c(Z1)) ? false : true;
+        LockSupport.unpark(thread);
     }
 }

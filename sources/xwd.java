@@ -1,27 +1,71 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class xwd implements pyd {
-    public pyd[] a;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
 
-    @Override // pyd
-    public final boolean zza(Class cls) {
-        for (pyd pydVar : this.a) {
-            if (pydVar.zza(cls)) {
-                return true;
-            }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class xwd extends c4 {
+    public static final Parcelable.Creator<xwd> CREATOR = new exd(0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
+
+    public xwd(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        vye.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            vye.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
-        return false;
+        this.b = hashMap;
+        this.c = bArr;
     }
 
-    @Override // pyd
-    public final f2e zzb(Class cls) {
-        for (pyd pydVar : this.a) {
-            if (pydVar.zza(cls)) {
-                return pydVar.zzb(cls);
-            }
+    public final String toString() {
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
+        HashMap hashMap = this.b;
+        sb.append(", numAssets=" + hashMap.size());
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
+        }
+        sb.append("\n  ]");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        vye.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+        }
+        a1f.b(parcel, 4, bundle);
+        a1f.c(parcel, 5, this.c);
+        a1f.s(parcel, r);
     }
 }

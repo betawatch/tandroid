@@ -1,60 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fp extends c4 {
-    public static final Parcelable.Creator<fp> CREATOR = new b9d((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+public final class fp {
+    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
+    public static fp c;
+    public fg9 a;
 
-    public fp(ArrayList arrayList, boolean z, String str, String str2) {
-        hze.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-    }
-
-    public static fp b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(lw6.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((dw7) it.next()).a());
+    public static synchronized fp a() {
+        fp fpVar;
+        synchronized (fp.class) {
+            if (c == null) {
+                c();
+            }
+            fpVar = c;
         }
-        return new fp(new ArrayList(treeSet), z, null, null);
+        return fpVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof fp)) {
-            return false;
+    public static synchronized void c() {
+        synchronized (fp.class) {
+            if (c == null) {
+                fp fpVar = new fp();
+                c = fpVar;
+                fpVar.a = fg9.d();
+                c.a.l(new ep((byte) 0));
+            }
         }
-        fp fpVar = (fp) obj;
-        return this.b == fpVar.b && fye.a(this.a, fpVar.a) && fye.a(this.c, fpVar.c) && fye.a(this.d, fpVar.d);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.p(parcel, 1, this.a);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.l(parcel, 3, this.c);
-        m1f.l(parcel, 4, this.d);
-        m1f.s(parcel, r);
+    public final synchronized Drawable b(Context context, int i) {
+        return this.a.g(context, i);
     }
 }

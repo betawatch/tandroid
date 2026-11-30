@@ -1,25 +1,16 @@
 // default package
 
+import java.util.List;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class yxd {
-    public static lxd a(Object obj, Object obj2) {
-        lxd lxdVar = (lxd) obj;
-        lxd lxdVar2 = (lxd) obj2;
-        if (!lxdVar2.isEmpty()) {
-            if (!lxdVar.a) {
-                if (lxdVar.isEmpty()) {
-                    lxdVar = new lxd();
-                } else {
-                    lxd lxdVar3 = new lxd(lxdVar);
-                    lxdVar3.a = true;
-                    lxdVar = lxdVar3;
-                }
-            }
-            lxdVar.b();
-            if (!lxdVar2.isEmpty()) {
-                lxdVar.putAll(lxdVar2);
-            }
+public abstract class yxd {
+    public static String a(String str) {
+        List list = null;
+        if (str != null) {
+            return z9b.u(new z9b(str, list));
         }
-        return lxdVar;
+        kr5.i("applicationId cannot be null");
+        return null;
     }
 }

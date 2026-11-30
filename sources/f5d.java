@@ -1,90 +1,115 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f5d extends j5d {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public gs5 d;
+public class f5d {
+    public static final i5d b;
+    public final i5d a;
 
-    public f5d() {
-        this.c = j();
+    static {
+        int i = Build.VERSION.SDK_INT;
+        b = (i >= 34 ? new x4d() : i >= 30 ? new w4d() : i >= 29 ? new v4d() : new u4d()).b().a.a().a.b().a.c();
     }
 
-    private static WindowInsets j() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
+    public f5d(i5d i5dVar) {
+        this.a = i5dVar;
+    }
+
+    public i5d a() {
+        return this.a;
+    }
+
+    public i5d b() {
+        return this.a;
+    }
+
+    public i5d c() {
+        return this.a;
+    }
+
+    public mp3 e() {
         return null;
     }
 
-    @Override // j5d
-    public t5d b() {
-        a();
-        t5d h2 = t5d.h(null, this.c);
-        gs5[] gs5VarArr = this.b;
-        q5d q5dVar = h2.a;
-        q5dVar.q(gs5VarArr);
-        q5dVar.s(this.d);
-        return h2;
-    }
-
-    @Override // j5d
-    public void e(gs5 gs5Var) {
-        this.d = gs5Var;
-    }
-
-    @Override // j5d
-    public void g(gs5 gs5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(gs5Var.a, gs5Var.b, gs5Var.c, gs5Var.d);
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof f5d)) {
+            return false;
+        }
+        f5d f5dVar = (f5d) obj;
+        return o() == f5dVar.o() && n() == f5dVar.n() && Objects.equals(k(), f5dVar.k()) && Objects.equals(i(), f5dVar.i()) && Objects.equals(e(), f5dVar.e());
     }
 
-    public f5d(t5d t5dVar) {
-        super(t5dVar);
-        this.c = t5dVar.g();
+    public lr5 f(int i) {
+        return lr5.e;
+    }
+
+    public lr5 g(int i) {
+        if ((i & 8) == 0) {
+            return lr5.e;
+        }
+        kr5.i("Unable to query the maximum insets for IME");
+        return null;
+    }
+
+    public lr5 h() {
+        return k();
+    }
+
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
+    }
+
+    public lr5 i() {
+        return lr5.e;
+    }
+
+    public lr5 j() {
+        return k();
+    }
+
+    public lr5 k() {
+        return lr5.e;
+    }
+
+    public lr5 l() {
+        return k();
+    }
+
+    public i5d m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(lr5[] lr5VarArr) {
+    }
+
+    public void r(i5d i5dVar) {
+    }
+
+    public void s(lr5 lr5Var) {
+    }
+
+    public void t(int i) {
     }
 }

@@ -1,15 +1,23 @@
 // default package
 
 import android.app.Notification;
-import android.app.PendingIntent;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class sp7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+public final class sp7 extends aq7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
+
+    @Override // aq7
+    public final void b(r31 r31Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) r31Var.c;
+        if (i >= 34) {
+            hp7.d(builder, hp7.b(ip7.a(hp7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            hp7.d(builder, hp7.b(hp7.a(), this.e, this.f));
         }
-        return mediaStyle;
     }
 }

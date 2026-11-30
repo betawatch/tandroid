@@ -1,117 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class uyc implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public tyc n;
+public final class uyc {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public uyc(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    public uyc(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i6;
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float L = hm.L(16.0f) << 1;
-        float f2 = (f + L) / f;
-        float f3 = i2;
-        return Math.max(f2, (L + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
-            }
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
+        sb.append(str);
+        return Utilities.a(sb.toString());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    @Override // android.hardware.SensorEventListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        tyc tycVar;
-        float f;
-        int rotation = this.d.getDefaultDisplay().getRotation();
-        float[] fArr = sensorEvent.values;
-        float f2 = fArr[0] / 9.80665f;
-        float f3 = fArr[1] / 9.80665f;
-        float f4 = fArr[2] / 9.80665f;
-        float f5 = f4 * f4;
-        float atan2 = (float) ((Math.atan2(f2, Math.sqrt((f3 * f3) + f5)) / 3.141592653589793d) * 2.0d);
-        float atan22 = (float) ((Math.atan2(f3, Math.sqrt((f2 * f2) + f5)) / 3.141592653589793d) * 2.0d);
-        if (rotation != 1) {
-            if (rotation == 2) {
-                float f6 = -atan22;
-                atan22 = -atan2;
-                atan2 = f6;
-            } else if (rotation != 3) {
-                atan2 = atan22;
-                atan22 = atan2;
-            } else {
-                atan2 = -atan2;
-            }
-        }
+    public final String b() {
         int i = this.c;
-        float[] fArr2 = this.a;
-        fArr2[i] = atan2;
-        float[] fArr3 = this.b;
-        fArr3[i] = atan22;
-        this.c = (i + 1) % fArr2.length;
-        float f7 = 0.0f;
-        float f8 = 0.0f;
-        for (int i2 = 0; i2 < fArr2.length; i2++) {
-            f7 += fArr2[i2];
-            f8 += fArr3[i2];
-        }
-        float length = f7 / fArr2.length;
-        float length2 = f8 / fArr2.length;
-        if (length <= 1.0f) {
-            f = length < -1.0f ? -2.0f : 2.0f;
-            int round = Math.round(hm.N(16.0f) * length2);
-            int round2 = Math.round(hm.N(16.0f) * length);
-            tycVar = this.n;
-            if (tycVar == null) {
-                tycVar.d(round, round2);
-                return;
+        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & ep7.d4))).toLowerCase() : null;
+        int i2 = this.b;
+        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & ep7.d4))).toLowerCase();
+        int i3 = this.d;
+        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & ep7.d4))).toLowerCase() : null;
+        int i4 = this.e;
+        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & ep7.d4))).toLowerCase() : null;
+        if (lowerCase != null) {
+            if (lowerCase3 == null) {
+                String p = me4.p(lowerCase2, "-", lowerCase);
+                if (this.g != null) {
+                    StringBuilder l = b00.l(p, "&rotation=");
+                    l.append(gl.r1(this.f, true));
+                    lowerCase2 = l.toString();
+                } else {
+                    StringBuilder l2 = b00.l(p, "?rotation=");
+                    l2.append(gl.r1(this.f, true));
+                    lowerCase2 = l2.toString();
+                }
+            } else if (lowerCase4 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(lowerCase2);
+                sb.append("~");
+                sb.append(lowerCase);
+                sb.append("~");
+                sb.append(lowerCase3);
+                lowerCase2 = b00.k(sb, "~", lowerCase4);
+            } else {
+                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
             }
-            return;
         }
-        length = f - length;
-        int round3 = Math.round(hm.N(16.0f) * length2);
-        int round22 = Math.round(hm.N(16.0f) * length);
-        tycVar = this.n;
-        if (tycVar == null) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = pdc.t0;
+        if (tL_wallPaper == null) {
+            return uv6.o(ce7.s1(i5).N2, "/bg/", lowerCase2, new StringBuilder("https://"));
         }
+        String str = "https://" + ce7.s1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
+        return this.i ? str.concat("&mode=motion") : str;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public uyc(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public uyc(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

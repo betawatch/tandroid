@@ -1,31 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ky7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wdb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-    public /* synthetic */ ky7(wdb wdbVar, byte b) {
-        this.a = b;
-        this.b = wdbVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ky7 extends cx7 {
+    private Path o3;
+    public final /* synthetic */ ndb p3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ky7(ndb ndbVar, Context context) {
+        super(context);
+        this.p3 = ndbVar;
+        this.o3 = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wdb wdbVar = this.b;
-        switch (b) {
-            case 0:
-                az7 az7Var = wdbVar.e2;
-                if (az7Var != null) {
-                    az7Var.J0();
-                    break;
-                }
-                break;
-            default:
-                wdbVar.u2.q1.setVisibility(8);
-                break;
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.p3.getBarView();
+        RectF rectF = gl.P;
+        rectF.set(gl.V1(r0.n1, barView.getLeft() - getLeft(), 0), gl.V1(r0.n1, barView.getTop() - getTop(), 0), gl.V1(r0.n1, barView.getRight() - getLeft(), getWidth()), gl.V1(r0.n1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

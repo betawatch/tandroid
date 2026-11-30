@@ -1,33 +1,30 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oz5 {
-    public static final oz5 a;
-    public static final oz5 b;
-    public static final oz5 c;
-    public static final oz5 d;
-    public static final /* synthetic */ oz5[] e;
+public final class oz5 extends l6b {
+    public final /* synthetic */ yz5 A0;
 
-    static {
-        oz5 oz5Var = new oz5("STATE_FULLY_HIDDEN", 0);
-        a = oz5Var;
-        oz5 oz5Var2 = new oz5("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = oz5Var2;
-        oz5 oz5Var3 = new oz5("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = oz5Var3;
-        oz5 oz5Var4 = new oz5("STATE_FULLY_VISIBLE", 3);
-        d = oz5Var4;
-        e = new oz5[]{oz5Var, oz5Var2, oz5Var3, oz5Var4};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oz5(yz5 yz5Var, Context context, PointF pointF, float f, float f2, cpa cpaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, cpaVar, document, obj);
+        this.A0 = yz5Var;
     }
 
-    public static oz5 valueOf(String str) {
-        return (oz5) Enum.valueOf(oz5.class, str);
-    }
-
-    public static oz5[] values() {
-        return (oz5[]) e.clone();
+    @Override // l6b
+    public final void q(j49 j49Var) {
+        PhotoViewer photoViewer = ((he8) this.A0).d2;
+        bic bicVar = photoViewer.G2;
+        if (bicVar == null) {
+            return;
+        }
+        long S = bicVar.S();
+        long j = photoViewer.r8;
+        j49Var.P(S - (j > 0 ? j / 1000 : 0L));
     }
 }

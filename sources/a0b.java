@@ -1,52 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a0b implements Runnable {
+public final /* synthetic */ class a0b implements b94, ena {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c0b b;
+    public final /* synthetic */ b2b b;
 
-    public /* synthetic */ a0b(c0b c0bVar, byte b) {
+    public /* synthetic */ a0b(b2b b2bVar, byte b) {
         this.a = b;
-        this.b = c0bVar;
+        this.b = b2bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ena
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
         byte b = this.a;
-        c0b c0bVar = this.b;
+        b2b b2bVar = this.b;
         switch (b) {
             case 0:
-                c0bVar.b();
+                b2bVar.r1();
                 break;
             case 1:
-                c0bVar.a();
+                b2bVar.r1();
                 break;
             default:
-                v31 v31Var = c0bVar.d;
-                e0b e0bVar = c0bVar.q;
-                a0b a0bVar = c0bVar.p;
-                s67 s67Var = c0bVar.b;
-                if (!c0bVar.l) {
-                    c0bVar.l = true;
-                    s67Var.f((int) c0bVar.k, c0bVar.c(), true);
-                    long j = e0bVar.g;
-                    int i = e0bVar.a;
-                    e0bVar.g = j + c0bVar.k;
-                    op7.f(i).k(op7.z3, new Object[0]);
-                    c0bVar.k = 0L;
-                    op7.f(i).k(op7.o1, Long.valueOf(s67.B0(s67Var.k)), Integer.valueOf(s67Var.e1()), s67Var.k.reactions);
-                }
-                if (!c0bVar.m) {
-                    c0bVar.m = true;
-                    c0bVar.f.b = 5000L;
-                    hm.r(a0bVar);
-                    hm.d3(a0bVar, 5000L);
-                    v31Var.k(true);
-                    v31Var.w = a0bVar;
-                }
-                c0bVar.e.b.setText(c0bVar.d());
+                b2bVar.X.setAlpha(f);
                 break;
         }
+    }
+
+    @Override // b94
+    public final void v0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

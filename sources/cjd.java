@@ -1,21 +1,15 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class cjd {
-    public static final oid a;
+public final /* synthetic */ class cjd implements Callable {
+    public static final /* synthetic */ cjd a = new cjd();
 
-    static {
-        oid oidVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            oidVar = new oid((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            oidVar = new oid((byte) 1);
-        }
-        a = oidVar;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        j5 j5Var = wh7.e;
+        return null;
     }
 }

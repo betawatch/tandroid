@@ -1,49 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class wy implements cz8 {
-    public final byte a;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wy(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wy implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax0 b;
+
+    public /* synthetic */ wy(ax0 ax0Var, byte b) {
+        this.a = b;
+        this.b = ax0Var;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return cz8.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ax0 ax0Var = this.b;
+        switch (b) {
+            case 0:
+                ax0Var.run();
+                break;
+            default:
+                RectF rectF = ProfileActivity.Z6;
+                ax0Var.run();
+                break;
         }
-        if (!(obj instanceof cz8)) {
-            return false;
-        }
-        cz8 cz8Var = (cz8) obj;
-        return this.a == cz8Var.tag() && bz8.a.equals(cz8Var.intEncoding());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (bz8.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // cz8
-    public final bz8 intEncoding() {
-        return bz8.a;
-    }
-
-    @Override // cz8
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + bz8.a + ')';
     }
 }

@@ -1,43 +1,23 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class lja extends na9 {
-    public final /* synthetic */ bja a;
-    public final /* synthetic */ cja b;
-    public final /* synthetic */ zla c;
+public final class lja extends FragmentContextView {
+    public final /* synthetic */ sla X0;
 
-    public lja(zla zlaVar, bja bjaVar, cja cjaVar) {
-        this.c = zlaVar;
-        this.a = bjaVar;
-        this.b = cjaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lja(sla slaVar, Context context, e eVar, sla slaVar2, kqb kqbVar) {
+        super(context, eVar, slaVar2, false, kqbVar);
+        this.X0 = slaVar;
     }
 
-    @Override // na9
-    public final void a(RecyclerView recyclerView, int i) {
-        this.c.e1 = i != 0;
-    }
-
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        zla zlaVar = this.c;
-        ola[] olaVarArr = zlaVar.w1;
-        cja cjaVar = this.b;
-        bja bjaVar = this.a;
-        zlaVar.z(bjaVar, (u99) recyclerView, cjaVar);
-        if (i2 != 0 && ((i4 = zlaVar.n0[0].F) == 0 || i4 == 5)) {
-            olaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = bjaVar.F) == 0 || zla.j0(i3))) {
-            zla.m1(bjaVar, olaVarArr, true);
-        }
-        bjaVar.h.N0(true);
-        if (bjaVar.G != null) {
-            bjaVar.invalidate();
-        }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        sla slaVar = this.X0;
+        slaVar.S0.j(slaVar.T0, i == 0, true);
     }
 }

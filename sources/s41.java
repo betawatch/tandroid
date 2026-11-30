@@ -1,21 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class s41 {
-    public final Object a;
-    public final String b;
+    public static volatile s41[] e = new s41[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c = false;
+    public boolean d = false;
 
-    public s41(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
+        }
     }
 
-    public final String a() {
-        return "[" + this.b + ", " + v41.i(this.a.getClass()) + "]";
+    public s41(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        return a();
+    public static s41 d(int i) {
+        s41 s41Var;
+        s41 s41Var2 = e[i];
+        if (s41Var2 != null) {
+            return s41Var2;
+        }
+        synchronized (f[i]) {
+            s41Var = e[i];
+            if (s41Var == null) {
+                s41[] s41VarArr = e;
+                s41 s41Var3 = new s41(i);
+                s41VarArr[i] = s41Var3;
+                s41Var = s41Var3;
+            }
+        }
+        return s41Var;
+    }
+
+    public final void a(o41 o41Var, String str) {
+        TL_account.TL_businessChatLink c = c(str);
+        if (c != null) {
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(c);
+            arrayList.remove(c);
+            ep7.f(this.a).k(ep7.J1, new Object[0]);
+            byte b = 8;
+            e31.b0(o41Var).U(sc6.M0(2131752688, null), true, new ig7(this, indexOf, c, b), new tu0(this, str, c, b)).j();
+        }
+    }
+
+    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, iw1 iw1Var) {
+        TL_account.editBusinessChatLink editbusinesschatlink = new TL_account.editBusinessChatLink();
+        editbusinesschatlink.slug = tL_businessChatLink.link;
+        if (!tL_inputBusinessChatLink.entities.isEmpty()) {
+            tL_inputBusinessChatLink.flags |= 1;
+        }
+        if (!TextUtils.isEmpty(tL_inputBusinessChatLink.title)) {
+            tL_inputBusinessChatLink.flags |= 2;
+        }
+        editbusinesschatlink.link = tL_inputBusinessChatLink;
+        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new fn0((Object) this, (Object) tL_businessChatLink, (Object) iw1Var, (byte) 9));
+    }
+
+    public final TL_account.TL_businessChatLink c(String str) {
+        TL_account.TL_businessChatLink tL_businessChatLink;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
+            if (!TextUtils.equals(tL_businessChatLink.link, str)) {
+                if (!TextUtils.equals(tL_businessChatLink.link, "https://" + str)) {
+                    if (!TextUtils.equals(tL_businessChatLink.link, "https://t.me/m/" + str)) {
+                        if (TextUtils.equals(tL_businessChatLink.link, "tg://message?slug=" + str)) {
+                            break;
+                        }
+                        i++;
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        return tL_businessChatLink;
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.c) {
+            return;
+        }
+        if (!this.d || (z2 && !z)) {
+            this.c = true;
+            int i = this.a;
+            if (z) {
+                rg7 a0 = rg7.a0(i);
+                a0.a.c(new hb7((Object) this, (Object) a0, z2, (byte) 6));
+            } else {
+                ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new q41(this, (byte) 0));
+            }
+        }
+    }
+
+    public final void f() {
+        ArrayList arrayList = new ArrayList(this.b);
+        rg7 a0 = rg7.a0(this.a);
+        a0.a.c(new r41(a0, arrayList, (byte) 0));
     }
 }

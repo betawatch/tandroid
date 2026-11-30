@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class u01 {
-    public final String a;
-    public final int b;
+import org.telegram.messenger.beta.R;
 
-    public u01(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class u01 extends w01 {
+    @Override // w01
+    public final int b() {
+        return -47814;
+    }
+
+    @Override // w01
+    public final int d() {
+        return R.raw.photo_pen;
     }
 }

@@ -1,83 +1,73 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class d22 implements qb8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ o22 d;
+public final /* synthetic */ class d22 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o22 b;
 
-    public d22(o22 o22Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = o22Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public /* synthetic */ d22(o22 o22Var, byte b) {
+        this.a = b;
+        this.b = o22Var;
     }
 
-    @Override // qb8
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // qb8
-    public final void s(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.ChatFull N0;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        o22 o22Var = this.b;
+        switch (b) {
+            case 0:
+                o22Var.n.O();
+                break;
+            case 1:
+                o22Var.P();
+                break;
+            case 2:
+                if (!o22Var.U) {
+                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
+                    tL_messages_prolongWebView.bot = ce7.s1(o22Var.G).o1(o22Var.w);
+                    tL_messages_prolongWebView.peer = ce7.s1(o22Var.G).j1(o22Var.x);
+                    tL_messages_prolongWebView.query_id = o22Var.y;
+                    tL_messages_prolongWebView.silent = false;
+                    if (o22Var.E != 0) {
+                        eaa.B(o22Var.G);
+                        int i = o22Var.E;
+                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                        tL_inputReplyToMessage.reply_to_msg_id = i;
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
+                        if (o22Var.F != 0) {
+                            tL_inputReplyToMessage.monoforum_peer_id = ce7.s1(o22Var.G).j1(o22Var.F);
+                            tL_messages_prolongWebView.reply_to.flags |= 32;
+                        }
+                        tL_messages_prolongWebView.flags |= 1;
+                    } else if (o22Var.F != 0) {
+                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
+                        tL_inputReplyToMonoForum.monoforum_peer_id = ce7.s1(o22Var.G).j1(o22Var.F);
+                        tL_messages_prolongWebView.flags |= 1;
+                    }
+                    if (o22Var.x < 0 && (N0 = ce7.s1(o22Var.G).N0(-o22Var.x)) != null && (peer = N0.default_send_as) != null) {
+                        tL_messages_prolongWebView.send_as = ce7.s1(o22Var.G).m1(peer);
+                        tL_messages_prolongWebView.flags |= TLObject.FLAG_13;
+                    }
+                    ConnectionsManager.getInstance(o22Var.G).sendRequest(tL_messages_prolongWebView, new xe(o22Var, (byte) 11));
+                    break;
+                }
+                break;
+            case 3:
+                o22Var.b.I1(o22Var, 0);
+                o22Var.n.l(false, false);
+                System.currentTimeMillis();
+                break;
+            default:
+                o22Var.n.l(true, false);
+                break;
         }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((zv1) this.d.Z1).v6(i, arrayList, z2);
-                return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            iaa iaaVar = new iaa();
-            arrayList.add(iaaVar);
-            pq6 pq6Var = (pq6) obj;
-            String str = pq6Var.h;
-            if (str != null) {
-                iaaVar.c = str;
-            } else {
-                iaaVar.l = pq6Var;
-            }
-            iaaVar.e = pq6Var.c;
-            iaaVar.k = pq6Var.s;
-            CharSequence charSequence = pq6Var.I;
-            iaaVar.d = charSequence != null ? charSequence.toString() : null;
-            iaaVar.i = pq6Var.n;
-            iaaVar.j = pq6Var.r;
-            iaaVar.h = pq6Var.x;
-            TLRPC.BotInlineResult botInlineResult = pq6Var.N;
-            if (botInlineResult != null && pq6Var.H) {
-                iaaVar.m = botInlineResult;
-                iaaVar.n = pq6Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
-        }
-    }
-
-    @Override // qb8
-    public final void k() {
-    }
-
-    @Override // qb8
-    public final void p() {
-    }
-
-    @Override // qb8
-    public final void l(Editable editable) {
     }
 }

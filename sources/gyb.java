@@ -1,66 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum gyb extends szb {
+public enum gyb extends izb {
     public gyb() {
-        super("BeforeAttributeValue", 36);
+        super("CommentStartDash", 45);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        kyb kybVar = szb.d0;
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char d = kk1Var.d();
+        hyb hybVar = izb.k0;
         if (d == 0) {
-            cxbVar.m(this);
-            cxbVar.i.v((char) 65533);
-            cxbVar.c = kybVar;
+            swbVar.m(this);
+            iwbVar.e.append((char) 65533);
+            swbVar.c = hybVar;
             return;
         }
-        if (d != ' ') {
-            if (d == '\"') {
-                cxbVar.c = szb.b0;
-                return;
-            }
-            if (d != '`') {
-                nxb nxbVar = szb.a;
-                if (d == 65535) {
-                    cxbVar.l(this);
-                    cxbVar.k();
-                    cxbVar.c = nxbVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                if (d == '&') {
-                    il1Var.q();
-                    cxbVar.c = kybVar;
-                    return;
-                }
-                if (d == '\'') {
-                    cxbVar.c = szb.c0;
-                    return;
-                }
-                switch (d) {
-                    case op7.w0 /* 60 */:
-                    case op7.x0 /* 61 */:
-                        break;
-                    case op7.y0 /* 62 */:
-                        cxbVar.m(this);
-                        cxbVar.k();
-                        cxbVar.c = nxbVar;
-                        break;
-                    default:
-                        il1Var.q();
-                        cxbVar.c = kybVar;
-                        break;
-                }
-                return;
-            }
-            cxbVar.m(this);
-            cxbVar.i.v(d);
-            cxbVar.c = kybVar;
+        if (d == '-') {
+            swbVar.c = izb.j0;
+            return;
+        }
+        dxb dxbVar = izb.a;
+        if (d == '>') {
+            swbVar.m(this);
+            swbVar.i();
+            swbVar.c = dxbVar;
+        } else if (d != 65535) {
+            iwbVar.e.append(d);
+            swbVar.c = hybVar;
+        } else {
+            swbVar.l(this);
+            swbVar.i();
+            swbVar.c = dxbVar;
         }
     }
 }

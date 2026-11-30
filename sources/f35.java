@@ -1,152 +1,106 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class f35 extends Drawable {
-    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
-    public final PathInterpolator a;
-    public final GradientDrawable b;
-    public final byte e;
-    public final int[] f;
-    public int g;
-    public final Paint c = new Paint(1);
-    public final Rect d = new Rect();
-    public int h = op7.d4;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f35 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ zec d;
+    public final /* synthetic */ w55 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public f35(int i2) {
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        this.a = i;
-        this.f = new int[8];
-        this.e = i2;
-        if (i2 == 1) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
-        } else if (i2 == 2) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
-        } else if (i2 == 4) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
-        } else if (i2 == 8) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+    public /* synthetic */ f35(c cVar, boolean[] zArr, zec zecVar, w55 w55Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = zecVar;
+        this.e = w55Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w55 w55Var = this.e;
+        final zec zecVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 != null) {
+                        walletEngine2.previewTonConnect(w55Var, new zec() { // from class: i35
+                            @Override // zec
+                            public final void a(Object obj, Object obj2) {
+                                byte b3 = b2;
+                                zec zecVar2 = zecVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b3) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            zecVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            zecVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        zecVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 != null) {
+                        final byte b3 = 1;
+                        walletEngine22.previewTonConnect(w55Var, new zec() { // from class: i35
+                            @Override // zec
+                            public final void a(Object obj, Object obj2) {
+                                byte b32 = b3;
+                                zec zecVar2 = zecVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b32) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            zecVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            zecVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        zecVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
         }
-        b(0);
-    }
-
-    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
-        int length = iArr.length - 1;
-        int alpha = Color.alpha(i2);
-        for (int i3 = length; i3 >= 0; i3--) {
-            iArr[i3] = co2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
-        }
-    }
-
-    public final void b(int i2) {
-        if (this.g == i2) {
-            return;
-        }
-        this.g = i2;
-        PathInterpolator pathInterpolator = this.a;
-        int[] iArr = this.f;
-        a(pathInterpolator, i2, iArr);
-        this.b.setColors(iArr);
-        this.c.setColor(brb.p1(this.h / 255.0f, this.g));
-    }
-
-    public final void c(int i2, int i3) {
-        Rect rect = this.d;
-        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
-            return;
-        }
-        rect.set(0, i2, 0, i3);
-        onBoundsChange(getBounds());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        GradientDrawable gradientDrawable;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        Rect bounds = getBounds();
-        if (!bounds.isEmpty()) {
-            Paint paint = this.c;
-            Rect rect = this.d;
-            byte b = this.e;
-            if (b == 1 && (i5 = rect.left) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
-            } else if (b == 2 && (i4 = rect.top) > 0) {
-                float f = bounds.left;
-                int i6 = bounds.top;
-                float f2 = i6;
-                float f3 = bounds.right;
-                float min = Math.min(bounds.bottom, i6 + i4);
-                canvas2 = canvas;
-                canvas2.drawRect(f, f2, f3, min, paint);
-            } else if (b == 4 && (i3 = rect.right) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
-            } else if (b == 8 && (i2 = rect.bottom) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
-            }
-            gradientDrawable = this.b;
-            if (gradientDrawable.getBounds().isEmpty()) {
-                gradientDrawable.draw(canvas2);
-                return;
-            }
-            return;
-        }
-        canvas2 = canvas;
-        gradientDrawable = this.b;
-        if (gradientDrawable.getBounds().isEmpty()) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.h;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        int i2 = rect.left;
-        Rect rect2 = this.d;
-        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        this.h = i2;
-        this.b.setAlpha(i2);
-        this.c.setColor(brb.p1(this.h / 255.0f, this.g));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
     }
 }

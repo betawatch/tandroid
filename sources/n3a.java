@@ -1,38 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class n3a extends AnimatorListenerAdapter {
+public final /* synthetic */ class n3a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p3a b;
+    public final /* synthetic */ o3a b;
 
-    public /* synthetic */ n3a(p3a p3aVar, byte b) {
+    public /* synthetic */ n3a(o3a o3aVar, byte b) {
         this.a = b;
-        this.b = p3aVar;
+        this.b = o3aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        p3a p3aVar = this.b;
+        o3a o3aVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                p3aVar.J = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                p3aVar.J = null;
+                o3aVar.dismiss();
                 break;
             default:
-                super.onAnimationEnd(animator);
-                p3aVar.O = 0.0f;
-                p3aVar.J = null;
-                p3aVar.N = false;
-                p3aVar.d(true, false);
+                o3aVar.b();
                 break;
         }
     }

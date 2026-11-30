@@ -1,9 +1,201 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fi8 {
-    static {
-        z2f.a(new l50((byte) 6));
-    }
+public interface fi8 {
+    int A();
+
+    void A0(int i, ju6 ju6Var);
+
+    xic B();
+
+    Looper B0();
+
+    void C();
+
+    void C0();
+
+    float D();
+
+    void D0(ju6 ju6Var);
+
+    void E();
+
+    void E0();
+
+    nz F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    t4c G0();
+
+    gf3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(t4c t4cVar);
+
+    ru6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    n64 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(qh8 qh8Var);
+
+    boolean c0();
+
+    void d(float f);
+
+    void d0();
+
+    boolean e();
+
+    void e0(int i);
+
+    qh8 f();
+
+    w4c f0();
+
+    void g(long j);
+
+    ru6 g0();
+
+    long getDuration();
+
+    int h();
+
+    w43 h0();
+
+    boolean i();
+
+    void i0(nz nzVar, boolean z);
+
+    void j();
+
+    void j0(ru6 ru6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(di8 di8Var);
+
+    bi8 q();
+
+    void q0(ju6 ju6Var);
+
+    void r(ju6 ju6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    ju6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(di8 di8Var);
+
+    qub y0();
+
+    long z();
+
+    boolean z0();
 }

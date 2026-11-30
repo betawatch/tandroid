@@ -1,70 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class n74 implements z96, fw4, tu2, NativeLifecycleLock.NativePointerCallable, tt4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+public interface n74 {
+    boolean a(int i, long j);
 
-    public /* synthetic */ n74(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
-    }
+    void b(long j, long j2, long j3, List list, ln6[] ln6VarArr);
 
-    @Override // tt4
-    public final v31 a(d41 d41Var) {
-        return d41Var.k(this.b);
-    }
+    k4c c();
 
-    @Override // tu2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        zi8 zi8Var = (zi8) obj;
-        switch (b) {
-            case 3:
-                zi8Var.V(z);
-                break;
-            case 4:
-                zi8Var.o0(z);
-                break;
-            default:
-                zi8Var.v(z);
-                break;
-        }
-    }
+    int d();
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
+    int e(ip4 ip4Var);
 
-    @Override // z96
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        mi8 mi8Var = (mi8) obj;
-        switch (b) {
-            case 0:
-                mi8Var.v(z);
-                break;
-            default:
-                mi8Var.h(z);
-                break;
-        }
-    }
+    void enable();
 
-    @Override // fw4
-    public final Object j(Object obj) {
-        Bundle l = ht2.l("afterSignup", this.b);
-        fl6 fl6Var = new fl6();
-        fl6Var.t0(l);
-        return fl6Var;
-    }
+    void f();
+
+    boolean g(long j, zh2 zh2Var, List list);
+
+    void h(boolean z);
+
+    ip4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    ip4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

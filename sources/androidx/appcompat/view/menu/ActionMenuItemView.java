@@ -13,18 +13,18 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class ActionMenuItemView extends sr implements z47, View.OnClickListener, c9 {
+public class ActionMenuItemView extends sq implements f47, View.OnClickListener, c9 {
     public boolean E;
     public boolean F;
     public final int G;
     public int H;
     public final int I;
-    public h47 n;
+    public n37 n;
     public CharSequence r;
     public Drawable s;
-    public c47 w;
+    public i37 w;
     public w8 x;
     public x8 y;
 
@@ -32,7 +32,7 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         super(context, attributeSet, 0);
         Resources resources = context.getResources();
         this.E = f();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, l49.c, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e49.c, 0, 0);
         this.G = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         obtainStyledAttributes.recycle();
         this.I = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
@@ -41,15 +41,15 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         setSaveEnabled(false);
     }
 
-    @Override // z47
-    public final void a(h47 h47Var) {
-        this.n = h47Var;
-        setIcon(h47Var.getIcon());
-        setTitle(h47Var.getTitleCondensed());
-        setId(h47Var.a);
-        setVisibility(h47Var.isVisible() ? 0 : 8);
-        setEnabled(h47Var.isEnabled());
-        if (h47Var.hasSubMenu() && this.x == null) {
+    @Override // f47
+    public final void a(n37 n37Var) {
+        this.n = n37Var;
+        setIcon(n37Var.getIcon());
+        setTitle(n37Var.getTitleCondensed());
+        setId(n37Var.a);
+        setVisibility(n37Var.isVisible() ? 0 : 8);
+        setEnabled(n37Var.isEnabled());
+        if (n37Var.hasSubMenu() && this.x == null) {
             this.x = new w8(this);
         }
     }
@@ -90,9 +90,9 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         }
         CharSequence charSequence2 = this.n.r;
         if (TextUtils.isEmpty(charSequence2)) {
-            w3f.a(this, z3 ? null : this.n.e);
+            k3f.a(this, z3 ? null : this.n.e);
         } else {
-            w3f.a(this, charSequence2);
+            k3f.a(this, charSequence2);
         }
     }
 
@@ -101,16 +101,16 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         return Button.class.getName();
     }
 
-    @Override // z47
-    public h47 getItemData() {
+    @Override // f47
+    public n37 getItemData() {
         return this.n;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        c47 c47Var = this.w;
-        if (c47Var != null) {
-            c47Var.a(this.n);
+        i37 i37Var = this.w;
+        if (i37Var != null) {
+            i37Var.a(this.n);
         }
     }
 
@@ -121,7 +121,7 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         g();
     }
 
-    @Override // sr, android.widget.TextView, android.view.View
+    @Override // sq, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         boolean isEmpty = TextUtils.isEmpty(getText());
@@ -160,11 +160,11 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
     public void setExpandedFormat(boolean z) {
         if (this.F != z) {
             this.F = z;
-            h47 h47Var = this.n;
-            if (h47Var != null) {
-                d47 d47Var = h47Var.n;
-                d47Var.k = true;
-                d47Var.p(true);
+            n37 n37Var = this.n;
+            if (n37Var != null) {
+                j37 j37Var = n37Var.n;
+                j37Var.k = true;
+                j37Var.p(true);
             }
         }
     }
@@ -190,8 +190,8 @@ public class ActionMenuItemView extends sr implements z47, View.OnClickListener,
         g();
     }
 
-    public void setItemInvoker(c47 c47Var) {
-        this.w = c47Var;
+    public void setItemInvoker(i37 i37Var) {
+        this.w = i37Var;
     }
 
     @Override // android.widget.TextView, android.view.View

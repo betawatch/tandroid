@@ -1,41 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class v2f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
+    public static final Object a(Task task, mr5 mr5Var) {
+        if (!task.isComplete()) {
+            xa1 xa1Var = new xa1(1, use.a(mr5Var));
+            xa1Var.s();
+            task.addOnCompleteListener(xo3.b, new r29(xa1Var, (byte) 18));
+            return xa1Var.q();
         }
-        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
-    }
-
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
+        Exception exception = task.getException();
+        if (exception != null) {
+            throw exception;
         }
-        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
+        if (!task.isCanceled()) {
+            return task.getResult();
         }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        return str == null || str.trim().length() == 0;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+        throw new CancellationException("Task " + task + " was cancelled normally.");
     }
 }

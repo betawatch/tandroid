@@ -1,81 +1,80 @@
 // default package
 
+import android.app.Activity;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class t4a implements kp7 {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class t4a extends FrameLayout {
     public final int a;
-    public final TLRPC.Chat b;
-    public TLRPC.ChannelParticipantsFilter c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+    public final rb0 b;
+    public final de0 c;
+    public final TextView d;
+    public ViewPropertyAnimator e;
 
-    public t4a(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
+    public t4a(Activity activity, int i) {
+        super(activity);
         this.a = i;
-        this.b = ye7.t1(i).N0(Long.valueOf(j));
-        TLRPC.ChatFull O0 = ye7.t1(i).O0(j);
-        this.c = channelParticipantsFilter;
-        if (O0 == null) {
-            if (!this.s) {
-                this.s = true;
-                op7.f(i).b(this, op7.T);
-            }
-            ye7.t1(i).f3(0, j, false);
+        this.b = new rb0((kqb) null);
+        de0 de0Var = new de0(activity);
+        this.c = de0Var;
+        de0Var.setRoundRadius(gl.M(15.0f));
+        addView(de0Var, que.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setTypeface(gl.o());
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, que.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(pqb.p1(0.85f, -1));
+        addView(textView2, que.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
+        textView2.setText(gl.G2(sc6.M0(2131748553, null), false, gl.M(2.6666667f), gl.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        set(null);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        ViewPropertyAnimator viewPropertyAnimator = this.e;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+            this.e = null;
+        }
+        if (!z2) {
+            setVisibility(z ? 0 : 8);
+            setAlpha(z ? 1.0f : 0.0f);
+        } else {
+            setVisibility(0);
+            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(t43.h).withEndAction(new q58((byte) 11, (Object) this, z)).setDuration(320L);
+            this.e = duration;
+            duration.start();
         }
     }
 
-    public final void a() {
-        if (this.s) {
-            this.s = false;
-            int i = this.a;
-            op7.f(i).n(this, op7.T);
-            if (this.n >= 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-                this.n = -1;
-            }
-            this.f = false;
-        }
-    }
-
-    public final void b() {
-        if (this.f || this.h) {
+    public void set(TLRPC.InputPeer inputPeer) {
+        int i = this.a;
+        long e = inputPeer == null ? pdc.h(i).e() : fg3.m(inputPeer);
+        TextView textView = this.d;
+        de0 de0Var = this.c;
+        rb0 rb0Var = this.b;
+        if (e >= 0) {
+            TLRPC.User X1 = ce7.s1(i).X1(Long.valueOf(e));
+            rb0Var.q(X1);
+            de0Var.g(X1, rb0Var);
+            textView.setText(cec.r(X1));
             return;
         }
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
-        if ((channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) && TextUtils.isEmpty(channelParticipantsFilter.q)) {
-            return;
-        }
-        this.f = true;
-        TLRPC.Chat chat = this.b;
-        if (de2.T(chat)) {
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-            tL_channels_getParticipants.channel = ye7.j1(chat);
-            tL_channels_getParticipants.filter = this.c;
-            tL_channels_getParticipants.limit = 30;
-            byte b = 0;
-            tL_channels_getParticipants.offset = this.r ? 0 : this.d.size();
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_channels_getParticipants, new lc(b), new tl8(this, (byte) 17));
-        }
-    }
-
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == op7.T) {
-            long j = ((TLRPC.ChatFull) objArr[0]).id;
-            TLRPC.Chat chat = this.b;
-            if (j == chat.id && !de2.T(chat) && this.f) {
-                this.f = false;
-                b();
-            }
-        }
+        TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-e));
+        rb0Var.p(M0);
+        de0Var.g(M0, rb0Var);
+        textView.setText(M0 == null ? "" : M0.title);
     }
 }

@@ -1,46 +1,11 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class z54 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final dee d;
+public final class z54 {
+    public final bz8 a;
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new dee();
-    }
-
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
-        }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(xj5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
+    public z54(bz8 bz8Var) {
+        this.a = bz8Var;
     }
 }

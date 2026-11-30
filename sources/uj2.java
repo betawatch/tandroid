@@ -1,93 +1,84 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class uj2 {
-    public static final uj2 c = new uj2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+public final class uj2 extends vp4 {
+    public final long f;
+    public final long g;
+    public final long h;
+    public final boolean i;
 
-    public static void b(HashMap hashMap, tj2 tj2Var, v46 v46Var, Class cls) {
-        v46 v46Var2 = (v46) hashMap.get(tj2Var);
-        if (v46Var2 == null) {
-            hashMap.put(tj2Var, v46Var);
-            return;
+    public uj2(qub qubVar, long j, long j2, boolean z) {
+        super(qubVar);
+        if (j2 != Long.MIN_VALUE && j2 < j) {
+            throw new vj2(j, 2, j2);
         }
-        if (v46Var == v46Var2) {
-            return;
+        boolean z2 = false;
+        if (qubVar.h() != 1) {
+            throw new vj2(0);
         }
-        throw new IllegalArgumentException("Method " + tj2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + v46Var2 + ", new value " + v46Var);
+        pub m = qubVar.m(0, new pub(), 0L);
+        long max = Math.max(0L, j);
+        if (!z && !m.j && max != 0 && !m.g) {
+            throw new vj2(1);
+        }
+        long max2 = j2 == Long.MIN_VALUE ? m.l : Math.max(0L, j2);
+        long j3 = m.l;
+        if (j3 != -9223372036854775807L) {
+            max2 = max2 > j3 ? j3 : max2;
+            if (max > max2) {
+                max = max2;
+            }
+        }
+        this.f = max;
+        this.g = max2;
+        this.h = max2 != -9223372036854775807L ? max2 - max : -9223372036854775807L;
+        if (m.h && (max2 == -9223372036854775807L || (j3 != -9223372036854775807L && max2 == j3))) {
+            z2 = true;
+        }
+        this.i = z2;
     }
 
-    public final sj2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            sj2 sj2Var = (sj2) hashMap2.get(superclass);
-            if (sj2Var == null) {
-                sj2Var = a(superclass, null);
+    @Override // vp4, qub
+    public final nub f(int i, nub nubVar, boolean z) {
+        this.e.f(0, nubVar, z);
+        long j = nubVar.e - this.f;
+        long j2 = this.h;
+        long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
+        Object obj = nubVar.a;
+        Object obj2 = nubVar.b;
+        da daVar = da.c;
+        nubVar.h(obj, obj2, 0, j3, j, nubVar.f);
+        return nubVar;
+    }
+
+    @Override // vp4, qub
+    public final pub m(int i, pub pubVar, long j) {
+        this.e.m(0, pubVar, 0L);
+        long j2 = pubVar.o;
+        long j3 = this.f;
+        pubVar.o = j2 + j3;
+        pubVar.l = this.h;
+        pubVar.h = this.i;
+        long j4 = pubVar.k;
+        if (j4 != -9223372036854775807L) {
+            long max = Math.max(j4, j3);
+            pubVar.k = max;
+            long j5 = this.g;
+            if (j5 != -9223372036854775807L) {
+                max = Math.min(max, j5);
             }
-            hashMap.putAll(sj2Var.b);
+            pubVar.k = max - j3;
         }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            sj2 sj2Var2 = (sj2) hashMap2.get(cls2);
-            if (sj2Var2 == null) {
-                sj2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : sj2Var2.b.entrySet()) {
-                b(hashMap, (tj2) entry.getKey(), (v46) entry.getValue(), cls);
-            }
+        long i0 = xec.i0(j3);
+        long j6 = pubVar.d;
+        if (j6 != -9223372036854775807L) {
+            pubVar.d = j6 + i0;
         }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
+        long j7 = pubVar.e;
+        if (j7 != -9223372036854775807L) {
+            pubVar.e = j7 + i0;
         }
-        boolean z = false;
-        for (Method method : methodArr) {
-            ju7 ju7Var = (ju7) method.getAnnotation(ju7.class);
-            if (ju7Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!f56.class.isAssignableFrom(parameterTypes[0])) {
-                        no5.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                v46 value = ju7Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!v46.class.isAssignableFrom(parameterTypes[1])) {
-                        no5.i("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != v46.ON_ANY) {
-                        no5.i("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    no5.i("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new tj2(i, method), value, cls);
-                z = true;
-            }
-        }
-        sj2 sj2Var3 = new sj2(hashMap);
-        hashMap2.put(cls, sj2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return sj2Var3;
+        return pubVar;
     }
 }

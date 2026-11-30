@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IAlertCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class AlertCallbackDelegateImpl implements od {
+public class AlertCallbackDelegateImpl implements nc {
     private final IAlertCallback mCallback;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
     static class AlertCallbackStub extends IAlertCallback.Stub {
-        private final nd mCallback;
+        private final mc mCallback;
 
-        public AlertCallbackStub(nd ndVar) {
+        public AlertCallbackStub(mc mcVar) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -39,31 +39,31 @@ public class AlertCallbackDelegateImpl implements od {
         }
     }
 
-    private AlertCallbackDelegateImpl(nd ndVar) {
-        this.mCallback = new AlertCallbackStub(ndVar);
+    private AlertCallbackDelegateImpl(mc mcVar) {
+        this.mCallback = new AlertCallbackStub(mcVar);
     }
 
-    public static od create(nd ndVar) {
-        return new AlertCallbackDelegateImpl(ndVar);
+    public static nc create(mc mcVar) {
+        return new AlertCallbackDelegateImpl(mcVar);
     }
 
-    public void sendCancel(int i, hu7 hu7Var) {
+    public void sendCancel(int i, xt7 xt7Var) {
         try {
             IAlertCallback iAlertCallback = this.mCallback;
             Objects.requireNonNull(iAlertCallback);
             iAlertCallback.onAlertCancelled(i, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            okb.i(e);
+            wtb.m(e);
         }
     }
 
-    public void sendDismiss(hu7 hu7Var) {
+    public void sendDismiss(xt7 xt7Var) {
         try {
             IAlertCallback iAlertCallback = this.mCallback;
             Objects.requireNonNull(iAlertCallback);
             iAlertCallback.onAlertDismissed(androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            okb.i(e);
+            wtb.m(e);
         }
     }
 

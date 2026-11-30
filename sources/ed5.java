@@ -1,73 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ed5 extends AnimatorListenerAdapter {
+public final /* synthetic */ class ed5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ec5 b;
-    public final /* synthetic */ gd5 c;
+    public final /* synthetic */ pd5 b;
 
-    public /* synthetic */ ed5(gd5 gd5Var, ec5 ec5Var, byte b) {
+    public /* synthetic */ ed5(pd5 pd5Var, byte b) {
         this.a = b;
-        this.c = gd5Var;
-        this.b = ec5Var;
+        this.b = pd5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        gd5 gd5Var = this.c;
-        ec5 ec5Var = this.b;
+        pd5 pd5Var = this.b;
         switch (b) {
             case 0:
-                gd5Var.O0 = null;
-                ec5Var.F = false;
-                ec5 ec5Var2 = gd5Var.F;
-                if (ec5Var2 != null) {
-                    if (ec5Var2.getParent() != null) {
-                        gd5Var.removeView(gd5Var.F);
-                        gd5Var.F.e();
-                    }
-                    gd5Var.F = null;
-                    break;
-                }
+                pd5Var.finishFragment();
                 break;
             case 1:
-                gd5Var.y.e();
-                gd5Var.r = null;
-                ec5Var.r = false;
-                if (!gd5Var.b) {
-                    gd5Var.d();
-                    gd5Var.E = null;
-                    gd5Var.d = 0L;
-                }
-                gd5Var.c = gd5Var.b ? 1.0f : 0.0f;
-                gd5Var.j();
-                gd5Var.g(false);
-                if (!gd5Var.b) {
-                    gd5Var.l0.setVisibility(8);
-                    gd5Var.m0.setVisibility(8);
-                    gd5Var.f0.setVisibility(8);
-                    gd5Var.g0.setVisibility(8);
-                    break;
-                }
+                pd5Var.i0();
+                pd5Var.e0();
                 break;
             case 2:
-                if (ec5Var.getParent() != null) {
-                    gd5Var.removeView(ec5Var);
-                    ec5Var.e();
-                    break;
-                }
+                pd5Var.getClass();
+                pd5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 break;
             default:
-                if (ec5Var.getParent() != null) {
-                    gd5Var.removeView(ec5Var);
-                    ec5Var.e();
-                    break;
-                }
+                pd5Var.n.postOnAnimation(new ed5(pd5Var, (byte) 1));
                 break;
         }
     }

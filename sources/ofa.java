@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ofa {
-    public double a;
-    public double b;
+public abstract class ofa {
+    public final boolean a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
 
-    public ofa(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+    public ofa(int i) {
+        this.b = true;
+        this.c = true;
+        this.a = true;
+        a();
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    public abstract void a();
+
+    public abstract void b(float f, float f2);
+
+    public ofa() {
+        this.b = true;
+        this.c = true;
+        a();
     }
 }

@@ -1,62 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class o81 extends FrameLayout {
-    public final vh2 a;
-    public final FrameLayout b;
-    public final TextView c;
-    public boolean d;
-    public byte e;
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ j81 h;
+public final /* synthetic */ class o81 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k91 b;
+    public final /* synthetic */ hd c;
+    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ TLRPC.TL_inputGroupCallInviteMessage e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o81(j81 j81Var, Context context, byte b) {
-        super(context);
-        this.f = b;
-        this.h = j81Var;
-        vh2 vh2Var = new vh2(21, null, context);
-        this.a = vh2Var;
-        vh2Var.setDrawBackgroundAsArc(14);
-        vh2Var.b(brb.i7, brb.g7, brb.k7);
-        View view = new View(getContext());
-        view.setOnClickListener(new l81(this, (byte) 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        asb.X(textView, brb.n6, null);
-        if (nd6.a0) {
-            addView(vh2Var, dve.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, dve.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, dve.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, dve.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-            return;
-        }
-        addView(vh2Var, dve.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, dve.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, dve.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, dve.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    public /* synthetic */ o81(k91 k91Var, hd hdVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
+        this.a = b;
+        this.b = k91Var;
+        this.c = hdVar;
+        this.d = hashSet;
+        this.e = tL_inputGroupCallInviteMessage;
+        this.f = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            if (nd6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - hm.L(48.0f), getMeasuredHeight() - 1, brb.j0);
-            } else {
-                canvas.drawLine(getMeasuredWidth() - hm.L(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, brb.j0);
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final k91 k91Var = this.b;
+                k91Var.getClass();
+                final byte b = 0;
+                final hd hdVar = this.c;
+                final HashSet hashSet = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
+                final boolean z = this.f;
+                gl.d3(new Runnable() { // from class: q81
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        switch (b) {
+                            case 0:
+                                k91Var.g0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                break;
+                            default:
+                                k91Var.f0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b2 = 1;
+                final k91 k91Var2 = this.b;
+                final hd hdVar2 = this.c;
+                final HashSet hashSet2 = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
+                final boolean z2 = this.f;
+                gl.d3(new Runnable() { // from class: q81
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        switch (b2) {
+                            case 0:
+                                k91Var2.g0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                break;
+                            default:
+                                k91Var2.f0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

@@ -1,44 +1,82 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+public final class rp1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ rp1(zv1 zv1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = zv1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public rp1(ha5 ha5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = ha5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        l95 l95Var;
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zv1 zv1Var = this.b;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
         switch (b) {
             case 0:
-                zv1Var.l9(tL_attachMenuBot, tL_error, user);
+                cv1 cv1Var = (cv1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        cv1Var.L5(true);
+                        break;
+                    }
+                } else {
+                    m8 m8Var = cv1Var.h9;
+                    if (m8Var != null && m8Var.isShowing()) {
+                        View contentView = cv1Var.h9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            cv1Var.L5(true);
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                zv1Var.j9(tL_attachMenuBot, tL_error, user);
+                ha5 ha5Var = (ha5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (l95Var = ha5Var.U4) != null && l95Var.isShowing()) {
+                        ha5Var.U4.dismiss();
+                        break;
+                    }
+                } else {
+                    l95 l95Var2 = ha5Var.U4;
+                    if (l95Var2 != null && l95Var2.isShowing()) {
+                        View contentView2 = ha5Var.U4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            ha5Var.U4.dismiss();
+                            break;
+                        }
+                    }
+                }
                 break;
         }
+        return false;
     }
 
-    public /* synthetic */ rp1(zv1 zv1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = zv1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
+    public rp1(cv1 cv1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = cv1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

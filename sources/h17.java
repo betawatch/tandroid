@@ -1,26 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.util.Pair;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h17 implements m17, tu2 {
-    public final /* synthetic */ io2 a;
+public final /* synthetic */ class h17 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j17 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ nb6 d;
+    public final /* synthetic */ nu6 e;
 
-    public /* synthetic */ h17(io2 io2Var) {
-        this.a = io2Var;
+    public /* synthetic */ h17(j17 j17Var, Pair pair, nb6 nb6Var, nu6 nu6Var, byte b) {
+        this.a = b;
+        this.b = j17Var;
+        this.c = pair;
+        this.d = nb6Var;
+        this.e = nu6Var;
     }
 
-    @Override // tu2
-    public final void accept(Object obj) {
-        this.a.e((zi8) obj);
-    }
-
-    @Override // m17
-    public final Object k(vz6 vz6Var, uy6 uy6Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        bnf bnfVar = vz6Var.e;
-        vz6Var.q(uy6Var);
-        bnfVar.getClass();
-        return pqe.c(new zca(-6));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nu6 nu6Var = this.e;
+        nb6 nb6Var = this.d;
+        Pair pair = this.c;
+        j17 j17Var = this.b;
+        switch (b) {
+            case 0:
+                j17Var.b.i.s(((Integer) pair.first).intValue(), (z07) pair.second, nb6Var, nu6Var);
+                break;
+            default:
+                j17Var.b.i.u(((Integer) pair.first).intValue(), (z07) pair.second, nb6Var, nu6Var);
+                break;
+        }
     }
 }

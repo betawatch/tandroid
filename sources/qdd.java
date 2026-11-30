@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class qdd {
-    public final byte a;
-    public final long b = System.currentTimeMillis();
+    public final long a;
+    public long b;
     public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    public qdd(d10 d10Var) {
-        this.a = d10Var.a;
+    public qdd(d00 d00Var) {
+        this.e = d00Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

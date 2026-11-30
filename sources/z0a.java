@@ -1,32 +1,24 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z0a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d1a b;
+public final class z0a extends TLObject {
+    public final a1a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public /* synthetic */ z0a(d1a d1aVar, byte b) {
-        this.a = b;
-        this.b = d1aVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        d1a d1aVar = this.b;
-        switch (b) {
-            case 0:
-                if (d1aVar.Z == null) {
-                    d1aVar.dismiss();
-                    break;
-                }
-                break;
-            default:
-                d1aVar.dismiss();
-                break;
-        }
+    public z0a(a1a a1aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = a1aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

@@ -1,150 +1,117 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.animation.AnimatorSet;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class y11 implements rrc {
-    public Object a = b21.p;
-    public xb1 b;
-    public final /* synthetic */ z11 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y11 implements zs3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public y11(z11 z11Var) {
-        this.c = z11Var;
+    public /* synthetic */ y11(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // rrc
-    public final void a(a2a a2aVar, int i) {
-        xb1 xb1Var = this.b;
-        if (xb1Var != null) {
-            xb1Var.a(a2aVar, i);
-        }
-    }
-
-    public final Object b(rn4 rn4Var) {
-        qk1 qk1Var;
-        qk1 qk1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == b21.p || obj == b21.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = z11.f;
-            z11 z11Var = this.c;
-            qk1 qk1Var3 = (qk1) atomicReferenceFieldUpdater.get(z11Var);
-            while (true) {
-                if (z11Var.s()) {
-                    this.a = b21.l;
-                    Throwable k = z11Var.k();
-                    if (k != null) {
-                        int i = gta.a;
-                        throw k;
+    @Override // zs3
+    public final void a(hsa hsaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                fv0 fv0Var = (fv0) obj;
+                ((a21) obj2).setInOutOffset(0.0f);
+                if (!z) {
+                    fv0Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                qn1 qn1Var = (qn1) obj;
+                AnimatorSet animatorSet = ((s12) obj2).A0;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    qn1Var.run();
+                    break;
+                }
+                break;
+            case 2:
+                s12 s12Var = (s12) ((a12) obj2).d;
+                s12Var.w2.setTranslationY(0.0f);
+                s12Var.w2.m(s12Var.i4);
+                s12Var.X0.g();
+                s12Var.b.invalidate();
+                ((vq0) obj).run();
+                s12Var.L1(0);
+                break;
+            case 3:
+                n22 n22Var = (n22) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (hsaVar == n22Var.H) {
+                    n22Var.H = null;
+                    if (runnable != null) {
+                        runnable.run();
                     }
-                    z = false;
-                } else {
-                    long andIncrement = z11.c.getAndIncrement(z11Var);
-                    long j = b21.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (qk1Var3.d != j2) {
-                        qk1 h = z11Var.h(j2, qk1Var3);
-                        if (h != null) {
-                            qk1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        qk1Var = qk1Var3;
+                    Runnable runnable2 = n22Var.F;
+                    if (runnable2 != null) {
+                        runnable2.run();
                     }
-                    Object C = z11Var.C(qk1Var, i2, andIncrement, null);
-                    ky5 ky5Var = b21.m;
-                    if (C == ky5Var) {
-                        okb.g("unreachable");
-                        return null;
+                    float f3 = n22Var.h;
+                    if (f3 != -1.0f) {
+                        boolean z2 = n22Var.s;
+                        n22Var.s = true;
+                        n22Var.setOffsetY(f3);
+                        n22Var.h = -1.0f;
+                        n22Var.s = z2;
                     }
-                    ky5 ky5Var2 = b21.o;
-                    if (C == ky5Var2) {
-                        if (andIncrement < z11Var.o()) {
-                            qk1Var.b();
-                        }
-                        qk1Var3 = qk1Var;
-                    } else {
-                        if (C == b21.n) {
-                            xb1 a = lyd.a(hte.a(rn4Var));
-                            try {
-                                this.b = a;
-                                Object C2 = z11Var.C(qk1Var, i2, andIncrement, this);
-                                if (C2 == ky5Var) {
-                                    a(qk1Var, i2);
-                                } else {
-                                    if (C2 == ky5Var2) {
-                                        if (andIncrement < z11Var.o()) {
-                                            qk1Var.b();
-                                        }
-                                        qk1 qk1Var4 = (qk1) z11.f.get(z11Var);
-                                        while (true) {
-                                            if (z11Var.s()) {
-                                                xb1 xb1Var = this.b;
-                                                xb1Var.getClass();
-                                                this.b = null;
-                                                this.a = b21.l;
-                                                Throwable k2 = z11Var.k();
-                                                if (k2 == null) {
-                                                    xb1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    xb1Var.resumeWith(new ah9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = z11.c.getAndIncrement(z11Var);
-                                                long j3 = b21.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (qk1Var4.d != j4) {
-                                                    qk1 h2 = z11Var.h(j4, qk1Var4);
-                                                    if (h2 != null) {
-                                                        qk1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    qk1Var2 = qk1Var4;
-                                                }
-                                                C2 = z11Var.C(qk1Var2, i3, andIncrement2, this);
-                                                qk1 qk1Var5 = qk1Var2;
-                                                if (C2 == b21.m) {
-                                                    a(qk1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == b21.o) {
-                                                    if (andIncrement2 < z11Var.o()) {
-                                                        qk1Var5.b();
-                                                    }
-                                                    qk1Var4 = qk1Var5;
-                                                } else {
-                                                    if (C2 == b21.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    qk1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        qk1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        qk1Var.b();
-                        this.a = C;
+                    n22Var.n = -2.1474836E9f;
+                    break;
+                }
+                break;
+            case 4:
+                ((ww4) obj2).b(0.0f);
+                ((lm4) obj).run();
+                break;
+            case 5:
+                e18 e18Var = (e18) obj2;
+                pi7 pi7Var = (pi7) obj;
+                LinkedList linkedList = e18Var.V;
+                e18Var.U = null;
+                pi7Var.C = null;
+                pi7Var.x();
+                if (!z) {
+                    pi7Var.h = 1.0f;
+                    pi7Var.x();
+                    if (!linkedList.isEmpty()) {
+                        ((Runnable) linkedList.poll()).run();
+                        e18Var.W.poll();
+                        break;
                     }
                 }
-            }
+                break;
+            case 6:
+                oaa oaaVar = (oaa) obj2;
+                hsa hsaVar2 = (hsa) obj;
+                if (!z) {
+                    oaaVar.z.remove(hsaVar2);
+                    hsaVar.d();
+                    break;
+                }
+                break;
+            default:
+                lx1 lx1Var = (lx1) obj2;
+                hsa hsaVar3 = (hsa) obj;
+                if (!z) {
+                    lx1Var.z.remove(hsaVar3);
+                    hsaVar.d();
+                    break;
+                } else {
+                    lx1Var.getClass();
+                    break;
+                }
         }
-        return Boolean.valueOf(z);
     }
 }

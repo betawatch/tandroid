@@ -1,119 +1,176 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class mk {
-    public final rk0 a;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final ArrayList b = new ArrayList(5);
-    public final int[] h = new int[3];
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mk implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public mk(rk0 rk0Var, int i, int i2, int i3, int i4, float f) {
-        this.a = rk0Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = f;
+    public /* synthetic */ mk(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public final boolean a(int[] iArr) {
-        float f = this.g;
-        float f2 = f / 2.0f;
-        for (int i = 0; i < 3; i++) {
-            if (Math.abs(f - iArr[i]) >= f2) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final lk b(int i, int i2, int[] iArr) {
-        int i3 = 0;
-        int i4 = iArr[0];
-        int i5 = iArr[1];
-        int i6 = i4 + i5 + iArr[2];
-        float f = (i2 - r5) - (i5 / 2.0f);
-        int i7 = (int) f;
-        int i8 = i5 << 1;
-        rk0 rk0Var = this.a;
-        int i9 = rk0Var.b;
-        int[] iArr2 = this.h;
-        iArr2[0] = 0;
-        iArr2[1] = 0;
-        iArr2[2] = 0;
-        int i10 = i;
-        while (i10 >= 0 && rk0Var.b(i7, i10)) {
-            int i11 = iArr2[1];
-            if (i11 > i8) {
-                break;
-            }
-            iArr2[1] = i11 + 1;
-            i10--;
-        }
-        float f2 = Float.NaN;
-        if (i10 >= 0 && iArr2[1] <= i8) {
-            while (i10 >= 0 && !rk0Var.b(i7, i10)) {
-                int i12 = iArr2[0];
-                if (i12 > i8) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ImageView imageView = (ImageView) obj3;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
+                Drawable drawable = (Drawable) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = Math.abs(floatValue - 0.5f) + 0.5f;
+                imageView.setScaleX(abs);
+                imageView.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    imageView.setImageDrawable(drawable);
                     break;
                 }
-                iArr2[0] = i12 + 1;
-                i10--;
-            }
-            if (iArr2[0] <= i8) {
-                int i13 = i + 1;
-                while (i13 < i9 && rk0Var.b(i7, i13)) {
-                    int i14 = iArr2[1];
-                    if (i14 > i8) {
+                break;
+            case 1:
+                hb2 hb2Var = (hb2) obj3;
+                lc2 lc2Var = (lc2) obj2;
+                ec2 ec2Var = (ec2) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                boolean z = hb2Var.l;
+                int i2 = hb2Var.s;
+                if (z) {
+                    lc2Var.h0 = (-i2) * floatValue2;
+                    lc2Var.i0 = (-hb2Var.t) * floatValue2;
+                    lc2Var.k0 = (-hb2Var.u) * floatValue2;
+                    lc2Var.j0 = (-hb2Var.v) * floatValue2;
+                } else {
+                    lc2Var.h0 = ((-i2) * floatValue2) - ec2Var.getAnimationOffsetX();
+                    lc2Var.i0 = ((-hb2Var.t) * floatValue2) - ec2Var.getAnimationOffsetX();
+                    lc2Var.k0 = ((-hb2Var.u) * floatValue2) - ec2Var.getTranslationY();
+                    lc2Var.j0 = ((-hb2Var.v) * floatValue2) - ec2Var.getTranslationY();
+                }
+                ec2Var.invalidate();
+                break;
+            case 2:
+                yz5 yz5Var = (yz5) obj3;
+                ViewGroup viewGroup = (ViewGroup) obj2;
+                ViewGroup viewGroup2 = (ViewGroup) obj;
+                yz5Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz5Var.P0.invalidate();
+                yz5Var.M0.invalidate();
+                yz5Var.N0.invalidate();
+                while (i < yz5Var.P0.getChildCount()) {
+                    yz5Var.P0.getChildAt(i).setAlpha(((i == yz5Var.R0 ? yz5Var.S0 : i == yz5Var.Q0 ? 1.0f - yz5Var.S0 : 0.0f) * 0.4f) + 0.6f);
+                    i++;
+                }
+                float interpolation = t43.f.getInterpolation(yz5Var.S0);
+                if (viewGroup != null && viewGroup2 != null) {
+                    float f = 1.0f - interpolation;
+                    float f2 = (f * 0.4f) + 0.6f;
+                    viewGroup.setScaleX(f2);
+                    viewGroup.setScaleY(f2);
+                    viewGroup.setTranslationY((Math.min(interpolation, 0.25f) * gl.M(16.0f)) / 0.25f);
+                    viewGroup.setAlpha(1.0f - (Math.min(interpolation, 0.25f) / 0.25f));
+                    float f3 = (interpolation * 0.4f) + 0.6f;
+                    viewGroup2.setScaleX(f3);
+                    viewGroup2.setScaleY(f3);
+                    viewGroup2.setTranslationY((Math.min(f, 0.25f) * (-gl.M(16.0f))) / 0.25f);
+                    viewGroup2.setAlpha(1.0f - (Math.min(f, 0.25f) / 0.25f));
+                    break;
+                }
+                break;
+            case 3:
+                az7 az7Var = (az7) obj3;
+                ViewGroup viewGroup3 = (ViewGroup) obj2;
+                ViewGroup viewGroup4 = (ViewGroup) obj;
+                az7Var.K0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                az7Var.G0.invalidate();
+                az7Var.D0.invalidate();
+                az7Var.E0.invalidate();
+                while (i < az7Var.G0.getChildCount()) {
+                    az7Var.G0.getChildAt(i).setAlpha(((i == az7Var.J0 ? az7Var.K0 : i == az7Var.I0 ? 1.0f - az7Var.K0 : 0.0f) * 0.4f) + 0.6f);
+                    i++;
+                }
+                float interpolation2 = t43.f.getInterpolation(az7Var.K0);
+                if (viewGroup3 != null && viewGroup4 != null) {
+                    float f4 = 1.0f - interpolation2;
+                    float f5 = (f4 * 0.4f) + 0.6f;
+                    viewGroup3.setScaleX(f5);
+                    viewGroup3.setScaleY(f5);
+                    viewGroup3.setTranslationY((Math.min(interpolation2, 0.25f) * gl.M(16.0f)) / 0.25f);
+                    viewGroup3.setAlpha(1.0f - (Math.min(interpolation2, 0.25f) / 0.25f));
+                    float f6 = (interpolation2 * 0.4f) + 0.6f;
+                    viewGroup4.setScaleX(f6);
+                    viewGroup4.setScaleY(f6);
+                    viewGroup4.setTranslationY((Math.min(f4, 0.25f) * (-gl.M(16.0f))) / 0.25f);
+                    viewGroup4.setAlpha(1.0f - (Math.min(f4, 0.25f) / 0.25f));
+                    break;
+                }
+                break;
+            case 4:
+                boolean[] zArr = (boolean[]) obj;
+                m88 m88Var = ((r78) obj3).a;
+                m88Var.f3 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
+                m88Var.invalidate();
+                if (m88Var.f3 > 0.8f && !zArr[0]) {
+                    zArr[0] = true;
+                    m88Var.a3 = true;
+                    try {
+                        m88Var.performHapticFeedback(3);
                         break;
-                    }
-                    iArr2[1] = i14 + 1;
-                    i13++;
-                }
-                if (i13 != i9 && iArr2[1] <= i8) {
-                    while (i13 < i9 && !rk0Var.b(i7, i13)) {
-                        int i15 = iArr2[2];
-                        if (i15 > i8) {
-                            break;
-                        }
-                        iArr2[2] = i15 + 1;
-                        i13++;
-                    }
-                    int i16 = iArr2[2];
-                    if (i16 <= i8 && Math.abs(((iArr2[0] + iArr2[1]) + i16) - i6) * 5 < (i6 << 1) && a(iArr2)) {
-                        f2 = (i13 - iArr2[2]) - (iArr2[1] / 2.0f);
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
-            }
-        }
-        if (Float.isNaN(f2)) {
-            return null;
-        }
-        float f3 = ((iArr[0] + iArr[1]) + iArr[2]) / 3.0f;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            lk lkVar = (lk) obj;
-            float f4 = lkVar.c;
-            float f5 = lkVar.a;
-            float f6 = lkVar.b;
-            if (Math.abs(f2 - f6) <= f3 && Math.abs(f - f5) <= f3) {
-                float abs = Math.abs(f3 - f4);
-                if (abs <= 1.0f || abs <= f4) {
-                    return new lk((f5 + f) / 2.0f, (f6 + f2) / 2.0f, (lkVar.c + f3) / 2.0f);
+                break;
+            case 5:
+                wn8 wn8Var = (wn8) obj3;
+                tn8 tn8Var = (tn8) obj2;
+                PremiumPreviewFragment premiumPreviewFragment = wn8Var.n;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tn8Var.setAlpha(floatValue3);
+                tn8Var.setScaleX(floatValue3);
+                tn8Var.setScaleY(floatValue3);
+                float animatedFraction = ((ValueAnimator) obj).getAnimatedFraction();
+                while (i < premiumPreviewFragment.V.getChildCount()) {
+                    View childAt = premiumPreviewFragment.V.getChildAt(i);
+                    if (childAt != wn8Var.e) {
+                        childAt.setTranslationY((tn8Var.getMeasuredHeight() * animatedFraction) + (childAt == wn8Var.c ? 0.0f - (gl.M(15.0f) * animatedFraction) : (gl.M(8.0f) * animatedFraction) + 0.0f));
+                    }
+                    i++;
                 }
-            }
+                break;
+            case 6:
+                znb znbVar = (znb) obj3;
+                znbVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((pr1) obj2).getEditField().setAlpha(znbVar.a);
+                ((r12) obj).invalidate();
+                break;
+            default:
+                ewb ewbVar = (ewb) obj3;
+                AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
+                kl2 kl2Var = (kl2) obj;
+                ewbVar.getClass();
+                if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
+                    atomicBoolean2.set(true);
+                    ewbVar.setDrawable(kl2Var);
+                    break;
+                }
+                break;
         }
-        arrayList.add(new lk(f, f2, f3));
-        return null;
     }
 }

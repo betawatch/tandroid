@@ -1,44 +1,37 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class i87 extends a02 {
-    public final /* synthetic */ boolean A0;
-    public final /* synthetic */ r87 B0;
-    public final /* synthetic */ a02 z0;
+public final class i87 {
+    public final nj a;
+    public final long b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i87(r87 r87Var, Context context, int i, wqb wqbVar, a02 a02Var, boolean z) {
-        super(i, wqbVar, context, false);
-        this.B0 = r87Var;
-        this.z0 = a02Var;
-        this.A0 = z;
+    public i87(nj njVar, long j) {
+        this.a = njVar;
+        this.b = j;
     }
 
-    @Override // a02
-    public final boolean b() {
-        return this.z0.b();
+    public static i87 a() {
+        return new i87(nj.h(0L, oj.a), 0L);
     }
 
-    @Override // a02
-    public final boolean c() {
-        return this.z0.c();
+    public static i87 b(TLRPC.SuggestedPost suggestedPost) {
+        return suggestedPost == null ? a() : new i87(nj.m(suggestedPost.price), suggestedPost.schedule_date);
     }
 
-    @Override // a02
-    public final boolean d() {
-        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
-    }
-
-    @Override // a02
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override // a02
-    public final boolean j() {
-        return this.z0.j();
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        nj njVar = this.a;
+        if (njVar != null && !njVar.l()) {
+            suggestedPost.price = njVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

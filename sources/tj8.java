@@ -1,56 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.content.Context;
+import android.view.ActionMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tj8 extends lj8 {
-    public final s67 b;
-    public final RadialProgress2 c;
+public final class tj8 extends bk8 {
+    public final /* synthetic */ wj8 G;
 
-    public tj8(s67 s67Var) {
-        this.b = s67Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = s67Var.F0();
-        if (s67.W2(F0)) {
-            TLRPC.PhotoSize w = ad4.w(F0.thumbs, hm.L(22.0f), true, null, false);
-            radialProgress2.j(ad4.w(F0.thumbs, hm.L(44.0f), true, w, true), w, F0, s67Var);
-        } else {
-            String t0 = s67.t0(F0, true);
-            if (TextUtils.isEmpty(t0)) {
-                radialProgress2.i(null, null, null);
-            } else {
-                radialProgress2.h(t0);
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tj8(wj8 wj8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = wj8Var;
+    }
+
+    @Override // bk8
+    public final void j(boolean z) {
+        this.G.d.m0(this, z);
+    }
+
+    @Override // bk8
+    public final void k(bk8 bk8Var) {
+        this.G.d.n0(bk8Var);
+    }
+
+    @Override // bk8
+    public final boolean m(ArrayList arrayList) {
+        yj8 yj8Var = this.G.d;
+        if (arrayList.isEmpty()) {
+            return false;
         }
-        radialProgress2.g(brb.Ze, brb.af, brb.ld, brb.md);
+        py pyVar = this.d;
+        pyVar.getText().replace(pyVar.getSelectionStart(), pyVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < yj8Var.n) {
+            for (int length = yj8Var.w.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = yj8Var.w;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            yj8Var.w[i] = (CharSequence) arrayList.remove(0);
+            yj8Var.E++;
+            i++;
+        }
+        yj8Var.t0();
+        yj8Var.h0 = (yj8Var.o0 + i) - 1;
+        yj8Var.b.f();
+        return true;
     }
 
-    @Override // lj8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override // lj8
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override // lj8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    @Override // bk8
+    public final void h(py pyVar, ActionMode actionMode) {
     }
 }

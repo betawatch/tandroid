@@ -1,49 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class b88 implements w69 {
-    public final /* synthetic */ x88 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final /* synthetic */ int c;
 
-    public b88(x88 x88Var) {
-        this.a = x88Var;
+    public /* synthetic */ b88(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = i;
     }
 
-    @Override // w69
-    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
-        kf7 kf7Var = new kf7(this, l79Var, view, (byte) 24);
-        if (z) {
-            kf7Var.run();
-        } else {
-            this.a.d0(kf7Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    break;
+                }
+                break;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // w69
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // w69
-    public final boolean c() {
-        ((cfb) this.a.G1).b(false);
-        return false;
-    }
-
-    @Override // w69
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // w69
-    public final void m() {
-    }
-
-    @Override // w69
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

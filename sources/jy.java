@@ -1,146 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.view.TextureView;
-import android.view.View;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class jy extends FrameLayout {
-    public final iy a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+public final /* synthetic */ class jy implements zec {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public jy(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new iy(this, (byte) 0);
+    public /* synthetic */ jy(ce7 ce7Var, long j, pp0 pp0Var) {
+        this.a = (byte) 4;
+        this.c = ce7Var;
+        this.b = j;
     }
 
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
-    
-        if (r4 > 0.0f) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
-    
-        r1 = r1 / r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
-    
-        r2 = r2 * r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
-    
-        if (r4 <= 0.0f) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
-    
-        if (r4 > 0.0f) goto L30;
-     */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onMeasure(int i, int i2) {
-        float f;
-        super.onMeasure(i, i2);
-        if (this.b > 0.0f) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            float f2 = measuredWidth;
-            float f3 = measuredHeight;
-            float f4 = (this.b / (f2 / f3)) - 1.0f;
-            float abs = Math.abs(f4);
-            iy iyVar = this.a;
-            if (abs <= 0.01f) {
-                if (iyVar.b) {
-                    return;
+    @Override // zec
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                ty tyVar = (ty) obj3;
+                Boolean bool = (Boolean) obj;
+                String str = (String) obj2;
+                FrameLayout frameLayout = tyVar.f2;
+                tyVar.V1.setLoading(false);
+                tyVar.u2 = false;
+                if (bool != null) {
+                    boolean z = j > 0;
+                    s21 s21Var = new s21(tyVar.getContext(), tyVar.J0);
+                    s21Var.a.setImageResource(R.drawable.filled_gift_sell_24);
+                    String M0 = sc6.M0(z ? 2131750260 : 2131750259, null);
+                    TextView textView = s21Var.b;
+                    textView.setText(M0);
+                    textView.setSingleLine(true);
+                    textView.setTextSize(1, 15.0f);
+                    textView.setMaxLines(1);
+                    textView.setTypeface(gl.o());
+                    String a0 = sc6.a0(null, null, 2131750295, Integer.valueOf(tyVar.g2.d.gifts_per_round));
+                    TextView textView2 = s21Var.c;
+                    textView2.setText(a0);
+                    textView2.setSingleLine(false);
+                    textView2.setMaxLines(5);
+                    tyVar.d1();
+                    w21.f(frameLayout, s21Var, 2750).j();
+                    wza.v(tyVar.a, false).n(null, false, true);
                 }
-                iyVar.b = true;
-                ((jy) iyVar.c).post(iyVar);
-                return;
-            }
-            int i3 = this.c;
-            if (i3 == 0) {
-                f = this.b;
-            } else if (i3 == 1) {
-                float f5 = f2 / this.b;
-                measuredHeight = (int) f5;
-            } else if (i3 == 2) {
-                float f6 = f3 * this.b;
-                measuredWidth = (int) f6;
-            } else if (i3 == 3) {
-                f = this.b;
-            } else if (i3 == 4) {
-                f = this.b;
-            }
-            if (!iyVar.b) {
-                iyVar.b = true;
-                ((jy) iyVar.c).post(iyVar);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
-            int childCount = getChildCount();
-            for (int i4 = 0; i4 < childCount; i4++) {
-                View childAt = getChildAt(i4);
-                if (childAt instanceof TextureView) {
-                    Matrix matrix = this.f;
-                    matrix.reset();
-                    float width = getWidth() / 2;
-                    float height = getHeight() / 2;
-                    matrix.postRotate(this.e, width, height);
-                    int i5 = this.e;
-                    if (i5 == 90 || i5 == 270) {
-                        float height2 = getHeight() / getWidth();
-                        matrix.postScale(1.0f / height2, height2, width, height);
+                if (str != null) {
+                    tyVar.d1();
+                    new e31(frameLayout, tyVar.J0).Q(R.raw.error, 36, sc6.a0(null, null, 2131743525, str)).j();
+                    break;
+                }
+                break;
+            case 1:
+                e eVar = (e) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    pp2.d(1, -j, eVar);
+                    break;
+                } else if (!TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
+                    e31.b0(eVar).g0(tL_error, false);
+                    break;
+                } else {
+                    pp2.d(2, -j, eVar);
+                    break;
+                }
+            case 2:
+                lw4 lw4Var = (lw4) obj3;
+                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
+                LongSparseArray longSparseArray = lw4Var.e;
+                if (tL_StarGiftAuctionState != null) {
+                    lw4Var.getMessagesController().j4(tL_StarGiftAuctionState.users, false);
+                    lw4Var.getMessagesController().c4(tL_StarGiftAuctionState.chats, false);
+                    Boolean bool2 = Boolean.FALSE;
+                    long j2 = this.b;
+                    if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
+                        longSparseArray.put(j2, Boolean.TRUE);
+                        lw4Var.j(j2, new g7c((Object) lw4Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
+                        break;
+                    } else {
+                        lw4Var.f(j2, tL_StarGiftAuctionState);
+                        break;
                     }
-                    ((TextureView) childAt).setTransform(matrix);
-                    return;
                 }
-            }
+                break;
+            case 3:
+                LaunchActivity launchActivity = (LaunchActivity) obj3;
+                Long l = (Long) obj2;
+                String str2 = LaunchActivity.C1;
+                if ("paid".equals((String) obj) && l.longValue() != 0) {
+                    gl.d3(new df2((Object) launchActivity, (Object) l, this.b, (byte) 26));
+                    break;
+                }
+                break;
+            default:
+                ce7 ce7Var = (ce7) obj3;
+                if (((TLRPC.Bool) obj) != null) {
+                    ce7Var.e3(0, j, true);
+                    break;
+                }
+                break;
         }
     }
 
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
-        }
-        this.d = z;
-    }
-
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
-        }
-    }
-
-    public void setAspectRatioListener(hy hyVar) {
+    public /* synthetic */ jy(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

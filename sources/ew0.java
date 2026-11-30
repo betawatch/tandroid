@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ew0 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gv3 b;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
 
-    public /* synthetic */ ew0(gv3 gv3Var, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ew0 implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ew0(Object obj, byte b) {
         this.a = b;
-        this.b = gv3Var;
+        this.b = obj;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        gv3 gv3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                hm.t1(gv3Var);
-                hm.d3((Runnable) obj, 80L);
-                break;
+                return ((xw0) obj).r(view, windowInsets);
+            case 1:
+                return ((nx0) obj).V(windowInsets);
             default:
-                gv3Var.H(((Integer) obj).intValue());
-                break;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

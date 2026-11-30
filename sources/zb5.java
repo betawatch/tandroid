@@ -1,272 +1,238 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.NumberTextView;
-import org.telegram.ui.Components.r;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class zb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class zb5 extends ViewGroup {
+    public static final /* synthetic */ int W = 0;
+    public final long E;
+    public boolean F;
+    public long G;
+    public boolean H;
+    public float I;
+    public long J;
+    public float K;
+    public float L;
+    public boolean M;
+    public final float[] N;
+    public final float[] O;
+    public final float[] P;
+    public float Q;
+    public float R;
+    public int S;
+    public int T;
+    public final p91 U;
+    public final /* synthetic */ ac5 V;
+    public final String a;
+    public ed2 b;
+    public final apc c;
+    public final n91 d;
+    public final TextView e;
+    public final Paint f;
+    public final RectF h;
+    public TLRPC.GroupCallParticipant n;
+    public boolean r;
+    public volatile long s;
+    public volatile int w;
+    public volatile int x;
+    public long y;
 
-    public /* synthetic */ zb5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zb5(ac5 ac5Var, Context context, String str, ed2 ed2Var) {
+        super(context);
+        Context context2;
+        this.V = ac5Var;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new RectF();
+        this.E = SystemClock.elapsedRealtime();
+        this.F = false;
+        this.K = 0.0f;
+        this.L = 0.0f;
+        this.N = new float[4];
+        this.O = new float[4];
+        this.P = new float[4];
+        this.U = new p91(this, (byte) 1);
+        this.a = str;
+        this.b = ed2Var;
+        setBackgroundColor(-14999773);
+        setOutlineProvider(new xi((byte) 4));
+        setClipToOutline(true);
+        if (ed2Var != null) {
+            context2 = context;
+            apc apcVar = new apc(context2, false, false, false, false);
+            this.c = apcVar;
+            RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
+            zoc zocVar = apcVar.d;
+            zocVar.setScalingType(scalingType);
+            zocVar.setEnableHardwareScaler(true);
+            apcVar.b0 = (byte) 1;
+            zocVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new yb5(this));
+            View view = apcVar.h;
+            if (view != null) {
+                view.setVisibility(8);
+            }
+            addView(apcVar);
+        } else {
+            context2 = context;
+            this.c = null;
+        }
+        n91 n91Var = new n91(context2);
+        this.d = n91Var;
+        addView(n91Var);
+        TextView textView = new TextView(context2);
+        this.e = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 13.0f);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(1);
+        textView.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        addView(textView);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setColor(pqb.w0(null, pqb.hh, false));
+        setWillNotDraw(false);
+        b();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 15:
-                ((di6) this.b).s = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public final void a() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        TLRPC.GroupCallParticipant groupCallParticipant = this.n;
+        if (groupCallParticipant != null && sharedInstance != null) {
+            sharedInstance.removeExtraRemoteSink(groupCallParticipant, this.r, this.U);
+        }
+        this.n = null;
+        apc apcVar = this.c;
+        if (apcVar != null) {
+            apcVar.d.e();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ec5 ec5Var = ((ac5) obj).t0;
-                if (ec5Var.x0.getParent() != null) {
-                    ec5Var.a.removeView(ec5Var.x0);
-                    break;
-                }
-                break;
-            case 1:
-                tc5 tc5Var = (tc5) obj;
-                tc5Var.s = null;
-                tc5Var.r = 1.0f;
-                tc5Var.a();
-                tc5Var.d();
-                break;
-            case 2:
-                ((ue5) obj).H = null;
-                break;
-            case 3:
-                ei5 ei5Var = (ei5) obj;
-                ei5Var.A0 = 1.0f;
-                ei5Var.invalidate();
-                break;
-            case 4:
-                wr5 wr5Var = (wr5) obj;
-                wr5Var.a.getPainting().c(null, wr5Var.a.getCurrentColor(), true, null);
-                wr5Var.r = null;
-                break;
-            case 5:
-                r rVar = (r) obj;
-                if (animator == rVar.c0) {
-                    rVar.m();
-                    rVar.setVisibility(4);
-                    break;
-                }
-                break;
-            case 6:
-                bu5 bu5Var = (bu5) obj;
-                bu5Var.a = null;
-                bu5Var.b = false;
-                break;
-            case 7:
-                bw5 bw5Var = (bw5) obj;
-                xv5 xv5Var = bw5Var.x;
-                if (xv5Var != null) {
-                    xv5Var.setProgress(1.0f);
-                    bw5Var.x.invalidate();
-                }
-                bw5Var.s0 = null;
-                break;
-            case 8:
-                tb2 tb2Var = (tb2) obj;
-                ((xx5) tb2Var.e).A1 = false;
-                TextView[] textViewArr = (TextView[]) tb2Var.b;
-                TextView textView = textViewArr[0];
-                textViewArr[0] = textViewArr[1];
-                textViewArr[1] = textView;
-                break;
-            case 9:
-                jy5 jy5Var = (jy5) obj;
-                if (!jy5Var.f) {
-                    jy5Var.c.setVisibility(8);
-                    break;
-                }
-                break;
-            case 10:
-                super.onAnimationEnd(animator);
-                r06 r06Var = (r06) obj;
-                ImageView imageView = r06Var.c;
-                r06Var.c = r06Var.d;
-                r06Var.d = imageView;
-                imageView.bringToFront();
-                r06Var.d.setVisibility(8);
-                r06Var.h = null;
-                break;
-            case 11:
-                ((n46) obj).h.setVisibility(8);
-                break;
-            case 12:
-                df4 df4Var = (df4) obj;
-                FrameLayout frameLayout = df4Var.b;
-                b91 b91Var = (b91) df4Var.c;
-                if (b91Var.getParent() != null) {
-                    frameLayout.removeView(b91Var);
-                }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((gb) df4Var.d);
-                break;
-            case 13:
-                hb6 hb6Var = (hb6) obj;
-                mb6 mb6Var = hb6Var.L;
-                if (mb6Var != null && hb6Var.J == mb6Var.a) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    hb6Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new ah4(this, (byte) 24));
-                    hb6Var.K.setStartDelay(3000L);
-                    hb6Var.K.setDuration(550L);
-                    hb6Var.K.setInterpolator(new LinearInterpolator());
-                    hb6Var.K.start();
-                    break;
-                }
-                break;
-            case 14:
-                te6 te6Var = (te6) obj;
-                te6Var.E = false;
-                te6Var.y0();
-                break;
-            case 15:
-                di6 di6Var = (di6) obj;
-                if (di6Var.s != null && di6Var.n != null) {
-                    di6Var.r.setVisibility(4);
-                    di6Var.s = null;
-                    break;
-                }
-                break;
-            case 16:
-                mic micVar = ((MediaController) obj).j0;
-                if (micVar != null) {
-                    micVar.f0();
-                    break;
-                }
-                break;
-            case 17:
-                try {
-                    ((mic) obj).l0();
-                    break;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 18:
-                n77 n77Var = (n77) obj;
-                n77Var.d0.h = null;
-                n77Var.e(n77Var.T, n77Var.S);
-                break;
-            case 19:
-                ((a97) obj).U.setVisibility(8);
-                break;
-            case 20:
-                wq7 wq7Var = (wq7) obj;
-                wq7Var.f = 1.0f;
-                wq7Var.invalidate();
-                break;
-            case 21:
-                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
-                if (animator.equals(notificationsCustomSettingsActivity.e)) {
-                    notificationsCustomSettingsActivity.e = null;
-                    break;
-                }
-                break;
-            case 22:
-                NumberTextView numberTextView = (NumberTextView) obj;
-                numberTextView.d = null;
-                numberTextView.b.clear();
-                break;
-            case 23:
-                xx7 xx7Var = (xx7) obj;
-                if (animator == xx7Var.r) {
-                    xx7Var.f = xx7Var.h;
-                    xx7Var.h = -1;
-                    xx7Var.r = null;
-                    break;
-                }
-                break;
-            case 24:
-                super.onAnimationEnd(animator);
-                kz7 kz7Var = (kz7) obj;
-                ImageView imageView2 = kz7Var.c;
-                kz7Var.c = kz7Var.d;
-                kz7Var.d = imageView2;
-                imageView2.bringToFront();
-                kz7Var.d.setVisibility(8);
-                kz7Var.h = null;
-                break;
-            case 25:
-                o18 o18Var = (o18) obj;
-                o18Var.T = null;
-                o18Var.r.setText("");
-                j18 j18Var = o18Var.s;
-                int i = j18.n;
-                j18Var.b(false);
-                o18Var.setVisibility(8);
-                o18Var.b0 = 0.0f;
-                o18Var.h(0.0f);
-                o18Var.setAlpha(0.0f);
-                o18Var.j();
-                break;
-            case 26:
-                AnimatorSet animatorSet = (AnimatorSet) obj;
-                if (animatorSet != null) {
-                    animatorSet.start();
-                    break;
-                }
-                break;
-            case 27:
-                j18 j18Var2 = (j18) ((gg0) obj).c;
-                AnimatorSet animatorSet2 = (AnimatorSet) j18Var2.e;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    j18Var2.e = null;
-                    break;
-                }
-                break;
-            case 28:
-                p68 p68Var = (p68) obj;
-                gi1 gi1Var = p68Var.Y;
-                if (gi1Var != null) {
-                    if (gi1Var.getParent() != null) {
-                        ((ViewGroup) p68Var.Y.getParent()).removeView(p68Var.Y);
-                    }
-                    p68Var.Y = null;
-                }
-                p68Var.a0 = null;
-                super.onAnimationEnd(animator);
-                break;
-            default:
-                p78 p78Var = (p78) obj;
-                x88 x88Var = p78Var.k8;
-                x88Var.invalidate();
-                p78Var.setAnimatedTop(0);
-                x88Var.L2 = true;
-                View view = p78Var.v2;
-                if (view != null && view.getVisibility() == 0) {
-                    p78Var.v2.setTranslationY(((1.0f - p78Var.getTopViewEnterProgress()) * p78Var.v2.getLayoutParams().height) + p78Var.I2);
-                }
-                x88Var.U1 = null;
-                break;
+    public final void b() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        ed2 ed2Var = this.b;
+        if (ed2Var == null || this.c == null || this.n != null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(ed2Var.a, ed2Var.b, this.U)) {
+            return;
+        }
+        ed2 ed2Var2 = this.b;
+        this.n = ed2Var2.a;
+        this.r = ed2Var2.b;
+    }
+
+    public final void c(boolean z) {
+        ed2 ed2Var;
+        int i;
+        int i2;
+        int i3 = this.w;
+        int i4 = this.x;
+        if (i3 > 0 && i4 > 0) {
+            this.K = i3 / i4;
+            return;
+        }
+        apc apcVar = this.c;
+        if (apcVar != null) {
+            zoc zocVar = apcVar.d;
+            if (zocVar.c.P && (i = zocVar.e) > 0 && (i2 = zocVar.f) > 0) {
+                this.K = i / i2;
+                return;
+            }
+        }
+        if (!z || this.K > 0.0f || (ed2Var = this.b) == null) {
+            return;
+        }
+        float f = ed2Var.c;
+        if (f > 0.0f) {
+            this.K = f;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.J;
+        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
+        this.J = uptimeMillis;
+        float f = (this.H && this.F) ? 1.0f : 0.0f;
+        float f2 = this.I;
+        float min2 = (Math.min(1.0f, min / 150.0f) * (f - f2)) + f2;
+        this.I = min2;
+        if (min2 > 0.01f) {
+            Paint paint = this.f;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            RectF rectF = this.h;
+            rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+            paint.setAlpha((int) (this.I * 255.0f));
+            canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
+        }
+        if (Math.abs(f - this.I) > 0.01f) {
+            invalidate();
+        } else {
+            this.I = f;
+            this.J = 0L;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        this.d.layout(0, 0, i5, i6);
+        apc apcVar = this.c;
+        if (apcVar != null) {
+            int measuredWidth = apcVar.getMeasuredWidth();
+            int measuredHeight = apcVar.getMeasuredHeight();
+            int i7 = (i5 - measuredWidth) / 2;
+            int i8 = (i6 - measuredHeight) / 2;
+            apcVar.layout(i7, i8, i7 + measuredWidth, i8 + measuredHeight);
+            float max = Math.max(i5 / measuredWidth, i6 / measuredHeight);
+            apcVar.setScaleX(max);
+            apcVar.setScaleY(max);
+        }
+        int i9 = i5 >= gl.M(72.0f) && i6 >= gl.M(48.0f) ? 0 : 8;
+        TextView textView = this.e;
+        textView.setVisibility(i9);
+        int M = (i6 - gl.M(6.0f)) - textView.getMeasuredHeight();
+        textView.layout(gl.M(6.0f), M, textView.getMeasuredWidth() + gl.M(6.0f), textView.getMeasuredHeight() + M);
+        invalidateOutline();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(12.0f)), TLObject.FLAG_30), 0);
+        apc apcVar = this.c;
+        if (apcVar != null) {
+            int i3 = this.S;
+            if (i3 > 0) {
+                size = i3;
+            }
+            int i4 = this.T;
+            if (i4 > 0) {
+                size2 = i4;
+            }
+            if (apcVar.getMeasuredWidth() == size && apcVar.getMeasuredHeight() == size2 && !apcVar.isLayoutRequested()) {
+                return;
+            }
+            apcVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
         }
     }
 }

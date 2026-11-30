@@ -1,114 +1,230 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qk1 extends a2a {
-    public final z11 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class qk1 {
+    public long[] a;
+    public float[] b;
+    public String[] c;
+    public ArrayList d = new ArrayList();
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public int i;
+    public int j;
+    public long k;
 
-    public qk1(long j, qk1 qk1Var, z11 z11Var, int i) {
-        super(j, qk1Var, i);
-        this.g = z11Var;
-        this.h = new AtomicReferenceArray(b21.b << 1);
-    }
-
-    @Override // a2a
-    public final int g() {
-        return b21.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // a2a
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, sy2 sy2Var) {
-        int i2 = b21.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
-        }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof rrc;
-            z11 z11Var = this.g;
-            if (z2 || (l instanceof src)) {
-                if (k(i, l, z ? b21.j : b21.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        z11Var.getClass();
-                        return;
-                    }
-                    return;
+    public qk1(JSONObject jSONObject) {
+        this.i = 0;
+        this.j = 0;
+        JSONArray jSONArray = jSONObject.getJSONArray("columns");
+        jSONArray.length();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+            if (jSONArray2.getString(0).equals("x")) {
+                int length = jSONArray2.length() - 1;
+                this.a = new long[length];
+                int i2 = 0;
+                while (i2 < length) {
+                    int i3 = i2 + 1;
+                    this.a[i2] = jSONArray2.getLong(i3);
+                    i2 = i3;
                 }
             } else {
-                if (l == b21.j || l == b21.k) {
-                    break;
-                }
-                if (l != b21.g && l != b21.f) {
-                    if (l == b21.i || l == b21.d || l == b21.l) {
-                        return;
+                pk1 pk1Var = new pk1();
+                this.d.add(pk1Var);
+                int length2 = jSONArray2.length() - 1;
+                pk1Var.c = jSONArray2.getString(0);
+                pk1Var.a = new long[length2];
+                int i4 = 0;
+                while (i4 < length2) {
+                    int i5 = i4 + 1;
+                    pk1Var.a[i4] = jSONArray2.getLong(i5);
+                    long j = pk1Var.a[i4];
+                    if (j > pk1Var.e) {
+                        pk1Var.e = j;
                     }
-                    no5.h(l, "unexpected state: ");
-                    return;
+                    if (j < pk1Var.f) {
+                        pk1Var.f = j;
+                    }
+                    i4 = i5;
                 }
             }
-        }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
+            long[] jArr = this.a;
+            if (jArr.length > 1) {
+                this.k = jArr[1] - jArr[0];
+            } else {
+                this.k = 86400000L;
             }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            z11 z11Var = this.g;
-            z11Var.getClass();
-            z11Var.F((this.d * b21.b) + i);
+            e();
         }
-        i();
+        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
+        try {
+            d(jSONObject.getString("xTickFormatter"));
+            this.i = d(jSONObject.getString("yTickFormatter"));
+            d(jSONObject.getString("xTooltipFormatter"));
+            this.j = d(jSONObject.getString("yTooltipFormatter"));
+        } catch (Exception unused) {
+        }
+        Pattern compile = Pattern.compile("(.*)(#.*)");
+        for (int i6 = 0; i6 < this.d.size(); i6++) {
+            pk1 pk1Var2 = (pk1) this.d.get(i6);
+            if (optJSONObject != null) {
+                Matcher matcher = compile.matcher(optJSONObject.getString(pk1Var2.c));
+                if (matcher.matches()) {
+                    if (!TextUtils.isEmpty(matcher.group(1))) {
+                        pk1Var2.g = b3f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                    }
+                    int parseColor = Color.parseColor(matcher.group(2));
+                    pk1Var2.h = parseColor;
+                    pk1Var2.i = en2.f(0.85f, -1, parseColor);
+                }
+            }
+            if (optJSONObject2 != null) {
+                pk1Var2.d = optJSONObject2.getString(pk1Var2.c);
+            }
+        }
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
+    public static int d(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return 0;
+        }
+        if (str.contains("TON")) {
+            return 1;
+        }
+        return str.contains("XTR") ? 2 : 0;
     }
 
-    public final void o(int i, ky5 ky5Var) {
-        this.h.set((i << 1) + 1, ky5Var);
+    public final int a(float f, int i) {
+        int length = this.b.length - 1;
+        if (f == 1.0f) {
+            return length;
+        }
+        int i2 = length;
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i3];
+            if ((f > f2 && (i3 == length || f < fArr[i3 + 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i2;
+    }
+
+    public final int b(float f, int i, int i2) {
+        float[] fArr = this.b;
+        int length = fArr.length;
+        if (f <= fArr[i]) {
+            return i;
+        }
+        if (f >= fArr[i2]) {
+            return i2;
+        }
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr2 = this.b;
+            float f2 = fArr2[i3];
+            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i2;
+    }
+
+    public final int c(float f) {
+        int length;
+        int i = 0;
+        if (f == 0.0f || (length = this.b.length) < 2) {
+            return 0;
+        }
+        int i2 = length - 1;
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i3];
+            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i;
+    }
+
+    public void e() {
+        long[] jArr = this.a;
+        int length = jArr.length;
+        if (length == 0) {
+            return;
+        }
+        long j = jArr[0];
+        long j2 = jArr[length - 1];
+        float[] fArr = new float[length];
+        this.b = fArr;
+        if (length == 1) {
+            fArr[0] = 1.0f;
+        } else {
+            for (int i = 0; i < length; i++) {
+                this.b[i] = (this.a[i] - j) / (j2 - j);
+            }
+        }
+        for (int i2 = 0; i2 < this.d.size(); i2++) {
+            if (((pk1) this.d.get(i2)).e > this.e) {
+                this.e = ((pk1) this.d.get(i2)).e;
+            }
+            if (((pk1) this.d.get(i2)).f < this.f) {
+                this.f = ((pk1) this.d.get(i2)).f;
+            }
+            ((pk1) this.d.get(i2)).b = new vn4(((pk1) this.d.get(i2)).a);
+        }
+        long j3 = this.k;
+        this.c = new String[((int) ((j2 - j) / j3)) + 10];
+        SimpleDateFormat simpleDateFormat = j3 == 1 ? null : j3 < 86400000 ? new SimpleDateFormat("HH:mm") : new SimpleDateFormat("MMM d");
+        int i3 = 0;
+        while (true) {
+            String[] strArr = this.c;
+            int length2 = strArr.length;
+            long j4 = this.k;
+            if (i3 >= length2) {
+                long[] jArr2 = this.a;
+                this.g = j4 / (jArr2[jArr2.length - 1] - jArr2[0]);
+                return;
+            } else {
+                if (j4 == 1) {
+                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
+                } else {
+                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
+                }
+                i3++;
+            }
+        }
     }
 }

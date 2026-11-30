@@ -1,124 +1,187 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class x08 extends rpa {
-    public final /* synthetic */ byte m0;
-    public final /* synthetic */ FrameLayout n0;
-    public final /* synthetic */ e o0;
+public final class x08 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ sh5 c;
+    public final /* synthetic */ e18 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x08(e eVar, Context context, FrameLayout frameLayout, byte b) {
-        super(context, null);
-        this.m0 = b;
-        this.o0 = eVar;
-        this.n0 = frameLayout;
+    public x08(e18 e18Var, int i, int i2, sh5 sh5Var) {
+        this.d = e18Var;
+        this.a = i;
+        this.b = i2;
+        this.c = sh5Var;
     }
 
-    @Override // rpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        eoa eoaVar;
-        int measuredHeight2;
-        byte b = this.m0;
-        e eVar = this.o0;
-        FrameLayout frameLayout = this.n0;
-        switch (b) {
-            case 0:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (passcodeActivity.w.getVisibility() == 8 || Q() < hm.L(20.0f)) {
-                    if (passcodeActivity.w.getVisibility() != 8) {
-                        int measuredWidth = getMeasuredWidth();
-                        measuredHeight = getMeasuredHeight() - hm.L(230.0f);
-                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
-                    } else {
-                        int measuredWidth2 = getMeasuredWidth();
-                        measuredHeight = getMeasuredHeight();
-                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
-                    }
-                } else if (passcodeActivity.o0()) {
-                    int measuredWidth3 = getMeasuredWidth();
-                    measuredHeight = Q() + (getMeasuredHeight() - hm.L(230.0f));
-                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
-                } else {
-                    int measuredWidth4 = getMeasuredWidth();
-                    measuredHeight = getMeasuredHeight();
-                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
-                }
-                eoaVar = ((e) passcodeActivity).simpleActionBar;
-                View view = eoaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-                if (view != null && view.getParent() == this) {
-                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                }
-                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), hm.L(230.0f) + measuredHeight);
-                R();
-                break;
-            default:
-                ebb ebbVar = (ebb) frameLayout;
-                rac racVar = (rac) eVar;
-                if (racVar.f0.getVisibility() == 8 || Q() < hm.L(20.0f)) {
-                    if (racVar.f0.getVisibility() != 8) {
-                        int measuredWidth5 = getMeasuredWidth();
-                        measuredHeight2 = getMeasuredHeight() - hm.L(230.0f);
-                        ebbVar.layout(0, 0, measuredWidth5, measuredHeight2);
-                    } else {
-                        int measuredWidth6 = getMeasuredWidth();
-                        measuredHeight2 = getMeasuredHeight();
-                        ebbVar.layout(0, 0, measuredWidth6, measuredHeight2);
-                    }
-                } else if (racVar.m0()) {
-                    int measuredWidth7 = getMeasuredWidth();
-                    measuredHeight2 = Q() + (getMeasuredHeight() - hm.L(230.0f));
-                    ebbVar.layout(0, 0, measuredWidth7, measuredHeight2);
-                } else {
-                    int measuredWidth8 = getMeasuredWidth();
-                    measuredHeight2 = getMeasuredHeight();
-                    ebbVar.layout(0, 0, measuredWidth8, measuredHeight2);
-                }
-                racVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), hm.L(230.0f) + measuredHeight2);
-                break;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        float f;
+        int M;
+        b6 b6Var;
+        int[] iArr;
+        double d;
+        View view;
+        AnimatorSet animatorSet;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        e18 e18Var = this.d;
+        b6 b6Var2 = e18Var.e;
+        ArrayList arrayList = e18Var.a0;
+        int[] iArr2 = e18Var.i0;
+        m49 m49Var = e18Var.N;
+        e18Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        if (e18Var.Q || !e18Var.isAttachedToWindow()) {
+            return;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        eoa eoaVar;
-        byte b = this.m0;
-        FrameLayout frameLayout = this.n0;
-        e eVar = this.o0;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size, size2);
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || Q() >= hm.L(20.0f)) ? size2 : size2 - hm.L(230.0f), TLObject.FLAG_30));
-                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(230.0f), TLObject.FLAG_30));
-                eoaVar = ((e) passcodeActivity).simpleActionBar;
-                View view = eoaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-                if (view != null && view.getParent() == this) {
-                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    break;
-                }
-                break;
-            default:
-                int size3 = View.MeasureSpec.getSize(i);
-                int size4 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size3, size4);
-                rac racVar = (rac) eVar;
-                if (racVar.f0.getVisibility() != 8 && Q() < hm.L(20.0f)) {
-                    size4 -= hm.L(230.0f);
-                }
-                ((ebb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
-                racVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(230.0f), TLObject.FLAG_30));
-                break;
+        e18Var.setAlpha(1.0f);
+        byte b = 0;
+        m49Var.getAnimatedDrawable().I(0, false, false);
+        m49Var.getAnimatedDrawable().K(37);
+        m49Var.d();
+        e18Var.o(true);
+        gl.e3(new vi7(this, (byte) 21), 350L);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        e18Var.R = animatorSet2;
+        ArrayList arrayList2 = new ArrayList();
+        Point point = gl.q;
+        int i = point.x;
+        int i2 = point.y + gl.m;
+        int i3 = this.a;
+        int i4 = i - i3;
+        int i5 = i4 * i4;
+        int i6 = this.b;
+        int i7 = i2 - i6;
+        int i8 = i7 * i7;
+        int i9 = i3 * i3;
+        int i10 = 1;
+        int i11 = i6 * i6;
+        double max = Math.max(Math.max(Math.max(Math.sqrt(i8 + i5), Math.sqrt(i8 + i9)), Math.sqrt(i9 + i11)), Math.sqrt(i11 + i5));
+        arrayList.clear();
+        int childCount = b6Var2.getChildCount();
+        int i12 = 0;
+        while (i12 < childCount) {
+            View childAt = b6Var2.getChildAt(i12);
+            childAt.setScaleX(0.7f);
+            childAt.setScaleY(0.7f);
+            childAt.setAlpha(0.0f);
+            a18 a18Var = new a18();
+            childAt.getLocationInWindow(iArr2);
+            int measuredWidth = i3 - ((childAt.getMeasuredWidth() / 2) + iArr2[0]);
+            int measuredHeight = i6 - ((childAt.getMeasuredHeight() / 2) + iArr2[i10]);
+            a18Var.b = ((float) Math.sqrt((measuredHeight * measuredHeight) + (measuredWidth * measuredWidth))) - gl.M(40.0f);
+            if (i12 != -1) {
+                animatorSet = new AnimatorSet();
+                Property property = View.SCALE_X;
+                b6Var = b6Var2;
+                float[] fArr = new float[i10];
+                fArr[0] = 1.0f;
+                view = childAt;
+                iArr = iArr2;
+                animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f));
+                d = max;
+                animatorSet.setDuration(140L);
+                animatorSet.setInterpolator(new DecelerateInterpolator());
+            } else {
+                b6Var = b6Var2;
+                iArr = iArr2;
+                d = max;
+                view = childAt;
+                animatorSet = null;
+            }
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            a18Var.a = animatorSet3;
+            Property property2 = View.SCALE_X;
+            if (i12 == -1) {
+                f2 = 1.0f;
+                f3 = 0.9f;
+            } else {
+                f2 = 1.04f;
+                f3 = 0.6f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, f3, f2);
+            Property property3 = View.SCALE_Y;
+            if (i12 == -1) {
+                f4 = 1.0f;
+                f5 = 0.9f;
+            } else {
+                f4 = 1.04f;
+                f5 = 0.6f;
+            }
+            animatorSet3.playTogether(ofFloat, ObjectAnimator.ofFloat(view, (Property<View, Float>) property3, f5, f4), ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f));
+            a18Var.a.addListener(new yd5((Object) animatorSet, (byte) 24));
+            a18Var.a.setDuration(i12 == -1 ? 232L : 200L);
+            a18Var.a.setInterpolator(new DecelerateInterpolator());
+            arrayList.add(a18Var);
+            i12++;
+            b6Var2 = b6Var;
+            iArr2 = iArr;
+            max = d;
+            i10 = 1;
         }
+        final double d2 = max;
+        arrayList2.add(ObjectAnimator.ofFloat(e18Var.w, (Property<st, Float>) View.ALPHA, 0.0f, 1.0f));
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        arrayList2.add(ofFloat2);
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: v08
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                e18 e18Var2 = x08.this.d;
+                double animatedFraction = d2 * valueAnimator.getAnimatedFraction();
+                int i13 = 0;
+                while (true) {
+                    ArrayList arrayList3 = e18Var2.a0;
+                    if (i13 >= arrayList3.size()) {
+                        return;
+                    }
+                    a18 a18Var2 = (a18) arrayList3.get(i13);
+                    if (a18Var2.b <= animatedFraction) {
+                        a18Var2.a.start();
+                        arrayList3.remove(i13);
+                        i13--;
+                    }
+                    i13++;
+                }
+            }
+        });
+        t43 t43Var = t43.h;
+        animatorSet2.setInterpolator(t43Var);
+        animatorSet2.setDuration(500L);
+        byte b2 = 1;
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(e18Var.b0, 1.0f);
+        ofFloat3.addUpdateListener(new i08(this, b2));
+        ofFloat3.addListener(new w08(this, b));
+        ofFloat3.setDuration(420L);
+        ofFloat3.setInterpolator(t43Var);
+        arrayList2.add(ofFloat3);
+        animatorSet2.playTogether(arrayList2);
+        animatorSet2.addListener(new w08(this, b2));
+        animatorSet2.start();
+        AnimatorSet animatorSet4 = new AnimatorSet();
+        e18Var.S = animatorSet4;
+        animatorSet4.setDuration(332L);
+        if (gl.P1() || e18Var.getContext().getResources().getConfiguration().orientation != 2) {
+            f = i / 2.0f;
+            M = gl.M(29.0f);
+        } else {
+            f = (kha.q == 0 ? i / 2.0f : i) / 2.0f;
+            M = gl.M(30.0f);
+        }
+        animatorSet4.playTogether(ObjectAnimator.ofFloat(m49Var, (Property<m49, Float>) View.TRANSLATION_X, i3 - gl.M(29.0f), f - M), ObjectAnimator.ofFloat(m49Var, (Property<m49, Float>) View.TRANSLATION_Y, i6 - gl.M(29.0f), e18Var.M), ObjectAnimator.ofFloat(m49Var, (Property<m49, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(m49Var, (Property<m49, Float>) View.SCALE_Y, 0.5f, 1.0f));
+        animatorSet4.setInterpolator(t43.g);
+        animatorSet4.start();
     }
 }

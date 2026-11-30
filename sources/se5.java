@@ -1,31 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class se5 extends FrameLayout {
-    public Drawable a;
-    public TextView b;
+public final class se5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ue5 b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.a;
-        drawable.setBounds(0, getMeasuredHeight() - hm.L(3.0f), getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
+    public /* synthetic */ se5(ue5 ue5Var, byte b) {
+        this.a = b;
+        this.b = ue5Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(40.0f), TLObject.FLAG_30));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ue5 ue5Var = this.b;
+        switch (b) {
+            case 0:
+                if (ue5Var.c0 == animator) {
+                    ue5Var.c0 = null;
+                    ue5Var.b();
+                    break;
+                }
+                break;
+            default:
+                if (ue5Var.b0 == animator) {
+                    ue5Var.b0 = null;
+                    break;
+                }
+                break;
+        }
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                te5 te5Var = this.b.a0;
+                if (te5Var != null) {
+                    ((id8) te5Var).a.f0.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

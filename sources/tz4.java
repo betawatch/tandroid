@@ -1,22 +1,18 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class tz4 extends FrameLayout {
-    public View a;
-    public TextView b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public interface tz4 {
+    int a();
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(80.0f), TLObject.FLAG_30));
-    }
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
+    int f();
+
+    int g();
+
+    boolean h();
 }

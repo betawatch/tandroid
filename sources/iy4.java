@@ -1,136 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class iy4 {
-    public final TLRPC.TL_premiumGiftOption a;
-    public final TLRPC.TL_premiumGiftCodeOption b;
-    public final TLRPC.TL_premiumGiftOption c;
-    public final TLRPC.TL_premiumGiftCodeOption d;
-    public int e;
-    public long f;
-    public long g;
-    public kr8 h;
+public final class iy4 extends l7a {
+    public final /* synthetic */ vy4 u2;
 
-    public iy4(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
-        this.a = null;
-        this.b = tL_premiumGiftCodeOption;
-        this.c = null;
-        this.d = um8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iy4(vy4 vy4Var, Context context, int i, mx4 mx4Var, long j, by4 by4Var) {
+        super(context, i, null, mx4Var, j, by4Var, false, false);
+        this.u2 = vy4Var;
     }
 
-    public final String a() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption == null) {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (f21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.currency;
-            }
-        } else if (f21.b() || tL_premiumGiftOption.store_product == null) {
-            return tL_premiumGiftOption.currency;
-        }
-        kr8 kr8Var = this.h;
-        return kr8Var == null ? "" : kr8Var.a().c;
-    }
-
-    public final int b() {
-        if (this.e == 0) {
-            if (f() == 0) {
-                return 0;
-            }
-            if (this.g != 0) {
-                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
-                this.e = f;
-                if (f == 0) {
-                    this.e = -1;
-                }
-            }
-        }
-        return this.e;
-    }
-
-    public final String c() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
-        if (f21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
-            return dj0.h().e(e(), a());
-        }
-        if (this.h == null) {
-            return "";
-        }
-        dj0.h();
-        return dj0.f(a(), 6, e(), false);
-    }
-
-    public final int d() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.months;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.months;
-        }
-        return 1;
-    }
-
-    public final long e() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption == null) {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (f21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.amount;
-            }
-        } else if (f21.b() || tL_premiumGiftOption.store_product == null) {
-            return tL_premiumGiftOption.amount;
-        }
-        kr8 kr8Var = this.h;
-        if (kr8Var == null) {
-            return 0L;
-        }
-        return kr8Var.a().b;
-    }
-
-    public final long f() {
-        if (this.f == 0) {
-            long e = e();
-            if (e != 0) {
-                this.f = e / d();
-            }
-        }
-        return this.f;
-    }
-
-    public final long g() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.amount;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.amount;
-        }
-        return 0L;
-    }
-
-    public final String h() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.store_product;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.store_product;
-        }
-        return null;
-    }
-
-    public iy4(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
-        this.a = tL_premiumGiftOption;
-        this.b = null;
-        this.c = null;
-        this.d = null;
+    @Override // l7a
+    public final e31 a1() {
+        vy4 vy4Var = this.u2;
+        return new e31(vy4Var.c, vy4Var.J0);
     }
 }

@@ -1,27 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n07 b;
+import android.os.Build;
+import android.text.TextUtils;
 
-    public /* synthetic */ wz6(n07 n07Var, byte b) {
-        this.a = b;
-        this.b = n07Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class wz6 {
+    public a07 a;
+
+    public wz6(String str, int i, int i2) {
+        if (str == null) {
+            m6d.h("package shouldn't be null");
+            throw null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            kr5.i("packageName should be nonempty");
+            throw null;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            this.a = new a07(str, i, i2);
+            return;
+        }
+        zz6 zz6Var = new zz6(str, i, i2);
+        i45.b(i, i2, str);
+        this.a = zz6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n07 n07Var = this.b;
-        switch (b) {
-            case 0:
-                n07Var.m0(new wz6(n07Var, (byte) 1));
-                break;
-            default:
-                n07Var.p0();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof wz6) {
+            return this.a.equals(((wz6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,25 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hh0 implements gh0 {
-    public final /* synthetic */ sna a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public hh0(sna snaVar) {
-        this.a = snaVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class hh0 extends c4 {
+    public static final Parcelable.Creator<hh0> CREATOR = new p8d((byte) 22);
+    public final boolean a;
+
+    public hh0(boolean z) {
+        this.a = z;
     }
 
-    @Override // gh0
-    public final void a(cu2 cu2Var) {
-        boolean c = cu2Var.c();
-        sna snaVar = this.a;
-        if (c) {
-            snaVar.j(null, snaVar.E);
-            return;
-        }
-        e29 e29Var = snaVar.u;
-        if (e29Var != null) {
-            ((d25) e29Var.b).onConnectionFailed(cu2Var);
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof hh0) && this.a == ((hh0) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

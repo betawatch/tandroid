@@ -1,65 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class zm4 extends ViewGroup {
-    public final /* synthetic */ an4 a;
+public final class zm4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ gn4 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm4(an4 an4Var, Activity activity) {
-        super(activity);
-        this.a = an4Var;
+    public /* synthetic */ zm4(gn4 gn4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = gn4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        an4 an4Var = this.a;
-        boolean z = an4Var.d;
-        if (z && brb.k3 != null) {
-            int L = z ? hm.L(3.0f) : 0;
-            brb.k3.setAlpha(op7.d4);
-            brb.k3.setBounds(L - hm.L(2.0f), L - hm.L(1.0f), hm.L(2.0f) + (an4Var.A - L), hm.L(2.0f) + (an4Var.B - L));
-            brb.k3.draw(canvas);
-            Paint paint = brb.S1;
-            if (paint != null) {
-                paint.setColor(brb.w0(null, brb.ra, false));
-                canvas.drawCircle(an4Var.A / 2.0f, an4Var.B / 2.0f, ((r2 - (L << 1)) / 2.0f) - hm.L(0.5f), brb.S1);
-            }
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        gn4 gn4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float A = me4.A(f2, f3, f, f3);
+                gn4Var.getClass();
+                gn4Var.i.setX(A + (gn4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                gn4Var.l.setAlpha(f4);
+                gn4Var.j.setAlpha(f4);
+                break;
+            default:
+                float A2 = me4.A(f2, f3, f, f3);
+                gn4Var.getClass();
+                gn4Var.i.setX(A2 + (gn4Var.f.getWidth() - i));
+                gn4Var.l.setAlpha(f);
+                gn4Var.j.setAlpha(f);
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        an4 an4Var = this.a;
-        int L = an4Var.d ? hm.L(3.0f) : 0;
-        an4Var.k.layout(L, L, an4Var.A - L, an4Var.B - L);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        an4 an4Var = this.a;
-        int L = (an4Var.d ? hm.L(3.0f) : 0) << 1;
-        an4Var.k.measure(View.MeasureSpec.makeMeasureSpec(an4Var.A - L, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(an4Var.B - L, TLObject.FLAG_30));
     }
 }

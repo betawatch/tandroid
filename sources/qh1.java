@@ -1,45 +1,26 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qh1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ th1 b;
+public final class qh1 extends e68 {
+    public final /* synthetic */ rh1 H;
 
-    public /* synthetic */ qh1(th1 th1Var, byte b) {
-        this.a = b;
-        this.b = th1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qh1(rh1 rh1Var, Context context, int i, long j, kqb kqbVar) {
+        super(i, j, kqbVar, context);
+        this.H = rh1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        th1 th1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                th1Var.a(countDownLatch, null);
-                th1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                hm.c3(new qh1(th1Var, (byte) 3));
-                break;
-            case 1:
-                th1Var.H = false;
-                th1Var.d(true);
-                break;
-            case 2:
-                th1Var.H = false;
-                th1Var.d(true);
-                break;
-            default:
-                th1Var.H = false;
-                th1Var.d(true);
-                break;
+    @Override // e68
+    public final void b(int i, boolean z) {
+        super.b(i, z);
+        rh1 rh1Var = this.H;
+        TextView textView = rh1Var.d;
+        if (textView != null) {
+            textView.setTextColor(rh1Var.b.h.getTextColor());
         }
     }
 }

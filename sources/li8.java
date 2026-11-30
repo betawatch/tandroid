@@ -1,12 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class li8 {
-    public final pl4 a;
+    public static final String a;
+    public static final String b;
 
-    public li8(pl4 pl4Var) {
-        this.a = pl4Var;
+    static {
+        String str = xec.a;
+        a = "0";
+        b = "1";
     }
 
     public final boolean equals(Object obj) {
@@ -14,12 +17,12 @@ public final class li8 {
             return true;
         }
         if (obj instanceof li8) {
-            return this.a.equals(((li8) obj).a);
+            throw null;
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        throw null;
     }
 }

@@ -1,15 +1,15 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class sre {
-    public static void a() {
-        SharedPreferences.Editor edit = ye7.f1().edit();
-        for (gi5 gi5Var : gi5.values()) {
-            edit.remove(gi5Var.a);
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        edit.apply();
+        return null;
     }
 }

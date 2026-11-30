@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public abstract class d1f {
-    public static boolean a(char c) {
-        return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f';
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class d1f {
+    public final r8f a;
+    public final s0f b;
+    public final h0f c;
+    public final p4f d;
+    public final e4f e;
+    public final bxd f;
+
+    public /* synthetic */ d1f(ep epVar) {
+        this.a = (r8f) epVar.a;
+        this.b = (s0f) epVar.b;
+        this.c = (h0f) epVar.c;
+        this.d = (p4f) epVar.d;
+        this.e = (e4f) epVar.e;
+        this.f = (bxd) epVar.f;
     }
 }

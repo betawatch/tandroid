@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h90 extends i03 {
-    public final String a;
-    public final String b;
+public final class h90 {
+    public j90 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public h90(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final i90 a() {
+        j90 j90Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (j90Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new i90(j90Var, str, str2, this.d);
         }
-        if (!(obj instanceof i03)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        h90 h90Var = (h90) ((i03) obj);
-        return this.a.equals(h90Var.a) && this.b.equals(h90Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return b10.k(sb, this.b, "}");
+        if (this.b == null) {
+            sb.append(" parameterKey");
+        }
+        if (this.c == null) {
+            sb.append(" parameterValue");
+        }
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
     }
 }

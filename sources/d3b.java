@@ -1,30 +1,31 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class d3b extends gy2 {
-    public e3b a;
-    public qn4 b;
-    public f3b c;
-    public ax5 d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ e3b h;
-    public int n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d3b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k4b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d3b(e3b e3bVar, fy2 fy2Var) {
-        super(fy2Var);
-        this.h = e3bVar;
+    public /* synthetic */ d3b(k4b k4bVar, byte b) {
+        this.a = b;
+        this.b = k4bVar;
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        this.h.j(null, this);
-        return bz2.a;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        k4b k4bVar = this.b;
+        switch (b) {
+            case 0:
+                k4bVar.g0(tLObject);
+                break;
+            default:
+                k4bVar.h0(tLObject);
+                break;
+        }
     }
 }

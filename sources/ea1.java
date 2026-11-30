@@ -1,45 +1,81 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ea1 extends le5 {
-    public final /* synthetic */ int w0;
-    public final /* synthetic */ e x0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ea1 extends vg0 {
+    public final ba3 K;
+    public final b08 L;
+    public x64 M;
+    public long N;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public ea1() {
+        super(6);
+        this.K = new ba3(1, 0);
+        this.L = new b08();
     }
 
-    @Override // le5
-    public final void r0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User Y1 = ye7.t1(i).Y1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Z1 = ye7.t1(i).Z1(Y1.id);
-            if (Z1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = ye7.t1(i).p1(Y1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new ld7((Object) this, i, (Object) Y1, (byte) 2));
+    @Override // vg0
+    public final void B(long j, long j2) {
+        float[] fArr;
+        while (!m() && this.N < 100000 + j) {
+            ba3 ba3Var = this.K;
+            ba3Var.clear();
+            vn4 vn4Var = this.c;
+            vn4Var.t();
+            if (A(vn4Var, ba3Var, 0) != -4 || ba3Var.isEndOfStream()) {
                 return;
             }
-            aoc.m(Y1, false, Z1.video_calls_available, getParentActivity(), Z1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new ld7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+            long j3 = ba3Var.e;
+            this.N = j3;
+            boolean z = j3 < this.x;
+            if (this.M != null && !z) {
+                ba3Var.d();
+                ByteBuffer byteBuffer = ba3Var.c;
+                String str = xec.a;
+                if (byteBuffer.remaining() != 16) {
+                    fArr = null;
+                } else {
+                    byte[] array = byteBuffer.array();
+                    int limit = byteBuffer.limit();
+                    b08 b08Var = this.L;
+                    b08Var.L(limit, array);
+                    b08Var.N(byteBuffer.arrayOffset() + 4);
+                    float[] fArr2 = new float[3];
+                    for (int i = 0; i < 3; i++) {
+                        fArr2[i] = Float.intBitsToFloat(b08Var.o());
+                    }
+                    fArr = fArr2;
+                }
+                if (fArr != null) {
+                    this.M.a();
+                }
+            }
         }
-        finishFragment();
+    }
+
+    @Override // vg0, ni8
+    public final void d(int i, Object obj) {
+        if (i == 8) {
+            this.M = (x64) obj;
+        }
+    }
+
+    @Override // vg0
+    public final void q() {
+        x64 x64Var = this.M;
+        if (x64Var != null) {
+            x64Var.c();
+        }
+    }
+
+    @Override // vg0
+    public final void s(long j, boolean z, boolean z2) {
+        this.N = Long.MIN_VALUE;
+        x64 x64Var = this.M;
+        if (x64Var != null) {
+            x64Var.c();
+        }
     }
 }

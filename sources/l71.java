@@ -1,55 +1,50 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class l71 extends x81 {
-    public final /* synthetic */ byte I = 1;
-    public final /* synthetic */ Object J;
+public final class l71 extends ye8 {
+    public l99 a;
+    public final /* synthetic */ x71 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l71(mg3 mg3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.J = mg3Var;
+    public l71(x71 x71Var) {
+        this.b = x71Var;
     }
 
-    public final void f(boolean z) {
-        eoa eoaVar;
-        eoa eoaVar2;
-        z71 z71Var = (z71) this.J;
-        if (!z) {
-            eoaVar = ((e) z71Var).simpleActionBar;
-            eoaVar.y();
-            return;
-        }
-        fn0 fn0Var = z71Var.T;
-        if (fn0Var != null) {
-            fn0Var.a(true, true);
-        }
-        eoaVar2 = ((e) z71Var).simpleActionBar;
-        eoaVar2.M();
-    }
-
-    @Override // x81, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.I) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((mg3) this.J).q1 - a.getCurrentActionBarHeight()) - hm.m, TLObject.FLAG_30));
+    @Override // ye8, ef8
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        vla vlaVar;
+        l99 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= listView.getChildCount()) {
+                vlaVar = null;
                 break;
-            default:
-                super.onMeasure(i, i2);
+            }
+            View childAt = listView.getChildAt(i2);
+            if (RecyclerView.S(childAt) == i && (childAt instanceof vla)) {
+                vlaVar = (vla) childAt;
                 break;
+            }
+            i2++;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l71(z71 z71Var, Context context, z71 z71Var2, o05 o05Var, rna rnaVar) {
-        super(context, z71Var2, o05Var, rnaVar);
-        this.J = z71Var;
+        if (vlaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        vlaVar.getLocationInWindow(iArr);
+        ff8 ff8Var = new ff8();
+        ff8Var.b = iArr[0];
+        ff8Var.c = iArr[1];
+        ff8Var.d = this.a;
+        ImageReceiver imageReceiver = vlaVar.c;
+        ff8Var.a = imageReceiver;
+        ff8Var.e = imageReceiver.p();
+        ff8Var.k = vlaVar.getScaleX();
+        return ff8Var;
     }
 }

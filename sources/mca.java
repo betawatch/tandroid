@@ -1,63 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.Locale;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class mca {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public final iub a;
+    public final mfc b;
 
-    static {
-        String str = ifc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public mca(iub iubVar, mfc mfcVar) {
+        iubVar.getClass();
+        mfcVar.getClass();
+        this.a = iubVar;
+        this.b = mfcVar;
     }
 
-    public mca(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        kze.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mca)) {
-            return false;
-        }
-        mca mcaVar = (mca) obj;
-        return this.a == mcaVar.a && Objects.equals(this.b, mcaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public mca(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final fca a(fca fcaVar) {
+        String str;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = cgb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        String str2 = (fcaVar == null || (str = fcaVar.b) == null) ? lowerCase : str;
+        int i = fcaVar != null ? fcaVar.c + 1 : 0;
+        this.a.getClass();
+        return new fca(iub.a().b, lowerCase, str2, i);
     }
 }

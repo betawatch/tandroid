@@ -1,15 +1,36 @@
 // default package
 
-import android.media.AudioAttributes;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class n00 {
-    public static void a(AudioAttributes.Builder builder, boolean z) {
-        builder.setIsContentSpatialized(z);
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class n00 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
 
-    public static void b(AudioAttributes.Builder builder, int i) {
-        builder.setSpatializationBehavior(i);
+    public final void a(TextureView textureView) {
+        TextureView textureView2 = (TextureView) this.a;
+        if (textureView2 != textureView) {
+            if (textureView2 != null) {
+                ViewParent parent = textureView2.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView((TextureView) this.a);
+                }
+                this.a = null;
+            }
+            this.d = false;
+            this.a = textureView;
+            ik3 ik3Var = (ik3) this.b;
+            if (ik3Var != null) {
+                ik3Var.a(textureView);
+            }
+        }
     }
 }

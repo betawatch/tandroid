@@ -1,25 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f8d extends c4 {
-    public static final Parcelable.Creator<f8d> CREATOR = new jz6((byte) 24);
-    public final ArrayList a;
+public final class f8d implements j8d, IInterface {
+    public final IBinder a;
 
-    public f8d(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    public f8d(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.p(parcel, 1, this.a);
-        m1f.s(parcel, r);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

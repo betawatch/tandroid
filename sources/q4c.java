@@ -1,58 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class q4c {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final np4 g;
-    public final boolean h;
-    public final mq5 i;
-    public final mq5 j;
-    public final int k;
-    public final int l;
-    public final boolean m;
-    public final s4c[] n;
+    public static final String c;
+    public static final String d;
+    public final k4c a;
+    public final op5 b;
 
-    public q4c(p4c p4cVar) {
-        this.a = p4cVar.a;
-        this.b = p4cVar.b;
-        this.c = p4cVar.c;
-        this.d = p4cVar.d;
-        this.e = p4cVar.e;
-        this.f = p4cVar.f;
-        np4 np4Var = p4cVar.g;
-        np4Var.getClass();
-        this.g = np4Var;
-        this.h = p4cVar.h;
-        this.n = p4cVar.i;
-        this.k = p4cVar.j;
-        this.i = p4cVar.k;
-        this.j = p4cVar.l;
-        this.m = p4cVar.m;
-        this.l = p4cVar.n;
+    static {
+        String str = xec.a;
+        c = "0";
+        d = "1";
     }
 
-    public final p4c a() {
-        p4c p4cVar = new p4c();
-        p4cVar.a = this.a;
-        p4cVar.b = this.b;
-        p4cVar.c = this.c;
-        p4cVar.d = this.d;
-        p4cVar.e = this.e;
-        p4cVar.f = this.f;
-        p4cVar.g = this.g;
-        p4cVar.h = this.h;
-        p4cVar.i = this.n;
-        p4cVar.j = this.k;
-        p4cVar.k = this.i;
-        p4cVar.l = this.j;
-        p4cVar.m = this.m;
-        p4cVar.n = this.l;
-        return p4cVar;
+    public q4c(k4c k4cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= k4cVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = k4cVar;
+        this.b = op5.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && q4c.class == obj.getClass()) {
+            q4c q4cVar = (q4c) obj;
+            if (this.a.equals(q4cVar.a) && this.b.equals(q4cVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public q4c(k4c k4cVar, int i) {
+        this(k4cVar, op5.u(Integer.valueOf(i)));
     }
 }

@@ -1,56 +1,46 @@
 // default package
 
-import android.util.Log;
-import android.view.animation.Interpolator;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class sa9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class sa9 extends FrameLayout {
+    public View a;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (!(parent instanceof View)) {
+                    view = null;
+                    break;
+                } else {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                }
+            }
         }
-        if (!this.f) {
-            this.g = 0;
-            return;
+        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
+        if (max > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
         }
-        Interpolator interpolator = this.e;
-        if (interpolator != null && this.c < 1) {
-            okb.g("If you provide an interpolator, you must set a positive duration");
-            return;
-        }
-        int i2 = this.c;
-        if (i2 < 1) {
-            okb.g("Scroll duration must be a positive number");
-            return;
-        }
-        recyclerView.s0.b(this.a, this.b, i2, interpolator);
-        int i3 = this.g + 1;
-        this.g = i3;
-        if (i3 > 10) {
-            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-        }
-        this.f = false;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
+        }
+        this.a = view;
+        requestLayout();
     }
 }

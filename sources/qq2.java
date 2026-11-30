@@ -1,72 +1,45 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qq2 extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ rq2 d;
+public final /* synthetic */ class qq2 implements dw9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public qq2(rq2 rq2Var, int i) {
-        super((byte) 0, false);
-        this.d = rq2Var;
-        Object obj = rq2.w;
-        this.b = rq2Var.g(i);
-        this.c = i;
+    public /* synthetic */ qq2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        int i = this.c;
+    @Override // dw9
+    public final Bundle c() {
+        byte b = this.a;
         Object obj = this.b;
-        rq2 rq2Var = this.d;
-        if (i == -1 || i >= rq2Var.size() || !eye.a(obj, rq2Var.g(this.c))) {
-            Object obj2 = rq2.w;
-            this.c = rq2Var.f(obj);
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                sq2 sq2Var = ((yq2) obj).x;
+                sq2Var.getClass();
+                HashMap hashMap = sq2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(sq2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) sq2Var.g.clone());
+                return bundle;
+            case 1:
+                hq4 hq4Var = (hq4) obj;
+                while (hq4.v(hq4Var.u())) {
+                }
+                hq4Var.L.e(a46.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((hr4) obj).Y();
+            default:
+                return xv9.a((xv9) obj);
         }
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        rq2 rq2Var = this.d;
-        Map d = rq2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return rq2Var.l(i);
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        rq2 rq2Var = this.d;
-        Map d = rq2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            rq2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = rq2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = rq2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
     }
 }

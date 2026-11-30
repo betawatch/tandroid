@@ -1,32 +1,23 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class dj6 implements iy5 {
+    public static final dj6 a = new dj6();
+    public static final to8 b = new to8("kotlin.Long", so8.e);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dj6 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ gj6 b;
-
-    public /* synthetic */ dj6(gj6 gj6Var) {
-        this.b = gj6Var;
+    @Override // iy5
+    public final void b(c30 c30Var, Object obj) {
+        c30Var.e(((Number) obj).longValue());
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gj6 gj6Var = this.b;
-        switch (b) {
-            case 0:
-                gj6Var.a();
-                break;
-            default:
-                gj6Var.a();
-                break;
-        }
+    @Override // iy5
+    public final Object c(vnf vnfVar) {
+        return Long.valueOf(vnfVar.g());
     }
 
-    public /* synthetic */ dj6(gj6 gj6Var, ci4 ci4Var) {
-        this.b = gj6Var;
+    @Override // iy5
+    public final bba d() {
+        return b;
     }
 }

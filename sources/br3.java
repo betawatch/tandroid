@@ -1,46 +1,151 @@
 // default package
 
-import java.math.RoundingMode;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class br3 {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class br3 {
+    public final RenderNode a = xk1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final /* synthetic */ dr3 j;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public br3(dr3 dr3Var, String str, int i, boolean z) {
+        this.j = dr3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            xk1.p();
+            renderNodeArr[i3] = xk1.d(str + "_down_" + i);
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (i > 0 || z) {
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = xk1.k();
+            }
+        } else {
+            this.c = this.b;
         }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
+    }
+
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        int i;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        dr3 dr3Var = this.j;
+        int round = Math.round((dr3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = dr3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long r = ot6.r(ot6.r(ot6.r(ot6.r(ot6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        boolean z2 = (this.a.hasDisplayList() && this.b[0].hasDisplayList()) ? false : true;
+        int i2 = 0;
+        while (true) {
+            int length = this.b.length;
+            z = this.d;
+            if (i2 >= length) {
+                break;
+            }
+            z2 |= !r15[i2].hasDisplayList();
+            if (!z) {
+                z2 |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        if (this.i == r && !z2) {
+            return;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+        this.i = r;
+        int i3 = 0;
+        this.a.setPosition(0, 0, width, height);
+        this.a.beginRecording(width, height).drawRenderNode(renderNode);
+        this.a.endRecording();
+        this.b[0].setPosition(0, 0, round, round2);
+        RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+        beginRecording.scale(f4, f6);
+        beginRecording.drawRenderNode(this.a);
+        this.b[0].endRecording();
+        int i4 = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.b;
+            if (i4 >= renderNodeArr.length) {
+                return;
+            }
+            renderNodeArr[i4].setPosition(i3, i3, round, round2);
+            RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+            if (i4 > 0) {
+                beginRecording2.drawRenderNode(this.b[i3]);
+            } else {
+                beginRecording2.scale(f4, f6);
+                beginRecording2.drawRenderNode(this.a);
+            }
+            this.b[i4].endRecording();
+            if (z) {
+                this.b[i4].setScaleX(f8);
+                this.b[i4].setScaleY(f9);
+                this.b[i4].setPivotX(0.0f);
+                this.b[i4].setPivotY(0.0f);
+                i = 0;
+            } else {
+                i = 0;
+                this.c[i4].setPosition(0, 0, width, height);
+                RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                beginRecording3.scale(f8, f9);
+                beginRecording3.drawRenderNode(this.b[i4]);
+                this.c[i4].endRecording();
+            }
+            i4++;
+            i3 = i;
         }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
+    }
+
+    public final void b(float f, float f2) {
+        byte b = this.e;
+        float f3 = b >= 2 ? (this.g + f) % b : 0.0f;
+        this.g = f3;
+        byte b2 = this.f;
+        this.h = b2 >= 2 ? (this.h + f2) % b2 : 0.0f;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
+            }
         }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    }
+
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(dr3.a(f, this.e), dr3.a(f, this.f), Shader.TileMode.CLAMP));
+    }
+
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(dr3.a(f, this.e), dr3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

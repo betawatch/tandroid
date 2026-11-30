@@ -1,84 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'e' uses external variables
+	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
+	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
+	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class d31 extends x69 {
-    public final /* synthetic */ byte n1 = 0;
-    public final /* synthetic */ Object o1;
+public final class d31 {
+    public static final d31 E;
+    public static final d31 F;
+    public static final d31 G;
+    public static final d31 H;
+    public static final d31 I;
+    public static final d31 J;
+    public static final /* synthetic */ d31[] K;
+    public static final d31 e;
+    public static final d31 f;
+    public static final d31 h;
+    public static final d31 n;
+    public static final d31 r;
+    public static final d31 s;
+    public static final d31 w;
+    public static final d31 x;
+    public static final d31 y;
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final c31 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d31(xx2 xx2Var, Context context, int i, wqb wqbVar) {
-        super(4, i, wqbVar, context, null);
-        this.o1 = xx2Var;
+    static {
+        c31 c31Var = c31.e;
+        d31 d31Var = new d31("PHOTO", 0, "PhotoSavedHint", 2131746983, c31Var);
+        e = d31Var;
+        d31 d31Var2 = new d31("PHOTOS", 1, "PhotosSavedHint", c31Var);
+        f = d31Var2;
+        d31 d31Var3 = new d31("VIDEO", 2, "VideoSavedHint", 2131743229, c31Var);
+        h = d31Var3;
+        d31 d31Var4 = new d31("VIDEOS", 3, "VideosSavedHint", c31Var);
+        n = d31Var4;
+        d31 d31Var5 = new d31("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748580, c31Var);
+        r = d31Var5;
+        d31 d31Var6 = new d31("LIVEPHOTOS", 5, "LivePhotosSavedHint", c31Var);
+        s = d31Var6;
+        d31 d31Var7 = new d31("MEDIA", 6, "MediaSavedHint", c31Var);
+        w = d31Var7;
+        c31 c31Var2 = c31.d;
+        d31 d31Var8 = new d31("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746982, c31Var2);
+        x = d31Var8;
+        d31 d31Var9 = new d31("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743228, c31Var2);
+        y = d31Var9;
+        d31 d31Var10 = new d31("GIF", 9, "GifSavedHint", 2131750423, c31.h);
+        E = d31Var10;
+        d31 d31Var11 = new d31("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750422, c31Var2);
+        F = d31Var11;
+        c31 c31Var3 = c31.f;
+        d31 d31Var12 = new d31("AUDIO", 11, "AudioSavedHint", 2131753893, c31Var3);
+        G = d31Var12;
+        d31 d31Var13 = new d31("AUDIOS", 12, "AudiosSavedHint", c31Var3);
+        H = d31Var13;
+        d31 d31Var14 = new d31("UNKNOWN", 13, "FileSavedHintLinked", 2131750785, c31Var2);
+        I = d31Var14;
+        d31 d31Var15 = new d31("UNKNOWNS", 14, "FilesSavedHintLinked", c31Var2);
+        J = d31Var15;
+        K = new d31[]{d31Var, d31Var2, d31Var3, d31Var4, d31Var5, d31Var6, d31Var7, d31Var8, d31Var9, d31Var10, d31Var11, d31Var12, d31Var13, d31Var14, d31Var15};
     }
 
-    @Override // x69, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        v31 v31Var;
-        switch (this.n1) {
-            case 0:
-                g31 g31Var = (g31) this.o1;
-                if (motionEvent.getAction() == 0) {
-                    v31 v31Var2 = g31Var.n;
-                    if (v31Var2 != null) {
-                        v31Var2.i(false);
-                    }
-                } else if (motionEvent.getAction() == 1 && (v31Var = g31Var.n) != null) {
-                    v31Var.i(true);
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public d31(String str, int i, String str2, c31 c31Var) {
+        this.a = str2;
+        this.d = c31Var;
+        this.b = 0;
+        this.c = true;
     }
 
-    @Override // x69
-    public final void g() {
-        switch (this.n1) {
-            case 1:
-                super.g();
-                xx2 xx2Var = (xx2) this.o1;
-                boolean z = getReactionsWindow() != null;
-                WindowManager.LayoutParams layoutParams = xx2Var.x;
-                if (z) {
-                    layoutParams.flags &= -131073;
-                    layoutParams.softInputMode = 16;
-                } else {
-                    layoutParams.flags |= 131072;
-                }
-                try {
-                    ((WindowManager) xx2Var.w.getSystemService("window")).updateViewLayout(xx2Var.y, xx2Var.x);
-                    break;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            default:
-                super.g();
-                break;
-        }
+    public static d31 valueOf(String str) {
+        return (d31) Enum.valueOf(d31.class, str);
     }
 
-    @Override // x69
-    public final void j() {
-        switch (this.n1) {
-            case 0:
-                v31 v31Var = v31.x;
-                if (v31Var != null) {
-                    v31Var.i(false);
-                }
-                ((g31) this.o1).d.getReactionsWindow().c.setOnClickListener(new k1(this, (byte) 24));
-                break;
-        }
+    public static d31[] values() {
+        return (d31[]) K.clone();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d31(g31 g31Var, e eVar, Context context, int i, wqb wqbVar) {
-        super(3, i, wqbVar, context, eVar);
-        this.o1 = g31Var;
+    public d31(String str, int i, String str2, int i2, c31 c31Var) {
+        this.a = str2;
+        this.b = i2;
+        this.d = c31Var;
+        this.c = false;
     }
 }

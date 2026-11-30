@@ -1,43 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class h9f {
-    public void a(y7f y7fVar, y7f y7fVar2) {
-        y7fVar.b = y7fVar2;
-    }
+public final class h9f implements c8f {
+    public final k36 a;
+    public final y7f b;
 
-    public void b(y7f y7fVar, Thread thread) {
-        y7fVar.a = thread;
-    }
-
-    public boolean c(ycf ycfVar, gke gkeVar, gke gkeVar2) {
-        synchronized (ycfVar) {
-            if (ycfVar.b != gkeVar) {
-                return false;
-            }
-            ycfVar.b = gkeVar2;
-            return true;
+    public h9f(Context context, y7f y7fVar) {
+        this.b = y7fVar;
+        r51 r51Var = r51.e;
+        y7c.b(context);
+        w7c c = y7c.a().c(r51Var);
+        if (r51.d.contains(new w34("json"))) {
+            new k36(new x5f(c, (byte) 2));
         }
+        this.a = new k36(new x5f(c, (byte) 3));
     }
 
-    public boolean d(ycf ycfVar, Object obj, Object obj2) {
-        synchronized (ycfVar) {
-            if (ycfVar.a != obj) {
-                return false;
+    @Override // c8f
+    public final void a(qkc qkcVar) {
+        ofd ofdVar;
+        us7 us7Var;
+        y7f y7fVar = this.b;
+        y7fVar.getClass();
+        x7c x7cVar = (x7c) this.a.get();
+        y7fVar.getClass();
+        w9f w9fVar = w9f.n;
+        ewd ewdVar = (ewd) qkcVar.b;
+        ((d0f) qkcVar.c).h = false;
+        d0f d0fVar = (d0f) qkcVar.c;
+        d0fVar.f = Boolean.FALSE;
+        ewdVar.b = new d4f(d0fVar);
+        try {
+            w9f.O3();
+            tte tteVar = new tte(ewdVar);
+            qkc qkcVar2 = new qkc((byte) 9);
+            w9fVar.j(qkcVar2);
+            HashMap hashMap = new HashMap((HashMap) qkcVar2.b);
+            HashMap hashMap2 = new HashMap((HashMap) qkcVar2.c);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                ofdVar = new ofd(byteArrayOutputStream, hashMap, hashMap2);
+                us7Var = (us7) hashMap.get(tte.class);
+            } catch (IOException unused) {
             }
-            ycfVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(ycf ycfVar, y7f y7fVar, y7f y7fVar2) {
-        synchronized (ycfVar) {
-            if (ycfVar.c != y7fVar) {
-                return false;
+            if (us7Var == null) {
+                throw new x34("No encoder for ".concat(String.valueOf(tte.class)));
             }
-            ycfVar.c = y7fVar2;
-            return true;
+            us7Var.a(tteVar, ofdVar);
+            x7cVar.a(new p90(null, byteArrayOutputStream.toByteArray(), uo8.b, null), new wtb((byte) 10));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
     }
 }

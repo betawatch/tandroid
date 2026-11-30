@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class waa implements qn4 {
-    public final gr8 a;
+public final class waa extends u2 {
+    public final int n;
+    public final tca r;
 
-    public waa(gr8 gr8Var) {
-        this.a = gr8Var;
+    public waa(int i, tca tcaVar) {
+        this.n = i;
+        this.r = tcaVar;
     }
 
-    @Override // qn4
-    public final Object c(Object obj, fy2 fy2Var) {
-        Object a = this.a.e.a(fy2Var, obj);
-        return a == bz2.a ? a : icc.a;
+    public final void o() {
+        super.l(this.r);
     }
 }

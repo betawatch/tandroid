@@ -1,62 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hp5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
-
-    public hp5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            dp5.z().D(this.a);
+public abstract class hp5 {
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            kr5.i("cannot store more than MAX_VALUE elements");
+            return 0;
         }
+        if (i2 <= i) {
+            return i;
+        }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = dp5.z().l(this.a);
-        if (!dp5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof q49) {
-                        ((q49) drawable).x(false);
-                    } else if (drawable instanceof ln) {
-                        ((ln) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
-    }
-
-    public hp5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
-    }
+    public abstract hp5 a(Object obj);
 }

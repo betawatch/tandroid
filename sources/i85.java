@@ -1,20 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class i85 extends yp {
-    public final /* synthetic */ db5 c;
+public final class i85 implements ukc {
+    public final /* synthetic */ ha5 a;
 
-    public i85(db5 db5Var) {
-        this.c = db5Var;
+    public i85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        int size = this.c.g4.e.size();
-        if (size <= 1 || size == 2) {
-            return 6;
-        }
-        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
+    @Override // ukc
+    public final void a(int i) {
+        ha5 ha5Var = this.a;
+        ha5Var.l1.E0.k(i);
+        e85 e85Var = ha5Var.t4;
+        e85Var.K = e85Var.M;
+        e85Var.L = e85Var.N;
+        e85Var.O = 0.0f;
+        e85Var.P = 1;
+        e85Var.invalidate();
+    }
+
+    @Override // ukc
+    public final void c(int i) {
+    }
+
+    @Override // ukc
+    public final void b(float f, int i, int i2) {
     }
 }

@@ -1,50 +1,39 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r04 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r04 extends uy3 {
+    public final /* synthetic */ TLRPC.StickerSet Q1;
+    public final /* synthetic */ x24 R1;
 
-    public /* synthetic */ r04(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r04(x24 x24Var, e eVar, Context context, kqb kqbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, kqbVar, arrayList);
+        this.R1 = x24Var;
+        this.Q1 = stickerSet;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((t34) obj).O(false, z2, z);
-                break;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                break;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                break;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                break;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((kfc) obj, z2, z);
-                break;
-            default:
-                ((nmb) ((urc) obj).c).j(z2, z);
-                break;
+    @Override // uy3
+    public final void G0(boolean z) {
+        x24 x24Var = this.R1;
+        ArrayList arrayList = x24Var.q1;
+        TLRPC.StickerSet stickerSet = this.Q1;
+        if (!z) {
+            arrayList.remove(Long.valueOf(stickerSet.id));
+        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+            arrayList.add(Long.valueOf(stickerSet.id));
         }
+        x24Var.T();
+    }
+
+    @Override // uy3, nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        this.R1.w2 = false;
+        super.dismiss();
     }
 }

@@ -1,18 +1,11 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class k85 extends na9 {
-    public final /* synthetic */ db5 a;
+public final class k85 implements ab5 {
+    public final /* synthetic */ ha5 a;
 
-    public k85(db5 db5Var) {
-        this.a = db5Var;
-    }
-
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public k85(ha5 ha5Var) {
+        this.a = ha5Var;
     }
 }

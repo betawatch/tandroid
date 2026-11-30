@@ -1,57 +1,34 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class vp2 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dq2 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class vp2 extends aw7 implements Serializable {
+    public final o03 a;
 
-    public /* synthetic */ vp2(dq2 dq2Var, byte b) {
-        this.a = b;
-        this.b = dq2Var;
+    public vp2(o03 o03Var) {
+        this.a = o03Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        dq2 dq2Var = this.b;
-        switch (b) {
-            case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(dq2Var.L1);
-                dq2Var.L1 = obj;
-                dq2Var.z1.h(0L, dq2Var.o1, 0L, 0L, null, false, obj, isEmpty);
-                break;
-            default:
-                dq2Var.M1 = editable.toString();
-                dq2Var.A1.g3.O(true);
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        return (obj instanceof vp2) && this.a == ((vp2) obj).a;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        return this.a.toString();
     }
 }

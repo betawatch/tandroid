@@ -1,77 +1,56 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class j96 extends BaseAdapter {
-    public int a = -1;
-    public final /* synthetic */ k96 b;
+public final class j96 extends AbstractList implements RandomAccess, Serializable {
+    public final List a;
+    public final bt4 b;
 
-    public j96(k96 k96Var) {
-        this.b = k96Var;
-        a();
+    public j96(List list, bt4 bt4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = bt4Var;
     }
 
-    public final void a() {
-        d47 d47Var = this.b.c;
-        h47 h47Var = d47Var.v;
-        if (h47Var != null) {
-            d47Var.i();
-            ArrayList arrayList = d47Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((h47) arrayList.get(i)) == h47Var) {
-                    this.a = i;
-                    return;
-                }
-            }
-        }
-        this.a = -1;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.apply(this.a.get(i));
     }
 
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final h47 getItem(int i) {
-        d47 d47Var = this.b.c;
-        d47Var.i();
-        ArrayList arrayList = d47Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (h47) arrayList.get(i);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        d47 d47Var = this.b.c;
-        d47Var.i();
-        int size = d47Var.j.size();
-        return this.a < 0 ? size : size - 1;
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator();
     }
 
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new i96(this, this.a.listIterator(i), (byte) 0);
     }
 
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
-        }
-        ((z47) view).a(getItem(i));
-        return view;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        return this.b.apply(this.a.remove(i));
     }
 
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 }

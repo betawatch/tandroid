@@ -1,10 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hj extends ns7 {
-    @Override // ns7
-    public final CharSequence d(int i) {
-        return nd6.G(i, "Minutes", new Object[0]);
+public class hj extends EditTextBoldCursor implements hqb {
+    public boolean N1;
+    public int O1;
+    public kqb P1;
+    public int Q1;
+
+    public final void A(int i, kqb kqbVar) {
+        this.N1 = true;
+        this.O1 = i;
+        this.P1 = kqbVar;
+        int v0 = pqb.v0(i, kqbVar);
+        this.Q1 = v0;
+        setCursorColor(v0);
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.N1) {
+            hashSet.add(Integer.valueOf(this.O1));
+        }
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        int v0;
+        try {
+            if (!this.N1 || (v0 = pqb.v0(this.O1, this.P1)) == this.Q1) {
+                return;
+            }
+            this.Q1 = v0;
+            setCursorColor(v0);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 }

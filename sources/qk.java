@@ -1,282 +1,174 @@
 // default package
 
-import java.io.EOFException;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
+import android.text.util.Linkify;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qk implements h94 {
-    public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
-    public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
-    public static final byte[] u;
-    public static final byte[] v;
-    public final int b;
-    public final wp3 c;
-    public boolean d;
-    public long e;
-    public int f;
-    public int g;
-    public long h;
-    public int j;
-    public long k;
-    public j94 l;
-    public y4c m;
-    public y4c n;
-    public s1a o;
-    public boolean p;
-    public long q;
-    public boolean r;
-    public final byte[] a = new byte[1];
-    public int i = -1;
+public final /* synthetic */ class qk implements yec {
+    public final /* synthetic */ SpannableStringBuilder a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
 
-    static {
-        String str = ifc.a;
-        Charset charset = StandardCharsets.UTF_8;
-        u = "#!AMR\n".getBytes(charset);
-        v = "#!AMR-WB\n".getBytes(charset);
-    }
-
-    public qk(int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ qk(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
+        this.a = spannableStringBuilder;
         this.b = i;
-        wp3 wp3Var = new wp3();
-        this.c = wp3Var;
-        this.n = wp3Var;
+        this.c = z;
+        this.d = z2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00e5  */
-    @Override // h94
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(i94 i94Var, v21 v21Var) {
-        long j;
-        int g;
-        s1a s1aVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // yec
+    public final Object run() {
         int i;
+        boolean z;
+        boolean z2;
         int i2;
-        int f;
         int i3;
         int i4;
-        String str;
-        String str2;
-        this.m.getClass();
-        String str3 = ifc.a;
-        if (((kc3) i94Var).d == 0 && !h((kc3) i94Var)) {
-            throw q08.a("Could not find AMR header.", null);
-        }
-        if (!this.r) {
-            this.r = true;
-            if (this.d) {
-                i3 = t[8];
-                str2 = "audio/amr-wb";
-                i4 = 16000;
-                str = "audio/amr-wb";
-            } else {
-                i3 = s[7];
-                i4 = 8000;
-                str = "audio/amr";
-                str2 = "audio/3gpp";
-            }
-            y4c y4cVar = this.m;
-            mp4 mp4Var = new mp4();
-            mp4Var.r = hi7.n(str);
-            mp4Var.s = hi7.n(str2);
-            mp4Var.t = i3;
-            mp4Var.M = 1;
-            mp4Var.O = i4;
-            yqb.v(mp4Var, y4cVar);
-        }
-        if (this.g == 0) {
-            try {
-                g = g((kc3) i94Var);
-                this.f = g;
-                this.g = g;
-                int i5 = this.i;
-                if (i5 == -1) {
-                    this.h = ((kc3) i94Var).d;
-                    this.i = g;
-                    i5 = g;
-                }
-                if (i5 == g) {
-                    this.j++;
-                }
-                s1aVar = this.o;
-            } catch (EOFException unused) {
-                j = 0;
-            }
-            if (s1aVar instanceof gr5) {
-                gr5 gr5Var = (gr5) s1aVar;
-                long j2 = this.k + this.e + 20000;
-                j = 0;
-                long j3 = ((kc3) i94Var).d + g;
-                ee eeVar = gr5Var.b;
-                int i6 = eeVar.b;
-                if (i6 == 0 || j2 - eeVar.h0(i6 - 1) >= 100000) {
-                    gr5Var.i(j2, j3);
-                }
-                if (this.p && Math.abs(this.q - j2) < 20000) {
-                    this.p = false;
-                    this.n = this.m;
-                }
-                f = this.n.f(i94Var, this.g, true);
-                if (f != -1) {
-                    int i7 = this.g - f;
-                    this.g = i7;
-                    if (i7 <= 0) {
-                        this.n.a(this.k + this.e, 1, this.f, 0, null);
-                        this.e += 20000;
+        int i5;
+        int i6;
+        boolean z3;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        String obj = spannableStringBuilder.toString();
+        int i7 = 0;
+        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
+            if (!gl.T.matcher(obj).find()) {
+                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
+                boolean z4 = true;
+                int length = uRLSpanArr.length - 1;
+                while (true) {
+                    z2 = this.d;
+                    if (length < 0) {
+                        break;
                     }
-                    i = 0;
-                    long j4 = ((kc3) i94Var).c;
-                    if (this.o == null) {
-                        int i8 = this.b;
-                        if ((i8 & 4) != 0) {
-                            this.o = new gr5(-9223372036854775807L, new long[]{this.h}, new long[]{j});
-                        } else if ((i8 & 1) == 0 || !((i2 = this.i) == -1 || i2 == this.f)) {
-                            this.o = new qd0(-9223372036854775807L);
-                        } else if (this.j >= 20 || i == -1) {
-                            ou2 ou2Var = new ou2(j4, this.h, (int) (((i2 << 3) * 1000000) / 20000), i2, (i8 & 2) != 0, true);
-                            this.o = ou2Var;
-                            this.m.d(ou2Var.f);
+                    URLSpan uRLSpan = uRLSpanArr[length];
+                    if (!(uRLSpan instanceof zac) || z2) {
+                        spannableStringBuilder.removeSpan(uRLSpan);
+                    }
+                    length--;
+                }
+                ArrayList arrayList = new ArrayList();
+                boolean z5 = this.c;
+                int i8 = 4;
+                if (!z5 && (this.b & 4) != 0) {
+                    Linkify.addLinks(spannableStringBuilder, 4);
+                }
+                Pattern pattern = y76.a;
+                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
+                hk hkVar = gl.c0;
+                SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
+                if (!TextUtils.isEmpty(spannableStringBuilder2) && TextUtils.lastIndexOf(spannableStringBuilder2, '_') == spannableStringBuilder2.length() - 1) {
+                    spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder2.toString()).replace(spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), (CharSequence) "a");
+                }
+                Matcher matcher = pattern.matcher(spannableStringBuilder2);
+                while (matcher.find()) {
+                    int start = matcher.start();
+                    int end = matcher.end();
+                    if (hkVar == null || hkVar.acceptMatch(spannableStringBuilder2, start, end)) {
+                        dl dlVar = new dl();
+                        String group = matcher.group(i7);
+                        i5 = i7;
+                        while (true) {
+                            if (i7 >= i8) {
+                                i6 = i5;
+                                break;
+                            }
+                            String str = strArr[i7];
+                            if (group.regionMatches(true, 0, str, 0, str.length())) {
+                                String str2 = strArr[i7];
+                                if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
+                                    group = strArr[i7] + group.substring(strArr[i7].length());
+                                }
+                                i6 = 1;
+                            } else {
+                                i7++;
+                                i8 = 4;
+                            }
                         }
-                        s1a s1aVar2 = this.o;
-                        if (s1aVar2 != null) {
-                            this.l.m0(s1aVar2);
+                        if (i6 == 0) {
+                            group = b00.k(new StringBuilder(), strArr[i5], group);
+                        }
+                        if (z5) {
+                            z3 = true;
+                            if (!n01.g(Uri.parse(group), true, null)) {
+                            }
+                        } else {
+                            z3 = true;
+                        }
+                        dlVar.a = group;
+                        dlVar.b = start;
+                        dlVar.c = end;
+                        arrayList.add(dlVar);
+                    } else {
+                        i5 = i7;
+                        z3 = z4;
+                    }
+                    z4 = z3;
+                    i7 = i5;
+                    i8 = 4;
+                }
+                i = i7;
+                boolean z6 = z4;
+                Collections.sort(arrayList, new sa((byte) 2));
+                int size = arrayList.size();
+                int i9 = i;
+                while (i9 < size - 1) {
+                    dl dlVar2 = (dl) arrayList.get(i9);
+                    int i10 = i9 + 1;
+                    dl dlVar3 = (dl) arrayList.get(i10);
+                    int i11 = dlVar2.b;
+                    int i12 = dlVar3.b;
+                    if (i11 <= i12 && (i2 = dlVar2.c) > i12) {
+                        int i13 = dlVar3.c;
+                        int i14 = (i13 <= i2 || (i3 = i2 - i11) > (i4 = i13 - i12)) ? i10 : i3 < i4 ? i9 : -1;
+                        if (i14 != -1) {
+                            arrayList.remove(i14);
+                            size--;
                         }
                     }
-                    if (i == -1) {
-                        s1a s1aVar3 = this.o;
-                        if (s1aVar3 instanceof gr5) {
-                            long j5 = this.k + this.e;
-                            ((gr5) s1aVar3).c = j5;
-                            this.l.m0(s1aVar3);
-                            this.m.d(j5);
+                    i9 = i10;
+                }
+                if (arrayList.size() != 0) {
+                    int size2 = arrayList.size();
+                    for (int i15 = i; i15 < size2; i15++) {
+                        dl dlVar4 = (dl) arrayList.get(i15);
+                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder.getSpans(dlVar4.b, dlVar4.c, URLSpan.class);
+                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
+                            for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
+                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
+                                spannableStringBuilder.removeSpan(uRLSpan2);
+                                if (!(uRLSpan2 instanceof zac) || z2) {
+                                    spannableStringBuilder.removeSpan(uRLSpan2);
+                                }
+                            }
+                        }
+                        String str3 = dlVar4.a;
+                        if (str3 != null) {
+                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
+                        }
+                        if (!n01.l(str3)) {
+                            spannableStringBuilder.setSpan(new URLSpan(str3), dlVar4.b, dlVar4.c, 33);
                         }
                     }
-                    return i;
+                    z = z6;
+                    return Boolean.valueOf(z);
                 }
-                i = -1;
-                long j42 = ((kc3) i94Var).c;
-                if (this.o == null) {
-                }
-                if (i == -1) {
-                }
-                return i;
+                z = i;
+                return Boolean.valueOf(z);
             }
         }
-        j = 0;
-        f = this.n.f(i94Var, this.g, true);
-        if (f != -1) {
-        }
-        i = -1;
-        long j422 = ((kc3) i94Var).c;
-        if (this.o == null) {
-        }
-        if (i == -1) {
-        }
-        return i;
-    }
-
-    @Override // h94
-    public final boolean c(i94 i94Var) {
-        return h((kc3) i94Var);
-    }
-
-    @Override // h94
-    public final void d(long j, long j2) {
-        this.e = 0L;
-        this.f = 0;
-        this.g = 0;
-        this.q = j2;
-        s1a s1aVar = this.o;
-        if (!(s1aVar instanceof gr5)) {
-            if (j == 0 || !(s1aVar instanceof ou2)) {
-                this.k = 0L;
-                return;
-            } else {
-                this.k = ((Math.max(0L, j - ((ou2) s1aVar).b) << 3) * 1000000) / r7.e;
-                return;
-            }
-        }
-        gr5 gr5Var = (gr5) s1aVar;
-        ee eeVar = gr5Var.b;
-        long h0 = eeVar.b == 0 ? -9223372036854775807L : eeVar.h0(ifc.c(gr5Var.a, j));
-        this.k = h0;
-        if (Math.abs(this.q - h0) < 20000) {
-            return;
-        }
-        this.p = true;
-        this.n = this.c;
-    }
-
-    @Override // h94
-    public final List e() {
-        iq5 iq5Var = kq5.b;
-        return bc9.e;
-    }
-
-    @Override // h94
-    public final void f(j94 j94Var) {
-        this.l = j94Var;
-        y4c e0 = j94Var.e0(0, 1);
-        this.m = e0;
-        this.n = e0;
-        j94Var.B();
-    }
-
-    public final int g(kc3 kc3Var) {
-        boolean z;
-        kc3Var.f = 0;
-        byte[] bArr = this.a;
-        kc3Var.d(bArr, 0, 1, false);
-        byte b = bArr[0];
-        if ((b & 131) > 0) {
-            throw q08.a("Invalid padding bits for frame header " + ((int) b), null);
-        }
-        int i = (b >> 3) & 15;
-        if (i >= 0 && i <= 15 && (!(z = this.d) ? !(i < 12 || i > 14) : !(i < 10 || i > 13))) {
-            return z ? t[i] : s[i];
-        }
-        StringBuilder sb = new StringBuilder("Illegal AMR ");
-        sb.append(this.d ? "WB" : "NB");
-        sb.append(" frame type ");
-        sb.append(i);
-        throw q08.a(sb.toString(), null);
-    }
-
-    public final boolean h(kc3 kc3Var) {
-        kc3Var.f = 0;
-        byte[] bArr = u;
-        byte[] bArr2 = new byte[bArr.length];
-        kc3Var.d(bArr2, 0, bArr.length, false);
-        if (Arrays.equals(bArr2, bArr)) {
-            this.d = false;
-            kc3Var.m(bArr.length, false);
-            return true;
-        }
-        kc3Var.f = 0;
-        byte[] bArr3 = v;
-        byte[] bArr4 = new byte[bArr3.length];
-        kc3Var.d(bArr4, 0, bArr3.length, false);
-        if (!Arrays.equals(bArr4, bArr3)) {
-            return false;
-        }
-        this.d = true;
-        kc3Var.m(bArr3.length, false);
-        return true;
-    }
-
-    @Override // h94
-    public final h94 a() {
-        return this;
-    }
-
-    @Override // h94
-    public final void release() {
+        i = 0;
+        z = i;
+        return Boolean.valueOf(z);
     }
 }

@@ -1,23 +1,13 @@
 // default package
 
 import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.app.PendingIntent;
+import android.graphics.drawable.Icon;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class cq7 extends kq7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
-
-    @Override // kq7
-    public final void b(q41 q41Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) q41Var.c;
-        if (i >= 34) {
-            rp7.d(builder, rp7.b(sp7.a(rp7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            rp7.d(builder, rp7.b(rp7.a(), this.e, this.f));
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public abstract class cq7 {
+    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
+        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
     }
 }

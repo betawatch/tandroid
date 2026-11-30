@@ -1,95 +1,80 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f0f extends c4 {
-    public static final Parcelable.Creator<f0f> CREATOR = new rpe(26);
-    public final String a;
-    public final qkf b;
-    public final int c;
-    public final byte[] d;
-
-    static {
-        ArrayList arrayList = new ArrayList();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public f0f(String str, qkf qkfVar, int i, byte[] bArr) {
-        String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = nhf.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
+public abstract class f0f {
+    public static void a(int i, int i2, Intent intent, Executor executor, q23 q23Var, CancellationSignal cancellationSignal) {
+        yv4 yv4Var;
+        String string;
+        Bundle bundle;
+        boolean z = z23.c;
+        if (i != z) {
+            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
+            return;
+        }
+        u23 u23Var = z23.a;
+        if (i2 != -1) {
+            vv4 uv4Var = new uv4(yhe.a(i2), (byte) 2);
+            if (i2 == 0) {
+                uv4Var = new sv4("activity is cancelled by the user.");
+            }
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (m33.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new i33(q23Var, uv4Var, (byte) 2));
+            return;
+        }
+        if (intent == null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (m33.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new t13(q23Var, (byte) 10));
+            return;
+        }
+        int i3 = Build.VERSION.SDK_INT;
+        vv4 vv4Var = null;
+        if (i3 >= 34) {
+            yv4Var = u4.d(intent);
+        } else {
+            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
+            yv4Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new yv4(she.a(string, bundle));
+        }
+        if (yv4Var != null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (m33.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new v19(q23Var, yv4Var, (byte) 21));
+            return;
+        }
+        if (i3 >= 34) {
+            vv4Var = u4.c(intent);
+        } else {
+            int i4 = vv4.a;
+            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
+            if (bundleExtra2 != null) {
+                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
+                if (string2 == null) {
+                    kr5.i("Bundle was missing exception type.");
+                    return;
                 }
-            } else {
-                String[] strArr2 = nhf.a;
-            }
-            str4 = null;
-            if (str4 == null) {
+                vv4Var = q1e.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
             }
         }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        hze.a(sb.toString(), z);
-        this.a = str;
-        this.b = qkfVar;
-        this.c = i;
-        this.d = bArr;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = nhf.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        no5.i(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = nhf.a;
-            }
-            str3 = null;
-            if (str3 == null) {
-            }
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (m33.a(cancellationSignal)) {
+            return;
         }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.k(parcel, 3, this.b, i);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        m1f.c(parcel, 5, this.d);
-        m1f.s(parcel, r);
+        executor.execute(new i33(q23Var, vv4Var, (byte) 1));
     }
 }

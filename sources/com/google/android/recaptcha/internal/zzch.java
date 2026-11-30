@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -40,14 +40,14 @@ public final class zzch {
             }
             return linkedHashSet;
         } catch (Exception unused) {
-            return f44.a;
+            return j34.a;
         }
     }
 
     private static final Map zzb() {
-        a08[] a08VarArr = {new a08(0, zzvs.zzb), new a08(1, zzvs.zzc), new a08(2, zzvs.zzd), new a08(3, zzvs.zze), new a08(4, zzvs.zzf), new a08(5, zzvs.zzg), new a08(6, zzvs.zzh), new a08(7, zzvs.zzi), new a08(8, zzvs.zzj), new a08(9, zzvs.zzk), new a08(10, zzvs.zzl), new a08(11, zzvs.zzm), new a08(12, zzvs.zzn), new a08(13, zzvs.zzo), new a08(14, zzvs.zzp), new a08(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(um6.b(16));
-        um6.d(linkedHashMap, a08VarArr);
+        oz7[] oz7VarArr = {new oz7(0, zzvs.zzb), new oz7(1, zzvs.zzc), new oz7(2, zzvs.zzd), new oz7(3, zzvs.zze), new oz7(4, zzvs.zzf), new oz7(5, zzvs.zzg), new oz7(6, zzvs.zzh), new oz7(7, zzvs.zzi), new oz7(8, zzvs.zzj), new oz7(9, zzvs.zzk), new oz7(10, zzvs.zzl), new oz7(11, zzvs.zzm), new oz7(12, zzvs.zzn), new oz7(13, zzvs.zzo), new oz7(14, zzvs.zzp), new oz7(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(zl6.b(16));
+        zl6.d(linkedHashMap, oz7VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

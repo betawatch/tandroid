@@ -1,11 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fr4 {
-    public final /* synthetic */ mr4 a;
+import java.util.ArrayList;
 
-    public fr4(mr4 mr4Var) {
-        this.a = mr4Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class fr4 implements er4 {
+    public final int a;
+    public final /* synthetic */ hr4 b;
+
+    public fr4(hr4 hr4Var, int i) {
+        this.b = hr4Var;
+        this.a = i;
+    }
+
+    @Override // er4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        hr4 hr4Var = this.b;
+        eq4 eq4Var = hr4Var.z;
+        int i = this.a;
+        if (eq4Var == null || i >= 0 || !eq4Var.l().T(-1, 0)) {
+            return hr4Var.U(arrayList, arrayList2, i, 1);
+        }
+        return false;
     }
 }

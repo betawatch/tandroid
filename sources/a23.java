@@ -1,29 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class a23 extends b23 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a23(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
-        }
-    }
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-    public a23(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        no5.i("type must not be empty");
-        throw null;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class a23 extends z23 {
+    public final Context e;
+    public q23 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final z13 i;
+
+    public a23(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new z13(this, new Handler(Looper.getMainLooper()), (byte) 0);
     }
 }

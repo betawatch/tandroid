@@ -1,71 +1,35 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class w4b {
-    public final um a;
-    public go2 b;
+    public final String a;
+    public final sp5 b;
+    public final sp5 c;
+    public final sp5 d;
 
-    public w4b(int i, View view) {
-        this.a = new um(hm.L(i), view);
+    public w4b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = sp5.b(hashMap);
+        this.c = sp5.b(hashMap2);
+        this.d = sp5.b(hashMap3);
     }
 
-    public final um a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
-    }
-
-    public final um b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        um umVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                go2 go2Var = this.b;
-                if (go2Var == null) {
-                    go2Var = new go2(brb.e1, brb.i1);
-                }
-                this.b = go2Var;
-                umVar.g(go2Var, z);
-                umVar.k(null);
-                return umVar;
-            }
-            if (fh3.f(chat.emoji_status) != 0) {
-                umVar.j(fh3.f(chat.emoji_status), z);
-                umVar.k(Integer.valueOf(i));
-                return umVar;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (user != null) {
-            if (user.verified) {
-                go2 go2Var2 = this.b;
-                if (go2Var2 == null) {
-                    go2Var2 = new go2(brb.e1, brb.i1);
-                }
-                this.b = go2Var2;
-                umVar.g(go2Var2, z);
-                umVar.k(null);
-                return umVar;
-            }
-            if (fh3.f(user.emoji_status) != 0) {
-                umVar.j(fh3.f(user.emoji_status), z);
-                umVar.k(Integer.valueOf(i));
-                return umVar;
-            }
-            if (user.premium) {
-                umVar.g(nn8.d().e, z);
-                umVar.k(Integer.valueOf(i));
-                return umVar;
-            }
+        if (!(obj instanceof w4b)) {
+            return false;
         }
-        umVar.g(null, z);
-        umVar.k(null);
-        return umVar;
+        w4b w4bVar = (w4b) obj;
+        return Objects.equals(this.a, w4bVar.a) && this.b.equals(w4bVar.b) && this.c.equals(w4bVar.c) && this.d.equals(w4bVar.d);
     }
 
-    public w4b(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

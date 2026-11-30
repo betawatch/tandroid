@@ -1,72 +1,53 @@
 // default package
 
-import android.location.Location;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ne5 implements j99, pe6 {
-    public final /* synthetic */ re5 a;
+public final /* synthetic */ class ne5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pe5 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ ne5(re5 re5Var) {
-        this.a = re5Var;
+    public /* synthetic */ ne5(pe5 pe5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = pe5Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // pe6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        re5 re5Var = this.a;
-        Location location = re5Var.V;
-        location.setLatitude(messageMedia.geo.lat);
-        location.setLongitude(messageMedia.geo._long);
-        re5Var.U = messageMedia.address;
-    }
-
-    @Override // j99
-    public final void h(float f, float f2, int i, View view) {
-        boolean z = view instanceof rpb;
-        re5 re5Var = this.a;
-        if (z) {
-            if (!hm.H1(re5Var)) {
-                return;
-            }
-            te6 te6Var = new te6(4);
-            te6Var.m0 = 0L;
-            te6Var.M0 = new ne5(re5Var);
-            re5Var.presentFragment(te6Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                pe5 pe5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (pe5Var.e != null) {
+                    pe5Var.e = null;
+                    gl.d3(new ne5(pe5Var, str, i, (byte) 1));
+                    break;
+                }
+                break;
+            default:
+                pe5 pe5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                pe5Var2.e = null;
+                if (!fd2.T(pe5Var2.x.P1) && pe5Var2.x.Q1 != null) {
+                    arrayList = new ArrayList(pe5Var2.x.Q1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.c(new kq6((Object) pe5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
+                } else {
+                    pe5Var2.h = false;
+                }
+                pe5Var2.d.g(str2, fd2.w(3, pe5Var2.x.P1), false, true, false, fd2.T(pe5Var2.x.P1) ? pe5Var2.x.P1.id : 0L, false, 2, i2);
+                break;
         }
-        if (!(view instanceof tnb) || re5Var.Q == 5) {
-            return;
-        }
-        m8 m8Var = re5Var.x;
-        if (m8Var == null || !m8Var.isShowing()) {
-            a80 a80Var = new a80(re5Var.getParentActivity(), null, new tk3((Object) re5Var, (byte) 10), true, 1, null);
-            a80Var.u(re5Var.X);
-            m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) a80Var.b, -2, -2);
-            re5Var.x = m8Var2;
-            m8Var2.e = true;
-            m8Var2.c = (short) 220;
-            m8Var2.setOutsideTouchable(true);
-            re5Var.x.setClippingEnabled(true);
-            re5Var.x.setAnimationStyle(R.style.PopupContextAnimation);
-            re5Var.x.setFocusable(true);
-            ((ActionBarPopupWindow$ActionBarPopupWindowLayout) a80Var.b).measure(View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(hm.L(1000.0f), TLObject.FLAG_31));
-            re5Var.x.setInputMethodMode(2);
-            re5Var.x.getContentView().setFocusableInTouchMode(true);
-            re5Var.x.showAtLocation(re5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) a80Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
-            re5Var.x.b();
-        }
-    }
-
-    @Override // j99
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // j99
-    public final void r(View view, float f, float f2) {
     }
 }

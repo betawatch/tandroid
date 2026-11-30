@@ -1,76 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jf8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public mic e;
-    public final r53 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+public final class jf8 extends l99 {
+    public final Drawable f3;
+    public final Paint g3;
+    public final RectF h3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = r53.i;
-        setAlpha(0.0f);
+    public jf8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        this.h3 = new RectF();
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        setTranslationY(-gl.M(10.0f));
+        if8 if8Var = new if8(this);
+        setItemAnimator(if8Var);
+        if8Var.C = false;
+        if8Var.m = false;
+        setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(6.0f));
+        paint.setColor(2130706432);
+        this.f3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        mic micVar = photoViewer.G2;
-        if (micVar == null || micVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - gl.M(87.0f);
+            Drawable drawable = this.f3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, gl.M(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
             }
-            setAlpha(0.0f);
-            return;
-        }
-        long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
+            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
+                return;
             }
-            setAlpha(0.0f);
-            return;
-        }
-        boolean c0 = photoViewer.G2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
-        }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new fx7(this, (byte) 9));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
+            float M = i2 - gl.M(6.0f);
+            float M2 = gl.M(6.0f);
+            float M3 = gl.M(6.0f) + i;
+            float M4 = gl.M(103.0f);
+            RectF rectF = this.h3;
+            rectF.set(M, M2, M3, M4);
+            canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.g3);
         }
     }
 }

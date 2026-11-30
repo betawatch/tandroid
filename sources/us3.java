@@ -1,58 +1,31 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class us3 {
     public final int a;
-    public final s17 b;
-    public final CopyOnWriteArrayList c;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final SparseArray j;
 
-    public us3(CopyOnWriteArrayList copyOnWriteArrayList, int i, s17 s17Var) {
-        this.c = copyOnWriteArrayList;
+    public us3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
         this.a = i;
-        this.b = s17Var;
-    }
-
-    public final void a(yk2 yk2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            ifc.X(ts3Var.a, new iw2(this, ts3Var.b, yk2Var, (byte) 16));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            ifc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            ifc.X(ts3Var.a, new vc4((Object) this, (Object) ts3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            ifc.X(ts3Var.a, new iw2(this, ts3Var.b, exc, (byte) 15));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            ifc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 0));
-        }
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = sparseArray;
     }
 }

@@ -1,16 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class s14 extends zv1 {
-    @Override // zv1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ns1 ns1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (ns1Var = this.a0) == null) {
-            return;
+public final class s14 extends hcc {
+    public s14(Context context, int i, zec zecVar, efc efcVar, kqb kqbVar) {
+        super(context, i, -1, false, zecVar, efcVar, null, kqbVar, -1, 0);
+        this.z2 = true;
+        setOverScrollMode(2);
+    }
+
+    public final void O1(View view) {
+        if (view != null) {
+            float M = gl.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
+            if (i != 0) {
+                gl.K(this, new ig7((Object) this, (Object) view, i, (byte) 28));
+            }
         }
-        ns1Var.j2();
-        this.a0.postDelayed(new zw3(this, (byte) 6), 100L);
     }
 }

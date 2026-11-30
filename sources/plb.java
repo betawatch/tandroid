@@ -1,502 +1,410 @@
 // default package
 
-import android.util.Pair;
-import android.view.View;
+import j$.util.Comparator$-CC;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
 public final class plb {
-    public final boolean a;
-    public gq9 d;
-    public gq9 f;
-    public gq9 h;
-    public int[] j;
-    public int[] l;
-    public nlb[] n;
-    public int[] p;
-    public boolean r;
-    public int[] t;
-    public final /* synthetic */ zlb x;
-    public int b = TLObject.FLAG_31;
-    public int c = TLObject.FLAG_31;
-    public boolean e = false;
-    public boolean g = false;
-    public boolean i = false;
-    public boolean k = false;
-    public boolean m = false;
-    public boolean o = false;
-    public boolean q = false;
-    public boolean s = false;
-    public boolean u = true;
-    public final vlb v = new vlb(0);
-    public final vlb w = new vlb(-100000);
+    public final TL_iv.pageBlockTable a;
+    public int b;
+    public int c;
+    public TL_iv.pageTableCell[][] d;
+    public int[][] e;
+    public int[][] f;
+    public final ArrayList g = new ArrayList();
 
-    public plb(zlb zlbVar, boolean z) {
-        this.x = zlbVar;
-        this.a = z;
+    public plb(TL_iv.pageBlockTable pageblocktable) {
+        this.a = pageblocktable;
+        i();
     }
 
-    public static void j(ArrayList arrayList, tlb tlbVar, vlb vlbVar, boolean z) {
-        if (tlbVar.a() != 0) {
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (((nlb) obj).a.equals(tlbVar)) {
-                        return;
-                    }
-                }
-            }
-            arrayList.add(new nlb(tlbVar, vlbVar));
-        }
+    public static void c(TL_iv.pageTableCell pagetablecell, String str) {
+        TL_iv.textPlain textplain = new TL_iv.textPlain();
+        textplain.text = str;
+        pagetablecell.text = textplain;
+        int i = pagetablecell.flags;
+        int i2 = i | 128;
+        pagetablecell.flags = i2;
+        int i3 = pagetablecell.colspan > 1 ? i | ep7.N1 : i2 & (-3);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = pagetablecell.rowspan > 1 ? i3 | 4 : i3 & (-5);
     }
 
-    public static boolean m(int[] iArr, nlb nlbVar) {
-        if (!nlbVar.c) {
-            return false;
-        }
-        tlb tlbVar = nlbVar.a;
-        int i = tlbVar.a;
-        int i2 = tlbVar.b;
-        int i3 = iArr[i] + nlbVar.b.a;
-        if (i3 <= iArr[i2]) {
-            return false;
-        }
-        iArr[i2] = i3;
-        return true;
+    public static void d(TL_iv.pageTableCell pagetablecell, CharSequence charSequence) {
+        pagetablecell.text = uo9.f(charSequence);
+        int i = pagetablecell.flags;
+        int i2 = i | 128;
+        pagetablecell.flags = i2;
+        int i3 = pagetablecell.colspan > 1 ? i | ep7.N1 : i2 & (-3);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = pagetablecell.rowspan > 1 ? i3 | 4 : i3 & (-5);
     }
 
-    public final void a(gq9 gq9Var, boolean z) {
-        for (vlb vlbVar : (vlb[]) ((Object[]) gq9Var.d)) {
-            vlbVar.a = TLObject.FLAG_31;
-        }
-        qlb[] qlbVarArr = (qlb[]) ((Object[]) f().d);
-        for (int i = 0; i < qlbVarArr.length; i++) {
-            int d = qlbVarArr[i].d(z);
-            vlb vlbVar2 = (vlb) ((Object[]) gq9Var.d)[((int[]) gq9Var.b)[i]];
-            int i2 = vlbVar2.a;
-            if (!z) {
-                d = -d;
+    public static int[][] e(int[][] iArr, int i) {
+        int[][] iArr2 = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, iArr.length, i);
+        for (int i2 = 0; i2 < iArr.length; i2++) {
+            int[] iArr3 = iArr[i2];
+            int length = iArr3.length;
+            System.arraycopy(iArr3, 0, iArr2[i2], 0, length);
+            while (length < i) {
+                iArr2[i2][length] = -1;
+                length++;
             }
-            vlbVar2.a = Math.max(i2, d);
         }
+        return iArr2;
     }
 
-    public final void b(boolean z) {
-        int[] iArr = z ? this.j : this.l;
-        zlb zlbVar = this.x;
-        int childCount = zlbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            slb e = zlbVar.e(i);
-            ulb ulbVar = e.a;
-            boolean z2 = this.a;
-            tlb tlbVar = (z2 ? ulbVar.b : ulbVar.a).b;
-            int i2 = z ? tlbVar.a : tlbVar.b;
-            iArr[i2] = Math.max(iArr[i2], zlbVar.g(e, z2, z));
-        }
+    public static TL_iv.pageTableCell f() {
+        TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
+        c(pagetablecell, "");
+        return pagetablecell;
     }
 
-    public final gq9 c(boolean z) {
-        tlb tlbVar;
-        olb olbVar = new olb(tlb.class, vlb.class);
-        wlb[] wlbVarArr = (wlb[]) ((Object[]) f().c);
-        int length = wlbVarArr.length;
-        for (int i = 0; i < length; i++) {
-            if (z) {
-                tlbVar = wlbVarArr[i].b;
-            } else {
-                tlb tlbVar2 = wlbVarArr[i].b;
-                tlbVar = new tlb(tlbVar2.b, tlbVar2.a);
-            }
-            vlb vlbVar = new vlb();
-            vlbVar.a = TLObject.FLAG_31;
-            olbVar.add(Pair.create(tlbVar, vlbVar));
-        }
-        return olbVar.h();
+    public static String g(TL_iv.pageTableCell pagetablecell) {
+        TL_iv.RichText richText;
+        return (pagetablecell == null || (richText = pagetablecell.text) == null) ? "" : uo9.l(richText);
     }
 
-    public final nlb[] d() {
-        if (this.n == null) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            gq9 gq9Var = this.f;
-            if (gq9Var == null) {
-                gq9Var = c(true);
-                this.f = gq9Var;
-            }
-            if (!this.g) {
-                a(gq9Var, true);
-                this.g = true;
-            }
-            gq9 gq9Var2 = this.f;
-            int i = 0;
-            while (true) {
-                tlb[] tlbVarArr = (tlb[]) ((Object[]) gq9Var2.c);
-                if (i >= tlbVarArr.length) {
-                    break;
-                }
-                j(arrayList, tlbVarArr[i], ((vlb[]) ((Object[]) gq9Var2.d))[i], false);
-                i++;
-            }
-            gq9 gq9Var3 = this.h;
-            if (gq9Var3 == null) {
-                gq9Var3 = c(false);
-                this.h = gq9Var3;
-            }
-            if (!this.i) {
-                a(gq9Var3, false);
-                this.i = true;
-            }
-            gq9 gq9Var4 = this.h;
-            int i2 = 0;
-            while (true) {
-                tlb[] tlbVarArr2 = (tlb[]) ((Object[]) gq9Var4.c);
-                if (i2 >= tlbVarArr2.length) {
-                    break;
-                }
-                j(arrayList2, tlbVarArr2[i2], ((vlb[]) ((Object[]) gq9Var4.d))[i2], false);
-                i2++;
-            }
-            if (this.u) {
-                int i3 = 0;
-                while (i3 < e()) {
-                    int i4 = i3 + 1;
-                    j(arrayList, new tlb(i3, i4), new vlb(0), true);
-                    i3 = i4;
-                }
-            }
-            int e = e();
-            j(arrayList, new tlb(0, e), this.v, false);
-            j(arrayList2, new tlb(e, 0), this.w, false);
-            nlb[] q = q(arrayList);
-            nlb[] q2 = q(arrayList2);
-            Object[] objArr = (Object[]) Array.newInstance(nlb[].class.getComponentType(), q.length + q2.length);
-            System.arraycopy(q, 0, objArr, 0, q.length);
-            System.arraycopy(q2, 0, objArr, q.length, q2.length);
-            this.n = (nlb[]) objArr;
-        }
-        if (!this.o) {
-            gq9 gq9Var5 = this.f;
-            if (gq9Var5 == null) {
-                gq9Var5 = c(true);
-                this.f = gq9Var5;
-            }
-            if (!this.g) {
-                a(gq9Var5, true);
-                this.g = true;
-            }
-            gq9 gq9Var6 = this.h;
-            if (gq9Var6 == null) {
-                gq9Var6 = c(false);
-                this.h = gq9Var6;
-            }
-            if (!this.i) {
-                a(gq9Var6, false);
-                this.i = true;
-            }
-            this.o = true;
-        }
-        return this.n;
+    public static CharSequence h(TL_iv.pageTableCell pagetablecell) {
+        TL_iv.RichText richText;
+        return (pagetablecell == null || (richText = pagetablecell.text) == null) ? "" : uo9.r(richText, null, true);
     }
 
-    public final int e() {
-        int max = Math.max(this.b, h());
-        if (max <= 1024) {
-            return max;
+    public static void k(TL_iv.pageTableCell pagetablecell, int i) {
+        if (pagetablecell == null) {
+            return;
         }
-        zlb.h("Table grid count out of bounds");
-        throw null;
+        boolean z = i == 1;
+        pagetablecell.align_center = z;
+        boolean z2 = i == 2;
+        pagetablecell.align_right = z2;
+        int i2 = pagetablecell.flags;
+        int i3 = z ? i2 | 8 : i2 & (-9);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = z2 ? i3 | 16 : i3 & (-17);
     }
 
-    public final gq9 f() {
-        wlb wlbVar;
-        int i;
-        Object mlbVar;
-        gq9 gq9Var = this.d;
-        boolean z = this.a;
-        zlb zlbVar = this.x;
-        if (gq9Var == null) {
-            olb olbVar = new olb(wlb.class, qlb.class);
-            int childCount = zlbVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                ulb ulbVar = zlbVar.e(i2).a;
-                wlb wlbVar2 = z ? ulbVar.b : ulbVar.a;
-                wlb wlbVar3 = wlb.e;
-                switch (wlbVar2.a(z).a) {
-                    case 3:
-                        mlbVar = new mlb();
-                        break;
-                    default:
-                        mlbVar = new qlb();
-                        break;
-                }
-                olbVar.add(Pair.create(wlbVar2, mlbVar));
-            }
-            gq9Var = olbVar.h();
-            this.d = gq9Var;
+    public static void l(TL_iv.pageTableCell pagetablecell, boolean z) {
+        if (pagetablecell == null) {
+            return;
         }
-        if (!this.e) {
-            for (qlb qlbVar : (qlb[]) ((Object[]) gq9Var.d)) {
-                qlbVar.c();
-            }
-            int childCount2 = zlbVar.getChildCount();
-            for (int i3 = 0; i3 < childCount2; i3++) {
-                slb e = zlbVar.e(i3);
-                ulb ulbVar2 = e.a;
-                if (z) {
-                    wlbVar = ulbVar2.b;
-                    i = e.k;
-                } else {
-                    wlbVar = ulbVar2.a;
-                    i = e.l;
-                }
-                int f = zlbVar.f(e, z, false) + zlbVar.f(e, z, true) + i;
-                float f2 = wlbVar.d;
-                int i4 = f + (f2 == 0.0f ? 0 : this.t[i3]);
-                gq9 gq9Var2 = this.d;
-                qlb qlbVar2 = (qlb) ((Object[]) gq9Var2.d)[((int[]) gq9Var2.b)[i3]];
-                qlbVar2.c &= (wlbVar.c == zlb.U && f2 == 0.0f) ? 0 : 2;
-                int a = wlbVar.a(z).a(e, i4);
-                qlbVar2.b(a, i4 - a);
-            }
-            this.e = true;
-        }
-        return this.d;
+        pagetablecell.header = z;
+        int i = pagetablecell.flags;
+        pagetablecell.flags = z ? i | 1 : i & (-2);
     }
 
-    public final int[] g() {
-        boolean z;
-        int[] iArr = this.p;
-        if (iArr == null) {
-            iArr = new int[e() + 1];
-            this.p = iArr;
+    public static void m(TL_iv.pageTableCell pagetablecell, int i) {
+        if (pagetablecell == null) {
+            return;
         }
-        if (!this.q) {
-            boolean z2 = this.s;
-            float f = 0.0f;
-            boolean z3 = this.a;
-            zlb zlbVar = this.x;
-            if (!z2) {
-                int childCount = zlbVar.getChildCount();
-                int i = 0;
-                while (true) {
-                    if (i >= childCount) {
-                        z = false;
-                        break;
-                    }
-                    ulb ulbVar = zlbVar.e(i).a;
-                    if ((z3 ? ulbVar.b : ulbVar.a).d != 0.0f) {
-                        z = true;
-                        break;
-                    }
-                    i++;
-                }
-                this.r = z;
-                this.s = true;
-            }
-            if (this.r) {
-                int[] iArr2 = this.t;
-                if (iArr2 == null) {
-                    iArr2 = new int[zlbVar.getChildCount()];
-                    this.t = iArr2;
-                }
-                Arrays.fill(iArr2, 0);
-                p(d(), iArr, true);
-                int childCount2 = (zlbVar.getChildCount() * this.v.a) + 1;
-                if (childCount2 >= 2) {
-                    int childCount3 = zlbVar.getChildCount();
-                    for (int i2 = 0; i2 < childCount3; i2++) {
-                        ulb ulbVar2 = zlbVar.e(i2).a;
-                        f += (z3 ? ulbVar2.b : ulbVar2.a).d;
-                    }
-                    int i3 = -1;
-                    boolean z4 = true;
-                    int i4 = 0;
-                    while (i4 < childCount2) {
-                        int i5 = (int) ((i4 + childCount2) / 2);
-                        l();
-                        o(f, i5);
-                        boolean p = p(d(), iArr, false);
-                        if (p) {
-                            i4 = i5 + 1;
-                            i3 = i5;
-                        } else {
-                            childCount2 = i5;
-                        }
-                        z4 = p;
-                    }
-                    if (i3 > 0 && !z4) {
-                        l();
-                        o(f, i3);
-                        p(d(), iArr, true);
-                    }
-                }
-            } else {
-                p(d(), iArr, true);
-            }
-            if (!this.u) {
-                int i6 = iArr[0];
-                int length = iArr.length;
-                for (int i7 = 0; i7 < length; i7++) {
-                    iArr[i7] = iArr[i7] - i6;
-                }
-            }
-            this.q = true;
-        }
-        return this.p;
+        boolean z = i == 1;
+        pagetablecell.valign_middle = z;
+        boolean z2 = i == 2;
+        pagetablecell.valign_bottom = z2;
+        int i2 = pagetablecell.flags;
+        int i3 = z ? i2 | 32 : i2 & (-33);
+        pagetablecell.flags = i3;
+        pagetablecell.flags = z2 ? i3 | 64 : i3 & (-65);
     }
 
-    public final int h() {
-        int i = this.c;
-        int i2 = TLObject.FLAG_31;
-        if (i != Integer.MIN_VALUE) {
+    public static int n(TL_iv.pageTableCell pagetablecell) {
+        int i = pagetablecell.colspan;
+        if (i != 0) {
             return i;
         }
-        zlb zlbVar = this.x;
-        int childCount = zlbVar.getChildCount();
-        int i3 = -1;
-        for (int i4 = 0; i4 < childCount; i4++) {
-            ulb ulbVar = zlbVar.e(i4).a;
-            tlb tlbVar = (this.a ? ulbVar.b : ulbVar.a).b;
-            i3 = Math.max(Math.max(Math.max(i3, tlbVar.a), tlbVar.b), tlbVar.a());
-        }
-        if (i3 != -1) {
-            i2 = i3;
-        }
-        int max = Math.max(0, i2);
-        this.c = max;
-        return max;
+        return 1;
     }
 
-    public final int i(int i) {
-        int mode = View.MeasureSpec.getMode(i);
-        int size = View.MeasureSpec.getSize(i);
-        vlb vlbVar = this.w;
-        vlb vlbVar2 = this.v;
-        if (mode == Integer.MIN_VALUE) {
-            vlbVar2.a = 0;
-            vlbVar.a = -size;
-            this.q = false;
-            return g()[e()];
+    public static int o(TL_iv.pageTableCell pagetablecell) {
+        int i = pagetablecell.rowspan;
+        if (i != 0) {
+            return i;
         }
-        if (mode == 0) {
-            vlbVar2.a = 0;
-            vlbVar.a = -100000;
-            this.q = false;
-            return g()[e()];
-        }
-        if (mode != 1073741824) {
-            return 0;
-        }
-        vlbVar2.a = size;
-        vlbVar.a = -size;
-        this.q = false;
-        return g()[e()];
+        return 1;
     }
 
-    public final void k() {
-        this.c = TLObject.FLAG_31;
-        this.d = null;
-        this.f = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.n = null;
-        this.p = null;
-        this.t = null;
-        this.s = false;
-        l();
-    }
-
-    public final void l() {
-        this.e = false;
-        this.g = false;
-        this.i = false;
-        this.k = false;
-        this.m = false;
-        this.o = false;
-        this.q = false;
-    }
-
-    public final void n(int i) {
-        if (i == Integer.MIN_VALUE || i >= h()) {
-            this.b = i;
-        } else {
-            zlb.h((this.a ? "column" : "row").concat("Count must be greater than or equal to the maximum of all grid indices (and spans) defined in the LayoutParams of each child"));
-            throw null;
-        }
-    }
-
-    public final void o(float f, int i) {
-        Arrays.fill(this.t, 0);
-        zlb zlbVar = this.x;
-        int childCount = zlbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            ulb ulbVar = zlbVar.e(i2).a;
-            float f2 = (this.a ? ulbVar.b : ulbVar.a).d;
-            if (f2 != 0.0f) {
-                int round = Math.round((i * f2) / f);
-                this.t[i2] = round;
-                i -= round;
-                f -= f2;
-            }
-        }
-    }
-
-    public final boolean p(nlb[] nlbVarArr, int[] iArr, boolean z) {
-        int e = e() + 1;
-        loop0: for (int i = 0; i < nlbVarArr.length; i++) {
-            Arrays.fill(iArr, 0);
-            for (int i2 = 0; i2 < e; i2++) {
-                boolean z2 = false;
-                for (nlb nlbVar : nlbVarArr) {
-                    z2 |= m(iArr, nlbVar);
-                }
-                if (!z2) {
-                    break loop0;
+    public final int a(TL_iv.pageTableCell pagetablecell) {
+        for (int i = 0; i < this.b; i++) {
+            for (int i2 = 0; i2 < this.c; i2++) {
+                if (this.d[i][i2] == pagetablecell) {
+                    return this.f[i][i2];
                 }
             }
-            if (!z) {
-                return false;
-            }
-            boolean[] zArr = new boolean[nlbVarArr.length];
-            for (int i3 = 0; i3 < e; i3++) {
-                int length = nlbVarArr.length;
-                for (int i4 = 0; i4 < length; i4++) {
-                    zArr[i4] = zArr[i4] | m(iArr, nlbVarArr[i4]);
+        }
+        return -1;
+    }
+
+    public final int b(TL_iv.pageTableCell pagetablecell) {
+        for (int i = 0; i < this.b; i++) {
+            for (int i2 = 0; i2 < this.c; i2++) {
+                if (this.d[i][i2] == pagetablecell) {
+                    return this.e[i][i2];
                 }
             }
-            int i5 = 0;
-            while (true) {
-                if (i5 >= nlbVarArr.length) {
-                    break;
+        }
+        return -1;
+    }
+
+    public final void i() {
+        int i;
+        int i2;
+        TL_iv.pageTableCell pagetablecell;
+        int i3;
+        int i4;
+        TL_iv.pageBlockTable pageblocktable = this.a;
+        ArrayList<TL_iv.pageTableRow> arrayList = pageblocktable.rows;
+        int i5 = 0;
+        this.b = arrayList == null ? 0 : arrayList.size();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            i = this.b;
+            if (i6 >= i) {
+                break;
+            }
+            TL_iv.pageTableRow pagetablerow = pageblocktable.rows.get(i6);
+            int i8 = 0;
+            for (int i9 = 0; i9 < pagetablerow.cells.size(); i9++) {
+                i8 += n(pagetablerow.cells.get(i9));
+            }
+            if (i8 > i7) {
+                i7 = i8;
+            }
+            i6++;
+        }
+        int i10 = 1;
+        TL_iv.pageTableCell[][] pagetablecellArr = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, Math.max(i, 1), Math.max(i7, 1));
+        int[] iArr = {Math.max(this.b, 1), Math.max(i7, 1)};
+        Class cls = Integer.TYPE;
+        int[][] iArr2 = (int[][]) Array.newInstance((Class<?>) cls, iArr);
+        int[][] iArr3 = (int[][]) Array.newInstance((Class<?>) cls, Math.max(this.b, 1), Math.max(i7, 1));
+        for (int i11 = 0; i11 < iArr2.length; i11++) {
+            for (int i12 = 0; i12 < iArr2[0].length; i12++) {
+                iArr2[i11][i12] = -1;
+                iArr3[i11][i12] = -1;
+            }
+        }
+        int i13 = 0;
+        int i14 = 0;
+        while (true) {
+            i2 = this.b;
+            if (i13 >= i2) {
+                break;
+            }
+            TL_iv.pageTableRow pagetablerow2 = pageblocktable.rows.get(i13);
+            int i15 = i10;
+            int i16 = i5;
+            int i17 = i16;
+            while (i16 < pagetablerow2.cells.size()) {
+                TL_iv.pageTableCell pagetablecell2 = pagetablerow2.cells.get(i16);
+                int n = n(pagetablecell2);
+                int i18 = i5;
+                int i19 = pagetablecell2.rowspan;
+                if (i19 == 0) {
+                    i19 = i15;
                 }
-                if (zArr[i5]) {
-                    nlb nlbVar2 = nlbVarArr[i5];
-                    tlb tlbVar = nlbVar2.a;
-                    if (tlbVar.a >= tlbVar.b) {
-                        nlbVar2.c = false;
-                        break;
+                while (i17 < i7 && pagetablecellArr[i13][i17] != null) {
+                    i17++;
+                }
+                int i20 = i17 + n;
+                if (i20 > i7) {
+                    i7 = Math.max(i20, i7 << 1);
+                    pagetablecell = pagetablecell2;
+                    int length = pagetablecellArr.length;
+                    i3 = i19;
+                    int[] iArr4 = new int[2];
+                    iArr4[i15] = i7;
+                    iArr4[i18] = length;
+                    TL_iv.pageTableCell[][] pagetablecellArr2 = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, iArr4);
+                    int i21 = i18;
+                    while (i21 < pagetablecellArr.length) {
+                        TL_iv.pageTableCell[] pagetablecellArr3 = pagetablecellArr[i21];
+                        int i22 = i21;
+                        int i23 = i13;
+                        int i24 = i18;
+                        System.arraycopy(pagetablecellArr3, i24, pagetablecellArr2[i22], i24, pagetablecellArr3.length);
+                        i21 = i22 + 1;
+                        pagetablecellArr = pagetablecellArr;
+                        i13 = i23;
+                        i18 = 0;
+                    }
+                    i4 = i13;
+                    iArr2 = e(iArr2, i7);
+                    iArr3 = e(iArr3, i7);
+                    pagetablecellArr = pagetablecellArr2;
+                } else {
+                    pagetablecell = pagetablecell2;
+                    i3 = i19;
+                    i4 = i13;
+                }
+                for (int i25 = i4; i25 < i4 + i3 && i25 < this.b; i25++) {
+                    for (int i26 = i17; i26 < i20; i26++) {
+                        pagetablecellArr[i25][i26] = pagetablecell;
+                        iArr2[i25][i26] = i4;
+                        iArr3[i25][i26] = i17;
                     }
                 }
-                i5++;
+                if (i20 > i14) {
+                    i14 = i20;
+                }
+                i16++;
+                i17 = i20;
+                i13 = i4;
+                i5 = 0;
+            }
+            i13++;
+            i10 = i15;
+            i5 = 0;
+        }
+        this.c = i14;
+        int max = Math.max(i2, i10);
+        int[] iArr5 = new int[2];
+        iArr5[i10] = Math.max(this.c, i10);
+        iArr5[0] = max;
+        this.d = (TL_iv.pageTableCell[][]) Array.newInstance((Class<?>) TL_iv.pageTableCell.class, iArr5);
+        int max2 = Math.max(this.b, i10);
+        int[] iArr6 = new int[2];
+        iArr6[i10] = Math.max(this.c, i10);
+        iArr6[0] = max2;
+        this.e = (int[][]) Array.newInstance((Class<?>) cls, iArr6);
+        int max3 = Math.max(this.b, i10);
+        int[] iArr7 = new int[2];
+        iArr7[i10] = Math.max(this.c, i10);
+        iArr7[0] = max3;
+        this.f = (int[][]) Array.newInstance((Class<?>) cls, iArr7);
+        for (int i27 = 0; i27 < this.b; i27++) {
+            for (int i28 = 0; i28 < this.c; i28++) {
+                TL_iv.pageTableCell[][] pagetablecellArr4 = this.d;
+                pagetablecellArr4[i27][i28] = pagetablecellArr[i27][i28];
+                this.e[i27][i28] = iArr2[i27][i28];
+                this.f[i27][i28] = iArr3[i27][i28];
+                if (pagetablecellArr4[i27][i28] == null) {
+                    TL_iv.pageTableCell f = f();
+                    this.d[i27][i28] = f;
+                    this.e[i27][i28] = i27;
+                    this.f[i27][i28] = i28;
+                    pageblocktable.rows.get(i27).cells.add(f);
+                }
             }
         }
-        return true;
+        ArrayList arrayList2 = this.g;
+        arrayList2.clear();
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        for (int i29 = 0; i29 < this.b; i29++) {
+            int i30 = 0;
+            while (true) {
+                int i31 = this.c;
+                if (i30 < i31) {
+                    if (i29 >= 0 && i30 >= 0 && i29 < this.b && i30 < i31 && this.e[i29][i30] == i29 && this.f[i29][i30] == i30 && linkedHashSet.add(this.d[i29][i30])) {
+                        arrayList2.add(this.d[i29][i30]);
+                    }
+                    i30++;
+                }
+            }
+        }
     }
 
-    public final nlb[] q(ArrayList arrayList) {
-        e5c e5cVar = new e5c(this, (nlb[]) arrayList.toArray(new nlb[0]));
-        int length = ((nlb[][]) e5cVar.d).length;
-        for (int i = 0; i < length; i++) {
-            e5cVar.w(i);
+    public final void j(IdentityHashMap identityHashMap, int i) {
+        TL_iv.pageBlockTable pageblocktable = this.a;
+        pageblocktable.rows.clear();
+        for (int i2 = 0; i2 < i; i2++) {
+            TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+            pagetablerow.cells = new ArrayList<>();
+            ArrayList arrayList = new ArrayList();
+            for (Map.Entry entry : identityHashMap.entrySet()) {
+                if (((int[]) entry.getValue())[0] == i2) {
+                    arrayList.add((TL_iv.pageTableCell) entry.getKey());
+                }
+            }
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new mn1(identityHashMap, (byte) 3)));
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                TL_iv.pageTableCell pagetablecell = (TL_iv.pageTableCell) obj;
+                int[] iArr = (int[]) identityHashMap.get(pagetablecell);
+                int i4 = iArr[2];
+                if (i4 <= 1) {
+                    i4 = 0;
+                }
+                pagetablecell.rowspan = i4;
+                int i5 = iArr[3];
+                if (i5 <= 1) {
+                    i5 = 0;
+                }
+                pagetablecell.colspan = i5;
+                int i6 = pagetablecell.flags;
+                int i7 = i4 != 0 ? i6 | 4 : i6 & (-5);
+                pagetablecell.flags = i7;
+                pagetablecell.flags = i5 != 0 ? i7 | 2 : i7 & (-3);
+                pagetablerow.cells.add(pagetablecell);
+            }
+            pageblocktable.rows.add(pagetablerow);
         }
-        return (nlb[]) e5cVar.c;
+    }
+
+    public final boolean p(TL_iv.pageTableCell pagetablecell) {
+        int b = b(pagetablecell);
+        int a = a(pagetablecell);
+        if (b >= 0 && a >= 0) {
+            int i = pagetablecell.rowspan;
+            if (i == 0) {
+                i = 1;
+            }
+            int i2 = pagetablecell.colspan;
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            if (i > 1 || i2 > 1) {
+                pagetablecell.rowspan = 0;
+                pagetablecell.colspan = 0;
+                pagetablecell.flags &= -7;
+                for (int i3 = b; i3 < b + i && i3 < this.b; i3++) {
+                    TL_iv.pageTableRow pagetablerow = this.a.rows.get(i3);
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList<TL_iv.pageTableCell> arrayList2 = pagetablerow.cells;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TL_iv.pageTableCell pagetablecell2 = arrayList2.get(i4);
+                        i4++;
+                        TL_iv.pageTableCell pagetablecell3 = pagetablecell2;
+                        arrayList.add(new Object[]{pagetablecell3, Integer.valueOf(a(pagetablecell3))});
+                    }
+                    for (int i5 = a; i5 < a + i2; i5++) {
+                        if (i3 != b || i5 != a) {
+                            TL_iv.pageTableCell pagetablecell4 = new TL_iv.pageTableCell();
+                            pagetablecell4.header = pagetablecell.header;
+                            pagetablecell4.align_center = pagetablecell.align_center;
+                            pagetablecell4.align_right = pagetablecell.align_right;
+                            pagetablecell4.valign_middle = pagetablecell.valign_middle;
+                            pagetablecell4.valign_bottom = pagetablecell.valign_bottom;
+                            c(pagetablecell4, "");
+                            arrayList.add(new Object[]{pagetablecell4, Integer.valueOf(i5)});
+                        }
+                    }
+                    Collections.sort(arrayList, Comparator$-CC.comparingInt(new mm((byte) 22)));
+                    pagetablerow.cells.clear();
+                    int size2 = arrayList.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj = arrayList.get(i6);
+                        i6++;
+                        pagetablerow.cells.add((TL_iv.pageTableCell) ((Object[]) obj)[0]);
+                    }
+                }
+                i();
+                return true;
+            }
+        }
+        return false;
     }
 }

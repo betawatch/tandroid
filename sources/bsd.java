@@ -1,21 +1,22 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bsd extends an5 {
-    public final /* synthetic */ Boolean b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class bsd extends oue {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public bsd(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    public bsd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    @Override // an5
-    public final void T(Status status) {
-        g3f.a(status, this.b, this.c);
+    @Override // uze
+    public final void t(jde jdeVar) {
+        u2f.a(jdeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override // uze
+    public final void zze() {
     }
 }

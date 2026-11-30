@@ -1,13 +1,25 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public interface s63 {
+    long I(long j, long j2);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class s63 extends GestureDetector.SimpleOnGestureListener {
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        return true;
-    }
+    boolean R();
+
+    long V();
+
+    long Y(long j);
+
+    long a0(long j, long j2);
+
+    long f(long j);
+
+    long j(long j, long j2);
+
+    long r(long j, long j2);
+
+    long v(long j, long j2);
+
+    v49 z(long j);
 }

@@ -1,45 +1,79 @@
 // default package
 
-import java.util.HashMap;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class no2 {
-    public static final no2 a;
-    public static final HashMap b;
-    public static final /* synthetic */ no2[] c;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    no2 EF0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class no2 extends sac {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        no2 no2Var = new no2("X86_32", 0);
-        no2 no2Var2 = new no2("X86_64", 1);
-        no2 no2Var3 = new no2("ARM_UNKNOWN", 2);
-        no2 no2Var4 = new no2("PPC", 3);
-        no2 no2Var5 = new no2("PPC64", 4);
-        no2 no2Var6 = new no2("ARMV6", 5);
-        no2 no2Var7 = new no2("ARMV7", 6);
-        no2 no2Var8 = new no2("UNKNOWN", 7);
-        a = no2Var8;
-        no2 no2Var9 = new no2("ARMV7S", 8);
-        no2 no2Var10 = new no2("ARM64", 9);
-        c = new no2[]{no2Var, no2Var2, no2Var3, no2Var4, no2Var5, no2Var6, no2Var7, no2Var8, no2Var9, no2Var10};
-        HashMap hashMap = new HashMap(4);
-        b = hashMap;
-        hashMap.put("armeabi-v7a", no2Var7);
-        hashMap.put("armeabi", no2Var6);
-        hashMap.put("arm64-v8a", no2Var10);
-        hashMap.put("x86", no2Var);
+        sac.h(new no2());
     }
 
-    public static no2 valueOf(String str) {
-        return (no2) Enum.valueOf(no2.class, str);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        oo2 oo2Var = (oo2) view;
+        mo2 mo2Var = (mo2) tacVar.H;
+        TLRPC.User user = mo2Var.b;
+        long j = mo2Var.a;
+        lo2 lo2Var = (lo2) tacVar.I;
+        boolean z2 = mo2Var.c;
+        boolean z3 = !tacVar.j;
+        int i = oo2.I;
+        TextView textView = oo2Var.d;
+        oo2Var.F = lo2Var;
+        oo2Var.G = j;
+        oo2Var.H = user.id;
+        int i2 = oo2Var.b;
+        TLRPC.Chat M0 = ce7.s1(i2).M0(Long.valueOf(-j));
+        TLRPC.User X1 = ce7.s1(i2).X1(Long.valueOf(j));
+        oo2Var.f.setText(fg3.k(pdc.t0, j));
+        oo2Var.h.setText(gl.N2(sc6.a0(null, null, X1 != null ? 2131751855 : fd2.V(M0) ? 2131751854 : 2131751853, fg3.t(user)), pqb.Zl, null, new jc((byte) 10), false));
+        if (X1 != null) {
+            textView.setVisibility(8);
+        } else if (M0 == null || M0.participants_count <= 0) {
+            textView.setVisibility(8);
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(oo2Var.s, 0, 1, 33);
+            long j2 = M0.participants_count;
+            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? sc6.E(j2, ',') : gl.p0((int) j2, 1000000)));
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
+        }
+        TextView textView2 = oo2Var.n;
+        if (z2) {
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(8);
+        }
+        oo2Var.y = z3;
+        de0 de0Var = oo2Var.c;
+        if (X1 != null) {
+            de0Var.g(X1, new rb0(0, X1));
+        } else {
+            de0Var.g(M0, new rb0(M0));
+        }
+        oo2Var.e.g(user, new rb0(0, user));
     }
 
-    public static no2[] values() {
-        return (no2[]) c.clone();
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        oo2 oo2Var = new oo2(i, kqbVar, context);
+        oo2Var.setLayoutParams(new z99(-1, -2));
+        oo2Var.setClickable(false);
+        return oo2Var;
+    }
+
+    @Override // sac
+    public final boolean e(tac tacVar, tac tacVar2) {
+        mo2 mo2Var = (mo2) tacVar.H;
+        mo2 mo2Var2 = (mo2) tacVar2.H;
+        return mo2Var.a == mo2Var2.a && fg3.d(mo2Var.b) == fg3.d(mo2Var2.b);
     }
 }

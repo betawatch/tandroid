@@ -1,47 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ukf extends c4 {
-    public static final Parcelable.Creator<ukf> CREATOR = new wnf((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+public final class ukf {
+    public static final lgd b = lgd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    public static ukf b(wn3 wn3Var) {
-        ukf ukfVar = new ukf();
-        rd0 rd0Var = (rd0) wn3Var.b;
-        ukfVar.a = rd0Var.a;
-        ukfVar.b = rd0Var.b;
-        ukfVar.e = rd0Var.c;
-        ukfVar.c = 0;
-        ukfVar.d = 0L;
-        return ukfVar;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        m1f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        m1f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        m1f.s(parcel, r);
+    public ukf(Context context, xla xlaVar) {
+        context.getPackageName();
+        rn2.a(context);
+        synchronized (rlf.class) {
+            byte b2 = 0;
+            if (rlf.b == null) {
+                rlf.b = new rlf(b2);
+            }
+        }
+        this.a = "common";
+        wj6.v();
+        wj6.G(new bi7(this, (byte) 8));
+        wj6.v();
+        Objects.requireNonNull(xlaVar);
+        wj6.G(new w4f(xlaVar, (byte) 3));
+        lgd lgdVar = b;
+        if (lgdVar.containsKey("common")) {
+            ft3.d(context, (String) lgdVar.get("common"), false);
+        }
     }
 }

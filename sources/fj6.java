@@ -1,66 +1,78 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class fj6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gj6 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public abstract class fj6 extends hs2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public /* synthetic */ fj6(gj6 gj6Var, byte b) {
-        this.a = b;
-        this.b = gj6Var;
+    public fj6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gj6 gj6Var = this.b;
-        switch (b) {
-            case 0:
-                if (hm.A1()) {
-                    gj6Var.h.requestFocus();
-                    break;
-                }
-                break;
-            default:
-                if (gj6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) gj6Var.getParent()).removeView(gj6Var);
-                }
-                gj6Var.c.setVisibility(0);
-                break;
+    @Override // hs2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
+        }
+        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
+            return false;
+        }
+        long max = Math.max(this.e, Math.min(this.f, (long) d));
+        if (max == f()) {
+            return false;
+        }
+        this.i = max;
+        this.h = true;
+        editor.putLong(e(), max);
+        return true;
+    }
+
+    @Override // hs2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // hs2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.h = false;
+                return;
+            }
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+            this.h = true;
+        } catch (ClassCastException e) {
+            yc4.g(e, true);
+            this.h = false;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                gj6 gj6Var = this.b;
-                gj6Var.c.setVisibility(8);
-                int measuredWidth = (int) (gj6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (gj6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(brb.w0(null, brb.d6, false));
-                gj6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / op7.f2));
-                gj6Var.d.setBackground(new BitmapDrawable(gj6Var.getContext().getResources(), createBitmap));
-                gj6Var.d.setAlpha(0.0f);
-                gj6Var.d.setVisibility(0);
-                gj6Var.b.addView(gj6Var);
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public final long f() {
+        if (this.h) {
+            return this.i;
         }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

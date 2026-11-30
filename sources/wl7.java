@@ -1,129 +1,267 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.Writer;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.logging.Level;
+import java.util.zip.GZIPOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wl7 {
-    public final LinkedHashMap a;
-    public final rk6 b;
+public final class wl7 implements Closeable {
+    public final int a;
+    public final String b;
+    public final InputStream c;
+    public final long d;
+    public final iz1 e = new iz1(this, (byte) 1);
+    public final HashMap f = new HashMap();
+    public int h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public wl7(LinkedHashMap linkedHashMap, boolean z) {
-        this.a = linkedHashMap;
-        this.b = new rk6(z);
+    public wl7(int i, String str, InputStream inputStream, long j) {
+        this.a = i;
+        this.b = str;
+        this.c = inputStream;
+        this.d = j;
+        this.n = j < 0;
+        this.s = true;
     }
 
-    public final Map a() {
-        a08 a08Var;
-        Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = um6.b(bn2.c(entrySet, 10));
-        if (b < 16) {
-            b = 16;
+    public static void c(PrintWriter printWriter, String str, String str2) {
+        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
+    }
+
+    public final String a(String str) {
+        return (String) this.f.get(str.toLowerCase());
+    }
+
+    public final boolean b() {
+        return "close".equals(a("connection"));
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        InputStream inputStream = this.c;
+        if (inputStream != null) {
+            inputStream.close();
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
-        for (Map.Entry entry : entrySet) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr = (byte[]) value;
-                a08Var = new a08(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
-            } else {
-                a08Var = new a08(entry.getKey(), entry.getValue());
+    }
+
+    public final void d(OutputStream outputStream) {
+        int i;
+        String str = this.b;
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
+        int i2 = this.a;
+        try {
+            if (i2 == 0) {
+                throw new Error("sendResponse(): Status can't be null.");
             }
-            linkedHashMap.put(a08Var.a, a08Var.b);
-        }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
-        unmodifiableMap.getClass();
-        return unmodifiableMap;
-    }
-
-    public final void b() {
-        if (((AtomicBoolean) this.b.b).get()) {
-            okb.g("Do mutate preferences once returned to DataStore.");
-        }
-    }
-
-    public final void c(lm8 lm8Var, Object obj) {
-        lm8Var.getClass();
-        d(lm8Var, obj);
-    }
-
-    public final void d(lm8 lm8Var, Object obj) {
-        lm8Var.getClass();
-        b();
-        LinkedHashMap linkedHashMap = this.a;
-        if (obj == null) {
-            b();
-            linkedHashMap.remove(lm8Var);
-        } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(zm2.m((Set) obj));
-            unmodifiableSet.getClass();
-            linkedHashMap.put(lm8Var, unmodifiableSet);
-        } else if (!(obj instanceof byte[])) {
-            linkedHashMap.put(lm8Var, obj);
-        } else {
-            byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(lm8Var, Arrays.copyOf(bArr, bArr.length));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof wl7) {
-            LinkedHashMap linkedHashMap = ((wl7) obj).a;
-            LinkedHashMap linkedHashMap2 = this.a;
-            if (linkedHashMap != linkedHashMap2) {
-                if (linkedHashMap.size() == linkedHashMap2.size()) {
-                    if (!linkedHashMap.isEmpty()) {
-                        for (Map.Entry entry : linkedHashMap.entrySet()) {
-                            Object obj2 = linkedHashMap2.get(entry.getKey());
-                            if (obj2 != null) {
-                                Object value = entry.getValue();
-                                if (!(value instanceof byte[])) {
-                                    z = pt5.a(value, obj2);
-                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
-                                    z = true;
-                                }
-                                if (z) {
-                                }
-                            }
-                            z = false;
-                            if (z) {
-                            }
-                        }
-                    }
+            String str2 = new sl7(str).b;
+            if (str2 == null) {
+                str2 = "US-ASCII";
+            }
+            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
+            PrintWriter append = printWriter.append("HTTP/1.1 ");
+            StringBuilder sb = new StringBuilder("");
+            switch (i2) {
+                case 1:
+                    i = 101;
+                    break;
+                case 2:
+                    i = ep7.d3;
+                    break;
+                case 3:
+                    i = ep7.e3;
+                    break;
+                case 4:
+                    i = ep7.f3;
+                    break;
+                case 5:
+                    i = ep7.h3;
+                    break;
+                case 6:
+                    i = ep7.j3;
+                    break;
+                case 7:
+                    i = ep7.k3;
+                    break;
+                case 8:
+                    i = ep7.X4;
+                    break;
+                case 9:
+                    i = ep7.Y4;
+                    break;
+                case 10:
+                    i = ep7.Z4;
+                    break;
+                case 11:
+                    i = ep7.a5;
+                    break;
+                case 12:
+                    i = ep7.d5;
+                    break;
+                case 13:
+                    i = 400;
+                    break;
+                case 14:
+                    i = 401;
+                    break;
+                case 15:
+                    i = 403;
+                    break;
+                case 16:
+                    i = 404;
+                    break;
+                case 17:
+                    i = 405;
+                    break;
+                case 18:
+                    i = 406;
+                    break;
+                case 19:
+                    i = 408;
+                    break;
+                case 20:
+                    i = 409;
+                    break;
+                case 21:
+                    i = 410;
+                    break;
+                case 22:
+                    i = 411;
+                    break;
+                case 23:
+                    i = 412;
+                    break;
+                case 24:
+                    i = 413;
+                    break;
+                case 25:
+                    i = 415;
+                    break;
+                case 26:
+                    i = 416;
+                    break;
+                case 27:
+                    i = 417;
+                    break;
+                case 28:
+                    i = 429;
+                    break;
+                case 29:
+                    i = 500;
+                    break;
+                case ep7.S /* 30 */:
+                    i = 501;
+                    break;
+                case 31:
+                    i = 503;
+                    break;
+                case 32:
+                    i = 505;
+                    break;
+                default:
+                    throw null;
+            }
+            sb.append(i);
+            sb.append(" ");
+            sb.append(uv6.b(i2));
+            append.append(sb.toString()).append(" \r\n");
+            if (str != null) {
+                c(printWriter, "Content-Type", str);
+            }
+            if (a("date") == null) {
+                c(printWriter, "Date", simpleDateFormat.format(new Date()));
+            }
+            for (Map.Entry entry : this.e.entrySet()) {
+                c(printWriter, (String) entry.getKey(), (String) entry.getValue());
+            }
+            if (a("connection") == null) {
+                c(printWriter, "Connection", this.s ? "keep-alive" : "close");
+            }
+            if (a("content-length") != null) {
+                this.r = false;
+            }
+            if (this.r) {
+                c(printWriter, "Content-Encoding", "gzip");
+                this.n = true;
+            }
+            InputStream inputStream = this.c;
+            long j = inputStream != null ? this.d : 0L;
+            if (this.h != 5 && this.n) {
+                c(printWriter, "Transfer-Encoding", "chunked");
+            } else if (!this.r) {
+                j = f(printWriter, j);
+            }
+            printWriter.append("\r\n");
+            printWriter.flush();
+            if (this.h != 5 && this.n) {
+                vl7 vl7Var = new vl7(outputStream);
+                if (this.r) {
+                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(vl7Var);
+                    e(gZIPOutputStream, -1L);
+                    gZIPOutputStream.finish();
+                } else {
+                    e(vl7Var, -1L);
                 }
+                vl7Var.a();
+            } else if (this.r) {
+                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
+                e(gZIPOutputStream2, -1L);
+                gZIPOutputStream2.finish();
+            } else {
+                e(outputStream, j);
             }
-            return true;
+            outputStream.flush();
+            yl7.c(inputStream);
+        } catch (IOException e) {
+            yl7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
         }
-        return false;
     }
 
-    public final int hashCode() {
-        Iterator it = this.a.entrySet().iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object value = ((Map.Entry) it.next()).getValue();
-            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
+    public final void e(OutputStream outputStream, long j) {
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        boolean z = j == -1;
+        while (true) {
+            if (j <= 0 && !z) {
+                return;
+            }
+            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
+            if (read <= 0) {
+                return;
+            }
+            outputStream.write(bArr, 0, read);
+            if (!z) {
+                j -= read;
+            }
         }
-        return i;
     }
 
-    public final String toString() {
-        return zm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", ce4.d, 24);
-    }
-
-    public /* synthetic */ wl7(boolean z) {
-        this(new LinkedHashMap(), z);
+    public final long f(PrintWriter printWriter, long j) {
+        String a = a("content-length");
+        if (a != null) {
+            try {
+                j = Long.parseLong(a);
+            } catch (NumberFormatException unused) {
+                yl7.d.severe("content-length was no number ".concat(a));
+            }
+        }
+        printWriter.print("Content-Length: " + j + "\r\n");
+        return j;
     }
 }

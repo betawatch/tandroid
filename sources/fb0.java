@@ -1,42 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fb0 extends mn7 {
-    public final ln7 a;
-    public final kn7 b;
+import android.app.Activity;
 
-    public fb0(ln7 ln7Var, kn7 kn7Var) {
-        this.a = ln7Var;
-        this.b = kn7Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class fb0 extends nb0 {
+    public final /* synthetic */ eb0 H;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fb0(ob0 ob0Var, Activity activity, eb0 eb0Var) {
+        super(ob0Var, activity);
+        this.H = eb0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof mn7) {
-            mn7 mn7Var = (mn7) obj;
-            ln7 ln7Var = this.a;
-            if (ln7Var != null ? ln7Var.equals(((fb0) mn7Var).a) : ((fb0) mn7Var).a == null) {
-                kn7 kn7Var = this.b;
-                fb0 fb0Var = (fb0) mn7Var;
-                if (kn7Var != null ? kn7Var.equals(fb0Var.b) : fb0Var.b == null) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        ln7 ln7Var = this.a;
-        int hashCode = ((ln7Var == null ? 0 : ln7Var.hashCode()) ^ 1000003) * 1000003;
-        kn7 kn7Var = this.b;
-        return hashCode ^ (kn7Var != null ? kn7Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+    @Override // nb0, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.H.invalidate();
     }
 }

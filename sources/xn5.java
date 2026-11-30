@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class xn5 {
-    public static final lm8 c = new lm8("|S||P|");
-    public static final lm8 d = new lm8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final ww5 a;
-    public final String b;
+import j$.util.concurrent.ConcurrentHashMap;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
-    
-        if (r1.isEmpty() != false) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public xn5(oj4 oj4Var) {
-        oj4Var.a();
-        this.a = new ww5(oj4Var.a, "com.google.android.gms.appid");
-        oj4Var.a();
-        dk4 dk4Var = oj4Var.c;
-        String str = dk4Var.e;
-        if (str == null) {
-            oj4Var.a();
-            str = dk4Var.b;
-            if (str.startsWith("1:") || str.startsWith("2:")) {
-                String[] split = str.split(":");
-                if (split.length == 4) {
-                    str = split[1];
-                }
-                str = null;
-            }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xn5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yn5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ xn5(yn5 yn5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = yn5Var;
+        this.c = j;
+        this.d = j2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yn5 yn5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = yn5Var.i.u;
+                String str = yn5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                gl.d3(new xn5(yn5Var, j, j2, (byte) 1));
+                break;
+            default:
+                yn5 yn5Var2 = this.b;
+                ep7.f(yn5Var2.h).k(ep7.X1, yn5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
         }
-        this.b = str;
     }
 }

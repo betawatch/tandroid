@@ -1,48 +1,48 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import org.json.JSONObject;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class t55 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_wallet.tonConnectSession b;
+public final class t55 {
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final w55 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public /* synthetic */ t55(TL_wallet.tonConnectSession tonconnectsession, byte b) {
-        this.a = b;
-        this.b = tonconnectsession;
-    }
-
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-        switch (this.a) {
-            case 0:
-                if (tonconnectsession.id == this.b.id) {
-                }
-                break;
-            default:
-                if (tonconnectsession.id == this.b.id) {
-                }
-                break;
+    public t55(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new w55(jSONObject.getJSONObject("transaction"));
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
         }
-        return false;
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

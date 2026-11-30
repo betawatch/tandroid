@@ -1,63 +1,60 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hi1 implements ValueAnimator.AnimatorUpdateListener {
+public final class hi1 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public boolean b = false;
-    public final /* synthetic */ kp7 c;
 
-    public /* synthetic */ hi1(kp7 kp7Var, byte b) {
-        this.a = b;
-        this.c = kp7Var;
+    public hi1(gac gacVar) {
+        this.a = (byte) 2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        kp7 kp7Var = this.c;
-        switch (b) {
-            case 0:
-                wi1 wi1Var = (wi1) kp7Var;
-                wi1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wi1Var.n0.invalidate();
-                if (!this.b && wi1Var.o0 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 1:
-                p68 p68Var = (p68) kp7Var;
-                p68Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p68Var.Y.invalidate();
-                if (!this.b && p68Var.Z > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 2:
-                seb sebVar = (seb) kp7Var;
-                sebVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ceb cebVar = sebVar.E2;
-                if (cebVar != null) {
-                    cebVar.invalidate();
-                }
-                if (!this.b && sebVar.F2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            default:
-                stb stbVar = (stb) kp7Var;
-                stbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                stbVar.j2.invalidate();
-                if (!this.b && stbVar.k2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public /* synthetic */ hi1(byte b) {
+        this.a = b;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(Editable editable) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

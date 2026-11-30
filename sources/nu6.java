@@ -1,22 +1,24 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class nu6 extends IOException {
-    public final v83 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
+public final class nu6 {
+    public final byte a;
+    public final int b;
+    public final ip4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-    public nu6(v83 v83Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = v83Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nu6(int i, int i2, ip4 ip4Var, int i3, Object obj, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = ip4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

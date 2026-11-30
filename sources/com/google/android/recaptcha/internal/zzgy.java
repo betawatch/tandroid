@@ -3,30 +3,30 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentValues;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-final class zzgy extends yib implements kt4 {
+final class zzgy extends oib implements ft4 {
     final /* synthetic */ zzgz zza;
     final /* synthetic */ zzzm zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgy(zzgz zzgzVar, zzzm zzzmVar, fy2 fy2Var) {
-        super(2, fy2Var);
+    public zzgy(zzgz zzgzVar, zzzm zzzmVar, ix2 ix2Var) {
+        super(2, ix2Var);
         this.zza = zzgzVar;
         this.zzb = zzzmVar;
     }
 
-    @Override // qg0
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        return new zzgy(this.zza, this.zzb, fy2Var);
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        return new zzgy(this.zza, this.zzb, ix2Var);
     }
 
-    @Override // kt4
+    @Override // ft4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgy) create((az2) obj, (fy2) obj2)).invokeSuspend(icc.a);
+        return ((zzgy) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbc.a);
     }
 
-    @Override // qg0
+    @Override // qf0
     public final Object invokeSuspend(Object obj) {
         zzgo zzgoVar;
         zzgo zzgoVar2;
@@ -34,7 +34,7 @@ final class zzgy extends yib implements kt4 {
         zzgo zzgoVar4;
         zzgo zzgoVar5;
         zzgo zzgoVar6;
-        w0f.b(obj);
+        k0f.b(obj);
         zzzm zzzmVar = this.zzb;
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
@@ -51,7 +51,7 @@ final class zzgy extends yib implements kt4 {
                 int zzb = zzgoVar3.zzb() - 500;
                 if (zzb > 0) {
                     zzgoVar5 = zzgzVar.zzc;
-                    List g = zm2.g(zzgoVar5.zzd(), zzb);
+                    List g = bm2.g(zzgoVar5.zzd(), zzb);
                     zzgoVar6 = zzgzVar.zzc;
                     zzgoVar6.zza(g);
                 }
@@ -61,6 +61,6 @@ final class zzgy extends yib implements kt4 {
                 }
             }
         }
-        return icc.a;
+        return xbc.a;
     }
 }

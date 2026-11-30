@@ -1,7 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface nn5 {
-    boolean e(int i, int i2, int i3, int i4, int i5);
+public final class nn5 extends iq {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ ho5 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nn5(ho5 ho5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = ho5Var;
+    }
+
+    @Override // iq
+    public final void e(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        ho5 ho5Var = this.f;
+        switch (b) {
+            case 0:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                String str2 = ho5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) ho5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            gl.y2(arrayList);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
+                String str3 = ho5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) ho5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            gl.y2(arrayList2);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                Integer num3 = (Integer) ho5Var.a.get(str);
+                boolean z = bitmapDrawable3 instanceof km;
+                if (z) {
+                    ho5Var.f.remove((km) bitmapDrawable3);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((km) bitmapDrawable3).u();
+                    }
+                    if (bitmapDrawable3 instanceof j49) {
+                        ((j49) bitmapDrawable3).x(false);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // iq
+    public final Object l(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof km) {
+                    this.f.f.add((km) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.l(str, bitmapDrawable);
+            default:
+                return super.l(str, obj);
+        }
+    }
+
+    @Override // iq
+    public final int q(Object obj) {
+        switch (this.e) {
+        }
+        return ho5.Z((BitmapDrawable) obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nn5(ho5 ho5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = ho5Var;
+    }
 }

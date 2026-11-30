@@ -1,58 +1,64 @@
 // default package
 
+import android.content.Context;
+import android.content.ContextWrapper;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class br implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class br implements View.OnClickListener {
+    public final View a;
+    public final String b;
+    public Method c;
+    public Context d;
 
-    public /* synthetic */ br(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public br(View view, String str) {
+        this.a = view;
+        this.b = str;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        View view;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ViewTreeObserver viewTreeObserver = ((cr) obj2).X.getViewTreeObserver();
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.removeGlobalOnLayoutListener((uq) obj);
-                    break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        Method method;
+        Method method2 = this.c;
+        if (method2 == null) {
+            View view2 = this.a;
+            Context context = view2.getContext();
+            while (true) {
+                String str2 = this.b;
+                if (context == null) {
+                    int id = view2.getId();
+                    if (id == -1) {
+                        str = "";
+                    } else {
+                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
+                    }
+                    StringBuilder p = km8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
+                    p.append(view2.getClass());
+                    p.append(str);
+                    throw new IllegalStateException(p.toString());
                 }
-                break;
-            default:
-                bw5 bw5Var = (bw5) obj2;
-                bw5Var.m = null;
-                bw5Var.v((ViewGroup) obj);
-                View view2 = bw5Var.v0;
-                if (view2 != null) {
-                    view2.setPressed(false);
-                    bw5Var.v0 = null;
+                try {
+                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
+                        this.c = method;
+                        this.d = context;
+                        method2 = method;
+                        break;
+                    }
+                } catch (NoSuchMethodException unused) {
                 }
-                if (bw5Var.u0 != null && (view = bw5Var.f) != null) {
-                    view.setOnTouchListener(null);
-                }
-                bw5Var.u0 = null;
-                bw5Var.O();
-                Runnable runnable = bw5Var.p;
-                if (runnable != null) {
-                    runnable.run();
-                    bw5Var.p = null;
-                    break;
-                }
-                break;
+                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
+            }
+        }
+        try {
+            method2.invoke(this.d, view);
+        } catch (IllegalAccessException e) {
+            bv3.f("Could not execute non-public method for android:onClick", e);
+        } catch (InvocationTargetException e2) {
+            bv3.f("Could not execute method for android:onClick", e2);
         }
     }
 }

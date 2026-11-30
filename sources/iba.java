@@ -1,108 +1,130 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class iba implements hba, y81 {
-    public final hba a;
-    public final String b;
-    public final Set c;
+public abstract class iba {
+    public static final mf6 b = new mf6("Session", null);
+    public final whd a;
 
-    public iba(hba hbaVar) {
-        Set set;
-        hbaVar.getClass();
-        this.a = hbaVar;
-        this.b = hbaVar.a() + '?';
-        if (hbaVar instanceof y81) {
-            set = ((y81) hbaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(hbaVar.f());
-            int f = hbaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(hbaVar.g(i));
-            }
-            set = hashSet;
+    public iba(Context context, String str, String str2) {
+        whd whdVar;
+        try {
+            whdVar = jed.b(context).b0(str, str2, new hdd(this));
+        } catch (RemoteException | hi7 e) {
+            jed.a.a(e, "Unable to call %s on %s.", "newSessionImpl", efd.class.getSimpleName());
+            whdVar = null;
         }
-        this.c = set;
+        this.a = whdVar;
     }
 
-    @Override // hba
     public final String a() {
-        return this.b;
-    }
-
-    @Override // y81
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // hba
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // hba
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // hba
-    public final y1f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        vye.e("Must be called from the main thread.");
+        whd whdVar = this.a;
+        if (whdVar != null) {
+            try {
+                jhd jhdVar = (jhd) whdVar;
+                Parcel T = jhdVar.T(jhdVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", whd.class.getSimpleName());
+            }
         }
-        if (obj instanceof iba) {
-            return pt5.a(this.a, ((iba) obj).a);
+        return null;
+    }
+
+    public final boolean b() {
+        vye.e("Must be called from the main thread.");
+        whd whdVar = this.a;
+        if (whdVar != null) {
+            try {
+                jhd jhdVar = (jhd) whdVar;
+                Parcel T = jhdVar.T(jhdVar.R(), 5);
+                int i = xnd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", whd.class.getSimpleName());
+            }
         }
         return false;
     }
 
-    @Override // hba
-    public final int f() {
-        return this.a.f();
+    public final boolean c() {
+        vye.e("Must be called from the main thread.");
+        whd whdVar = this.a;
+        if (whdVar != null) {
+            try {
+                jhd jhdVar = (jhd) whdVar;
+                Parcel T = jhdVar.T(jhdVar.R(), 6);
+                int i = xnd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", whd.class.getSimpleName());
+            }
+        }
+        return false;
     }
 
-    @Override // hba
-    public final String g(int i) {
-        return this.a.g(i);
+    public final void d(int i) {
+        whd whdVar = this.a;
+        if (whdVar == null) {
+            return;
+        }
+        try {
+            jhd jhdVar = (jhd) whdVar;
+            Parcel R = jhdVar.R();
+            R.writeInt(i);
+            jhdVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", whd.class.getSimpleName());
+        }
     }
 
-    @Override // hba
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
+    public final int e() {
+        vye.e("Must be called from the main thread.");
+        whd whdVar = this.a;
+        if (whdVar != null) {
+            try {
+                jhd jhdVar = (jhd) whdVar;
+                Parcel T = jhdVar.T(jhdVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    jhd jhdVar2 = (jhd) whdVar;
+                    Parcel T2 = jhdVar2.T(jhdVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", whd.class.getSimpleName());
+            }
+        }
+        return 0;
     }
 
-    @Override // hba
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // hba
-    public final hba i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // hba
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    public final zl5 f() {
+        whd whdVar = this.a;
+        if (whdVar != null) {
+            try {
+                jhd jhdVar = (jhd) whdVar;
+                Parcel T = jhdVar.T(jhdVar.R(), 1);
+                zl5 T2 = ws7.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", whd.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

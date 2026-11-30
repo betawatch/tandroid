@@ -1,132 +1,57 @@
 // default package
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class vrd extends mqd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient vrd w;
+public final class vrd extends r6d {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public vrd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static ytd E(Comparator comparator) {
-        if (ctd.b == comparator) {
-            return ytd.y;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vrd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                break;
+            default:
+                this.c = taskCompletionSource;
+                break;
         }
-        dod dodVar = xpd.n;
-        return new ytd(otd.w, comparator);
     }
 
-    @Override // java.util.NavigableSet
-    /* renamed from: C, reason: merged with bridge method [inline-methods] */
-    public final vrd descendingSet() {
-        vrd vrdVar = this.w;
-        if (vrdVar == null) {
-            ytd ytdVar = (ytd) this;
-            Comparator reverseOrder = Collections.reverseOrder(ytdVar.s);
-            vrdVar = ytdVar.isEmpty() ? E(reverseOrder) : new ytd(ytdVar.x.y(), reverseOrder);
-            this.w = vrdVar;
-            vrdVar.w = this;
+    @Override // r6d
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) fod.a(parcel, Status.CREATOR);
+                    Location location = (Location) fod.a(parcel, Location.CREATOR);
+                    fod.b(parcel);
+                    u2f.a(status, location, taskCompletionSource);
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    te6 te6Var = (te6) fod.a(parcel, te6.CREATOR);
+                    fod.b(parcel);
+                    Status status2 = te6Var.a;
+                    se6 se6Var = new se6();
+                    se6Var.a = te6Var;
+                    u2f.a(status2, se6Var, taskCompletionSource);
+                    break;
+                }
+                break;
         }
-        return vrdVar;
-    }
-
-    @Override // java.util.NavigableSet
-    /* renamed from: D, reason: merged with bridge method [inline-methods] */
-    public final ytd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) > 0) {
-            vr8.c();
-            return null;
-        }
-        ytd ytdVar = (ytd) this;
-        ytd H = ytdVar.H(ytdVar.G(obj, z), ytdVar.x.size());
-        return H.H(0, H.F(obj2, z2));
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(0, ytdVar.F(obj, false));
-    }
-
-    @Override // java.util.SortedSet
-    public abstract Object last();
-
-    @Override // java.util.NavigableSet
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override // java.util.NavigableSet, java.util.SortedSet
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(ytdVar.G(obj, true), ytdVar.x.size());
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(0, ytdVar.F(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        ytd ytdVar = (ytd) this;
-        return ytdVar.H(ytdVar.G(obj, z), ytdVar.x.size());
+        return true;
     }
 }

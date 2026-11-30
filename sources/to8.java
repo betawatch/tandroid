@@ -1,38 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class to8 extends ImageView {
-    public final byte a;
-    public final /* synthetic */ wo8 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class to8 implements bba {
+    public final String a;
+    public final so8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public to8(wo8 wo8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = wo8Var;
-        this.a = i;
-        setBackground(brb.f0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new ib(this, i, (byte) 5));
+    public to8(String str, so8 so8Var) {
+        so8Var.getClass();
+        this.a = str;
+        this.b = so8Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    @Override // bba
+    public final String a() {
+        return this.a;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hm.L(40.0f), hm.L(40.0f));
+    @Override // bba
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // bba
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bba
+    public final m1f e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof to8)) {
+            return false;
+        }
+        to8 to8Var = (to8) obj;
+        return this.a.equals(to8Var.a) && us5.a(this.b, to8Var.b);
+    }
+
+    @Override // bba
+    public final int f() {
+        return 0;
+    }
+
+    @Override // bba
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bba
+    public final List getAnnotations() {
+        return g34.a;
+    }
+
+    @Override // bba
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // bba
+    public final bba i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bba
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

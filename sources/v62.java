@@ -1,32 +1,50 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class v62 implements qv4 {
-    public final WeakReference a;
+public final class v62 implements p32 {
+    public final /* synthetic */ gfc a;
+    public final /* synthetic */ g41 b;
+    public final /* synthetic */ e c;
 
-    public v62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    public v62(g41 g41Var, gfc gfcVar, e eVar) {
+        this.a = gfcVar;
+        this.b = g41Var;
+        this.c = eVar;
     }
 
-    @Override // qv4
-    public final void a(nv4 nv4Var, int[] iArr) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
-        if (chatAttachAlertPhotoLayout == null) {
-            rv4.a().c(this);
-            return;
+    @Override // p32
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new ej8((String) arrayList.get(0)));
         }
-        boolean z = ChatAttachAlertPhotoLayout.x1;
-        if (chatAttachAlertPhotoLayout.H != null) {
-            if (nv4Var == chatAttachAlertPhotoLayout.X0 && chatAttachAlertPhotoLayout.Y0 == null) {
-                return;
-            }
-            chatAttachAlertPhotoLayout.Y0 = nv4Var;
-            hm.r(chatAttachAlertPhotoLayout.Z0);
-            chatAttachAlertPhotoLayout.S();
+        this.b.a(true);
+    }
+
+    @Override // p32
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new fj8((daa) arrayList.get(0)));
         }
+        this.b.a(true);
+    }
+
+    @Override // p32
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // p32
+    public final void R() {
     }
 }

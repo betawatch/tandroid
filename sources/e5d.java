@@ -1,18 +1,34 @@
 // default package
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class e5d {
-    public d5d a;
+public final class e5d extends d5d {
+    public static final i5d s;
 
-    public e5d(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new c5d(ce3.b(i, interpolator, j));
-        } else {
-            this.a = new a5d(i, interpolator, j);
-        }
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = i5d.h(null, windowInsets);
+    }
+
+    public e5d(i5d i5dVar, WindowInsets windowInsets) {
+        super(i5dVar, windowInsets);
+    }
+
+    @Override // d5d, z4d, f5d
+    public lr5 f(int i) {
+        return lr5.c(this.c.getInsets(h5d.a(i)));
+    }
+
+    @Override // d5d, z4d, f5d
+    public lr5 g(int i) {
+        return lr5.c(this.c.getInsetsIgnoringVisibility(h5d.a(i)));
+    }
+
+    @Override // d5d, z4d, f5d
+    public boolean p(int i) {
+        return this.c.isVisible(h5d.a(i));
     }
 }

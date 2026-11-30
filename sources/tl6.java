@@ -1,52 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class tl6 implements s76 {
-    public final /* synthetic */ cm6 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class tl6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ wl6 c;
 
-    public tl6(cm6 cm6Var) {
-        this.a = cm6Var;
+    public tl6(Map.Entry entry, wl6 wl6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = wl6Var;
     }
 
-    @Override // s76
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
     }
 
-    @Override // s76
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        cm6 cm6Var = this.a;
-        ArrayList arrayList = cm6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            cm6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        cm6Var.o0(true);
-                        return;
-                    } else {
-                        ul6 l0 = cm6Var.l0();
-                        arrayList.remove(i);
-                        cm6Var.k0.add(0, tL_chatInviteExported2);
-                        cm6Var.n0(l0);
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // s76
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            hm.d3(new x56(this, tLObject, (byte) 28), 200L);
-        }
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.c(entry.getKey(), entry.getValue());
     }
 }

@@ -1,57 +1,71 @@
 // default package
 
-import java.util.Iterator;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class wy5 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+public final class wy5 {
+    public final HashMap a = new HashMap();
+    public final short b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public wy5(int i) {
+        this.b = i;
     }
 
-    public static boolean a(Object obj, Object obj2) {
-        int i;
-        if (obj == null) {
-            return obj2 == null;
-        }
-        if (obj2 != null) {
-            try {
-                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
-                    JSONObject jSONObject = (JSONObject) obj;
-                    JSONObject jSONObject2 = (JSONObject) obj2;
-                    if (jSONObject.length() == jSONObject2.length()) {
-                        Iterator<String> keys = jSONObject.keys();
-                        while (keys.hasNext()) {
-                            String next = keys.next();
-                            if (jSONObject2.has(next)) {
-                                hze.h(next);
-                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
-                        return obj.equals(obj2);
-                    }
-                    JSONArray jSONArray = (JSONArray) obj;
-                    JSONArray jSONArray2 = (JSONArray) obj2;
-                    if (jSONArray.length() == jSONArray2.length()) {
-                        for (0; i < jSONArray.length(); i + 1) {
-                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
-                        }
-                        return true;
-                    }
-                }
-            } catch (JSONException unused) {
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
             }
         }
-        return false;
+        return str;
+    }
+
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        }
     }
 }

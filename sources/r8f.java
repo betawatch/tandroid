@@ -1,32 +1,31 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class r8f {
-    public static boolean a(yda ydaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof nld) {
-            collection = ((nld) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= ydaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= ydaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = ydaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+public final class r8f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final vmd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ r8f(d0f d0fVar) {
+        this.a = d0fVar.a;
+        this.b = d0fVar.b;
+        this.c = d0fVar.c;
+        this.d = d0fVar.d;
+        this.e = (vmd) d0fVar.k;
+        this.f = d0fVar.e;
+        this.g = d0fVar.f;
+        this.h = d0fVar.g;
+        this.i = d0fVar.h;
+        this.j = d0fVar.i;
+        this.k = d0fVar.j;
     }
 }

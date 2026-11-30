@@ -1,19 +1,29 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qg9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+public final class qg9 implements Serializable {
+    public final Throwable a;
 
-    public qg9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        this.a = colorStateList;
-        this.b = configuration;
-        this.c = theme == null ? 0 : theme.hashCode();
+    public qg9(Throwable th) {
+        th.getClass();
+        this.a = th;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qg9) {
+            return us5.a(this.a, ((qg9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

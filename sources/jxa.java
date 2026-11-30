@@ -1,102 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.View;
-import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jxa extends FrameLayout {
-    public final jua a;
-    public final ixa b;
-    public final ixa c;
-    public final ixa d;
-    public boolean e;
-    public final wn3 f;
-    public final RectF h;
+public final class jxa extends View implements hqb {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public jxa(Context context, wqb wqbVar, jua juaVar) {
+    public jxa(Context context, TLObject tLObject, TLObject tLObject2) {
         super(context);
-        this.f = new wn3((byte) 8);
-        this.h = new RectF();
-        this.a = juaVar;
-        ixa ixaVar = new ixa(context, wqbVar);
-        this.b = ixaVar;
-        ixa ixaVar2 = new ixa(context, wqbVar);
-        this.c = ixaVar2;
-        ixa ixaVar3 = new ixa(context, wqbVar);
-        this.d = ixaVar3;
-        addView(ixaVar, dve.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ixaVar2, dve.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ixaVar3, dve.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        mrb mrbVar = nrb.a;
+        rb0 rb0Var = new rb0((kqb) null);
+        rb0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.q0(gl.M(30.0f));
+        imageReceiver.U(tLObject, rb0Var, null);
+        rb0 rb0Var2 = new rb0((kqb) null);
+        rb0Var2.k(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.q0(gl.M(30.0f));
+        imageReceiver2.U(tLObject2, rb0Var2, null);
+        paint.setColor(pqb.w0(null, pqb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -gl.M(8.0f));
+        path.lineTo(gl.M(6.166f), 0.0f);
+        path.lineTo(0.0f, gl.M(8.0f));
     }
 
-    public final void a(zwa zwaVar, float f, boolean z, zwa zwaVar2, float f2, boolean z2, zwa zwaVar3, float f3, boolean z3) {
-        jua juaVar = this.a;
-        ixa ixaVar = this.b;
-        if (zwaVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            ixaVar.setVisibility(0);
-            ixaVar.e(zwaVar.a, zwaVar.b, juaVar);
-            ixaVar.setTranslationY(hm.L(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            ixaVar.setVisibility(4);
-        }
-        ixa ixaVar2 = this.c;
-        if (zwaVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            ixaVar2.setVisibility(0);
-            ixaVar2.e(zwaVar2.a, zwaVar2.b, juaVar);
-            ixaVar2.setTranslationY(hm.L(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new ol(ixaVar2, (byte) 1));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            ixaVar2.setVisibility(4);
-        }
-        ixa ixaVar3 = this.d;
-        if (zwaVar3 == null) {
-            ixaVar3.setVisibility(4);
-            return;
-        }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
-        }
-        ixaVar3.setVisibility(0);
-        ixaVar3.e(zwaVar3.a, zwaVar3.b, juaVar);
-        ixaVar3.setTranslationY(hm.L(36.0f) * ((f4 - 0.5f) / 1.5f));
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+        this.b.I();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
-        super.dispatchDraw(canvas);
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+        this.b.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (gl.M(156.0f) / 2);
+        float height = (getHeight() / 2) - gl.M(30.0f);
+        float M = gl.M(60.0f);
+        float M2 = gl.M(60.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(width, height, M, M2);
+        imageReceiver.h(canvas, null);
         canvas.save();
-        float width = getWidth();
-        float L = hm.L(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, L);
-        wn3 wn3Var = this.f;
-        wn3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - hm.L(8.0f), getWidth(), getHeight());
-        wn3Var.r(canvas, rectF, 3, 1.0f);
+        canvas.translate((getWidth() / 2.0f) - (gl.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
         canvas.restore();
-        canvas.restore();
+        float M3 = gl.M(96.0f) + width;
+        float M4 = gl.M(60.0f);
+        float M5 = gl.M(60.0f);
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.i0(M3, height, M4, M5);
+        imageReceiver2.h(canvas, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(37.66f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            this.d.setColor(pqb.w0(null, pqb.E6, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

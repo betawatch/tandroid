@@ -1,11 +1,14 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ny5 {
+    public final a8 a;
+    public final byte b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-@Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes3.dex */
-public @interface ny5 {
-    String discriminator();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ny5(a8 a8Var, int i) {
+        this.a = a8Var;
+        this.b = i;
+    }
 }

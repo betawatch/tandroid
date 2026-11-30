@@ -1,22 +1,23 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ss9 extends VoIPService.ProxyVideoSink {
-    public final /* synthetic */ vs9 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ss9 implements ut9 {
+    public final /* synthetic */ us9 a;
 
-    public ss9(vs9 vs9Var) {
-        this.a = vs9Var;
+    public ss9(us9 us9Var) {
+        this.a = us9Var;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            hm.c3(new j89(this, (byte) 20));
-        }
+    @Override // ut9
+    public final void onRejoinRequested() {
+        gl.d3(new d89(this, (byte) 21));
+    }
+
+    @Override // ut9
+    public final void onStreamChannels(ArrayList arrayList) {
+        gl.d3(new ep9(this, arrayList, (byte) 13));
     }
 }

@@ -1,38 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t14 extends FrameLayout {
-    public final /* synthetic */ t34 a;
+public final class t14 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t14(t34 t34Var, Context context) {
-        super(context);
-        this.a = t34Var;
+    public /* synthetic */ t14(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        t34 t34Var = this.a;
-        y14 y14Var = t34Var.J;
-        t04 t04Var = t34Var.W;
-        g24 g24Var = t34Var.Q;
-        if (view != g24Var && view != t04Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                x24 x24Var = ((x14) obj).G;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        x24Var.f = false;
+                        break;
+                    }
+                } else {
+                    x24Var.f = true;
+                    break;
+                }
+                break;
+            case 1:
+                x24 x24Var2 = ((l24) obj).H;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        x24Var2.f = false;
+                        break;
+                    }
+                } else {
+                    x24Var2.f = true;
+                    break;
+                }
+                break;
+            case 2:
+                x24 x24Var3 = ((s24) obj).R;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        x24Var3.f = false;
+                        break;
+                    }
+                } else {
+                    x24Var3.f = true;
+                    break;
+                }
+                break;
+            default:
+                v86 v86Var = (v86) obj;
+                t86 t86Var = v86Var.H;
+                Handler handler = v86Var.L;
+                np npVar = v86Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && npVar != null && npVar.isShowing() && x >= 0 && x < npVar.getWidth() && y >= 0 && y < npVar.getHeight()) {
+                    handler.postDelayed(t86Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(t86Var);
+                    break;
+                }
+                break;
         }
-        canvas.save();
-        float y = y14Var.getY() + y14Var.getMeasuredHeight() + 1.0f;
-        if (view == g24Var && t04Var != null) {
-            y = Math.max(y, t04Var.getY() + t04Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (hm.L(16.0f) * t34Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return false;
     }
 }

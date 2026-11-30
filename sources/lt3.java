@@ -1,36 +1,40 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class lt3 extends ig0 {
-    public final yoa s;
-    public TLObject w;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class lt3 extends f2 {
+    public static final /* synthetic */ ui4 n;
+    public static final /* synthetic */ ui4 r;
 
-    public lt3(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.c.setVisibility(8);
-        yoa yoaVar = this.e;
-        int i = brb.B6;
-        asb.W(yoaVar, i, wqbVar);
-        yoa yoaVar2 = new yoa(context);
-        this.s = yoaVar2;
-        yoaVar2.setTextSize(16);
-        asb.W(yoaVar2, i, wqbVar);
-        yoaVar2.setGravity(nd6.a0 ? 3 : 5);
-        addView(yoaVar2);
-        boolean z = nd6.a0;
-        yoaVar2.setLayoutParams(dve.d(-1, -2.0f, (z ? 3 : 5) | 16, z ? 20.0f : 0.0f, 0.0f, z ? 0.0f : 20.0f, 0.0f));
+    static {
+        d94 d94Var = new d94(lt3.class, "ESDescriptorBox.java");
+        d94Var.e(d94Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        d94Var.e(d94Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = d94Var.e(d94Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = d94Var.e(d94Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override // ig0
-    public final boolean b() {
-        return true;
+    public final boolean equals(Object obj) {
+        dp1.r(d94.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || lt3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((lt3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
     }
 
-    public Object getGifCode() {
-        return this.w;
+    public final int hashCode() {
+        dp1.r(d94.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

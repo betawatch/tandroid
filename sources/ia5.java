@@ -1,105 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ia5 implements w69 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final /* synthetic */ db5 c;
+public final class ia5 implements b94 {
+    public final c94 a;
+    public final c94 b;
+    public final fm0 c;
+    public final fm0 d;
+    public final dpc e;
+    public final lm4 f;
+    public boolean h;
 
-    public ia5(db5 db5Var) {
-        this.c = db5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public ia5(dpc dpcVar, lm4 lm4Var) {
+        t43 t43Var = t43.h;
+        this.a = new c94(1, this, t43Var, 350L);
+        this.b = new c94(2, this, t43Var, 350L);
+        this.c = new fm0(0, this, t43Var, 350L, true);
+        this.d = new fm0(3, this, t43Var, 350L, true);
+        this.h = true;
+        this.e = dpcVar;
+        this.f = lm4Var;
     }
 
-    @Override // w69
-    public final void a(View view, l79 l79Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = l79Var.f;
-        if (str == null) {
-            str = "👍";
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        dpc dpcVar = this.e;
+        if (i == 1) {
+            dpcVar.setTranslationX(this.a.f);
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = l79Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        if (i == 2) {
+            dpcVar.setTranslationY(this.b.f);
         }
-        db5 db5Var = this.c;
-        db5Var.u1(tL_textWithEntities);
-        i95 i95Var = db5Var.A1;
-        if (i95Var.m()) {
-            i95Var.j();
-        } else {
-            i95Var.d();
+        fm0 fm0Var = this.d;
+        fm0 fm0Var2 = this.c;
+        if (i == 0) {
+            dpcVar.setAlpha(gl.S1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
+            dpcVar.setScaleX(gl.S1(0.3f, 1.0f, f));
+            dpcVar.setScaleY(gl.S1(0.3f, 1.0f, f));
+            dpcVar.setVisibility(f > 0.0f ? 0 : 8);
         }
-        l63 reactionsWindow = db5Var.D1.getReactionsWindow();
-        if (reactionsWindow == null || reactionsWindow.r) {
-            return;
+        if (i == 3) {
+            dpcVar.setAlpha(gl.S1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
         }
-        db5Var.D1.getReactionsWindow().e();
-        db5Var.D1.k();
-    }
-
-    @Override // w69
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // w69
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // w69
-    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint = this.b;
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        db5 db5Var = this.c;
-        if (db5Var.G4 != null) {
-            canvas.save();
-            if (f > 0.0f) {
-                this.a.rewind();
-                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                this.a.close();
-                canvas.clipPath(this.a);
-            } else {
-                canvas.clipRect(rectF);
-            }
-            canvas.translate(-db5Var.D1.getX(), -db5Var.D1.getY());
-            float f4 = db5Var.H4;
-            canvas.scale(f4, f4);
-            canvas.drawRenderNode(db5Var.G4);
-            canvas.restore();
+        lm4 lm4Var = this.f;
+        if (lm4Var != null) {
+            lm4Var.run();
         }
     }
 
-    @Override // w69
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // w69
-    public final void m() {
+    @Override // b94
+    public final void v0(float f, int i) {
     }
 }

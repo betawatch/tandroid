@@ -1,24 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class w62 extends qc0 {
-    public final /* synthetic */ x62 F;
+public final class w62 extends ic3 {
+    public final /* synthetic */ g72 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w62(x62 x62Var, Context context) {
-        super(context);
-        this.F = x62Var;
+    public w62(g72 g72Var) {
+        this.F = g72Var;
     }
 
-    @Override // qc0, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.F.w;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(chatAttachAlertPhotoLayout.L0, TLObject.FLAG_30));
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        if (na9Var.b() == 0) {
+            g72 g72Var = this.F;
+            g72Var.b.I1(g72Var, 0);
+        }
     }
 }

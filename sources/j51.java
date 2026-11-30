@@ -1,41 +1,157 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j51 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class j51 extends FilterInputStream {
+    public final /* synthetic */ byte a = 1;
+    public long b;
+    public long c;
 
-    public /* synthetic */ j51(byte b, KeyEvent.Callback callback, Object obj) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    public j51(InputStream inputStream) {
+        super(inputStream);
+        this.c = -1L;
+        this.b = 1048577L;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
+    private final synchronized void a(int i) {
+        ((FilterInputStream) this).in.mark(i);
+        this.c = this.b;
+    }
+
+    private final synchronized void b(int i) {
+        this.c = this.b;
+        super.mark(i);
+    }
+
+    private final synchronized void c() {
+        if (!((FilterInputStream) this).in.markSupported()) {
+            throw new IOException("Mark not supported");
+        }
+        if (this.c == -1) {
+            throw new IOException("Mark not set");
+        }
+        ((FilterInputStream) this).in.reset();
+        this.b = this.c;
+    }
+
+    private final synchronized void d() {
+        super.reset();
+        this.b = this.c;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int available() {
+        switch (this.a) {
             case 0:
-                View view = (View) callback;
-                k51 k51Var = (k51) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                k51Var.requestFocus();
-                hm.E3(k51Var);
+                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
+            default:
+                return super.available();
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void mark(int i) {
+        switch (this.a) {
+            case 0:
+                a(i);
                 break;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((my0) callback, (Integer) obj, dialogInterface);
+                b(i);
                 break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                if (j == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
+                if (read != -1) {
+                    this.b -= read;
+                }
+                return read;
+            default:
+                long j2 = this.b;
+                int read2 = super.read(bArr, i, i2);
+                if (read2 > 0) {
+                    this.b = j2 + read2;
+                }
+                return read2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void reset() {
+        switch (this.a) {
+            case 0:
+                c();
+                break;
+            default:
+                d();
+                break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j) {
+        switch (this.a) {
+            case 0:
+                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
+                this.b -= skip;
+                return skip;
+            default:
+                long j2 = this.b;
+                long skip2 = super.skip(j);
+                this.b = j2 + skip2;
+                return skip2;
+        }
+    }
+
+    public j51(InputStream inputStream, long j) {
+        super(inputStream);
+        this.b = j;
+    }
+
+    public j51(FilterInputStream filterInputStream) {
+        this(filterInputStream, 0L);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read() {
+        switch (this.a) {
+            case 0:
+                if (this.b == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read();
+                if (read != -1) {
+                    this.b--;
+                }
+                return read;
+            default:
+                int read2 = super.read();
+                if (read2 >= 0) {
+                    this.b++;
+                }
+                return read2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr) {
+        switch (this.a) {
+            case 1:
+                return read(bArr, 0, bArr.length);
+            default:
+                return super.read(bArr);
         }
     }
 }

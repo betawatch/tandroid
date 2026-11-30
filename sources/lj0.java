@@ -1,32 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class lj0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+import android.content.DialogInterface;
+import java.lang.ref.WeakReference;
 
-    public lj0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class lj0 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+
+    public lj0(mj0 mj0Var) {
+        this.b = new WeakReference(mj0Var);
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                WeakReference weakReference = (WeakReference) obj;
+                if (weakReference.get() != null) {
+                    ((mj0) weakReference.get()).e(true);
+                    break;
+                }
+                break;
+            default:
+                ((xi4) obj).D0.e(true);
+                break;
         }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return ifc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    }
+
+    public lj0(xi4 xi4Var) {
+        this.b = xi4Var;
     }
 }

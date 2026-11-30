@@ -1,185 +1,80 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class dof {
-    public static final char[] a;
+public final class dof {
+    public static final dof c = new dof();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final wbd a = new wbd((byte) 2);
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
+    public final gof a(Class cls) {
+        gof j;
+        Class cls2;
+        Charset charset = rmf.a;
+        if (cls == null) {
+            m6d.h("messageType");
+            return null;
         }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
+        ConcurrentHashMap concurrentHashMap = this.b;
+        gof gofVar = (gof) concurrentHashMap.get(cls);
+        if (gofVar != null) {
+            return gofVar;
         }
-        sb.append('\n');
-        b(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
+        Class cls3 = hof.a;
+        if (!imf.class.isAssignableFrom(cls) && (cls2 = hof.a) != null && !cls2.isAssignableFrom(cls)) {
+            kr5.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        fof zzb = ((nnf) this.a.b).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (imf.class.isAssignableFrom(cls)) {
+                j = new znf(hof.c, cmf.a, zzb.a);
+            } else {
+                qof qofVar = hof.b;
+                bmf bmfVar = cmf.b;
+                if (bmfVar == null) {
+                    wtb.i("Protobuf runtime is not correctly loaded.");
+                    return null;
                 }
-                sb2.append(Character.toLowerCase(charAt));
+                j = new znf(qofVar, bmfVar, zzb.a);
             }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            sb.append(ldf.a(new wlf(((String) obj).getBytes(dnf.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof wlf) {
-            sb.append(": \"");
-            sb.append(ldf.a((wlf) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof umf) {
-            sb.append(" {");
-            c((umf) obj, sb, i + 2);
-            sb.append("\n");
-            b(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        int i3 = i + 2;
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        a(sb, i3, "key", entry.getKey());
-        a(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        b(i, sb);
-        sb.append("}");
-    }
-
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
+        } else if (imf.class.isAssignableFrom(cls)) {
+            if (zzb.a() - 1 != 1) {
+                int i = bof.a;
+                jnf jnfVar = lnf.b;
+                qof qofVar2 = hof.c;
+                bmf bmfVar2 = cmf.a;
+                int i2 = pnf.a;
+                j = ynf.j(zzb, jnfVar, qofVar2, bmfVar2);
+            } else {
+                int i3 = bof.a;
+                jnf jnfVar2 = lnf.b;
+                qof qofVar3 = hof.c;
+                int i4 = pnf.a;
+                j = ynf.j(zzb, jnfVar2, qofVar3, null);
             }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(umf umfVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = umfVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
+        } else if (zzb.a() - 1 != 1) {
+            int i5 = bof.a;
+            hnf hnfVar = lnf.a;
+            qof qofVar4 = hof.b;
+            bmf bmfVar3 = cmf.b;
+            if (bmfVar3 == null) {
+                wtb.i("Protobuf runtime is not correctly loaded.");
+                return null;
             }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
+            int i6 = pnf.a;
+            j = ynf.j(zzb, hnfVar, qofVar4, bmfVar3);
+        } else {
+            int i7 = bof.a;
+            hnf hnfVar2 = lnf.a;
+            qof qofVar5 = hof.b;
+            int i8 = pnf.a;
+            j = ynf.j(zzb, hnfVar2, qofVar5, null);
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), umf.c(method2, umfVar, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), umf.c(method, umfVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = umf.c(method4, umfVar, new Object[0]);
-                    if (method5 != null) {
-                        if (!((Boolean) umf.c(method5, umfVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Boolean) {
-                        if (!((Boolean) c).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Integer) {
-                        if (((Integer) c).intValue() == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Float) {
-                        if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Double) {
-                        if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else {
-                        if (c instanceof String) {
-                            equals = c.equals("");
-                        } else if (c instanceof wlf) {
-                            equals = c.equals(wlf.c);
-                        } else if (c instanceof ilf) {
-                            if (c == ((umf) ((umf) ((ilf) c)).h(6, null))) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                        if (equals) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
-        }
+        gof gofVar2 = (gof) concurrentHashMap.putIfAbsent(cls, j);
+        return gofVar2 == null ? j : gofVar2;
     }
 }

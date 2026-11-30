@@ -1,46 +1,28 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gc1 implements OnFailureListener {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gc1 implements ztc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ic1 b;
+    public final /* synthetic */ TextPaint b;
 
-    public /* synthetic */ gc1(ic1 ic1Var, byte b) {
+    public /* synthetic */ gc1(TextPaint textPaint, byte b) {
         this.a = b;
-        this.b = ic1Var;
+        this.b = textPaint;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
+    public final float a(CharSequence charSequence) {
         byte b = this.a;
-        String str = "MSG_NULL";
-        ic1 ic1Var = this.b;
+        TextPaint textPaint = this.b;
         switch (b) {
-            case 0:
-                fd4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                ic1Var.a(sb.toString());
-                break;
-            default:
-                fd4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                ic1Var.a(sb2.toString());
-                break;
         }
+        return textPaint.measureText(charSequence, 0, charSequence.length());
+    }
+
+    @Override // ztc
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
     }
 }

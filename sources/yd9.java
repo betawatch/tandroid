@@ -1,45 +1,32 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
+import android.app.FragmentManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yd9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ wqb d;
-    public final /* synthetic */ op9 e;
-
-    public /* synthetic */ yd9(e eVar, Context context, wqb wqbVar, op9 op9Var, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = wqbVar;
-        this.e = op9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class yd9 {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(Activity activity, a46 a46Var) {
+        a46Var.getClass();
+        if (activity instanceof k46) {
+            m46 m = ((k46) activity).m();
+            if (km8.A(m)) {
+                m.e(a46Var);
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        op9 op9Var = this.e;
-        wqb wqbVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                d41.b0(eVar).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new xg1(context, (byte) 11), wqbVar)).j();
-                hm.c3(op9Var);
-                break;
-            case 1:
-                d41.b0(eVar).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new xg1(context, (byte) 9), wqbVar)).j();
-                hm.c3(op9Var);
-                break;
-            default:
-                d41.b0(eVar).c(hm.N2(nd6.M0(2131754480, null), -1, 2, new xg1(context, (byte) 14), wqbVar)).j();
-                hm.c3(op9Var);
-                break;
+    public static void b(Activity activity) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            a.Companion.getClass();
+            zd9.a(activity);
+        }
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
+            fragmentManager.beginTransaction().add(new ae9(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
+            fragmentManager.executePendingTransactions();
         }
     }
 }

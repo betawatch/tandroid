@@ -1,26 +1,22 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cjf extends LruCache {
-    public final /* synthetic */ zv6 a;
+public final class cjf {
+    public static final cjf d = new cjf();
+    public final Runnable a;
+    public final Executor b;
+    public cjf c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cjf(zv6 zv6Var) {
-        super(20);
-        this.a = zv6Var;
+    public cjf() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            hze.h(arrayList);
-            arrayList.add(num);
-        }
+    public cjf(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

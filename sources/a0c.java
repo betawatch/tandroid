@@ -1,44 +1,98 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.Window;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class a0c extends t99 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public zzb e;
-    public int f;
-    public final /* synthetic */ b0c h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class a0c implements ia3 {
+    public Toolbar a;
+    public int b;
+    public View c;
+    public Drawable d;
+    public Drawable e;
+    public Drawable f;
+    public boolean g;
+    public CharSequence h;
+    public CharSequence i;
+    public CharSequence j;
+    public Window.Callback k;
+    public boolean l;
+    public b9 m;
+    public int n;
+    public Drawable o;
 
-    public a0c(b0c b0cVar) {
-        this.h = b0cVar;
+    public final void a(int i) {
+        View view;
+        Toolbar toolbar = this.a;
+        int i2 = this.b ^ i;
+        this.b = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    b();
+                }
+                if ((this.b & 4) != 0) {
+                    Drawable drawable = this.f;
+                    if (drawable == null) {
+                        drawable = this.o;
+                    }
+                    toolbar.setNavigationIcon(drawable);
+                } else {
+                    toolbar.setNavigationIcon((Drawable) null);
+                }
+            }
+            if ((i2 & 3) != 0) {
+                c();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    toolbar.setTitle(this.h);
+                    toolbar.setSubtitle(this.i);
+                } else {
+                    toolbar.setTitle((CharSequence) null);
+                    toolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) == 0 || (view = this.c) == null) {
+                return;
+            }
+            if ((i & 16) != 0) {
+                toolbar.addView(view);
+            } else {
+                toolbar.removeView(view);
+            }
+        }
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return true;
+    public final void b() {
+        if ((this.b & 4) != 0) {
+            boolean isEmpty = TextUtils.isEmpty(this.j);
+            Toolbar toolbar = this.a;
+            if (isEmpty) {
+                toolbar.setNavigationContentDescription(this.n);
+            } else {
+                toolbar.setNavigationContentDescription(this.j);
+            }
+        }
     }
 
-    @Override // aa9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        ue5 ue5Var = (ue5) xa9Var.a;
-        ue5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        ue5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        return new e99(new ue5(viewGroup.getContext(), 1, 0, false));
+    public final void c() {
+        Drawable drawable;
+        int i = this.b;
+        if ((i & 2) == 0) {
+            drawable = null;
+        } else if ((i & 1) != 0) {
+            drawable = this.e;
+            if (drawable == null) {
+                drawable = this.d;
+            }
+        } else {
+            drawable = this.d;
+        }
+        this.a.setLogo(drawable);
     }
 }

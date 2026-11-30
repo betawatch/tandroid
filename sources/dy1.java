@@ -1,39 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dy1 extends ImageView {
-    public float a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final /* synthetic */ class dy1 implements vw4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ FrameLayout c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
+    public /* synthetic */ dy1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
-    @Override // android.view.View
-    public final float getTranslationX() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        this.a = f;
-        float L = hm.L(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f2 = L + chatActivityEnterView.E + chatActivityEnterView.y;
-        wx1 wx1Var = chatActivityEnterView.z2;
-        float L2 = hm.L((wx1Var == null || wx1Var.getVisibility() != 0) ? 0.0f : -44.0f);
-        wx1 wx1Var2 = chatActivityEnterView.z2;
-        float alpha = (L2 * (wx1Var2 == null ? 0.0f : wx1Var2.getAlpha())) + f2;
-        wx1 wx1Var3 = chatActivityEnterView.m2;
-        float L3 = hm.L((wx1Var3 == null || wx1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
-        wx1 wx1Var4 = chatActivityEnterView.m2;
-        super.setTranslationX((L3 * (wx1Var4 != null ? wx1Var4.getAlpha() : 0.0f)) + alpha);
+    @Override // vw4
+    public final void b(Canvas canvas) {
+        yq1 yq1Var;
+        byte b = this.a;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                jpa jpaVar = chatActivityEnterView.b2;
+                jpaVar.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage = jpaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                cv1 cv1Var = chatActivityEnterView.E3;
+                yq1Var = cv1Var != null ? cv1Var.A0 : null;
+                if (yq1Var != null && yq1Var.getWidth() > 0) {
+                    canvas.translate(yq1Var.getX(), yq1Var.getY());
+                    yq1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
+            default:
+                frameLayout.getLocationInWindow(new int[2]);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                jpa jpaVar2 = chatActivityEnterView2.b2;
+                jpaVar2.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
+                Drawable backgroundImage2 = jpaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                cv1 cv1Var2 = chatActivityEnterView2.E3;
+                yq1Var = cv1Var2 != null ? cv1Var2.A0 : null;
+                if (yq1Var != null && yq1Var.getWidth() > 0) {
+                    canvas.translate(yq1Var.getX(), yq1Var.getY());
+                    yq1Var.draw(canvas);
+                }
+                canvas.restore();
+                break;
+        }
     }
 }

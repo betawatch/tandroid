@@ -1,443 +1,295 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class pla extends tka {
-    public final HashSet k3;
-    public final ArrayList l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public TextPaint o3;
-    public StaticLayout p3;
-    public float q3;
-    public float r3;
-    public kec s3;
-    public int t3;
-    public final ArrayList u3;
+public class pla extends mla {
+    public final ArrayList E;
+    public boolean F;
+    public final /* synthetic */ sla G;
+    public final boolean h;
+    public final int n;
+    public final ArrayList r;
+    public l8b s;
+    public final int w;
+    public final nla x;
+    public boolean y;
 
-    public pla(Context context) {
-        super(context, null);
-        this.k3 = new HashSet();
-        this.l3 = new ArrayList();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.u3 = new ArrayList();
-    }
-
-    public abstract boolean C1();
-
-    public boolean D1() {
-        return true;
-    }
-
-    public boolean E1() {
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:205:0x0114, code lost:
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x007c, code lost:
     
-        if (getAnimateToColumnsCount() > getColumnsCount()) goto L49;
+        r19.s = null;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00fd, code lost:
-    
-        if (getAnimateToColumnsCount() >= getColumnsCount()) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0116, code lost:
-    
-        r23 = 0;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0275  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0282  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x0374  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x03ba A[SYNTHETIC] */
-    @Override // u99, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00b1  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
+    public pla(sla slaVar, Context context, int i, boolean z) {
+        super(slaVar, context);
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        float f5;
-        int i6;
-        float f6;
-        float f7;
-        boolean z;
-        int i7;
-        Float valueOf = Float.valueOf(1.0f);
-        c99 movingAdapter = getMovingAdapter();
-        c99 supportingAdapter = getSupportingAdapter();
-        if (!E1() || getAdapter() != movingAdapter) {
-            for (int i8 = 0; i8 < getChildCount(); i8++) {
-                View childAt = getChildAt(i8);
-                int Q = zla.Q(childAt);
-                float floatValue = (Q == 0 || getMessageAlphaEnter() == null || getMessageAlphaEnter().get(Q, null) == null) ? 1.0f : getMessageAlphaEnter().get(Q, valueOf).floatValue();
-                if (childAt instanceof tha) {
-                    ((tha) childAt).setEnterAnimationAlpha(floatValue);
-                } else if (childAt instanceof pha) {
-                    ((pha) childAt).setEnterAnimationAlpha(floatValue);
-                }
+        TLRPC.User X1;
+        this.G = slaVar;
+        this.r = new ArrayList();
+        this.E = new ArrayList();
+        this.h = z;
+        this.n = i;
+        e eVar = slaVar.y1;
+        long j = slaVar.m1;
+        int currentAccount = eVar.getCurrentAccount();
+        l8b l8bVar = null;
+        if (!TextUtils.isEmpty(slaVar.getStoriesHashtag())) {
+            l8b l8bVar2 = slaVar.X1;
+            if (l8bVar2 == null) {
+                l8bVar2 = new g8b(currentAccount, TextUtils.isEmpty(slaVar.getStoriesHashtagUsername()) ? null : slaVar.getStoriesHashtagUsername(), slaVar.getStoriesHashtag());
+                slaVar.X1 = l8bVar2;
             }
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float measuredHeight = getMeasuredHeight();
-        boolean C1 = C1();
-        HashSet hashSet = this.k3;
-        ArrayList arrayList = this.m3;
-        ArrayList arrayList2 = this.n3;
-        ArrayList arrayList3 = this.l3;
-        ArrayList arrayList4 = this.u3;
-        if (C1) {
-            int i9 = -1;
-            int i10 = -1;
-            f2 = 1.0f;
-            int i11 = -1;
-            for (int i12 = 0; i12 < getChildCount(); i12++) {
-                int S = RecyclerView.S(getChildAt(i12));
-                if (S >= 0 && (S > i10 || i10 == -1)) {
-                    i10 = S;
-                }
-                if (S >= 0 && (S < i11 || i11 == -1)) {
-                    i11 = S;
-                }
+            l8bVar = l8bVar2;
+            this.s = l8bVar;
+        } else if (slaVar.getStoriesArea() != null) {
+            l8b l8bVar3 = slaVar.X1;
+            if (l8bVar3 == null) {
+                l8bVar3 = new g8b(currentAccount, slaVar.getStoriesArea());
+                slaVar.X1 = l8bVar3;
             }
-            i2 = -1;
-            int i13 = 0;
-            while (true) {
-                f = measuredHeight;
-                if (i13 >= getSupportingListView().getChildCount()) {
-                    break;
-                }
-                tka supportingListView = getSupportingListView();
-                View childAt2 = getSupportingListView().getChildAt(i13);
-                supportingListView.getClass();
-                int S2 = RecyclerView.S(childAt2);
-                int i14 = i11;
-                if (S2 >= 0 && (S2 > i9 || i9 == -1)) {
-                    i9 = S2;
-                }
-                if (S2 >= 0 && (S2 < i2 || i2 == -1)) {
-                    i2 = S2;
-                }
-                i13++;
-                i11 = i14;
-                measuredHeight = f;
-            }
-            i3 = i11;
-            if (i3 < 0 || i2 < 0 || getPinchCenterPosition() < 0) {
-                i7 = 0;
-                i4 = 0;
+            l8bVar = l8bVar3;
+            this.s = l8bVar;
+        } else if (z) {
+            int i3 = 1;
+            Object[] objArr = j <= 0 && (X1 = ce7.s1(currentAccount).X1(Long.valueOf(j))) != null && X1.bot;
+            if (i <= 0) {
+                l8bVar = eVar.getMessagesController().O1().z(0, i, slaVar.m1, true);
+                this.s = l8bVar;
             } else {
-                int i15 = i9;
-                int ceil = (int) Math.ceil(movingAdapter.b() / getColumnsCount());
-                int i16 = i10;
-                int ceil2 = (int) Math.ceil(movingAdapter.b() / getAnimateToColumnsCount());
-                int pinchCenterPosition = ((getPinchCenterPosition() / getAnimateToColumnsCount()) - (i2 / getAnimateToColumnsCount())) - ((getPinchCenterPosition() / getColumnsCount()) - (i3 / getColumnsCount()));
-                i4 = (i3 / getColumnsCount()) - pinchCenterPosition < 0 ? pinchCenterPosition : pinchCenterPosition;
-                if ((i2 / getAnimateToColumnsCount()) + i4 < 0) {
+                s8b O1 = eVar.getMessagesController().O1();
+                long j2 = slaVar.m1;
+                if (objArr == true) {
+                    i3 = 4;
+                } else if (!z) {
+                    i2 = 0;
+                    l8bVar = O1.z(i2, -1, j2, true);
+                    this.s = l8bVar;
                 }
-                if (((i15 / getColumnsCount()) + i4 >= ceil && getAnimateToColumnsCount() > getColumnsCount()) || ((i16 / getAnimateToColumnsCount()) - i4 >= ceil2 && getAnimateToColumnsCount() < getColumnsCount())) {
-                    i4 = 0;
-                }
-                i7 = (int) ((getAnimateToColumnsCount() - getColumnsCount()) * ((getPinchCenterPosition() % getColumnsCount()) / (getColumnsCount() - 1)));
+                i2 = i3;
+                l8bVar = O1.z(i2, -1, j2, true);
+                this.s = l8bVar;
             }
-            arrayList4.clear();
-            hashSet.clear();
-            arrayList3.clear();
-            arrayList.clear();
-            arrayList2.clear();
-            this.t3 = 0;
-            for (int i17 = 0; i17 < getSupportingListView().getChildCount(); i17++) {
-                View childAt3 = getSupportingListView().getChildAt(i17);
-                if (childAt3.getTop() <= getMeasuredHeight() && childAt3.getBottom() >= 0) {
-                    if (childAt3 instanceof dma) {
-                        arrayList4.add((dma) childAt3);
-                    } else if (childAt3 instanceof TextView) {
-                        this.t3++;
-                    }
-                }
-            }
-            arrayList3.addAll(arrayList4);
-            b99 fastScroll = getFastScroll();
-            if (fastScroll != null && fastScroll.getTag() != null) {
-                float H = movingAdapter.H(this);
-                float H2 = supportingAdapter.H(getSupportingListView());
-                float f8 = movingAdapter.E(this) ? 1.0f : 0.0f;
-                float f9 = supportingAdapter.E(getSupportingListView()) ? 1.0f : 0.0f;
-                fastScroll.setProgress((getChangeColumnsProgress() * H2) + ((1.0f - getChangeColumnsProgress()) * H));
-                fastScroll.setVisibilityAlpha((getChangeColumnsProgress() * f9) + ((1.0f - getChangeColumnsProgress()) * f8));
-            }
-            i = i7;
         } else {
-            f = measuredHeight;
-            f2 = 1.0f;
-            i = 0;
-            i2 = 0;
-            i3 = 0;
-            i4 = 0;
-        }
-        int i18 = 0;
-        while (i18 < getChildCount()) {
-            View childAt4 = getChildAt(i18);
-            if (childAt4.getTop() > getMeasuredHeight() || childAt4.getBottom() < 0) {
-                if (childAt4 instanceof dma) {
-                    dma dmaVar = (dma) getChildAt(i18);
-                    dmaVar.w = null;
-                    dmaVar.T = 0.0f;
-                    dmaVar.U = 0.0f;
-                    dmaVar.setTranslationX(0.0f);
-                    dmaVar.setTranslationY(0.0f);
-                    dmaVar.j(!C1(), 1.0f);
-                }
-            } else if (childAt4 instanceof dma) {
-                dma dmaVar2 = (dma) getChildAt(i18);
-                B1(dmaVar2);
-                s67 messageObject = dmaVar2.getMessageObject();
-                if (messageObject == null || getMessageAlphaEnter() == null) {
-                    f6 = 2.0f;
-                } else {
-                    f6 = 2.0f;
-                    if (getMessageAlphaEnter().get(messageObject.e1(), null) != null) {
-                        f7 = getMessageAlphaEnter().get(messageObject.e1(), valueOf).floatValue();
-                        boolean C12 = C1();
-                        if (dmaVar2.x != f7) {
-                            dmaVar2.x = f7;
-                            if (!C12) {
-                                dmaVar2.invalidate();
-                            }
-                        }
-                        if (C1()) {
-                            int a = (((l75) dmaVar2.getLayoutParams()).a() % getColumnsCount()) + i;
-                            int animateToColumnsCount = (getAnimateToColumnsCount() * (((((l75) dmaVar2.getLayoutParams()).a() - i3) / getColumnsCount()) + i4)) + a + this.t3;
-                            if (a >= 0 && a < getAnimateToColumnsCount() && animateToColumnsCount >= 0 && animateToColumnsCount < arrayList4.size()) {
-                                float R1 = hm.R1(f2, (((dma) arrayList4.get(animateToColumnsCount)).getMeasuredWidth() - hm.N(f6)) / (dmaVar2.getMeasuredWidth() - hm.N(f6)), getChangeColumnsProgress());
-                                float left = dmaVar2.getLeft();
-                                float top = dmaVar2.getTop();
-                                float left2 = ((dma) arrayList4.get(animateToColumnsCount)).getLeft();
-                                float top2 = ((dma) arrayList4.get(animateToColumnsCount)).getTop();
-                                dmaVar2.setPivotX(0.0f);
-                                dmaVar2.setPivotY(0.0f);
-                                dmaVar2.j(!C1(), R1);
-                                dmaVar2.setTranslationX(getChangeColumnsProgress() * (left2 - left));
-                                dmaVar2.setTranslationY(getChangeColumnsProgress() * (top2 - top));
-                                dma dmaVar3 = (dma) arrayList4.get(animateToColumnsCount);
-                                float changeColumnsProgress = getChangeColumnsProgress();
-                                int animateToColumnsCount2 = getAnimateToColumnsCount();
-                                dmaVar2.w = dmaVar3;
-                                dmaVar2.T = changeColumnsProgress;
-                                dmaVar2.U = animateToColumnsCount2;
-                                hashSet.add((dma) arrayList4.get(animateToColumnsCount));
-                                arrayList2.add(dmaVar2);
-                                canvas.save();
-                                canvas.translate(dmaVar2.getX(), dmaVar2.getY());
-                                dmaVar2.draw(canvas);
-                                canvas.restore();
-                                if (dmaVar2.getY() < f) {
-                                    f = dmaVar2.getY();
-                                }
-                                z = true;
-                                if (!z) {
-                                    if (C1()) {
-                                        arrayList.add(dmaVar2);
-                                    }
-                                    dmaVar2.w = null;
-                                    dmaVar2.T = 0.0f;
-                                    dmaVar2.U = 0.0f;
-                                    dmaVar2.setTranslationX(0.0f);
-                                    dmaVar2.setTranslationY(0.0f);
-                                    dmaVar2.j(!C1(), 1.0f);
-                                }
-                            }
-                        }
-                        z = false;
-                        if (!z) {
-                        }
-                    }
-                }
-                f7 = f2;
-                boolean C122 = C1();
-                if (dmaVar2.x != f7) {
-                }
-                if (C1()) {
-                }
-                z = false;
-                if (!z) {
-                }
+            int i32 = 1;
+            if (j <= 0) {
             }
-            i18++;
-            f2 = 1.0f;
-        }
-        float f10 = 1.25f;
-        float f11 = 255.0f;
-        if (C1() && !arrayList3.isEmpty()) {
-            float changeColumnsProgress2 = getChangeColumnsProgress() + ((1.0f - getChangeColumnsProgress()) * (getAnimateToColumnsCount() / getColumnsCount()));
-            float changeColumnsProgress3 = getChangeColumnsProgress() + ((1.0f - getChangeColumnsProgress()) * (((getMeasuredWidth() / getColumnsCount()) - hm.N(2.0f)) / ((getMeasuredWidth() / getAnimateToColumnsCount()) - hm.N(2.0f))));
-            float measuredWidth = getMeasuredWidth() / getColumnsCount();
-            float measuredWidth2 = getMeasuredWidth() / getAnimateToColumnsCount();
-            float ceil3 = (float) (((Math.ceil(getMeasuredWidth() / getAnimateToColumnsCount()) - hm.N(2.0f)) * changeColumnsProgress3) + hm.N(2.0f));
-            if (D1()) {
-                ceil3 *= 1.25f;
-            }
-            float f12 = ceil3;
-            int i19 = 0;
-            while (i19 < arrayList3.size()) {
-                dma dmaVar4 = (dma) arrayList3.get(i19);
-                if (hashSet.contains(dmaVar4)) {
-                    f5 = changeColumnsProgress3;
-                    i6 = i19;
-                    f4 = f10;
-                } else {
-                    dmaVar4.w = null;
-                    dmaVar4.T = 0.0f;
-                    dmaVar4.U = 0.0f;
-                    int a2 = ((l75) dmaVar4.getLayoutParams()).a() % getAnimateToColumnsCount();
-                    int i20 = a2 - i;
-                    int a3 = ((((l75) dmaVar4.getLayoutParams()).a() - i2) / getAnimateToColumnsCount()) - i4;
-                    canvas.save();
-                    f4 = f10;
-                    canvas.translate((getChangeColumnsProgress() * a2 * measuredWidth2) + ((1.0f - getChangeColumnsProgress()) * i20 * measuredWidth), (a3 * f12) + f);
-                    dmaVar4.j(!C1(), changeColumnsProgress3);
-                    if (i20 < getColumnsCount()) {
-                        f5 = changeColumnsProgress3;
-                        i6 = i19;
-                        canvas.saveLayerAlpha(0.0f, 0.0f, dmaVar4.getMeasuredWidth() * changeColumnsProgress2, dmaVar4.getMeasuredHeight() * changeColumnsProgress2, (int) (getChangeColumnsProgress() * 255.0f), 31);
-                        dmaVar4.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        f5 = changeColumnsProgress3;
-                        i6 = i19;
-                        dmaVar4.draw(canvas);
-                    }
-                    canvas.restore();
-                }
-                i19 = i6 + 1;
-                f10 = f4;
-                changeColumnsProgress3 = f5;
+            if (i <= 0) {
             }
         }
-        float f13 = f10;
-        super.dispatchDraw(canvas);
-        if (C1()) {
-            float changeColumnsProgress4 = (1.0f - getChangeColumnsProgress()) + (getChangeColumnsProgress() * (getColumnsCount() / getAnimateToColumnsCount()));
-            float changeColumnsProgress5 = (1.0f - getChangeColumnsProgress()) + (getChangeColumnsProgress() * (((getMeasuredWidth() / getAnimateToColumnsCount()) - hm.N(2.0f)) / ((getMeasuredWidth() / getColumnsCount()) - hm.N(2.0f))));
-            float ceil4 = (float) (((Math.ceil(getMeasuredWidth() / getColumnsCount()) - hm.N(2.0f)) * changeColumnsProgress5) + hm.N(2.0f));
-            if (D1()) {
-                ceil4 *= f13;
-            }
-            float f14 = ceil4;
-            float measuredWidth3 = getMeasuredWidth() / getColumnsCount();
-            float measuredWidth4 = getMeasuredWidth() / getAnimateToColumnsCount();
-            int i21 = 0;
-            while (i21 < arrayList.size()) {
-                dma dmaVar5 = (dma) arrayList.get(i21);
-                int a4 = ((l75) dmaVar5.getLayoutParams()).a() % getColumnsCount();
-                int a5 = ((((l75) dmaVar5.getLayoutParams()).a() - i3) / getColumnsCount()) + i4;
-                int i22 = a4 + i;
-                canvas.save();
-                dmaVar5.j(!C1(), changeColumnsProgress5);
-                canvas.translate((getChangeColumnsProgress() * i22 * measuredWidth4) + ((1.0f - getChangeColumnsProgress()) * a4 * measuredWidth3), (a5 * f14) + f);
-                if (i22 < getAnimateToColumnsCount()) {
-                    i5 = i21;
-                    f3 = f11;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, dmaVar5.getMeasuredWidth() * changeColumnsProgress4, dmaVar5.getMeasuredHeight() * changeColumnsProgress4, (int) ((1.0f - getChangeColumnsProgress()) * f11), 31);
-                    dmaVar5.draw(canvas);
-                    canvas.restore();
-                } else {
-                    i5 = i21;
-                    f3 = f11;
-                    dmaVar5.draw(canvas);
-                }
-                canvas.restore();
-                i21 = i5 + 1;
-                f11 = f3;
-            }
-            float f15 = f11;
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (getChangeColumnsProgress() * f15), 31);
-            for (int i23 = 0; i23 < arrayList2.size(); i23++) {
-                dma dmaVar6 = (dma) arrayList2.get(i23);
-                if (dmaVar6.w != null) {
-                    canvas.save();
-                    canvas.translate(dmaVar6.getX(), dmaVar6.getY());
-                    dmaVar6.w.j(false, ((dmaVar6.getMeasuredWidth() - hm.L(2.0f)) * dmaVar6.y) / (dmaVar6.w.getMeasuredWidth() - hm.L(2.0f)));
-                    dmaVar6.w.draw(canvas);
-                    canvas.restore();
-                }
-            }
-            canvas.restore();
+        if (l8bVar != null) {
+            this.w = l8bVar.o();
+            this.x = new nla(this, eVar.getMessagesController().O1(), slaVar.m1, this.s.c);
         }
+        N();
     }
 
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        c99 movingAdapter = getMovingAdapter();
-        if (E1() && getAdapter() == movingAdapter && C1() && (view instanceof dma)) {
+    @Override // mla, k99
+    public final boolean D(na9 na9Var) {
+        return false;
+    }
+
+    @Override // mla, t89
+    public final String F(int i) {
+        y57 y57Var;
+        TL_stories.StoryItem storyItem;
+        l8b l8bVar = this.s;
+        if (l8bVar == null || i < 0 || i >= l8bVar.i.size() || (y57Var = (y57) this.s.i.get(i)) == null || (storyItem = y57Var.l) == null) {
+            return null;
+        }
+        return sc6.e0(storyItem.date, true);
+    }
+
+    @Override // mla, t89
+    public final void I() {
+        this.G.n1(this.h ? 9 : 8, true);
+    }
+
+    public final boolean M(int i) {
+        l8b l8bVar;
+        if (this.h || (l8bVar = this.s) == null) {
+            return false;
+        }
+        if (l8bVar instanceof f8b) {
+            sla slaVar = this.G;
+            TLRPC.User X1 = ce7.s1(slaVar.y1.getCurrentAccount()).X1(Long.valueOf(slaVar.m1));
+            return X1 != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit;
+        }
+        if (i < 0 || i >= l8bVar.i.size()) {
+            return false;
+        }
+        y57 y57Var = (y57) this.s.i.get(i);
+        l8b l8bVar2 = this.s;
+        if (l8bVar2.f > 0) {
             return true;
         }
-        return super.drawChild(canvas, view, j);
+        return l8bVar2.m(y57Var.e1());
     }
 
-    public int getAnimateToColumnsCount() {
-        return 3;
+    public final void N() {
+        nka nkaVar;
+        nka nkaVar2;
+        nka nkaVar3;
+        nka nkaVar4;
+        l8b l8bVar = this.s;
+        if (l8bVar == null || this.h) {
+            return;
+        }
+        sla slaVar = this.G;
+        boolean z = slaVar.o1;
+        nka[] nkaVarArr = slaVar.n0;
+        int[] iArr = slaVar.p1;
+        if ((!z || (slaVar.n1 && l8bVar.g() > 1)) && this.s.g() > 0 && !slaVar.s0()) {
+            if (this.s.g() < 5) {
+                iArr[1] = this.s.g();
+                if (nkaVarArr != null && (nkaVar3 = nkaVarArr[0]) != null && (nkaVar4 = nkaVarArr[1]) != null && nkaVar3.h != null && nkaVar4.h != null) {
+                    slaVar.z1(false);
+                }
+                slaVar.n1 = iArr[1] == 1;
+            } else if (slaVar.n1) {
+                slaVar.n1 = false;
+                iArr[1] = Math.max(2, kha.q1);
+                if (nkaVarArr != null && (nkaVar = nkaVarArr[0]) != null && (nkaVar2 = nkaVarArr[1]) != null && nkaVar.h != null && nkaVar2.h != null) {
+                    slaVar.z1(false);
+                }
+            }
+            slaVar.o1 = true;
+        }
     }
 
-    public float getChangeColumnsProgress() {
-        return 0.0f;
+    public final int O() {
+        sla slaVar = this.G;
+        zja zjaVar = slaVar.K;
+        int[] iArr = slaVar.p1;
+        return this == zjaVar ? iArr[0] : slaVar.x1(this) != -1 ? iArr[1] : slaVar.t1;
     }
 
-    public int getColumnsCount() {
-        return 3;
+    public final void P() {
+        if (this.s == null) {
+            return;
+        }
+        int O = O();
+        this.s.p(Math.min(100, Math.max(1, O / 2) * O * O), false);
     }
 
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
+    @Override // mla, r99
+    public final int b() {
+        if (this.s == null) {
+            return 0;
+        }
+        return this.r.size() + ((this.s.l() && this.G.d0()) ? 0 : this.s.g());
     }
 
-    public c99 getMovingAdapter() {
-        return null;
+    @Override // mla, r99
+    public final int d(int i) {
+        return 19;
     }
 
-    public int getPinchCenterPosition() {
-        return 0;
+    @Override // mla, r99
+    public final int e() {
+        return b();
     }
 
-    public c99 getSupportingAdapter() {
-        return null;
+    @Override // r99
+    public void f() {
+        if (this.s != null) {
+            sla slaVar = this.G;
+            if (slaVar.l0()) {
+                ArrayList arrayList = this.r;
+                arrayList.clear();
+                ArrayList E = ce7.s1(this.s.c).O1().E(slaVar.m1);
+                if (E != null) {
+                    arrayList.addAll(E);
+                }
+            }
+        }
+        super.f();
+        N();
     }
 
-    public tka getSupportingListView() {
-        return null;
+    @Override // mla, r99
+    public final void t(na9 na9Var, int i) {
+        if (this.s == null || na9Var.f != 19) {
+            return;
+        }
+        View view = na9Var.a;
+        if (view instanceof vla) {
+            vla vlaVar = (vla) view;
+            vlaVar.e0 = true;
+            ArrayList arrayList = this.r;
+            if (i < 0 || i >= arrayList.size()) {
+                int size = i - arrayList.size();
+                if (size < 0 || size >= this.s.i.size()) {
+                    vlaVar.g0 = false;
+                    vlaVar.k(O(), null, false);
+                    vlaVar.e0 = true;
+                    return;
+                }
+                y57 y57Var = (y57) this.s.i.get(size);
+                vlaVar.g0 = y57Var != null && this.s.m(y57Var.e1());
+                sla slaVar = this.G;
+                vlaVar.setReorder(slaVar.l0() || vlaVar.g0);
+                vlaVar.h = slaVar.q0();
+                vlaVar.k(O(), y57Var, false);
+                if (!slaVar.F1 || y57Var == null) {
+                    vlaVar.i(false, false);
+                } else {
+                    vlaVar.i(slaVar.c1[(y57.B0(y57Var.k) > slaVar.m1 ? 1 : (y57.B0(y57Var.k) == slaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(y57Var.e1()) >= 0, true);
+                }
+                vlaVar.l(this.y, false);
+                return;
+            }
+            r8b r8bVar = (r8b) arrayList.get(i);
+            vlaVar.g0 = false;
+            y57 y57Var2 = r8bVar.L;
+            if (y57Var2 == null) {
+                TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
+                long j = r8bVar.a;
+                int i2 = (int) (j ^ (j >>> 32));
+                tL_storyItem.messageId = i2;
+                tL_storyItem.id = i2;
+                tL_storyItem.attachPath = r8bVar.f;
+                ola olaVar = new ola(this.s.c, tL_storyItem);
+                r8bVar.L = olaVar;
+                olaVar.m = r8bVar;
+                y57Var2 = olaVar;
+            }
+            vlaVar.k(O(), y57Var2, false);
+            vlaVar.e0 = true;
+            vlaVar.setReorder(false);
+            vlaVar.i(false, false);
+        }
     }
 
-    public void B1(dma dmaVar) {
+    @Override // mla, r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        na9 x = super.x(viewGroup, i);
+        View view = x.a;
+        if (view instanceof vla) {
+            ((vla) view).e0 = true;
+        }
+        return x;
     }
 
-    public pla(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.k3 = new HashSet();
-        this.l3 = new ArrayList();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.u3 = new ArrayList();
+    @Override // mla
+    public final int L(int i) {
+        return i;
+    }
+
+    public pla(sla slaVar, Context context, boolean z) {
+        this(slaVar, context, 0, z);
     }
 }

@@ -1,46 +1,153 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xz4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yz4 b;
-    public final /* synthetic */ s67 c;
-    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
+public final class xz4 extends oqe {
+    public final RenderNode a = xk1.q();
+    public final RuntimeShader b = pn3.d();
+    public int c = -1;
+    public int d = -1;
+    public int e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public final /* synthetic */ yz4 i;
 
-    public /* synthetic */ xz4(yz4 yz4Var, s67 s67Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
-        this.a = b;
-        this.b = yz4Var;
-        this.c = s67Var;
-        this.d = tL_messageMediaGiveawayResults;
+    public xz4(yz4 yz4Var) {
+        this.i = yz4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        s67 s67Var = this.c;
-        yz4 yz4Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new xz4(yz4Var, s67Var, tL_messageMediaGiveawayResults, (byte) 1));
-                break;
-            default:
-                bd2 bd2Var = yz4Var.c;
-                if (s67.B0(s67Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                    LaunchActivity.Q().presentFragment(new zv1(bundle));
-                    break;
-                } else {
-                    bd2Var.getDelegate().H(bd2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    break;
-                }
+    @Override // oqe
+    public final void a(Rect rect, RectF rectF) {
+        float f;
+        float f2;
+        int i;
+        tz4 tz4Var;
+        int i2;
+        float f3;
+        float f4;
+        int i3;
+        int a;
+        int a2;
+        int g;
+        int g2;
+        yz4 yz4Var = this.i;
+        tz4 tz4Var2 = yz4Var.h;
+        int i4 = (tz4Var2 == null || !tz4Var2.h() || tz4Var2.f() <= 0) ? 0 : 1;
+        if (i4 != 0) {
+            int f5 = tz4Var2.f();
+            float f6 = i4 * f5;
+            f = yz4.k(rectF.left, tz4Var2.g(), f5) - f6;
+            f2 = yz4.k(rectF.top, tz4Var2.a(), f5) - f6;
+            i = f5;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i = 1;
         }
+        int i5 = i4;
+        float f7 = f2;
+        float f8 = f - rectF.left;
+        float f9 = f7 - rectF.top;
+        float f10 = i;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i5;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f7) / f10)) + i5;
+        if (!yz4Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i) {
+            tz4Var = tz4Var2;
+            f4 = f7;
+            i2 = ceil;
+            f3 = f10;
+            i3 = ceil2;
+        } else {
+            int i6 = yz4Var.y;
+            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
+            RuntimeShader runtimeShader = this.b;
+            zz4 zz4Var = yz4Var.E;
+            zz4Var.getClass();
+            tz4Var = tz4Var2;
+            i2 = ceil;
+            f3 = f10;
+            f4 = f7;
+            i3 = ceil2;
+            runtimeShader.setInputShader("alphaMask", yz4Var.l(zz4Var, height, 0.0f, -1, i));
+            RuntimeShader runtimeShader2 = this.b;
+            zz4 zz4Var2 = yz4Var.F;
+            zz4Var2.getClass();
+            runtimeShader2.setInputShader("overlay", yz4Var.l(zz4Var2, height, 0.0f, yz4Var.I, i));
+            this.b.setFloatUniform("background_color_premultiplied", Color.red(yz4Var.I) / 255.0f, Color.green(yz4Var.I) / 255.0f, Color.blue(yz4Var.I) / 255.0f, 1.0f);
+            this.c = rect.width();
+            this.d = rect.height();
+            this.e = i;
+            int i7 = i * i;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr == null || renderEffectArr.length != i7) {
+                this.f = new RenderEffect[i7];
+                this.g = new float[i7];
+                this.h = new float[i7];
+            } else {
+                Arrays.fill(renderEffectArr, (Object) null);
+            }
+        }
+        int i8 = (((i5 == 0 || (a2 = (a = tz4Var.a()) % i) == 0) ? 0 : (((a ^ i) >> 31) | 1) > 0 ? a2 : a2 + i) * i) + ((i5 == 0 || (g2 = (g = tz4Var.g()) % i) == 0) ? 0 : (((g ^ i) >> 31) | 1) > 0 ? g2 : g2 + i);
+        float f11 = f8 / f3;
+        float f12 = f9 / f3;
+        RenderEffect renderEffect = this.f[i8];
+        if (renderEffect == null || this.g[i8] != f11 || this.h[i8] != f12) {
+            this.b.setFloatUniform("shader_offset", f11, f12);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
+            this.f[i8] = renderEffect;
+            this.g[i8] = f11;
+            this.h[i8] = f12;
+        }
+        this.a.setPosition(0, 0, i2, i3);
+        this.a.setPivotX(0.0f);
+        this.a.setPivotY(0.0f);
+        this.a.setScaleX(f3);
+        this.a.setScaleY(f3);
+        this.a.setTranslationX(f8);
+        this.a.setTranslationY(f9);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        if (i5 != 0) {
+            yz4Var.h.d(f, f4, i, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            yz4Var.f.e(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        this.a.endRecording();
+        this.a.setRenderEffect(renderEffect);
+        yz4Var.w = false;
+    }
+
+    @Override // oqe
+    public final void b() {
+        this.a.discardDisplayList();
+        this.c = -1;
+    }
+
+    @Override // oqe
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+    }
+
+    @Override // oqe
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override // oqe
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

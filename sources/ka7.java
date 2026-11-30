@@ -1,86 +1,45 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ka7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ye7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ce7 b;
+    public final /* synthetic */ TLRPC.Chat c;
 
-    public /* synthetic */ ka7(ye7 ye7Var, long j, int i, int i2, boolean z, byte b) {
+    public /* synthetic */ ka7(ce7 ce7Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+        this.b = ce7Var;
+        this.c = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.Chat chat = this.c;
+        ce7 ce7Var = this.b;
+        switch (b) {
             case 0:
-                hm.c3(new ka7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                ce7Var.getNotificationCenter().k(91, chat);
+                break;
+            case 1:
+                ce7Var.E(chat.id, true);
+                break;
+            case 2:
+                ce7Var.getNotificationCenter().k(91, chat);
+                break;
+            case 3:
+                ce7Var.getNotificationCenter().k(ep7.u5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                break;
+            case 4:
+                ce7Var.h5(null);
+                ce7Var.getNotificationCenter().k(ep7.W5, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
+                ce7Var.getNotificationCenter().k(3, new Object[0]);
                 break;
             default:
-                ye7 ye7Var = this.b;
-                zj6 zj6Var = ye7Var.R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) zj6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 == 0 || i2 >= dialog.top_message) {
-                        dialog.unread_count = 0;
-                    } else {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        ye7Var.getMessagesStorage().H1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        ye7Var.q2(j, 0L, null);
-                        if (ye7Var.l0()) {
-                            ye7Var.i5(null);
-                            ye7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    ye7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    ye7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    ye7Var.getNotificationsController().J(longSparseIntArray);
-                    break;
-                } else {
-                    ye7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                    longSparseIntArray2.put(j3, -1);
-                    ye7Var.getNotificationsController().J(longSparseIntArray2);
-                    break;
-                }
+                ce7Var.g(chat);
                 break;
         }
     }

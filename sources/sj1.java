@@ -1,84 +1,114 @@
 // default package
 
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sj1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class sj1 extends s1a {
+    public final a11 g;
+    public final /* synthetic */ AtomicReferenceArray h;
 
-    public /* synthetic */ sj1(mx3 mx3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = mx3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public sj1(long j, sj1 sj1Var, a11 a11Var, int i) {
+        super(j, sj1Var, i);
+        this.g = a11Var;
+        this.h = new AtomicReferenceArray(c11.b << 1);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                hm.c3(new q9a((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
-                break;
-            case 1:
-                hm.c3(new zc7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
-                break;
-            case 2:
-                hm.c3(new q9a((va2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
-                break;
-            case 3:
-                hm.c3(new q9a((p23) obj3, tLObject, (c61) obj, this.b, (HashSet) obj2, tL_error));
-                break;
-            case 4:
-                hm.c3(new zc7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
-                break;
-            case 5:
-                hm.c3(new zc7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
-                break;
-            case 6:
-                hm.c3(new zc7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
-                break;
-            default:
-                hm.c3(new q9a((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 12));
-                break;
+    @Override // s1a
+    public final int g() {
+        return c11.b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
+    
+        n(r5, null);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
+    
+        if (r0 == false) goto L57;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
+    
+        r2.getClass();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
+    
+        return;
+     */
+    @Override // s1a
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(int i, vx2 vx2Var) {
+        int i2 = c11.b;
+        boolean z = i >= i2;
+        if (z) {
+            i -= i2;
+        }
+        this.h.get(i << 1);
+        while (true) {
+            Object l = l(i);
+            boolean z2 = l instanceof hrc;
+            a11 a11Var = this.g;
+            if (z2 || (l instanceof irc)) {
+                if (k(i, l, z ? c11.j : c11.k)) {
+                    n(i, null);
+                    m(i, !z);
+                    if (z) {
+                        a11Var.getClass();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (l == c11.j || l == c11.k) {
+                    break;
+                }
+                if (l != c11.g && l != c11.f) {
+                    if (l == c11.i || l == c11.d || l == c11.l) {
+                        return;
+                    }
+                    kr5.h(l, "unexpected state: ");
+                    return;
+                }
+            }
         }
     }
 
-    public /* synthetic */ sj1(sxa sxaVar, k65 k65Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = sxaVar;
-        this.e = k65Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
     }
 
-    public /* synthetic */ sj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
     }
 
-    public /* synthetic */ sj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    public final void m(int i, boolean z) {
+        if (z) {
+            a11 a11Var = this.g;
+            a11Var.getClass();
+            a11Var.F((this.d * c11.b) + i);
+        }
+        i();
+    }
+
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, px5 px5Var) {
+        this.h.set((i << 1) + 1, px5Var);
     }
 }

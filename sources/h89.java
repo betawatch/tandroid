@@ -1,77 +1,110 @@
 // default package
 
-import android.os.SystemClock;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class h89 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class h89 implements h46 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k89 b;
+    public final Object b;
 
-    public /* synthetic */ h89(k89 k89Var, byte b) {
+    public /* synthetic */ h89(Object obj, byte b) {
         this.a = b;
-        this.b = k89Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // h46
+    public final void b(k46 k46Var, a46 a46Var) {
         byte b = this.a;
-        k89 k89Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                k89Var.s0 = false;
-                k89Var.A0 = false;
-                k89Var.w0 = SystemClock.elapsedRealtime();
-                k89Var.v0 = true;
-                k89Var.x0 = false;
-                k89Var.K.c(false);
-                k89Var.L.c(false);
-                k89Var.M.c(false);
-                ((sdb) k89Var.a).e(true);
-                break;
+                ew9 ew9Var = (ew9) obj;
+                if (a46Var != a46.ON_CREATE) {
+                    l07.e("Next event must be ON_CREATE");
+                    return;
+                }
+                k46Var.m().b(this);
+                Bundle c = ew9Var.g().c("androidx.savedstate.Restarter");
+                if (c != null) {
+                    ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                    if (stringArrayList == null) {
+                        wtb.i("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    int size = stringArrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        String str = stringArrayList.get(i);
+                        i++;
+                        String str2 = str;
+                        try {
+                            Class<? extends U> asSubclass = Class.forName(str2, false, h89.class.getClassLoader()).asSubclass(cw9.class);
+                            asSubclass.getClass();
+                            try {
+                                Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                declaredConstructor.setAccessible(true);
+                                try {
+                                    Object newInstance = declaredConstructor.newInstance(null);
+                                    newInstance.getClass();
+                                    if (!(ew9Var instanceof jkc)) {
+                                        wtb.i("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                        return;
+                                    }
+                                    ikc f = ((jkc) ew9Var).f();
+                                    oo g = ew9Var.g();
+                                    f.getClass();
+                                    LinkedHashMap linkedHashMap = f.a;
+                                    Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                    while (it.hasNext()) {
+                                        String str3 = (String) it.next();
+                                        str3.getClass();
+                                        ekc ekcVar = (ekc) linkedHashMap.get(str3);
+                                        ekcVar.getClass();
+                                        zue.a(ekcVar, g, ew9Var.m());
+                                    }
+                                    if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                        g.g();
+                                    }
+                                } catch (Exception e) {
+                                    wtb.j(b00.i("Failed to instantiate ", str2), e);
+                                    return;
+                                }
+                            } catch (NoSuchMethodException e2) {
+                                throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                            }
+                        } catch (ClassNotFoundException e3) {
+                            wtb.j(me4.y("Class ", str2, " wasn't found"), e3);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
             case 1:
-                k89Var.R = System.currentTimeMillis();
-                k89Var.S = 0L;
-                k89Var.s0 = true;
-                ((sdb) k89Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!k89Var.s0 && !k89Var.b()) {
-                    if (!((sdb) k89Var.a).a.Z()) {
-                        k89Var.x0 = false;
-                        k89Var.K.c(false);
-                        k89Var.L.c(false);
-                        k89Var.M.c(false);
-                        break;
-                    } else {
-                        k89Var.A0 = true;
-                        k89Var.B0 = true;
-                        ((sdb) k89Var.a).f(new h89(k89Var, (byte) 4), true);
-                        break;
-                    }
+                cv4[] cv4VarArr = (cv4[]) obj;
+                if (cv4VarArr.length > 0) {
+                    cv4 cv4Var = cv4VarArr[0];
+                    throw null;
                 }
-                break;
-            case 3:
-                if (!k89Var.s0 && !k89Var.b()) {
-                    xdb xdbVar = ((sdb) k89Var.a).a.C0;
-                    if (xdbVar != null) {
-                        xdbVar.toggleDual();
-                    }
-                    k89Var.d(360.0f);
-                    k89Var.x0 = false;
-                    k89Var.K.c(false);
-                    k89Var.L.c(false);
-                    k89Var.M.c(false);
-                    break;
+                if (cv4VarArr.length <= 0) {
+                    return;
                 }
-                break;
+                cv4 cv4Var2 = cv4VarArr[0];
+                throw null;
             default:
-                k89Var.R = System.currentTimeMillis();
-                k89Var.s0 = true;
-                i89 i89Var = k89Var.a;
-                k89Var.S = 0L;
-                ((sdb) i89Var).a.K0.a(0L, true);
-                break;
+                if (a46Var == a46.ON_CREATE) {
+                    k46Var.m().b(this);
+                    ((zv9) obj).a();
+                    return;
+                } else {
+                    throw new IllegalStateException(("Next event must be ON_CREATE, it was " + a46Var).toString());
+                }
         }
     }
 }

@@ -1,36 +1,40 @@
 // default package
 
-import java.util.UUID;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mr2 implements us4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class mr2 implements vaa {
+    public final vaa a;
+    public final op5 b;
 
-    public /* synthetic */ mr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mr2(vaa vaaVar, List list) {
+        this.a = vaaVar;
+        this.b = op5.q(list);
     }
 
-    @Override // us4
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vr2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((qk4) obj).a.await();
-                return icc.a;
-            default:
-                ((xfc) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
-        }
+    @Override // vaa
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override // vaa
+    public final long h() {
+        return this.a.h();
+    }
+
+    @Override // vaa
+    public final boolean s(bc6 bc6Var) {
+        return this.a.s(bc6Var);
+    }
+
+    @Override // vaa
+    public final long t() {
+        return this.a.t();
+    }
+
+    @Override // vaa
+    public final void u(long j) {
+        this.a.u(j);
     }
 }

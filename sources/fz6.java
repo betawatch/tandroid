@@ -1,29 +1,34 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class fz6 extends bz6 {
-    @Override // bz6
-    public final p07 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        p07 p07Var = new p07();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            w3d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            no5.i("packageName should be nonempty");
-            return null;
-        }
-        p07Var.a = new s07(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return p07Var;
+public final /* synthetic */ class fz6 implements tz6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uz6 b;
+    public final /* synthetic */ long c;
+
+    public /* synthetic */ fz6(uz6 uz6Var, long j, byte b) {
+        this.a = b;
+        this.b = uz6Var;
+        this.c = j;
     }
 
-    @Override // bz6
-    public final void e(p07 p07Var) {
+    @Override // tz6
+    public final void a(by6 by6Var) {
+        byte b = this.a;
+        long j = this.c;
+        uz6 uz6Var = this.b;
+        switch (b) {
+            case 0:
+                cz6 cz6Var = uz6Var.j;
+                cz6Var.t();
+                cz6Var.t.W((int) j);
+                break;
+            default:
+                cz6 cz6Var2 = uz6Var.j;
+                cz6Var2.t();
+                cz6Var2.t.g(j);
+                break;
+        }
     }
 }

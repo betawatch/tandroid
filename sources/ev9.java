@@ -1,53 +1,29 @@
 // default package
 
-import java.util.Map;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ev9 implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public ev9 c;
-    public ev9 d;
-
-    public ev9(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+public final class ev9 extends b2 {
+    public ev9() {
+        super("stsd");
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ev9)) {
-            return false;
-        }
-        ev9 ev9Var = (ev9) obj;
-        return this.a.equals(ev9Var.a) && this.b.equals(ev9Var.b);
+    @Override // b2, ry0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        xse.f(0, allocate);
+        xse.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // b2, ry0
+    public final long getSize() {
+        long b = b();
+        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
     }
 }

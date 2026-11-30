@@ -1,95 +1,120 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.util.Pair;
-import java.util.List;
-import java.util.Random;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tv1 implements ResultCallback, fe {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class tv1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ tv1(xv1 xv1Var, j04 j04Var, boolean z, lj7 lj7Var, int i) {
-        this.c = xv1Var;
-        this.d = j04Var;
-        this.b = z;
-        this.e = lj7Var;
-        this.a = i;
+    public /* synthetic */ tv1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        xv1 xv1Var = (xv1) this.c;
-        j04 j04Var = (j04) this.d;
-        lj7 lj7Var = (lj7) this.e;
-        Pair pair = (Pair) obj;
-        if (pair != null) {
-            long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((fyc) pair.second).a;
-            j04 j04Var2 = xv1Var.f;
-            if (j04Var2 == null || longValue != j04Var2.h(xv1Var.q ? 1 : 0) || bitmap == null) {
-                return;
-            }
-            ValueAnimator valueAnimator = xv1Var.i;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            int i = j04Var.j(this.b ? 1 : 0).settings.intensity;
-            List list = ((fyc) pair.second).b;
-            lj7Var.R = list;
-            long j = xv1Var.G.pb;
-            if (list != null) {
-                lj7Var.S = new Random(j).nextInt(lj7Var.R.size());
-            }
-            lj7Var.r(i, bitmap);
-            lj7Var.s(this.a);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            xv1Var.i = ofFloat;
-            ofFloat.addUpdateListener(new sv1(lj7Var, (byte) 2));
-            xv1Var.i.setDuration(250L);
-            xv1Var.i.start();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.X7;
+                chatActivityEnterView.G5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.p();
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.X7;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.O1 = floatValue;
+                ga2 G0 = chatActivityEnterView.G0();
+                if (G0 != null) {
+                    G0.setInputBubbleExtraAlpha(1.0f - floatValue);
+                }
+                uw1 uw1Var = chatActivityEnterView.f1;
+                if (uw1Var != null) {
+                    uw1Var.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                int i3 = ChatActivityEnterView.X7;
+                fx1 fx1Var = chatActivityEnterView.y2;
+                if (fx1Var != null) {
+                    fx1Var.setTranslationX(fx1Var.a);
+                    break;
+                }
+                break;
+            case 3:
+                int i4 = ChatActivityEnterView.X7;
+                chatActivityEnterView.b2.invalidate();
+                break;
+            case 4:
+                int i5 = ChatActivityEnterView.X7;
+                chatActivityEnterView.b2.invalidate();
+                break;
+            case 5:
+                int i6 = ChatActivityEnterView.X7;
+                chatActivityEnterView.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                py1 py1Var = chatActivityEnterView.V0;
+                if (py1Var != null) {
+                    py1Var.Y();
+                    break;
+                }
+                break;
+            case 6:
+                int i7 = ChatActivityEnterView.X7;
+                chatActivityEnterView.y2.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 7:
+                int i8 = ChatActivityEnterView.X7;
+                fx1 fx1Var2 = chatActivityEnterView.y2;
+                if (fx1Var2 != null) {
+                    fx1Var2.setTranslationX(fx1Var2.a);
+                    break;
+                }
+                break;
+            case 8:
+                int i9 = ChatActivityEnterView.X7;
+                chatActivityEnterView.U6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l lVar = chatActivityEnterView.D2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                    break;
+                }
+                break;
+            case 9:
+                int i10 = ChatActivityEnterView.X7;
+                chatActivityEnterView.C2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (!chatActivityEnterView.d1) {
+                    chatActivityEnterView.i1.setAlpha(chatActivityEnterView.J1 ? 1.0f : chatActivityEnterView.C2.getTransformToSeekbarProgressStep3());
+                    chatActivityEnterView.i1.invalidate();
+                }
+                chatActivityEnterView.Y0();
+                break;
+            case 10:
+                int i11 = ChatActivityEnterView.X7;
+                chatActivityEnterView.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.l2.setScaleX(gl.S1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setScaleY(gl.S1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setAlpha(floatValue2);
+                break;
+            case 11:
+                int i12 = ChatActivityEnterView.X7;
+                chatActivityEnterView.v(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                int i13 = ChatActivityEnterView.X7;
+                chatActivityEnterView.C7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.s2();
+                break;
         }
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        t94 t94Var = (t94) this.c;
-        p94 p94Var = (p94) this.d;
-        s67 s67Var = (s67) this.e;
-        if (p94Var.getText().toString().length() > this.a) {
-            hm.z3(p94Var);
-            return;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {p94Var.getText()};
-        tL_textWithEntities.entities = iu6.d0(t94Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        t94Var.a(s67Var, tL_textWithEntities, this.b);
-        ieVar.dismiss();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-    }
-
-    public /* synthetic */ tv1(t94 t94Var, p94 p94Var, int i, s67 s67Var, boolean z) {
-        this.c = t94Var;
-        this.d = p94Var;
-        this.a = i;
-        this.e = s67Var;
-        this.b = z;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
     }
 }

@@ -1,32 +1,160 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class ar9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+public abstract class ar9 extends FrameLayout {
+    public ValueAnimator E;
+    public float F;
+    public final yq9 a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final wq9 h;
+    public qo0 n;
+    public xb1 r;
+    public float s;
+    public zr9 w;
+    public ValueAnimator x;
+    public boolean y;
 
-    public ar9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    public ar9(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new wq9(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = rab.w(pdc.t0, "mp4");
+        yq9 yq9Var = new yq9(this, context);
+        this.a = yq9Var;
+        yq9Var.setScaleX(0.0f);
+        yq9Var.setScaleY(0.0f);
+        addView(yq9Var);
+        yq9Var.setDelegate(new xq9(this));
+        yq9Var.initTexture();
+        setWillNotDraw(false);
     }
 
-    public ar9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    public final void a(boolean z) {
+        xb1 xb1Var = this.r;
+        if (xb1Var != null) {
+            xb1Var.run();
+            this.r = null;
+        }
+        gl.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
+        }
+        if (z) {
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
+            }
+            return;
+        }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new k69(this, (byte) 6));
+        this.E.addListener(new zq9((Object) this, (byte) 0));
+        this.E.setInterpolator(t43.h);
+        this.E.setDuration(280L);
+        this.E.start();
+    }
+
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = gl.P;
+        yq9 yq9Var = this.a;
+        rectF.set(((1.0f - yq9Var.getScaleX()) * (yq9Var.getWidth() / 2.0f)) + yq9Var.getX(), ((1.0f - yq9Var.getScaleY()) * (yq9Var.getHeight() / 2.0f)) + yq9Var.getY(), (yq9Var.getX() + yq9Var.getWidth()) - ((1.0f - yq9Var.getScaleX()) * (yq9Var.getWidth() / 2.0f)), (yq9Var.getY() + yq9Var.getHeight()) - ((1.0f - yq9Var.getScaleY()) * (yq9Var.getHeight() / 2.0f)));
+        float M = gl.M(2.0f);
+        float M2 = gl.M(0.66f);
+        int p1 = pqb.p1(this.s, TLObject.FLAG_29);
+        Paint paint = this.e;
+        paint.setShadowLayer(M, 0.0f, M2, p1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        zr9 zr9Var = this.w;
+        if (zr9Var != null && zr9Var.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
+            canvas.restore();
+        }
+        if (this.c > 0) {
+            float i = Utilities.i(b() / 59500.0f, 1.0f, 0.0f);
+            float M3 = gl.M(3.33f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(M3);
+            paint2.setColor(pqb.p1(this.s, -1090519041));
+            paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.33f), pqb.p1(this.s, TLObject.FLAG_29));
+            rectF.inset(-gl.M(7.665f), -gl.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        yq9 yq9Var = this.a;
+        int measuredWidth = ((i3 - i) - yq9Var.getMeasuredWidth()) - gl.M(16.0f);
+        int M = gl.M(72.0f);
+        yq9Var.layout(measuredWidth, M, yq9Var.getMeasuredWidth() + measuredWidth, yq9Var.getMeasuredHeight() + M);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
+        setMeasuredDimension(size, size2);
     }
 }

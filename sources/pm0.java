@@ -1,36 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pm0 implements nm0 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wqb b;
+import java.util.Calendar;
 
-    public /* synthetic */ pm0(wqb wqbVar, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pm0 implements yr7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ pm0(long j, Calendar calendar, int i, byte b) {
         this.a = b;
-        this.b = wqbVar;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
-    @Override // nm0
-    public final int e(wqb wqbVar, boolean z) {
+    @Override // yr7
+    public final String c(int i) {
         byte b = this.a;
-        wqb wqbVar2 = this.b;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                if (swd.d(aec.t0, wqbVar2)) {
-                    return brb.p1(ga6.e(262144) ? 0.85f : 0.76f, brb.v0(brb.Je, wqbVar));
+                if (i == 0) {
+                    return sc6.M0(2131748277, "MessageScheduleToday");
                 }
-                return co2.p(brb.v0(brb.Je, wqbVar), op7.d4);
-            case 1:
-                if (swd.d(aec.t0, wqbVar2)) {
-                    return brb.p1(ga6.e(262144) ? 0.85f : 0.76f, brb.v0(brb.Te, wqbVar));
-                }
-                return co2.p(brb.v0(z ? brb.s8 : brb.Te, wqbVar), op7.d4);
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? sc6.D0().v0().format(j2) : sc6.D0().x0().format(j2);
             default:
-                if (swd.d(aec.t0, wqbVar2)) {
-                    return brb.p1(ga6.e(262144) ? 0.85f : 0.76f, brb.v0(brb.Te, wqbVar));
+                if (i == 0) {
+                    return sc6.M0(2131748277, null);
                 }
-                return co2.p(brb.v0(z ? brb.s8 : brb.Te, wqbVar), op7.d4);
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return sc6.D0().x0().format(j3);
+                }
+                return sc6.D0().z0().format(j3) + " " + sc6.D0().v0().format(j3);
         }
     }
 }

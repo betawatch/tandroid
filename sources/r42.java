@@ -1,36 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r42 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ s42 b;
+public final /* synthetic */ class r42 implements gj {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x42 b;
+    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
 
-    public r42(s42 s42Var) {
-        this.b = s42Var;
+    public /* synthetic */ r42(x42 x42Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+        this.a = b;
+        this.b = x42Var;
+        this.c = tL_messageMediaVenue;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
         byte b = this.a;
-        s42 s42Var = this.b;
+        x42 x42Var = this.b;
         switch (b) {
             case 0:
-                ((u42) s42Var.d).V.e();
+                x42Var.o0.b(this.c, x42Var.p0, z, i, 0L);
+                x42Var.b.a(true);
                 break;
             default:
-                xl4 xl4Var = s42Var.b;
-                xl4Var.setAlpha(1.0f);
-                ia9.w0(xl4Var);
-                ((u42) s42Var.d).Y.r.removeView(xl4Var);
+                x42Var.o0.b(this.c, x42Var.p0, z, i, 0L);
+                x42Var.b.a(true);
                 break;
         }
-    }
-
-    public r42(s42 s42Var, ia9 ia9Var) {
-        this.b = s42Var;
     }
 }

@@ -1,11 +1,84 @@
 // default package
 
-import java.io.Serializable;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface cx8 {
-    void D();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class cx8 extends d6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ fx8 b;
 
-    void f(int i, Serializable serializable);
+    public cx8(fx8 fx8Var, String str) {
+        this.b = fx8Var;
+        this.a = str;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        fx8 fx8Var = this.b;
+        long j = fx8Var.h;
+        long j2 = fx8Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!fx8Var.n && fx8Var.r) {
+                i8 = ((e) fx8Var).currentAccount;
+                ce7.s1(i8).X3.edit().putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) fx8Var).currentAccount;
+            SharedPreferences sharedPreferences = ce7.s1(i2).X3;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("custom_" + str, true);
+            i3 = ((e) fx8Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) ce7.s1(i3).R.f(j2);
+            if (fx8Var.r) {
+                edit.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) fx8Var).currentAccount;
+                    rg7.a0(i7).G1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    }
+                }
+            } else {
+                edit.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) fx8Var).currentAccount;
+                    dr7.n(i4).N(j2);
+                    i5 = ((e) fx8Var).currentAccount;
+                    rg7.a0(i5).G1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+            }
+            edit.apply();
+            i6 = ((e) fx8Var).currentAccount;
+            dr7.n(i6).c0(fx8Var.f, fx8Var.h, true);
+            if (fx8Var.s != null) {
+                qr7 qr7Var = new qr7();
+                qr7Var.d = j2;
+                qr7Var.b = true;
+                int g = uv6.g("notify2_", str, sharedPreferences, 0);
+                qr7Var.c = g;
+                if (g != 0) {
+                    qr7Var.a = uv6.g("notifyuntil_", str, sharedPreferences, 0);
+                }
+                fx8Var.s.i(qr7Var);
+            }
+        }
+        fx8Var.finishFragment();
+    }
 }

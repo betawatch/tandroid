@@ -1,28 +1,27 @@
 // default package
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class h6f {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = gp.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                okb.i(e);
-                return null;
-            }
+public final class h6f implements d5f {
+    public final k36 a;
+    public final v3f b;
+
+    public h6f(Context context, v3f v3fVar) {
+        this.b = v3fVar;
+        r51 r51Var = r51.e;
+        y7c.b(context);
+        w7c c = y7c.a().c(r51Var);
+        if (r51.d.contains(new w34("json"))) {
+            new k36(new x5f(c, (byte) 0));
         }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+        this.a = new k36(new x5f(c, (byte) 1));
+    }
+
+    @Override // d5f
+    public final void a(qx qxVar) {
+        this.b.getClass();
+        ((x7c) this.a.get()).a(qxVar.b ? p90.a(qxVar.k()) : new p90(null, qxVar.k(), uo8.b, null), new wtb((byte) 10));
     }
 }

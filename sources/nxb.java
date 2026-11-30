@@ -1,53 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum nxb extends szb {
+public enum nxb extends izb {
     public nxb() {
-        super("Data", 0);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = il1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // szb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char c;
-        char i = il1Var.i();
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char i = kk1Var.i();
         if (i == 0) {
-            cxbVar.m(this);
-            cxbVar.f(il1Var.d());
-            return;
+            swbVar.m(this);
+            kk1Var.a();
+            swbVar.f((char) 65533);
+        } else if (i == '-') {
+            swbVar.f(i);
+            swbVar.a(izb.T);
+        } else if (i == '<') {
+            swbVar.f(i);
+            swbVar.a(izb.V);
+        } else if (i != 65535) {
+            swbVar.h(kk1Var.g('-', '<', 0));
+        } else {
+            swbVar.l(this);
+            swbVar.c = izb.a;
         }
-        if (i == '&') {
-            cxbVar.a(szb.b);
-            return;
-        }
-        if (i == '<') {
-            cxbVar.a(szb.h);
-            return;
-        }
-        if (i == 65535) {
-            cxbVar.g(new uwb());
-            return;
-        }
-        il1Var.b();
-        int i2 = il1Var.e;
-        int i3 = il1Var.c;
-        char[] cArr = il1Var.a;
-        while (true) {
-            int i4 = il1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                il1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        cxbVar.h(str);
     }
 }

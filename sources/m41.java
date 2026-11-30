@@ -1,68 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class m41 implements y4c {
-    public final int a;
-    public final np4 b;
-    public final wp3 c = new wp3();
-    public np4 d;
-    public y4c e;
-    public long f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
 
-    public m41(int i, int i2, np4 np4Var) {
-        this.a = i2;
-        this.b = np4Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class m41 extends FrameLayout {
+    public final qoa a;
+    public final fsa b;
+    public final qoa c;
+    public final kqb d;
+    public boolean e;
+    public TL_account.TL_businessChatLink f;
+
+    public m41(Context context, kqb kqbVar) {
+        super(context);
+        this.d = kqbVar;
+        setWillNotDraw(false);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(R.drawable.msg_limit_links);
+        imageView.setPadding(gl.M(9.0f), gl.M(9.0f), gl.M(9.0f), gl.M(9.0f));
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        int M = gl.M(36.0f);
+        int i = pqb.Fi;
+        ShapeDrawable K = pqb.K(M, pqb.w0(null, i, false));
+        jrb M2 = nrb.M(i);
+        imageView.setBackground(K);
+        nrb.j(imageView, K, M2, null, null);
+        imageView.setOnClickListener(new k1(this, (byte) 26));
+        addView(imageView, que.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        qoa qoaVar = new qoa(context);
+        this.a = qoaVar;
+        qoaVar.setTextSize(15);
+        nrb.W(qoaVar, pqb.G6, null);
+        qoaVar.setGravity(sc6.a0 ? 5 : 3);
+        addView(qoaVar, que.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        qoa qoaVar2 = new qoa(context);
+        this.c = qoaVar2;
+        qoaVar2.setTextSize(14);
+        int i2 = pqb.z6;
+        nrb.W(qoaVar2, i2, null);
+        qoaVar2.setGravity(sc6.a0 ? 3 : 5);
+        addView(qoaVar2, que.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        fsa fsaVar = new fsa(context);
+        this.b = fsaVar;
+        fsaVar.setTextSize(1, 13.0f);
+        fsaVar.setMaxLines(1);
+        fsaVar.setEllipsize(TextUtils.TruncateAt.END);
+        nrb.X(fsaVar, i2, kqbVar);
+        fsaVar.setGravity(sc6.a0 ? 5 : 3);
+        fsaVar.r = false;
+        fsaVar.setUseAlphaForEmoji(false);
+        ep7.i(fsaVar);
+        addView(fsaVar, que.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
-    @Override // y4c
-    public final void a(long j, int i, int i2, int i3, x4c x4cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint U0 = pqb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = pqb.j0;
+            }
+            canvas.drawRect(gl.M(sc6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - gl.M(sc6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), U0);
         }
-        y4c y4cVar = this.e;
-        String str = ifc.a;
-        y4cVar.a(j, i, i2, i3, x4cVar);
     }
 
-    @Override // y4c
-    public final void b(n08 n08Var, int i, int i2) {
-        y4c y4cVar = this.e;
-        String str = ifc.a;
-        y4cVar.e(i, n08Var);
-    }
-
-    @Override // y4c
-    public final int c(h83 h83Var, int i, boolean z) {
-        y4c y4cVar = this.e;
-        String str = ifc.a;
-        return y4cVar.f(h83Var, i, z);
-    }
-
-    @Override // y4c
-    public final /* synthetic */ void e(int i, n08 n08Var) {
-        yqb.b(this, n08Var, i);
-    }
-
-    @Override // y4c
-    public final int f(h83 h83Var, int i, boolean z) {
-        return c(h83Var, i, z);
-    }
-
-    @Override // y4c
-    public final void g(np4 np4Var) {
-        np4 np4Var2 = this.b;
-        if (np4Var2 != null) {
-            np4Var = np4Var.d(np4Var2);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = sc6.a0;
+        qoa qoaVar = this.c;
+        qoa qoaVar2 = this.a;
+        if (z2) {
+            qoaVar2.setPadding(qoaVar.getTextWidth(), 0, 0, 0);
+        } else {
+            qoaVar2.setPadding(0, 0, qoaVar.getTextWidth(), 0);
         }
-        this.d = np4Var;
-        y4c y4cVar = this.e;
-        String str = ifc.a;
-        y4cVar.g(np4Var);
     }
 
-    @Override // y4c
-    public final void d(long j) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
     }
 }

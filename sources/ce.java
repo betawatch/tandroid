@@ -1,69 +1,103 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ce implements ViewTreeObserver.OnScrollChangedListener {
+public final /* synthetic */ class ce implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ ce(Object obj, byte b) {
+    public /* synthetic */ ce(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = zArr;
     }
 
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
-    public final void onScrollChanged() {
-        vv5 vv5Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                ie ieVar = ((de) obj).d;
-                ieVar.i(0, ieVar.f != null && ieVar.w.getScrollY() > ieVar.x.getTop());
-                if (ieVar.u0 != null) {
-                    if (ieVar.w.getHeight() + ieVar.w.getScrollY() < ieVar.x.getBottom()) {
-                        z = true;
-                    }
-                }
-                ieVar.i(1, z);
-                ieVar.w.invalidate();
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((bh2) view).c(z, true);
                 break;
             case 1:
-                ((wf4) obj).run();
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((bh2) view).c(z2, true);
                 break;
             case 2:
-                bw5 bw5Var = (bw5) obj;
-                if (bw5Var.k0 != null && (vv5Var = bw5Var.m) != null && vv5Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    bw5Var.k0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = bw5Var.n0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        bw5Var.P();
-                        break;
-                    }
-                }
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((bh2) view).c(z3, true);
                 break;
             case 3:
-                cwc cwcVar = (cwc) obj;
-                if (cwcVar.i1) {
-                    cwcVar.h0();
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((bh2) view).c(z4, true);
+                break;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((bh2) view).c(z5, true);
+                break;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((bh2) view).c(z6, true);
+                break;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((bh2) view).c(z7, true);
+                break;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((bh2) view).c(z8, true);
+                break;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((bh2) view).c(z9, true);
+                break;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((bh2) view).c(z10, true);
+                break;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((bh2) view).c(z11, true);
+                break;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((bh2) view).c(z12, true);
+                    break;
+                }
+                break;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((bh2) view).c(z13, true);
+                break;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((bh2) view).c(z14, true);
                     break;
                 }
                 break;
             default:
-                eyc eycVar = (eyc) obj;
-                PopupWindow popupWindow = eycVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    eycVar.c();
-                    break;
-                }
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((bh2) view).c(z15, true);
                 break;
         }
     }

@@ -1,32 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vw7 implements pj2 {
-    public final Class a;
+import java.util.ArrayList;
 
-    public vw7(Class cls) {
-        cls.getClass();
-        this.a = cls;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vw7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xw7 b;
+
+    public /* synthetic */ vw7(xw7 xw7Var, byte b) {
+        this.a = b;
+        this.b = xw7Var;
     }
 
-    @Override // pj2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vw7) {
-            return pt5.a(this.a, ((vw7) obj).a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xw7 xw7Var = this.b;
+        switch (b) {
+            case 0:
+                xw7Var.invalidate();
+                xw7Var.b();
+                break;
+            default:
+                ArrayList arrayList = xw7Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((j49) obj).x(true);
+                }
+                arrayList.clear();
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
     }
 }

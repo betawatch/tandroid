@@ -1,39 +1,22 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r9a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jaa b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ e d;
-    public final /* synthetic */ TLRPC.TL_messages_editMessage e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class r9a implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
+    public final /* synthetic */ u9a b;
 
-    public /* synthetic */ r9a(jaa jaaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
-        this.a = b;
-        this.b = jaaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tL_messages_editMessage;
+    public r9a(u9a u9aVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = u9aVar;
+        this.a = tL_messages_initHistoryImport;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        jaa jaaVar = this.b;
-        switch (b) {
-            case 0:
-                jk.c0(jaaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
-                break;
-            default:
-                jk.c0(jaaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new rr8((Object) this, tLObject, (Object) this.a, tL_error, (byte) 18));
     }
 }

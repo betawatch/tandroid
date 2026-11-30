@@ -1,18 +1,34 @@
 // default package
 
-import android.text.StaticLayout;
-import android.widget.TextView;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xr extends wr {
-    @Override // wr, yr
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection(textView.getTextDirectionHeuristic());
+public final class xr extends s2f {
+    public static volatile xr b;
+    public final gd3 a = new gd3();
+
+    public static xr a() {
+        if (b != null) {
+            return b;
+        }
+        synchronized (xr.class) {
+            if (b == null) {
+                b = new xr();
+            }
+        }
+        return b;
     }
 
-    @Override // yr
-    public boolean b(TextView textView) {
-        return textView.isHorizontallyScrollable();
+    public final void b(Runnable runnable) {
+        gd3 gd3Var = this.a;
+        if (gd3Var.c == null) {
+            synchronized (gd3Var.a) {
+                if (gd3Var.c == null) {
+                    gd3Var.c = gd3.a(Looper.getMainLooper());
+                }
+            }
+        }
+        gd3Var.c.post(runnable);
     }
 }

@@ -1,83 +1,17 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class fy0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ my0 b;
+public interface fy0 {
+    Context getContext();
 
-    public /* synthetic */ fy0(my0 my0Var, byte b) {
-        this.a = b;
-        this.b = my0Var;
-    }
+    RectF getRect();
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        my0 my0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = my0Var.A0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    my0Var.A0 = null;
-                    my0Var.B0 = (byte) 0;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = my0Var.A0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    my0Var.A0 = null;
-                    my0Var.B0 = (byte) 0;
-                    break;
-                }
-                break;
-        }
-    }
+    void setDrawingFromOverlay(boolean z);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        my0 my0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = my0Var.A0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    my0Var.A0 = null;
-                    my0Var.B0 = (byte) 0;
-                    my0Var.w();
-                    hy0 hy0Var = my0Var.z0;
-                    if (hy0Var != null) {
-                        hy0Var.w();
-                    }
-                    if (my0Var.K) {
-                        my0Var.c.setLayerType(0, null);
-                    }
-                    if (my0Var.W) {
-                        WindowManager.LayoutParams attributes = my0Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        my0Var.getWindow().setAttributes(attributes);
-                    }
-                }
-                if (my0Var.L0) {
-                    op7.e().k(100, 512);
-                }
-                my0Var.M0.e();
-                break;
-            default:
-                AnimatorSet animatorSet2 = my0Var.A0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    my0Var.A0 = null;
-                    my0Var.B0 = (byte) 0;
-                    hm.c3(new vs0(this, (byte) 7));
-                }
-                op7.e().k(100, 512);
-                break;
-        }
-    }
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

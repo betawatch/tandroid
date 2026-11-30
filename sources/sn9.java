@@ -1,210 +1,120 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.text.Layout;
 import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sn9 extends vm9 {
-    public final yn9 X;
-    public final yn9[] Y;
-    public int Z;
-    public LinearGradient a0;
-    public final Matrix b0;
-    public final Paint c0;
+public final class sn9 {
+    public final TL_iv.RichText a;
+    public final IdentityHashMap b;
+    public final int c;
+    public final int d;
 
-    public sn9(zn9 zn9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(zn9Var, rect, i);
-        this.b0 = new Matrix();
-        this.c0 = new Paint(1);
-        yn9 yn9Var = new yn9(zn9Var, spannableStringBuilder, this.c);
-        this.X = yn9Var;
-        this.Y = new yn9[]{yn9Var};
+    public sn9(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
+        this.a = richText;
+        this.b = identityHashMap;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // vm9
-    public final int H() {
-        Rect rect = this.b;
-        return this.X.b.getHeight() + rect.top + rect.bottom;
-    }
-
-    @Override // vm9
-    public final int I() {
-        Rect rect = this.b;
-        return this.X.q() + rect.left + rect.right;
-    }
-
-    @Override // vm9
-    public final int J() {
-        Rect rect = this.b;
-        return this.X.r() + rect.left + rect.right;
-    }
-
-    @Override // vm9
-    public final mpb[] K() {
-        return this.Y;
-    }
-
-    @Override // vm9
-    public final void S() {
-        this.X.i(this.W);
-    }
-
-    @Override // vm9
-    public final void U() {
-        this.X.f(this.W);
-    }
-
-    @Override // vm9
-    public final void V(Canvas canvas) {
-        yn9 yn9Var = this.X;
-        int i = yn9Var.f;
-        zn9 zn9Var = this.a;
-        canvas.saveLayerAlpha(0.0f, 0.0f, zn9Var.C, H(), op7.d4, 31);
-        int h0 = h0();
-        if (h0 != 0) {
-            yn9Var.c = (this.b.left + h0) - i;
-            canvas.save();
-            canvas.translate(h0, 0.0f);
+    public static sn9 a(pn9 pn9Var, iq iqVar) {
+        IdentityHashMap identityHashMap = new IdentityHashMap();
+        jm9 jm9Var = (jm9) iqVar.c;
+        SpannableStringBuilder o = pn9Var.o(jm9Var.a, jm9Var.b, identityHashMap);
+        Spanned spanned = (Spanned) iqVar.d;
+        int spanEnd = spanned.getSpanEnd(jm9Var);
+        int i = iqVar.b;
+        int i2 = spanEnd - i;
+        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
+            return new sn9(jm9Var.a, identityHashMap, o.length(), jm9Var.b);
         }
-        yn9Var.d(canvas, yn9Var.T);
-        if (zn9Var.E()) {
-            canvas.save();
-            canvas.translate(-i, 0.0f);
-            hn.drawAnimatedEmojis(canvas, yn9Var.b, yn9Var.F, 0.0f, yn9Var.x, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-        }
-        if (h0 != 0) {
-            canvas.restore();
-        }
-        i0();
-        Matrix matrix = this.b0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.a0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, zn9Var.C, H(), this.c0);
-        canvas.restore();
-        View view = this.W;
-        if (view != null) {
-            view.invalidate();
-        }
+        yc4.d("RichQuote: laid out text doesn't match the formatted one");
+        return null;
     }
 
-    @Override // vm9
-    public final void W(Canvas canvas, int i, float f) {
-        yn9 yn9Var = this.X;
-        int i2 = yn9Var.f;
-        zn9 zn9Var = this.a;
-        int i3 = zn9Var.C;
-        TextPaint textPaint = zn9Var.w;
-        canvas.saveLayerAlpha(0.0f, 0.0f, i3, H(), op7.d4, 31);
-        int h0 = h0();
-        if (h0 != 0) {
-            yn9Var.c = (this.b.left + h0) - i2;
+    public final TL_iv.RichText b(int i, int i2) {
+        int max = Math.max(0, i);
+        int i3 = this.c;
+        int min = Math.min(i3, i2);
+        if (max >= min) {
+            return null;
         }
-        canvas.save();
-        canvas.translate(h0 - i2, 0.0f);
-        int color = textPaint.getColor();
-        textPaint.setColor(-1);
-        textPaint.linkColor = brb.v0(zn9Var.D() ? brb.Yc : brb.Xc, zn9Var.D);
-        zk7.b(canvas, yn9Var.b, i, f, new va8((Object) this, (Object) this.W, (byte) 24));
-        canvas.restore();
-        textPaint.setColor(color);
-        i0();
-        Matrix matrix = this.b0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.a0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, zn9Var.C, H(), this.c0);
-        canvas.restore();
-        View view = this.W;
-        if (view != null) {
-            view.invalidate();
+        TL_iv.RichText richText = this.a;
+        return (max == 0 && min == i3) ? richText : c(richText, max, min);
+    }
+
+    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
+        int[] iArr;
+        int i3;
+        int i4;
+        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
+            if (i > i3 || i4 > i2) {
+                if (richText instanceof TL_iv.textPlain) {
+                    String str = ((TL_iv.textPlain) richText).text;
+                    if (str != null && str.length() == i4 - i3) {
+                        int max = Math.max(i, i3) - i3;
+                        int min = Math.min(i2, i4) - i3;
+                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
+                            max--;
+                        }
+                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
+                            min++;
+                        }
+                        TL_iv.textPlain textplain = new TL_iv.textPlain();
+                        textplain.text = str.substring(max, min);
+                        return textplain;
+                    }
+                } else {
+                    if (!(richText instanceof TL_iv.textConcat)) {
+                        if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
+                            TL_iv.RichText richText2 = richText.text;
+                            if (richText2 != null) {
+                                TL_iv.RichText c = c(richText2, i, i2);
+                                if (c != null) {
+                                    try {
+                                        richText = (TL_iv.RichText) TLObject.deepCopy(richText, new q09((byte) 11));
+                                    } catch (Exception e) {
+                                        yc4.g(e, true);
+                                        richText = null;
+                                    }
+                                    if (richText != null) {
+                                        richText.text = c;
+                                    }
+                                }
+                            }
+                        }
+                        return richText;
+                    }
+                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        TL_iv.RichText richText3 = arrayList2.get(i5);
+                        i5++;
+                        TL_iv.RichText c2 = c(richText3, i, i2);
+                        if (c2 != null) {
+                            arrayList.add(c2);
+                        }
+                    }
+                    if (!arrayList.isEmpty()) {
+                        if (arrayList.size() == 1) {
+                            return arrayList.get(0);
+                        }
+                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+                        textconcat.texts = arrayList;
+                        return textconcat;
+                    }
+                }
+            }
+            return richText;
         }
-    }
-
-    @Override // vm9
-    public final boolean X(MotionEvent motionEvent) {
-        int h0 = h0();
-        yn9 yn9Var = this.X;
-        if (h0 == 0) {
-            return yn9Var.t(motionEvent);
-        }
-        motionEvent.offsetLocation(-h0, 0.0f);
-        boolean t = yn9Var.t(motionEvent);
-        motionEvent.offsetLocation(h0, 0.0f);
-        return t;
-    }
-
-    @Override // vm9
-    public final void Y(int i, int i2, int i3) {
-        super.Y(i, i2, i3);
-        int h0 = h0();
-        if (h0 != 0) {
-            yn9 yn9Var = this.X;
-            yn9Var.c = (i + h0) - yn9Var.f;
-        }
-    }
-
-    @Override // vm9, xk7
-    public final Layout a() {
-        return this.X.b;
-    }
-
-    public final int h0() {
-        zn9 zn9Var = this.a;
-        if (!zn9Var.H()) {
-            return 0;
-        }
-        int L = (zn9Var.C + zn9Var.T) - hm.L(14.0f);
-        Rect rect = this.b;
-        return ((L - rect.right) - rect.left) - this.X.r();
-    }
-
-    public final void i0() {
-        zn9 zn9Var = this.a;
-        int v0 = brb.v0(zn9Var.D() ? brb.Wc : brb.Vc, zn9Var.D);
-        if (this.a0 == null || this.Z != v0) {
-            this.Z = v0;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{brb.p1(0.7f, v0), brb.p1(0.25f, v0), brb.p1(0.7f, v0)}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.REPEAT);
-            this.a0 = linearGradient;
-            Paint paint = this.c0;
-            paint.setShader(linearGradient);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // vm9
-    public final void j(SpannableStringBuilder spannableStringBuilder) {
-        vm9.k(spannableStringBuilder, this.X, this.Y);
-    }
-
-    @Override // vm9
-    public final boolean r(Canvas canvas, ColorFilter colorFilter) {
-        return false;
-    }
-
-    @Override // vm9
-    public final boolean t(CharacterStyle characterStyle, int i, nm9 nm9Var) {
-        if (!this.X.o(characterStyle, nm9Var)) {
-            return false;
-        }
-        Rect rect = this.b;
-        nm9Var.e = (h0() + rect.left) - r0.f;
-        nm9Var.f = i + rect.top;
-        return true;
+        return null;
     }
 }

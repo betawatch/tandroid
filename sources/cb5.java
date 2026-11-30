@@ -1,83 +1,48 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cb5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public final /* synthetic */ class cb5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hb5 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cb5(int i) {
-        this.i = i;
+    public /* synthetic */ cb5(hb5 hb5Var, byte b) {
+        this.a = b;
+        this.b = hb5Var;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (db5.i1(b)) {
-            this.a = ow6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = ow6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = ow6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
-        } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = b10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        hb5 hb5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hb5Var.a0 = floatValue;
+                hb5Var.b0.setAlpha(floatValue);
+                hb5Var.a.invalidate();
+                break;
+            default:
+                db5 db5Var = hb5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
+                } else {
+                    floatValue2 -= 1.0f;
+                    z = true;
+                }
+                if (z && !hb5Var.I0) {
+                    hb5Var.x0.setAlpha(1.0f);
+                    hb5Var.I0 = true;
+                    db5Var.d.a();
+                }
+                float f = floatValue2 * 180.0f;
+                hb5Var.x0.setRotationY(f);
+                db5Var.d.setRotationY(f);
+                break;
         }
-    }
-
-    public final void b(int i, int i2, int i3, long j, float f) {
-        if (this.g == null) {
-            return;
-        }
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(op7.d3) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
-        }
-        float f3 = j;
-        float f4 = 1.0f;
-        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
-        this.f = f5;
-        float f6 = this.e;
-        if (f5 > f6) {
-            this.f = f6;
-            f5 = f6;
-        }
-        float interpolation = r53.g.getInterpolation(f5 / f6);
-        float f7 = i3;
-        float f8 = this.c;
-        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
-        float f10 = this.d;
-        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
-        byte b = this.i;
-        if (!db5.i1(b)) {
-            f4 = b == 1 ? 4.0f : 2.5f;
-        }
-        float L = (hm.L(122.0f) / 400.0f) * f4;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f9, f11);
-        matrix.postScale(L, L, f9 + 200.0f, f11 + 200.0f);
-        this.g.setLocalMatrix(matrix);
     }
 }

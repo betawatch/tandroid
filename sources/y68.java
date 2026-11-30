@@ -1,34 +1,36 @@
 // default package
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpCapabilities;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class y68 implements NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class y68 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStreamTrack.MediaType b;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ y68(MediaStreamTrack.MediaType mediaType, byte b) {
+    public /* synthetic */ y68(Runnable runnable, long j, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = runnable;
+        this.c = j;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
-        RtpCapabilities lambda$getRtpSenderCapabilities$9;
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
-                return lambda$getRtpReceiverCapabilities$8;
+                Runnable runnable = this.b;
+                gl.r(runnable);
+                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
+            case 1:
+                Runnable runnable2 = this.b;
+                gl.r(runnable2);
+                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
             default:
-                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
-                return lambda$getRtpSenderCapabilities$9;
+                Runnable runnable3 = this.b;
+                gl.r(runnable3);
+                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
         }
     }
 }

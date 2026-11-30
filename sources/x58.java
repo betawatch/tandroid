@@ -1,34 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i68 b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ x58(i68 i68Var, byte b) {
-        this.a = b;
-        this.b = i68Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class x58 extends LinearLayout implements hqb {
+    public final s76 a;
+    public final s76 b;
+    public final /* synthetic */ z58 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x58(z58 z58Var, Context context) {
+        super(context);
+        kqb kqbVar;
+        kqb kqbVar2;
+        this.c = z58Var;
+        setOrientation(1);
+        int i = pqb.d6;
+        g68 g68Var = z58Var.q0;
+        nrb.h(i, g68Var.getResourceProvider(), this);
+        de0 de0Var = new de0(getContext());
+        de0Var.setImageDrawable(new j49(R.raw.utyan_draw, gl.M(120.0f), gl.M(120.0f)));
+        addView(de0Var, que.t(ep7.E1, ep7.E1, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i2 = pqb.y6;
+        kqbVar = ((e) g68Var).resourceProvider;
+        s76 a = y2f.a(context2, 14.0f, i2, false, kqbVar);
+        this.a = a;
+        a.setGravity(17);
+        a.setText(sc6.M0(!z58Var.n0 ? 2131750033 : 2131750032, null));
+        addView(a, que.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i3 = pqb.Xc;
+        kqbVar2 = ((e) g68Var).resourceProvider;
+        s76 a2 = y2f.a(context3, 14.0f, i3, false, kqbVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(gl.G2(gl.O2(sc6.M0(2131750034, null), -1, 0, new h58(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        addView(a2, que.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        i68 i68Var = this.b;
-        switch (b) {
-            case 0:
-                if (i68Var.H) {
-                    i68Var.b.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                i68Var.h();
-                break;
-            default:
-                int i = i68.r0;
-                i68Var.h();
-                break;
-        }
+    @Override // hqb
+    public final void updateColors() {
+        g68 g68Var = this.c.q0;
+        setBackgroundColor(g68Var.getThemedColor(pqb.d6));
+        this.a.setTextColor(g68Var.getThemedColor(pqb.y6));
+        int i = pqb.Xc;
+        int themedColor = g68Var.getThemedColor(i);
+        s76 s76Var = this.b;
+        s76Var.setTextColor(themedColor);
+        s76Var.setLinkTextColor(g68Var.getThemedColor(i));
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

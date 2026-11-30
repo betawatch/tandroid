@@ -1,25 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bgb implements dz5 {
-    public static final bgb a = new bgb();
-    public static final cp8 b = new cp8("kotlin.String", bp8.f);
-
-    @Override // dz5
-    public final void b(c40 c40Var, Object obj) {
-        String str = (String) obj;
+public abstract class bgb extends agb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
         str.getClass();
-        c40Var.k(str);
-    }
-
-    @Override // dz5
-    public final Object c(hof hofVar) {
-        return hofVar.m();
-    }
-
-    @Override // dz5
-    public final hba d() {
-        return b;
+        int length = str.length();
+        if (length == 0) {
+            return null;
+        }
+        int i3 = 0;
+        char charAt = str.charAt(0);
+        int i4 = -2147483647;
+        if (us5.b(charAt, 48) < 0) {
+            i = 1;
+            if (length == 1) {
+                return null;
+            }
+            if (charAt == '+') {
+                z = false;
+            } else {
+                if (charAt != '-') {
+                    return null;
+                }
+                i4 = TLObject.FLAG_31;
+                z = true;
+            }
+        } else {
+            z = false;
+            i = 0;
+        }
+        int i5 = -59652323;
+        while (i < length) {
+            int digit = Character.digit((int) str.charAt(i), 10);
+            if (digit < 0) {
+                return null;
+            }
+            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                return null;
+            }
+            i3 = i2 - digit;
+            i++;
+        }
+        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class kud implements et7 {
-    public static final kud a = new kud();
+import android.os.Build;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public abstract class kud {
+    public static int a(ij0 ij0Var, hj0 hj0Var) {
+        byte b = ij0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (hj0Var != null) {
+            return 15;
+        }
+        return ep7.d4;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        throw null;
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

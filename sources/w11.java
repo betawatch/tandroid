@@ -1,53 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.ObjectAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class w11 {
-    private int flags;
+public final class w11 implements z11 {
+    public long a;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    public w11(y57 y57Var) {
+        this.a = y57.B0(y57Var.k);
+        y57Var.e1();
     }
 
-    public void clear() {
-        this.flags = 0;
+    public final boolean a(bk6 bk6Var) {
+        return bk6Var.b == this.a && bk5.c(bk6Var);
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    @Override // z11
+    public final void c(a21 a21Var, k11 k11Var, fv0 fv0Var, d52 d52Var) {
+        a21Var.setInOutOffset(a21Var.getMeasuredHeight());
+        d52Var.accept(Float.valueOf(a21Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(a21Var, a21.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(nt3.d);
+        byte b = 5;
+        ofFloat.addListener(new v5(k11Var, fv0Var, false, b));
+        ofFloat.addUpdateListener(new kk(d52Var, a21Var, b));
+        ofFloat.start();
     }
 
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    @Override // z11
+    public final void q(a21 a21Var, k11 k11Var, l11 l11Var, gw gwVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(a21Var, a21.IN_OUT_OFFSET_Y2, a21Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(nt3.c);
+        ofFloat.addListener(new v5(k11Var, l11Var, false, (byte) 6));
+        ofFloat.addUpdateListener(new kk(gwVar, a21Var, (byte) 4));
+        ofFloat.start();
     }
 }

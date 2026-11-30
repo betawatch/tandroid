@@ -1,148 +1,72 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
-import org.webrtc.EglBase;
-import org.webrtc.EglThread;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q83 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class q83 extends oib implements rs4 {
+    public Throwable a;
+    public byte b;
+    public final /* synthetic */ x83 c;
 
-    public /* synthetic */ q83(byte[] bArr, int[] iArr) {
-        this.a = (byte) 2;
-        this.c = bArr;
-        this.b = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q83(x83 x83Var, ix2 ix2Var) {
+        super(1, ix2Var);
+        this.c = x83Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        EglBase.EglConnection lambda$create$0;
-        String str;
-        ServiceInfo serviceInfo;
-        String str2;
-        String str3;
-        int i;
-        ComponentName startService;
-        int i2 = -1;
-        int i3 = 0;
-        switch (this.a) {
-            case 0:
-                r83 r83Var = (r83) this.b;
-                byte[] bArr = (byte[]) this.c;
-                return y00.f(bArr.length, r83Var.c, bArr);
-            case 1:
-                r83 r83Var2 = (r83) this.b;
-                Uri uri = (Uri) this.c;
-                p83 createDataSource = r83Var2.b.createDataSource();
-                int i4 = r83Var2.c;
-                try {
-                    v83 v83Var = new v83(0L, uri);
-                    yb3 yb3Var = (yb3) createDataSource;
-                    yb3Var.open(v83Var);
-                    byte[] bArr2 = new byte[1024];
-                    int i5 = 0;
-                    while (i3 != -1) {
-                        if (i5 == bArr2.length) {
-                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
-                        }
-                        i3 = yb3Var.read(bArr2, i5, bArr2.length - i5);
-                        if (i3 != -1) {
-                            i5 += i3;
-                        }
-                    }
-                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
-                    Bitmap f = y00.f(copyOf.length, i4, copyOf);
-                    yb3Var.close();
-                    return f;
-                } catch (Throwable th) {
-                    ((yb3) createDataSource).close();
-                    throw th;
-                }
-            case 2:
-                return DictationLid.e((byte[]) this.c, (int[]) this.b);
-            case 3:
-                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
-                return lambda$create$0;
-            default:
-                Context context = (Context) this.b;
-                Intent intent = (Intent) this.c;
-                nba t = nba.t();
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Starting service");
-                }
-                ((ArrayDeque) t.d).offer(intent);
-                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
-                intent2.setPackage(context.getPackageName());
-                synchronized (t) {
-                    str = (String) t.a;
-                    if (str == null) {
-                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
-                        str = null;
-                        if (resolveService == null || (serviceInfo = resolveService.serviceInfo) == null) {
-                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
-                        } else if (!context.getPackageName().equals(serviceInfo.packageName) || (str2 = serviceInfo.name) == null) {
-                            Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
-                        } else {
-                            if (str2.startsWith(".")) {
-                                str3 = context.getPackageName() + serviceInfo.name;
-                                t.a = str3;
-                            } else {
-                                str3 = serviceInfo.name;
-                                t.a = str3;
-                            }
-                            str = str3;
-                        }
-                    }
-                }
-                if (str != null) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
-                    }
-                    intent2.setClassName(context.getPackageName(), str);
-                }
-                try {
-                    if (t.v(context)) {
-                        startService = mld.d(context, intent2);
-                    } else {
-                        startService = context.startService(intent2);
-                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
-                    }
-                    if (startService == null) {
-                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
-                        i2 = 404;
-                    }
-                } catch (IllegalStateException e) {
-                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
-                    i = 402;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                } catch (SecurityException e2) {
-                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
-                    i = 401;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                }
-                return Integer.valueOf(i2);
+    @Override // qf0
+    public final ix2 create(ix2 ix2Var) {
+        return new q83(this.c, ix2Var);
+    }
+
+    @Override // rs4
+    public final Object invoke(Object obj) {
+        return ((q83) create((ix2) obj)).invokeSuspend(xbc.a);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
+    
+        if (r7 != r4) goto L14;
+     */
+    @Override // qf0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Throwable th;
+        w2b w2bVar;
+        byte b = this.b;
+        x83 x83Var = this.c;
+        ey2 ey2Var = ey2.a;
+        try {
+        } catch (Throwable th2) {
+            ns5 c = x83Var.c();
+            this.a = th2;
+            this.b = (byte) 2;
+            Object b2 = c.b(this);
+            if (b2 != ey2Var) {
+                obj = b2;
+                th = th2;
+            }
+            return ey2Var;
         }
-    }
-
-    public /* synthetic */ q83(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        if (b == 0) {
+            k0f.b(obj);
+            this.b = (byte) 1;
+            obj = x83Var.h(true, this);
+        } else {
+            if (b != 1) {
+                if (b != 2) {
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                th = this.a;
+                k0f.b(obj);
+                w2bVar = new i79(((Number) obj).intValue(), th);
+                return new oz7(w2bVar, Boolean.TRUE);
+            }
+            k0f.b(obj);
+        }
+        w2bVar = (w2b) obj;
+        return new oz7(w2bVar, Boolean.TRUE);
     }
 }

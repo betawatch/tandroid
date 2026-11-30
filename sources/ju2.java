@@ -1,59 +1,71 @@
 // default package
 
-import java.util.concurrent.ExecutorService;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ju2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ju2 extends hnb {
+    public final /* synthetic */ byte a0 = 0;
+    public final /* synthetic */ Object b0;
 
-    public /* synthetic */ ju2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ju2(lu2 lu2Var, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.b0 = lu2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
+    @Override // hnb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.a0;
+        Object obj = this.b0;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                ExecutorService executorService = DictationLid.a;
-                DictationAsr.Q();
-                runnable.run();
-                break;
-            case 3:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 4:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                break;
-            case 5:
-                hm.r(runnable);
-                hm.c3(runnable);
-                break;
-            case 6:
-                hm.r(runnable);
-                hm.c3(runnable);
+                super.onLayout(z, i, i2, i3, i4);
+                int M = gl.M(21.0f);
+                lu2 lu2Var = (lu2) obj;
+                int measuredHeight = (getMeasuredHeight() - lu2Var.V.getMeasuredHeight()) / 2;
+                de0 de0Var = lu2Var.V;
+                de0Var.layout(M, measuredHeight, de0Var.getMeasuredWidth() + M, lu2Var.V.getMeasuredHeight() + measuredHeight);
                 break;
             default:
-                hm.r(runnable);
-                hm.c3(runnable);
+                super.onLayout(z, i, i2, i3, i4);
+                int M2 = gl.M(21.0f);
+                int measuredHeight2 = getMeasuredHeight();
+                PrivacyControlActivity privacyControlActivity = ((rp8) obj).d;
+                int measuredHeight3 = (measuredHeight2 - privacyControlActivity.x0.getMeasuredHeight()) / 2;
+                de0 de0Var2 = privacyControlActivity.x0;
+                de0Var2.layout(M2, measuredHeight3, de0Var2.getMeasuredWidth() + M2, privacyControlActivity.x0.getMeasuredHeight() + measuredHeight3);
                 break;
         }
+    }
+
+    @Override // hnb, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a0;
+        Object obj = this.b0;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                lu2 lu2Var = (lu2) obj;
+                lu2Var.V.measure(View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), TLObject.FLAG_30));
+                lu2Var.V.setRoundRadius(gl.M(30.0f));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                PrivacyControlActivity privacyControlActivity = ((rp8) obj).d;
+                privacyControlActivity.x0.measure(View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(30.0f), TLObject.FLAG_30));
+                privacyControlActivity.x0.setRoundRadius(gl.M(30.0f));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ju2(rp8 rp8Var, Activity activity) {
+        super(activity);
+        this.b0 = rp8Var;
     }
 }

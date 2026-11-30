@@ -1,53 +1,54 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ut8 implements jeb {
-    public final /* synthetic */ ProfileActivity a;
+public final class ut8 extends ClickableSpan {
+    public final /* synthetic */ TLRPC.TL_username a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ cu8 c;
 
-    public ut8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public ut8(cu8 cu8Var, TLRPC.TL_username tL_username, String str) {
+        this.c = cu8Var;
+        this.a = tL_username;
+        this.b = str;
     }
 
-    @Override // jeb
-    public final neb b(long j) {
-        ProfileActivity profileActivity = this.a;
-        if (j != profileActivity.a()) {
-            return null;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.o5 != this) {
+                profileActivity.v3(this);
+                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new zm7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
         }
-        profileActivity.f0.setRoundRadiusForExpand((int) hm.R1(profileActivity.n2(), 0.0f, profileActivity.l2));
-        xs8 xs8Var = profileActivity.f0;
-        boolean c0 = de2.c0(profileActivity.F2);
-        if (xs8Var == null || xs8Var.getRootView() == null) {
-            return null;
+        profileActivity.v3(null);
+        String str = profileActivity.getMessagesController().N2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null || !chat.noforwards) {
+            gl.g(str);
+            profileActivity.M.j(56, 0L, null);
         }
-        float scaleX = ((View) xs8Var.getParent()).getScaleX();
-        float f = xs8Var.getImageReceiver().N0 * scaleX;
-        float f2 = c0 ? 0.32f * f : f;
-        leb lebVar = new leb(xs8Var, (byte) 0);
-        float[] fArr = new float[2];
-        xs8Var.getRootView().getLocationOnScreen(new int[2]);
-        hm.p1(xs8Var, (ViewGroup) xs8Var.getRootView(), fArr);
-        float f3 = (xs8Var.getImageReceiver().L0 * scaleX) + r4[0] + fArr[0];
-        float f4 = (xs8Var.getImageReceiver().M0 * scaleX) + r4[1] + fArr[1];
-        lebVar.c.set(f3, f4, f3 + f, f + f4);
-        lebVar.e = xs8Var.getImageReceiver();
-        lebVar.b = f2;
-        return lebVar;
     }
 
-    @Override // jeb
-    public final void c(long j, kta ktaVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.f0.setHasStories(profileActivity.P2());
-        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.e2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new w76(profileActivity, (byte) 16));
-        }
-        hm.d3(ktaVar, 30L);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

@@ -1,100 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class y39 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
+public final class y39 extends MetricAffectingSpan implements LineHeightSpan {
+    public z39 a;
 
-    public y39(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = aec.t0;
-    }
-
-    public static String b(bd2 bd2Var) {
-        s67 messageObject = bd2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
-        }
-        return messageObject.x0() + "_" + messageObject.e1();
-    }
-
-    public final boolean a() {
-        Iterator it = this.a.entrySet().iterator();
-        while (it.hasNext()) {
-            if (!((x39) ((Map.Entry) it.next()).getValue()).P) {
-                return true;
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        z39 z39Var = this.a;
+        if (z39Var.b) {
+            int i5 = z39Var.f ? 7 : 2;
+            if (i <= z39Var.c) {
+                fontMetricsInt.ascent -= gl.M((z39Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= gl.M((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = gl.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = gl.M(f) + fontMetricsInt.bottom;
             }
         }
-        return false;
     }
 
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof x39) {
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            ((x39) ((Map.Entry) it.next()).getValue()).e();
-        }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            ((x39) ((Map.Entry) it.next()).getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
             return;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            x39 x39Var = (x39) hashMap.remove((String) obj);
-            if (x39Var != null) {
-                x39Var.e();
-            }
-        }
-        arrayList.clear();
+        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : kha.S0 - 2));
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Iterator it = this.a.entrySet().iterator();
-        while (it.hasNext()) {
-            ((x39) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : kha.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
     }
 }

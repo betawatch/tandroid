@@ -1,35 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.HashMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class ib4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+    public final HashMap a;
 
-    public ib4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+    public ib4(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new HashMap();
+                break;
+            default:
+                this.a = new HashMap();
+                break;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ib4) && obj.toString().equals(toString());
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        Long l = this.a;
-        sb.append(l == null ? "-" : l.toString());
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str = this.c;
-        sb.append(str != null ? str : "-");
-        return sb.toString();
+    public final void a(IBinder iBinder) {
+        synchronized (this.a) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new upe();
+            for (Map.Entry entry : this.a.entrySet()) {
+                if (entry.getValue() != null) {
+                    throw new ClassCastException();
+                }
+                try {
+                    throw null;
+                } catch (RemoteException unused) {
+                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
+                }
+            }
+        }
     }
 }

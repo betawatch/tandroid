@@ -2,66 +2,55 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class vxd {
-    public static cf3 a(az2 az2Var, kt4 kt4Var) {
-        cf3 cf3Var = new cf3(wge.b(az2Var, z34.a), true);
-        cf3Var.R(dz2.a, cf3Var, kt4Var);
-        return cf3Var;
-    }
-
-    public static pta b(az2 az2Var, kt4 kt4Var) {
-        pta ptaVar = new pta(wge.b(az2Var, z34.a), true);
-        ptaVar.R(dz2.a, ptaVar, kt4Var);
-        return ptaVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static final Object c(sy2 sy2Var, kt4 kt4Var, fy2 fy2Var) {
+    public static final xa1 a(ix2 ix2Var) {
         Unsafe unsafe;
-        long j;
-        sy2 context = fy2Var.getContext();
-        sy2 plus = !((Boolean) sy2Var.fold(Boolean.FALSE, new eo2((byte) 2))).booleanValue() ? context.plus(sy2Var) : wge.a(context, sy2Var, false);
-        qte.a(plus);
-        if (plus == context) {
-            cx9 cx9Var = new cx9(fy2Var, plus);
-            return j5f.a(cx9Var, cx9Var, kt4Var);
+        xa1 xa1Var;
+        xa1 xa1Var2;
+        if (!(ix2Var instanceof ip3)) {
+            return new xa1(1, ix2Var);
         }
-        yk2 yk2Var = yk2.b;
-        if (pt5.a(plus.get(yk2Var), context.get(yk2Var))) {
-            acc accVar = new acc(fy2Var, plus);
-            sy2 sy2Var2 = accVar.d;
-            Object c = lld.c(sy2Var2, null);
-            try {
-                return j5f.a(accVar, accVar, kt4Var);
-            } finally {
-                lld.a(sy2Var2, c);
+        ip3 ip3Var = (ip3) ix2Var;
+        long j = ip3.n;
+        loop0: while (true) {
+            unsafe = ex.a;
+            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
+            xa1Var = null;
+            px5 px5Var = iac.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(ip3Var, j, px5Var);
+                xa1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof xa1) {
+                do {
+                    unsafe = ex.a;
+                    if (unsafe.compareAndSwapObject(ip3Var, ip3.n, objectVolatile, px5Var)) {
+                        xa1Var2 = (xa1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(ip3Var, j) == objectVolatile);
+            } else if (objectVolatile != px5Var && !(objectVolatile instanceof Throwable)) {
+                kr5.h(objectVolatile, "Inconsistent state ");
+                return null;
             }
         }
-        gq3 gq3Var = new gq3(fy2Var, plus);
-        try {
-            tac.c(hte.a(((qg0) kt4Var).create(gq3Var, gq3Var)), icc.a);
-            do {
-                unsafe = fy.a;
-                j = gq3.f;
-                int intVolatile = unsafe.getIntVolatile(gq3Var, j);
-                if (intVolatile != 0) {
-                    if (intVolatile != 2) {
-                        okb.g("Already suspended");
-                        return null;
-                    }
-                    Object a = mid.a(gq3Var.v());
-                    if (a instanceof er2) {
-                        throw ((er2) a).a;
-                    }
-                    return a;
-                }
-            } while (!unsafe.compareAndSwapInt(gq3Var, j, 0, 1));
-            return bz2.a;
-        } catch (Throwable th) {
-            gq3Var.resumeWith(new ah9(th));
-            throw th;
+        if (xa1Var2 != null) {
+            long j2 = xa1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(xa1Var2, j2);
+            if (!(objectVolatile2 instanceof fq2) || ((fq2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(xa1Var2, xa1.f, 536870911);
+                unsafe.putObjectVolatile(xa1Var2, j2, h9.a);
+                xa1Var = xa1Var2;
+            } else {
+                xa1Var2.n();
+            }
+            if (xa1Var != null) {
+                return xa1Var;
+            }
         }
+        return new xa1(2, ix2Var);
     }
 }

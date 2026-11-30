@@ -1,25 +1,16 @@
 // default package
 
-import android.os.Handler;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class j50 {
-    public final Handler a;
-    public final i50 b;
-    public final /* synthetic */ k50 c;
+public final class j50 implements us7 {
+    public static final j50 a = new j50();
+    public static final ob4 b = ob4.c("privacyContext");
+    public static final ob4 c = ob4.c("productIdOrigin");
 
-    public j50(k50 k50Var) {
-        this.c = k50Var;
-        Handler q = ifc.q(null);
-        this.a = q;
-        i50 i50Var = new i50(this);
-        this.b = i50Var;
-        k50Var.a.registerStreamEventCallback(new h50(q, (byte) 0), i50Var);
-    }
-
-    public final void a() {
-        this.c.a.unregisterStreamEventCallback(this.b);
-        this.a.removeCallbacksAndMessages(null);
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((a80) ((kq2) obj)).a);
+        vs7Var.a(c, jq2.a);
     }
 }

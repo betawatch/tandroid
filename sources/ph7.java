@@ -1,24 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum ph7 implements az8 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
+public abstract class ph7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ph7(int i) {
-        this.a = i;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    @Override // az8
-    public final int a() {
-        return this.a;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else {
+                if (read == 10) {
+                    break;
+                }
+                if (read != 13) {
+                    byteArrayOutputStream.write(read);
+                } else {
+                    int read2 = inputStream.read();
+                    if (read2 == -1) {
+                        byteArrayOutputStream.write(read);
+                        break;
+                    }
+                    if (read2 == 10) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
+        }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

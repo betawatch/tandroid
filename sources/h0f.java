@@ -1,22 +1,25 @@
 // default package
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class h0f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = j09.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() == 0) {
-            throw new JSONException("Challenge not found in request or is unexpectedly empty");
-        }
-        byte[] decode = Base64.decode(optString, 11);
-        decode.getClass();
-        return decode;
+public enum h0f implements mrd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    h0f(int i) {
+        this.a = i;
+    }
+
+    @Override // mrd
+    public final int zza() {
+        return this.a;
     }
 }

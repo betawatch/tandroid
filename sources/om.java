@@ -1,127 +1,195 @@
 // default package
 
-import android.os.Looper;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class om implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sm b;
-    public final /* synthetic */ ArrayList c;
+public abstract class om extends LinearLayout {
+    public static final Comparator r = Comparator$-EL.thenComparingInt(Comparator$-CC.comparingInt(new mm((byte) 0)), new mm((byte) 1));
+    public final HashMap a;
+    public final ArrayList b;
+    public final e86 c;
+    public boolean d;
+    public int e;
+    public int f;
+    public Runnable h;
+    public float n;
 
-    public /* synthetic */ om(sm smVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = smVar;
-        this.c = arrayList;
+    public om(Context context) {
+        super(context);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new e86(new m0(this, (byte) 18), t43.h, 420L);
+    }
+
+    public final void a() {
+        this.f = 0;
+        this.e = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            nm nmVar = (nm) this.a.get(childAt);
+            if (childAt.getVisibility() == 0 && nmVar != null && nmVar.b) {
+                this.e = childAt.getMeasuredWidth() + this.e;
+                this.f = childAt.getMeasuredHeight() + this.f;
+            }
+        }
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.c.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            b86 b86Var = (b86) obj;
+            View view = ((nm) b86Var.a).a;
+            RectF b = b86Var.b();
+            if (getOrientation() == 1) {
+                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
+            } else {
+                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
+            }
+            g(view, b86Var.c());
+        }
+        float f = getMetadata().g.a;
+        if (this.n != f) {
+            this.n = f;
+            Runnable runnable = this.h;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+    }
+
+    public final float c(float f) {
+        return (f * getMetadata().c.a) + getMetadata().g.a;
+    }
+
+    public final boolean d(View view) {
+        nm nmVar = (nm) this.a.get(view);
+        return nmVar != null && nmVar.b;
+    }
+
+    public abstract void f();
+
+    public void g(View view, float f) {
+        float S1 = gl.S1(0.95f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(S1);
+        view.setScaleY(S1);
+    }
+
+    public float getAnimatedHeightWithPadding() {
+        return c(getPaddingBottom() + getPaddingTop());
+    }
+
+    public int getEntriesCount() {
+        return this.c.b.size();
+    }
+
+    public d86 getMetadata() {
+        return this.c.d;
+    }
+
+    public int getSumHeightOfAllVisibleChild() {
+        return this.f;
+    }
+
+    public int getSumWidthOfAllVisibleChild() {
+        return this.e;
+    }
+
+    public final void h(View view) {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0054 A[Catch: SQLiteException -> 0x005e, TryCatch #3 {SQLiteException -> 0x005e, blocks: (B:5:0x0013, B:6:0x0019, B:8:0x001f, B:10:0x0027, B:18:0x0054, B:25:0x004e, B:20:0x0057, B:29:0x005a), top: B:4:0x0013 }] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0057 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        NativeByteBuffer nativeByteBuffer;
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        sm smVar = this.b;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        switch (b) {
-            case 0:
-                int i = smVar.e;
-                nh7 a0 = nh7.a0(i);
-                SQLiteDatabase sQLiteDatabase = a0.b;
-                if (sQLiteDatabase != null) {
-                    try {
-                        String join = TextUtils.join(",", arrayList);
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM animated_emoji WHERE document_id IN (" + join + ")", new Object[0]);
-                        ArrayList arrayList2 = new ArrayList();
-                        HashSet hashSet = new HashSet(arrayList);
-                        while (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            try {
-                                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                if (TLdeserialize != null && TLdeserialize.id != 0) {
-                                    arrayList2.add(TLdeserialize);
-                                    hashSet.remove(Long.valueOf(TLdeserialize.id));
-                                }
-                            } catch (Exception e) {
-                                fd4.g(e, true);
-                            }
-                            if (byteBufferValue != null) {
-                                byteBufferValue.reuse();
-                            }
-                        }
-                        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-                            smVar.d(arrayList2);
-                            if (!hashSet.isEmpty()) {
-                                ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                                TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                                tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
-                                ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new qm(smVar, arrayList3, objArr2 == true ? 1 : 0));
-                            }
-                        } else {
-                            op7.f(i).d(new pm(smVar, arrayList2, hashSet, objArr == true ? 1 : 0));
-                        }
-                        queryFinalized.dispose();
-                        break;
-                    } catch (SQLiteException e2) {
-                        a0.p(e2, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                try {
-                    SQLitePreparedStatement executeFast = nh7.a0(smVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        if (arrayList.get(i2) instanceof TLRPC.Document) {
-                            TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
-                            NativeByteBuffer nativeByteBuffer2 = null;
-                            try {
-                                nativeByteBuffer = new NativeByteBuffer(document.getObjectSize());
-                            } catch (Exception e3) {
-                                e = e3;
-                            }
-                            try {
-                                document.serializeToStream(nativeByteBuffer);
-                                executeFast.requery();
-                                executeFast.bindLong(1, document.id);
-                                executeFast.bindByteBuffer(2, nativeByteBuffer);
-                                executeFast.step();
-                            } catch (Exception e4) {
-                                e = e4;
-                                nativeByteBuffer2 = nativeByteBuffer;
-                                e.printStackTrace();
-                                nativeByteBuffer = nativeByteBuffer2;
-                                if (nativeByteBuffer == null) {
-                                }
-                            }
-                            if (nativeByteBuffer == null) {
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                    }
-                    executeFast.dispose();
-                    break;
-                } catch (SQLiteException e5) {
-                    fd4.g(e5, true);
-                }
+    public final void i(int i, View view) {
+        nm nmVar = (nm) this.a.get(view);
+        if (nmVar != null) {
+            nmVar.d = i;
         }
+    }
+
+    public final void j(View view, boolean z, boolean z2) {
+        nm nmVar;
+        if (view == null || (nmVar = (nm) this.a.get(view)) == null) {
+            return;
+        }
+        View view2 = nmVar.a;
+        if (nmVar.b != z) {
+            nmVar.b = z;
+            if (z) {
+                view2.setVisibility(0);
+            } else if (!nmVar.c) {
+                view2.setVisibility(8);
+            }
+            if (!z2) {
+                this.d = true;
+            }
+            requestLayout();
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            nm nmVar = (nm) this.a.get(childAt);
+            if (nmVar != null) {
+                nmVar.e = i5;
+                if (childAt.getVisibility() == 0 && nmVar.b) {
+                    arrayList.add(nmVar);
+                }
+            }
+        }
+        Collections.sort(arrayList, r);
+        this.c.m(arrayList, !this.d);
+        int size = arrayList.size();
+        int i6 = 0;
+        while (i6 < size) {
+            Object obj = arrayList.get(i6);
+            i6++;
+            ((nm) obj).c = true;
+        }
+        this.d = false;
+        b();
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        a();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        view.setVisibility(8);
+        this.a.put(view, new nm(view));
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.a.remove(view);
+    }
+
+    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
+        this.h = runnable;
     }
 }

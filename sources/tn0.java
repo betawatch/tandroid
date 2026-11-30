@@ -1,29 +1,57 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tn0 implements fe, st7, l05 {
-    public final /* synthetic */ my0 a;
+public final /* synthetic */ class tn0 implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ao0 b;
 
-    public /* synthetic */ tn0(my0 my0Var) {
-        this.a = my0Var;
+    public /* synthetic */ tn0(ao0 ao0Var, byte b) {
+        this.a = b;
+        this.b = ao0Var;
     }
 
-    @Override // st7
-    public final t5d R(View view, t5d t5dVar) {
-        return this.a.Z(t5dVar);
-    }
-
-    @Override // l05
-    public final int i() {
-        return brb.v0(brb.h5, this.a.J0);
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        this.a.dismiss();
-        uy4.g1(false, null);
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        ao0 ao0Var = this.b;
+        switch (b) {
+            case 0:
+                ao0Var.dismiss();
+                gl.e3(new rn0(ao0Var, (byte) 2), 220L);
+                break;
+            case 1:
+                ao0Var.l2.b(false);
+                ym0.j(ao0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 2:
+                ao0Var.i2 = ao0Var.T1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
+                ao0Var.g1(true, true);
+                ao0Var.f1(true);
+                break;
+            case 3:
+                ao0Var.dismiss();
+                gl.e3(new rn0(ao0Var, b2), 220L);
+                break;
+            case 4:
+                ao0Var.l2.b(false);
+                ym0.j(ao0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 5:
+                ArrayList arrayList = ao0Var.a2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                ao0Var.g1(true, true);
+                break;
+            default:
+                ao0Var.l2.b(false);
+                ym0.j(ao0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+        }
     }
 }

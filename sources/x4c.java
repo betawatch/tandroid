@@ -1,35 +1,21 @@
 // default package
 
-import java.util.Arrays;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class x4c {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class x4c extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ nm5 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x4c(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    public x4c(nm5 nm5Var) {
+        this.a = nm5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || x4c.class != obj.getClass()) {
-            return false;
-        }
-        x4c x4cVar = (x4c) obj;
-        return this.a == x4cVar.a && this.c == x4cVar.c && this.d == x4cVar.d && Arrays.equals(this.b, x4cVar.b);
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        nm5 nm5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, nm5Var.a, nm5Var.b, Shader.TileMode.CLAMP);
     }
 }

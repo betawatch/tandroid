@@ -1,35 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m3a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p3a b;
+public final class m3a extends i5b {
+    public final /* synthetic */ p2a H3;
 
-    public /* synthetic */ m3a(p3a p3aVar, byte b) {
-        this.a = b;
-        this.b = p3aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m3a(p2a p2aVar, Context context, int i, kqb kqbVar) {
+        super(i, kqbVar, context);
+        this.H3 = p2aVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        p3a p3aVar = this.b;
-        switch (b) {
-            case 0:
-                p3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p3aVar.W.i0.invalidate();
-                break;
-            case 1:
-                p3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p3aVar.W.i0.invalidate();
-                break;
-            default:
-                p3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p3aVar.W.i0.invalidate();
-                break;
-        }
+    @Override // i5b
+    public final boolean E1() {
+        return l96.e(16388) || this.H3.G.a0 == 4;
+    }
+
+    @Override // i5b
+    public final void K1(int i) {
+        super.K1(i);
+        this.H3.d(false);
     }
 }

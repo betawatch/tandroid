@@ -1,33 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class odb extends rl7 {
-    private final Path O;
-    public final /* synthetic */ seb P;
+public final class odb extends ks3 {
+    public final /* synthetic */ jeb c0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public odb(seb sebVar, Activity activity, f73 f73Var, tm0 tm0Var) {
-        super(activity, f73Var, tm0Var);
-        this.P = sebVar;
-        this.O = new Path();
+    public odb(jeb jebVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = jebVar;
     }
 
-    @Override // rl7
-    public final void a(xm0 xm0Var, Canvas canvas, RectF rectF, float f) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.O.rewind();
-            this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.O);
-            canvas.translate(0.0f, 0.0f);
-            xm0Var.b(canvas, true);
-            canvas.restore();
+    @Override // ks3
+    public final void k0(boolean z) {
+        jeb jebVar = this.c0;
+        jebVar.p1.b(jebVar.d1.getText());
+        jebVar.p1.a(false, z, jebVar.l0);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        c89 c89Var = this.c0.P0;
+        if (c89Var != null) {
+            c89Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
+    }
+
+    @Override // ks3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        jeb jebVar = this.c0;
+        jebVar.G0.setValue(isDual());
+        jebVar.G0.setContentDescription(sc6.M0(isDual() ? 2131754882 : 2131754883, null));
+        jebVar.e0(jebVar.B());
     }
 }

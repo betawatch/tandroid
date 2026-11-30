@@ -1,58 +1,53 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ya6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k78 b;
+    public final /* synthetic */ ab6 b;
 
-    public /* synthetic */ ya6(k78 k78Var, byte b) {
+    public /* synthetic */ ya6(ab6 ab6Var, byte b) {
         this.a = b;
-        this.b = k78Var;
+        this.b = ab6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        k78 k78Var = this.b;
+        ab6 ab6Var = this.b;
         switch (b) {
             case 0:
-                k78Var.a();
+                ab6Var.u();
+                ep7.f(ab6Var.e).k(ep7.G2, Long.valueOf(ab6Var.s.id));
+                ab6Var.E(true);
                 break;
             case 1:
-                if (k78Var.P != null && !k78Var.V) {
-                    hm.r(k78Var.W);
-                    k78Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = k78Var.P;
-                    ConnectionsManager.getInstance(k78Var.O).sendRequestTyped(getgroupcallstars, new lc((byte) 0), new wf2(k78Var, getgroupcallstars, (byte) 29));
+                ab6Var.A();
+                break;
+            case 2:
+                ab6Var.B();
+                break;
+            case 3:
+                ep7.f(ab6Var.e).k(ep7.G2, Long.valueOf(ab6Var.j()));
+                break;
+            case 4:
+            case 7:
+                ab6Var.G();
+                break;
+            case 5:
+                ab6Var.B();
+                break;
+            case 6:
+                if (!ab6Var.w) {
+                    ab6Var.x();
                     break;
                 }
                 break;
-            case 2:
-                hm.r(k78Var.e0);
-                v31 v31Var = k78Var.a0;
-                if (v31Var != null) {
-                    v31Var.b();
-                    k78Var.a0 = null;
-                }
-                long j = k78Var.S;
-                if (j <= 0) {
-                    k78Var.i();
-                    break;
-                } else {
-                    k78Var.S = 0L;
-                    k78Var.T = true;
-                    k78Var.n(new TLRPC.TL_textWithEntities(), j);
-                    break;
-                }
+            case 8:
+                ab6Var.A();
+                break;
             default:
-                k78Var.e.O(true);
-                k78Var.n.O(true);
+                ab6Var.f();
                 break;
         }
     }

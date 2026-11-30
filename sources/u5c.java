@@ -1,58 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class u5c extends Drawable {
-    public final q49 a;
-    public int b;
-    public final TextPaint c;
+public final class u5c extends da9 {
+    public final /* synthetic */ i6c a;
 
-    public u5c(TextPaint textPaint) {
-        ko koVar = new ko(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        q49 q49Var = new q49(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = q49Var;
-        q49Var.setCallback(koVar);
-        q49Var.F(1);
-        q49Var.H((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        q49Var.E(true);
-        q49Var.start();
+    public u5c(i6c i6cVar) {
+        this.a = i6cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        q49 q49Var = this.a;
-        if (color != i) {
-            q49Var.a0 = true;
-            q49Var.L(color, "Comp 1");
-            q49Var.j();
-            q49Var.E(true);
-            q49Var.Q(0L);
-            this.b = color;
+    @Override // da9
+    public final void a(RecyclerView recyclerView, int i) {
+        i6c i6cVar = this.a;
+        t5c t5cVar = i6cVar.G1;
+        if (i == 0) {
+            i6cVar.F1 = false;
+        } else if (i != 2) {
+            return;
         }
-        q49Var.draw(canvas);
+        if (i6cVar.G0(false) <= 0.0f || i6cVar.G0(false) >= gl.M(96.0f) || !t5cVar.canScrollVertically(1) || !i6cVar.J0()) {
+            return;
+        }
+        i6cVar.F1 = true;
+        t5cVar.z0(0, (int) i6cVar.G0(false), null);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // da9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        i6c i6cVar = this.a;
+        i6cVar.b.invalidate();
+        boolean canScrollVertically = i6cVar.G1.canScrollVertically(1);
+        View view = i6cVar.K1;
+        Boolean bool = i6cVar.Q1;
+        if (bool == null || bool.booleanValue() != canScrollVertically) {
+            i6cVar.Q1 = Boolean.valueOf(canScrollVertically);
+            view.animate().cancel();
+            km8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), t43.h, 320L);
+        }
     }
 }

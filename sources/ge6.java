@@ -1,50 +1,33 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ge6 extends na9 {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ge6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ te6 b;
+    public final /* synthetic */ me6 b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ ge6(te6 te6Var, byte b) {
+    public /* synthetic */ ge6(me6 me6Var, Integer num, byte b) {
         this.a = b;
-        this.b = te6Var;
+        this.b = me6Var;
+        this.c = num;
     }
 
-    @Override // na9
-    public final void a(RecyclerView recyclerView, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        te6 te6Var = this.b;
+        byte b2 = 1;
+        Integer num = this.c;
+        me6 me6Var = this.b;
         switch (b) {
             case 0:
-                if (i == 1 && te6Var.u0 && te6Var.v0) {
-                    hm.t1(te6Var.getParentActivity().getCurrentFocus());
+                if (!me6Var.b.isEmpty()) {
+                    gl.d3(new ge6(me6Var, num, b2));
                     break;
                 }
                 break;
             default:
-                boolean z = i != 0;
-                te6Var.N = z;
-                if (!z && te6Var.I != null) {
-                    te6Var.I = null;
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                te6 te6Var = this.b;
-                te6Var.N0(false);
-                if (te6Var.I != null) {
-                    te6Var.K += i2;
-                    break;
-                }
+                me6Var.getNotificationCenter().k(77, num);
                 break;
         }
     }

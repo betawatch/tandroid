@@ -1,29 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zc3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd3 b;
+public final class zc3 extends x54 {
+    public static final zc3 d;
+    public cy2 c;
 
-    public /* synthetic */ zc3(hd3 hd3Var, xa9 xa9Var, byte b) {
-        this.a = b;
-        this.b = hd3Var;
+    static {
+        int i = omb.c;
+        int i2 = omb.d;
+        long j = omb.e;
+        String str = omb.a;
+        zc3 zc3Var = new zc3();
+        zc3Var.c = new cy2(i, j, str, i2);
+        d = zc3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hd3 hd3Var = this.b;
-        switch (b) {
-            case 0:
-                hd3Var.Q();
-                break;
-            default:
-                hd3Var.M();
-                break;
-        }
+    @Override // yx2
+    public final void c(vx2 vx2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override // yx2
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

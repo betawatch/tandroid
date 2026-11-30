@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class uge implements et7 {
-    public static final uge a = new uge();
-
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+public abstract class uge {
+    public static final gx2 a(vx2 vx2Var) {
+        if (vx2Var.get(og5.c) == null) {
+            vx2Var = vx2Var.plus(new hw5());
+        }
+        return new gx2(vx2Var);
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object b(ft4 ft4Var, ix2 ix2Var) {
+        sw9 sw9Var = new sw9(ix2Var, ix2Var.getContext());
+        return x4f.a(sw9Var, sw9Var, ft4Var);
     }
 }

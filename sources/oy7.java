@@ -1,66 +1,38 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oy7 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class oy7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mz7 b;
+    public final /* synthetic */ az7 b;
 
-    public /* synthetic */ oy7(mz7 mz7Var, byte b) {
+    public /* synthetic */ oy7(az7 az7Var, byte b) {
         this.a = b;
-        this.b = mz7Var;
+        this.b = az7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        mz7 mz7Var = this.b;
+        az7 az7Var = this.b;
         switch (b) {
             case 0:
-                pz7 pz7Var = mz7Var.T0;
-                if (pz7Var != null) {
-                    pz7Var.invalidate();
-                    break;
-                }
+                az7Var.L1 = 0.0f;
+                az7Var.J1.setAlpha(1.0f);
+                az7Var.J1.setVisibility(8);
+                az7Var.J1.k();
                 break;
             case 1:
-                new jn8((e) new qv0(mz7Var, (byte) 8), 14, true).show();
-                break;
-            case 2:
-                pz7 pz7Var2 = mz7Var.T0;
-                if (pz7Var2 != null) {
-                    pz7Var2.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                mz7Var.y0(false);
+                az7Var.d2.setTranslationY(0.0f);
                 break;
             default:
-                boolean z = j98.e(mz7Var.v1).k;
-                int i = 0;
-                while (true) {
-                    List list = u11.c;
-                    if (i >= list.size()) {
-                        break;
-                    } else {
-                        u11 u11Var = (u11) list.get(i);
-                        int l = z ? u11Var.l() : u11Var.d();
-                        String m = u11Var.m();
-                        d85 d85Var = new d85(mz7Var, u11Var, l, (byte) 20);
-                        kz7 kz7Var = new kz7(mz7Var, mz7Var.getContext());
-                        kz7Var.setIcon(l);
-                        kz7Var.setText(m);
-                        kz7Var.setSelected(false);
-                        kz7Var.setOnClickListener(new b97(d85Var, (byte) 4));
-                        kz7Var.setOnLongClickListener(new zt(mz7Var, (byte) 6));
-                        mz7Var.y1.a(kz7Var, dve.o(-1, 48));
-                        i++;
-                    }
-                }
+                az7Var.g2 = false;
+                az7Var.d2.setTranslationY(0.0f);
+                az7Var.t0();
+                break;
         }
     }
 }

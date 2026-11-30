@@ -1,69 +1,14 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
+import android.view.MotionEvent;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k48 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-
-    public /* synthetic */ k48(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.b0 = password;
-                    byte b2 = 1;
-                    if (!TwoStepVerificationActivity.b0(password, false)) {
-                        jk.u0(pVar.getParentActivity(), nd6.M0(2131743443, null), true);
-                        break;
-                    } else {
-                        TLRPC.PaymentForm paymentForm = pVar.D0;
-                        if (paymentForm != null && pVar.b0.has_password) {
-                            paymentForm.password_missing = false;
-                            paymentForm.can_save_credentials = true;
-                            pVar.Q0();
-                        }
-                        TwoStepVerificationActivity.f0(pVar.b0);
-                        p pVar2 = pVar.g0;
-                        if (pVar2 != null) {
-                            pVar2.I0(pVar.b0);
-                        }
-                        if (!pVar.b0.has_password && pVar.e0 == null) {
-                            f48 f48Var = new f48(pVar, b2);
-                            pVar.e0 = f48Var;
-                            hm.d3(f48Var, 5000L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                pVar.w0(tLObject, tL_error);
-                break;
-            default:
-                pVar.z0(tLObject, tL_error);
-                break;
-        }
+public final class k48 extends WebView {
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onTouchEvent(motionEvent);
     }
 }

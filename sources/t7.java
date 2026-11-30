@@ -7,7 +7,7 @@ import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class t7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -35,97 +35,97 @@ public final class t7 extends AnimatorListenerAdapter {
                 w7Var.invalidate();
                 break;
             case 1:
-                di0 di0Var = (di0) obj;
-                di0Var.g = f;
-                di0Var.invalidateSelf();
+                dh0 dh0Var = (dh0) obj;
+                dh0Var.g = f;
+                dh0Var.invalidateSelf();
                 break;
             case 2:
-                fz0 fz0Var = (fz0) obj;
-                fz0Var.i = f;
-                fz0Var.b.invalidate();
+                gy0 gy0Var = (gy0) obj;
+                gy0Var.i = f;
+                gy0Var.b.invalidate();
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 chatActivityEnterView.b7 = null;
                 chatActivityEnterView.c7 = false;
                 if (!chatActivityEnterView.N2) {
-                    ty1 ty1Var = chatActivityEnterView.F0;
-                    if (ty1Var != null) {
-                        ty1Var.setText("");
+                    wx1 wx1Var = chatActivityEnterView.F0;
+                    if (wx1Var != null) {
+                        wx1Var.setText("");
                         chatActivityEnterView.F0.setAlpha(1.0f);
                     }
-                    io3 io3Var = chatActivityEnterView.j1;
-                    if (io3Var != null) {
-                        io3Var.o();
+                    ln3 ln3Var = chatActivityEnterView.j1;
+                    if (ln3Var != null) {
+                        ln3Var.o();
                     }
                     chatActivityEnterView.R0.invalidate();
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new qn1(this, f, b2));
+                    ofFloat.addUpdateListener(new sm1(this, f, b2));
                     ofFloat.setDuration(200L);
-                    ofFloat.setInterpolator(r53.g);
+                    ofFloat.setInterpolator(t43.g);
                     ofFloat.start();
                     break;
                 }
                 break;
             case 4:
-                rl8 rl8Var = (rl8) obj;
-                rl8Var.I.e();
-                rl8Var.b = f;
+                hl8 hl8Var = (hl8) obj;
+                hl8Var.I.e();
+                hl8Var.b = f;
                 if (f <= 0.0f) {
-                    rl8Var.H = -1;
+                    hl8Var.H = -1;
                 }
-                rl8Var.c(true);
-                rl8Var.f = false;
-                if (rl8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
-                    rl8Var.Q.run();
+                hl8Var.c(true);
+                hl8Var.f = false;
+                if (hl8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
+                    hl8Var.Q.run();
                     break;
                 }
                 break;
             case 5:
-                hy8 hy8Var = (hy8) obj;
-                kuc kucVar = hy8Var.r;
-                kucVar.getClass();
-                kucVar.setLayerType(0, null);
+                yx8 yx8Var = (yx8) obj;
+                auc aucVar = yx8Var.r;
+                aucVar.getClass();
+                aucVar.setLayerType(0, null);
                 if (f != 0.0f) {
-                    if (!hy8Var.S) {
-                        ValueAnimator valueAnimator = hy8Var.Q;
+                    if (!yx8Var.S) {
+                        ValueAnimator valueAnimator = yx8Var.Q;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                         }
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(hy8Var.R, 1.0f);
-                        hy8Var.Q = ofFloat2;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(yx8Var.R, 1.0f);
+                        yx8Var.Q = ofFloat2;
                         ofFloat2.setDuration(320L);
-                        hy8Var.Q.setInterpolator(r53.g);
-                        hy8Var.Q.addUpdateListener(new cy8(hy8Var, b3));
-                        hy8Var.Q.start();
+                        yx8Var.Q.setInterpolator(t43.g);
+                        yx8Var.Q.addUpdateListener(new tx8(yx8Var, b3));
+                        yx8Var.Q.start();
                         break;
                     }
                 } else {
-                    hy8Var.b();
+                    yx8Var.b();
                     break;
                 }
                 break;
             case 6:
-                t59 t59Var = (t59) obj;
-                t59Var.G = f;
-                t59Var.invalidate();
+                m59 m59Var = (m59) obj;
+                m59Var.G = f;
+                m59Var.invalidate();
                 break;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                xpa xpaVar = (xpa) obj;
-                xpaVar.w = f;
+                opa opaVar = (opa) obj;
+                opaVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (brb.I.o()) {
-                    hm.h(colorMatrix, (1.0f - xpaVar.w) * (-0.3f));
+                if (pqb.I.o()) {
+                    gl.h(colorMatrix, (1.0f - opaVar.w) * (-0.3f));
                 }
-                xpaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                opaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             default:
-                ytc ytcVar = (ytc) obj;
-                if (ytcVar.n0 == animator) {
-                    ytcVar.n0 = null;
-                    ytcVar.P0(f);
-                    ytcVar.s0.m(false);
+                otc otcVar = (otc) obj;
+                if (otcVar.n0 == animator) {
+                    otcVar.n0 = null;
+                    otcVar.O0(f);
+                    otcVar.s0.m(false);
                     break;
                 }
                 break;
@@ -136,9 +136,9 @@ public final class t7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                rl8 rl8Var = (rl8) this.c;
-                rl8Var.f = true;
-                rl8Var.c = this.b;
+                hl8 hl8Var = (hl8) this.c;
+                hl8Var.f = true;
+                hl8Var.c = this.b;
                 break;
             default:
                 super.onAnimationStart(animator);

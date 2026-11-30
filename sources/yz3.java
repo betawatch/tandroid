@@ -1,21 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.View;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yz3 extends on8 {
-    @Override // android.view.View
-    public final void invalidate() {
-        if (lk5.b(this)) {
-            return;
-        }
-        super.invalidate();
+public final class yz3 implements View.OnFocusChangeListener {
+    public final /* synthetic */ x24 a;
+
+    public yz3(x24 x24Var) {
+        this.a = x24Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (lk5.b(this)) {
-            return;
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        if (z) {
+            String[] G0 = gl.G0();
+            x24 x24Var = this.a;
+            x24Var.X0 = G0;
+            ot6.d0(x24Var.d1).O(x24Var.X0, false);
         }
-        super.invalidate(i, i2, i3, i4);
     }
 }

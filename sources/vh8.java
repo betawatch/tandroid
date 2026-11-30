@@ -1,347 +1,307 @@
 // default package
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.IntentFilter;
-import android.media.MediaRouter;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.Display;
-import java.util.ArrayList;
+import android.os.Build;
+import android.os.Looper;
+import android.os.Trace;
+import android.util.Pair;
+import android.view.Surface;
+import java.util.List;
 import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class vh8 extends zx6 implements my6 {
-    public static final ArrayList J;
-    public static final ArrayList K;
-    public int E;
-    public boolean F;
-    public boolean G;
-    public final ArrayList H;
-    public final ArrayList I;
-    public final t15 r;
-    public final MediaRouter s;
-    public final ly6 w;
-    public final MediaRouter.VolumeCallback x;
-    public final MediaRouter.RouteCategory y;
+public final class vh8 implements wic {
+    public op5 a;
+    public ip4 b;
+    public long c;
+    public int d;
+    public Executor e;
+    public final /* synthetic */ zh8 f;
 
-    static {
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addCategory("android.media.intent.category.LIVE_AUDIO");
-        ArrayList arrayList = new ArrayList();
-        J = arrayList;
-        arrayList.add(intentFilter);
-        IntentFilter intentFilter2 = new IntentFilter();
-        intentFilter2.addCategory("android.media.intent.category.LIVE_VIDEO");
-        ArrayList arrayList2 = new ArrayList();
-        K = arrayList2;
-        arrayList2.add(intentFilter2);
+    public vh8(zh8 zh8Var, Context context) {
+        this.f = zh8Var;
+        xec.O(context);
+        mp5 mp5Var = op5.b;
+        this.a = rb9.e;
+        this.e = zh8.q;
     }
 
-    public vh8(Context context, t15 t15Var) {
-        super(context, new tk3((Object) new ComponentName("android", vh8.class.getName()), (byte) 20));
-        this.H = new ArrayList();
-        this.I = new ArrayList();
-        this.r = t15Var;
-        MediaRouter mediaRouter = (MediaRouter) context.getSystemService("media_router");
-        this.s = mediaRouter;
-        this.w = new ly6(this);
-        this.x = oy6.a(this);
-        this.y = mediaRouter.createRouteCategory((CharSequence) context.getResources().getString(R.string.mr_user_route_category_name), false);
-        B();
+    @Override // wic
+    public final boolean a() {
+        return false;
     }
 
-    public static uh8 s(MediaRouter.RouteInfo routeInfo) {
-        Object tag = routeInfo.getTag();
-        if (tag instanceof uh8) {
-            return (uh8) tag;
-        }
-        return null;
+    @Override // wic
+    public final Surface b() {
+        yye.p(false);
+        throw null;
     }
 
-    public void A() {
-        boolean z = this.G;
-        ly6 ly6Var = this.w;
-        MediaRouter mediaRouter = this.s;
-        if (z) {
-            mediaRouter.removeCallback(ly6Var);
-        }
-        this.G = true;
-        mediaRouter.addCallback(this.E, ly6Var, (this.F ? 1 : 0) | 2);
-    }
-
-    public final void B() {
-        A();
-        MediaRouter mediaRouter = this.s;
-        int routeCount = mediaRouter.getRouteCount();
-        ArrayList arrayList = new ArrayList(routeCount);
-        boolean z = false;
-        for (int i = 0; i < routeCount; i++) {
-            arrayList.add(mediaRouter.getRouteAt(i));
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            z |= n((MediaRouter.RouteInfo) obj);
-        }
-        if (z) {
-            y();
-        }
-    }
-
-    public void C(uh8 uh8Var) {
-        MediaRouter.UserRouteInfo userRouteInfo = uh8Var.b;
-        gy6 gy6Var = uh8Var.a;
-        userRouteInfo.setName(gy6Var.d);
-        userRouteInfo.setPlaybackType(gy6Var.l);
-        userRouteInfo.setPlaybackStream(gy6Var.m);
-        userRouteInfo.setVolume(gy6Var.p);
-        userRouteInfo.setVolumeMax(gy6Var.q);
-        userRouteInfo.setVolumeHandling((!gy6Var.e() || iy6.g()) ? gy6Var.o : 0);
-        userRouteInfo.setDescription(gy6Var.e);
-    }
-
-    @Override // my6
-    public final void a(MediaRouter.RouteInfo routeInfo, int i) {
-        uh8 s = s(routeInfo);
-        if (s != null) {
-            s.a.j(i);
-        }
-    }
-
-    @Override // my6
-    public final void b(MediaRouter.RouteInfo routeInfo, int i) {
-        uh8 s = s(routeInfo);
-        if (s != null) {
-            s.a.k(i);
-        }
-    }
-
-    @Override // zx6
-    public final yx6 d(String str) {
-        int p = p(str);
-        if (p >= 0) {
-            return new sh8(((th8) this.H.get(p)).a);
-        }
-        return null;
-    }
-
-    @Override // zx6
-    public final void f(ex6 ex6Var) {
-        boolean z;
-        int i = 0;
-        if (ex6Var != null) {
-            ex6Var.a();
-            ArrayList c = ex6Var.b.c();
-            int size = c.size();
-            int i2 = 0;
-            while (i < size) {
-                String str = (String) c.get(i);
-                i2 = str.equals("android.media.intent.category.LIVE_AUDIO") ? i2 | 1 : str.equals("android.media.intent.category.LIVE_VIDEO") ? i2 | 2 : i2 | TLObject.FLAG_23;
-                i++;
-            }
-            z = ex6Var.b();
-            i = i2;
-        } else {
-            z = false;
-        }
-        if (this.E == i && this.F == z) {
+    @Override // wic
+    public final void c(Surface surface, dpa dpaVar) {
+        zh8 zh8Var = this.f;
+        Pair pair = zh8Var.l;
+        if (pair != null && ((Surface) pair.first).equals(surface) && ((dpa) zh8Var.l.second).equals(dpaVar)) {
             return;
         }
-        this.E = i;
-        this.F = z;
-        B();
+        zh8Var.l = Pair.create(surface, dpaVar);
+        int i = dpaVar.a;
     }
 
-    public final boolean n(MediaRouter.RouteInfo routeInfo) {
-        String format;
-        String str;
-        if (s(routeInfo) != null || o(routeInfo) >= 0) {
+    @Override // wic
+    public final void d(float f) {
+        zh8 zh8Var = this.f;
+        zh8Var.i.c(f);
+        zh8Var.e.d(f);
+    }
+
+    @Override // wic
+    public final void e() {
+        zh8 zh8Var = this.f;
+        if (zh8Var.d) {
+            zh8Var.e.e();
+        }
+    }
+
+    @Override // wic
+    public final void f() {
+        zh8 zh8Var = this.f;
+        if (zh8Var.d) {
+            zh8Var.e.f();
+        }
+    }
+
+    @Override // wic
+    public final void g(ip4 ip4Var, long j, int i, List list) {
+        yye.p(false);
+        this.a = op5.q(list);
+        this.b = ip4Var;
+        hp4 a = ip4Var.a();
+        km2 km2Var = ip4Var.L;
+        if (km2Var == null || !km2Var.d()) {
+            km2Var = km2.h;
+        }
+        a.K = km2Var;
+        new ip4(a);
+        throw null;
+    }
+
+    @Override // wic
+    public final void h(long j) {
+        this.c = j;
+    }
+
+    @Override // wic
+    public final void i(e44 e44Var) {
+        this.e = wo3.a;
+    }
+
+    @Override // wic
+    public final void j() {
+        zh8 zh8Var = this.f;
+        if (zh8Var.o >= -9223372036854775807L) {
+            zh8Var.e.j();
+        }
+    }
+
+    @Override // wic
+    public final void k(int i) {
+        this.f.e.k(i);
+    }
+
+    @Override // wic
+    public final void l() {
+        int i = dpa.c.a;
+        this.f.l = null;
+    }
+
+    @Override // wic
+    public final boolean m(long j, do6 do6Var) {
+        int i;
+        yye.p(false);
+        long j2 = j + this.c;
+        zh8 zh8Var = this.f;
+        mhc mhcVar = zh8Var.i;
+        long j3 = mhcVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * mhcVar.c) + mhcVar.b);
+        if (j3 != -9223372036854775807L) {
+            long j4 = zh8Var.h;
+            if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {
+                this.d = i + 1;
+                go6 go6Var = do6Var.c;
+                on6 on6Var = do6Var.a;
+                int i2 = do6Var.b;
+                Trace.beginSection("dropVideoBuffer");
+                on6Var.c(i2);
+                Trace.endSection();
+                go6Var.Y0(0, 1);
+                return true;
+            }
+        }
+        int i3 = zh8Var.p;
+        if (i3 == -1 || i3 != 0) {
             return false;
         }
-        MediaRouter.RouteInfo r = r();
-        Context context = this.a;
-        if (r == routeInfo) {
-            format = "DEFAULT_ROUTE";
-        } else {
+        throw null;
+    }
+
+    @Override // wic
+    public final boolean n(ip4 ip4Var) {
+        zh8 zh8Var = this.f;
+        boolean z = true;
+        yye.p(zh8Var.n == 0);
+        km2 km2Var = ip4Var.L;
+        if (km2Var == null || !km2Var.d()) {
+            km2Var = km2.h;
+        }
+        int i = km2Var.c;
+        if (i == 7) {
+            try {
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 34) {
+                    if (i2 >= 33 && lqe.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
+                        ljb ljbVar = zh8Var.f;
+                        Looper myLooper = Looper.myLooper();
+                        myLooper.getClass();
+                        zh8Var.k = ljbVar.a(myLooper, null);
+                        zh8Var.b.a();
+                        throw null;
+                    }
+                }
+            } catch (dz4 e) {
+                throw new vic(e, ip4Var);
+            }
+        }
+        if (i == 6) {
+            if (Build.VERSION.SDK_INT < 33 || !lqe.b("EGL_EXT_gl_colorspace_bt2020_pq")) {
+                z = false;
+            }
+        } else if (i == 7) {
+            z = lqe.b("EGL_EXT_gl_colorspace_bt2020_hlg");
+        }
+        if (!z && Build.VERSION.SDK_INT >= 29) {
             Locale locale = Locale.US;
-            CharSequence name = routeInfo.getName(context);
-            format = String.format(locale, "ROUTE_%08x", Integer.valueOf((name != null ? name.toString() : "").hashCode()));
+            bid.f("PlaybackVidGraphWrapper", "Color transfer " + i + " is not supported. Falling back to OpenGl tone mapping.");
+            km2 km2Var2 = km2.h;
+        } else if (i == 2 || i == 10) {
+            km2 km2Var3 = km2.h;
         }
-        if (p(format) >= 0) {
-            int i = 2;
+        ljb ljbVar2 = zh8Var.f;
+        Looper myLooper2 = Looper.myLooper();
+        myLooper2.getClass();
+        zh8Var.k = ljbVar2.a(myLooper2, null);
+        zh8Var.b.a();
+        throw null;
+    }
+
+    @Override // wic
+    public final void o(boolean z) {
+        iq iqVar;
+        zh8 zh8Var = this.f;
+        yd3 yd3Var = zh8Var.e;
+        if (zh8Var.n == 1) {
+            zh8Var.m++;
+            yd3Var.o(z);
             while (true) {
-                Locale locale2 = Locale.US;
-                str = format + "_" + i;
-                if (p(str) < 0) {
+                int p = zh8Var.j.p();
+                iqVar = zh8Var.j;
+                if (p <= 1) {
                     break;
+                } else {
+                    iqVar.i();
                 }
-                i++;
             }
-            format = str;
-        }
-        th8 th8Var = new th8(routeInfo, format);
-        CharSequence name2 = routeInfo.getName(context);
-        bx6 bx6Var = new bx6(format, name2 != null ? name2.toString() : "");
-        u(th8Var, bx6Var);
-        th8Var.c = bx6Var.b();
-        this.H.add(th8Var);
-        return true;
-    }
-
-    public final int o(MediaRouter.RouteInfo routeInfo) {
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((th8) arrayList.get(i)).a == routeInfo) {
-                return i;
+            if (iqVar.p() == 1) {
+                ((yh8) zh8Var.j.i()).getClass();
+                throw null;
             }
-        }
-        return -1;
-    }
-
-    public final int p(String str) {
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((th8) arrayList.get(i)).b.equals(str)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int q(gy6 gy6Var) {
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((uh8) arrayList.get(i)).a == gy6Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public MediaRouter.RouteInfo r() {
-        return this.s.getDefaultRoute();
-    }
-
-    public boolean t(th8 th8Var) {
-        return th8Var.a.isConnecting();
-    }
-
-    public void u(th8 th8Var, bx6 bx6Var) {
-        MediaRouter.RouteInfo routeInfo = th8Var.a;
-        int supportedTypes = routeInfo.getSupportedTypes();
-        if ((supportedTypes & 1) != 0) {
-            bx6Var.a(J);
-        }
-        if ((supportedTypes & 2) != 0) {
-            bx6Var.a(K);
-        }
-        int playbackType = routeInfo.getPlaybackType();
-        Bundle bundle = bx6Var.a;
-        Bundle bundle2 = bx6Var.a;
-        bundle.putInt("playbackType", playbackType);
-        bundle2.putInt("playbackStream", routeInfo.getPlaybackStream());
-        bundle2.putInt("volume", routeInfo.getVolume());
-        bundle2.putInt("volumeMax", routeInfo.getVolumeMax());
-        bundle2.putInt("volumeHandling", routeInfo.getVolumeHandling());
-        bundle2.putBoolean("isSystemRoute", (supportedTypes & TLObject.FLAG_23) == 0);
-        if (!routeInfo.isEnabled()) {
-            bundle2.putBoolean("enabled", false);
-        }
-        if (t(th8Var)) {
-            bundle2.putInt("connectionState", 1);
-        }
-        Display presentationDisplay = routeInfo.getPresentationDisplay();
-        if (presentationDisplay != null) {
-            bundle2.putInt("presentationDisplayId", presentationDisplay.getDisplayId());
-        }
-        CharSequence description = routeInfo.getDescription();
-        if (description != null) {
-            bundle2.putString("status", description.toString());
+            zh8Var.o = -9223372036854775807L;
+            njb njbVar = zh8Var.k;
+            njbVar.getClass();
+            njbVar.e(new h58(zh8Var, (byte) 27));
         }
     }
 
-    public final void v(gy6 gy6Var) {
-        zx6 c = gy6Var.c();
-        MediaRouter mediaRouter = this.s;
-        if (c == this) {
-            int o = o(mediaRouter.getSelectedRoute(8388611));
-            if (o < 0 || !((th8) this.H.get(o)).b.equals(gy6Var.b)) {
-                return;
-            }
-            gy6Var.l();
+    @Override // wic
+    public final void p(List list) {
+        if (this.a.equals(list)) {
             return;
         }
-        MediaRouter.UserRouteInfo createUserRoute = mediaRouter.createUserRoute(this.y);
-        uh8 uh8Var = new uh8(gy6Var, createUserRoute);
-        createUserRoute.setTag(uh8Var);
-        createUserRoute.setVolumeCallback(this.x);
-        C(uh8Var);
-        this.I.add(uh8Var);
-        mediaRouter.addUserRoute(createUserRoute);
-    }
-
-    public final void w(gy6 gy6Var) {
-        int q;
-        if (gy6Var.c() == this || (q = q(gy6Var)) < 0) {
+        this.a = op5.q(list);
+        ip4 ip4Var = this.b;
+        if (ip4Var == null) {
             return;
         }
-        MediaRouter.UserRouteInfo userRouteInfo = ((uh8) this.I.remove(q)).b;
-        userRouteInfo.setTag(null);
-        userRouteInfo.setVolumeCallback(null);
-        try {
-            this.s.removeUserRoute(userRouteInfo);
-        } catch (IllegalArgumentException e) {
-            Log.w("AxSysMediaRouteProvider", "Failed to remove user route", e);
+        hp4 a = ip4Var.a();
+        km2 km2Var = ip4Var.L;
+        if (km2Var == null || !km2Var.d()) {
+            km2Var = km2.h;
+        }
+        a.K = km2Var;
+        new ip4(a);
+        throw null;
+    }
+
+    @Override // wic
+    public final void q(long j, long j2) {
+        this.f.e.q(j + this.c, j2);
+    }
+
+    @Override // wic
+    public final void r(boolean z) {
+        zh8 zh8Var = this.f;
+        if (zh8Var.d) {
+            zh8Var.e.r(z);
         }
     }
 
-    public final void x(gy6 gy6Var) {
-        if (gy6Var.g()) {
-            if (gy6Var.c() != this) {
-                int q = q(gy6Var);
-                if (q >= 0) {
-                    z(((uh8) this.I.get(q)).b);
-                    return;
-                }
-                return;
-            }
-            int p = p(gy6Var.b);
-            if (p >= 0) {
-                z(((th8) this.H.get(p)).a);
-            }
+    @Override // wic
+    public final void release() {
+        zh8 zh8Var = this.f;
+        if (zh8Var.n == 2) {
+            return;
+        }
+        njb njbVar = zh8Var.k;
+        if (njbVar != null) {
+            njbVar.f();
+        }
+        zh8Var.l = null;
+        zh8Var.n = (byte) 2;
+    }
+
+    @Override // wic
+    public final boolean s(boolean z) {
+        return this.f.e.a.b(false);
+    }
+
+    @Override // wic
+    public final void t(jhc jhcVar) {
+        this.f.e.k = jhcVar;
+    }
+
+    @Override // wic
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // wic
+    public final void w() {
+        zh8 zh8Var = this.f;
+        if (zh8Var.j.p() == 0) {
+            zh8Var.e.w();
+            return;
+        }
+        iq iqVar = new iq();
+        if (zh8Var.j.p() <= 0) {
+            zh8Var.j = iqVar;
+        } else {
+            ((yh8) zh8Var.j.i()).getClass();
+            throw null;
         }
     }
 
-    public final void y() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.H;
-        int size = arrayList2.size();
-        for (int i = 0; i < size; i++) {
-            cx6 cx6Var = ((th8) arrayList2.get(i)).c;
-            if (cx6Var == null) {
-                no5.i("route must not be null");
-                return;
-            } else {
-                if (arrayList.contains(cx6Var)) {
-                    no5.i("route descriptor already added");
-                    return;
-                }
-                arrayList.add(cx6Var);
-            }
-        }
-        g(new ip4(arrayList, false));
-    }
-
-    public void z(MediaRouter.RouteInfo routeInfo) {
-        this.s.selectRoute(8388611, routeInfo);
+    @Override // wic
+    public final void u() {
     }
 }

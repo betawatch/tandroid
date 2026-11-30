@@ -1,37 +1,20 @@
 // default package
 
-import java.io.Serializable;
+import android.app.ActivityManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class a08 implements Serializable {
-    public final Object a;
-    public final Object b;
+public abstract class a08 {
+    public static final boolean a;
 
-    public a08(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        ClassLoader classLoader;
+        char[] cArr = b08.d;
+        boolean z = true;
+        if (!gud.a("robolectric", Build.FINGERPRINT) && (((classLoader = b08.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
+            z = false;
         }
-        if (!(obj instanceof a08)) {
-            return false;
-        }
-        a08 a08Var = (a08) obj;
-        return pt5.a(this.a, a08Var.a) && pt5.a(this.b, a08Var.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+        a = z;
     }
 }

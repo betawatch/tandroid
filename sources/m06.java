@@ -1,30 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class m06 extends hd9 {
-    public final /* synthetic */ Bitmap F;
-    public final /* synthetic */ re8 G;
+public final /* synthetic */ class m06 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qc6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m06(re8 re8Var, Context context, wz7 wz7Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, wz7Var, bitmap, null, null);
-        this.G = re8Var;
-        this.F = bitmap2;
+    public /* synthetic */ m06(qc6 qc6Var, byte b) {
+        this.a = b;
+        this.b = qc6Var;
     }
 
-    @Override // hd9
-    public final void g(v11 v11Var) {
-        int indexOf = v11.a.indexOf(v11Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        qc6 qc6Var = this.b;
+        qc6 qc6Var2 = (qc6) obj;
+        qc6 qc6Var3 = (qc6) obj2;
+        switch (b) {
+            case 0:
+                if (qc6Var2 != qc6Var) {
+                    if (qc6Var3 != qc6Var) {
+                        int i = qc6Var2.k;
+                        int i2 = qc6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                if (qc6Var2 != qc6Var) {
+                    if (qc6Var3 != qc6Var) {
+                        List list = r7c.N;
+                        int indexOf = list.indexOf(qc6Var2.f);
+                        int indexOf2 = list.indexOf(qc6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = qc6Var2.k;
+                            int i4 = qc6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        re8 re8Var = this.G;
-        re8Var.j1.b(indexOf);
-        re8Var.s(v11Var);
+        return -1;
     }
 }

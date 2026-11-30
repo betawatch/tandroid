@@ -1,42 +1,69 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d18 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o18 b;
+public final class d18 extends Drawable implements Drawable.Callback {
+    public final jl0 a;
+    public final RectF b = new RectF();
+    public int c = ep7.d4;
 
-    public /* synthetic */ d18(o18 o18Var, byte b) {
-        this.a = b;
-        this.b = o18Var;
+    public d18(jl0 jl0Var) {
+        this.a = jl0Var;
+        jl0Var.setCallback(this);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o18 o18Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o18Var.b0 = floatValue;
-                o18Var.h(floatValue);
-                o18Var.setAlpha(o18Var.b0);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = o18Var.e;
-                b6Var.setScaleX(hm.R1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(hm.R1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(hm.R1(0.0f, 1.0f, floatValue2));
-                TextView textView = o18Var.x;
-                textView.setScaleX(hm.R1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(hm.R1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(hm.R1(1.0f, 0.0f, floatValue2));
-                o18Var.s.setAlpha(hm.R1(0.0f, 1.0f, floatValue2));
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        m19.c(canvas, rectF, min, f);
+        m19.a(min, f, 0, canvas, rectF);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

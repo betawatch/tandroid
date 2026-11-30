@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class zf5 {
-    public final y4c a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
+    public final long a;
+    public final int b;
 
-    public zf5(y4c y4cVar) {
-        this.a = y4cVar;
+    public zf5(TLRPC.Message message) {
+        long B0 = y57.B0(message);
+        int i = message.id;
+        this.a = B0;
+        this.b = i;
     }
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                int i2 = (int) (j2 - j3);
-                this.a.a(j, this.m ? 1 : 0, i2, i, null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zf5.class == obj.getClass()) {
+            zf5 zf5Var = (zf5) obj;
+            if (this.a == zf5Var.a && this.b == zf5Var.b) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

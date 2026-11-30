@@ -1,137 +1,213 @@
 // default package
 
-import android.util.Pair;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bqa implements Comparator {
-    public final /* synthetic */ byte a;
+public final class bqa extends AbstractMap {
+    public static final /* synthetic */ int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile ls d;
+    public Map e;
 
-    public /* synthetic */ bqa(byte b) {
-        this.a = b;
+    public static bqa g() {
+        bqa bqaVar = new bqa();
+        bqaVar.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        bqaVar.b = map;
+        bqaVar.e = map;
+        return bqaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x016d, code lost:
-    
-        if (r5 > r3) goto L83;
-     */
-    /* JADX WARN: Type inference failed for: r3v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r5v16, types: [boolean] */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return ((cqa) obj).a - ((cqa) obj2).a;
-            case 1:
-                return Float.compare(((cqa) obj).c, ((cqa) obj2).c);
-            case 2:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 3:
-                return ((TL_stars.SavedStarGift) obj2).date - ((TL_stars.SavedStarGift) obj).date;
-            case 4:
-                return (int) (((t2b) obj2).d - ((t2b) obj).d);
-            case 5:
-                return (int) (((Long) obj2).longValue() - ((Long) obj).longValue());
-            case 6:
-                zqb zqbVar = (zqb) obj;
-                zqb zqbVar2 = (zqb) obj2;
-                if (!brb.j1(zqbVar)) {
-                    if (!brb.j1(zqbVar2)) {
-                        ?? r5 = zqbVar.z;
-                        ?? r3 = zqbVar2.z;
-                        if (r5 == r3) {
-                            int i = zqbVar.a;
-                            int i2 = zqbVar2.a;
-                            if (r5 != 0) {
-                                if (i <= i2) {
-                                    if (i >= i2) {
-                                        return 0;
-                                    }
-                                }
-                            } else if (i <= i2) {
-                                if (i >= i2) {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                    return 1;
-                }
-                return -1;
-            case 7:
-                arb arbVar = (arb) obj;
-                arb arbVar2 = (arb) obj2;
-                if (arbVar.b == null && arbVar.d == null) {
-                    return -1;
-                }
-                if (arbVar2.b == null && arbVar2.d == null) {
-                    return 1;
-                }
-                return arbVar.a.compareTo(arbVar2.a);
-            case 8:
-                return Integer.compare(((arb) obj).W, ((arb) obj2).W);
-            case 9:
-                return String.valueOf(n3f.c(((Integer) obj).intValue())).compareTo(String.valueOf(n3f.c(((Integer) obj2).intValue())));
-            case 10:
-                return (int) (((hvb) obj2).e - ((hvb) obj).e);
-            case 11:
-                return Long.compare(((TLRPC.PollAnswer) obj).shuffle_hash ^ Long.MIN_VALUE, ((TLRPC.PollAnswer) obj2).shuffle_hash ^ Long.MIN_VALUE);
-            case 12:
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj;
-                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) obj2;
-                boolean z = tL_forumTopic.hidden;
-                if (z == tL_forumTopic2.hidden) {
-                    boolean z2 = tL_forumTopic.pinned;
-                    boolean z3 = tL_forumTopic2.pinned;
-                    if (z2 == z3) {
-                        if (z2 && z3) {
-                            return tL_forumTopic.pinnedOrder - tL_forumTopic2.pinnedOrder;
-                        }
-                        TLRPC.Message message = tL_forumTopic2.topMessage;
-                        int i3 = message != null ? message.date : 0;
-                        TLRPC.Message message2 = tL_forumTopic.topMessage;
-                        return i3 - (message2 != null ? message2.date : 0);
-                    }
-                    if (z2) {
-                        return -1;
-                    }
-                } else if (z) {
-                    return -1;
-                }
-                return 1;
-            case 13:
-                long j = aec.h(((Integer) obj).intValue()).Z;
-                long j2 = aec.h(((Integer) obj2).intValue()).Z;
-                if (j > j2) {
-                    return 1;
-                }
-                return j < j2 ? -1 : 0;
-            case 14:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
-                }
-                return ((Float) pair2.first).floatValue() > ((Float) pair.first).floatValue() ? -1 : 0;
-            case 15:
-                long j3 = aec.h(((Integer) obj).intValue()).Z;
-                long j4 = aec.h(((Integer) obj2).intValue()).Z;
-                if (j3 > j4) {
-                    return 1;
-                }
-                return j3 < j4 ? -1 : 0;
-            case 16:
-                return Integer.compare(((u2d) obj).a.b, ((u2d) obj2).a.b);
-            case 17:
-                return Long.compare(((t2d) obj).b, ((t2d) obj2).b);
-            default:
-                return Long.compare(((o3d) obj2).A, ((o3d) obj).A);
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((cqa) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            }
+            if (compareTo == 0) {
+                return i2;
+            }
         }
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((cqa) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else {
+                if (compareTo2 <= 0) {
+                    return i4;
+                }
+                i3 = i4 + 1;
+            }
+        }
+        i = i3 + 1;
+        return -i;
+    }
+
+    public final void c() {
+        if (this.c) {
+            m6d.a();
+        }
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (this.b.isEmpty()) {
+            return;
+        }
+        this.b.clear();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        return b(comparable) >= 0 || this.b.containsKey(comparable);
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new ls(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bqa)) {
+            return super.equals(obj);
+        }
+        bqa bqaVar = (bqa) obj;
+        int size = size();
+        if (size == bqaVar.size()) {
+            int size2 = this.a.size();
+            if (size2 != bqaVar.a.size()) {
+                return ((AbstractSet) entrySet()).equals(bqaVar.entrySet());
+            }
+            for (int i = 0; i < size2; i++) {
+                if (d(i).equals(bqaVar.d(i))) {
+                }
+            }
+            if (size2 != size) {
+                return this.b.equals(bqaVar.b);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        return b >= 0 ? ((cqa) this.a.get(b)).b : this.b.get(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((cqa) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            cqa cqaVar = (cqa) this.a.remove(15);
+            f().put(cqaVar.a, cqaVar.b);
+        }
+        this.a.add(i, new cqa(this, comparable, obj));
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((cqa) this.a.get(i2)).hashCode();
+        }
+        return this.b.size() > 0 ? this.b.hashCode() + i : i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((cqa) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new cqa(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

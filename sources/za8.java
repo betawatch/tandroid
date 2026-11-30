@@ -1,94 +1,76 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class za8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class za8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public h58 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public lm s;
+    public boolean w;
+    public ab8 x;
+    public tcb y;
 
-    public za8(l94 l94Var, Bitmap bitmap, kpa kpaVar, boolean z) {
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (y06 y06Var : l94Var.b) {
-            PointF pointF5 = y06Var.a;
-            int i = y06Var.b;
-            if (i == 4) {
-                pointF = b(pointF5, bitmap, kpaVar, z);
-            } else if (i == 5) {
-                pointF3 = b(pointF5, bitmap, kpaVar, z);
-            } else if (i == 10) {
-                pointF2 = b(pointF5, bitmap, kpaVar, z);
-            } else if (i == 11) {
-                pointF4 = b(pointF5, bitmap, kpaVar, z);
-            }
-        }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            double radians = (float) Math.toRadians(r0 - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 == null || pointF4 == null) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d <= 0.0f || this.c == null || this.f == null) {
             return;
         }
-        if (pointF3.x < pointF4.x) {
-            PointF pointF8 = pointF4;
-            pointF4 = pointF3;
-            pointF3 = pointF8;
-        }
-        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-        this.f = pointF9;
-        float f2 = this.e * 0.7f;
-        double radians2 = (float) Math.toRadians(this.b + 90.0f);
-        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
+        canvas.save();
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + gl.M(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, kpa kpaVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(gl.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(gl.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(gl.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(gl.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(sc6.M0(2131751083, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
         }
-        return new PointF((kpaVar.a * pointF.x) / width, (kpaVar.b * pointF.y) / height);
     }
 
-    public final PointF a(int i) {
-        if (i == 0) {
-            return this.c;
-        }
-        if (i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.f;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.g;
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(ab8 ab8Var) {
+        this.x = ab8Var;
     }
 }

@@ -1,16 +1,14 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class mc3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
 
-    public mc3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    public final synchronized void a() {
+        this.d++;
     }
 }

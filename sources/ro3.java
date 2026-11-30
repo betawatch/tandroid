@@ -1,216 +1,263 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.view.inputmethod.BaseInputConnection;
+import android.widget.EditText;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ro3 implements Runnable {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class ro3 {
+    public final TextView a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean g;
+    public en3 h;
+    public no3 i;
+    public qo3 j;
+    public LinearGradient k;
+    public float m;
+    public float f = 0.5f;
+    public final Matrix l = new Matrix();
+    public final p1 n = new p1(this, 23);
 
-    public /* synthetic */ ro3(so3 so3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = so3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public ro3(TextView textView) {
+        this.a = textView;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00c2  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TL_stories.StoryItem storyItem;
-        SQLiteCursor queryFinalized;
-        byte b = this.a;
-        r4 = null;
-        r4 = null;
-        r4 = null;
-        r4 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        i9b a = null;
-        int i = this.b;
-        long j = this.c;
-        boolean z = this.d;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                so3 so3Var = (so3) obj2;
-                float[] fArr = (float[]) obj;
-                ExecutorService executorService = DictationLid.a;
-                so3Var.a(z ? fArr : null, j, i);
-                return;
-            case 1:
-                LaunchActivity launchActivity = (LaunchActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                String str = LaunchActivity.C1;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    int i2 = 0;
+    public static float b(float f) {
+        return f < 0.5f ? mqb.C(f, 4.0f, f, f) : 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+    }
+
+    public final void a() {
+        Editable editableText = this.a.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        for (oo3 oo3Var : (oo3[]) editableText.getSpans(0, editableText.length(), oo3.class)) {
+            editableText.removeSpan(oo3Var);
+        }
+        for (po3 po3Var : (po3[]) editableText.getSpans(0, editableText.length(), po3.class)) {
+            editableText.removeSpan(po3Var);
+        }
+        for (no3 no3Var : (no3[]) editableText.getSpans(0, editableText.length(), no3.class)) {
+            editableText.removeSpan(no3Var);
+        }
+        this.i = null;
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        this.b = i;
+        this.c = i2;
+        this.d = qn3.e(z ? -10777345 : -15374904);
+        this.e = qn3.e(z ? -6128385 : -15823740);
+        this.f = z ? 0.6f : 0.75f;
+        this.k = null;
+    }
+
+    public final void d(Editable editable, int i) {
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        long uptimeMillis = SystemClock.uptimeMillis();
+        Object obj = this.i;
+        if (obj != null) {
+            int spanStart = editable.getSpanStart(obj);
+            if (spanStart >= 0 && spanStart < max) {
+                no3 no3Var = new no3();
+                no3Var.a = uptimeMillis;
+                editable.setSpan(no3Var, spanStart, max, 33);
+            }
+            editable.removeSpan(this.i);
+            this.i = null;
+        }
+        for (Object obj2 : (no3[]) editable.getSpans(0, length, no3.class)) {
+            int spanStart2 = editable.getSpanStart(obj2);
+            int spanEnd = editable.getSpanEnd(obj2);
+            editable.removeSpan(obj2);
+            if (spanEnd > spanStart2) {
+                editable.setSpan(obj2, spanStart2, spanEnd, 33);
+            }
+        }
+        if (max < length) {
+            no3 no3Var2 = new no3();
+            this.i = no3Var2;
+            editable.setSpan(no3Var2, max, length, 33);
+        }
+        g();
+    }
+
+    public final void e(int i, int i2, String str) {
+        long j;
+        TextView textView = this.a;
+        Editable editableText = textView.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        boolean z = false;
+        int max = Math.max(0, Math.min(i, editableText.length()));
+        String charSequence = editableText.subSequence(max, editableText.length()).toString();
+        if (charSequence.equals(str)) {
+            d(editableText, i2 < 0 ? editableText.length() : max + i2);
+            return;
+        }
+        int min = Math.min(charSequence.length(), str.length());
+        int i3 = 0;
+        while (i3 < min && charSequence.charAt(i3) == str.charAt(i3)) {
+            i3++;
+        }
+        String substring = str.substring(i3);
+        int i4 = 0;
+        for (String str2 : charSequence.substring(i3).trim().split("\\s+")) {
+            int length = str2.length();
+            int i5 = 0;
+            while (true) {
+                if (i5 >= length) {
+                    break;
+                }
+                if (Character.isLetterOrDigit(str2.charAt(i5))) {
+                    i4++;
+                    break;
+                }
+                i5++;
+            }
+        }
+        BaseInputConnection.removeComposingSpans(editableText);
+        int i6 = i3 + max;
+        boolean z2 = i6 == editableText.length();
+        if (z2) {
+            editableText.append((CharSequence) substring);
+        } else {
+            editableText.replace(i6, editableText.length(), substring);
+        }
+        int length2 = substring.length() + i6;
+        if (z2) {
+            i4 = 0;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i7 = 0;
+        int i8 = 0;
+        loop3: while (i6 < length2) {
+            while (i6 < length2) {
+                if (Character.isWhitespace(editableText.charAt(i6))) {
+                    i6++;
+                } else {
+                    int i9 = i6;
+                    while (i9 < length2 && !Character.isWhitespace(editableText.charAt(i9))) {
+                        i9++;
+                    }
+                    boolean z3 = i7 < i4 ? true : z;
+                    int i10 = i6;
                     while (true) {
-                        if (i2 >= tL_stories_stories.stories.size()) {
-                            storyItem = null;
-                        } else if (tL_stories_stories.stories.get(i2).id == i) {
-                            storyItem = tL_stories_stories.stories.get(i2);
+                        if (i10 >= i9) {
+                            break;
+                        }
+                        if (Character.isLetterOrDigit(editableText.charAt(i10))) {
+                            i7++;
+                            break;
+                        }
+                        i10++;
+                    }
+                    int i11 = i7;
+                    long j2 = z3 ? 0L : (i8 * 22) + uptimeMillis;
+                    int i12 = i6;
+                    while (true) {
+                        if (i12 <= 0) {
+                            j = 0;
+                            break;
+                        }
+                        j = 0;
+                        if (Character.isWhitespace(editableText.charAt(i12 - 1))) {
+                            break;
                         } else {
-                            i2++;
+                            i12--;
                         }
                     }
-                    if (storyItem != null) {
-                        storyItem.dialogId = j;
-                        e Q = LaunchActivity.Q();
-                        if (Q != null) {
-                            if (Q instanceof bl3) {
-                                try {
-                                    a = i9b.a(((bl3) Q).F0.h);
-                                } catch (Exception unused) {
-                                }
-                            }
-                            i9b i9bVar = a;
-                            Q.getOrCreateStoryViewer().z();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(Long.valueOf(j));
-                            if (z) {
-                                Q.getOrCreateStoryViewer().w1 = true;
-                            }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, i9bVar, false);
-                            return;
-                        }
-                        return;
+                    int i13 = length2;
+                    int i14 = i9;
+                    while (i14 < editableText.length() && !Character.isWhitespace(editableText.charAt(i14))) {
+                        i14++;
                     }
+                    Object[] objArr = (oo3[]) editableText.getSpans(i12, i14, oo3.class);
+                    int i15 = max;
+                    int length3 = objArr.length;
+                    int i16 = 0;
+                    while (i16 < length3) {
+                        int i17 = i16;
+                        Object obj = objArr[i17];
+                        int i18 = length3;
+                        if (editableText.getSpanStart(obj) < i14 && editableText.getSpanEnd(obj) > i12) {
+                            editableText.removeSpan(obj);
+                        }
+                        i16 = i17 + 1;
+                        length3 = i18;
+                    }
+                    if (j2 > j) {
+                        po3 po3Var = new po3(j2, this.b);
+                        po3Var.c = i9 - i6;
+                        editableText.setSpan(po3Var, i6, i9, 33);
+                    }
+                    int i19 = i6;
+                    editableText.setSpan(new oo3(Math.max(uptimeMillis, j2), this.b, this.c), i12, i14, 33);
+                    if (!z3) {
+                        i8 += i9 - i19;
+                    }
+                    i7 = i11;
+                    i6 = i9;
+                    length2 = i13;
+                    max = i15;
+                    z = false;
                 }
-                d41.Y().Q(R.raw.error, 36, nd6.M0(2131744228, null)).k(false);
-                return;
-            case 2:
-                nh7 nh7Var = (nh7) obj2;
-                String str2 = (String) obj;
-                if (z) {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = nh7Var.b;
-                        StringBuilder sb = new StringBuilder();
-                        Locale locale = Locale.US;
-                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
-                        sb.append(j);
-                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                        try {
-                            try {
-                                r2 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
-                                queryFinalized.dispose();
-                            } catch (SQLiteException e) {
-                                e = e;
-                                e.printStackTrace();
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                if (queryFinalized == null) {
-                                    queryFinalized.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            if (queryFinalized != null) {
-                                queryFinalized.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (SQLiteException e2) {
-                        e = e2;
-                        queryFinalized = null;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        queryFinalized = null;
-                        if (sQLitePreparedStatement != null) {
-                        }
-                        if (queryFinalized != null) {
-                        }
-                        throw th;
-                    }
-                }
-                int i3 = r2 + i;
-                SQLiteDatabase sQLiteDatabase2 = nh7Var.getMessagesStorage().b;
-                Locale locale2 = Locale.US;
-                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
-                try {
-                    executeFast.bindInteger(1, i3);
-                    executeFast.bindLong(2, j);
-                    executeFast.step();
-                    executeFast.dispose();
+            }
+            break loop3;
+        }
+        d(editableText, i2 < 0 ? editableText.length() : max + i2);
+        if (textView instanceof EditText) {
+            ((EditText) textView).setSelection(editableText.length());
+        }
+        g();
+    }
+
+    public final void f(boolean z) {
+        Editable editableText = this.a.getEditableText();
+        if (editableText != null) {
+            if (!z) {
+                qo3 qo3Var = this.j;
+                if (qo3Var != null) {
+                    this.m = 0.0f;
+                    editableText.removeSpan(qo3Var);
                     return;
-                } catch (SQLiteException e3) {
-                    e = e3;
-                    queryFinalized = null;
-                    sQLitePreparedStatement = executeFast;
-                    e.printStackTrace();
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized == null) {
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    queryFinalized = null;
-                    sQLitePreparedStatement = executeFast;
-                    if (sQLitePreparedStatement != null) {
-                    }
-                    if (queryFinalized != null) {
-                    }
-                    throw th;
                 }
-            default:
-                ((nh7) obj2).E1(this.c, (List) obj, this.d, true, this.b);
                 return;
+            }
+            if (this.k == null) {
+                float M = gl.M(150.0f);
+                int f = en2.f(this.f, this.c, this.d);
+                int f2 = en2.f(this.f, this.c, this.e);
+                this.k = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{this.c, f, en2.f(0.5f, f, f2), f2, this.c}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.MIRROR);
+            }
+            qo3 qo3Var2 = this.j;
+            byte b = 0;
+            if (qo3Var2 == null) {
+                qo3Var2 = new qo3(this, b);
+                this.j = qo3Var2;
+            }
+            this.m = 1.0f;
+            editableText.setSpan(qo3Var2, 0, editableText.length(), 18);
+            g();
         }
     }
 
-    public /* synthetic */ ro3(nh7 nh7Var, long j, List list, boolean z, int i) {
-        this.e = nh7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
-    }
-
-    public /* synthetic */ ro3(nh7 nh7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = nh7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public /* synthetic */ ro3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public final void g() {
+        if (this.g) {
+            return;
+        }
+        this.g = true;
+        this.a.postOnAnimation(this.n);
     }
 }

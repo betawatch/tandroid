@@ -1,87 +1,116 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x4a implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ a8 b;
-    public final /* synthetic */ a8 c;
-    public final /* synthetic */ a8 d;
-    public final /* synthetic */ a8 e;
-    public final /* synthetic */ a8 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ a8 n;
-    public final /* synthetic */ a8 r;
-    public final /* synthetic */ Object s;
+public final class x4a extends ja {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public slb l;
+    public slb m;
+    public fec n;
+    public fec o;
+    public View p;
 
-    public /* synthetic */ x4a(a8 a8Var, vza vzaVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.b = a8Var;
-        this.s = vzaVar;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public x4a(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a8 a8Var = this.r;
-        a8 a8Var2 = this.n;
-        boolean z = this.h;
-        a8 a8Var3 = this.f;
-        a8 a8Var4 = this.e;
-        a8 a8Var5 = this.d;
-        a8 a8Var6 = this.c;
-        Object obj = this.s;
-        a8 a8Var7 = this.b;
-        switch (b) {
-            case 0:
-                vza vzaVar = ((y4a) obj).c.T1;
-                a8Var7.j(nd6.M0(vzaVar.e ? 2131750124 : 2131750125, null), vzaVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                a8Var6.setChecked(TLObject.hasFlag(vzaVar.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(vzaVar.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(vzaVar.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(vzaVar.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(vzaVar.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(vzaVar.g, 512));
-                    break;
+    public static x4a b(String str) {
+        x4a x4aVar = new x4a(8, false);
+        x4aVar.f = str;
+        return x4aVar;
+    }
+
+    public static x4a c(TLRPC.User user, boolean z) {
+        x4a x4aVar = new x4a(3, true);
+        x4aVar.c = user;
+        x4aVar.d = null;
+        x4aVar.j = z;
+        return x4aVar;
+    }
+
+    @Override // ja
+    public final boolean a(ja jaVar) {
+        if (this != jaVar) {
+            if (x4a.class == jaVar.getClass()) {
+                x4a x4aVar = (x4a) jaVar;
+                if (this.j == x4aVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, x4aVar.g)) {
+                            if ((this.l == null) != (x4aVar.l == null)) {
+                            }
+                        }
+                    }
                 }
-                break;
-            default:
-                vza vzaVar2 = (vza) obj;
-                if (a8Var7 != null) {
-                    a8Var7.j(nd6.M0(vzaVar2.e ? 2131750124 : 2131750125, null), vzaVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
-                }
-                a8Var6.setChecked(TLObject.hasFlag(vzaVar2.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(vzaVar2.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(vzaVar2.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(vzaVar2.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(vzaVar2.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(vzaVar2.g, 512));
-                    break;
-                }
-                break;
+            }
+            return false;
         }
+        return true;
     }
 
-    public /* synthetic */ x4a(y4a y4aVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.s = y4aVar;
-        this.b = a8Var;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public final boolean equals(Object obj) {
+        long m;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || x4a.class != obj.getClass()) {
+            return false;
+        }
+        x4a x4aVar = (x4a) obj;
+        int i = this.a;
+        if (i != x4aVar.a) {
+            return false;
+        }
+        if (i == -1 && this.k != x4aVar.k) {
+            return false;
+        }
+        if (i == 3) {
+            TLRPC.User user = this.c;
+            long j = 0;
+            if (user != null) {
+                m = user.id;
+            } else {
+                TLRPC.InputPeer inputPeer = this.d;
+                m = inputPeer != null ? fg3.m(inputPeer) : 0L;
+            }
+            TLRPC.User user2 = x4aVar.c;
+            if (user2 != null) {
+                j = user2.id;
+            } else {
+                TLRPC.InputPeer inputPeer2 = x4aVar.d;
+                if (inputPeer2 != null) {
+                    j = fg3.m(inputPeer2);
+                }
+            }
+            if (m != j) {
+                return false;
+            }
+        }
+        int i2 = this.a;
+        if (i2 == 6 && this.e != x4aVar.e) {
+            return false;
+        }
+        if (i2 == 7 && !TextUtils.equals(this.f, x4aVar.f)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.f, x4aVar.f)) {
+            return false;
+        }
+        if (this.a != 9 || (TextUtils.equals(this.f, x4aVar.f) && this.h == x4aVar.h && this.i == x4aVar.i)) {
+            return this.a != 10 || this.p == x4aVar.p;
+        }
+        return false;
     }
 }

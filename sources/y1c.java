@@ -1,52 +1,35 @@
 // default package
 
+import android.os.Build;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class y1c extends na9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ u2c c;
+public final class y1c extends da9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k2c b;
 
-    public y1c(u2c u2cVar) {
-        this.c = u2cVar;
+    public /* synthetic */ y1c(k2c k2cVar, byte b) {
+        this.a = b;
+        this.b = k2cVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // na9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override // da9
     public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        u2c u2cVar = this.c;
-        int K0 = u2cVar.G.K0();
-        if (K0 != -1) {
-            xa9 L = recyclerView.L(K0);
-            int top = L != null ? L.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        u2cVar.H0(z || !u2cVar.L, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
+        dr3 dr3Var;
+        byte b = this.a;
+        k2c k2cVar = this.b;
+        switch (b) {
+            case 0:
+                k2cVar.y0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (dr3Var = k2cVar.i1) != null) {
+                    dr3Var.f(i, i2);
+                    k2cVar.x0();
+                    break;
                 }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+                break;
         }
     }
 }

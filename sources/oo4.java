@@ -1,201 +1,115 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oo4 extends FrameLayout implements tqb {
-    public float E;
-    public boolean F;
-    public ValueAnimator G;
-    public kj2 H;
-    public int I;
-    public boolean J;
-    public Paint a;
-    public io b;
-    public io c;
-    public float d;
-    public mn e;
-    public View f;
-    public ShapeDrawable h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public float w;
-    public ValueAnimator x;
-    public int y;
+public final class oo4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public final void a(boolean z) {
-        if (this.r != z) {
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.s = null;
-            }
-            float f = this.n;
-            this.r = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new mo4(this, (byte) 2));
-            this.s.addListener(new kg4((byte) 2, this, z));
-            this.s.setDuration(320L);
-            this.s.setInterpolator(r53.h);
-            this.s.start();
-        }
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        io ioVar = this.b;
-        if (z) {
-            ioVar.a();
-        }
-        ioVar.t(charSequence, z, true);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        Paint paint = this.a;
-        io ioVar = this.c;
-        io ioVar2 = this.b;
-        this.f.draw(canvas);
-        if (this.n > 0.0f) {
-            if (this.H == null) {
-                this.H = new kj2(ioVar2.a.getColor());
-            }
-            int L = (int) ((1.0f - this.n) * hm.L(24.0f));
-            this.H.setBounds(0, L, getWidth(), getHeight() + L);
-            this.H.setAlpha((int) (this.n * 255.0f));
-            this.H.draw(canvas);
-            invalidate();
-        }
-        float f = this.n;
-        if (f < 1.0f) {
-            if (f != 0.0f) {
-                canvas.save();
-                canvas.translate(0.0f, (int) (this.n * hm.L(-24.0f)));
-                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
-                z = true;
-            } else {
-                z = false;
-            }
-            float c = ioVar2.c();
-            float e = this.e.e(false, this.d);
-            float c2 = ((ioVar.c() + hm.L(15.66f)) * e) + c;
-            Rect rect = hm.Q;
-            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - ioVar2.e) / 2.0f) - hm.L(1.0f)), (int) te4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + ioVar2.e) / 2.0f) - hm.L(1.0f)));
-            ioVar2.C = (int) (hm.R1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
-            ioVar2.setBounds(rect);
-            ioVar2.draw(canvas);
-            rect.set((int) (bq1.z(getMeasuredWidth(), c2, 2.0f, c) + hm.L(5.0f)), (int) ((getMeasuredHeight() - hm.L(18.0f)) / 2.0f), (int) (Math.max(hm.L(9.0f), ioVar.c()) + bq1.z(getMeasuredWidth(), c2, 2.0f, c) + hm.L(13.0f)), (int) ((hm.L(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = hm.P;
-            rectF.set(rect);
-            if (this.w != 1.0f) {
-                canvas.save();
-                float f2 = this.w;
-                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
-            }
-            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
-            canvas.drawRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), paint);
-            rect.offset(-hm.L(0.3f), -hm.L(0.4f));
-            ioVar.C = (int) te4.z(1.0f, this.n, 255.0f, e);
-            ioVar.setBounds(rect);
-            ioVar.draw(canvas);
-            if (this.w != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.b.i);
-        sb.append(this.y > 0 ? ", ".concat(nd6.G(this.y, "Chats", new Object[0])) : "");
-        accessibilityNodeInfo.setContentDescription(sb.toString());
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        if (this.F != z) {
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.G = null;
-            }
-            float f = this.E;
-            this.F = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new mo4(this, (byte) 0));
-            this.G.addListener(new no4());
-            this.G.start();
-        }
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.h;
-        io ioVar = this.b;
-        Paint paint = this.a;
-        if (paint == null || ioVar == null) {
+    public oo4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 < 0) {
+            this.b = null;
+            this.d = null;
+            this.e = null;
             return;
         }
-        int i = brb.Fi;
-        int w0 = brb.w0(null, i, false);
-        if (w0 != this.I || this.J != brb.I.o()) {
-            this.I = w0;
-            this.J = brb.I.o();
-            View view = this.f;
-            if (view != null) {
-                view.setBackground(sqb.d(0, sqb.b(w0), 8.0f));
-            }
-            if (shapeDrawable != null) {
-                shapeDrawable.getPaint().setColor(w0);
-                shapeDrawable.invalidateSelf();
-            }
-        }
-        int i2 = brb.Ji;
-        paint.setColor(brb.w0(null, i2, false));
-        ioVar.u(brb.w0(null, i2, false));
-        try {
-            io ioVar2 = this.c;
-            if (ioVar2 != null) {
-                ioVar2.u(brb.w0(null, i, false));
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-        invalidate();
+        this.b = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        int[] iArr = pqb.r8;
+        paint2.setColor(pqb.w0(null, iArr[i2 % iArr.length], false));
+        paint2.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    public final int a(float f) {
+        return gl.V1(f, getBounds().left, getBounds().right);
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    public final int b(float f) {
+        return gl.V1(f, getBounds().top, getBounds().bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path == null) {
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, ep7.d4);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        boolean z = this.c;
+        Paint paint = this.d;
+        if (z) {
+            this.b.rewind();
+            this.b.moveTo(a(0.4871f), b(0.6025f));
+            this.b.lineTo(a(0.8974f), b(0.6025f));
+            this.b.lineTo(a(1.0f), b(0.7564f));
+            this.b.lineTo(a(0.8974f), b(0.9102f));
+            this.b.lineTo(a(0.4871f), b(0.9102f));
+            this.b.close();
+            this.c = false;
+            paint.setStrokeWidth(gl.M(3.0f));
+        }
+        canvas.drawPath(this.b, paint);
+        canvas.drawPath(this.b, this.e);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

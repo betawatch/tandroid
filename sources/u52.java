@@ -1,47 +1,32 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u52 implements uu2 {
-    public final /* synthetic */ byte a;
+public final class u52 extends b66 {
+    public final /* synthetic */ ar0 r;
 
-    public /* synthetic */ u52(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u52(ar0 ar0Var, Context context) {
+        super(context);
+        this.r = ar0Var;
     }
 
-    @Override // uu2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                boolean z = ChatAttachAlertPhotoLayout.x1;
-                if (view instanceof ma8) {
-                    ma8 ma8Var = (ma8) view;
-                    ma8Var.c(ma8Var.getPhotoEntry() != null && ma8Var.getPhotoEntry().M, Float.valueOf(250.0f));
-                    ma8Var.setHighQuality(ma8Var.getPhotoEntry() != null && ma8Var.getPhotoEntry().c());
-                    ma8Var.f(ma8Var.getPhotoEntry() != null ? ma8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.z1.size() > 1);
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof hz9) {
-                    ((hz9) view2).a(false, true);
-                    break;
-                }
-                break;
-            default:
-                View view3 = (View) obj;
-                if (view3 instanceof hz9) {
-                    ((hz9) view3).a(false, true);
-                    break;
-                }
-                break;
-        }
+    @Override // b66
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.F.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override // b66
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

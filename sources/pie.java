@@ -1,118 +1,84 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class pie extends b0e implements RandomAccess {
-    public static final Object[] d;
-    public static final pie e;
-    public Object[] b;
-    public int c;
+public abstract class pie {
+    public static String a;
 
-    static {
-        Object[] objArr = new Object[0];
-        d = objArr;
-        e = new pie(objArr, 0, false);
-    }
-
-    public pie(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            et3.g(b10.h(i, this.c, "Index:", ", Size:"));
-            return;
+    public static String a(LaunchActivity launchActivity) {
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        String str = a;
+        if (str != null) {
+            return str;
         }
-        int i3 = i + 1;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i2 < length) {
-            System.arraycopy(objArr, i, objArr, i3, i2 - i);
+        PackageManager packageManager2 = launchActivity.getPackageManager();
+        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
+        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
+        String str2 = resolveActivity != null ? resolveActivity.activityInfo.packageName : null;
+        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
+        ArrayList arrayList = new ArrayList();
+        for (ResolveInfo resolveInfo : queryIntentActivities) {
+            Intent intent2 = new Intent();
+            intent2.setAction("android.support.customtabs.action.CustomTabsService");
+            intent2.setPackage(resolveInfo.activityInfo.packageName);
+            if (packageManager2.resolveService(intent2, 0) != null) {
+                arrayList.add(resolveInfo.activityInfo.packageName);
+            }
+        }
+        if (arrayList.isEmpty()) {
+            a = null;
+        } else if (arrayList.size() == 1) {
+            a = (String) arrayList.get(0);
         } else {
-            Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-            this.b = objArr2;
+            if (!TextUtils.isEmpty(str2)) {
+                try {
+                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
+                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
+                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
+                            IntentFilter intentFilter = resolveInfo2.filter;
+                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
+                                break;
+                            }
+                        }
+                    }
+                } catch (RuntimeException unused) {
+                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
+                }
+                if (arrayList.contains(str2)) {
+                    a = str2;
+                }
+            }
+            if (arrayList.contains("com.android.chrome")) {
+                a = "com.android.chrome";
+            } else if (arrayList.contains("com.chrome.beta")) {
+                a = "com.chrome.beta";
+            } else if (arrayList.contains("com.chrome.dev")) {
+                a = "com.chrome.dev";
+            } else if (arrayList.contains("com.google.android.apps.chrome")) {
+                a = "com.google.android.apps.chrome";
+            }
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            et3.g(b10.h(i, this.c, "Index:", ", Size:"));
+        try {
+            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
+                packageManager.getPackageInfo("com.android.chrome", 1);
+                a = "com.android.chrome";
+            }
+        } catch (Throwable unused2) {
         }
-    }
-
-    @Override // b0e, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // bbe
-    public final /* bridge */ /* synthetic */ bbe zzd(int i) {
-        if (i >= this.c) {
-            return new pie(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
-        }
-        vr8.c();
-        return null;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i == length) {
-            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        return a;
     }
 }

@@ -1,27 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class ye5 {
-    public ArrayList a;
-    public ArrayList b;
-    public HashMap c;
-    public int d;
-    public int e;
-    public int f;
-    public float g;
-    public short h;
-    public float i;
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    public final d90 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new d90(this.a, this.b, str, this.c);
         }
-        return this.h / f;
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
+            }
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
+        }
     }
 }

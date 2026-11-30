@@ -1,91 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class zt0 extends FrameLayout {
-    public final int a;
-    public final ArrayList b;
-    public final scc c;
-    public String d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final vs0 n;
-    public final /* synthetic */ au0 r;
+public final /* synthetic */ class zt0 implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rv0 b;
+    public final /* synthetic */ pv0 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt0(au0 au0Var, Context context, int i) {
-        super(context);
-        int i2;
-        wqb wqbVar;
-        o05 o05Var;
-        this.r = au0Var;
-        this.b = new ArrayList();
-        this.d = "";
-        this.n = new vs0(this, (byte) 1);
-        this.a = i;
-        setClipChildren(false);
-        setClipToPadding(false);
-        i2 = ((e) au0Var).currentAccount;
-        int classGuid = au0Var.getClassGuid();
-        c cVar = new c(this, (byte) 18);
-        zg0 zg0Var = new zg0(this, (byte) 14);
-        wqbVar = ((e) au0Var).resourceProvider;
-        scc sccVar = new scc(context, i2, classGuid, true, cVar, zg0Var, null, wqbVar);
-        this.c = sccVar;
-        sccVar.u1(hm.L(12.0f), hm.L(16.0f), false);
-        sccVar.g3.r = false;
-        sccVar.setCaptureSectionsDecoratorAllowed(true);
-        sccVar.setClipToPadding(false);
-        sccVar.setOverScrollMode(0);
-        addView(sccVar, dve.c(-1.0f, -1));
-        o05Var = ((e) au0Var).glassEngine;
-        o05Var.b(sccVar);
-        sccVar.j(new y(this, (byte) 9));
+    public /* synthetic */ zt0(rv0 rv0Var, pv0 pv0Var, byte b) {
+        this.a = b;
+        this.b = rv0Var;
+        this.c = pv0Var;
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        int i3;
-        au0 au0Var = this.r;
-        if (au0Var.P || this.e || this.f || this.h) {
-            return;
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        pv0 pv0Var = this.c;
+        rv0 rv0Var = this.b;
+        switch (b) {
+            case 0:
+                rv0Var.u(pv0Var, "location_requested", (JSONObject) obj);
+                break;
+            case 1:
+                rv0Var.u(pv0Var, "location_requested", (JSONObject) obj);
+                break;
+            default:
+                if (!((Boolean) obj).booleanValue()) {
+                    rv0Var.u(pv0Var, "home_screen_failed", rv0.x("UNSUPPORTED", "error"));
+                    break;
+                } else {
+                    rv0Var.u(pv0Var, "home_screen_added", null);
+                    break;
+                }
         }
-        this.e = true;
-        TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-        tL_payments_getStarsTransactions.ton = true;
-        int i4 = this.a;
-        tL_payments_getStarsTransactions.inbound = i4 == 1;
-        tL_payments_getStarsTransactions.outbound = i4 == 2;
-        i = ((e) au0Var).currentAccount;
-        tL_payments_getStarsTransactions.peer = ye7.t1(i).k1(au0Var.b);
-        String str = this.d;
-        tL_payments_getStarsTransactions.offset = str;
-        tL_payments_getStarsTransactions.limit = 20;
-        this.c.g3.O(false);
-        i2 = ((e) au0Var).currentAccount;
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new qm(this, str, (byte) 6));
-        i3 = ((e) au0Var).currentAccount;
-        ConnectionsManager.getInstance(i3).bindRequestToGuid(sendRequest, au0Var.getClassGuid());
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        post(this.n);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.n);
-        super.onDetachedFromWindow();
     }
 }

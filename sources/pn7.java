@@ -1,109 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.ViewGroup;
-import java.util.HashSet;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public class pn7 extends nz0 implements tqb {
-    public ncc S1;
-    public final ViewGroup T1;
-    public final Paint U1;
-    public float V1;
-
-    public pn7(Context context, ViewGroup viewGroup, wqb wqbVar) {
-        super(context, null, true, false, wqbVar);
-        this.U1 = new Paint();
-        this.u1 = 0.1f;
-        this.T1 = viewGroup;
-        u99 u99Var = this.n1;
-        int i = this.u0;
-        u99Var.setPadding(i, 0, i, 0);
-        updateColors();
-        this.S1.O(false);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class pn7 extends ch4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // nz0
-    public final t99 H0(u99 u99Var) {
-        ncc nccVar = new ncc(u99Var, getContext(), this.a, 0, true, new iv4((Object) this, (byte) 21), this.J0);
-        this.S1 = nccVar;
-        return nccVar;
-    }
-
-    @Override // nz0
-    public final CharSequence K0() {
-        return null;
-    }
-
-    @Override // nz0
-    public void P0(float f) {
-        this.V1 = f;
-        if (this.F != null) {
-            this.F.setTranslationY(Math.max((this.b.getY() + f) + this.t0, this.F.getHeight() + (hm.L(56.0f) + hm.m)) - this.F.getBottom());
+    @Override // ch4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (gl.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = ck9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (yg4) this.h.get(i3)).a(false), i4);
+            i3++;
         }
-    }
-
-    @Override // my0
-    public final void W(Canvas canvas) {
-        float width;
-        float f;
-        dy0 dy0Var = this.c;
-        float height = dy0Var.getHeight();
-        float max = Math.max(height - hm.n, this.b.getY() + this.V1 + this.t0);
-        if (max >= height) {
-            return;
-        }
-        if (this.b.getWidth() < dy0Var.getWidth()) {
-            f = this.b.getX() + this.u0;
-            width = (this.b.getX() + this.b.getWidth()) - this.u0;
-        } else {
-            width = dy0Var.getWidth();
-            f = 0.0f;
-        }
-        canvas.drawRect(f, max, width, height, this.U1);
-    }
-
-    public int Z0() {
-        return brb.v0(brb.a7, this.J0);
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.a7));
-    }
-
-    @Override // my0, android.app.Dialog
-    public void show() {
-        if (getWindow() != null) {
-            hm.S(getWindow());
-        }
-        super.show();
-        int Z0 = Z0();
-        y0(Z0);
-        hm.i3(this, hm.B(Z0) > 0.721f);
-        if (getWindow() != null) {
-            getWindow().getDecorView().requestApplyInsets();
-        }
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        int Z0 = Z0();
-        this.U1.setColor(Z0);
-        t0(Z0);
-        K(Z0);
-        ViewGroup viewGroup = this.T1;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
-    }
-
-    @Override // my0
-    public final void y0(int i) {
-        super.y0(i);
-        hm.o3(this, 0, false, null);
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

@@ -1,37 +1,55 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.os.Bundle;
 import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class w9d implements gh0 {
-    public final w15 a;
-    public final hp b;
-    public qk5 c;
-    public Set d;
-    public boolean e;
-    public final /* synthetic */ f25 f;
+public final class w9d extends n8d implements h15, i15 {
+    public static final rs5 l = bad.a;
+    public final Context c;
+    public final jb9 d;
+    public final rs5 e;
+    public final Set f;
+    public final f0c i;
+    public jna j;
+    public k9d k;
 
-    public w9d(f25 f25Var, w15 w15Var, hp hpVar) {
-        Objects.requireNonNull(f25Var);
-        this.f = f25Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = w15Var;
-        this.b = hpVar;
+    public w9d(Context context, jb9 jb9Var, f0c f0cVar) {
+        super((byte) 1);
+        this.c = context;
+        this.d = jb9Var;
+        this.i = f0cVar;
+        this.f = (Set) f0cVar.a;
+        this.e = l;
     }
 
-    @Override // gh0
-    public final void a(cu2 cu2Var) {
-        this.f.y.post(new ttd((Object) this, (Object) cu2Var, false, (byte) 12));
+    @Override // n8d
+    public final void U(qad qadVar) {
+        this.d.post(new ftd((Object) this, (Object) qadVar, false, (byte) 13));
     }
 
-    public final void b(cu2 cu2Var) {
-        u9d u9dVar = (u9d) this.f.s.get(this.b);
-        if (u9dVar != null) {
-            u9dVar.k(cu2Var);
+    @Override // h15
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override // i15
+    public final void onConnectionFailed(ft2 ft2Var) {
+        this.k.b(ft2Var);
+    }
+
+    @Override // h15
+    public final void onConnectionSuspended(int i) {
+        k9d k9dVar = this.k;
+        i9d i9dVar = (i9d) k9dVar.f.s.get(k9dVar.b);
+        if (i9dVar != null) {
+            if (i9dVar.k) {
+                i9dVar.k(new ft2(17, null, null));
+            } else {
+                i9dVar.onConnectionSuspended(i);
+            }
         }
     }
 }

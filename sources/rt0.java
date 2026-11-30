@@ -1,28 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rt0 implements kfc {
+public final /* synthetic */ class rt0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ au0 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
-    public /* synthetic */ rt0(au0 au0Var, byte b) {
+    public /* synthetic */ rt0(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = au0Var;
+        this.b = obj;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.p0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
+                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 1:
+                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                break;
+            case 2:
+                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
-                this.b.o0((ArrayList) obj);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((xk2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
                 break;
         }
     }

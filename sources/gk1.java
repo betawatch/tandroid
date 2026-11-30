@@ -1,25 +1,6 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class gk1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
-
-    public static gk1 a(String str, String str2) {
-        gk1 gk1Var = new gk1();
-        gk1Var.b = str;
-        gk1Var.c = str2;
-        return gk1Var;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class gk1 extends ck1 {
 }

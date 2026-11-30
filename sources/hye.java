@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hye implements et7 {
-    public static final hye a = new hye();
+import java.util.Arrays;
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class hye {
+    public final xxe a;
+    public final Integer b;
+
+    public /* synthetic */ hye(z9b z9bVar) {
+        this.a = (xxe) z9bVar.b;
+        this.b = (Integer) z9bVar.c;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof hye)) {
+            return false;
+        }
+        hye hyeVar = (hye) obj;
+        return txe.a(this.a, hyeVar.a) && txe.a(this.b, hyeVar.b) && txe.a(null, null) && txe.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

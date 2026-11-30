@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.content.Intent;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public class ContactsWidgetConfigActivity extends ExternalActionActivity {
     public static final /* synthetic */ int G = 0;
@@ -20,21 +20,21 @@ public class ContactsWidgetConfigActivity extends ExternalActionActivity {
                 finish();
                 return;
             }
-            te4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
-            xv3 xv3Var = new xv3(1, this.F);
-            xv3Var.E = new uh2(this, (byte) 4);
-            if (hm.O1()) {
+            me4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            av3 av3Var = new av3(1, this.F);
+            av3Var.E = new qt2(this, (byte) 2);
+            if (gl.P1()) {
                 if (this.d.getFragmentStack().isEmpty()) {
-                    this.d.b(-1, xv3Var);
+                    this.d.b(-1, av3Var);
                 }
             } else if (this.c.getFragmentStack().isEmpty()) {
-                this.c.b(-1, xv3Var);
+                this.c.b(-1, av3Var);
             }
-            if (!hm.O1()) {
+            if (!gl.P1()) {
                 this.e.setVisibility(8);
             }
             this.c.e0();
-            if (hm.O1()) {
+            if (gl.P1()) {
                 this.d.e0();
             }
             intent.setAction(null);

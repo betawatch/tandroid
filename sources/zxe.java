@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class zxe extends dae {
-    private static final zxe zzb;
-    private int zzd;
-    private fre zze;
-    private long zzf;
-
-    static {
-        zxe zxeVar = new zxe();
-        zzb = zxeVar;
-        dae.k(zxe.class, zxeVar);
+public abstract class zxe {
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
     }
 
-    public static /* synthetic */ void n(zxe zxeVar, fre freVar) {
-        zxeVar.zze = freVar;
-        zxeVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void o(zxe zxeVar, long j) {
-        zxeVar.zzd |= 2;
-        zxeVar.zzf = j;
-    }
-
-    public static oxe p() {
-        return (oxe) zzb.f();
-    }
-
-    @Override // dae
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static long b(byte b, byte b2) {
+        int i;
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
+            }
+        } else {
+            i = 1;
         }
-        if (i2 == 2) {
-            return new vie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new zxe();
-        }
-        if (i2 == 4) {
-            return new oxe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

@@ -1,48 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class rq extends SeekBar {
-    public final sq a;
+public final class rq extends wj6 {
+    public final /* synthetic */ sq f;
 
-    public rq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.seekBarStyle);
-        eub.a(getContext(), this);
-        sq sqVar = new sq(this);
-        this.a = sqVar;
-        sqVar.I(attributeSet, R.attr.seekBarStyle);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rq(sq sqVar) {
+        super(sqVar, (byte) 5);
+        this.f = sqVar;
     }
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        sq sqVar = this.a;
-        rq rqVar = sqVar.r;
-        Drawable drawable = sqVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(rqVar.getDrawableState())) {
-            rqVar.invalidateDrawable(drawable);
-        }
+    @Override // wj6, qq
+    public final void g(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
     }
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.a0(canvas);
+    @Override // wj6, qq
+    public final void h(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }
 }

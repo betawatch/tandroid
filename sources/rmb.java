@@ -1,443 +1,184 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.os.Bundle;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rmb implements vc2 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-
-    public rmb(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    @Override // vc2
-    public final boolean A1(hn hnVar) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean E(bd2 bd2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean G0(bd2 bd2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // vc2
-    public final og8 J1() {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean L1(long j) {
-        return this.a;
-    }
-
-    @Override // vc2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // vc2
-    public final String M0(bd2 bd2Var) {
-        return null;
-    }
-
-    @Override // vc2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // vc2
-    public final int P(bd2 bd2Var) {
-        return 0;
-    }
-
-    @Override // vc2
-    public final boolean P0(bd2 bd2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean R1(s67 s67Var) {
-        return true;
-    }
-
-    @Override // vc2
-    public final iw1 S() {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean V1(bd2 bd2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean W1(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override // vc2
-    public final CharacterStyle a0(bd2 bd2Var) {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // vc2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // vc2
-    public final /* synthetic */ boolean j1(s67 s67Var) {
-        return bq1.a(s67Var);
-    }
-
-    @Override // vc2
-    public final boolean j2(bd2 bd2Var, s67 s67Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean k0(bd2 bd2Var, boolean z) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean k1(bd2 bd2Var, int i) {
-        return false;
-    }
-
-    @Override // vc2
-    public final dpb l2() {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean o0(bd2 bd2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean s0(bd2 bd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // vc2
-    public final String t(long j) {
-        return nd6.M0(this.a ? this.b ? 2131743898 : 2131743906 : 2131743900, null);
-    }
-
-    @Override // vc2
-    public final void u1(bd2 bd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m11.u(bd2Var.getContext(), str);
-    }
-
-    @Override // vc2
-    public final boolean w0(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean y0(long j) {
-        return this.a && this.b;
-    }
-
-    @Override // vc2
-    public final void Q0() {
-    }
-
-    @Override // vc2
-    public final void d() {
-    }
-
-    @Override // vc2
-    public final void d2() {
-    }
-
-    @Override // vc2
-    public final void i() {
-    }
-
-    @Override // vc2
-    public final void k2() {
-    }
-
-    @Override // vc2
-    public final void q() {
-    }
-
-    @Override // vc2
-    public final void r0() {
-    }
-
-    @Override // vc2
-    public final void z1() {
-    }
-
-    @Override // vc2
-    public final void A(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void C0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void G(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void G1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void I1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void J0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void N0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void N1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void O(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void Q(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void T(s67 s67Var) {
-    }
-
-    @Override // vc2
-    public final void T0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void X0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void Y(int i) {
-    }
-
-    @Override // vc2
-    public final void Z0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void d0(s67 s67Var) {
-    }
-
-    @Override // vc2
-    public final void e2(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void g0(String str) {
-    }
-
-    @Override // vc2
-    public final void h1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void j0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void k(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void m2(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void n1(p67 p67Var) {
-    }
-
-    @Override // vc2
-    public final void v1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void A0(bd2 bd2Var, boolean z) {
-    }
-
-    @Override // vc2
-    public final void I0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // vc2
-    public final void K1(String str, String str2) {
-    }
-
-    @Override // vc2
-    public final void M1(bd2 bd2Var, z58 z58Var) {
-    }
-
-    @Override // vc2
-    public final void U(bd2 bd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // vc2
-    public final void U1(bd2 bd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // vc2
-    public final void h0(bd2 bd2Var, int i) {
-    }
-
-    @Override // vc2
-    public final void l0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // vc2
-    public final void l1(bd2 bd2Var, boolean z) {
-    }
-
-    @Override // vc2
-    public final void q1(bd2 bd2Var, int i) {
-    }
-
-    @Override // vc2
-    public final void u0(bd2 bd2Var, long j) {
-    }
-
-    @Override // vc2
-    public final void y1(bd2 bd2Var, ir0 ir0Var) {
-    }
-
-    @Override // vc2
-    public final void F(bd2 bd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // vc2
-    public final void F1(bd2 bd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // vc2
-    public final void K0(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void L(bd2 bd2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // vc2
-    public final void a2(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void f1(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void h2(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // vc2
-    public final void n0(bd2 bd2Var, int i, int i2) {
-    }
-
-    @Override // vc2
-    public final void r1(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // vc2
-    public final void u(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void W(bd2 bd2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void m(bd2 bd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // vc2
-    public final void q0(bd2 bd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void z(bd2 bd2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // vc2
-    public final void H(bd2 bd2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void U0(bd2 bd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void b1(bd2 bd2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // vc2
-    public final void T1(bd2 bd2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void t1(s67 s67Var, String str, String str2, String str3, String str4, int i, int i2) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rmb extends hy6 {
+    public final /* synthetic */ smb g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rmb(smb smbVar) {
+        super((byte) 1);
+        this.g = smbVar;
+    }
+
+    @Override // hy6
+    public final void A(String str, Bundle bundle) {
+        t(str);
+    }
+
+    @Override // hy6
+    public final void G(long j) {
+        y57 y57Var = MediaController.z().v0;
+        if (y57Var != null) {
+            MediaController.z().l0(y57Var, (float) ((j / 1000.0d) / y57Var.L0()));
+        }
+    }
+
+    @Override // hy6
+    public final void M(int i) {
+        kha.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+        this.g.f();
+        gl.d3(new ibb(this, (byte) 15));
+    }
+
+    @Override // hy6
+    public final void P(int i) {
+        boolean z = true;
+        if (i != 1 && i != 2) {
+            z = false;
+        }
+        if (z != kha.J0) {
+            MediaController.z().o0(z ? 2 : 0);
+        }
+        this.g.b.v0(kha.J0 ? 1 : 0);
+        gl.d3(new ibb(this, (byte) 15));
+    }
+
+    @Override // hy6
+    public final void S() {
+        y57 y57Var = MediaController.z().v0;
+        if (y57Var == null || !y57Var.I3()) {
+            return;
+        }
+        MediaController.z().Y(false);
+    }
+
+    @Override // hy6
+    public final void V() {
+        y57 y57Var = MediaController.z().v0;
+        if (y57Var == null || !y57Var.I3()) {
+            return;
+        }
+        MediaController.z().Z();
+    }
+
+    @Override // hy6
+    public final void Y(long j) {
+        MediaController.z().X((int) j);
+    }
+
+    @Override // hy6
+    public final void f(String str) {
+        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
+        smb smbVar = this.g;
+        if (equals) {
+            kha.D((kha.O0 + 1) % 3);
+            smbVar.f();
+        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+            MediaController.z().o0(kha.J0 ? 0 : 2);
+            smbVar.b.v0(kha.J0 ? 1 : 0);
+        }
+    }
+
+    @Override // hy6
+    public final void k() {
+        MediaController.z().V(MediaController.z().v0, true);
+    }
+
+    @Override // hy6
+    public final void n() {
+        y57 y57Var = MediaController.z().v0;
+        if (y57Var != null) {
+            MediaController.z().W(y57Var);
+            return;
+        }
+        smb smbVar = this.g;
+        if (smbVar.d != 0) {
+            q(uv6.p(new StringBuilder(), smbVar.d, "_0"), null);
+        }
+    }
+
+    @Override // hy6
+    public final void q(String str, Bundle bundle) {
+        smb smbVar = this.g;
+        vy6 vy6Var = smbVar.b;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        String[] split = str.split("_");
+        if (split.length == 2) {
+            try {
+                long parseLong = Long.parseLong(split[0]);
+                int parseInt = Integer.parseInt(split[1]);
+                ArrayList arrayList = (ArrayList) smbVar.j.f(parseLong);
+                if (arrayList == null) {
+                    smbVar.e(new dva(this, str, bundle, (byte) 25), parseLong);
+                    return;
+                }
+                ArrayList arrayList2 = (ArrayList) smbVar.k.f(parseLong);
+                if (parseInt < 0 || parseInt >= arrayList.size()) {
+                    return;
+                }
+                smbVar.d = parseLong;
+                ce7.s1(smbVar.c).X3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
+                MediaController.z().r0(arrayList, (y57) arrayList.get(parseInt), 0L, false, null, 0L);
+                vy6Var.t0(arrayList2);
+                if (fg3.D(parseLong)) {
+                    TLRPC.User user = (TLRPC.User) smbVar.h.f(parseLong);
+                    ((iy6) vy6Var.b).a.setQueueTitle(user != null ? uv2.m(0, user.first_name, user.last_name) : "DELETED USER");
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) smbVar.i.f(-parseLong);
+                    ((iy6) vy6Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
+                }
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+    }
+
+    @Override // hy6
+    public final void t(String str) {
+        String str2;
+        smb smbVar = this.g;
+        ArrayList arrayList = smbVar.g;
+        if (str == null || str.length() == 0) {
+            return;
+        }
+        String lowerCase = str.toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (fg3.D(longValue)) {
+                TLRPC.User user = (TLRPC.User) smbVar.h.f(longValue);
+                if (user == null) {
+                    continue;
+                } else {
+                    String str3 = user.first_name;
+                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
+                    String str4 = user.last_name;
+                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
+                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
+                        q(longValue + "_0", null);
+                        return;
+                    }
+                }
+            } else {
+                TLRPC.Chat chat = (TLRPC.Chat) smbVar.i.f(-longValue);
+                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
+                    q(longValue + "_0", null);
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override // hy6
+    public final void x(String str, Bundle bundle) {
+        q(str, bundle);
     }
 }

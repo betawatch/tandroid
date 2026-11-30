@@ -1,81 +1,17 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class xz8 {
+    public final jv3 a;
+    public final kvb b;
+    public final be1 c = new be1(64, new byte[64]);
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class xz8 implements kp7 {
-    public static final xz8 c;
-    public static final List d;
-    public boolean a;
-    public aj8 b;
-
-    static {
-        xz8 xz8Var = new xz8();
-        xz8Var.b = new aj8(xz8Var, (byte) 21);
-        c = xz8Var;
-        d = Arrays.asList(5, 10, 15, 30, 60);
-    }
-
-    public final void a() {
-        this.a = false;
-        if (rha.W0) {
-            ArrayList arrayList = new ArrayList(rha.v1);
-            Collections.sort(arrayList, new jo7((byte) 12));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                qha qhaVar = (qha) obj;
-                if (qhaVar != rha.x1 && !qhaVar.c && qhaVar.d) {
-                    SharedPreferences.Editor edit = ye7.f1().edit();
-                    edit.putBoolean("proxy_enabled", true);
-                    qhaVar.a.i(edit);
-                    edit.apply();
-                    rha.x1 = qhaVar;
-                    op7.e().k(op7.D4, new Object[0]);
-                    op7.e().k(op7.F4, new Object[0]);
-                    ConnectionsManager.setProxySettings(true, rha.x1.a);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        aj8 aj8Var = this.b;
-        if (i == op7.E4) {
-            boolean z = rha.a;
-            if (ye7.f1().getBoolean("proxy_enabled", false) && rha.x1 != null && rha.W0 && rha.v1.size() > 1 && this.a) {
-                a();
-                return;
-            }
-            return;
-        }
-        if (i == op7.D4) {
-            hm.r(aj8Var);
-            return;
-        }
-        if (i == op7.T1 && i2 == aec.t0) {
-            boolean z2 = rha.a;
-            if (((!ye7.f1().getBoolean("proxy_enabled", false) || rha.x1 == null) && !rha.W0) || rha.v1.size() <= 1) {
-                return;
-            }
-            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
-                hm.r(aj8Var);
-            } else {
-                if (this.a) {
-                    return;
-                }
-                hm.d3(aj8Var, ((Integer) d.get(rha.X0)).intValue() * 1000);
-            }
-        }
+    public xz8(jv3 jv3Var, kvb kvbVar) {
+        this.a = jv3Var;
+        this.b = kvbVar;
     }
 }

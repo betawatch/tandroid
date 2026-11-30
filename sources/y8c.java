@@ -1,46 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class y8c implements n7b {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ e9c b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class y8c extends do4 implements RunnableFuture {
+    public volatile x8c n;
 
-    public y8c(e9c e9cVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = e9cVar;
-        this.a = inputStickerSet;
+    public y8c(Callable callable) {
+        this.n = new x8c(this, callable);
     }
 
-    @Override // n7b
-    public final void a() {
-        e9c e9cVar = this.b;
-        aa9 adapter = e9cVar.n.getAdapter();
-        d9c d9cVar = e9cVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == d9cVar) {
-            while (i < d9cVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) d9cVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    d9cVar.F(stickerSetCovered, null);
-                    return;
+    @Override // u2
+    public final void d() {
+        x8c x8cVar;
+        Object obj = this.a;
+        if ((obj instanceof i2) && ((i2) obj).a && (x8cVar = this.n) != null) {
+            sv svVar = x8c.e;
+            sv svVar2 = x8c.d;
+            Runnable runnable = (Runnable) x8cVar.get();
+            if (runnable instanceof Thread) {
+                ts5 ts5Var = new ts5(x8cVar);
+                ts5Var.a(Thread.currentThread());
+                if (x8cVar.compareAndSet(runnable, ts5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) x8cVar.getAndSet(svVar2)) == svVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
                 }
-                i++;
             }
-            return;
         }
-        w7b w7bVar = e9cVar.w;
-        ArrayList arrayList = w7bVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                w7bVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+        this.n = null;
+    }
+
+    @Override // u2
+    public final String j() {
+        x8c x8cVar = this.n;
+        if (x8cVar == null) {
+            return super.j();
         }
+        return "task=[" + x8cVar + "]";
+    }
+
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        x8c x8cVar = this.n;
+        if (x8cVar != null) {
+            x8cVar.run();
+        }
+        this.n = null;
     }
 }

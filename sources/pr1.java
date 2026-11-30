@@ -1,92 +1,260 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pr1 implements View.OnTouchListener {
-    public View a;
-    public m8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final jw4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ImageView w;
-    public final /* synthetic */ zv1 x;
+public final class pr1 extends ChatActivityEnterView {
+    public int Y7;
+    public int Z7;
+    public int a8;
+    public final /* synthetic */ cv1 b8;
 
-    public pr1(zv1 zv1Var, ImageView imageView) {
-        this.x = zv1Var;
-        this.w = imageView;
-        jw4 jw4Var = new jw4((Context) null, new dj4((Object) this, (byte) 13));
-        this.f = jw4Var;
-        this.h = new int[2];
-        jw4Var.v = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pr1(cv1 cv1Var, Activity activity, jpa jpaVar, cv1 cv1Var2, boolean z, kqb kqbVar) {
+        super(activity, jpaVar, cv1Var2, z, kqbVar);
+        this.b8 = cv1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void R0(boolean z) {
+        super.R0(z);
+        cv1 cv1Var = this.b8;
+        jm1 jm1Var = cv1Var.dc;
+        if (jm1Var != null) {
+            gl.d3(jm1Var);
+            cv1Var.dc = null;
         }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    } else {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
+    }
+
+    public final void X2() {
+        a aVar;
+        t43 t43Var;
+        t43 t43Var2;
+        cv1 cv1Var = this.b8;
+        aVar = ((e) cv1Var).actionBar;
+        final byte b = 0;
+        if (aVar.z() || cv1Var.b8()) {
+            ValueAnimator valueAnimator = cv1Var.O9;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator valueAnimator2 = cv1Var.N9;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            cv1Var.d0 = 0;
+            this.c4 = false;
+            return;
+        }
+        int backgroundTop = getBackgroundTop();
+        int i = cv1Var.d0;
+        final byte b2 = 1;
+        if (i != 0 && backgroundTop != i && this.Y7 == cv1Var.m1.getMeasuredHeight()) {
+            int i2 = (this.I2 + cv1Var.d0) - backgroundTop;
+            setAnimatedTop(i2);
+            this.n2.invalidate();
+            ValueAnimator valueAnimator3 = cv1Var.N9;
+            if (valueAnimator3 != null) {
+                valueAnimator3.removeAllListeners();
+                cv1Var.N9.cancel();
+            }
+            View view = this.v2;
+            if (view != null && view.getVisibility() == 0) {
+                this.v2.setTranslationY(((1.0f - getTopViewEnterProgress()) * this.v2.getLayoutParams().height) + this.I2);
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(i2, 0.0f);
+            cv1Var.N9 = ofFloat;
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: or1
+                public final /* synthetic */ pr1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator4) {
+                    byte b3 = b;
+                    pr1 pr1Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            cv1 cv1Var2 = pr1Var.b8;
+                            float floatValue = ((Float) valueAnimator4.getAnimatedValue()).floatValue();
+                            pr1Var.setAnimatedTop((int) floatValue);
+                            View view2 = pr1Var.v2;
+                            if (view2 == null || view2.getVisibility() != 0) {
+                                cv1Var2.N7();
+                                cv1Var2.P7();
+                            } else {
+                                pr1Var.v2.setTranslationY(((1.0f - pr1Var.getTopViewEnterProgress()) * pr1Var.v2.getLayoutParams().height) + floatValue);
+                            }
+                            pr1Var.n2.invalidate();
+                            pr1Var.invalidate();
+                            break;
+                        default:
+                            pr1Var.F0.setOffsetY(((Float) valueAnimator4.getAnimatedValue()).floatValue());
+                            break;
+                    }
+                }
+            });
+            cv1Var.N9.addListener(new lb1((Object) this, (byte) 6));
+            cv1Var.N9.setDuration(H0());
+            ValueAnimator valueAnimator4 = cv1Var.N9;
+            t43 t43Var3 = ib2.V;
+            if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (t43Var2 = this.G1) != null) {
+                t43Var3 = t43Var2;
+            }
+            valueAnimator4.setInterpolator(t43Var3);
+            cv1Var.N9.setStartDelay(getLineAnimationDelay());
+            if (!cv1Var.M9) {
+                cv1Var.N9.start();
+            }
+            cv1Var.N7();
+            cv1Var.P7();
+            cv1Var.d0 = 0;
+        } else if (this.Y7 != cv1Var.m1.getMeasuredHeight()) {
+            cv1Var.d0 = 0;
+        }
+        if (this.c4) {
+            float scrollY = (this.a8 - this.F0.getScrollY()) + (this.Z7 - this.F0.getMeasuredHeight());
+            wx1 wx1Var = this.F0;
+            wx1Var.setOffsetY(wx1Var.getOffsetY() - scrollY);
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.F0.getOffsetY(), 0.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: or1
+                public final /* synthetic */ pr1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator42) {
+                    byte b3 = b2;
+                    pr1 pr1Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            cv1 cv1Var2 = pr1Var.b8;
+                            float floatValue = ((Float) valueAnimator42.getAnimatedValue()).floatValue();
+                            pr1Var.setAnimatedTop((int) floatValue);
+                            View view2 = pr1Var.v2;
+                            if (view2 == null || view2.getVisibility() != 0) {
+                                cv1Var2.N7();
+                                cv1Var2.P7();
+                            } else {
+                                pr1Var.v2.setTranslationY(((1.0f - pr1Var.getTopViewEnterProgress()) * pr1Var.v2.getLayoutParams().height) + floatValue);
+                            }
+                            pr1Var.n2.invalidate();
+                            pr1Var.invalidate();
+                            break;
+                        default:
+                            pr1Var.F0.setOffsetY(((Float) valueAnimator42.getAnimatedValue()).floatValue());
+                            break;
+                    }
+                }
+            });
+            ValueAnimator valueAnimator5 = cv1Var.O9;
+            if (valueAnimator5 != null) {
+                valueAnimator5.cancel();
+            }
+            cv1Var.O9 = ofFloat2;
+            ofFloat2.setDuration(H0());
+            t43 t43Var4 = ib2.V;
+            if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (t43Var = this.G1) != null) {
+                t43Var4 = t43Var;
+            }
+            ofFloat2.setInterpolator(t43Var4);
+            ofFloat2.setStartDelay(getLineAnimationDelay());
+            ofFloat2.start();
+            this.c4 = false;
+        }
+        this.Y7 = cv1Var.m1.getMeasuredHeight();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void f1(float f) {
+        this.b8.B5();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void h1(int i, int i2) {
+        a aVar;
+        a aVar2;
+        cv1 cv1Var = this.b8;
+        if (cv1Var.a0 != null) {
+            if (cv1Var.A0 != null) {
+                if (cv1Var.cb > 0.0f) {
+                    return;
+                }
+                aVar = ((e) cv1Var).actionBar;
+                if (aVar != null) {
+                    aVar2 = ((e) cv1Var).actionBar;
+                    if (aVar2.z()) {
+                        return;
                     }
                 }
             }
+            this.c4 = true;
+            this.Z7 = this.F0.getMeasuredHeight();
+            this.a8 = this.F0.getScrollY();
+            cv1Var.m1.invalidate();
+            cv1Var.d0 = cv1Var.a0.getBackgroundTop();
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > hm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > hm.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void o1() {
+        if (this.b8.db != null) {
+            return;
         }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            }
-            if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
+        super.o1();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
         }
-        return true;
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        cv1 cv1Var = this.b8;
+        vnf vnfVar = cv1Var.yd;
+        boolean z = false;
+        boolean z2 = i == 0;
+        if (getMeasuredWidth() > 0 && !cv1Var.od) {
+            z = true;
+        }
+        vnfVar.s(1, z2, z);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean u1() {
+        return this.b8.f6;
     }
 }

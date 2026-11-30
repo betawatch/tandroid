@@ -1,34 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y6c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r7c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ y57 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class y6c extends osa {
-    public final wn3 V;
-    public final /* synthetic */ b7c W;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y6c(b7c b7cVar, Context context) {
-        super(context);
-        this.W = b7cVar;
-        this.V = new wn3((byte) 8);
+    public /* synthetic */ y6c(r7c r7cVar, String str, y57 y57Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = r7cVar;
+        this.c = str;
+        this.d = y57Var;
+        this.e = j;
+        this.f = i;
     }
 
-    @Override // osa, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int L = hm.L(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - L, getHeight(), op7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        ssa.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = hm.P;
-        rectF.set((getWidth() - L) - hm.L(24.0f), 0.0f, getWidth() - L, getHeight());
-        this.V.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                r7c r7cVar = this.b;
+                y57 y57Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                ute.b(str, new c7c(r7cVar, y57Var, j, i), new c7c(r7cVar, y57Var, j, i), false);
+                break;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                y57 y57Var2 = this.d;
+                y57Var2.k.originalLanguage = str;
+                r7c r7cVar2 = this.b;
+                r7cVar2.getMessagesStorage().Z1(this.e, y57Var2.k);
+                r7cVar2.w.remove(Integer.valueOf(this.f));
+                r7cVar2.e(y57Var2);
+                break;
+        }
     }
 }

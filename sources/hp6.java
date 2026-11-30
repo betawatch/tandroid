@@ -1,73 +1,39 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ ie c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class hp6 {
+    public final int a;
+    public boolean b;
+    public final String c;
+    public final rp6 d;
+    public final ArrayList e = new ArrayList();
+    public SparseArray f = new SparseArray();
 
-    public /* synthetic */ hp6(ie ieVar, boolean[] zArr, byte b) {
-        this.a = b;
-        this.c = ieVar;
-        this.b = zArr;
+    public hp6(int i, String str, rp6 rp6Var) {
+        this.a = i;
+        this.c = str;
+        this.d = rp6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        ie ieVar = this.c;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (!zArr[0]) {
-                    ieVar.show();
-                    break;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                if (!zArr[0]) {
-                    ieVar.show();
-                    break;
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                try {
-                    if (ieVar.isShowing()) {
-                        ieVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                try {
-                    if (ieVar.isShowing()) {
-                        ieVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
-                    break;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
-                }
+    public final void a(rp6 rp6Var) {
+        this.e.add(rp6Var);
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        rp6[] rp6VarArr = (rp6[]) arrayList.toArray(new rp6[size]);
+        Arrays.sort(rp6VarArr, new am6((byte) 3));
+        SparseArray sparseArray = new SparseArray(size);
+        for (int i = 0; i < size; i++) {
+            rp6 rp6Var = rp6VarArr[i];
+            sparseArray.append(rp6Var.C, rp6Var);
         }
-    }
-
-    public /* synthetic */ hp6(boolean[] zArr, ie ieVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = ieVar;
+        this.f = sparseArray;
     }
 }

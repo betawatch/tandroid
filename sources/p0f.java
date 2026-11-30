@@ -1,19 +1,31 @@
 // default package
 
-import java.util.AbstractCollection;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class p0f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final fpf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ p0f(d0f d0fVar) {
+        this.a = d0fVar.a;
+        this.b = d0fVar.b;
+        this.c = d0fVar.c;
+        this.d = d0fVar.d;
+        this.e = (fpf) d0fVar.k;
+        this.f = d0fVar.e;
+        this.g = d0fVar.f;
+        this.h = d0fVar.g;
+        this.i = d0fVar.h;
+        this.j = d0fVar.i;
+        this.k = d0fVar.j;
+    }
 }

@@ -1,79 +1,179 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import j$.util.Objects;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oub implements cw4 {
-    public static final oub a;
-    private static final hba descriptor;
+public final class oub extends qub {
+    public final rb9 e;
+    public final rb9 f;
+    public final int[] g;
+    public final int[] h;
+    public final sp5 i;
 
-    static {
-        oub oubVar = new oub();
-        a = oubVar;
-        gj8 gj8Var = new gj8("com.google.firebase.sessions.Time", oubVar, 3);
-        gj8Var.j("ms", false);
-        gj8Var.j("us", true);
-        gj8Var.j("seconds", true);
-        descriptor = gj8Var;
-    }
-
-    @Override // cw4
-    public final dz5[] a() {
-        yj6 yj6Var = yj6.a;
-        return new dz5[]{yj6Var, yj6Var, yj6Var};
-    }
-
-    @Override // dz5
-    public final void b(c40 c40Var, Object obj) {
-        qub qubVar = (qub) obj;
-        qubVar.getClass();
-        hba hbaVar = descriptor;
-        c40 a2 = c40Var.a(hbaVar);
-        long j = qubVar.a;
-        long j2 = qubVar.c;
-        long j3 = qubVar.b;
-        a2.f(hbaVar, 0, j);
-        if (a2.p(hbaVar) || j3 != j * 1000) {
-            a2.f(hbaVar, 1, j3);
+    public oub(rb9 rb9Var, rb9 rb9Var2, int[] iArr) {
+        int i;
+        int i2;
+        rb9 rb9Var3 = rb9Var;
+        int i3 = rb9Var3.d;
+        int i4 = rb9Var3.d;
+        int i5 = 1;
+        yye.f(i3 == iArr.length);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
         }
-        if (a2.p(hbaVar) || j2 != j / 1000) {
-            a2.f(hbaVar, 2, j2);
-        }
-        a2.l(hbaVar);
-    }
-
-    @Override // dz5
-    public final Object c(hof hofVar) {
-        hba hbaVar = descriptor;
-        hof a2 = hofVar.a(hbaVar);
-        int i = 0;
-        long j = 0;
-        long j2 = 0;
-        long j3 = 0;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(hbaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                j = a2.h(hbaVar, 0);
-                i |= 1;
-            } else if (b == 1) {
-                j2 = a2.h(hbaVar, 1);
-                i |= 2;
+        lp5 p = op5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            pub pubVar = (pub) rb9Var3.get(i7);
+            if (i4 <= i5 || !Objects.equals(pubVar.a, pub.p)) {
+                i = i7;
+                i2 = i4;
             } else {
-                if (b != 2) {
-                    throw new uy5(b);
-                }
-                j3 = a2.h(hbaVar, 2);
-                i |= 4;
+                pub pubVar2 = new pub();
+                i = i7;
+                i2 = i4;
+                pubVar2.b(new Object(), pubVar.b, pubVar.c, pubVar.d, pubVar.e, pubVar.f, pubVar.g, pubVar.h, pubVar.i, pubVar.k, pubVar.l, pubVar.m, pubVar.n, pubVar.o);
+                pubVar2.j = pubVar.j;
+                pubVar = pubVar2;
+            }
+            p.c(pubVar);
+            i7 = i + 1;
+            rb9Var3 = rb9Var;
+            i4 = i2;
+            i5 = 1;
+        }
+        this.e = p.f();
+        lp5 p2 = op5.p();
+        HashMap hashMap = new HashMap(rve.a(rb9Var2.d));
+        for (int i8 = 0; i8 < rb9Var2.d; i8++) {
+            nub nubVar = (nub) rb9Var2.get(i8);
+            if (nubVar.b == null) {
+                nub nubVar2 = new nub();
+                Object obj = nubVar.a;
+                Object obj2 = new Object();
+                int i9 = nubVar.c;
+                long j = nubVar.d;
+                long j2 = nubVar.e;
+                da daVar = da.c;
+                nubVar2.h(obj, obj2, i9, j, j2, nubVar.f);
+                nubVar = nubVar2;
+            }
+            p2.c(nubVar);
+            Object obj3 = nubVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
             }
         }
-        a2.o(hbaVar);
-        return new qub(i, j, j2, j3);
+        this.f = p2.f();
+        this.i = sp5.b(hashMap);
     }
 
-    @Override // dz5
-    public final hba d() {
-        return descriptor;
+    @Override // qub
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        if (z) {
+            return this.g[0];
+        }
+        return 0;
+    }
+
+    @Override // qub
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override // qub
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        rb9 rb9Var = this.e;
+        if (!z) {
+            return rb9Var.d - 1;
+        }
+        return this.g[rb9Var.d - 1];
+    }
+
+    @Override // qub
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
+            }
+            return -1;
+        }
+        if (!z) {
+            return i + 1;
+        }
+        return this.g[this.h[i] + 1];
+    }
+
+    @Override // qub
+    public final nub f(int i, nub nubVar, boolean z) {
+        nub nubVar2 = (nub) this.f.get(i);
+        Object obj = nubVar2.a;
+        Object obj2 = nubVar2.b;
+        int i2 = nubVar2.c;
+        long j = nubVar2.d;
+        long j2 = nubVar2.e;
+        da daVar = da.c;
+        nubVar.h(obj, obj2, i2, j, j2, nubVar2.f);
+        return nubVar;
+    }
+
+    @Override // qub
+    public final int h() {
+        return this.f.d;
+    }
+
+    @Override // qub
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        }
+        if (!z) {
+            return i - 1;
+        }
+        return this.g[this.h[i] - 1];
+    }
+
+    @Override // qub
+    public final Object l(int i) {
+        Object obj = ((nub) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // qub
+    public final pub m(int i, pub pubVar, long j) {
+        pub pubVar2 = (pub) this.e.get(i);
+        pubVar.b(pubVar2.a, pubVar2.b, pubVar2.c, pubVar2.d, pubVar2.e, pubVar2.f, pubVar2.g, pubVar2.h, pubVar2.i, pubVar2.k, pubVar2.l, pubVar2.m, pubVar2.n, pubVar2.o);
+        pubVar.j = pubVar2.j;
+        return pubVar;
+    }
+
+    @Override // qub
+    public final int o() {
+        return this.e.d;
     }
 }

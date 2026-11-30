@@ -1,36 +1,18 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class mp8 extends qn5 {
-    public final String b;
-    public final byte[] c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mp8 extends ic3 {
+    public final /* synthetic */ PrivacyControlActivity F;
 
-    public mp8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
+    public mp8(PrivacyControlActivity privacyControlActivity) {
+        this.F = privacyControlActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || mp8.class != obj.getClass()) {
-            return false;
-        }
-        mp8 mp8Var = (mp8) obj;
-        return this.b.equals(mp8Var.b) && Arrays.equals(this.c, mp8Var.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + ht2.j(527, 31, this.b);
-    }
-
-    @Override // qn5
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        this.F.c.invalidate();
     }
 }

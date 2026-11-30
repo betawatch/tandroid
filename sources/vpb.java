@@ -1,101 +1,577 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.text.Editable;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.widget.TextView;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.opengl.GLUtils;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.view.View;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vpb implements ActionMode.Callback {
-    public final ActionMode.Callback a;
-    public final TextView b;
-    public Class c;
-    public Method d;
-    public boolean e;
-    public boolean f = false;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class vpb extends ep3 {
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public volatile boolean T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public boolean W;
+    public final ArrayList X;
+    public boolean a;
+    public final AtomicBoolean b;
+    public final SurfaceTexture c;
+    public spb d;
+    public int e;
+    public int f;
+    public EGL10 h;
+    public EGLDisplay n;
+    public EGLConfig r;
+    public EGLSurface s;
+    public EGLContext w;
+    public int x;
+    public int y;
 
-    public vpb(ActionMode.Callback callback, TextView textView) {
-        this.a = callback;
-        this.b = textView;
+    public vpb(SurfaceTexture surfaceTexture, spb spbVar, spb spbVar2, int i, int i2) {
+        super("ThanosEffect.DrawingThread", false);
+        this.b = new AtomicBoolean(true);
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.W = false;
+        this.X = new ArrayList();
+        this.c = surfaceTexture;
+        this.d = spbVar2;
+        this.e = i;
+        this.f = i2;
+        start();
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        return this.a.onActionItemClicked(actionMode, menuItem);
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        return this.a.onCreateActionMode(actionMode, menu);
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        this.a.onDestroyActionMode(actionMode);
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        TextView textView = this.b;
-        Context context = textView.getContext();
-        PackageManager packageManager = context.getPackageManager();
-        boolean z = this.f;
-        Class<?> cls = Integer.TYPE;
-        if (!z) {
-            this.f = true;
-            try {
-                Class<?> cls2 = Class.forName("com.android.internal.view.menu.MenuBuilder");
-                this.c = cls2;
-                this.d = cls2.getDeclaredMethod("removeItemAt", cls);
-                this.e = true;
-            } catch (ClassNotFoundException | NoSuchMethodException unused) {
-                this.c = null;
-                this.d = null;
-                this.e = false;
+    public final void a(upb upbVar) {
+        int i = 0;
+        GLES20.glGenTextures(1, upbVar.A, 0);
+        GLES20.glBindTexture(3553, upbVar.A[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLUtils.texImage2D(3553, 0, upbVar.C, 0);
+        GLES20.glBindTexture(3553, 0);
+        upbVar.C.recycle();
+        upbVar.C = null;
+        if (upbVar.D) {
+            ArrayList arrayList = this.U;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((upb) obj).a();
             }
+            this.U.clear();
         }
-        try {
-            Method declaredMethod = (this.e && this.c.isInstance(menu)) ? this.d : menu.getClass().getDeclaredMethod("removeItemAt", cls);
-            for (int size = menu.size() - 1; size >= 0; size--) {
-                MenuItem item = menu.getItem(size);
-                if (item.getIntent() != null && "android.intent.action.PROCESS_TEXT".equals(item.getIntent().getAction())) {
-                    declaredMethod.invoke(menu, Integer.valueOf(size));
-                }
-            }
-            ArrayList arrayList = new ArrayList();
-            if (context instanceof Activity) {
-                for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain"), 0)) {
-                    if (!context.getPackageName().equals(resolveInfo.activityInfo.packageName)) {
-                        ActivityInfo activityInfo = resolveInfo.activityInfo;
-                        if (activityInfo.exported) {
-                            String str = activityInfo.permission;
-                            if (str != null && context.checkSelfPermission(str) != 0) {
-                            }
+        this.U.add(upbVar);
+        this.T = true;
+    }
+
+    public final void b(float f, View view, Runnable runnable) {
+        if (this.b.get()) {
+            upb upbVar = new upb(this, view, f, runnable);
+            getHandler();
+            this.T = true;
+            postRunnable(new tpb(this, upbVar, (byte) 2));
+            return;
+        }
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        if (runnable != null) {
+            gl.d3(runnable);
+        }
+        spb spbVar = this.d;
+        if (spbVar != null) {
+            gl.d3(spbVar);
+            this.d = null;
+        }
+    }
+
+    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        if (!this.b.get()) {
+            gl.d3(new u0b(runnable, runnable2, (byte) 1));
+            xpb.b(this.d);
+            this.d = null;
+        } else {
+            upb upbVar = new upb(this, matrix, bitmap, runnable, runnable2);
+            getHandler();
+            this.T = true;
+            postRunnable(new tpb(this, upbVar, (byte) 1));
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void d(ArrayList arrayList, Runnable runnable) {
+        Object[] objArr = 0;
+        if (this.b.get()) {
+            upb upbVar = new upb(this, arrayList, runnable);
+            this.T = true;
+            postRunnable(new tpb(this, upbVar, objArr == true ? 1 : 0));
+            return;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((View) arrayList.get(i)).setVisibility(8);
+        }
+        if (runnable != null) {
+            gl.d3(runnable);
+        }
+        spb spbVar = this.d;
+        if (spbVar != null) {
+            gl.d3(spbVar);
+            this.d = null;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (this.b.get()) {
+            GLES20.glClear(TLObject.FLAG_14);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < this.U.size()) {
+                upb upbVar = (upb) this.U.get(i6);
+                if (upbVar.d) {
+                    ArrayList arrayList3 = this.U;
+                    int i7 = 0;
+                    for (int i8 = 0; i8 < arrayList3.size(); i8++) {
+                        i7 += ((upb) arrayList3.get(i8)).u;
+                    }
+                    float f = upbVar.u;
+                    float f2 = f / i7;
+                    int[] iArr = upbVar.B;
+                    int i9 = upbVar.t;
+                    int o = kha.o();
+                    int i10 = upbVar.E.a ? 120000 : o != 1 ? o != 2 ? 30000 : 120000 : 60000;
+                    if (upbVar.D) {
+                        i10 /= 2;
+                    }
+                    float max = Math.max(gl.O(0.4f), 1.0f);
+                    upbVar.s = Utilities.j((int) ((r5 * i9) / (max * max)), (int) (i10 * f2), 10);
+                    float f3 = i9;
+                    float f4 = f3 / f;
+                    int round = (int) Math.round(Math.sqrt(r5 / f4));
+                    upbVar.w = round;
+                    upbVar.v = Math.round(upbVar.s / round);
+                    while (true) {
+                        i2 = upbVar.v;
+                        i3 = upbVar.w;
+                        i4 = i2 * i3;
+                        if (i4 >= upbVar.s) {
+                            break;
+                        } else if (i2 / i3 < f4) {
+                            upbVar.v = i2 + 1;
+                        } else {
+                            upbVar.w = i3 + 1;
                         }
                     }
-                    arrayList.add(resolveInfo);
+                    upbVar.s = i4;
+                    upbVar.x = Math.max(f3 / i2, f / i3);
+                    GLES20.glGenBuffers(2, iArr, 0);
+                    for (int i11 = 0; i11 < 2; i11++) {
+                        GLES20.glBindBuffer(34962, iArr[i11]);
+                        GLES20.glBufferData(34962, upbVar.s * 28, null, 35048);
+                    }
+                    if (upbVar.e != null) {
+                        this.V.add(upbVar);
+                    }
+                }
+                this.W = true;
+                int[] iArr2 = upbVar.B;
+                boolean z = upbVar.D;
+                float f5 = upbVar.m;
+                int i12 = upbVar.u;
+                int i13 = upbVar.t;
+                Matrix matrix = upbVar.r;
+                vpb vpbVar = upbVar.E;
+                long nanoTime = System.nanoTime();
+                double d = upbVar.b < 0 ? 0.0d : (nanoTime - r8) / 1.0E9d;
+                upbVar.b = nanoTime;
+                if (upbVar.n && !upbVar.o) {
+                    matrix.reset();
+                    matrix.postScale(i13, i12);
+                    matrix.postTranslate(upbVar.i, upbVar.j);
+                    upbVar.c();
+                }
+                upbVar.c = (float) ((f5 * d) + upbVar.c);
+                GLES20.glUniformMatrix3fv(vpbVar.y, 1, false, upbVar.p, 0);
+                GLES20.glUniform1f(vpbVar.E, upbVar.d ? 1.0f : 0.0f);
+                GLES20.glUniform1f(vpbVar.F, upbVar.c);
+                GLES20.glUniform1f(vpbVar.G, ((float) d) * f5);
+                GLES20.glUniform1f(vpbVar.H, upbVar.s);
+                GLES20.glUniform3f(vpbVar.J, upbVar.v, upbVar.w, upbVar.x);
+                GLES20.glUniform2f(vpbVar.Q, upbVar.g, upbVar.h);
+                GLES20.glUniform1f(vpbVar.R, z ? 0.8f : 1.0f);
+                GLES20.glUniform1f(vpbVar.S, z ? 1.0f : 0.6f);
+                GLES20.glUniform2f(vpbVar.K, i13, i12);
+                GLES20.glUniform1f(vpbVar.L, upbVar.y);
+                GLES20.glUniform2f(vpbVar.M, 0.0f, 0.0f);
+                GLES20.glUniform1f(vpbVar.O, upbVar.k);
+                GLES20.glUniform1f(vpbVar.P, upbVar.l);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, upbVar.A[0]);
+                GLES20.glUniform1i(vpbVar.N, 0);
+                GLES20.glBindBuffer(34962, iArr2[upbVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBindBufferBase(35982, 0, iArr2[1 - upbVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, upbVar.s);
+                GLES30.glEndTransformFeedback();
+                GLES20.glBindBuffer(34962, 0);
+                GLES20.glBindBuffer(35982, 0);
+                upbVar.d = false;
+                upbVar.z = 1 - upbVar.z;
+                if (upbVar.c > upbVar.l + (upbVar.D ? 2.0f : 0.9f)) {
+                    upbVar.a();
+                    this.U.remove(i6);
+                    i = 1;
+                    this.T = !this.U.isEmpty();
+                    i6--;
+                } else {
+                    i = 1;
+                }
+                i6 += i;
+            }
+            while (true) {
+                int glGetError = GLES20.glGetError();
+                if (glGetError != 0) {
+                    yc4.d("thanos gles error " + glGetError);
+                } else {
+                    try {
+                        break;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        int i14 = 0;
+                        while (true) {
+                            int size = this.V.size();
+                            arrayList = this.V;
+                            if (i14 >= size) {
+                                break;
+                            }
+                            gl.d3(((upb) arrayList.get(i14)).e);
+                            i14++;
+                        }
+                        arrayList.clear();
+                        while (true) {
+                            int size2 = this.U.size();
+                            ArrayList arrayList4 = this.U;
+                            if (i5 >= size2) {
+                                arrayList4.clear();
+                                gl.d3(new bva((byte) 7));
+                                h();
+                                return;
+                            }
+                            ((upb) arrayList4.get(i5)).a();
+                            i5++;
+                        }
+                    }
                 }
             }
-            for (int i = 0; i < arrayList.size(); i++) {
-                ResolveInfo resolveInfo2 = (ResolveInfo) arrayList.get(i);
-                MenuItem add = menu.add(0, 0, i + 100, resolveInfo2.loadLabel(packageManager));
-                Intent putExtra = new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain").putExtra("android.intent.extra.PROCESS_TEXT_READONLY", !((textView instanceof Editable) && textView.onCheckIsTextEditor() && textView.isEnabled()));
-                ActivityInfo activityInfo2 = resolveInfo2.activityInfo;
-                add.setIntent(putExtra.setClassName(activityInfo2.packageName, activityInfo2.name)).setShowAsAction(1);
+            this.h.eglSwapBuffers(this.n, this.s);
+            while (true) {
+                int size3 = this.V.size();
+                arrayList2 = this.V;
+                if (i5 >= size3) {
+                    break;
+                }
+                gl.d3(((upb) arrayList2.get(i5)).e);
+                i5++;
             }
-        } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException unused2) {
+            arrayList2.clear();
+            if (this.U.isEmpty() && this.W) {
+                h();
+            }
         }
-        return this.a.onPrepareActionMode(actionMode, menu);
+    }
+
+    public final void f() {
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.h = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.n = eglGetDisplay;
+        EGL10 egl102 = this.h;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            yc4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
+            h();
+            return;
+        }
+        if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
+            yc4.d("ThanosEffect: failed eglInitialize");
+            h();
+            return;
+        }
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+            yc4.d("ThanosEffect: failed eglChooseConfig");
+            g();
+            return;
+        }
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        this.r = eGLConfig;
+        EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+        this.w = eglCreateContext;
+        if (eglCreateContext == null) {
+            yc4.d("ThanosEffect: eglContext == null");
+            h();
+            return;
+        }
+        EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
+        this.s = eglCreateWindowSurface;
+        if (eglCreateWindowSurface == null) {
+            yc4.d("ThanosEffect: eglSurface == null");
+            h();
+            return;
+        }
+        if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
+            yc4.d("ThanosEffect: failed eglMakeCurrent");
+            h();
+            return;
+        }
+        int glCreateShader = GLES20.glCreateShader(35633);
+        int glCreateShader2 = GLES20.glCreateShader(35632);
+        if (glCreateShader == 0 || glCreateShader2 == 0) {
+            yc4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
+            h();
+            return;
+        }
+        GLES20.glShaderSource(glCreateShader, gl.w2(null, R.raw.thanos_vertex));
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 1) {
+            yc4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+            GLES20.glDeleteShader(glCreateShader);
+            h();
+            return;
+        }
+        GLES20.glShaderSource(glCreateShader2, gl.w2(null, R.raw.thanos_fragment));
+        GLES20.glCompileShader(glCreateShader2);
+        GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+        if (iArr[0] != 1) {
+            yc4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+            GLES20.glDeleteShader(glCreateShader2);
+            h();
+            return;
+        }
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.x = glCreateProgram;
+        if (glCreateProgram == 0) {
+            yc4.d("ThanosEffect: drawProgram == 0");
+            h();
+            return;
+        }
+        GLES20.glAttachShader(glCreateProgram, glCreateShader);
+        GLES20.glAttachShader(this.x, glCreateShader2);
+        GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
+        GLES20.glLinkProgram(this.x);
+        GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
+        int i = iArr[0];
+        int i2 = this.x;
+        if (i != 1) {
+            yc4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
+            h();
+            return;
+        }
+        this.y = GLES20.glGetUniformLocation(i2, "matrix");
+        this.K = GLES20.glGetUniformLocation(this.x, "rectSize");
+        this.M = GLES20.glGetUniformLocation(this.x, "rectPos");
+        this.E = GLES20.glGetUniformLocation(this.x, "reset");
+        this.F = GLES20.glGetUniformLocation(this.x, "time");
+        this.G = GLES20.glGetUniformLocation(this.x, "deltaTime");
+        this.H = GLES20.glGetUniformLocation(this.x, "particlesCount");
+        this.I = GLES20.glGetUniformLocation(this.x, "size");
+        this.J = GLES20.glGetUniformLocation(this.x, "gridSize");
+        this.N = GLES20.glGetUniformLocation(this.x, "tex");
+        this.L = GLES20.glGetUniformLocation(this.x, "seed");
+        this.O = GLES20.glGetUniformLocation(this.x, "dp");
+        this.P = GLES20.glGetUniformLocation(this.x, "longevity");
+        this.Q = GLES20.glGetUniformLocation(this.x, "offset");
+        this.R = GLES20.glGetUniformLocation(this.x, "scale");
+        this.S = GLES20.glGetUniformLocation(this.x, "uvOffset");
+        GLES20.glViewport(0, 0, this.e, this.f);
+        GLES20.glDisable(3042);
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        GLES20.glUseProgram(this.x);
+        GLES20.glUniform2f(this.I, this.e, this.f);
+    }
+
+    public final void g() {
+        if (!this.b.get()) {
+            yc4.b("ThanosEffect: kill failed, already dead");
+            return;
+        }
+        yc4.b("ThanosEffect: kill");
+        try {
+            Handler handler = getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(2));
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final void h() {
+        ArrayList arrayList;
+        AtomicBoolean atomicBoolean = this.b;
+        if (!atomicBoolean.get()) {
+            yc4.b("ThanosEffect: killInternal failed, already dead");
+            return;
+        }
+        yc4.b("ThanosEffect: killInternal");
+        int i = 0;
+        atomicBoolean.set(false);
+        while (true) {
+            arrayList = this.U;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            ((upb) arrayList.get(i)).a();
+            i++;
+        }
+        arrayList.clear();
+        SurfaceTexture surfaceTexture = this.c;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+        }
+        xpb.b(this.d);
+        this.d = null;
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
+        }
+    }
+
+    @Override // ep3
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i == 0) {
+            e();
+            return;
+        }
+        int i2 = 0;
+        if (i == 1) {
+            int i3 = message.arg1;
+            int i4 = message.arg2;
+            if (this.b.get()) {
+                this.e = i3;
+                this.f = i4;
+                GLES20.glViewport(0, 0, i3, i4);
+                GLES20.glUniform2f(this.I, i3, i4);
+            }
+            e();
+            return;
+        }
+        if (i == 2) {
+            h();
+            return;
+        }
+        if (i == 3) {
+            a((upb) message.obj);
+            return;
+        }
+        ArrayList arrayList = this.U;
+        if (i == 4) {
+            while (i2 < arrayList.size()) {
+                upb upbVar = (upb) arrayList.get(i2);
+                upbVar.g += message.arg1;
+                upbVar.h += message.arg2;
+                i2++;
+            }
+            return;
+        }
+        if (i == 5) {
+            View view = (View) message.obj;
+            while (i2 < arrayList.size()) {
+                upb upbVar2 = (upb) arrayList.get(i2);
+                if (upbVar2.a.contains(view)) {
+                    upbVar2.a();
+                    arrayList.remove(i2);
+                    i2--;
+                }
+                i2++;
+            }
+        }
+    }
+
+    @Override // ep3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.X;
+        int i = 0;
+        try {
+            f();
+            if (!arrayList.isEmpty()) {
+                while (i < arrayList.size()) {
+                    a((upb) arrayList.get(i));
+                    i++;
+                }
+                arrayList.clear();
+            }
+            super.run();
+        } catch (Exception e) {
+            yc4.g(e, true);
+            while (i < arrayList.size()) {
+                upb upbVar = (upb) arrayList.get(i);
+                Runnable runnable = upbVar.e;
+                if (runnable != null) {
+                    gl.d3(runnable);
+                }
+                upbVar.a();
+                i++;
+            }
+            arrayList.clear();
+            gl.d3(new bva((byte) 6));
+            h();
+        }
     }
 }

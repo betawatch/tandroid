@@ -7,26 +7,26 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
-    public final ie a;
+    public final hd a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, wqb wqbVar, Context context) {
+    public AlertDialog$Builder(int i, kqb kqbVar, Context context) {
         this.b = new boolean[3];
-        if (context == null && (context = hm.W(LaunchActivity.H1)) == null) {
+        if (context == null && (context = gl.X(LaunchActivity.H1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, wqbVar, context);
+        this.a = a(i, kqbVar, context);
     }
 
-    public ie a(int i, wqb wqbVar, Context context) {
-        return new ie(i, wqbVar, context);
+    public hd a(int i, kqb kqbVar, Context context) {
+        return new hd(i, kqbVar, context);
     }
 
     public final void b() {
-        int i = ie.k1;
+        int i = hd.k1;
         this.a.getClass();
     }
 
@@ -45,35 +45,35 @@ public class AlertDialog$Builder {
     }
 
     public final void e(CharSequence[] charSequenceArr, DialogInterface.OnClickListener onClickListener) {
-        ie ieVar = this.a;
-        ieVar.Q = charSequenceArr;
-        ieVar.N = onClickListener;
+        hd hdVar = this.a;
+        hdVar.Q = charSequenceArr;
+        hdVar.N = onClickListener;
     }
 
     public final void f(CharSequence charSequence) {
         this.a.U = charSequence;
     }
 
-    public final void g(String str, fe feVar) {
-        ie ieVar = this.a;
-        ieVar.o0 = str;
-        ieVar.p0 = feVar;
+    public final void g(String str, ed edVar) {
+        hd hdVar = this.a;
+        hdVar.o0 = str;
+        hdVar.p0 = edVar;
     }
 
-    public final void h(String str, fe feVar) {
-        ie ieVar = this.a;
-        ieVar.s0 = str;
-        ieVar.t0 = feVar;
+    public final void h(String str, ed edVar) {
+        hd hdVar = this.a;
+        hdVar.s0 = str;
+        hdVar.t0 = edVar;
     }
 
     public final void i(DialogInterface.OnDismissListener onDismissListener) {
         this.a.setOnDismissListener(onDismissListener);
     }
 
-    public final void j(CharSequence charSequence, fe feVar) {
-        ie ieVar = this.a;
-        ieVar.m0 = charSequence;
-        ieVar.n0 = feVar;
+    public final void j(CharSequence charSequence, ed edVar) {
+        hd hdVar = this.a;
+        hdVar.m0 = charSequence;
+        hdVar.n0 = edVar;
     }
 
     public final void k(CharSequence charSequence) {
@@ -82,55 +82,55 @@ public class AlertDialog$Builder {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void l(int i, int i2, int i3, HashMap hashMap) {
-        ie ieVar = this.a;
-        ieVar.Y = i;
-        ieVar.Z = i2;
-        ieVar.T0 = false;
-        ieVar.d0 = i3;
-        ieVar.e0 = -1;
-        ieVar.a0 = hashMap;
+        hd hdVar = this.a;
+        hdVar.Y = i;
+        hdVar.Z = i2;
+        hdVar.T0 = false;
+        hdVar.d0 = i3;
+        hdVar.e0 = -1;
+        hdVar.a0 = hashMap;
     }
 
-    public final void m(int i, wqb wqbVar) {
-        ie ieVar = this.a;
-        ieVar.e0 = i;
-        ieVar.f0 = wqbVar;
-        ieVar.d0 = brb.v0(i, wqbVar);
+    public final void m(int i, kqb kqbVar) {
+        hd hdVar = this.a;
+        hdVar.e0 = i;
+        hdVar.f0 = kqbVar;
+        hdVar.d0 = pqb.v0(i, kqbVar);
     }
 
     public final void n(View view) {
-        ie ieVar = this.a;
-        ieVar.b = view;
-        ieVar.e = -2;
+        hd hdVar = this.a;
+        hdVar.b = view;
+        hdVar.e = -2;
     }
 
-    public final ie o() {
+    public final hd o() {
         TextView textView;
-        ie ieVar = this.a;
-        ieVar.show();
+        hd hdVar = this.a;
+        hdVar.show();
         int i = 0;
         while (true) {
             boolean[] zArr = this.b;
             if (i >= zArr.length) {
-                return ieVar;
+                return hdVar;
             }
-            if (zArr[i] && (textView = (TextView) ieVar.c(-(i + 1))) != null) {
-                asb.X(textView, brb.q7, ieVar.j1);
+            if (zArr[i] && (textView = (TextView) hdVar.c(-(i + 1))) != null) {
+                nrb.X(textView, pqb.q7, hdVar.j1);
             }
             i++;
         }
     }
 
     public AlertDialog$Builder setTopImage(int i, int i2) {
-        ie ieVar = this.a;
-        ieVar.V = i;
-        ieVar.d0 = i2;
-        ieVar.e0 = -1;
+        hd hdVar = this.a;
+        hdVar.V = i;
+        hdVar.d0 = i2;
+        hdVar.e0 = -1;
         return this;
     }
 
-    public AlertDialog$Builder(Context context, wqb wqbVar) {
-        this(0, wqbVar, context);
+    public AlertDialog$Builder(Context context, kqb kqbVar) {
+        this(0, kqbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

@@ -1,45 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ji7 {
-    public final ti7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final ji7 e;
-    public final int f;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ji7(bj4 bj4Var, ti7 ti7Var, int i, int i2, int i3, ji7 ji7Var, zgc zgcVar) {
-        this.a = ti7Var;
-        this.b = i;
-        ti7 ti7Var2 = ti7.h;
-        int i4 = (ti7Var == ti7Var2 || ji7Var == null) ? i2 : ji7Var.c;
-        this.c = i4;
-        this.d = i3;
-        this.e = ji7Var;
-        boolean z = false;
-        int i5 = ji7Var != null ? ji7Var.f : 0;
-        if ((ti7Var == ti7Var2 && ji7Var == null && i4 != 0) || (ji7Var != null && i4 != ji7Var.c)) {
-            z = true;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ji7 extends wpe implements ScheduledFuture, a96, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
+
+    public ji7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
+    }
+
+    @Override // a96
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
-        i5 = (ji7Var == null || ti7Var != ji7Var.a || z) ? i5 + ti7Var.a(zgcVar) + 4 : i5;
-        int ordinal = ti7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                i5 += i3 != 1 ? 11 : 6;
-            } else if (ordinal == 4) {
-                i5 += ((String) bj4Var.b).substring(i, i3 + i).getBytes(((gu3) bj4Var.c).a[i2].charset()).length << 3;
-                if (z) {
-                    i5 += 12;
-                }
-            } else if (ordinal == 6) {
-                i5 += 13;
-            }
-        } else {
-            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
-        }
-        this.f = i5;
+        return e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override // wpe
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

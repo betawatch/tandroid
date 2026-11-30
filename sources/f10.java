@@ -1,48 +1,46 @@
 // default package
 
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class f10 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final o00 d;
-    public final boolean e;
-    public final Object f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f10 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i20 b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public f10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, o00 o00Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = o00Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new e10(onAudioFocusChangeListener, handler);
-            this.f = null;
-        } else {
-            this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(o00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-        }
+    public /* synthetic */ f10(i20 i20Var, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = i20Var;
+        this.c = tL_error;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        FrameLayout frameLayout;
+        kqb kqbVar;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        i20 i20Var = this.b;
+        switch (b) {
+            case 0:
+                frameLayout = (FrameLayout) i20Var.b;
+                kqbVar = i20Var.J0;
+                break;
+            case 1:
+                frameLayout = (FrameLayout) i20Var.b;
+                kqbVar = i20Var.J0;
+                break;
+            case 2:
+                frameLayout = (FrameLayout) i20Var.b;
+                kqbVar = i20Var.J0;
+                break;
+            default:
+                frameLayout = (FrameLayout) i20Var.b;
+                kqbVar = i20Var.J0;
+                break;
         }
-        if (!(obj instanceof f10)) {
-            return false;
-        }
-        f10 f10Var = (f10) obj;
-        return this.a == f10Var.a && this.e == f10Var.e && Objects.equals(this.b, f10Var.b) && this.c.equals(f10Var.c) && Objects.equals(this.d, f10Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
+        km8.u(frameLayout, kqbVar, tL_error, false);
     }
 }

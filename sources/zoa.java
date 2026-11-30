@@ -1,24 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class zoa extends ywb {
-    public final short c;
-    public final short d;
-
-    public zoa(ywb ywbVar, int i, int i2) {
-        super(ywbVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+public final class zoa implements k1a {
+    @Override // k1a
+    public final boolean c() {
+        return true;
     }
 
-    @Override // ywb
-    public final void a(qk0 qk0Var, byte[] bArr) {
-        qk0Var.b(this.c, this.d);
+    @Override // k1a
+    public final boolean d() {
+        return false;
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override // k1a
+    public final j1a e(long j) {
+        m1a m1aVar = new m1a(j, 0L);
+        return new j1a(m1aVar, m1aVar);
+    }
+
+    @Override // k1a
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

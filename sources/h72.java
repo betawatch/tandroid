@@ -1,33 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d82 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ h72(d82 d82Var, int i, byte b) {
-        this.a = b;
-        this.b = d82Var;
-        this.c = i;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class h72 extends b66 {
+    public final /* synthetic */ v22 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h72(v22 v22Var, Context context) {
+        super(context);
+        this.r = v22Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        d82 d82Var = this.b;
-        switch (b) {
-            case 0:
-                d82Var.h0(i, null);
-                break;
-            case 1:
-                d82Var.d0(i);
-                break;
-            default:
-                d82Var.h0(i, null);
-                break;
-        }
+    @Override // b66
+    public final int k(int i, View view) {
+        return ck9.f(8.0f, ((l72) this.r.V).s.getPaddingTop() - gl.m, super.k(i, view));
+    }
+
+    @Override // b66
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

@@ -1,35 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.view.View;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class o06 extends nx7 {
-    private Path o3;
-    public final /* synthetic */ re8 p3;
+public final class o06 extends ic3 {
+    public final /* synthetic */ LanguageSelectActivity F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o06(re8 re8Var, Context context) {
-        super(context);
-        this.p3 = re8Var;
-        this.o3 = new Path();
+    public o06(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = hm.P;
-        rectF.set(hm.U1(r0.D1, barView.getLeft() - getLeft(), 0), hm.U1(r0.D1, barView.getTop() - getTop(), 0), hm.U1(r0.D1, barView.getRight() - getLeft(), getWidth()), hm.U1(r0.D1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, hm.L(32.0f), hm.L(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        View view;
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        l99 l99Var = languageSelectActivity.b;
+        int i = l99Var.D1;
+        if (i == -1 || (view = l99Var.E1) == null) {
+            return;
+        }
+        l99Var.o1(i, view);
+        l99Var.invalidate();
     }
 }

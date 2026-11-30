@@ -2,17 +2,17 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bw5 b;
+    public final /* synthetic */ gv5 b;
     public final /* synthetic */ boolean c;
     public final /* synthetic */ Runnable d;
 
-    public /* synthetic */ q(bw5 bw5Var, boolean z, Runnable runnable, byte b) {
+    public /* synthetic */ q(gv5 gv5Var, boolean z, Runnable runnable, byte b) {
         this.a = b;
-        this.b = bw5Var;
+        this.b = gv5Var;
         this.c = z;
         this.d = runnable;
     }
@@ -22,17 +22,17 @@ public final /* synthetic */ class q implements View.OnClickListener {
         byte b = this.a;
         Runnable runnable = this.d;
         boolean z = this.c;
-        bw5 bw5Var = this.b;
+        gv5 gv5Var = this.b;
         switch (b) {
             case 0:
-                bw5Var.u();
+                gv5Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     break;
                 }
                 break;
             default:
-                bw5Var.u();
+                gv5Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     break;

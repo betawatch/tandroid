@@ -1,183 +1,417 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class sib {
-    public CharSequence A;
-    public CharSequence B;
-    public final /* synthetic */ tib E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public i47 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public sib(tib tibVar, Menu menu) {
-        this.E = tibVar;
-        this.a = menu;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
-        }
-    }
-
-    public final void b(MenuItem menuItem) {
-        tib tibVar = this.E;
-        Context context = tibVar.c;
-        boolean z = false;
-        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
-        }
-        if (this.y != null) {
-            if (context.isRestricted()) {
-                okb.g("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-            Object obj = tibVar.d;
-            if (obj == null) {
-                obj = tib.a(context);
-                tibVar.d = obj;
-            }
-            String str = this.y;
-            rib ribVar = new rib();
-            ribVar.b = obj;
-            Class<?> cls = obj.getClass();
-            try {
-                ribVar.c = cls.getMethod(str, rib.d);
-                menuItem.setOnMenuItemClickListener(ribVar);
-            } catch (Exception e) {
-                StringBuilder p = um8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                p.append(cls.getName());
-                InflateException inflateException = new InflateException(p.toString());
-                inflateException.initCause(e);
-                throw inflateException;
-            }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof h47) {
-                h47 h47Var = (h47) menuItem;
-                h47Var.x = (h47Var.x & (-5)) | 4;
-            } else if (menuItem instanceof l47) {
-                l47 l47Var = (l47) menuItem;
-                uib uibVar = l47Var.c;
-                try {
-                    Method method = l47Var.d;
-                    if (method == null) {
-                        method = uibVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        l47Var.d = method;
-                    }
-                    method.invoke(uibVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
-                }
-            }
-        }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, tib.e, tibVar.a));
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x0058, code lost:
+    
+        r15 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0085, code lost:
+    
+        if (r15 == false) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x00ea, code lost:
+    
+        r3 = r2;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:112:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:119:? A[LOOP:6: B:113:0x0041->B:119:?, LOOP_END, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0122  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x013d A[ADDED_TO_REGION, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x002d A[LOOP:1: B:28:0x002d->B:34:?, LOOP_START] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0069  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00a4 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00f1  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x00f6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x00ae  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0029  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x00c5 A[PHI: r4 r6
+      0x00c5: PHI (r4v2 boolean) = (r4v1 boolean), (r4v0 boolean) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]
+      0x00c5: PHI (r6v10 char) = (r6v9 char), (r6v8 char) binds: [B:97:0x00be, B:77:0x00b0] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x00c1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final float a() {
+        boolean z;
+        char b;
+        int i;
+        int i2;
+        char c;
+        int i3;
+        char c2;
+        char b2;
+        int i4;
+        int i5;
+        char charAt;
+        d();
+        char c3 = this.a;
+        int i6 = 0;
+        boolean z2 = true;
+        if (c3 == '+') {
             z = true;
+        } else if (c3 != '-') {
+            b = c3;
+            z = true;
+            float f = 0.0f;
+            switch (b) {
+                case '.':
+                    i = 0;
+                    i2 = 0;
+                    boolean z3 = false;
+                    c = b;
+                    i3 = 0;
+                    if (c == '.') {
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                            case '0':
+                                if (i3 == 0) {
+                                    while (true) {
+                                        c2 = b();
+                                        this.a = c2;
+                                        i--;
+                                        switch (c2) {
+                                        }
+                                    }
+                                }
+                                break;
+                            case '1':
+                            case '2':
+                            case ep7.n0 /* 51 */:
+                            case ep7.o0 /* 52 */:
+                            case ep7.p0 /* 53 */:
+                            case ep7.q0 /* 54 */:
+                            case ep7.r0 /* 55 */:
+                            case '8':
+                            case ep7.t0 /* 57 */:
+                                while (true) {
+                                    if (i3 < 9) {
+                                        i3++;
+                                        i--;
+                                        i2 = (this.a - '0') + (i2 * 10);
+                                    }
+                                    c2 = b();
+                                    this.a = c2;
+                                    switch (c2) {
+                                    }
+                                    if (c2 != 'E' || c2 == 'e') {
+                                        b2 = b();
+                                        this.a = b2;
+                                        if (b2 != '+') {
+                                            if (b2 != '-') {
+                                                switch (b2) {
+                                                    case '0':
+                                                    case '1':
+                                                    case '2':
+                                                    case ep7.n0 /* 51 */:
+                                                    case ep7.o0 /* 52 */:
+                                                    case ep7.p0 /* 53 */:
+                                                    case ep7.q0 /* 54 */:
+                                                    case ep7.r0 /* 55 */:
+                                                    case '8':
+                                                    case ep7.t0 /* 57 */:
+                                                        switch (b2) {
+                                                            case '0':
+                                                                while (true) {
+                                                                    char b3 = b();
+                                                                    this.a = b3;
+                                                                    switch (b3) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                            case '1':
+                                                            case '2':
+                                                            case ep7.n0 /* 51 */:
+                                                            case ep7.o0 /* 52 */:
+                                                            case ep7.p0 /* 53 */:
+                                                            case ep7.q0 /* 54 */:
+                                                            case ep7.r0 /* 55 */:
+                                                            case '8':
+                                                            case ep7.t0 /* 57 */:
+                                                                int i7 = 0;
+                                                                while (true) {
+                                                                    if (i6 < 3) {
+                                                                        i6++;
+                                                                        i7 = (this.a - '0') + (i7 * 10);
+                                                                    }
+                                                                    char b4 = b();
+                                                                    this.a = b4;
+                                                                    switch (b4) {
+                                                                    }
+                                                                }
+                                                                break;
+                                                        }
+                                                    default:
+                                                        c(b2);
+                                                        throw null;
+                                                }
+                                            } else {
+                                                z2 = false;
+                                            }
+                                        }
+                                        b2 = b();
+                                        this.a = b2;
+                                        switch (b2) {
+                                            case '0':
+                                            case '1':
+                                            case '2':
+                                            case ep7.n0 /* 51 */:
+                                            case ep7.o0 /* 52 */:
+                                            case ep7.p0 /* 53 */:
+                                            case ep7.q0 /* 54 */:
+                                            case ep7.r0 /* 55 */:
+                                            case '8':
+                                            case ep7.t0 /* 57 */:
+                                                break;
+                                            default:
+                                                c(b2);
+                                                throw null;
+                                        }
+                                    }
+                                    if (!z2) {
+                                        i6 = -i6;
+                                    }
+                                    i4 = i6 + i;
+                                    if (!z) {
+                                        i2 = -i2;
+                                    }
+                                    if (i4 >= -125 && i2 != 0) {
+                                        if (i4 < 128) {
+                                            f = i2 > 0 ? Float.POSITIVE_INFINITY : Float.NEGATIVE_INFINITY;
+                                        } else if (i4 == 0) {
+                                            f = i2;
+                                        } else {
+                                            if (i2 >= 67108864) {
+                                                i2++;
+                                            }
+                                            double d = i2;
+                                            double[] dArr = xib.a;
+                                            f = (float) (i4 > 0 ? d * dArr[i4] : d / dArr[-i4]);
+                                        }
+                                    }
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d && ((charAt = this.b.charAt(i5)) == '\t' || charAt == '\n' || charAt == ' ' || charAt == ',')) {
+                                            this.a = b();
+                                        }
+                                    }
+                                    return f;
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (!z3) {
+                                    c(c);
+                                    throw null;
+                                }
+                                break;
+                        }
+                    }
+                    c2 = c;
+                    if (c2 != 'E') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    if (b2 != '+') {
+                    }
+                    b2 = b();
+                    this.a = b2;
+                    switch (b2) {
+                    }
+                    if (!z2) {
+                    }
+                    i4 = i6 + i;
+                    if (!z) {
+                    }
+                    if (i4 >= -125) {
+                        if (i4 < 128) {
+                        }
+                    }
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '/':
+                default:
+                    f = Float.NaN;
+                    while (true) {
+                        i5 = this.c;
+                        if (i5 >= this.d) {
+                        }
+                        this.a = b();
+                    }
+                    return f;
+                case '0':
+                    while (true) {
+                        char b5 = b();
+                        this.a = b5;
+                        if (b5 != '.' && b5 != 'E' && b5 != 'e') {
+                            switch (b5) {
+                                case '0':
+                                case '1':
+                                case '2':
+                                case ep7.n0 /* 51 */:
+                                case ep7.o0 /* 52 */:
+                                case ep7.p0 /* 53 */:
+                                case ep7.q0 /* 54 */:
+                                case ep7.r0 /* 55 */:
+                                case '8':
+                                case ep7.t0 /* 57 */:
+                                    break;
+                                default:
+                                    while (true) {
+                                        i5 = this.c;
+                                        if (i5 >= this.d) {
+                                        }
+                                        this.a = b();
+                                    }
+                                    return f;
+                            }
+                        }
+                    }
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                            i3++;
+                            i2 = (i2 * 10) + (this.a - '0');
+                        } else {
+                            i++;
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                    }
+                    break;
+                case '1':
+                case '2':
+                case ep7.n0 /* 51 */:
+                case ep7.o0 /* 52 */:
+                case ep7.p0 /* 53 */:
+                case ep7.q0 /* 54 */:
+                case ep7.r0 /* 55 */:
+                case '8':
+                case ep7.t0 /* 57 */:
+                    i3 = 0;
+                    i = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i3 >= 9) {
+                        }
+                        c = b();
+                        this.a = c;
+                        switch (c) {
+                        }
+                        if (c == '.') {
+                        }
+                        c2 = c;
+                        if (c2 != 'E') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        if (b2 != '+') {
+                        }
+                        b2 = b();
+                        this.a = b2;
+                        switch (b2) {
+                        }
+                        if (!z2) {
+                        }
+                        i4 = i6 + i;
+                        if (!z) {
+                        }
+                        if (i4 >= -125) {
+                        }
+                        while (true) {
+                            i5 = this.c;
+                            if (i5 >= this.d) {
+                            }
+                            this.a = b();
+                        }
+                        return f;
+                        break;
+                    }
+                    break;
+            }
+        } else {
+            z = false;
         }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (z) {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+        b = b();
+        this.a = b;
+        float f2 = 0.0f;
+        switch (b) {
+        }
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i >= this.d || !Character.isWhitespace(this.b.charAt(i))) {
+                return;
             } else {
-                menuItem.setActionView(i2);
-            }
-        }
-        i47 i47Var = this.z;
-        if (i47Var != null) {
-            if (menuItem instanceof uib) {
-                ((uib) menuItem).a(i47Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z2 = menuItem instanceof uib;
-        if (z2) {
-            ((uib) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            i10.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z2) {
-            ((uib) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            i10.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z2) {
-            ((uib) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            i10.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z2) {
-            ((uib) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            i10.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z2) {
-                ((uib) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                i10.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z2) {
-                ((uib) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                i10.m(menuItem, colorStateList);
+                this.a = b();
             }
         }
     }

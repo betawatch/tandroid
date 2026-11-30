@@ -1,45 +1,44 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class s92 extends hb {
-    public final /* synthetic */ su x;
+public final class s92 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ ba2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s92(su suVar, su suVar2) {
-        super(suVar2);
-        this.x = suVar;
+    public s92(ba2 ba2Var, Context context) {
+        this.b = ba2Var;
+        this.a = context;
     }
 
-    @Override // hb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        w92 w92Var = (w92) this.x.c;
-        qm5 parentLayout = w92Var.getParentLayout();
-        z = ((e) w92Var).inPreviewMode;
-        if (z || hm.O1()) {
-            return false;
+    @Override // d6
+    public final void b(int i) {
+        ba2 ba2Var = this.b;
+        if (i == -1) {
+            ba2Var.finishFragment();
+            return;
         }
-        z2 = ((e) w92Var).inBubbleMode;
-        return (z2 || hm.E || parentLayout == null) ? false : true;
-    }
-
-    @Override // hb
-    public final void e(float f, float f2, boolean z) {
-        w92 w92Var = (w92) this.x.c;
-        if (w92Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) w92Var.getParentLayout()).n;
+        if (i == 1) {
+            yna ynaVar = ba2Var.r;
+            if (ynaVar == null || !ynaVar.y.f) {
+                String K = fd2.K(ba2Var.Y, false);
+                if (!ba2Var.W || TextUtils.isEmpty(K)) {
+                    ba2Var.c0();
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ba2Var.getResourceProvider(), this.a);
+                String M0 = sc6.M0(ba2Var.b0 ? 2131748448 : 2131748446, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(sc6.a0(null, null, ba2Var.b0 ? 2131748449 : 2131748447, uv6.o(ba2Var.getMessagesController().N2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(sc6.M0(2131751728, null), new td1(this, (byte) 22));
+                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                ba2Var.showDialog(hdVar);
+            }
         }
-    }
-
-    @Override // hb
-    public final void g(int i, boolean z) {
-        w92 w92Var = (w92) this.x.c;
-        w92Var.w.setVisibility(0);
-        w92Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new zdc((byte) 10, this, z)).start();
     }
 }

@@ -1,228 +1,40 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class i9c extends AtomicReference implements Runnable {
-    public static final sw d;
-    public static final sw e;
-    public static final sw f;
-    public static final sw h;
-    public final /* synthetic */ byte a = 1;
-    public final Callable b;
-    public final /* synthetic */ Object c;
+public final class i9c {
+    public static i9c d;
+    public long a;
+    public long b;
+    public boolean c;
 
-    static {
-        byte b = 8;
-        d = new sw(b);
-        e = new sw(b);
-        byte b2 = 16;
-        f = new sw(b2);
-        h = new sw(b2);
-    }
-
-    public i9c(dlf dlfVar, Callable callable) {
-        this.c = dlfVar;
-        callable.getClass();
-        this.b = callable;
-    }
-
-    public final void a(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        ot5 ot5Var = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof ot5;
-            sw swVar = e;
-            if (!z2) {
-                if (runnable != swVar) {
-                    break;
-                }
-            } else {
-                ot5Var = (ot5) runnable;
-            }
-            i++;
-            if (i <= 1000) {
-                Thread.yield();
-            } else if (runnable == swVar || compareAndSet(runnable, swVar)) {
-                z = Thread.interrupted() || z;
-                LockSupport.park(ot5Var);
-            }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
-        }
-    }
-
-    public final void b(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        ikf ikfVar = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof ikf;
-            sw swVar = h;
-            if (!z2) {
-                if (runnable != swVar) {
-                    break;
-                }
-            } else {
-                ikfVar = (ikf) runnable;
-            }
-            i++;
-            if (i <= 1000) {
-                Thread.yield();
-            } else if (runnable == swVar || compareAndSet(runnable, swVar)) {
-                z = Thread.interrupted() || z;
-                LockSupport.park(ikfVar);
-            }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object call;
-        byte b = this.a;
-        Callable callable = this.b;
-        Object obj = null;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                j9c j9cVar = (j9c) obj2;
-                Thread currentThread = Thread.currentThread();
-                if (compareAndSet(null, currentThread)) {
-                    boolean isDone = j9cVar.isDone();
-                    sw swVar = d;
-                    if (!isDone) {
-                        try {
-                            obj = callable.call();
-                        } catch (Throwable th) {
-                            try {
-                                if (th instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread, swVar)) {
-                                    a(currentThread);
-                                }
-                                if (isDone) {
-                                    return;
-                                }
-                                j9cVar.m(th);
-                                return;
-                            } finally {
-                                if (!compareAndSet(currentThread, swVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    j9cVar.l(null);
-                                }
-                            }
-                        }
-                    }
-                    if (isDone) {
-                        return;
-                    } else {
-                        return;
-                    }
-                }
+    public final void a(double d2, double d3, long j) {
+        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d5 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            if (sin3 <= -1.0d) {
+                this.c = false;
+                this.a = -1L;
+                this.b = -1L;
                 return;
-            default:
-                dlf dlfVar = (dlf) obj2;
-                Thread currentThread2 = Thread.currentThread();
-                if (compareAndSet(null, currentThread2)) {
-                    boolean isDone2 = dlfVar.isDone();
-                    sw swVar2 = f;
-                    if (isDone2) {
-                        call = null;
-                    } else {
-                        try {
-                            call = callable.call();
-                        } catch (Throwable th2) {
-                            try {
-                                if (th2 instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread2, swVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (ujf.f.f(dlfVar, null, new njf(th2))) {
-                                    ujf.g(dlfVar);
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th3) {
-                                if (!compareAndSet(currentThread2, swVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (ujf.f.f(dlfVar, null, ujf.h)) {
-                                    ujf.g(dlfVar);
-                                }
-                                throw th3;
-                            }
-                        }
-                    }
-                    if (!compareAndSet(currentThread2, swVar2)) {
-                        b(currentThread2);
-                    }
-                    if (isDone2) {
-                        return;
-                    }
-                    if (call == null) {
-                        call = ujf.h;
-                    }
-                    if (ujf.f.f(dlfVar, null, call)) {
-                        ujf.g(dlfVar);
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round >= j || this.a <= j) {
+                this.c = true;
+            } else {
+                this.c = false;
+            }
         }
-    }
-
-    @Override // java.util.concurrent.atomic.AtomicReference
-    public final String toString() {
-        byte b = this.a;
-        Callable callable = this.b;
-        String str = "running=[NOT STARTED YET]";
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) get();
-                if (runnable == d) {
-                    str = "running=[DONE]";
-                } else if (runnable instanceof ot5) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable instanceof Thread) {
-                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
-                }
-                StringBuilder l = b10.l(str, ", ");
-                l.append(callable.toString());
-                return l.toString();
-            default:
-                Runnable runnable2 = (Runnable) get();
-                if (runnable2 == f) {
-                    str = "running=[DONE]";
-                } else if (runnable2 instanceof ikf) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable2 instanceof Thread) {
-                    str = te4.y("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
-                }
-                return te4.y(str, ", ", callable.toString());
-        }
-    }
-
-    public i9c(j9c j9cVar, Callable callable) {
-        this.c = j9cVar;
-        callable.getClass();
-        this.b = callable;
     }
 }

@@ -1,31 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bpf {
-    public static final bpf e = new bpf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+import java.util.Map;
+import java.util.Set;
 
-    public bpf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class bpf implements vkd {
+    public transient l7f a;
+    public transient e3 b;
+
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        ipf ipfVar = (ipf) this;
+        e3 e3Var2 = new e3(ipfVar, ipfVar.c, (byte) 1);
+        this.b = e3Var2;
+        return e3Var2;
+    }
+
+    public final Set b() {
+        l7f l7fVar = this.a;
+        if (l7fVar != null) {
+            return l7fVar;
+        }
+        ipf ipfVar = (ipf) this;
+        l7f l7fVar2 = new l7f(ipfVar, ipfVar.c);
+        this.a = l7fVar2;
+        return l7fVar2;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (obj == null || !(obj instanceof bpf)) {
-            return false;
+        if (obj instanceof vkd) {
+            return a().equals(((bpf) ((vkd) obj)).a());
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return 506991;
+        return ((up2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((up2) ((e3) a()).d).toString();
     }
 }

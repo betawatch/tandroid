@@ -1,47 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m2a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g4a b;
-    public final /* synthetic */ boolean c;
+public final class m2a extends r65 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ y3a R;
 
-    public /* synthetic */ m2a(g4a g4aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = g4aVar;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m2a(y3a y3aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = y3aVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        g4a g4aVar = this.b;
-        switch (b) {
+    @Override // y99
+    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+        switch (this.Q) {
             case 0:
-                d3a d3aVar = g4aVar.i0;
-                t2a t2aVar = g4aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                try {
+                    jw3 jw3Var = new jw3((byte) 3, recyclerView.getContext(), this);
+                    jw3Var.a = i;
+                    v0(jw3Var);
+                    break;
+                } catch (Exception e) {
+                    yc4.g(e, true);
                 }
-                float f = 1.0f - floatValue;
-                d3aVar.setAlpha(f);
-                d3aVar.setTranslationY(hm.L(8.0f) * floatValue);
-                t2aVar.setAlpha(floatValue);
-                t2aVar.setTranslationY(hm.L(8.0f) * f);
-                g4aVar.k0.setAlpha(t2aVar.getAlpha() * floatValue);
-                break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
+                try {
+                    jw3 jw3Var2 = new jw3((byte) 5, recyclerView.getContext(), this);
+                    jw3Var2.a = i;
+                    v0(jw3Var2);
+                    break;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
                 }
-                g4aVar.k0.setAlpha(g4aVar.j0.getAlpha() * floatValue2);
-                break;
         }
     }
 }

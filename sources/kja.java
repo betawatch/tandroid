@@ -1,62 +1,37 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class kja extends zv1 {
-    public boolean Md;
-    public final /* synthetic */ int Nd;
-    public final /* synthetic */ zla Od;
+public final class kja extends iha {
+    public final /* synthetic */ sla m0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kja(zla zlaVar, Bundle bundle, int i) {
-        super(bundle);
-        this.Od = zlaVar;
-        this.Nd = i;
-        this.Md = true;
+    public kja(sla slaVar, Context context) {
+        super(context);
+        this.m0 = slaVar;
     }
 
-    @Override // zv1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        zla zlaVar = this.Od;
-        lla llaVar = zlaVar.V;
-        if (this.Md) {
-            if (this.k0 != null) {
-                Ca("");
-                this.k0.P(llaVar.x, false);
-            }
-            zs1 zs1Var = this.D1;
-            if (zs1Var != null) {
-                zs1Var.e(llaVar.y, false);
-            }
-            iu6 mediaDataController = zlaVar.y1.getMediaDataController();
-            int classGuid = getClassGuid();
-            l79 l79Var = llaVar.y;
-            String str = llaVar.x;
-            ArrayList arrayList = llaVar.n;
-            ArrayList arrayList2 = llaVar.h;
-            int i = llaVar.w;
-            boolean z3 = llaVar.s;
-            mediaDataController.R0 = l79Var;
-            mediaDataController.e1 = str;
-            boolean[] zArr = mediaDataController.Y0;
-            zArr[0] = z3;
-            zArr[1] = true;
-            ArrayList arrayList3 = mediaDataController.a1;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            mediaDataController.b1.clear();
-            mediaDataController.b1.addAll(arrayList);
-            mediaDataController.n2();
-            int[] iArr = mediaDataController.X0;
-            iArr[0] = i;
-            iArr[1] = 0;
-            mediaDataController.f1 = this.Nd;
-            mediaDataController.getNotificationCenter().k(op7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
-            this.Md = false;
+    @Override // iha
+    public final boolean d(y57 y57Var) {
+        long playlistTopicId;
+        sla slaVar = this.m0;
+        hla[] hlaVarArr = slaVar.w1;
+        if (y57.Q4(y57Var.k) || y57Var.g4()) {
+            boolean W = MediaController.z().W(y57Var);
+            MediaController.z().v0(W ? hlaVarArr[4].a : null, false);
+            return W;
         }
-        super.onTransitionAnimationStart(z, z2);
+        if (!y57Var.I3()) {
+            return false;
+        }
+        MediaController z = MediaController.z();
+        ArrayList arrayList = hlaVarArr[4].a;
+        long j = slaVar.f1;
+        playlistTopicId = slaVar.getPlaylistTopicId();
+        return z.r0(arrayList, y57Var, j, true, null, playlistTopicId);
     }
 }

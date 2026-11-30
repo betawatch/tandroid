@@ -1,69 +1,77 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class k20 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i30 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class k20 {
+    public final rb9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k20(i30 i30Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = i30Var;
+    public k20(rb9 rb9Var) {
+        this.a = rb9Var;
+        l20 l20Var = l20.e;
+        this.d = false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
-        byte b = this.a;
-        i30 i30Var = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = i30Var.g2;
-                int D = um8.D(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int L = (D * i5) + hm.L((i5 * 48) + 4);
-                    int L2 = hm.L(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(L, L2, view.getMeasuredWidth() + L, viewArr[i5].getMeasuredHeight() + L2);
+    public final int a() {
+        return this.c.length - 1;
+    }
+
+    public final boolean b() {
+        return this.d && ((p20) this.b.get(a())).a() && !this.c[a()].hasRemaining();
+    }
+
+    public final boolean c() {
+        return !this.b.isEmpty();
+    }
+
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= a()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    p20 p20Var = (p20) arrayList.get(i);
+                    if (!p20Var.a()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : p20.a;
+                        long remaining = byteBuffer2.remaining();
+                        p20Var.d(byteBuffer2);
+                        this.c[i] = p20Var.b();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < a()) {
+                        ((p20) arrayList.get(i + 1)).f();
+                    }
                 }
-                break;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                r7 r7Var = i30Var.O1;
-                if (r7Var != null && (textView = i30Var.T1) != null) {
-                    int left = (textView.getLeft() - hm.L(4.0f)) - r7Var.getMeasuredWidth();
-                    r7Var.layout(left, r7Var.getTop(), r7Var.getMeasuredWidth() + left, r7Var.getBottom());
-                    break;
-                }
-                break;
+                i++;
+            }
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                i30 i30Var = this.b;
-                if (i30Var.b2.getTag() != null) {
-                    i30Var.R0(false, true);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof k20) {
+            rb9 rb9Var = ((k20) obj).a;
+            rb9 rb9Var2 = this.a;
+            if (rb9Var2.d == rb9Var.d) {
+                for (int i = 0; i < rb9Var2.d; i++) {
+                    if (rb9Var2.get(i) == rb9Var.get(i)) {
+                    }
                 }
                 return true;
-            case 2:
-                return true;
-            default:
-                return super.onTouchEvent(motionEvent);
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

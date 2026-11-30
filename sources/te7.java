@@ -1,124 +1,150 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class te7 {
-    public final int a;
-    public final long b;
-    public final ArrayList c = new ArrayList();
-    public int d;
-    public boolean e;
-    public boolean f;
+public final /* synthetic */ class te7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rg7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ CountDownLatch e;
 
-    public te7(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ te7(rg7 rg7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = rg7Var;
+        this.c = j;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
-    public final TLRPC.Document a() {
-        s67 s67Var;
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty() || (s67Var = (s67) arrayList.get(0)) == null) {
-            return null;
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0035, code lost:
+    
+        if (r1 == null) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0110  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Exception e;
+        SQLiteCursor sQLiteCursor;
+        TLRPC.ChatFull chatFull;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor2 = null;
+        CountDownLatch countDownLatch = this.e;
+        boolean[] zArr = this.d;
+        long j = this.c;
+        rg7 rg7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    sQLiteCursor = rg7Var.b.queryFinalized("SELECT info FROM chat_settings_v2 WHERE uid = " + j, new Object[0]);
+                    try {
+                        try {
+                            if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                chatFull = null;
+                            } else {
+                                chatFull = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                byteBufferValue.reuse();
+                            }
+                            sQLiteCursor.dispose();
+                            zArr[0] = (chatFull instanceof TLRPC.TL_channelFull) && chatFull.migrated_from_chat_id != 0;
+                            countDownLatch.countDown();
+                        } catch (Exception e2) {
+                            e = e2;
+                            rg7Var.p(e, true);
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            countDownLatch.countDown();
+                            return;
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor2 = sQLiteCursor;
+                        if (sQLiteCursor2 != null) {
+                            sQLiteCursor2.dispose();
+                        }
+                        countDownLatch.countDown();
+                        throw th;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (sQLiteCursor2 != null) {
+                    }
+                    countDownLatch.countDown();
+                    throw th;
+                }
+                countDownLatch.countDown();
+                return;
+            case 1:
+                try {
+                    try {
+                        long e4 = rg7Var.getUserConfig().e();
+                        sQLiteCursor2 = rg7Var.b.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + (-j) + " AND out = 0 ORDER BY mid DESC LIMIT 100", new Object[0]);
+                        while (true) {
+                            if (sQLiteCursor2.next()) {
+                                NativeByteBuffer byteBufferValue2 = sQLiteCursor2.byteBufferValue(0);
+                                if (byteBufferValue2 != null) {
+                                    TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                    byteBufferValue2.reuse();
+                                    TLRPC.MessageAction messageAction = TLdeserialize.action;
+                                    if ((messageAction instanceof TLRPC.TL_messageActionChatAddUser) && messageAction.users.contains(Long.valueOf(e4))) {
+                                        zArr[0] = true;
+                                    }
+                                }
+                            }
+                        }
+                        sQLiteCursor2.dispose();
+                    } catch (Throwable th3) {
+                        if (sQLiteCursor2 != null) {
+                            sQLiteCursor2.dispose();
+                        }
+                        countDownLatch.countDown();
+                        throw th3;
+                    }
+                } catch (Exception e5) {
+                    rg7Var.p(e5, true);
+                    if (sQLiteCursor2 != null) {
+                        sQLiteCursor2.dispose();
+                    }
+                }
+                countDownLatch.countDown();
+                return;
+            default:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = rg7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT random_id FROM randoms_v2 WHERE random_id = " + j, new Object[0]);
+                        if (sQLiteCursor2.next()) {
+                            zArr[0] = true;
+                        }
+                    } catch (Exception e6) {
+                        rg7Var.p(e6, true);
+                        break;
+                    }
+                    sQLiteCursor2.dispose();
+                    countDownLatch.countDown();
+                    return;
+                } catch (Throwable th4) {
+                    if (sQLiteCursor2 != null) {
+                        sQLiteCursor2.dispose();
+                    }
+                    throw th4;
+                }
         }
-        return s67Var.F0();
-    }
-
-    public final void b() {
-        if (this.f || this.e) {
-            return;
-        }
-        this.f = true;
-        TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
-        int i = this.a;
-        tL_getSavedMusic.id = ye7.t1(i).p1(this.b);
-        tL_getSavedMusic.offset = this.c.size();
-        tL_getSavedMusic.limit = 30;
-        ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new o35(this, (byte) 14));
-    }
-
-    public final void c(int i, int i2) {
-        TLRPC.Document a = a();
-        ArrayList arrayList = this.c;
-        s67 s67Var = (s67) arrayList.get(i2);
-        s67 s67Var2 = (s67) arrayList.get(i);
-        arrayList.set(i, s67Var);
-        arrayList.set(i2, s67Var2);
-        if (a() != a) {
-            e();
-        }
-        s67 s67Var3 = i2 == 0 ? null : (s67) arrayList.get(i2 - 1);
-        TLRPC.Document F0 = s67Var2.F0();
-        TLRPC.Document F02 = s67Var3 == null ? null : s67Var3.F0();
-        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-        if (F0 == null) {
-            return;
-        }
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-        tL_account_saveMusic.id = tL_inputDocument;
-        tL_inputDocument.id = F0.id;
-        tL_inputDocument.access_hash = F0.access_hash;
-        byte[] bArr = F0.file_reference;
-        tL_inputDocument.file_reference = bArr;
-        if (bArr == null) {
-            tL_inputDocument.file_reference = new byte[0];
-        }
-        if (F02 != null) {
-            tL_account_saveMusic.flags |= 2;
-            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
-            tL_account_saveMusic.after_id = tL_inputDocument2;
-            tL_inputDocument2.id = F02.id;
-            tL_inputDocument2.access_hash = F02.access_hash;
-            byte[] bArr2 = F02.file_reference;
-            tL_inputDocument2.file_reference = bArr2;
-            if (bArr2 == null) {
-                tL_inputDocument2.file_reference = new byte[0];
-            }
-        }
-        tL_account_saveMusic.unsave = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
-    }
-
-    public final s67 d(TLRPC.Document document) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = rha.p();
-        int i = this.a;
-        ye7 t1 = ye7.t1(i);
-        long j = this.b;
-        tL_message.peer_id = t1.z1(j);
-        tL_message.from_id = ye7.t1(i).z1(j);
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-        tL_message.media = tL_messageMediaDocument;
-        tL_messageMediaDocument.document = document;
-        s67 s67Var = new s67(i, tL_message, false, false);
-        s67Var.K(true);
-        return s67Var;
-    }
-
-    public final void e() {
-        TLRPC.Document a = a();
-        int i = this.a;
-        ye7 t1 = ye7.t1(i);
-        long j = this.b;
-        TLRPC.UserFull Z1 = t1.Z1(j);
-        if (Z1 == null) {
-            return;
-        }
-        int i2 = Z1.flags2;
-        if (a == null) {
-            Z1.flags2 = i2 & (-2097153);
-            Z1.saved_music = null;
-        } else {
-            Z1.flags2 = i2 | TLObject.FLAG_21;
-            Z1.saved_music = a;
-        }
-        nh7.a0(i).l2(Z1, false);
-        aec.h(i).u(true);
-        op7.f(i).k(op7.X3, Long.valueOf(j));
     }
 }

@@ -1,42 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.text.style.CharacterStyle;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tm1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ s67 d;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ tm1(zv1 zv1Var, int i, s67 s67Var) {
-        this.b = zv1Var;
-        this.c = i;
-        this.d = s67Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ tm1(cv1 cv1Var, int i, int i2, CharacterStyle characterStyle, ec2 ec2Var) {
+        this.d = cv1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = ec2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        s67 s67Var = this.d;
-        int i = this.c;
-        zv1 zv1Var = this.b;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                zv1Var.D4 = null;
-                s67Var.k.replies.read_max_id = i;
+                cv1 cv1Var = (cv1) obj3;
+                cv1Var.mc = i;
+                cv1Var.nc = b2;
+                cv1Var.oc = (CharacterStyle) obj2;
+                ((ec2) obj).invalidate();
                 break;
             default:
-                d41.b0(zv1Var).c(nd6.M0(2131754481, null)).j();
-                ye7.t1(i).n0(false);
-                zv1Var.ab(s67Var);
-                zv1Var.cb(s67Var);
+                rtc rtcVar = (rtc) obj;
+                gl.d3(new nvb(obj3, (Object) new qtc(((Context) obj2).getApplicationContext(), i, b2, rtcVar), (Object) rtcVar, (byte) 28));
                 break;
         }
     }
 
-    public /* synthetic */ tm1(zv1 zv1Var, s67 s67Var, int i) {
-        this.b = zv1Var;
-        this.d = s67Var;
-        this.c = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ tm1(utc utcVar, Context context, int i, int i2, rtc rtcVar) {
+        this.d = utcVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = rtcVar;
     }
 }

@@ -2,51 +2,48 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class fe8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ byte b;
     public final /* synthetic */ PhotoViewer c;
 
-    public /* synthetic */ fe8(PhotoViewer photoViewer, View view, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fe8(PhotoViewer photoViewer, int i, byte b) {
         this.a = b;
         this.c = photoViewer;
-        this.b = view;
+        this.b = i;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        View view = this.b;
+        byte b2 = this.b;
         PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                hm.d3(new h78(this, view, (byte) 9), 100L);
+                ge8 ge8Var = photoViewer.O1;
+                ge8Var.e.setVisibility(0);
+                FrameLayout frameLayout = ge8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(gl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                t43 t43Var = t43.h;
+                km8.t(translationY, t43Var, 320L);
+                ge8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(t43Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 break;
             default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                jf8 jf8Var = photoViewer.F2;
-                if (jf8Var != null) {
-                    jf8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    break;
-                }
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 break;
         }
     }

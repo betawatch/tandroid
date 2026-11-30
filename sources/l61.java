@@ -1,47 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class l61 extends n61 {
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class l61 extends ic3 {
+    public final /* synthetic */ a71 F;
 
-    public l61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        n61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    public l61(a71 a71Var) {
+        this.F = a71Var;
     }
 
-    @Override // n61
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
-        }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // n61
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override // n61
-    public final int l() {
-        return this.e;
-    }
-
-    @Override // n61
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // n61
-    public final int size() {
-        return this.f;
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        this.F.b.invalidate();
     }
 }

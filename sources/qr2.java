@@ -1,133 +1,135 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.inputmethod.InputMethodManager;
-import android.window.OnBackInvokedDispatcher;
-import java.lang.reflect.Field;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qr2 implements c56 {
-    public static byte c = 0;
-    public static Field d;
-    public static Field e;
-    public static Field f;
-    public final /* synthetic */ byte a;
-    public vr2 b;
+public final class qr2 extends uv3 {
+    public static final Paint i = new Paint(2);
+    public static final Rect j = new Rect();
+    public rr2 c;
+    public rr2 d;
+    public lm e;
+    public lm f;
+    public rr2 g;
+    public rr2 h;
 
-    public /* synthetic */ qr2(vr2 vr2Var, byte b) {
-        this.a = b;
-        this.b = vr2Var;
-    }
-
-    @Override // c56
-    public final void b(f56 f56Var, v46 v46Var) {
-        switch (this.a) {
-            case 0:
-                if (v46Var == v46.ON_STOP) {
-                    Window window = this.b.getWindow();
-                    View peekDecorView = window != null ? window.peekDecorView() : null;
-                    if (peekDecorView != null) {
-                        peekDecorView.cancelPendingInputEvents();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                if (v46Var == v46.ON_DESTROY) {
-                    this.b.b.c = null;
-                    if (!this.b.isChangingConfigurations()) {
-                        this.b.f().a();
-                    }
-                    tr2 tr2Var = this.b.r;
-                    vr2 vr2Var = tr2Var.d;
-                    vr2Var.getWindow().getDecorView().removeCallbacks(tr2Var);
-                    vr2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(tr2Var);
-                    return;
-                }
-                return;
-            case 2:
-                vr2 vr2Var2 = this.b;
-                if (vr2Var2.f == null) {
-                    sr2 sr2Var = (sr2) vr2Var2.getLastNonConfigurationInstance();
-                    if (sr2Var != null) {
-                        vr2Var2.f = sr2Var.a;
-                    }
-                    if (vr2Var2.f == null) {
-                        vr2Var2.f = new ukc();
-                    }
-                }
-                vr2Var2.d.b(this);
-                return;
-            case 3:
-                if (v46Var != v46.ON_CREATE || Build.VERSION.SDK_INT < 33) {
-                    return;
-                }
-                au7 au7Var = this.b.n;
-                OnBackInvokedDispatcher a = rr2.a((vr2) f56Var);
-                au7Var.getClass();
-                a.getClass();
-                au7Var.e = a;
-                au7Var.b(au7Var.g);
-                return;
-            default:
-                if (v46Var == v46.ON_DESTROY) {
-                    if (c == 0) {
-                        try {
-                            c = (byte) 2;
-                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
-                            e = declaredField;
-                            declaredField.setAccessible(true);
-                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
-                            f = declaredField2;
-                            declaredField2.setAccessible(true);
-                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
-                            d = declaredField3;
-                            declaredField3.setAccessible(true);
-                            c = (byte) 1;
-                        } catch (NoSuchFieldException unused) {
-                        }
-                    }
-                    if (c == 1) {
-                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
-                        try {
-                            Object obj = d.get(inputMethodManager);
-                            if (obj != null) {
-                                synchronized (obj) {
-                                    try {
-                                        try {
-                                            View view = (View) e.get(inputMethodManager);
-                                            if (view != null) {
-                                                if (!view.isAttachedToWindow()) {
-                                                    try {
-                                                        f.set(inputMethodManager, null);
-                                                        inputMethodManager.isActive();
-                                                    } catch (IllegalAccessException unused2) {
-                                                    }
-                                                }
-                                            }
-                                        } catch (IllegalAccessException unused3) {
-                                        }
-                                    } catch (ClassCastException unused4) {
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        } catch (IllegalAccessException unused5) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
+    public static void c(Canvas canvas, rr2 rr2Var, Rect rect, float f) {
+        int i2;
+        Bitmap bitmap = (Bitmap) rr2.e.get(rr2Var.c);
+        if (bitmap != null) {
+            Paint paint = rr2Var.d ? sr2.b : i;
+            if (f < 1.0f) {
+                i2 = paint.getAlpha();
+                paint.setAlpha((int) (i2 * f));
+            } else {
+                i2 = ep7.d4;
+            }
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
+            if (f < 1.0f) {
+                paint.setAlpha(i2);
+            }
         }
     }
 
-    public /* synthetic */ qr2() {
-        this.a = (byte) 4;
+    @Override // uv3
+    public final boolean a() {
+        rr2 rr2Var = this.c;
+        SparseArray sparseArray = rr2.e;
+        return sparseArray.indexOfKey(rr2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
+    }
+
+    @Override // uv3
+    public final void b() {
+        if (a()) {
+            return;
+        }
+        this.c.a();
+        this.d.a();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        if (!a()) {
+            b();
+            Paint paint = yv3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z = this.a;
+            int i2 = z ? yv3.c : yv3.b;
+            bounds = j;
+            bounds.left = centerX - (i2 / 2);
+            bounds.right = ((z ? yv3.c : yv3.b) / 2) + centerX;
+            bounds.top = centerY - ((z ? yv3.c : yv3.b) / 2);
+            bounds.bottom = ((z ? yv3.c : yv3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        Rect rect = bounds;
+        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        byte b = 13;
+        if (this.g != null) {
+            lm lmVar = this.e;
+            if (lmVar == null) {
+                lm lmVar2 = new lm(0.0f, new ee2(this, b), 0L, 320L, t43.g);
+                this.e = lmVar2;
+                lmVar = lmVar2;
+            }
+            float e = lmVar.e(false, 1.0f);
+            c(canvas, this.g, rect, Math.min(1.0f, e * 1.5f));
+            c(canvas, this.c, rect, 1.0f - e);
+            if (e >= 1.0f) {
+                this.c = this.g;
+                this.g = null;
+            }
+        } else {
+            c(canvas, this.c, rect, 1.0f);
+        }
+        if (this.h == null) {
+            c(canvas, this.d, rect, 1.0f);
+            return;
+        }
+        lm lmVar3 = this.f;
+        if (lmVar3 == null) {
+            lm lmVar4 = new lm(0.0f, new ee2(this, b), 0L, 320L, t43.g);
+            this.f = lmVar4;
+            lmVar3 = lmVar4;
+        }
+        float e2 = lmVar3.e(false, 1.0f);
+        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * e2));
+        c(canvas, this.d, rect, 1.0f - e2);
+        if (e2 >= 1.0f) {
+            this.d = this.h;
+            this.h = null;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        i.setAlpha(i2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

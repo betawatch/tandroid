@@ -1,213 +1,136 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class bw1 extends FrameLayout implements v94, tqb {
-    public final fn0 a;
-    public final fn0 b;
-    public ImageView c;
-    public ImageView d;
-    public kj2 e;
-    public wqb f;
-    public float h;
-    public int n;
-    public jm0 r;
+public final /* synthetic */ class bw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public bw1(Context context) {
-        super(context);
-        r53 r53Var = r53.h;
-        this.a = new fn0(0, this, r53Var, 320L, false);
-        this.b = new fn0(1, this, r53Var, 320L, true);
-        this.h = 1.0f;
+    public /* synthetic */ bw1(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public static bw1 c(lm0 lm0Var, kr1 kr1Var, wqb wqbVar, Context context) {
-        int i = brb.Nl;
-        int v0 = brb.v0(i, wqbVar);
-        bw1 bw1Var = new bw1(context);
-        bw1Var.f = wqbVar;
-        bw1Var.setBlurredBackgroundDrawable(lm0Var.c(bw1Var, kr1Var, false));
-        bw1Var.setIconColor(v0);
-        int L = hm.L(22.0f);
-        int p1 = brb.p1(0.15f, v0);
-        int L2 = hm.L(6.0f);
-        hg0 W = brb.W(L, p1, L2, L2, L2, L2);
-        wrb K = asb.K(0.15f, i);
-        bw1Var.setBackground(W);
-        asb.j(bw1Var, W, null, K, wqbVar);
-        return bw1Var;
-    }
-
-    public static bw1 d(Context context, lm0 lm0Var, bm0 bm0Var, wqb wqbVar, int i, int i2) {
-        int i3 = brb.Nl;
-        int v0 = brb.v0(i3, wqbVar);
-        bw1 bw1Var = new bw1(context);
-        bw1Var.f = wqbVar;
-        bw1Var.setBlurredBackgroundDrawable(lm0Var.c(bw1Var, bm0Var, false));
-        bw1Var.f(i, i2);
-        bw1Var.setIconColor(v0);
-        int L = hm.L(22.0f);
-        int p1 = brb.p1(0.15f, v0);
-        int L2 = hm.L(6.0f);
-        hg0 W = brb.W(L, p1, L2, L2, L2, L2);
-        wrb K = asb.K(0.15f, i3);
-        bw1Var.setBackground(W);
-        asb.j(bw1Var, W, null, K, wqbVar);
-        return bw1Var;
-    }
-
-    @Override // v94
-    public final void B(int i, float f, float f2, w94 w94Var) {
-        if (i == 0) {
-            a();
-            b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.X7;
+                if (eVar == null) {
+                    if (eVar.getContext() instanceof LaunchActivity) {
+                        ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
+                        break;
+                    }
+                } else {
+                    new an8(eVar, 11, false).show();
+                    break;
+                }
+                break;
+            case 1:
+                eVar.presentFragment(new StickersActivity(0, null));
+                break;
+            case 2:
+                eVar.presentFragment(new otc());
+                break;
+            case 3:
+                bg0 bg0Var = new bg0();
+                bg0Var.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), bg0Var);
+                break;
+            case 4:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 5:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.q0 = true;
+                    premiumPreviewFragment.getMediaDataController().U0(false);
+                    premiumPreviewFragment.a.B0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.q0 = true;
+                    if (eVar != null) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e S = LaunchActivity.S();
+                        if (S != null) {
+                            S.presentFragment(premiumPreviewFragment2);
+                        }
+                    }
+                }
+                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                    break;
+                }
+                break;
+            case 6:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 7:
+            case 8:
+            case 13:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 22:
+            case 24:
+            case 25:
+            case 26:
+            case 28:
+            default:
+                ck9.o(0, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 10:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                break;
+            case 11:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                break;
+            case 12:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 14:
+            case 15:
+                ck9.o(3, eVar);
+                break;
+            case 16:
+                an8 an8Var = new an8(eVar, 5, false);
+                an8Var.G0();
+                eVar.showDialog(an8Var);
+                break;
+            case 21:
+                ck9.o(1, eVar);
+                break;
+            case 23:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                break;
+            case 27:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                break;
         }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    public final void a() {
-        float f = 1.0f - this.a.e;
-        float R1 = hm.R1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(R1);
-            this.c.setScaleX(hm.R1(0.4f, 1.0f, f));
-            this.c.setScaleY(hm.R1(0.4f, 1.0f, f) * this.h);
-            this.c.setVisibility(f > 0.0f ? 0 : 8);
-        }
-    }
-
-    public final void b() {
-        float f = this.a.e;
-        float R1 = hm.R1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(R1);
-            this.d.setScaleX(hm.R1(0.4f, 1.0f, f));
-            this.d.setScaleY(hm.R1(0.4f, 1.0f, f));
-            int i = f > 0.0f ? 0 : 8;
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
-        if (this.c == null) {
-            if (i == 0) {
-                return;
-            }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, dve.e(i2, i2, 17));
-            a();
-        }
-        this.c.setImageResource(i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(jm0 jm0Var) {
-        this.r = jm0Var;
-        jm0Var.r(hm.L(6.0f));
-        this.r.s(hm.L(22.0f));
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
-            return;
-        }
-        this.n = i;
-        if (Build.VERSION.SDK_INT < 29) {
-            imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        vl1.l();
-        blendMode = BlendMode.SRC_IN;
-        imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
-        }
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        jm0 jm0Var = this.r;
-        if (jm0Var != null) {
-            jm0Var.updateColors();
-            invalidate();
-        }
-        int v0 = brb.v0(brb.Nl, this.f);
-        if (this.c != null && v0 != this.n) {
-            setIconColor(v0);
-        }
-        int L = hm.L(22.0f);
-        int p1 = brb.p1(0.15f, v0);
-        if (getBackground() instanceof RippleDrawable) {
-            brb.F1(getBackground(), p1, true);
-        } else {
-            int L2 = hm.L(6.0f);
-            setBackground(brb.W(L, p1, L2, L2, L2, L2));
-        }
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // v94
-    public final void X(float f, int i) {
     }
 }

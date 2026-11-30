@@ -1,85 +1,119 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import androidx.core.widget.NestedScrollView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class gf8 extends xpb {
-    public boolean a;
-    public float b;
-    public NestedScrollView c;
-    public FrameLayout d;
+public final class gf8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public gf8(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gf8(Context context, PhotoViewer photoViewer) {
         super(context);
-        this.a = false;
-        this.b = 1.0f;
-    }
-
-    public final void b(int i, boolean z) {
-        super.setVisibility(i);
-        if (this.a && z) {
-            this.c.setVisibility(i);
-        }
-    }
-
-    @Override // android.view.View
-    public float getAlpha() {
-        return this.a ? this.b : super.getAlpha();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.d == null || getParent() != this.d) {
-            return;
-        }
-        this.a = true;
-        this.c.setVisibility(getVisibility());
-        this.c.setAlpha(this.b);
-        super.setAlpha(1.0f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.a) {
-            this.a = false;
-            this.c.setVisibility(8);
-            super.setAlpha(this.b);
-        }
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = sc6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = sc6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new p96(this, (byte) 1));
     }
 
     @Override // android.view.View
-    public void setAlpha(float f) {
-        this.b = f;
-        if (this.a) {
-            this.c.setAlpha(f);
+    public final void onDraw(Canvas canvas) {
+        if (this.s.e8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.e8)) - (((this.s.e8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.e8 - 1);
         } else {
-            super.setAlpha(f);
+            this.f = ((getMeasuredWidth() - (this.c * this.s.e8)) - (this.d << 1)) - (this.e << 1);
         }
-    }
-
-    public void setContainer(FrameLayout frameLayout) {
-        this.d = frameLayout;
-    }
-
-    public void setScrollView(NestedScrollView nestedScrollView) {
-        this.c = nestedScrollView;
+        int M = gl.M(6.0f) + (getMeasuredHeight() / 2);
+        int i = 0;
+        while (i < this.s.e8) {
+            int i2 = this.e;
+            int i3 = this.f + (this.d << 1);
+            int i4 = this.c;
+            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
+            int i6 = this.s.d8;
+            Paint paint = this.a;
+            if (i <= i6) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
+            }
+            canvas.drawCircle(i5, M, i == this.s.d8 ? gl.M(6.0f) : this.c / 2, this.a);
+            if (i != 0) {
+                canvas.drawRect((i == this.s.d8 + 1 ? gl.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - gl.M(1.0f), (r4 + this.f) - (i == this.s.d8 ? gl.O(2.0f) : 0.0f), gl.M(2.0f) + M, this.a);
+            }
+            i++;
+        }
+        canvas.drawText(this.h, this.e, M - gl.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - gl.M(16.0f), this.b);
     }
 
     @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        if (this.a) {
-            this.c.invalidate();
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = gl.M(8.0f);
+        this.d = gl.M(2.0f);
+        this.e = gl.M(18.0f);
     }
 
     @Override // android.view.View
-    public void setVisibility(int i) {
-        b(i, true);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.d8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.e8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
+                int i7 = i5 / 2;
+                int i8 = i6 + i7;
+                int i9 = (i3 / 2) + i7 + i4;
+                if (x <= i8 - i9 || x >= i8 + i9) {
+                    i++;
+                } else if (this.s.d8 != i) {
+                    this.s.d8 = i;
+                    this.s.N();
+                    invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.d8 != this.r) {
+                this.s.x1(1);
+            }
+            this.s.K6 = false;
+            return true;
+        }
+        return true;
     }
 }

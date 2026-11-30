@@ -1,35 +1,77 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ea4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ga4 a;
+public final class ea4 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
 
-    public ea4(ga4 ga4Var) {
-        this.a = ga4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ea4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ga4 ga4Var = this.a;
-        an8 an8Var = ga4Var.n;
-        TextView textView = ga4Var.h;
-        jy8 jy8Var = ga4Var.f;
-        if (ga4Var.x) {
-            jy8Var.setVisibility(4);
-            textView.setVisibility(4);
-            an8Var.setVisibility(0);
-        } else {
-            if (ga4Var.w) {
-                jy8Var.setVisibility(4);
-            } else {
-                textView.setVisibility(4);
-            }
-            an8Var.setVisibility(8);
+    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    if (mode == Integer.MIN_VALUE) {
+                        measuredWidth = Math.min(measuredWidth, size);
+                    }
+                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                    int measuredWidth2 = getMeasuredWidth();
+                    if (mode2 == Integer.MIN_VALUE) {
+                        measuredWidth2 = Math.min(measuredWidth2, size2);
+                    }
+                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

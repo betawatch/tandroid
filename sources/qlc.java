@@ -1,46 +1,53 @@
 // default package
 
 import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qlc implements j99, k99 {
-    public final /* synthetic */ wlc a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class qlc {
+    public final WeakReference a;
 
-    public /* synthetic */ qlc(wlc wlcVar) {
-        this.a = wlcVar;
+    public qlc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override // k99
-    public final boolean d(int i, View view) {
-        lfc lfcVar = this.a.b;
-        if (lfcVar == null) {
-            return false;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
         }
-        return ((Boolean) lfcVar.i(Integer.valueOf(((ulc) view).a.a), view)).booleanValue();
     }
 
-    @Override // j99
-    public final void h(float f, float f2, int i, View view) {
-        wlc wlcVar = this.a;
-        vlc vlcVar = wlcVar.E;
-        if (vlcVar == null || vlcVar.b()) {
-            ulc ulcVar = (ulc) view;
-            if (i != wlcVar.G || wlcVar.E == null) {
-                lfc lfcVar = wlcVar.m0;
-                if (lfcVar == null || !((Boolean) lfcVar.i(Integer.valueOf(ulcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    wlcVar.e(ulcVar.a.a, i);
-                }
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(tlc tlcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (tlcVar != null) {
+                view.animate().setListener(new xf8((Object) tlcVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
             }
         }
     }
 
-    @Override // j99
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // j99
-    public final void r(View view, float f, float f2) {
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
     }
 }

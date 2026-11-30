@@ -1,117 +1,45 @@
 // default package
 
-import android.os.Build;
-import android.text.Html;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.URLSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class ny2 {
-    public static SpannableStringBuilder a(String str) {
-        try {
-            Spanned fromHtml = Build.VERSION.SDK_INT >= 24 ? Html.fromHtml("<inject>" + str + "</inject>", 63, null, new ly2(new yk2((byte) 16))) : Html.fromHtml("<inject>" + str + "</inject>", null, new ly2(new yk2((byte) 16)));
-            if (fromHtml == null) {
-                return null;
-            }
-            Object[] spans = fromHtml.getSpans(0, fromHtml.length(), Object.class);
-            ArrayList arrayList = new ArrayList(spans.length);
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = new ArrayList();
-            for (Object obj : spans) {
-                int spanStart = fromHtml.getSpanStart(obj);
-                int spanEnd = fromHtml.getSpanEnd(obj);
-                if (obj instanceof StyleSpan) {
-                    int style = ((StyleSpan) obj).getStyle();
-                    if ((style & 1) > 0) {
-                        TLRPC.TL_messageEntityBold tL_messageEntityBold = new TLRPC.TL_messageEntityBold();
-                        tL_messageEntityBold.offset = spanStart;
-                        tL_messageEntityBold.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntityBold);
-                    }
-                    if ((style & 2) > 0) {
-                        TLRPC.TL_messageEntityItalic tL_messageEntityItalic = new TLRPC.TL_messageEntityItalic();
-                        tL_messageEntityItalic.offset = spanStart;
-                        tL_messageEntityItalic.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntityItalic);
-                    }
-                } else if (obj instanceof UnderlineSpan) {
-                    TLRPC.TL_messageEntityUnderline tL_messageEntityUnderline = new TLRPC.TL_messageEntityUnderline();
-                    tL_messageEntityUnderline.offset = spanStart;
-                    tL_messageEntityUnderline.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityUnderline);
-                } else if (obj instanceof StrikethroughSpan) {
-                    TLRPC.TL_messageEntityStrike tL_messageEntityStrike = new TLRPC.TL_messageEntityStrike();
-                    tL_messageEntityStrike.offset = spanStart;
-                    tL_messageEntityStrike.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityStrike);
-                } else if (obj instanceof my2) {
-                    my2 my2Var = (my2) obj;
-                    byte b = my2Var.a;
-                    if (b == 0) {
-                        TLRPC.TL_messageEntitySpoiler tL_messageEntitySpoiler = new TLRPC.TL_messageEntitySpoiler();
-                        tL_messageEntitySpoiler.offset = spanStart;
-                        tL_messageEntitySpoiler.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntitySpoiler);
-                    } else if (b == 1) {
-                        if (TextUtils.isEmpty(my2Var.b)) {
-                            TLRPC.TL_messageEntityPre tL_messageEntityPre = new TLRPC.TL_messageEntityPre();
-                            tL_messageEntityPre.offset = spanStart;
-                            tL_messageEntityPre.length = spanEnd - spanStart;
-                            arrayList.add(tL_messageEntityPre);
-                        } else {
-                            arrayList2.add(my2Var);
-                        }
-                    } else if (b == 2 || b == 3) {
-                        arrayList3.add(my2Var);
-                    }
-                } else if (obj instanceof hn) {
-                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                    hn hnVar = (hn) obj;
-                    tL_messageEntityCustomEmoji.document_id = hnVar.documentId;
-                    tL_messageEntityCustomEmoji.document = hnVar.document;
-                    tL_messageEntityCustomEmoji.offset = spanStart;
-                    tL_messageEntityCustomEmoji.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityCustomEmoji);
-                }
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            iu6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
-            for (Object obj2 : spans) {
-                if (obj2 instanceof URLSpan) {
-                    int spanStart2 = fromHtml.getSpanStart(obj2);
-                    int spanEnd2 = fromHtml.getSpanEnd(obj2);
-                    String charSequence = fromHtml.subSequence(spanStart2, spanEnd2).toString();
-                    String url = ((URLSpan) obj2).getURL();
-                    if (charSequence.equals(url)) {
-                        spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
-                    } else {
-                        spannableStringBuilder.setSpan(new kbc(url, null), spanStart2, spanEnd2, 33);
-                    }
-                }
-            }
-            iu6.a(null, spannableStringBuilder, arrayList);
-            for (int i = 0; i < arrayList2.size(); i++) {
-                my2 my2Var2 = (my2) arrayList2.get(i);
-                int spanStart3 = fromHtml.getSpanStart(my2Var2);
-                int spanEnd3 = fromHtml.getSpanEnd(my2Var2);
-                spannableStringBuilder.setSpan(new ql2(my2Var2.b, spannableStringBuilder.subSequence(spanStart3, spanEnd3).toString(), true), spanStart3, spanEnd3, 33);
-            }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                my2 my2Var3 = (my2) arrayList3.get(i2);
-                g49.e(spannableStringBuilder, fromHtml.getSpanStart(my2Var3), fromHtml.getSpanEnd(my2Var3), my2Var3.a == 3);
-            }
-            return spannableStringBuilder;
-        } catch (Exception e) {
-            fd4.e("Html.fromHtml", e);
-            return null;
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ny2 extends View {
+    public final my2 a;
+
+    public ny2(Context context, kqb kqbVar) {
+        super(context);
+        setVisibility(8);
+        my2 my2Var = new my2(this, true, kqbVar);
+        this.a = my2Var;
+        my2Var.F = true;
+    }
+
+    public float getEnterProgress() {
+        int i;
+        my2 my2Var = this.a;
+        float f = my2Var.l;
+        return (f == 1.0f || !((i = my2Var.c) == 0 || i == 1)) ? my2Var.h == 0 ? 0.0f : 1.0f : i == 0 ? f : 1.0f - f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.a(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    }
+
+    public void setGravity(int i) {
+        this.a.z = i;
+    }
+
+    public void setReverse(boolean z) {
+        this.a.C = z;
     }
 }

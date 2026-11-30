@@ -1,38 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class s59 extends df0 {
-    public final /* synthetic */ boolean H;
-    public final /* synthetic */ t59 I;
+public final class s59 extends LinearLayout {
+    public boolean a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public s59(t59 t59Var, Context context, int i) {
-        super(context);
-        this.I = t59Var;
-        this.H = i;
-    }
-
-    @Override // df0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        t59 t59Var = this.I;
-        d92 d92Var = t59Var.F;
-        x77 x77Var = t59.I;
-        if (!this.H) {
-            super.onDraw(canvas);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        o59 o59Var = null;
+        if (this.a) {
+            i3 = 0;
         } else {
-            d92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            q9b.h(t59Var.E, canvas, getImageReceiver(), d92Var);
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof w59) {
+                    o59Var = ((w59) getChildAt(i4)).e;
+                    if (o59Var.getAdapter().b() == o59Var.getChildCount()) {
+                        int childCount = o59Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            o59Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), 0), i2);
+                            if (o59Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = o59Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += gl.M(16.0f);
+                    }
+                }
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
+        int size = View.MeasureSpec.getSize(i);
+        if (size < gl.M(240.0f)) {
+            size = gl.M(240.0f);
+        }
+        if (size > gl.M(280.0f)) {
+            size = gl.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (o59Var != null) {
+            for (int i6 = 0; i6 < o59Var.getChildCount(); i6++) {
+                o59Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

@@ -1,30 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b32 implements fe, i32, fw4 {
-    public final /* synthetic */ k32 a;
+public final /* synthetic */ class b32 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c32 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ b32(k32 k32Var) {
-        this.a = k32Var;
+    public /* synthetic */ b32(c32 c32Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = c32Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // i32
-    public final void d(boolean z) {
-        k32 k32Var = this.a;
-        if (k32Var.O()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c32 c32Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                c32Var.getClass();
+                gl.d3(new b32(c32Var, str, i, (byte) 1));
+                break;
+            default:
+                c32 c32Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                c32Var2.getClass();
+                int i3 = pdc.t0;
+                Utilities.g.c(new jz0(c32Var2, str2, new ArrayList(uv2.r(i3).Z.values()), new ArrayList(uv2.r(i3).f0), i3, i2));
+                break;
         }
-        k32Var.K.d(0.0f);
-    }
-
-    @Override // fw4
-    public final Object j(Object obj) {
-        return Boolean.valueOf(this.a.b.o3.getKeyboardHeight() >= hm.L(20.0f));
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        this.a.b.dismiss();
     }
 }

@@ -1,120 +1,174 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.R;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class yra extends i2f {
-    public final n08 a = new n08();
-    public final ze1 b = new ze1();
-    public wvb c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yra {
+    public static HashMap n;
+    public final double a;
+    public final double b;
+    public final boolean c;
+    public final ot8 d;
+    public final ur5 e;
+    public xra f;
+    public final int g;
+    public final int h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
+    public final HashMap k = new HashMap();
+    public int l = 0;
+    public final wra m = new wra(this, 0);
 
-    @Override // i2f
-    public final yh7 b(ai7 ai7Var, ByteBuffer byteBuffer) {
-        wh7 asaVar;
-        long j;
-        wvb wvbVar = this.c;
-        if (wvbVar == null || ai7Var.r != wvbVar.e()) {
-            wvb wvbVar2 = new wvb(ai7Var.e);
-            this.c = wvbVar2;
-            wvbVar2.a(ai7Var.e - ai7Var.r);
+    /* JADX WARN: Multi-variable type inference failed */
+    public yra(int i, ot8 ot8Var, int i2, int i3) {
+        double d = 1.0d / ((int) gl.r);
+        this.a = d;
+        this.b = d * 4.0d;
+        this.c = i;
+        this.g = i2;
+        this.h = i3;
+        this.d = ot8Var;
+        ur5 ur5Var = new ur5((byte) 2, ot8Var.getContext(), this);
+        this.e = ur5Var;
+        ur5Var.setSurfaceTextureListener(new ws5(this, (byte) 3));
+        ur5Var.setOpaque(false);
+        ot8Var.addView(ur5Var);
+    }
+
+    public static yra d(int i, View view, ViewGroup viewGroup) {
+        int min;
+        if (view == null) {
+            return null;
         }
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        n08 n08Var = this.a;
-        n08Var.L(limit, array);
-        ze1 ze1Var = this.b;
-        ze1Var.j(limit, array);
-        ze1Var.n(39);
-        long f = (ze1Var.f(1) << 32) | ze1Var.f(32);
-        ze1Var.n(20);
-        int f2 = ze1Var.f(12);
-        int f3 = ze1Var.f(8);
-        n08Var.O(14);
-        if (f3 == 0) {
-            asaVar = new asa();
-        } else if (f3 == 255) {
-            long C = n08Var.C();
-            int i = f2 - 4;
-            n08Var.k(0, i, new byte[i]);
-            asaVar = new jq8(C, f, (byte) 0);
-        } else if (f3 == 4) {
-            int A = n08Var.A();
-            ArrayList arrayList = new ArrayList(A);
-            for (int i2 = 0; i2 < A; i2++) {
-                n08Var.C();
-                boolean z = (n08Var.A() & 128) != 0;
-                ArrayList arrayList2 = new ArrayList();
-                if (!z) {
-                    int A2 = n08Var.A();
-                    boolean z2 = (A2 & 64) != 0;
-                    boolean z3 = (A2 & 32) != 0;
-                    if (z2) {
-                        n08Var.C();
-                    } else {
-                        int A3 = n08Var.A();
-                        ArrayList arrayList3 = new ArrayList(A3);
-                        for (int i3 = 0; i3 < A3; i3++) {
-                            n08Var.A();
-                            n08Var.C();
-                            arrayList3.add(new i7f((byte) 26));
-                        }
-                        arrayList2 = arrayList3;
-                    }
-                    if (z3) {
-                        n08Var.A();
-                        n08Var.C();
-                    }
-                    n08Var.H();
-                    n08Var.A();
-                    n08Var.A();
-                }
-                arrayList.add(new ha9(arrayList2));
-            }
-            asaVar = new bsa(arrayList);
-        } else if (f3 == 5) {
-            wvb wvbVar3 = this.c;
-            n08Var.C();
-            boolean z4 = (n08Var.A() & 128) != 0;
-            List list = Collections.EMPTY_LIST;
-            if (z4) {
-                j = -9223372036854775807L;
+        HashMap hashMap = n;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            n = hashMap;
+        }
+        yra yraVar = (yra) hashMap.get(Integer.valueOf(i));
+        if (yraVar == null) {
+            int o = kha.o();
+            if (o == 1) {
+                Point point = gl.q;
+                min = Math.min(900, (int) (((point.x + point.y) / 2.0f) * 0.8f));
+            } else if (o != 2) {
+                Point point2 = gl.q;
+                min = Math.min(720, (int) (((point2.x + point2.y) / 2.0f) * 0.7f));
             } else {
-                int A4 = n08Var.A();
-                boolean z5 = (A4 & 64) != 0;
-                boolean z6 = (A4 & 32) != 0;
-                boolean z7 = (A4 & 16) != 0;
-                long d = (!z5 || z7) ? -9223372036854775807L : jq8.d(f, n08Var);
-                if (!z5) {
-                    int A5 = n08Var.A();
-                    ArrayList arrayList4 = new ArrayList(A5);
-                    for (int i4 = 0; i4 < A5; i4++) {
-                        n08Var.A();
-                        wvbVar3.b(!z7 ? jq8.d(f, n08Var) : -9223372036854775807L);
-                        arrayList4.add(new dee());
-                    }
-                    list = arrayList4;
-                }
-                if (z6) {
-                    n08Var.A();
-                    n08Var.C();
-                }
-                n08Var.H();
-                n08Var.A();
-                n08Var.A();
-                j = d;
+                Point point3 = gl.q;
+                min = Math.min(1280, (int) (((point3.x + point3.y) / 2.0f) * 1.0f));
             }
-            asaVar = new zra(j, wvbVar3.b(j), list);
-        } else if (f3 != 6) {
-            asaVar = null;
-        } else {
-            wvb wvbVar4 = this.c;
-            long d2 = jq8.d(f, n08Var);
-            asaVar = new jq8(d2, wvbVar4.b(d2), (byte) 1);
+            if (viewGroup == null) {
+                return null;
+            }
+            HashMap hashMap2 = n;
+            Integer valueOf = Integer.valueOf(i);
+            ot8 ot8Var = new ot8(viewGroup.getContext(), (byte) 10);
+            viewGroup.addView(ot8Var);
+            yra yraVar2 = new yra(i, ot8Var, min, min);
+            hashMap2.put(valueOf, yraVar2);
+            yraVar = yraVar2;
         }
-        return asaVar == null ? new yh7(new wh7[0]) : new yh7(asaVar);
+        yraVar.a(view);
+        return yraVar;
+    }
+
+    public static yra e(View view) {
+        Activity X = gl.X(view.getContext());
+        ViewGroup viewGroup = null;
+        if (X != null) {
+            View rootView = X.findViewById(R.id.content).getRootView();
+            if (rootView instanceof ViewGroup) {
+                viewGroup = (ViewGroup) rootView;
+            }
+        }
+        return d(0, view, viewGroup);
+    }
+
+    public static void f(boolean z) {
+        xra xraVar;
+        HashMap hashMap = n;
+        if (hashMap != null) {
+            for (yra yraVar : hashMap.values()) {
+                if (!yraVar.c && (xraVar = yraVar.f) != null) {
+                    xraVar.b = z;
+                }
+            }
+        }
+    }
+
+    public final void a(View view) {
+        if (this.i) {
+            return;
+        }
+        ArrayList arrayList = this.j;
+        if (arrayList.contains(view)) {
+            return;
+        }
+        arrayList.add(view);
+        int i = this.l;
+        this.l = i + 1;
+        this.k.put(view, Integer.valueOf(i));
+    }
+
+    public final void b(View view) {
+        this.j.remove(view);
+        this.k.remove(view);
+        if (this.i) {
+            return;
+        }
+        wra wraVar = this.m;
+        gl.r(wraVar);
+        gl.e3(wraVar, 30L);
+    }
+
+    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
+        if (canvas == null || view == null) {
+            return;
+        }
+        canvas.save();
+        Integer num = (Integer) this.k.get(view);
+        if (num == null) {
+            num = 0;
+        }
+        int i3 = this.g;
+        int i4 = this.h;
+        if (i > i3 || i2 > i4) {
+            float max = Math.max(i / i3, i2 / i4);
+            canvas.scale(max, max);
+        }
+        if (num.intValue() % 4 == 1) {
+            canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 2) {
+            canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        if (num.intValue() % 4 == 3) {
+            canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
+        }
+        ur5 ur5Var = this.e;
+        if (z) {
+            Bitmap bitmap = ur5Var.getBitmap();
+            if (bitmap != null) {
+                Paint paint = new Paint(7);
+                paint.setColor(-1);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                bitmap.recycle();
+            }
+        } else {
+            ur5Var.setAlpha(f);
+            ur5Var.draw(canvas);
+        }
+        canvas.restore();
     }
 }

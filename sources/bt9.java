@@ -1,35 +1,32 @@
 // default package
 
-import android.view.Surface;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class bt9 implements ju9 {
-    public final ct9 a;
-    public final ju9 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bt9 implements ed, it7 {
+    public final /* synthetic */ ot9 a;
 
-    public bt9(ct9 ct9Var, ju9 ju9Var) {
-        this.a = ct9Var;
-        this.b = ju9Var;
+    public /* synthetic */ bt9(ot9 ot9Var) {
+        this.a = ot9Var;
     }
 
-    @Override // ju9
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            hm.c3(new j89(this, (byte) 23));
+    @Override // it7
+    public final i5d S(View view, i5d i5dVar) {
+        lr5 g = i5dVar.a.g(647);
+        ot9 ot9Var = this.a;
+        ot9Var.R = g;
+        ot9Var.f.requestLayout();
+        return i5d.b;
+    }
+
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        this.b.a(i, i2);
-    }
-
-    @Override // ju9
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // ju9
-    public final Surface getSurface() {
-        return this.b.getSurface();
+        this.a.dismiss();
+        ep7.e().k(ep7.v2, new Object[0]);
     }
 }

@@ -1,74 +1,53 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class zx9 implements ServiceConnection {
-    public zm5 a;
-    public final /* synthetic */ ay9 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy9 b;
 
-    public zx9(ay9 ay9Var) {
-        this.b = ay9Var;
+    public /* synthetic */ zx9(cy9 cy9Var, byte b) {
+        this.a = b;
+        this.b = cy9Var;
     }
 
-    public final boolean a() {
-        return this.a != null;
-    }
-
-    public final boolean b(Intent intent, Bundle bundle) {
-        zm5 zm5Var = this.a;
-        if (zm5Var != null) {
-            xm5 xm5Var = (xm5) zm5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = zl2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = xm5Var.a(obtain, 1);
-            boolean z = a.readInt() != 0;
-            a.recycle();
-            if (z) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        zm5 xm5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
-        }
-        int i = ym5.a;
-        if (iBinder == null) {
-            xm5Var = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            xm5Var = queryLocalInterface instanceof zm5 ? (zm5) queryLocalInterface : new xm5(iBinder);
-        }
-        this.a = xm5Var;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cy9 cy9Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = rg7.a0(cy9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        ay9 ay9Var = new ay9();
+                        ay9Var.a = queryFinalized.stringValue(0);
+                        ay9Var.b = queryFinalized.intValue(1);
+                        arrayList.add(ay9Var);
+                        hashMap.put(ay9Var.a, ay9Var);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new sn7((byte) 20));
+                    gl.d3(new hp9((Object) cy9Var, (Object) arrayList, (Object) hashMap, (byte) 8));
+                    break;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    rg7.a0(cy9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                }
         }
     }
 }

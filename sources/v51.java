@@ -1,84 +1,13 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class v51 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+public final class v51 {
+    public final long a;
+    public int b;
 
-    public v51(lz7 lz7Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = lz7Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
-    }
-
-    public final float a(float f) {
-        return te4.A(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void c(boolean z) {
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 23));
-            this.g.addListener(new y7((byte) 9, (Object) this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(r53.f);
-                this.g.setDuration((long) (this.b * 60.0f));
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration((long) (this.c * 350.0f));
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
-        }
-    }
-
-    public v51(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public v51(View view) {
-        this(view, 1.0f, 5.0f);
+    public v51(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

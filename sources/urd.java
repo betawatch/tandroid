@@ -1,13 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class urd {
-    public static final urd c = new urd();
-    public volatile Thread a;
-    public volatile urd b;
+public final class urd extends mcc {
+    public static final Object c = new Object();
+    public Object b;
 
-    public urd() {
-        asd.h.d(this, Thread.currentThread());
+    public urd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        kr5.n();
+        return null;
     }
 }

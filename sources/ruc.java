@@ -1,35 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class ruc extends AnimatorListenerAdapter {
-    public final /* synthetic */ o22 a;
-    public final /* synthetic */ evc b;
-    public final /* synthetic */ suc c;
+public final /* synthetic */ class ruc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uuc b;
 
-    public ruc(suc sucVar, o22 o22Var, evc evcVar) {
-        this.c = sucVar;
-        this.a = o22Var;
-        this.b = evcVar;
+    public /* synthetic */ ruc(uuc uucVar, byte b) {
+        this.a = b;
+        this.b = uucVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            hm.t1(this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uuc uucVar = this.b;
+        switch (b) {
+            case 0:
+                uucVar.i();
+                break;
+            default:
+                Runnable runnable = uucVar.d0;
+                uucVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,19 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tbe implements et7 {
-    public static final tbe a = new tbe();
+public abstract class tbe {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    static {
-        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (obj instanceof tbe) {
+            byte[] bArr = ((obe) this).b;
+            int length = bArr.length << 3;
+            byte[] bArr2 = ((obe) ((tbe) obj)).b;
+            if (length == (bArr2.length << 3)) {
+                if (bArr.length == bArr2.length) {
+                    z = true;
+                    for (int i = 0; i < bArr.length; i++) {
+                        z &= bArr[i] == bArr2[i];
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final int hashCode() {
+        byte[] bArr = ((obe) this).b;
+        if ((bArr.length << 3) >= 32) {
+            int length = bArr.length;
+            if (length >= 4) {
+                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
+            }
+            wtb.i(b8f.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
+            return 0;
         }
-        throw null;
+        int i = bArr[0] & 255;
+        for (int i2 = 1; i2 < bArr.length; i2++) {
+            i |= (bArr[i2] & 255) << (i2 << 3);
+        }
+        return i;
+    }
+
+    public final String toString() {
+        byte[] bArr = ((obe) this).b;
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (byte b : bArr) {
+            char[] cArr = a;
+            sb.append(cArr[(b >> 4) & 15]);
+            sb.append(cArr[b & 15]);
+        }
+        return sb.toString();
     }
 }

@@ -1,57 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hj6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qj6 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class hj6 extends vp4 {
+    public final /* synthetic */ byte f;
 
-    public /* synthetic */ hj6(qj6 qj6Var, byte b) {
-        this.a = b;
-        this.b = qj6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hj6(qub qubVar, byte b) {
+        super(qubVar);
+        this.f = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qj6 qj6Var = this.b;
-        switch (b) {
+    @Override // vp4, qub
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
             case 0:
-                oj6 oj6Var = qj6Var.a;
-                rj6 rj6Var = qj6Var.h0;
-                oj6 oj6Var2 = qj6Var.b;
-                if (oj6Var2 != null) {
-                    if (rj6Var.d0) {
-                        oj6Var.clearFocus();
-                        oj6Var2.clearFocus();
-                    } else if (oj6Var.length() != 0) {
-                        oj6Var2.requestFocus();
-                        if (!qj6Var.U) {
-                            oj6Var2.setSelection(oj6Var2.length());
-                        }
-                        rj6Var.M1(oj6Var2);
-                    } else {
-                        oj6Var.requestFocus();
-                        rj6Var.M1(oj6Var);
-                    }
-                }
-                if (rj6Var.G == 0) {
-                    qj6Var.s();
-                    break;
-                }
-                break;
-            case 1:
-                qj6Var.postDelayed(new hj6(qj6Var, (byte) 2), 200L);
-                break;
-            case 2:
-                qj6Var.h(null);
-                break;
-            case 3:
-                qj6Var.t(true);
-                break;
+                qub qubVar = this.e;
+                int e = qubVar.e(i, i2, z);
+                return e == -1 ? qubVar.a(z) : e;
             default:
-                qj6Var.h0.M1(qj6Var.b);
-                break;
+                return super.e(i, i2, z);
+        }
+    }
+
+    @Override // vp4, qub
+    public final nub f(int i, nub nubVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, nubVar, z);
+                nubVar.f = true;
+                return nubVar;
+            default:
+                return super.f(i, nubVar, z);
+        }
+    }
+
+    @Override // vp4, qub
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                qub qubVar = this.e;
+                int k = qubVar.k(i, i2, z);
+                return k == -1 ? qubVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // vp4, qub
+    public final pub m(int i, pub pubVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, pubVar, j);
+                pubVar.j = true;
+                return pubVar;
+            default:
+                return super.m(i, pubVar, j);
         }
     }
 }

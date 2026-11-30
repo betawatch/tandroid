@@ -1,101 +1,95 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class mta implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ qw7 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+public final class mta extends gxa {
+    public final float[] H0;
+    Path I0;
+    public final float[] J0;
+    public final /* synthetic */ sta K0;
 
-    public mta(int i, EditTextBoldCursor editTextBoldCursor, qw7 qw7Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = qw7Var;
-        this.e = iArr;
-        this.f = textView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mta(sta staVar, Context context, kqb kqbVar, epa epaVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
+        super(context, kqbVar, epaVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
+        this.K0 = staVar;
+        this.H0 = new float[3];
+        this.I0 = new Path();
+        this.J0 = new float[8];
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
+    @Override // gxa
+    public final void d(mwa mwaVar) {
+        super.d(mwaVar);
+        this.K0.d1(true);
+    }
+
+    @Override // gxa, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.I0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // gxa
+    public final int getFinalHeight() {
+        return gl.M(315.0f);
+    }
+
+    @Override // gxa
+    public final float getRealHeight() {
+        return gl.M(315.0f);
+    }
+
+    @Override // gxa
+    public final void k(int i) {
+        sta staVar = this.K0;
+        ImageView imageView = staVar.i2;
+        ImageView imageView2 = staVar.h2;
+        if (imageView2 != null && pqb.F1(imageView2.getBackground(), i, false)) {
+            imageView2.invalidate();
         }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > ye7.t1(this.b).m4.V2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ye7.t1(this.b).m4.V2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    qw7 qw7Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    hm.A3(i, qw7Var, null);
-                } else if (d > 0.0d && d < ye7.t1(this.b).m4.U2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ye7.t1(this.b).m4.U2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    qw7 qw7Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    hm.A3(i2, qw7Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
-                }
+        if (imageView != null && pqb.F1(imageView.getBackground(), i, false)) {
+            imageView.invalidate();
+        }
+        for (c81 c81Var : staVar.U1) {
+            Drawable background = c81Var.getBackground();
+            hn hnVar = (hn) c81Var.d;
+            if (pqb.F1(background, i, false)) {
+                c81Var.invalidate();
             }
-        } catch (Exception unused2) {
-            d = 0.0d;
+            int f = en2.f(0.33f, i, -1);
+            float[] fArr = this.H0;
+            Color.colorToHSV(f, fArr);
+            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
+            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
+            int HSVToColor = Color.HSVToColor(fArr);
+            if (hnVar.getSizeableBackground() instanceof xwa) {
+                ((xwa) hnVar.getSizeableBackground()).b.setColor(HSVToColor);
+                hnVar.invalidate();
+            } else if (pqb.F1(hnVar.getSizeableBackground(), HSVToColor, false)) {
+                hnVar.invalidate();
+            }
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        dj0.h();
-        sb.append(dj0.f("USD", 2, (long) (d * ye7.t1(this.b).m4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = gl.M(12.0f);
+        float[] fArr = this.J0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.I0.rewind();
+        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

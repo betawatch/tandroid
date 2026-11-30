@@ -1,206 +1,91 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
-import java.util.Map;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ln5 implements wh7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+public final /* synthetic */ class ln5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ho5 b;
+    public final /* synthetic */ String c;
 
-    public ln5(int i, String str, String str2, String str3, boolean z, int i2) {
-        kze.f(i2 == -1 || i2 > 0);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
+    public /* synthetic */ ln5(ho5 ho5Var, String str, byte b) {
+        this.a = b;
+        this.b = ho5Var;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ln5 d(Map map) {
-        boolean z;
-        int i;
-        List list;
-        String str;
-        List list2;
-        String str2;
-        List list3;
-        String str3;
-        List list4;
-        boolean z2;
-        List list5;
-        int i2;
-        List list6 = (List) map.get("icy-br");
-        boolean z3 = true;
-        int i3 = -1;
-        if (list6 != null) {
-            String str4 = (String) list6.get(0);
-            try {
-                i2 = Integer.parseInt(str4) * 1000;
-                if (i2 > 0) {
-                    z = true;
-                } else {
-                    try {
-                        rid.f("IcyHeaders", "Invalid bitrate: " + str4);
-                        z = false;
-                        i2 = -1;
-                    } catch (NumberFormatException unused) {
-                        bq1.s("Invalid bitrate header: ", str4, "IcyHeaders");
-                        z = false;
-                        i = i2;
-                        list = (List) map.get("icy-genre");
-                        if (list == null) {
-                        }
-                        list2 = (List) map.get("icy-name");
-                        if (list2 == null) {
-                        }
-                        list3 = (List) map.get("icy-url");
-                        if (list3 == null) {
-                        }
-                        list4 = (List) map.get("icy-pub");
-                        if (list4 == null) {
-                        }
-                        list5 = (List) map.get("icy-metaint");
-                        if (list5 != null) {
-                        }
-                        int i4 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-            } catch (NumberFormatException unused2) {
-                i2 = -1;
-            }
-            i = i2;
-        } else {
-            z = false;
-            i = -1;
-        }
-        list = (List) map.get("icy-genre");
-        if (list == null) {
-            str = (String) list.get(0);
-            z = true;
-        } else {
-            str = null;
-        }
-        list2 = (List) map.get("icy-name");
-        if (list2 == null) {
-            str2 = (String) list2.get(0);
-            z = true;
-        } else {
-            str2 = null;
-        }
-        list3 = (List) map.get("icy-url");
-        if (list3 == null) {
-            str3 = (String) list3.get(0);
-            z = true;
-        } else {
-            str3 = null;
-        }
-        list4 = (List) map.get("icy-pub");
-        if (list4 == null) {
-            z2 = ((String) list4.get(0)).equals("1");
-            z = true;
-        } else {
-            z2 = false;
-        }
-        list5 = (List) map.get("icy-metaint");
-        if (list5 != null) {
-            String str5 = (String) list5.get(0);
-            try {
-                int parseInt = Integer.parseInt(str5);
-                if (parseInt > 0) {
-                    i3 = parseInt;
-                } else {
-                    try {
-                        rid.f("IcyHeaders", "Invalid metadata interval: " + str5);
-                        z3 = z;
-                    } catch (NumberFormatException unused3) {
-                        i3 = parseInt;
-                        bq1.s("Invalid metadata interval: ", str5, "IcyHeaders");
-                        int i42 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-                z = z3;
-            } catch (NumberFormatException unused4) {
-            }
-        }
-        int i422 = i3;
-        if (z) {
-            return new ln5(i, str, str2, str3, z2, i422);
-        }
-        return null;
-    }
-
-    @Override // wh7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // wh7
-    public final void b(jv6 jv6Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         String str = this.c;
-        if (str != null) {
-            jv6Var.H = str;
+        ho5 ho5Var = this.b;
+        switch (b) {
+            case 0:
+                vn5 vn5Var = (vn5) ho5Var.g.get(str);
+                if (vn5Var != null) {
+                    co5 co5Var = vn5Var.t;
+                    if (co5Var != null) {
+                        co5 co5Var2 = new co5(ho5Var, co5Var.a, co5Var.c);
+                        vn5Var.t = co5Var2;
+                        ho5Var.n.add(co5Var2);
+                    }
+                    ho5Var.Q(false);
+                    break;
+                }
+                break;
+            case 1:
+                vn5 vn5Var2 = (vn5) ho5Var.g.get(str);
+                if (vn5Var2 != null) {
+                    un5 un5Var = vn5Var2.s;
+                    if (un5Var != null) {
+                        un5 un5Var2 = new un5(ho5Var, un5Var.a);
+                        vn5Var2.s = un5Var2;
+                        ho5Var.o.add(un5Var2);
+                    }
+                    ho5Var.P(false);
+                    break;
+                }
+                break;
+            case 2:
+                vn5 vn5Var3 = (vn5) ho5Var.g.get(str);
+                if (vn5Var3 != null) {
+                    vn5Var3.c(null, null);
+                    break;
+                }
+                break;
+            case 3:
+                ho5Var.w.remove(str);
+                break;
+            default:
+                String x = ho5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(tc4.A(4), str2);
+                if (!file.exists()) {
+                    io5 g = io5.g(str);
+                    vn5 vn5Var4 = new vn5(ho5Var);
+                    vn5Var4.m = 1;
+                    vn5Var4.d = Utilities.a(str);
+                    vn5Var4.f = null;
+                    vn5Var4.i = g;
+                    vn5Var4.g = x;
+                    vn5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        vn5Var4.l = b2;
+                    }
+                    vn5Var4.e = str2;
+                    ho5Var.g.put(str2, vn5Var4);
+                    vn5Var4.q = new File(tc4.A(4), me4.o(Utilities.a(g.g), "_temp.jpg"));
+                    vn5Var4.p = file;
+                    un5 un5Var3 = new un5(ho5Var, vn5Var4);
+                    vn5Var4.s = un5Var3;
+                    ho5Var.o.add(un5Var3);
+                    ho5Var.P(false);
+                    break;
+                }
+                break;
         }
-        String str2 = this.b;
-        if (str2 != null) {
-            jv6Var.F = str2;
-        }
-    }
-
-    @Override // wh7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ln5.class == obj.getClass()) {
-            ln5 ln5Var = (ln5) obj;
-            if (this.a == ln5Var.a && Objects.equals(this.b, ln5Var.b) && Objects.equals(this.c, ln5Var.c) && Objects.equals(this.d, ln5Var.d) && this.e == ln5Var.e && this.f == ln5Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = (527 + this.a) * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.d;
-        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

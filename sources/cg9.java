@@ -1,54 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fg9 b;
-
-    public /* synthetic */ cg9(fg9 fg9Var, byte b) {
-        this.a = b;
-        this.b = fg9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fg9 fg9Var = this.b;
-        switch (b) {
-            case 0:
-                yf9 yf9Var = fg9Var.c;
-                if (!yf9Var.k.isEmpty()) {
-                    yf9Var.k.clear();
-                    yf9Var.p();
-                    break;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class cg9 extends b4 {
+    public final boolean m(a96 a96Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (a96Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(a96Var))) {
+                    b4.e(this);
+                    return true;
                 }
-                break;
-            case 1:
-                yf9 yf9Var2 = fg9Var.c;
-                if (!yf9Var2.l.isEmpty()) {
-                    yf9Var2.l.clear();
-                    yf9Var2.p();
-                    break;
+                return false;
+            }
+            y3 y3Var = new y3(this, a96Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    a96Var.b(y3Var, yo3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
                 }
-                break;
-            case 2:
-                yf9 yf9Var3 = fg9Var.c;
-                if (!yf9Var3.m.isEmpty()) {
-                    yf9Var3.m.clear();
-                    yf9Var3.p();
-                    break;
-                }
-                break;
-            case 3:
-                fg9Var.c.t(xf9.a);
-                break;
-            case 4:
-                fg9Var.c.t(xf9.b);
-                break;
-            default:
-                fg9Var.c.t(xf9.c);
-                break;
+            }
+            obj = this.a;
         }
+        if (obj instanceof u3) {
+            a96Var.cancel(((u3) obj).a);
+        }
+        return false;
     }
 }

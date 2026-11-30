@@ -1,30 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d59 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp0 b;
-    public final /* synthetic */ t49 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class d59 {
+    public final gv4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public /* synthetic */ d59(jp0 jp0Var, t49 t49Var, byte b) {
-        this.a = b;
-        this.b = jp0Var;
-        this.c = t49Var;
+    public d59(gv4 gv4Var, String str, Object[] objArr) {
+        this.a = gv4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        t49 t49Var = this.c;
-        jp0 jp0Var = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new d59(jp0Var, t49Var, (byte) 1));
-                break;
-            default:
-                jp0Var.removeView(t49Var);
-                break;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

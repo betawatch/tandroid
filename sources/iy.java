@@ -1,38 +1,40 @@
 // default package
 
-import org.telegram.ui.NotificationsSettingsActivity;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class iy implements Runnable {
+public final /* synthetic */ class iy implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ty b;
 
-    public /* synthetic */ iy(Object obj, byte b) {
+    public /* synthetic */ iy(ty tyVar, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = tyVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj = this.c;
+        ty tyVar = this.b;
         switch (b) {
             case 0:
-                this.b = false;
+                tyVar.dismiss();
                 break;
             case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((zv1) obj).presentFragment(new NotificationsSettingsActivity());
+                int value = tyVar.X1.getValue();
+                int e = (int) tyVar.g2.e();
+                if (value >= e) {
+                    tyVar.c1(value);
+                    break;
+                } else {
+                    gl.A3(tyVar.V1);
+                    b00.v(sc6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new e31(tyVar.c, tyVar.J0), R.raw.info, 36);
                     break;
                 }
-                break;
             default:
-                ns7 ns7Var = (ns7) obj;
-                ns7Var.a(this.b);
-                ns7Var.postDelayed(this, ns7Var.N);
+                tyVar.X1.setValueAnimated((int) tyVar.g2.e());
                 break;
         }
     }

@@ -1,27 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class pk {
-    public static final pk a;
-    public static final pk b;
-    public static final /* synthetic */ pk[] c;
+public final /* synthetic */ class pk implements PixelCopy.OnPixelCopyFinishedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        pk pkVar = new pk("STARS", 0);
-        a = pkVar;
-        pk pkVar2 = new pk("TON", 1);
-        b = pkVar2;
-        c = new pk[]{pkVar, pkVar2};
+    public /* synthetic */ pk(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static pk valueOf(String str) {
-        return (pk) Enum.valueOf(pk.class, str);
-    }
-
-    public static pk[] values() {
-        return (pk[]) c.clone();
+    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                ((CountDownLatch) obj).countDown();
+                break;
+            default:
+                ((Runnable) obj).run();
+                break;
+        }
     }
 }

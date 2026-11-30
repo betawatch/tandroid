@@ -1,133 +1,99 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class nve extends qle {
-    private static Map<Object, nve> zzd = new ConcurrentHashMap();
-    protected q7f zzb;
-    private int zzc;
-
-    public nve() {
-        this.zza = 0;
-        this.zzb = q7f.f;
-        this.zzc = -1;
+public abstract class nve {
+    public static long a(long j, long j2) {
+        long j3 = j + j2;
+        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
+            return j3;
+        }
+        throw new ArithmeticException(uv6.p(km8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
-    public static Object e(Method method, nve nveVar, Object... objArr) {
-        try {
-            return method.invoke(nveVar, objArr);
-        } catch (IllegalAccessException e) {
-            okb.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        if (j4 == 0) {
+            return j3;
+        }
+        int i = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (bj6.a[roundingMode.ordinal()]) {
+            case 1:
+                zve.b(j4 == 0);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i >= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 4:
+                return j3 + i;
+            case 5:
+                if (i <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                long abs2 = abs - (Math.abs(j2) - abs);
+                if (abs2 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (abs2 <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            default:
+                kr5.f();
+                return 0L;
+        }
+    }
+
+    public static long c(long j, long j2) {
+        zve.a(j, "a");
+        zve.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
+    }
+
+    public static long d(long j, long j2) {
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
+        }
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
+            long j4 = j * j2;
+            if (j == 0 || j4 / j == j2) {
+                return j4;
             }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            okb.h("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
         }
-    }
-
-    public static nve f(Class cls) {
-        nve nveVar = zzd.get(cls);
-        if (nveVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                nveVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                et3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (nveVar != null) {
-            return nveVar;
-        }
-        try {
-            nve nveVar2 = (nve) ((nve) j8f.a.allocateInstance(cls)).d(6);
-            if (nveVar2 != null) {
-                zzd.put(cls, nveVar2);
-                return nveVar2;
-            }
-            okb.c();
-            return null;
-        } catch (InstantiationException e2) {
-            ou9.i(e2);
-            return null;
-        }
-    }
-
-    public static void g(Class cls, nve nveVar) {
-        zzd.put(cls, nveVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [wve, zwe] */
-    public static zwe i() {
-        return wve.d;
-    }
-
-    @Override // qle
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // qle
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        f4f f4fVar = f4f.c;
-        f4fVar.getClass();
-        return f4fVar.a(getClass()).f(this, (nve) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        f4f f4fVar = f4f.c;
-        f4fVar.getClass();
-        int zzb = f4fVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        f4f f4fVar = f4f.c;
-        f4fVar.getClass();
-        int g = f4fVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        lsd.c(this, sb, 0);
-        return sb.toString();
+        return j3;
     }
 }

@@ -1,76 +1,62 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class lq5 extends jh0 implements Serializable {
-    public final transient gc9 e;
-    public final transient int f;
+public final class lq5 implements p1a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final kq5 d;
 
-    public lq5(gc9 gc9Var, int i) {
-        this.e = gc9Var;
-        this.f = i;
+    public lq5(long j, long j2, long j3) {
+        this.d = new kq5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = zwe.a(j3 - j2, j);
     }
 
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
+    @Override // p1a
+    public final long a() {
+        return this.b;
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new qq5(this);
+    @Override // p1a
+    public final long b() {
+        return this.a;
     }
 
-    @Override // r3
-    public final Collection g() {
-        return (eq5) super.g();
+    @Override // k1a
+    public final boolean c() {
+        return this.d.c();
     }
 
-    @Override // r3
-    public final Iterator h() {
-        return new pq5(this);
+    @Override // k1a
+    public final boolean d() {
+        return false;
     }
 
-    @Override // r3
-    public final Collection i(Object obj) {
-        kq5 kq5Var = (kq5) this.e.get(obj);
-        if (kq5Var != null) {
-            return kq5Var;
+    @Override // k1a
+    public final j1a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override // p1a
+    public final long f(long j) {
+        kq5 kq5Var = this.d;
+        dd ddVar = kq5Var.b;
+        if (ddVar.b == 0) {
+            return -9223372036854775807L;
         }
-        iq5 iq5Var = kq5.b;
-        return bc9.e;
+        return ddVar.h0(xec.c(kq5Var.a, j));
     }
 
-    @Override // r3
-    public final Set j() {
-        gc9 gc9Var = this.e;
-        wq5 wq5Var = gc9Var.b;
-        if (wq5Var != null) {
-            return wq5Var;
-        }
-        ec9 d = gc9Var.d();
-        gc9Var.b = d;
-        return d;
+    @Override // p1a
+    public final int g() {
+        return this.c;
     }
 
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.f;
-    }
-
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public oq5 a() {
-        return this.e;
+    @Override // k1a
+    public final long h() {
+        return this.d.c;
     }
 }

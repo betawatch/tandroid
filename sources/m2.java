@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class m2 extends usd {
+public final class m2 extends esd {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class m2 extends usd {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // usd
+    @Override // esd
     public final boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class m2 extends usd {
         return false;
     }
 
-    @Override // usd
+    @Override // esd
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class m2 extends usd {
         return false;
     }
 
-    @Override // usd
+    @Override // esd
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,22 +55,22 @@ public final class m2 extends usd {
         return false;
     }
 
-    @Override // usd
+    @Override // esd
     public final l2 d(u2 u2Var) {
         return (l2) this.d.getAndSet(u2Var, l2.d);
     }
 
-    @Override // usd
+    @Override // esd
     public final t2 e(u2 u2Var) {
         return (t2) this.c.getAndSet(u2Var, t2.c);
     }
 
-    @Override // usd
+    @Override // esd
     public final void f(t2 t2Var, t2 t2Var2) {
         this.b.lazySet(t2Var, t2Var2);
     }
 
-    @Override // usd
+    @Override // esd
     public final void g(t2 t2Var, Thread thread) {
         this.a.lazySet(t2Var, thread);
     }

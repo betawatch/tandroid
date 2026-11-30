@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class cda {
-    public final String a;
+import org.telegram.ui.SessionsActivity;
 
-    public cda(String str) {
-        str.getClass();
-        this.a = str;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cda implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
+
+    public /* synthetic */ cda(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.n0(z);
+                break;
+            default:
+                sessionsActivity.n0(z);
+                break;
         }
-        return (obj instanceof cda) && pt5.a(this.a, ((cda) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

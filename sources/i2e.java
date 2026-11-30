@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class i2e implements et7 {
-    public static final i2e a = new i2e();
+public interface i2e {
+    Object a();
 
-    static {
-        yqb.y(yqb.n(ifd.class, new fed(1)));
-    }
+    void b(Object obj);
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
+
+    void d(jqd jqdVar, jqd jqdVar2);
+
+    int e(jqd jqdVar);
+
+    boolean f(jqd jqdVar, jqd jqdVar2);
+
+    boolean g(Object obj);
 }

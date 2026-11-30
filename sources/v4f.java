@@ -1,41 +1,19 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class v4f {
-    public static s9c a(s9c s9cVar, String[] strArr, Map map) {
-        int i = 0;
-        if (s9cVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (s9c) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                s9c s9cVar2 = new s9c();
-                int length = strArr.length;
-                while (i < length) {
-                    s9cVar2.a((s9c) map.get(strArr[i]));
-                    i++;
-                }
-                return s9cVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                s9cVar.a((s9c) map.get(strArr[0]));
-                return s9cVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    s9cVar.a((s9c) map.get(strArr[i]));
-                    i++;
-                }
-            }
+public final class v4f implements us7 {
+    public static final v4f a = new v4f();
+
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return s9cVar;
+        throw null;
     }
 }

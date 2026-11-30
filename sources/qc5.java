@@ -1,116 +1,154 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qc5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+public final class qc5 extends k99 {
+    public dd2 c;
+    public final int d;
+    public ArrayList f;
+    public d85 h;
+    public final ha5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public qc5(int i) {
-        this.i = i;
+    public qc5(dd2 dd2Var, int i, ha5 ha5Var) {
+        this.c = dd2Var;
+        this.d = i;
+        this.n = ha5Var;
     }
 
-    public final void a(float f) {
-        int i = this.i;
-        if (i == 0) {
-            int i2 = this.j;
-            int i3 = brb.Kh;
-            if (i2 != brb.w0(null, i3, false) || this.k != brb.w0(null, brb.Lh, false)) {
-                int w0 = brb.w0(null, i3, false);
-                this.j = w0;
-                int w02 = brb.w0(null, brb.Lh, false);
-                this.k = w02;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return false;
+    }
+
+    public final void E(oa5 oa5Var, boolean z) {
+        if (z) {
+            if (oa5Var.getRenderer() == null) {
+                oa5Var.setRenderer(hb5.c(this.f, this.h, null, null, oa5Var, oa5Var.getParticipant(), this.c, this.n));
             }
-        } else if (i == 1) {
-            int i4 = this.j;
-            int i5 = brb.Mh;
-            if (i4 != brb.w0(null, i5, false) || this.k != brb.w0(null, brb.Nh, false)) {
-                int w03 = brb.w0(null, i5, false);
-                this.j = w03;
-                int w04 = brb.w0(null, brb.Nh, false);
-                this.k = w04;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
+        } else if (oa5Var.getRenderer() != null) {
+            oa5Var.getRenderer().setTabletGridView(null);
+            oa5Var.setRenderer(null);
+        }
+    }
+
+    public final int F() {
+        l99 l99Var = this.n.f4;
+        int size = this.e.size();
+        return size <= 1 ? l99Var.getMeasuredHeight() : size <= 4 ? l99Var.getMeasuredHeight() / 2 : (int) (l99Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, d85 d85Var) {
+        this.f = arrayList;
+        this.h = d85Var;
+    }
+
+    public final void H(l99 l99Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < l99Var.getChildCount(); i++) {
+                View childAt = l99Var.getChildAt(i);
+                if (childAt instanceof oa5) {
+                    oa5 oa5Var = (oa5) childAt;
+                    if (oa5Var.getParticipant() != null) {
+                        E(oa5Var, z);
+                    }
+                }
             }
+        }
+    }
+
+    public final void I(l99 l99Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        if (!z) {
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            f();
         } else {
-            if (i != 3) {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            zz7.a(new jk3(this, arrayList2, (byte) 2), true).c(this);
+            gl.W3(l99Var);
+        }
+    }
+
+    @Override // r99
+    public final int b() {
+        return this.e.size();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0027, code lost:
+    
+        if (r7 != 1) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    @Override // r99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(na9 na9Var, int i) {
+        int i2;
+        oa5 oa5Var = (oa5) na9Var.a;
+        ed2 participant = oa5Var.getParticipant();
+        ArrayList arrayList = this.e;
+        ed2 ed2Var = (ed2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((ed2) arrayList.get(i)).a;
+        int size = arrayList.size();
+        if (size > 1 && size != 2) {
+            i2 = 3;
+            if (size == 3) {
+                if (i != 0) {
+                }
+            }
+            oa5Var.a = i2;
+            oa5Var.b = this;
+            if (oa5Var.getMeasuredHeight() != F()) {
+                oa5Var.requestLayout();
+            }
+            k5.a(this.d);
+            TLRPC.Peer peer = this.c.J;
+            oa5Var.d = ed2Var;
+            if (participant == null && !participant.equals(ed2Var) && oa5Var.e && oa5Var.getRenderer() != null) {
+                E(oa5Var, false);
+                E(oa5Var, true);
+                return;
+            } else {
+                if (oa5Var.getRenderer() == null) {
+                    oa5Var.getRenderer().j(true);
+                    return;
+                }
                 return;
             }
-            int i6 = this.j;
-            int i7 = brb.Zh;
-            if (i6 != brb.w0(null, i7, false) || this.k != brb.w0(null, brb.ai, false) || this.l != brb.w0(null, brb.bi, false)) {
-                int w05 = brb.w0(null, brb.ai, false);
-                this.k = w05;
-                int w06 = brb.w0(null, brb.bi, false);
-                this.l = w06;
-                int w07 = brb.w0(null, i7, false);
-                this.j = w07;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, (float[]) null, Shader.TileMode.CLAMP);
-            }
         }
-        int L = hm.L(130.0f);
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(700) + 500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                b();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            b();
+        i2 = 6;
+        oa5Var.a = i2;
+        oa5Var.b = this;
+        if (oa5Var.getMeasuredHeight() != F()) {
         }
-        float i8 = ht2.i(0.32f, f, 16.0f, this.f);
-        this.f = i8;
-        float f3 = this.e;
-        if (i8 > f3) {
-            this.f = f3;
-            i8 = f3;
+        k5.a(this.d);
+        TLRPC.Peer peer2 = this.c.J;
+        oa5Var.d = ed2Var;
+        if (participant == null) {
         }
-        float interpolation = r53.g.getInterpolation(i8 / f3);
-        float f4 = L;
-        float f5 = this.c;
-        float f6 = ((((this.a - f5) * interpolation) + f5) * f4) - 200.0f;
-        float f7 = this.d;
-        float f8 = ((((this.b - f7) * interpolation) + f7) * f4) - 200.0f;
-        float f9 = (f4 / 400.0f) * (i == 3 ? 2.0f : 1.5f);
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f6, f8);
-        matrix.postScale(f9, f9, f6 + 200.0f, f8 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+        if (oa5Var.getRenderer() == null) {
+        }
     }
 
-    public final void b() {
-        int i = this.i;
-        if (i == 0) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = ow6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
-            this.b = ow6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
-        } else if (i == 3) {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = ow6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
-            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
-        } else {
-            SecureRandom secureRandom3 = Utilities.b;
-            this.a = b10.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom3.nextInt(100) / 100.0f;
-        }
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        return new v89(new ba5(this, viewGroup.getContext()));
     }
 }

@@ -1,55 +1,62 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lo5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class lo5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public /* synthetic */ lo5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                op7.f(i).k(op7.V1, str, Boolean.valueOf(z));
-                break;
-            default:
-                o3d o3dVar = (o3d) r3d.a.get(str);
-                if (o3dVar != null && o3dVar.v != null) {
-                    if (!r3d.g.contains(o3dVar)) {
-                        o3dVar.M = i;
-                        o3dVar.N = z;
-                        ArrayList arrayList = r3d.f;
-                        arrayList.remove(o3dVar);
-                        arrayList.add(o3dVar);
-                        r3d.o();
-                        break;
-                    } else {
-                        o3dVar.M = i;
-                        o3dVar.v.m(i);
-                        break;
-                    }
-                }
-                break;
+    public lo5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            ho5.z().D(this.a);
         }
     }
 
-    public /* synthetic */ lo5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = ho5.z().l(this.a);
+        if (!ho5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof j49) {
+                        ((j49) drawable).x(false);
+                    } else if (drawable instanceof km) {
+                        ((km) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public lo5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

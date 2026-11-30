@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jmd extends cid {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class jmd implements Serializable {
+    public final Object a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jmd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public jmd(Object obj) {
+        this.a = obj;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        oaf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean equals(Object obj) {
+        if (obj instanceof jmd) {
+            return w7f.a(this.a, ((jmd) obj).a);
+        }
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return me4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

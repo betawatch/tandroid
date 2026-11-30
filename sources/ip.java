@@ -1,58 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ip extends c4 {
-    public static final Parcelable.Creator<ip> CREATOR = g41.b;
-    public static final ip d;
-    public final ir2 a;
-    public final boolean b;
-    public boolean c;
+public final class ip {
+    public final TextView a;
+    public final jj3 b;
 
-    static {
-        ip ipVar = new ip(null, false);
-        ipVar.c = false;
-        d = ipVar;
+    public ip(TextView textView) {
+        this.a = textView;
+        this.b = new jj3(textView);
     }
 
-    public ip(ir2 ir2Var, boolean z) {
-        this.a = ir2Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ip)) {
-            return false;
+    public final void a(AttributeSet attributeSet, int i) {
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, e49.i, i, 0);
+        try {
+            boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
+            obtainStyledAttributes.recycle();
+            c(z);
+        } catch (Throwable th) {
+            obtainStyledAttributes.recycle();
+            throw th;
         }
-        ip ipVar = (ip) obj;
-        return fye.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
+    public final void b(boolean z) {
+        ((sme) this.b.b).b(z);
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        return ow6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        if (this.c) {
-            parcel.setDataPosition(parcel.dataPosition() - 4);
-            parcel.setDataSize(parcel.dataSize() - 4);
-            return;
-        }
-        parcel.writeInt(-204102970);
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 1, this.a, i);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.s(parcel, r);
+    public final void c(boolean z) {
+        ((sme) this.b.b).c(z);
     }
 }

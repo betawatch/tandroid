@@ -1,145 +1,377 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ki1 extends FrameLayout implements tqb {
-    public yoa a;
-    public qnb b;
-    public um c;
-    public wqb d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ki1 extends oib implements ft4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public final void a(int i, int i2, boolean z) {
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = brb.v0(brb.r8[i2], this.d);
-        } else {
-            ye7 t1 = ye7.t1(i);
-            pe7 pe7Var = z ? t1.F3 : t1.G3;
-            b(pe7Var != null ? pe7Var.d(i2) : null);
-        }
-        invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ki1(Object obj, Object obj2, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    public final void b(oe7 oe7Var) {
-        wqb wqbVar = this.d;
-        if (oe7Var != null) {
-            this.f = oe7Var.e(0, wqbVar);
-            return;
-        }
-        int i = brb.s8;
-        if (hm.B(brb.v0(i, wqbVar)) > 0.8f) {
-            this.f = brb.v0(brb.n6, wqbVar);
-        } else if (hm.B(brb.v0(i, wqbVar)) < 0.2f) {
-            this.f = brb.p1(0.5f, brb.v0(brb.A8, wqbVar));
-        } else {
-            this.f = brb.v(brb.v0(brb.d6, wqbVar), brb.p1(0.7f, p68.z0(brb.v0(i, wqbVar))));
-        }
-    }
-
-    public final void c(long j, boolean z, boolean z2) {
-        um umVar = this.c;
-        if (j == 0) {
-            umVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new qnb(nd6.M0(2131752245, null), 16.0f, null);
-            }
-        } else {
-            umVar.j(j, z2);
-            this.b = null;
-        }
-        umVar.m(z, z2);
-    }
-
-    public final void d(TLRPC.Document document) {
-        um umVar = this.c;
-        if (document == null) {
-            umVar.g(null, false);
-            if (this.b == null) {
-                this.b = new qnb(nd6.M0(2131752245, null), 16.0f, null);
-            }
-        } else {
-            umVar.i(document, false);
-            this.b = null;
-        }
-        umVar.m(false, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        wqb wqbVar = this.d;
-        super.dispatchDraw(canvas);
-        f();
-        um umVar = this.c;
-        umVar.k(Integer.valueOf(this.f));
-        qnb qnbVar = this.b;
-        if (qnbVar != null) {
-            canvas2 = canvas;
-            qnbVar.c((getMeasuredWidth() - this.b.j()) - hm.L(19.0f), getMeasuredHeight() / 2.0f, 1.0f, brb.v0(brb.q6, wqbVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            umVar.draw(canvas2);
-        }
-        if (this.e) {
-            Paint d = wqbVar != null ? wqbVar.d("paintDivider") : brb.j0;
-            if (d != null) {
-                canvas2.drawLine(nd6.a0 ? 0.0f : hm.L(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(23.0f) : 0), getMeasuredHeight() - 1, d);
-            }
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ki1 ki1Var = new ki1((li1) obj2, ix2Var, (byte) 0);
+                ki1Var.c = obj;
+                return ki1Var;
+            case 1:
+                ki1 ki1Var2 = new ki1((li1) obj2, ix2Var, (byte) 1);
+                ki1Var2.c = obj;
+                return ki1Var2;
+            case 2:
+                ki1 ki1Var3 = new ki1((z6a) obj2, ix2Var, (byte) 2);
+                ki1Var3.c = obj;
+                return ki1Var3;
+            case 3:
+                ki1 ki1Var4 = new ki1((List) obj2, ix2Var, (byte) 3);
+                ki1Var4.c = obj;
+                return ki1Var4;
+            case 4:
+                return new ki1((ft4) this.c, (t63) obj2, ix2Var, (byte) 4);
+            case 5:
+                ki1 ki1Var5 = new ki1((x83) obj2, ix2Var, (byte) 5);
+                ki1Var5.c = obj;
+                return ki1Var5;
+            case 6:
+                return new ki1((bw5) this.c, (rs4) obj2, ix2Var, (byte) 6);
+            case 7:
+                ki1 ki1Var6 = new ki1((ic9) obj2, ix2Var, (byte) 7);
+                ki1Var6.c = obj;
+                return ki1Var6;
+            default:
+                ki1 ki1Var7 = new ki1((kn4) obj2, ix2Var, (byte) 8);
+                ki1Var7.c = obj;
+                return ki1Var7;
         }
     }
 
-    public final void e(int i) {
-        yoa yoaVar = this.a;
-        if (i <= 0) {
-            yoaVar.i(null);
-            return;
-        }
-        yoaVar.i(new id(i, this.d, getContext(), false));
-        yoaVar.setDrawablePadding(hm.L(6.0f));
-    }
-
-    public final void f() {
-        um umVar = this.c;
-        umVar.setBounds((getWidth() - umVar.s) - hm.L(21.0f), (getHeight() - umVar.s) / 2, getWidth() - hm.L(21.0f), (getHeight() + umVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        yoa yoaVar = this.a;
-        if (yoaVar != null) {
-            yoaVar.setTextColor(brb.v0(brb.G6, this.d));
+    @Override // ft4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        switch (b) {
+            case 0:
+                return ((ki1) create((yq8) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 1:
+                return ((ki1) create((kn4) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 2:
+                return ((ki1) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 3:
+                return ((ki1) create((a83) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 4:
+                return ((ki1) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 5:
+                return ((ki1) create((o47) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 6:
+                return ((ki1) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 7:
+                return ((ki1) create((JSONObject) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            default:
+                return ((ki1) create(obj, (ix2) obj2)).invokeSuspend(xbcVar);
         }
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Code restructure failed: missing block: B:174:0x0253, code lost:
+    
+        if (r0 == r6) goto L148;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:175:0x0260, code lost:
+    
+        r0 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:181:0x025e, code lost:
+    
+        if (r0 != r6) goto L147;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00d5  */
+    /* JADX WARN: Type inference failed for: r7v0, types: [ix2] */
+    /* JADX WARN: Type inference failed for: r7v7 */
+    @Override // qf0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Object invoke;
+        Object qg9Var;
+        Object a;
+        Boolean bool;
+        Double d;
+        Integer num;
+        Integer num2;
+        Double d2;
+        Boolean bool2;
+        byte b = this.a;
+        Object obj2 = xbc.a;
+        Object obj3 = this.d;
+        byte b2 = 1;
+        ey2 ey2Var = ey2.a;
+        Integer num3 = 0;
+        r7 = null;
+        Integer num4 = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        k0f.b(obj);
+                        return obj2;
+                    }
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                k0f.b(obj);
+                yq8 yq8Var = (yq8) this.c;
+                li1 li1Var = (li1) obj3;
+                this.b = true;
+                switch (li1Var.d) {
+                    case 0:
+                        invoke = ((j83) li1Var.e).invoke(yq8Var, this);
+                        break;
+                    default:
+                        invoke = ((jn4) li1Var.e).k(new qaa(yq8Var), this);
+                        if (invoke != ey2Var) {
+                            invoke = obj2;
+                            break;
+                        }
+                        break;
+                }
+                return invoke == ey2Var ? ey2Var : obj2;
+            case 1:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        k0f.b(obj);
+                        return obj2;
+                    }
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                k0f.b(obj);
+                kn4 kn4Var = (kn4) this.c;
+                this.b = true;
+                Object k = ((jn4) ((li1) obj3).e).k(kn4Var, this);
+                if (k != ey2Var) {
+                    k = obj2;
+                }
+                return k == ey2Var ? ey2Var : obj2;
+            case 2:
+                boolean z3 = this.b;
+                try {
+                    if (!z3) {
+                        k0f.b(obj);
+                        z6a z6aVar = (z6a) obj3;
+                        this.b = true;
+                        if (z6aVar.a(this, obj2) == ey2Var) {
+                            return ey2Var;
+                        }
+                    } else {
+                        if (!z3) {
+                            wtb.i("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        k0f.b(obj);
+                    }
+                    qg9Var = obj2;
+                } catch (Throwable th) {
+                    qg9Var = new qg9(th);
+                }
+                if (qg9Var instanceof qg9) {
+                    obj2 = new pj1(rg9.a(qg9Var));
+                }
+                return new rj1(obj2);
+            case 3:
+                boolean z4 = this.b;
+                if (!z4) {
+                    k0f.b(obj);
+                    a83 a83Var = (a83) this.c;
+                    this.b = true;
+                    return yl6.c.O((List) obj3, a83Var, this) == ey2Var ? ey2Var : obj2;
+                }
+                if (z4) {
+                    k0f.b(obj);
+                    return obj2;
+                }
+                wtb.i("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 4:
+                boolean z5 = this.b;
+                if (z5) {
+                    if (z5) {
+                        k0f.b(obj);
+                        return obj;
+                    }
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                k0f.b(obj);
+                ft4 ft4Var = (ft4) this.c;
+                Object obj4 = ((t63) obj3).b;
+                this.b = true;
+                Object invoke2 = ft4Var.invoke(obj4, this);
+                return invoke2 == ey2Var ? ey2Var : invoke2;
+            case 5:
+                boolean z6 = this.b;
+                if (!z6) {
+                    k0f.b(obj);
+                    o47 o47Var = (o47) this.c;
+                    this.b = true;
+                    return ((x83) obj3).d(o47Var, this) == ey2Var ? ey2Var : obj2;
+                }
+                if (z6) {
+                    k0f.b(obj);
+                    return obj2;
+                }
+                wtb.i("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 6:
+                bw5 bw5Var = (bw5) this.c;
+                ThreadLocal threadLocal = bw5Var.b;
+                boolean z7 = this.b;
+                try {
+                    if (z7) {
+                        if (!z7) {
+                            wtb.i("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        k0f.b(obj);
+                        a = obj;
+                        return (bl7) a;
+                    }
+                    k0f.b(obj);
+                    Object obj5 = threadLocal.get();
+                    Boolean bool3 = Boolean.TRUE;
+                    if (us5.a(obj5, bool3)) {
+                        wtb.i("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
+                        return null;
+                    }
+                    threadLocal.set(bool3);
+                    zl8 zl8Var = bw5Var.c;
+                    f83 f83Var = new f83((rs4) obj3, num3, (byte) 2);
+                    this.b = true;
+                    a = zl8Var.a(new yl8(f83Var, num3, b2), this);
+                    if (a == ey2Var) {
+                        return ey2Var;
+                    }
+                    return (bl7) a;
+                } finally {
+                    threadLocal.set(Boolean.FALSE);
+                }
+                threadLocal.set(Boolean.FALSE);
+            case 7:
+                ic9 ic9Var = (ic9) obj3;
+                boolean z8 = this.b;
+                if (z8) {
+                    if (z8) {
+                        k0f.b(obj);
+                        return obj2;
+                    }
+                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                k0f.b(obj);
+                JSONObject jSONObject = (JSONObject) this.c;
+                Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
+                if (jSONObject.has("app_quality")) {
+                    Object obj6 = jSONObject.get("app_quality");
+                    obj6.getClass();
+                    JSONObject jSONObject2 = (JSONObject) obj6;
+                    try {
+                        bool2 = jSONObject2.has("sessions_enabled") ? (Boolean) jSONObject2.get("sessions_enabled") : null;
+                        try {
+                            d2 = jSONObject2.has("sampling_rate") ? (Double) jSONObject2.get("sampling_rate") : null;
+                            try {
+                                num2 = jSONObject2.has("session_timeout_seconds") ? (Integer) jSONObject2.get("session_timeout_seconds") : null;
+                                try {
+                                    if (jSONObject2.has("cache_duration")) {
+                                        num4 = (Integer) jSONObject2.get("cache_duration");
+                                    }
+                                } catch (JSONException e) {
+                                    e = e;
+                                    jwd.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
+                                    num = num2;
+                                    d = d2;
+                                    bool = bool2;
+                                    num3 = num4;
+                                    kea keaVar = ic9Var.e;
+                                    if (num3 == 0) {
+                                    }
+                                    ic9Var.a.getClass();
+                                    yba ybaVar = new yba(bool, d, num, new Integer(r4), new Long(iub.a().c));
+                                    this.b = true;
+                                    if (keaVar.c(ybaVar, this) != ey2Var) {
+                                    }
+                                }
+                            } catch (JSONException e2) {
+                                e = e2;
+                                num2 = null;
+                            }
+                        } catch (JSONException e3) {
+                            e = e3;
+                            num2 = null;
+                            d2 = null;
+                        }
+                    } catch (JSONException e4) {
+                        e = e4;
+                        num2 = null;
+                        d2 = null;
+                        bool2 = null;
+                    }
+                    num = num2;
+                    d = d2;
+                    bool = bool2;
+                    num3 = num4;
+                } else {
+                    bool = null;
+                    d = null;
+                    num = null;
+                }
+                kea keaVar2 = ic9Var.e;
+                int intValue = num3 == 0 ? num3.intValue() : ic9.g;
+                ic9Var.a.getClass();
+                yba ybaVar2 = new yba(bool, d, num, new Integer(intValue), new Long(iub.a().c));
+                this.b = true;
+                return keaVar2.c(ybaVar2, this) != ey2Var ? ey2Var : obj2;
+            default:
+                boolean z9 = this.b;
+                if (!z9) {
+                    k0f.b(obj);
+                    Object obj7 = this.c;
+                    this.b = true;
+                    return ((kn4) obj3).c(obj7, this) == ey2Var ? ey2Var : obj2;
+                }
+                if (z9) {
+                    k0f.b(obj);
+                    return obj2;
+                }
+                wtb.i("call to 'resume' before 'invoke' with coroutine");
+                return null;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ki1(Object obj, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
+        this.a = b;
+        this.d = obj;
     }
 }

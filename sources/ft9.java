@@ -1,41 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ft9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wt9 b;
+public final class ft9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ ot9 a;
 
-    public /* synthetic */ ft9(wt9 wt9Var, byte b) {
-        this.a = b;
-        this.b = wt9Var;
+    public ft9(ot9 ot9Var) {
+        this.a = ot9Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wt9 wt9Var = this.b;
-        switch (b) {
-            case 0:
-                wt9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                wt9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                wt9Var.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wt9Var.f.requestLayout();
-                break;
-            default:
-                wt9Var.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eoa eoaVar = wt9Var.F;
-                if (eoaVar.getTitleTextView() != null) {
-                    eoaVar.getTitleTextView().invalidate();
-                    break;
-                }
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        ot9 ot9Var = this.a;
+        ot9Var.r0 = surface;
+        ot9Var.v();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ot9 ot9Var = this.a;
+        Surface surface = ot9Var.r0;
+        ot9Var.r0 = null;
+        fb6 fb6Var = new fb6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (!ot9Var.s0 || sharedInstance == null) {
+            ot9Var.s0 = false;
+            fb6Var.run();
+        } else {
+            ot9Var.s0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, fb6Var);
         }
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        ot9 ot9Var = this.a;
+        if (ot9Var.u0) {
+            return;
+        }
+        ot9Var.u0 = true;
+        gl.r(ot9Var.M0);
+        ot9Var.w.setVisibility(8);
+        ot9Var.x.setVisibility(8);
+        ot9Var.p();
+        ot9Var.j();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

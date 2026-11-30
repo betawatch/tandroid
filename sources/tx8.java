@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tx8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vx8 b;
-    public final /* synthetic */ int c;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ tx8(vx8 vx8Var, int i, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tx8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx8 b;
+
+    public /* synthetic */ tx8(yx8 yx8Var, byte b) {
         this.a = b;
-        this.b = vx8Var;
-        this.c = i;
+        this.b = yx8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        int i = this.c;
-        vx8 vx8Var = this.b;
+        yx8 yx8Var = this.b;
         switch (b) {
             case 0:
-                vx8Var.b.e(i, vx8Var.d.i(i));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx8Var.R = floatValue;
+                yx8Var.r.setUseGyroscope(floatValue);
                 break;
             default:
-                vx8Var.b.e(i, vx8Var.d.i(i));
+                yx8Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yx8Var.e();
                 break;
         }
     }

@@ -1,123 +1,118 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ug0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class ug0 extends hq4 {
+    public int P = -1;
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ug0(String str, char[] cArr, byte[] bArr, boolean z) {
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (bt5.a[roundingMode2.ordinal()]) {
-                    case 1:
-                        mwe.b((length > 0) & (((length + (-1)) & length) == 0));
-                    case 2:
-                    case 3:
-                        i = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
-                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
-                        break;
-                    default:
-                        no5.f();
-                        break;
+    public final boolean w(int i, String[] strArr, int[] iArr) {
+        if (iArr == null) {
+            iArr = new int[0];
+        }
+        if (strArr == null) {
+            strArr = new String[0];
+        }
+        boolean z = iArr.length > 0 && iArr[0] == 0;
+        if (i == 104) {
+            if (!z) {
+                y(R.raw.permission_request_camera, sc6.M0(2131742929, null));
+                return true;
+            }
+            ha5 ha5Var = ha5.s5;
+            if (ha5Var != null) {
+                ha5Var.r1.callOnClick();
+                return true;
+            }
+        } else {
+            if (i == 4 || i == 151) {
+                if (z) {
+                    ho5.z().e(null);
+                    return true;
                 }
-                this.d = i;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
-                int i2 = 1 << (3 - numberOfTrailingZeros);
-                this.e = i2;
-                this.f = i >> numberOfTrailingZeros;
-                this.c = cArr.length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i2];
-                for (int i3 = 0; i3 < this.f; i3++) {
-                    int i4 = this.d;
-                    RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[gte.b(i3 << 3, i4)] = true;
+                y(R.raw.permission_request_folder, i == 151 ? sc6.M0(2131747020, null) : sc6.M0(2131747018, null));
+                return true;
+            }
+            if (i == 5) {
+                if (z) {
+                    uv2.r(this.P).l();
+                    return true;
                 }
-                this.h = z;
+                y(R.raw.permission_request_contacts, sc6.M0(2131747025, null));
+                return false;
             }
-            no5.i(te4.n(length, "x (", ") must be > 0"));
-            i = 0;
-            this.d = i;
-            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
-            int i22 = 1 << (3 - numberOfTrailingZeros2);
-            this.e = i22;
-            this.f = i >> numberOfTrailingZeros2;
-            this.c = cArr.length - 1;
-            this.g = bArr;
-            boolean[] zArr2 = new boolean[i22];
-            while (i3 < this.f) {
+            if (i == 3 || i == 150) {
+                int min = Math.min(strArr.length, iArr.length);
+                boolean z2 = true;
+                boolean z3 = true;
+                for (int i2 = 0; i2 < min; i2++) {
+                    if ("android.permission.RECORD_AUDIO".equals(strArr[i2])) {
+                        z2 = iArr[i2] == 0;
+                    } else if ("android.permission.CAMERA".equals(strArr[i2])) {
+                        z3 = iArr[i2] == 0;
+                    }
+                }
+                if (i == 150 && (!z2 || !z3)) {
+                    y(R.raw.permission_request_camera, sc6.M0(2131747028, null));
+                    return true;
+                }
+                if (!z2) {
+                    y(R.raw.permission_request_microphone, sc6.M0(2131747030, null));
+                    return true;
+                }
+                if (!z3) {
+                    y(R.raw.permission_request_camera, sc6.M0(2131747027, null));
+                    return true;
+                }
+                if (kha.v0) {
+                    CameraController.getInstance().initCamera(null);
+                }
+                return false;
             }
-            this.h = z;
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
+            if (i != 18 && i != 19 && i != 20 && i != 22) {
+                int i3 = ep7.z4;
+                int i4 = ep7.y4;
+                if (i == 2) {
+                    ep7 e = ep7.e();
+                    if (z) {
+                        i3 = i4;
+                    }
+                    e.k(i3, new Object[0]);
+                    return true;
+                }
+                if (i == 211) {
+                    ep7 e2 = ep7.e();
+                    if (z) {
+                        i3 = i4;
+                    }
+                    e2.k(i3, 1);
+                    return true;
+                }
+            } else if (!z) {
+                y(R.raw.permission_request_camera, sc6.M0(2131747027, null));
+            }
         }
+        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ug0)) {
-            return false;
-        }
-        ug0 ug0Var = (ug0) obj;
-        return this.h == ug0Var.h && Arrays.equals(this.b, ug0Var.b);
+    public final hd x(int i, String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
+        int i2 = pqb.L5;
+        alertDialog$Builder.l(i, 72, pqb.w0(null, i2, false), null);
+        alertDialog$Builder.m(i2, null);
+        SpannableStringBuilder T2 = gl.T2(str);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.U = T2;
+        alertDialog$Builder.j(sc6.M0(2131747019, null), new tg0(this, (byte) 0));
+        alertDialog$Builder.g(sc6.M0(2131751729, null), null);
+        return hdVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ug0(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                no5.i(p2f.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                no5.i(p2f.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    public final void y(int i, String str) {
+        x(i, str).show();
     }
 }

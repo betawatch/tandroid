@@ -1,27 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.os.StatFs;
+import java.io.File;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jw1 extends LinearLayout {
-    public final kw1[] a;
+public final /* synthetic */ class jw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
-    public jw1(Context context) {
-        super(context);
-        this.a = new kw1[2];
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ jw1(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a(ps1 ps1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = ps1Var;
-            addView(ps1Var, layoutParams);
+    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0083  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        File A;
+        boolean z;
+        NativeByteBuffer byteBufferValue;
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 1;
+        byte b4 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                int i2 = ChatActivityEnterView.X7;
+                if (b4 == 0) {
+                    chatActivityEnterView.p3 = 0;
+                }
+                chatActivityEnterView.W0 = null;
+                py1 py1Var = chatActivityEnterView.V0;
+                if (py1Var != null) {
+                    if (chatActivityEnterView.I7 == null) {
+                        py1Var.setTranslationY(0.0f);
+                    }
+                    chatActivityEnterView.V0.setVisibility(8);
+                    chatActivityEnterView.c2.removeView(chatActivityEnterView.V0);
+                    if (chatActivityEnterView.v4) {
+                        chatActivityEnterView.v4 = false;
+                        chatActivityEnterView.V0 = null;
+                    }
+                }
+                az1 az1Var = chatActivityEnterView.O3;
+                if (az1Var != null) {
+                    az1Var.o(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                break;
+            case 1:
+                ha5 ha5Var = (ha5) obj;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.setAudioOutput(b4);
+                    ha5Var.n5 = Integer.valueOf(b4);
+                }
+                e31 e31Var = new e31(ha5Var.F, new f63());
+                Resources resources = ha5Var.getContext().getResources();
+                if (b4 == 2) {
+                    i = R.drawable.msg_voice_bluetooth;
+                } else if (b4 == 0) {
+                    i = R.drawable.msg_voice_speaker;
+                } else {
+                    VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                    i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
+                }
+                e31Var.M(resources.getDrawable(i).mutate(), ha5.Y0(b4)).k(ha5Var.g1());
+                break;
+            case 2:
+                LaunchActivity launchActivity = (LaunchActivity) obj;
+                String str = LaunchActivity.C1;
+                if (pdc.h(launchActivity.P).o()) {
+                    try {
+                        SharedPreferences e1 = ce7.e1();
+                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = tc4.A(4)) != null) {
+                            StatFs statFs = new StatFs(A.getAbsolutePath());
+                            long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
+                            if (b4 > 0) {
+                                launchActivity.x1 = System.currentTimeMillis();
+                            } else if (availableBlocksLong < 52428800) {
+                            }
+                            e1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
+                            gl.d3(new u06(launchActivity, b2));
+                            break;
+                        }
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                yd6 yd6Var = (yd6) obj;
+                yd6Var.V.g1(0, -gl.M(b4));
+                yd6Var.M0(false);
+                break;
+            case 4:
+                MediaController mediaController = (MediaController) obj;
+                String[] strArr = MediaController.W1;
+                ep7.f(mediaController.i1).k(ep7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
+                break;
+            default:
+                ot6 ot6Var = (ot6) obj;
+                try {
+                    SQLiteCursor queryFinalized = ot6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
+                    if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
+                        z = false;
+                    } else {
+                        TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
+                            ot6Var.E0[b4] = TLdeserialize.hash;
+                            ot6Var.F0[b4] = TLdeserialize.statuses;
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        try {
+                            byteBufferValue.reuse();
+                        } catch (Exception e) {
+                            e = e;
+                            yc4.g(e, true);
+                            ot6Var.H0[b4] = true;
+                            ot6Var.I0[b4] = false;
+                            if (!z) {
+                            }
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    z = false;
+                }
+                ot6Var.H0[b4] = true;
+                ot6Var.I0[b4] = false;
+                if (!z) {
+                    gl.d3(new mq6(ot6Var, b3));
+                    break;
+                } else {
+                    ot6Var.N(b4, false);
+                    break;
+                }
+                break;
         }
-    }
-
-    public kw1[] getButtons() {
-        return this.a;
     }
 }

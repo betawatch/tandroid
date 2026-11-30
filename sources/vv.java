@@ -10,100 +10,103 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vv extends View implements bpb, dx {
-    public final rk5 a;
-    public final ey b;
-    public bx c;
+public final class vv extends View implements pob, dw {
+    public bw a;
+    public TL_iv.pageBlockTitle b;
+    public int c;
     public int d;
-    public int e;
-    public TL_iv.PageBlock f;
+    public final wj5 e;
+    public final dx f;
 
-    public vv(Activity activity, rk5 rk5Var, ey eyVar) {
+    public vv(Activity activity, wj5 wj5Var, dx dxVar) {
         super(activity);
-        this.a = rk5Var;
-        this.b = eyVar;
+        this.e = wj5Var;
+        this.f = dxVar;
     }
 
-    @Override // dx
+    @Override // dw
     public int getBoundLeft() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
+        bw bwVar = this.a;
+        if (bwVar == null) {
             return -1;
         }
-        return um8.h(this.a, 18.0f, bxVar.k() + this.d);
+        return km8.h(this.e, 18.0f, bwVar.k() + bwVar.s);
     }
 
-    @Override // dx
+    @Override // dw
     public int getBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
+        bw bwVar = this.a;
+        if (bwVar == null) {
             return -1;
         }
-        return um8.C(this.a, 18.0f, bxVar.l() + this.d);
+        return km8.C(this.e, 18.0f, bwVar.l() + bwVar.s);
     }
 
-    @Override // dx
+    @Override // dw
     public int getLastLineBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
+        bw bwVar = this.a;
+        if (bwVar == null) {
             return -1;
         }
-        return um8.C(this.a, 18.0f, bxVar.m() + this.d);
+        return km8.C(this.e, 18.0f, bwVar.m() + bwVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return um8.a(this);
+        return km8.a(this);
     }
 
-    @Override // bpb
+    @Override // pob
     public final void k(ArrayList arrayList) {
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            arrayList.add(bxVar);
+        bw bwVar = this.a;
+        if (bwVar != null) {
+            arrayList.add(bwVar);
         }
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.i(this);
+        bw bwVar = this.a;
+        if (bwVar != null) {
+            bwVar.i(this);
         }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.f(this);
+        bw bwVar = this.a;
+        if (bwVar != null) {
+            bwVar.f(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
+        if (this.b == null || this.a == null) {
             return;
         }
         canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
+        canvas.translate(this.c, this.d);
+        o.s(this.e, canvas, this, 0);
+        this.a.d(canvas, this);
         canvas.restore();
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        bx bxVar = this.c;
-        if (bxVar == null) {
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        bw bwVar = this.a;
+        if (bwVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, bxVar)));
+        accessibilityNodeInfo.setText(o.f(2131754848, o.g(this.e, this.f, bwVar)));
     }
 
     @Override // android.view.View
@@ -111,29 +114,35 @@ public final class vv extends View implements bpb, dx {
         vv vvVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        rk5 rk5Var = this.a;
-        rk5Var.getClass();
-        this.d = hm.L(18.0f);
-        rk5Var.getClass();
-        this.e = hm.L(8.0f);
-        TL_iv.PageBlock pageBlock = this.f;
-        if (pageBlock != null) {
-            TL_iv.RichText richText = pageBlock.text;
-            rk5 rk5Var2 = this.a;
-            int h = um8.h(rk5Var2, 36.0f, size);
-            TL_iv.PageBlock pageBlock2 = this.f;
-            ey eyVar = this.b;
-            vvVar = this;
-            bx n = o.n(rk5Var2, vvVar, null, richText, h, 0, pageBlock2, (eyVar == null || !eyVar.H) ? Layout.Alignment.ALIGN_NORMAL : i3b.a(), 0, this.b);
-            vvVar.c = n;
-            if (n != null) {
-                rk5Var.getClass();
-                i3 = vvVar.c.d.getHeight() + hm.L(16.0f);
-                bx bxVar = vvVar.c;
-                bxVar.s = vvVar.d;
-                bxVar.w = vvVar.e;
+        wj5 wj5Var = this.e;
+        wj5Var.getClass();
+        this.c = gl.M(18.0f);
+        TL_iv.pageBlockTitle pageblocktitle = this.b;
+        if (pageblocktitle != null) {
+            if (pageblocktitle.first) {
+                wj5Var.getClass();
+                i3 = gl.M(8.0f);
+                wj5Var.getClass();
+                this.d = gl.M(16.0f);
             } else {
+                wj5Var.getClass();
+                this.d = gl.M(8.0f);
                 i3 = 0;
+            }
+            TL_iv.RichText richText = this.b.text;
+            wj5 wj5Var2 = this.e;
+            int h = km8.h(wj5Var2, 36.0f, size);
+            TL_iv.pageBlockTitle pageblocktitle2 = this.b;
+            dx dxVar = this.f;
+            vvVar = this;
+            bw n = o.n(wj5Var2, vvVar, null, richText, h, 0, pageblocktitle2, (dxVar == null || !dxVar.H) ? Layout.Alignment.ALIGN_NORMAL : c3b.a(), 0, this.f);
+            vvVar.a = n;
+            if (n != null) {
+                wj5Var.getClass();
+                i3 += vvVar.a.d.getHeight() + gl.M(16.0f);
+                bw bwVar = vvVar.a;
+                bwVar.s = vvVar.c;
+                bwVar.w = vvVar.d;
             }
         } else {
             vvVar = this;
@@ -144,11 +153,11 @@ public final class vv extends View implements bpb, dx {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+        return o.i(this.e, this.f, motionEvent, this, this.a, this.c, this.d) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.PageBlock pageBlock) {
-        this.f = pageBlock;
+    public void setBlock(TL_iv.pageBlockTitle pageblocktitle) {
+        this.b = pageblocktitle;
         requestLayout();
     }
 }

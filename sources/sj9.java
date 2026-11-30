@@ -1,31 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class sj9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final n27 h;
-    public final ArrayList i;
-    public final ArrayList j;
+public final /* synthetic */ class sj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xk9 b;
+    public final /* synthetic */ w99 c;
 
-    public sj9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, n27 n27Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = n27Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    public /* synthetic */ sj9(xk9 xk9Var, w99 w99Var, byte b) {
+        this.a = b;
+        this.b = xk9Var;
+        this.c = w99Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w99 w99Var = this.c;
+        xk9 xk9Var = this.b;
+        switch (b) {
+            case 0:
+                xk9Var.setItemAnimator(w99Var);
+                break;
+            case 1:
+                xk9Var.setItemAnimator(w99Var);
+                break;
+            default:
+                xk9Var.setItemAnimator(w99Var);
+                break;
+        }
     }
 }

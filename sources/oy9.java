@@ -1,78 +1,51 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oy9 extends eme {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ ArrayList i;
-    public final /* synthetic */ sy9 j;
+public final class oy9 extends FrameLayout implements hqb {
+    private final Path a;
+    public jl0 b;
 
-    public oy9(sy9 sy9Var, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = sy9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public oy9(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
-    @Override // eme
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // eme
-    public final boolean b(int i, int i2) {
-        s67 s67Var;
-        sy9 sy9Var = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i == this.b && i2 == sy9Var.s) {
-                return true;
-            }
-            if (i == this.c && i2 == sy9Var.y) {
-                return true;
-            }
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(gl.M(9.0f), gl.M(9.0f), i - gl.M(9.0f), i2 - gl.M(9.0f), gl.M(16.0f), gl.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(jl0 jl0Var) {
+        this.b = jl0Var;
+        setBackground(jl0Var);
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        jl0 jl0Var = this.b;
+        if (jl0Var != null) {
+            jl0Var.updateColors();
         }
-        s67 s67Var2 = null;
-        int i3 = this.d;
-        if (i < i3 || i >= this.e) {
-            int i4 = this.g;
-            s67Var = (i < i4 || i >= this.h) ? null : (s67) this.i.get(i - i4);
-        } else {
-            s67Var = (s67) this.f.get(i - i3);
-        }
-        int i5 = sy9Var.w;
-        if (i2 < i5 || i2 >= sy9Var.x) {
-            int i6 = sy9Var.E;
-            if (i2 >= i6 && i2 < sy9Var.F) {
-                s67Var2 = (s67) sy9Var.f.get(i2 - i6);
-            }
-        } else {
-            s67Var2 = (s67) sy9Var.e.get(i2 - i5);
-        }
-        return (s67Var2 == null || s67Var == null || s67Var2.F0() == null || s67Var.F0() == null || s67Var2.F0().id != s67Var.F0().id) ? false : true;
     }
 
-    @Override // eme
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override // eme
-    public final int d() {
-        return this.a;
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

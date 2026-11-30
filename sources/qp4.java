@@ -1,93 +1,154 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import android.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qp4 extends URLSpan {
-    public static final /* synthetic */ int e = 0;
-    public final String a;
-    public final TLRPC.TL_messageEntityFormattedDate b;
-    public final spb c;
-    public final boolean d;
+public final class qp4 {
+    public final ec2 a;
+    public final w41 d;
+    public int f;
+    public hf0 g;
+    public zb6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    public qp4(qp4 qp4Var, boolean z) {
-        super(qp4Var.a);
-        this.a = qp4Var.a;
-        this.b = qp4Var.b;
-        this.c = qp4Var.c;
-        this.d = z;
+    public qp4(ec2 ec2Var) {
+        this.a = ec2Var;
+        this.d = new w41(ec2Var, 0.8f, 1.4f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v0 */
-    /* JADX WARN: Type inference failed for: r4v1 */
-    /* JADX WARN: Type inference failed for: r4v2 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    public static CharSequence a(CharSequence charSequence, boolean z) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            qp4[] qp4VarArr = (qp4[]) spanned.getSpans(0, spanned.length(), qp4.class);
-            int length = qp4VarArr.length;
-            ?? r4 = 0;
-            int i = 0;
-            while (i < length) {
-                qp4 qp4Var = qp4VarArr[i];
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = qp4Var.b;
-                if (tL_messageEntityFormattedDate.flags != 0 && (qp4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
-                    if (r4 == 0) {
-                        charSequence = new SpannableStringBuilder(spanned);
-                        r4 = charSequence;
-                    }
-                    int spanStart = r4.getSpanStart(qp4Var);
-                    int spanEnd = r4.getSpanEnd(qp4Var);
-                    if (spanStart >= 0 && spanEnd >= spanStart) {
-                        String A = z ? nd6.A(qp4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : qp4Var.a;
-                        r4.removeSpan(qp4Var);
-                        r4.replace(spanStart, spanEnd, A);
-                        r4.setSpan(new qp4(qp4Var, z), spanStart, A.length() + spanStart, 33);
-                    }
-                }
-                i++;
-                r4 = r4;
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        hf0 hf0Var = this.g;
+        Rect rect = this.c;
+        if (hf0Var != null) {
+            hf0Var.setBounds(rect);
+            this.g.draw(canvas);
+        }
+        zb6 zb6Var = this.h;
+        if (z) {
+            if (zb6Var == null) {
+                zb6 zb6Var2 = new zb6();
+                this.h = zb6Var2;
+                zb6Var2.D = true;
+            } else if (zb6Var.c() || this.h.d()) {
+                zb6 zb6Var3 = this.h;
+                zb6Var3.b = -1L;
+                zb6Var3.c = -1L;
             }
+        } else if (zb6Var != null && !zb6Var.d() && !this.h.c()) {
+            this.h.a();
         }
-        return charSequence;
-    }
-
-    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
-        return a(spannableStringBuilder, false);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        spb spbVar = this.c;
-        if (spbVar != null) {
-            spbVar.a(textPaint);
+        canvas.restore();
+        zb6 zb6Var4 = this.h;
+        if (zb6Var4 == null || zb6Var4.c()) {
+            return;
         }
-        textPaint.setUnderlineText(i == color);
+        this.h.l(this.b);
+        this.h.g(pqb.p1(0.7f, this.f), pqb.p1(1.3f, this.f), pqb.p1(1.5f, this.f), pqb.p1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
     }
 
-    public qp4(String str, spb spbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
-        super(str);
-        this.a = str;
-        this.b = tL_messageEntityFormattedDate;
-        this.c = spbVar;
-        this.d = false;
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = gl.M(4.0f) + (((int) pqb.X2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, kha.U0) - 1);
+        float min = Math.min(9, kha.U0);
+        float min2 = Math.min(3, kha.U0);
+        float f = -gl.M(b00.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -gl.M(3.0f);
+        float M3 = gl.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + gl.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + gl.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = kha.U0 / 2.0f;
+        }
+        float M4 = gl.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) gl.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > gl.M(r14)) {
+            float M5 = gl.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float A = me4.A(M3, f2, 0.45f, f2);
+                M = gl.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - A);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            } else {
+                float A2 = me4.A(M3, f2, 0.55f, f2);
+                float f5 = A2 - f2;
+                rectF.set(max2 - f5, f2, max2, A2);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = gl.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, A2);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            }
+        } else {
+            M = gl.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
+        }
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
+    public final void c(int i) {
+        if (this.f != i) {
+            hf0 hf0Var = this.g;
+            if (hf0Var == null) {
+                this.g = pqb.f0(i, 2, -1);
+            } else {
+                pqb.F1(hf0Var, i, true);
+            }
+            this.g.setCallback(this.a);
+            this.f = i;
+        }
+    }
+
+    public final void d(boolean z) {
+        hf0 hf0Var;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (hf0Var = this.g) != null) {
+            hf0Var.setHotspot(centerX, centerY);
+        }
+        hf0 hf0Var2 = this.g;
+        if (hf0Var2 != null) {
+            hf0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
+        }
+        this.a.invalidate();
     }
 }

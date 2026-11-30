@@ -1,164 +1,107 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
-import android.text.TextUtils;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class hdc extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final TextPaint c;
-    public final TextPaint d;
-    public final TextPaint e;
-    public final Paint f;
-    public final RectF g;
-    public final v51 h;
-    public final kk2 i;
-    public Runnable j;
-    public StaticLayout k;
-    public StaticLayout l;
-    public StaticLayout m;
-    public String n;
-    public String o;
-    public String p;
-    public int q;
-    public int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class hdc extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final t43 h = new t43(0.0f, 0.5f, 0.5f, 1.0f);
 
-    public hdc() {
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.d = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        this.e = textPaint3;
-        this.f = new Paint(1);
-        this.g = new RectF();
-        v51 v51Var = new v51((View) null);
-        this.h = v51Var;
-        this.i = new kk2(new e29(this, (byte) 19));
-        this.s = hm.L(62.33f);
-        this.t = hm.L(12.0f);
-        this.u = hm.L(30.0f);
-        this.v = hm.L(15.0f);
-        this.w = hm.L(7.0f);
-        this.x = hm.L(12.0f);
-        this.y = hm.L(2.0f);
-        this.a = a.b.getDrawable(R.drawable.send_plane_26).mutate();
-        this.b = a.b.getDrawable(R.drawable.large_unsupported).mutate();
-        v51Var.f = new l0c(this, (byte) 12);
-        textPaint.setTypeface(hm.o());
-        textPaint.setTextSize(hm.L(14.0f));
-        textPaint2.setTextSize(hm.L(12.0f));
-        textPaint3.setTypeface(hm.o());
-        textPaint3.setTextSize(hm.L(14.0f));
-        b();
-    }
-
-    public final int a(int i) {
-        this.q = i;
-        String str = this.p;
-        int length = str.length();
-        TextPaint textPaint = this.e;
-        float measureText = textPaint.measureText((CharSequence) str, 0, length);
-        String str2 = this.p;
-        int ceil = (int) Math.ceil(measureText);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.m = new StaticLayout(str2, textPaint, ceil, alignment, 1.0f, 0.0f, false);
-        int L = (((i - this.s) - ((int) ((this.t << 1) + measureText))) - this.x) - hm.L(11.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        TextPaint textPaint2 = this.c;
-        this.k = new StaticLayout(TextUtils.ellipsize(this.n, textPaint2, L, truncateAt), textPaint2, L, alignment, 1.0f, 0.0f, false);
-        this.l = new StaticLayout(this.o, this.d, L, alignment, 1.0f, 0.0f, false);
-        int max = Math.max(this.l.getHeight() + this.k.getHeight() + this.y, this.u) + (this.w << 1);
-        this.r = max;
-        setBounds(0, 0, this.q, max);
-        return this.r;
-    }
-
-    public final void b() {
-        int w0 = brb.w0(null, brb.Zc, false);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        this.a.setColorFilter(new PorterDuffColorFilter(w0, mode));
-        this.b.setColorFilter(new PorterDuffColorFilter(brb.p1(0.11f, -16777216), mode));
-        this.c.setColor(w0);
-        this.d.setColor(co2.p(w0, op7.I2));
-        this.e.setColor(w0);
-        this.f.setColor(brb.p1(0.11f, -16777216));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k == null || this.l == null || this.m == null) {
-            return;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
+                    i2 = 3;
+                }
+                i3++;
+            }
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            hdc hdcVar = new hdc();
+            hdcVar.a = textView;
+            hdcVar.n = false;
+            spannableStringBuilder.setSpan(hdcVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
         }
-        int i = getBounds().left;
-        int i2 = getBounds().right;
-        int centerY = getBounds().centerY();
-        int height = centerY - ((this.l.getHeight() + (this.k.getHeight() + this.y)) / 2);
-        canvas.save();
-        canvas.translate(this.s + i, height);
-        this.k.draw(canvas);
-        canvas.translate(0.0f, this.k.getHeight() + r4);
-        this.l.draw(canvas);
-        canvas.restore();
-        float width = this.m.getWidth();
-        int i3 = this.t;
-        int L = i2 - hm.L(11.0f);
-        float f = centerY - (this.u / 2);
-        RectF rectF = this.g;
-        rectF.set(L - ((int) (width + (i3 << 1))), f, L, r6 + r5);
-        float a = this.h.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        brb.p1(0.18f, -1);
-        int i4 = this.v;
-        canvas.drawRoundRect(rectF, i4, i4, this.f);
-        canvas.save();
-        canvas.translate(r3 + i3, ((r5 - this.m.getHeight()) / 2.0f) + f);
-        this.m.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        float L2 = hm.L(29.66f) + i;
-        float f2 = centerY + 1;
-        Drawable drawable = this.b;
-        is3.d(drawable, L2, f2, 17);
-        drawable.draw(canvas);
-        float L3 = hm.L(29.66f) + i;
-        Drawable drawable2 = this.a;
-        is3.d(drawable2, L3, f2, 17);
-        drawable2.draw(canvas);
+        return spannableStringBuilder == null ? str : spannableStringBuilder;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final void b(fl1 fl1Var) {
+        this.a = fl1Var;
+        this.n = false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
+        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
+        float f5 = f3 - f4;
+        if (!this.e) {
+            float f6 = this.d + 0.053333335f;
+            this.d = f6;
+            if (f6 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
+                }
+            }
+        } else if (System.currentTimeMillis() - this.f > 1000) {
+            this.e = false;
+        }
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f7 = measureText / 2.0f;
+            float f8 = (i7 * measureText) + f + f7;
+            if (i7 == this.b) {
+                f8 = gl.S1(f8, ks2.i(measureText, i7 + 1, f, f7), this.d);
+                float f9 = this.d;
+                f2 = gl.S1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : me4.x(f9, 0.5f, 0.5f, 1.0f)));
+            } else {
+                if (i7 == this.c) {
+                    f8 = gl.S1(f8, ks2.i(measureText, i7 - 1, f, f7), this.d);
+                }
+                f2 = f5;
+            }
+            canvas.drawCircle(f8, f2, f4, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

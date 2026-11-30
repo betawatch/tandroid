@@ -1,22 +1,13 @@
 // default package
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h50 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Handler b;
+public final class h50 implements us7 {
+    public static final h50 a = new h50();
+    public static final ob4 b = ob4.c("logRequest");
 
-    public /* synthetic */ h50(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        ((vs7) obj2).a(b, ((y70) ((bh0) obj)).a);
     }
 }

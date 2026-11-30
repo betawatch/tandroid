@@ -1,190 +1,260 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class hm9 {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public n27 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class hm9 extends View implements pob {
+    public boolean E;
+    public d89 F;
+    public final int a;
+    public kqb b;
+    public y57 c;
+    public TL_iv.RichMessage d;
+    public pn9 e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
+    public qob w;
+    public int x;
+    public int y;
 
-    public hm9(em9 em9Var, wqb wqbVar) {
-        this.a = new ImageReceiver(em9Var);
-        this.b = new ImageReceiver(em9Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(em9Var, wqbVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public hm9(int i, kqb kqbVar, Context context) {
+        super(context);
+        this.x = -1;
+        this.y = -1;
+        this.E = true;
+        this.a = i;
+        this.b = kqbVar;
+        ep7.i(this);
     }
 
-    public final void a() {
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
-        TLRPC.PhotoSize photoSize;
-        int abs;
-        n27 n27Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (n27Var == null) {
-            imageReceiver.g0(null);
-            return;
-        }
-        int i = hm.q.x;
-        String m = te4.m(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        n27 n27Var2 = this.e;
-        if (n27Var2 == null) {
-            sb = "null";
-        } else {
-            String str = n27Var2.b ? "v" : n27Var2.c ? "a" : "p";
-            if (n27Var2.e != null) {
-                StringBuilder l = b10.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (n27Var2.b()) {
-                    n27 n27Var3 = this.e;
-                    TLRPC.Document document2 = n27Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = n27Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = b10.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
+    @Override // pob
+    public final void k(ArrayList arrayList) {
+        if (this.e != null) {
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                arrayList.add(new un9((apb) this.e.n.get(i3), i, i2, (byte) 3));
             }
         }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(m);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        n27 n27Var4 = this.e;
-        boolean z = n27Var4.b;
-        String str2 = n27Var4.e;
-        if (!z) {
-            if (str2 != null) {
-                imageReceiver.o0(n27Var4.l, n27Var4.m, true);
-                imageReceiver.d0(ep5.g(this.e.e), m, null, null, null, 0);
-                return;
-            } else {
-                if (!n27Var4.b() || (photo = this.e.g) == null) {
-                    imageReceiver.g0(null);
-                    return;
-                }
-                TLRPC.PhotoSize w = ad4.w(photo.sizes, hm.Y0(false), false, null, false);
-                TLRPC.PhotoSize w2 = ad4.w(this.e.g.sizes, 100, false, null, false);
-                imageReceiver.o0(0, 0, false);
-                imageReceiver.Z(ep5.i(w, this.e.g), m, ep5.i(w2, this.e.g), m, null, 0L, null, this.e.g, 0);
-                return;
-            }
-        }
-        if (str2 != null) {
-            imageReceiver.o0(0, 0, false);
-            imageReceiver.Y(ep5.o(this.e.e), "g", null, m, null, m, null, 0L, null, null, 0);
-            return;
-        }
-        if (!n27Var4.b() || (document = this.e.h) == null) {
-            imageReceiver.g0(null);
-            return;
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-        int Y0 = hm.Y0(false);
-        if (arrayList == null) {
-            photoSize = null;
-        } else {
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            photoSize = null;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - Y0)) < i2) {
-                    photoSize = photoSize3;
-                    i2 = abs;
-                }
-            }
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-        if (arrayList2 != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList2.size()) {
-                    break;
-                }
-                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                    photoSize2 = arrayList2.get(i4);
-                    break;
-                }
-                i4++;
-            }
-        }
-        imageReceiver.o0(0, 0, false);
-        imageReceiver.Y(ep5.b(this.e.h), "g", ep5.c(photoSize, this.e.h), m, ep5.c(photoSize2, this.e.h), m, null, 0L, null, this.e.h, 0);
     }
 
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap n;
-        if (c() && (n = (imageReceiver = this.a).n()) != null && !n.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.n() == null || imageReceiver.m() == null) && (n != this.c || imageReceiver2.n() == null)) {
-                this.c = n;
-                imageReceiver2.f0(Utilities.D(n, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    hm.l2(colorMatrix, 0.9f);
-                    hm.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
-                }
-                imageReceiver2.p1 = colorMatrixColorFilter;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn9 pn9Var = this.e;
+        if (pn9Var != null) {
+            pn9Var.b(this);
+            this.e.a0(0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn9 pn9Var = this.e;
+        if (pn9Var != null) {
+            pn9Var.f(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e != null) {
+            float height = (getHeight() - this.h) - this.r;
+            boolean z = this.e.t() > (getHeight() - this.h) - this.r;
+            canvas.save();
+            if (z) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
             }
-            if (imageReceiver2.n() != null) {
+            canvas.translate(this.f, this.h);
+            pn9 pn9Var = this.e;
+            pn9Var.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
+            pn9Var.w.linkColor = pqb.v0(pn9Var.D() ? pqb.Yc : pqb.Xc, pn9Var.D);
+            pn9Var.h(canvas, null, height > 0.0f, 0.0f, height);
+            if (this.e.B()) {
+                this.e.i(canvas, null);
+            }
+            if (z) {
+                canvas.translate(-this.f, -this.h);
+                canvas.save();
+                RectF rectF = gl.P;
+                rectF.set(0.0f, getHeight() - gl.M(24.0f), getWidth(), getHeight());
+                this.e.z.r(canvas, rectF, 3, 1.0f);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.restore();
+            qob qobVar = this.w;
+            if (qobVar == null || !qobVar.w()) {
+                return;
+            }
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                apb apbVar = (apb) this.e.n.get(i3);
+                canvas.save();
+                canvas.translate(apbVar.getX() + i, apbVar.getY() + i2);
+                this.w.Y(canvas, this, i3);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        TL_iv.RichMessage richMessage;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (size - this.f) - this.n;
+        if (i3 <= 0 || (richMessage = this.d) == null) {
+            this.e = null;
+        } else {
+            pn9 pn9Var = this.e;
+            if (pn9Var == null || pn9Var.K(richMessage, i3)) {
+                pn9 pn9Var2 = this.e;
+                if (pn9Var2 != null) {
+                    pn9Var2.f(this);
+                }
+                pn9 pn9Var3 = new pn9(this.c, i3, (pn9) null);
+                this.e = pn9Var3;
+                pn9Var3.O = this.s;
+                pn9Var3.D = this.b;
+                pn9Var3.v = true;
+                pn9Var3.c(null, null);
+                if (isAttachedToWindow()) {
+                    this.e.b(this);
+                    this.e.a0(0);
+                }
+            }
+        }
+        pn9 pn9Var4 = this.e;
+        int t = (pn9Var4 != null ? pn9Var4.t() : 0) + this.h + this.r;
+        int i4 = this.y;
+        if (i4 > 0 && t > i4) {
+            t = i4;
+        }
+        int i5 = this.x;
+        if (i5 > 0 && t < i5) {
+            t = i5;
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        if (mode == Integer.MIN_VALUE) {
+            t = Math.min(t, View.MeasureSpec.getSize(i2));
+        } else if (mode == 1073741824) {
+            t = View.MeasureSpec.getSize(i2);
+        }
+        setMeasuredDimension(size, t);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        if (!this.E) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.w != null) {
+            int action = motionEvent.getAction();
+            if (action == 0) {
+                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
+                d89 d89Var = this.F;
+                if (d89Var == null) {
+                    d89Var = new d89(this, (byte) 10);
+                    this.F = d89Var;
+                }
+                removeCallbacks(d89Var);
+                postDelayed(this.F, ViewConfiguration.getLongPressTimeout());
+            } else if ((action == 1 || action == 2 || action == 3) && (runnable = this.F) != null) {
+                removeCallbacks(runnable);
+            }
+        }
+        if (this.e != null) {
+            motionEvent.offsetLocation(-this.f, -this.h);
+            boolean L = this.e.L(motionEvent);
+            motionEvent.offsetLocation(this.f, this.h);
+            if (L) {
                 return true;
             }
         }
-        return false;
+        return super.onTouchEvent(motionEvent);
     }
 
-    public final boolean c() {
-        n27 n27Var = this.e;
-        if (n27Var != null) {
-            return n27Var.e != null || n27Var.b();
+    public void set(TL_iv.RichMessage richMessage) {
+        if (this.d == richMessage) {
+            return;
         }
-        return false;
+        this.d = richMessage;
+        y57 y57Var = this.c;
+        if (y57Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            y57 y57Var2 = new y57(this.a, tL_message, false, false);
+            this.c = y57Var2;
+            y57Var = y57Var2;
+        }
+        y57Var.k.rich_message = richMessage;
+        pn9 pn9Var = this.e;
+        if (pn9Var != null) {
+            pn9Var.f(this);
+        }
+        this.e = null;
+        requestLayout();
+        invalidate();
     }
 
-    public final boolean d() {
-        n27 n27Var = this.e;
-        if (n27Var == null || n27Var.b || n27Var.b()) {
-            return false;
+    public void setAllowActions(boolean z) {
+        this.E = z;
+    }
+
+    public void setMaxHeight(int i) {
+        this.y = i;
+    }
+
+    public void setMinHeight(int i) {
+        this.x = i;
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
+            return;
         }
-        int i = this.e.l;
-        return i == 90 || i == 270;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setResourcesProvider(kqb kqbVar) {
+        this.b = kqbVar;
+        pn9 pn9Var = this.e;
+        if (pn9Var != null) {
+            pn9Var.D = kqbVar;
+        }
+    }
+
+    public void setTextSelectionHelper(qob qobVar) {
+        this.w = qobVar;
+    }
+
+    public void setTranslationLoading(boolean z) {
+        this.s = z;
+        pn9 pn9Var = this.e;
+        if (pn9Var != null) {
+            pn9Var.O = z;
+        }
+        invalidate();
     }
 }

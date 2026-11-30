@@ -1,27 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yuc implements zt3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ evc b;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-    public /* synthetic */ yuc(evc evcVar, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yuc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ zec c;
+
+    public /* synthetic */ yuc(WalletEngine2 walletEngine2, zec zecVar, byte b) {
         this.a = b;
-        this.b = evcVar;
+        this.b = walletEngine2;
+        this.c = zecVar;
     }
 
-    @Override // zt3
-    public final void a(qsa qsaVar, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        evc evcVar = this.b;
+        zec zecVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                evcVar.c.setScaleX(f);
-                evcVar.c.setScaleY(f);
+                walletEngine2.lambda$emulateRotateKey$33(zecVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(zecVar);
                 break;
             default:
-                evcVar.Q = f2;
+                walletEngine2.lambda$balance$17(zecVar);
                 break;
         }
     }

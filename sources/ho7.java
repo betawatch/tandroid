@@ -1,38 +1,12 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ho7 extends RuntimeException {
+    public Throwable a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ho7 extends View implements zv5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ qo7 d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ho7(qo7 qo7Var, Context context) {
-        super(context);
-        this.d = qo7Var;
-        this.a = new Paint();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(brb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, b10.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{co2.p(themedColor, (alpha * op7.H3) / op7.H4), co2.p(themedColor, (alpha * op7.F2) / op7.H4), co2.p(themedColor, (alpha * 96) / op7.H4), co2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    @Override // java.lang.Throwable
+    public final Throwable getCause() {
+        return this.a;
     }
 }

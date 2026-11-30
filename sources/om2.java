@@ -1,88 +1,45 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.TextureView;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.ColorPicker$RadioButton;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class om2 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class om2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ p b;
 
-    public /* synthetic */ om2(Object obj, int i, int i2, int i3, byte b) {
+    public /* synthetic */ om2(p pVar, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+        this.b = pVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.e;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                qm2 qm2Var = (qm2) ((pm2) obj).b;
-                zab zabVar = qm2Var.n;
-                if (zabVar != null) {
-                    if (zabVar.k0 == i3 && zabVar.l0 == i2 && zabVar.Q == i) {
-                        return;
-                    }
-                    zabVar.k0 = i3;
-                    zabVar.l0 = i2;
-                    zabVar.Q = i;
-                    TextureView textureView = qm2Var.e;
-                    if (textureView != null) {
-                        textureView.requestLayout();
-                        return;
-                    }
-                    return;
+                if (pVar.L == pVar.M) {
+                    pVar.H.setVisibility(4);
                 }
-                return;
-            case 1:
-                nh7 nh7Var = (nh7) obj;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = nh7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindInteger(2, i2);
-                        sQLitePreparedStatement.bindInteger(3, i);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e) {
-                        nh7Var.p(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            case 2:
-                hl9 hl9Var = (hl9) obj;
-                KeyEvent.Callback E4 = hl9Var.E4(i3);
-                if (E4 instanceof bpb) {
-                    hl9Var.v3.a0(i2, i, (bpb) E4);
-                    return;
-                }
-                return;
+                pVar.E = null;
+                break;
             default:
-                ((xk9) obj).b.A4(i3, i2, i);
-                return;
+                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
+                if (pVar.L == 1) {
+                    pVar.G.setVisibility(4);
+                }
+                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
+                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
+                        colorPicker$RadioButtonArr[i].setVisibility(4);
+                    }
+                }
+                pVar.E = null;
+                break;
         }
     }
 }

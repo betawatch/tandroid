@@ -1,53 +1,23 @@
 // default package
 
-import java.util.Arrays;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hne extends sne {
-    public final String a;
-
-    public hne(String str) {
-        this.a = str;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        sne sneVar = (sne) obj;
-        int zza = sneVar.zza();
-        int c = sne.c((byte) 96);
-        if (c != zza) {
-            return c - sneVar.zza();
+public abstract class hne {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = sv5.a;
+            if (num == null || num.intValue() >= 19) {
+                th.addSuppressed(th2);
+                return;
+            }
+            Method method = hh8.a;
+            if (method != null) {
+                method.invoke(th, th2);
+            }
         }
-        String str = ((hne) sneVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || hne.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((hne) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(sne.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return b10.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // sne
-    public final int zza() {
-        return sne.c((byte) 96);
     }
 }

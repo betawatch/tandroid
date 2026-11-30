@@ -1,25 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class i0c extends x1 {
-    public static final Parcelable.Creator<i0c> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i0c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n0c b;
 
-    public i0c(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readInt();
-        this.d = parcel.readInt() != 0;
+    public /* synthetic */ i0c(n0c n0cVar, byte b) {
+        this.a = b;
+        this.b = n0cVar;
     }
 
-    @Override // x1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n0c n0cVar = this.b;
+        switch (b) {
+            case 0:
+                new an8((e) n0cVar, 11, false).show();
+                break;
+            default:
+                n0cVar.e.requestFocus();
+                gl.F3(n0cVar.e);
+                break;
+        }
     }
 }

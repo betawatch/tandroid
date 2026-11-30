@@ -1,85 +1,162 @@
 // default package
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bhc extends ahc {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class bhc extends TextureView implements TextureView.SurfaceTextureListener {
+    public bic a;
+    public og4 b;
+    public final i89 c;
+    public int d;
+    public int e;
+    public qab f;
+    public ahc h;
+    public int n;
+    public int r;
+    public tl0 s;
 
-    public bhc(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new qt(0), new qt(0), new qt(0));
+    public bhc(bic bicVar, Context context) {
+        super(context);
+        this.c = new i89();
+        this.a = bicVar;
+        setSurfaceTextureListener(this);
     }
 
-    @Override // ahc
-    public final bhc a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    public final void a(float f, float f2, float f3, float f4) {
+        i89 i89Var = this.c;
+        i89Var.a = f;
+        i89Var.b = f2;
+        i89Var.c = f3;
+        i89Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        yl0 yl0Var;
+        og4 og4Var = this.b;
+        if (og4Var == null || (yl0Var = og4Var.J) == null) {
+            return null;
         }
-        return new bhc(parcel, dataPosition, i, b10.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
-    }
-
-    @Override // ahc
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 >= this.g) {
-                return i3 == i;
+        synchronized (yl0Var.n) {
+            if (yl0Var.q) {
+                return yl0Var.p;
             }
-            if (i3 == i) {
-                return true;
-            }
-            if (String.valueOf(i3).compareTo(String.valueOf(i)) > 0) {
-                return false;
-            }
-            int i4 = this.j;
-            Parcel parcel = this.e;
-            parcel.setDataPosition(i4);
-            int readInt = parcel.readInt();
-            this.k = parcel.readInt();
-            this.j += readInt;
+            return null;
         }
     }
 
-    @Override // ahc
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
-        }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
+    public int getVideoHeight() {
+        return this.e;
     }
 
-    public bhc(Parcel parcel, int i, int i2, String str, qt qtVar, qt qtVar2, qt qtVar3) {
-        super(qtVar, qtVar2, qtVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b != null || surfaceTexture == null || this.a == null) {
+            return;
+        }
+        og4 og4Var = new og4(surfaceTexture, new lvb(this, (byte) 10), this.f, this.s, i, i2);
+        this.b = og4Var;
+        og4Var.f(this.n, this.r);
+        og4 og4Var2 = this.b;
+        tl0 tl0Var = this.s;
+        yl0 yl0Var = og4Var2.J;
+        if (yl0Var != null) {
+            tl0 tl0Var2 = yl0Var.t;
+            if (tl0Var2 != null && tl0Var2.m != null) {
+                tl0Var2.m = null;
+            }
+            yl0Var.t = tl0Var;
+            if (tl0Var != null && tl0Var.m != yl0Var) {
+                tl0Var.m = yl0Var;
+                tl0Var.d();
+            }
+        }
+        int i4 = this.d;
+        byte b = 0;
+        if (i4 != 0 && (i3 = this.e) != 0) {
+            og4 og4Var3 = this.b;
+            og4Var3.getClass();
+            og4Var3.postRunnable(new lg4(og4Var3, i4, i3, b));
+        }
+        this.b.b(true, true, false);
+        ahc ahcVar = this.h;
+        if (ahcVar != null) {
+            ahcVar.a(this.b);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        og4 og4Var = this.b;
+        if (og4Var == null) {
+            return true;
+        }
+        og4Var.postRunnable(new mg4(og4Var, (byte) 0));
+        this.b = null;
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        og4 og4Var = this.b;
+        if (og4Var != null) {
+            og4Var.postRunnable(new lg4(og4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new l1c(this, (byte) 13));
+        }
+    }
+
+    public void setDelegate(ahc ahcVar) {
+        this.h = ahcVar;
+        og4 og4Var = this.b;
+        if (og4Var != null) {
+            if (ahcVar == null) {
+                og4Var.c(null);
+            } else {
+                ahcVar.a(og4Var);
+            }
+        }
+    }
+
+    public void setHDRInfo(qab qabVar) {
+        this.f = qabVar;
+        og4 og4Var = this.b;
+        if (og4Var != null) {
+            og4Var.postRunnable(new pf4(og4Var, qabVar, (byte) 1));
+        }
+    }
+
+    @Override // android.view.TextureView
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        og4 og4Var = this.b;
+        if (og4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            yl0 yl0Var = og4Var.J;
+            if (yl0Var != null) {
+                Matrix matrix2 = yl0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                yl0Var.c(matrix2);
+                og4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

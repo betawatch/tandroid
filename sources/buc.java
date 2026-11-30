@@ -1,29 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class buc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ euc b;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
 
-    public /* synthetic */ buc(euc eucVar, byte b) {
-        this.a = b;
-        this.b = eucVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class buc implements Runnable {
+    public final /* synthetic */ cuc a;
+
+    public buc(cuc cucVar) {
+        this.a = cucVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        euc eucVar = this.b;
-        switch (b) {
-            case 0:
-                eucVar.performClick();
-                break;
-            default:
-                eucVar.h.invalidate();
-                eucVar.n.invalidate();
-                eucVar.e.invalidate();
-                break;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        cuc cucVar = this.a;
+        WeakHashMap weakHashMap = cucVar.e;
+        Collection.-EL.removeIf(weakHashMap.entrySet(), new gh((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            cucVar.a();
+        } else {
+            cucVar.d.postDelayed(this, 250L);
         }
     }
 }

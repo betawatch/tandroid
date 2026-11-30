@@ -1,29 +1,23 @@
 // default package
 
-import android.util.SparseArray;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ei7 {
-    public final SparseArray a;
-    public vy3 b;
+public final class ei7 extends c4 {
+    public static final Parcelable.Creator<ei7> CREATOR = new p8d((byte) 1);
+    public final PendingIntent a;
 
-    public ei7(int i) {
-        this.a = new SparseArray(i);
+    public ei7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public final void a(vy3 vy3Var, int i, int i2) {
-        int a = vy3Var.a(i);
-        SparseArray sparseArray = this.a;
-        ei7 ei7Var = (ei7) sparseArray.get(a);
-        if (ei7Var == null) {
-            ei7Var = new ei7(1);
-            sparseArray.put(vy3Var.a(i), ei7Var);
-        }
-        if (i2 > i) {
-            ei7Var.a(vy3Var, i + 1, i2);
-        } else {
-            ei7Var.b = vy3Var;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 1, this.a, i);
+        a1f.s(parcel, r);
     }
 }

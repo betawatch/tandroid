@@ -1,27 +1,40 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class cm extends CharacterStyle {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ wqb c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class cm {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
 
-    public cm(boolean z, int i, wqb wqbVar) {
-        this.a = z;
-        this.b = i;
-        this.c = wqbVar;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((bm) arrayList.get(i)).d.spanDrawn = false;
+        }
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(hm.o());
+    public final void b(int i) {
+        bm bmVar = (bm) this.a.remove(i);
+        HashMap hashMap = this.b;
+        em emVar = (em) hashMap.get(bmVar.c);
+        if (emVar == null) {
+            uj4.l("!!!");
+            return;
         }
-        textPaint.setColor(brb.v0(this.b, this.c));
+        ArrayList arrayList = emVar.b;
+        arrayList.remove(bmVar);
+        emVar.a();
+        if (arrayList.isEmpty()) {
+            hashMap.remove(bmVar.c);
+            this.c.remove(emVar);
+        }
+        vl vlVar = bmVar.f;
+        if (vlVar != null) {
+            vlVar.n(bmVar);
+        }
     }
 }

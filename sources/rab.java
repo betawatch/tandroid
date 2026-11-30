@@ -1,412 +1,1415 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
+import android.provider.MediaStore;
 import android.text.SpannableString;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rab extends View implements tqb {
-    public static Object J;
-    public static Vector K;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rab {
+    public String A;
+    public int A0;
+    public String B;
+    public int B0;
+    public long C;
+    public CharSequence C0;
+    public long D;
     public float E;
-    public int F;
-    public CharSequence G;
-    public int H;
-    public ValueAnimator I;
-    public final f73 a;
-    public final TextPaint b;
-    public final PorterDuffColorFilter c;
-    public StaticLayout d;
-    public float e;
-    public dn f;
-    public final uc6 h;
-    private final Path n;
-    public final ArrayList r;
-    public final ArrayList s;
+    public mcb E0;
+    public long H;
+    public boolean H0;
+    public long I;
+    public long J;
+    public long J0;
+    public boolean K;
+    public File L;
+    public TLRPC.InputMedia L0;
+    public boolean M;
+    public Bitmap M0;
+    public String N;
+    public File N0;
+    public Bitmap O;
+    public File O0;
+    public File P0;
+    public int Q;
+    public File Q0;
+    public int R;
+    public File R0;
+    public jl2 S;
+    public ArrayList T;
+    public ArrayList T0;
+    public ArrayList U0;
+    public ArrayList V0;
+    public File W0;
+    public long X;
+    public File X0;
+    public boolean Y;
+    public File Y0;
+    public float Z;
+    public File Z0;
+    public tp6 a1;
+    public long b;
+    public boolean b0;
+    public Bitmap b1;
+    public boolean c;
+    public TLRPC.Document c0;
+    public boolean c1;
+    public long d;
+    public uu7 d0;
+    public qab d1;
+    public long e;
+    public int f;
+    public boolean f0;
+    public boolean g;
+    public Bitmap g0;
+    public boolean h;
+    public long h0;
+    public boolean j;
+    public boolean k;
+    public int k0;
+    public boolean l;
+    public int l0;
+    public ArrayList m;
+    public jp6 m0;
+    public boolean n;
+    public boolean o;
+    public File o0;
+    public SpannableStringBuilder p;
+    public String p0;
+    public TLRPC.Peer q;
+    public long q0;
+    public int r;
+    public long r0;
+    public String s;
+    public float s0;
+    public TLRPC.MessageMedia t;
+    public boolean u;
+    public ArrayList v;
+    public TLRPC.InputPeer v0;
     public boolean w;
-    public boolean x;
-    public final Object y;
+    public HashSet w0;
+    public TLRPC.TL_error x;
+    public Drawable x0;
+    public String y;
+    public TLRPC.InputDocument z;
+    public final int a = pdc.t0;
+    public double i = -1.0d;
+    public float F = 1.0f;
+    public float G = 1.0f;
+    public float P = 1.0f;
+    public boolean U = false;
+    public float V = 0.0f;
+    public float W = 1.0f;
+    public float a0 = 1.0f;
+    public long e0 = -1;
+    public int i0 = 720;
+    public int j0 = 1280;
+    public final Matrix n0 = new Matrix();
+    public float t0 = 1.0f;
+    public float u0 = 1.0f;
+    public boolean y0 = pqb.I.o();
+    public long z0 = Long.MIN_VALUE;
+    public boolean D0 = true;
+    public final ArrayList F0 = new ArrayList();
+    public boolean G0 = true;
+    public int I0 = 86400;
+    public String K0 = "";
+    public long S0 = 5000;
+    public int e1 = 0;
 
-    public rab(Context context, int i, TLObject tLObject, Object obj, boolean z, ArrayList arrayList, f73 f73Var) {
-        super(context);
-        Vector vector;
-        this.H = -12;
-        this.a = f73Var;
-        setMinimumWidth(hm.L(196.0f));
-        setPadding(hm.L(13.0f), hm.L(8.0f), hm.L(13.0f), hm.L(8.0f));
-        int i2 = brb.i6;
-        hg0 Y = brb.Y(brb.v0(i2, f73Var), 0, 8);
-        wrb M = asb.M(i2);
-        setBackground(Y);
-        asb.j(this, Y, null, M, f73Var);
-        setClickable(true);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(hm.L(13.0f));
-        int i3 = brb.E8;
-        textPaint.setColor(brb.v0(i3, f73Var));
-        this.c = new PorterDuffColorFilter(brb.v0(i3, f73Var), PorterDuff.Mode.SRC_IN);
-        uc6 uc6Var = new uc6(f73Var);
-        this.h = uc6Var;
-        uc6Var.setCallback(this);
-        uc6Var.f(brb.p1(0.2f, -1), brb.p1(0.05f, -1));
-        Path path = new Path();
-        this.n = path;
-        uc6Var.l(path);
-        uc6Var.j(4.0f);
-        boolean[] zArr = {true};
-        this.y = obj;
-        if (!z) {
-            this.w = true;
-            this.x = false;
-            ArrayList arrayList2 = new ArrayList();
-            this.s = arrayList2;
-            arrayList2.addAll(arrayList);
-            if (this.s.size() == 1) {
-                iu6.d0(i).m0((TLRPC.InputStickerSet) this.s.get(0), 0, false, false, new qab(this, (byte) 0));
-                return;
-            } else {
-                set(this.s.size());
-                a(false);
-                return;
+    public static void B(BitmapFactory.Options options, int i) {
+        Runtime runtime = Runtime.getRuntime();
+        long maxMemory = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
+        int i2 = options.outWidth;
+        int i3 = options.outHeight;
+        if (((i2 * i3) << 3) > maxMemory || Math.max(i2, i3) > 4200 || kha.o() <= 0) {
+            options.inScaled = true;
+            options.inDensity = options.outWidth;
+            options.inTargetDensity = i;
+        }
+    }
+
+    public static Boolean C(y57 y57Var) {
+        TLRPC.Peer peer;
+        if (y57Var != null) {
+            int i = y57Var.K1;
+            TLRPC.Message message = y57Var.k;
+            if (message != null) {
+                TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-fg3.n(message.peer_id)));
+                if ((M0 == null || !M0.noforwards) && fd2.V(M0)) {
+                    return Boolean.FALSE;
+                }
+                TLRPC.MessageFwdHeader messageFwdHeader = y57Var.k.fwd_from;
+                if (messageFwdHeader != null && (peer = messageFwdHeader.from_id) != null && (messageFwdHeader.flags & 4) != 0) {
+                    long n = fg3.n(peer);
+                    TLRPC.Chat M02 = ce7.s1(i).M0(Long.valueOf(-n));
+                    if (n < 0 && ((M02 == null || !M02.noforwards) && fd2.V(M02))) {
+                        return Boolean.TRUE;
+                    }
+                }
+                return null;
             }
         }
-        this.r = new ArrayList();
-        this.s = new ArrayList();
-        this.w = false;
-        this.x = false;
-        TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = new TLRPC.TL_messages_getAttachedStickers();
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-            TLRPC.TL_inputStickeredMediaPhoto tL_inputStickeredMediaPhoto = new TLRPC.TL_inputStickeredMediaPhoto();
-            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-            tL_inputStickeredMediaPhoto.id = tL_inputPhoto;
-            tL_inputPhoto.id = photo.id;
-            tL_inputPhoto.access_hash = photo.access_hash;
-            byte[] bArr = photo.file_reference;
-            tL_inputPhoto.file_reference = bArr;
-            if (bArr == null) {
-                tL_inputPhoto.file_reference = new byte[0];
+        return null;
+    }
+
+    public static rab a(jl2 jl2Var, ArrayList arrayList) {
+        rab rabVar = new rab();
+        rabVar.S = jl2Var;
+        rabVar.T = arrayList;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            rab rabVar2 = (rab) obj;
+            if (rabVar2.K) {
+                rabVar.K = true;
+                rabVar2.V = 0.0f;
+                rabVar2.W = Math.min(1.0f, 59000.0f / rabVar2.h0);
             }
-            tL_messages_getAttachedStickers.media = tL_inputStickeredMediaPhoto;
-        } else if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
+        }
+        if (rabVar.K) {
+            rabVar.k0 = 720;
+            rabVar.l0 = 1280;
+            rabVar.i0 = 720;
+            rabVar.j0 = 1280;
+        } else {
+            rabVar.k0 = 1080;
+            rabVar.l0 = 1920;
+            rabVar.i0 = 1080;
+            rabVar.j0 = 1920;
+        }
+        rabVar.z();
+        return rabVar;
+    }
+
+    public static int d(BitmapFactory.Options options, int i, int i2) {
+        double min = (options.outHeight > i2 || options.outWidth > i) ? Math.min((int) Math.ceil(r0 / i2), (int) Math.ceil(r6 / i)) : 1;
+        return Math.max(1, (int) Math.pow(min, Math.floor(Math.log(min) / 0.6931471805599453d)));
+    }
+
+    public static void j(Canvas canvas, Drawable drawable, int i, int i2) {
+        if (drawable == null) {
+            return;
+        }
+        Rect rect = new Rect(drawable.getBounds());
+        Drawable.Callback callback = drawable.getCallback();
+        drawable.setCallback(null);
+        if (drawable instanceof BitmapDrawable) {
+            BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
+            float width = bitmapDrawable.getBitmap().getWidth();
+            float height = bitmapDrawable.getBitmap().getHeight();
+            float max = Math.max(i / width, i2 / height);
+            drawable.setBounds(0, 0, (int) (width * max), (int) (height * max));
+            drawable.draw(canvas);
+        } else {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+        }
+        drawable.setBounds(rect);
+        drawable.setCallback(callback);
+    }
+
+    public static String k(File file) {
+        String path;
+        int lastIndexOf;
+        if (file == null || (lastIndexOf = (path = file.getPath()).lastIndexOf(46)) <= 0) {
+            return null;
+        }
+        return path.substring(lastIndexOf + 1);
+    }
+
+    public static rab l(rp6 rp6Var) {
+        int i;
+        rab rabVar = new rab();
+        rabVar.L = new File(rp6Var.I);
+        rabVar.Q = rp6Var.J;
+        rabVar.R = rp6Var.K;
+        rabVar.K = !rp6Var.d() && rp6Var.b;
+        rabVar.N = rp6Var.c;
+        long j = rp6Var.E * 1000;
+        rabVar.h0 = j;
+        rabVar.Z = 0.0f;
+        rabVar.a0 = Math.min(1.0f, 59000.0f / j);
+        if (rabVar.K && rabVar.N == null) {
+            rabVar.N = "vthumb://" + rp6Var.C;
+        }
+        rabVar.A0 = rp6Var.T;
+        rabVar.B0 = rp6Var.U;
+        rabVar.h(rabVar.L.getAbsolutePath());
+        int i2 = rp6Var.F;
+        if (i2 > 0 && (i = rp6Var.G) > 0) {
+            rabVar.k0 = i2;
+            rabVar.l0 = i;
+        }
+        rabVar.z();
+        return rabVar;
+    }
+
+    public static rab m(File file, int i) {
+        rab rabVar = new rab();
+        rabVar.L = file;
+        rabVar.M = true;
+        rabVar.Q = i;
+        rabVar.R = 0;
+        rabVar.K = false;
+        if (file != null) {
+            rabVar.h(file.getAbsolutePath());
+        }
+        rabVar.z();
+        return rabVar;
+    }
+
+    public static rab n(File file, TL_stories.StoryItem storyItem) {
+        rab rabVar = new rab();
+        rabVar.g = true;
+        rabVar.f = storyItem.id;
+        rabVar.L = file;
+        rabVar.M = false;
+        rabVar.k0 = 720;
+        rabVar.l0 = 1280;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        boolean z = messageMedia instanceof TLRPC.TL_messageMediaPhoto;
+        int i = rabVar.a;
+        if (z) {
+            rabVar.K = false;
+            if (file != null) {
+                rabVar.h(file.getAbsolutePath());
+            }
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+            rabVar.K = true;
+            TLRPC.Document document = messageMedia.document;
+            if (document != null && document.attributes != null) {
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= storyItem.media.document.attributes.size()) {
+                        break;
+                    }
+                    TLRPC.DocumentAttribute documentAttribute = storyItem.media.document.attributes.get(i2);
+                    if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                        rabVar.k0 = documentAttribute.w;
+                        rabVar.l0 = documentAttribute.h;
+                        rabVar.i = documentAttribute.duration;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            TLRPC.Document document2 = storyItem.media.document;
+            if (document2 != null) {
+                String str = storyItem.firstFramePath;
+                if (str != null) {
+                    rabVar.N = str;
+                } else if (document2.thumbs != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= storyItem.media.document.thumbs.size()) {
+                            break;
+                        }
+                        TLRPC.PhotoSize photoSize = storyItem.media.document.thumbs.get(i3);
+                        if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                            rabVar.O = ho5.B(null, photoSize.bytes);
+                            break;
+                        }
+                        tc4.H(i);
+                        File K = tc4.K(photoSize, null, true, true);
+                        if (K != null && K.exists()) {
+                            rabVar.N = K.getAbsolutePath();
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+            }
+        }
+        ArrayList arrayList = rabVar.F0;
+        arrayList.clear();
+        ArrayList<TLRPC.PrivacyRule> arrayList2 = storyItem.privacy;
+        ce7 s1 = ce7.s1(i);
+        ArrayList arrayList3 = new ArrayList();
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            TLRPC.PrivacyRule privacyRule = arrayList2.get(i4);
+            if (privacyRule != null) {
+                if (privacyRule instanceof TLRPC.TL_privacyValueAllowAll) {
+                    arrayList3.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+                } else if (privacyRule instanceof TLRPC.TL_privacyValueAllowCloseFriends) {
+                    arrayList3.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
+                } else if (privacyRule instanceof TLRPC.TL_privacyValueAllowContacts) {
+                    arrayList3.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+                } else if (privacyRule instanceof TLRPC.TL_privacyValueDisallowUsers) {
+                    TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = (TLRPC.TL_privacyValueDisallowUsers) privacyRule;
+                    TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+                    for (int i5 = 0; i5 < tL_privacyValueDisallowUsers.users.size(); i5++) {
+                        Long l = tL_privacyValueDisallowUsers.users.get(i5);
+                        l.getClass();
+                        TLRPC.InputUser q1 = s1.q1(s1.X1(l));
+                        if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
+                            tL_inputPrivacyValueDisallowUsers.users.add(q1);
+                        }
+                    }
+                    arrayList3.add(tL_inputPrivacyValueDisallowUsers);
+                } else if (privacyRule instanceof TLRPC.TL_privacyValueAllowUsers) {
+                    TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = (TLRPC.TL_privacyValueAllowUsers) privacyRule;
+                    TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+                    for (int i6 = 0; i6 < tL_privacyValueAllowUsers.users.size(); i6++) {
+                        Long l2 = tL_privacyValueAllowUsers.users.get(i6);
+                        l2.getClass();
+                        TLRPC.InputUser q12 = s1.q1(s1.X1(l2));
+                        if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
+                            tL_inputPrivacyValueAllowUsers.users.add(q12);
+                        }
+                    }
+                    arrayList3.add(tL_inputPrivacyValueAllowUsers);
+                }
+            }
+        }
+        arrayList.addAll(arrayList3);
+        rabVar.I0 = storyItem.expire_date - storyItem.date;
+        try {
+            CharSequence m = yv3.m(new SpannableString(storyItem.caption), pqb.o2.getFontMetricsInt(), true, null, 0);
+            y57.b(m, storyItem.entities, true, false, true, false, 0);
+            rabVar.C0 = y57.A5(m, storyItem.entities, pqb.o2.getFontMetricsInt(), false);
+        } catch (Exception unused) {
+        }
+        rabVar.z();
+        rabVar.e(storyItem);
+        rabVar.m = storyItem.media_areas;
+        rabVar.v0 = ce7.s1(i).j1(storyItem.dialogId);
+        return rabVar;
+    }
+
+    public static rab o(File file, String str, long j) {
+        rab rabVar = new rab();
+        rabVar.c1 = true;
+        rabVar.L = file;
+        rabVar.M = true;
+        rabVar.Q = 0;
+        rabVar.R = 0;
+        rabVar.K = true;
+        rabVar.h0 = j;
+        rabVar.N = str;
+        rabVar.Z = 0.0f;
+        rabVar.a0 = Math.min(1.0f, 59500.0f / j);
+        return rabVar;
+    }
+
+    public static long p(y57 y57Var) {
+        Boolean C = C(y57Var);
+        if (C == null) {
+            return 0L;
+        }
+        return C.booleanValue() ? fg3.n(y57Var.k.fwd_from.from_id) : y57.B0(y57Var.k);
+    }
+
+    public static Bitmap q(pab pabVar, int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        if (i3 == 90 || i3 == 270) {
+            i4 = i;
+            i5 = i2;
+        } else {
+            i5 = i;
+            i4 = i2;
+        }
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        pabVar.g(options);
+        options.inJustDecodeBounds = false;
+        options.inScaled = false;
+        Runtime runtime = Runtime.getRuntime();
+        long maxMemory = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
+        int i6 = options.outWidth;
+        int i7 = options.outHeight;
+        boolean z2 = ((double) ((((long) (i6 * i7)) << 2) + (((long) (i5 * i4)) << 2))) * 1.1d <= ((double) maxMemory);
+        if (i6 <= i5 && i7 <= i4) {
+            return pabVar.g(options);
+        }
+        if (z && z2 && kha.o() >= 1) {
+            Bitmap g = pabVar.g(options);
+            float max = Math.max(i5 / g.getWidth(), i4 / g.getHeight());
+            Bitmap createBitmap = Bitmap.createBitmap((int) (g.getWidth() * max), (int) (g.getHeight() * max), Bitmap.Config.ARGB_8888);
+            Utilities.y(g, createBitmap);
+            return createBitmap;
+        }
+        options.inScaled = true;
+        int i8 = options.outWidth;
+        float f = i5 / i8;
+        int i9 = options.outHeight;
+        if (f > i4 / i9) {
+            options.inDensity = i8;
+            options.inTargetDensity = i5;
+        } else {
+            options.inDensity = i9;
+            options.inTargetDensity = i4;
+        }
+        return pabVar.g(options);
+    }
+
+    public static boolean u(TLRPC.Document document, String str) {
+        long j;
+        if (document != null) {
+            if (!"video/webm".equals(document.mime_type) && !"video/mp4".equals(document.mime_type)) {
+                if (y57.K2(document, true)) {
+                    RLottieNative a = RLottieNative.a(str, null, null, null, 0, null);
+                    if (a != null) {
+                        int i = a.a[0];
+                        a.d();
+                        j = i;
+                    } else {
+                        j = 0;
+                    }
+                    if (j > 1) {
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v11, types: [org.telegram.tgnet.TLRPC$PhotoSize, org.telegram.tgnet.TLRPC$TL_photoSize_layer127] */
+    public static File w(int i, String str) {
+        TLRPC.TL_videoSize_layer127 tL_videoSize_layer127;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+        tL_fileLocationToBeDeprecated.volume_id = -2147483648L;
+        tL_fileLocationToBeDeprecated.dc_id = TLObject.FLAG_31;
+        tL_fileLocationToBeDeprecated.local_id = kha.p();
+        tL_fileLocationToBeDeprecated.file_reference = new byte[0];
+        if ("mp4".equals(str) || "webm".equals(str)) {
+            TLRPC.TL_videoSize_layer127 tL_videoSize_layer1272 = new TLRPC.TL_videoSize_layer127();
+            tL_videoSize_layer1272.location = tL_fileLocationToBeDeprecated;
+            tL_videoSize_layer127 = tL_videoSize_layer1272;
+        } else {
+            ?? tL_photoSize_layer127 = new TLRPC.TL_photoSize_layer127();
+            tL_photoSize_layer127.location = tL_fileLocationToBeDeprecated;
+            tL_videoSize_layer127 = tL_photoSize_layer127;
+        }
+        tc4.H(i);
+        return tc4.K(tL_videoSize_layer127, str, true, true);
+    }
+
+    public static rab x(ArrayList arrayList) {
+        y57 y57Var;
+        int i;
+        rab rabVar = new rab();
+        rabVar.u = true;
+        rabVar.v = arrayList;
+        rabVar.i0 = 1080;
+        rabVar.j0 = 1920;
+        rabVar.z0 = p((y57) arrayList.get(0));
+        dhc dhcVar = new dhc();
+        dhcVar.a = (byte) 6;
+        dhcVar.c = 0.5f;
+        dhcVar.d = 0.5f;
+        ArrayList arrayList2 = new ArrayList();
+        rabVar.T0 = arrayList2;
+        arrayList2.add(dhcVar);
+        if (arrayList.size() == 1 && (y57Var = (y57) arrayList.get(0)) != null && ((i = y57Var.D) == 8 || i == 3 || i == 5)) {
+            TLRPC.Message message = y57Var.k;
+            if (message != null && message.attachPath != null) {
+                rabVar.L = new File(y57Var.k.attachPath);
+            }
+            File file = rabVar.L;
+            if (file == null || !file.exists()) {
+                tc4.H(rabVar.a);
+                rabVar.L = tc4.N(y57Var.k, false, true);
+            }
+            File file2 = rabVar.L;
+            if (file2 != null && file2.exists()) {
+                rabVar.K = true;
+                rabVar.M = false;
+                long L0 = (long) (y57Var.L0() * 1000.0d);
+                rabVar.h0 = L0;
+                rabVar.Z = 0.0f;
+                rabVar.a0 = Math.min(1.0f, 59500.0f / L0);
+                return rabVar;
+            }
+            rabVar.L = null;
+        }
+        return rabVar;
+    }
+
+    public final void A() {
+        if (!this.K || v() || this.g || this.n || this.h0 <= 69000 || !pdc.h(this.a).p()) {
+            return;
+        }
+        long j = this.h0 - 59000;
+        long min = j > 10000 ? Math.min(59000L, j) + 59000 : 59000L;
+        long j2 = this.h0 - min;
+        if (j2 > 10000) {
+            min += Math.min(59000L, j2);
+        }
+        this.a0 = Math.min(1.0f, min / this.h0);
+    }
+
+    public final boolean D() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        y57 y57Var;
+        TLRPC.Message message;
+        ArrayList arrayList3 = this.T0;
+        if (!this.K && this.y == null && this.o0 == null && ((arrayList = this.v) == null || arrayList.size() != 1 || (y57Var = (y57) this.v.get(0)) == null || (message = y57Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionStarGiftUnique))) {
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                for (int i = 0; i < arrayList3.size(); i++) {
+                    dhc dhcVar = (dhc) arrayList3.get(i);
+                    byte b = dhcVar.a;
+                    if (b != 0) {
+                        if (b == 1 && (arrayList2 = dhcVar.k) != null && !arrayList2.isEmpty()) {
+                            for (int i2 = 0; i2 < dhcVar.k.size(); i2++) {
+                                chc chcVar = (chc) dhcVar.k.get(i2);
+                                if (!u(chcVar.document, chcVar.a)) {
+                                }
+                            }
+                        }
+                    } else if (!u(dhcVar.B, dhcVar.j)) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x02a7 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:78:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0276 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0244 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r0v48, types: [int] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap b(float f, Bitmap bitmap) {
+        byte b;
+        byte b2;
+        Bitmap bitmap2;
+        float f2;
+        Paint paint;
+        boolean z;
+        Bitmap q;
+        Paint paint2;
+        Bitmap bitmap3;
+        byte b3;
+        boolean z2;
+        boolean z3;
+        Matrix matrix = new Matrix();
+        Paint paint3 = new Paint(7);
+        int i = (int) (this.i0 * f);
+        int i2 = (int) (this.j0 * f);
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        final byte b4 = 1;
+        if (this.Y0 != null) {
+            try {
+                Bitmap q2 = q(new pab(this) { // from class: mab
+                    public final /* synthetic */ rab b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // pab
+                    public final Bitmap g(BitmapFactory.Options options) {
+                        byte b5 = b4;
+                        rab rabVar = this.b;
+                        switch (b5) {
+                            case 0:
+                                return BitmapFactory.decodeFile(rabVar.R0.getPath(), options);
+                            case 1:
+                                return BitmapFactory.decodeFile(rabVar.Y0.getPath(), options);
+                            case 2:
+                                return BitmapFactory.decodeFile(rabVar.P0.getPath(), options);
+                            default:
+                                return BitmapFactory.decodeFile(rabVar.W0.getPath(), options);
+                        }
+                    }
+                }, i, i2, 0, true);
+                canvas.save();
+                float width = this.i0 / q2.getWidth();
+                canvas.scale(width, width);
+                matrix.postScale(f, f);
+                canvas.drawBitmap(q2, 0.0f, 0.0f, paint3);
+                canvas.restore();
+                q2.recycle();
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        } else {
+            long j = this.z0;
+            if (j == Long.MIN_VALUE) {
+                Paint paint4 = new Paint(1);
+                paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, canvas.getHeight(), new int[]{this.A0, this.B0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                b = 2;
+                b2 = 0;
+                canvas.drawRect(0.0f, 0.0f, canvas.getWidth(), canvas.getHeight(), paint4);
+                matrix.set(this.n0);
+                if (bitmap == null) {
+                    float width2 = this.k0 / bitmap.getWidth();
+                    matrix.preScale(width2, width2);
+                    matrix.postScale(f, f);
+                    canvas.drawBitmap(bitmap, matrix, paint3);
+                    return createBitmap;
+                }
+                if (v()) {
+                    byte b5 = b2;
+                    while (b5 < this.T.size()) {
+                        rab rabVar = (rab) this.T.get(b5);
+                        File file = rabVar.Z0;
+                        if (file == null) {
+                            file = rabVar.L;
+                        }
+                        if (file != null) {
+                            try {
+                                z3 = true;
+                            } catch (Exception e2) {
+                                e = e2;
+                                paint2 = paint3;
+                                bitmap3 = createBitmap;
+                                b3 = b5;
+                                z2 = true;
+                            }
+                            try {
+                                Bitmap q3 = q(new oab(file, b2), i, i2, b2, true);
+                                canvas.save();
+                                RectF rectF = new RectF();
+                                int width3 = q3.getWidth();
+                                int height = q3.getHeight();
+                                if ((((Integer) gl.M0(file).first).intValue() / 90) % 2 == 1) {
+                                    width3 = q3.getHeight();
+                                    height = q3.getWidth();
+                                }
+                                il2 il2Var = (il2) this.S.e.get(b5);
+                                z2 = true;
+                                float f3 = i;
+                                bitmap3 = createBitmap;
+                                float f4 = i2;
+                                try {
+                                    b3 = b5;
+                                    try {
+                                        paint2 = paint3;
+                                    } catch (Exception e3) {
+                                        e = e3;
+                                        paint2 = paint3;
+                                    }
+                                } catch (Exception e4) {
+                                    e = e4;
+                                    paint2 = paint3;
+                                    b3 = b5;
+                                }
+                                try {
+                                    rectF.set(il2Var.a(f3), il2Var.c * (f4 / il2Var.a.c), il2Var.b(f3), (f4 / il2Var.a.c) * (il2Var.c + 1));
+                                    canvas.translate(rectF.centerX(), rectF.centerY());
+                                    canvas.clipRect((-rectF.width()) / 2.0f, (-rectF.height()) / 2.0f, rectF.width() / 2.0f, rectF.height() / 2.0f);
+                                    float max = Math.max(rectF.width() / width3, rectF.height() / height);
+                                    canvas.scale(max, max);
+                                    canvas.rotate(((Integer) r3.first).intValue());
+                                    canvas.translate((-q3.getWidth()) / 2.0f, (-q3.getHeight()) / 2.0f);
+                                    canvas.drawBitmap(q3, 0.0f, 0.0f, (Paint) null);
+                                    canvas.restore();
+                                } catch (Exception e5) {
+                                    e = e5;
+                                    z3 = z2;
+                                    yc4.g(e, z3);
+                                    b5 = b3 + 1;
+                                    createBitmap = bitmap3;
+                                    paint3 = paint2;
+                                    b2 = 0;
+                                }
+                            } catch (Exception e6) {
+                                e = e6;
+                                paint2 = paint3;
+                                bitmap3 = createBitmap;
+                                b3 = b5;
+                                yc4.g(e, z3);
+                                b5 = b3 + 1;
+                                createBitmap = bitmap3;
+                                paint3 = paint2;
+                                b2 = 0;
+                            }
+                        } else {
+                            paint2 = paint3;
+                            bitmap3 = createBitmap;
+                            b3 = b5;
+                        }
+                        b5 = b3 + 1;
+                        createBitmap = bitmap3;
+                        paint3 = paint2;
+                        b2 = 0;
+                    }
+                    bitmap2 = createBitmap;
+                    f2 = 0.0f;
+                    paint = paint3;
+                } else {
+                    bitmap2 = createBitmap;
+                    f2 = 0.0f;
+                    File file2 = this.Z0;
+                    if (file2 == null) {
+                        file2 = this.L;
+                    }
+                    if (file2 != null) {
+                        try {
+                            q = q(new oab(file2, (byte) 1), i, i2, this.Q, true);
+                            float width4 = this.k0 / q.getWidth();
+                            matrix.preScale(width4, width4);
+                            matrix.postScale(f, f);
+                            paint = paint3;
+                        } catch (Exception e7) {
+                            e = e7;
+                            paint = paint3;
+                        }
+                        try {
+                            canvas.drawBitmap(q, matrix, paint);
+                            q.recycle();
+                        } catch (Exception e8) {
+                            e = e8;
+                            z = true;
+                            yc4.g(e, true);
+                            if (this.P0 != null) {
+                            }
+                            if (this.W0 != null) {
+                            }
+                            if (this.R0 != null) {
+                            }
+                        }
+                    } else {
+                        paint = paint3;
+                    }
+                }
+                z = true;
+                if (this.P0 != null) {
+                    try {
+                        final byte b6 = b;
+                        Bitmap q4 = q(new pab(this) { // from class: mab
+                            public final /* synthetic */ rab b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // pab
+                            public final Bitmap g(BitmapFactory.Options options) {
+                                byte b52 = b6;
+                                rab rabVar2 = this.b;
+                                switch (b52) {
+                                    case 0:
+                                        return BitmapFactory.decodeFile(rabVar2.R0.getPath(), options);
+                                    case 1:
+                                        return BitmapFactory.decodeFile(rabVar2.Y0.getPath(), options);
+                                    case 2:
+                                        return BitmapFactory.decodeFile(rabVar2.P0.getPath(), options);
+                                    default:
+                                        return BitmapFactory.decodeFile(rabVar2.W0.getPath(), options);
+                                }
+                            }
+                        }, i, i2, 0, z);
+                        canvas.save();
+                        float width5 = this.i0 / q4.getWidth();
+                        canvas.scale(width5, width5);
+                        matrix.postScale(f, f);
+                        canvas.drawBitmap(q4, f2, f2, paint);
+                        canvas.restore();
+                        q4.recycle();
+                        z = true;
+                    } catch (Exception e9) {
+                        z = true;
+                        yc4.g(e9, true);
+                    }
+                }
+                if (this.W0 != null) {
+                    try {
+                        final byte b7 = 3;
+                        Bitmap q5 = q(new pab(this) { // from class: mab
+                            public final /* synthetic */ rab b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // pab
+                            public final Bitmap g(BitmapFactory.Options options) {
+                                byte b52 = b7;
+                                rab rabVar2 = this.b;
+                                switch (b52) {
+                                    case 0:
+                                        return BitmapFactory.decodeFile(rabVar2.R0.getPath(), options);
+                                    case 1:
+                                        return BitmapFactory.decodeFile(rabVar2.Y0.getPath(), options);
+                                    case 2:
+                                        return BitmapFactory.decodeFile(rabVar2.P0.getPath(), options);
+                                    default:
+                                        return BitmapFactory.decodeFile(rabVar2.W0.getPath(), options);
+                                }
+                            }
+                        }, i, i2, 0, z);
+                        canvas.save();
+                        float width6 = this.i0 / q5.getWidth();
+                        canvas.scale(width6, width6);
+                        matrix.postScale(f, f);
+                        canvas.drawBitmap(q5, f2, f2, paint);
+                        canvas.restore();
+                        q5.recycle();
+                        z = true;
+                    } catch (Exception e10) {
+                        z = true;
+                        yc4.g(e10, true);
+                    }
+                }
+                if (this.R0 != null) {
+                    return bitmap2;
+                }
+                try {
+                    final byte b8 = 0;
+                    Bitmap q6 = q(new pab(this) { // from class: mab
+                        public final /* synthetic */ rab b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // pab
+                        public final Bitmap g(BitmapFactory.Options options) {
+                            byte b52 = b8;
+                            rab rabVar2 = this.b;
+                            switch (b52) {
+                                case 0:
+                                    return BitmapFactory.decodeFile(rabVar2.R0.getPath(), options);
+                                case 1:
+                                    return BitmapFactory.decodeFile(rabVar2.Y0.getPath(), options);
+                                case 2:
+                                    return BitmapFactory.decodeFile(rabVar2.P0.getPath(), options);
+                                default:
+                                    return BitmapFactory.decodeFile(rabVar2.W0.getPath(), options);
+                            }
+                        }
+                    }, i, i2, 0, z);
+                    canvas.save();
+                    float width7 = this.i0 / q6.getWidth();
+                    canvas.scale(width7, width7);
+                    matrix.postScale(f, f);
+                    canvas.drawBitmap(q6, f2, f2, paint);
+                    canvas.restore();
+                    q6.recycle();
+                    return bitmap2;
+                } catch (Exception e11) {
+                    yc4.g(e11, true);
+                    return bitmap2;
+                }
+            }
+            Drawable drawable = this.x0;
+            if (drawable == null) {
+                drawable = ro8.d(null, this.a, j, this.y0);
+            }
+            j(canvas, drawable, canvas.getWidth(), canvas.getHeight());
+        }
+        b = 2;
+        b2 = 0;
+        matrix.set(this.n0);
+        if (bitmap == null) {
+        }
+    }
+
+    public final void c(File file) {
+        Bitmap b = b(1.0f, null);
+        Bitmap bitmap = this.b1;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.b1 = null;
+        }
+        this.b1 = Bitmap.createScaledBitmap(b, 40, 22, true);
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            b.compress(Bitmap.CompressFormat.JPEG, 95, fileOutputStream);
+            fileOutputStream.close();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+        b.recycle();
+    }
+
+    public final void e(TL_stories.StoryItem storyItem) {
+        if (storyItem == null || storyItem.media == null) {
+            return;
+        }
+        TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = new TLRPC.TL_messages_getAttachedStickers();
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo == null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document == null || !y57.V2(document)) {
+                return;
+            }
             TLRPC.TL_inputStickeredMediaDocument tL_inputStickeredMediaDocument = new TLRPC.TL_inputStickeredMediaDocument();
             TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
             tL_inputStickeredMediaDocument.id = tL_inputDocument;
             tL_inputDocument.id = document.id;
             tL_inputDocument.access_hash = document.access_hash;
-            byte[] bArr2 = document.file_reference;
-            tL_inputDocument.file_reference = bArr2;
-            if (bArr2 == null) {
+            byte[] bArr = document.file_reference;
+            tL_inputDocument.file_reference = bArr;
+            if (bArr == null) {
                 tL_inputDocument.file_reference = new byte[0];
             }
             tL_messages_getAttachedStickers.media = tL_inputStickeredMediaDocument;
-        }
-        ev0 ev0Var = new ev0(this, obj, arrayList, zArr, i);
-        if (J != obj || (vector = K) == null) {
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getAttachedStickers, new li(obj, i, (Object) tL_messages_getAttachedStickers, (Object) ev0Var, (byte) 10));
         } else {
-            zArr[0] = false;
-            ev0Var.run(vector, null);
-        }
-    }
-
-    private void set(TLRPC.StickerSetCovered stickerSetCovered) {
-        CharSequence charSequence;
-        SpannableString spannableString = new SpannableString("x " + stickerSetCovered.set.title);
-        spannableString.setSpan(new kp4(brb.Xc, this.h.a), 0, spannableString.length(), 33);
-        spannableString.setSpan(new bbc(hm.o()), 0, spannableString.length(), 33);
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
-            ArrayList<TLRPC.Document> arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i).id == stickerSetCovered.set.thumb_document_id) {
-                    document = arrayList.get(i);
-                }
-            }
-            if (document == null && !arrayList.isEmpty()) {
-                document = arrayList.get(0);
-            }
-        }
-        if (document != null) {
-            spannableString.setSpan(new hn(document, this.b.getFontMetricsInt()), 0, 1, 33);
-            charSequence = spannableString;
-        } else {
-            charSequence = spannableString.subSequence(2, spannableString.length());
-        }
-        setText(hm.G2(this.w ? this.x ? nd6.M0(2131744317, null) : nd6.M0(2131744322, null) : nd6.M0(2131744314, null), charSequence, "%s"));
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.I;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        boolean z2 = true;
-        if (!z) {
-            this.E = 1.0f;
-            invalidate();
-            post(new bab(this, (byte) 1));
-            return;
-        }
-        this.I = ValueAnimator.ofFloat(this.E, 1.0f);
-        if (this.d != null && Math.abs(getMeasuredHeight() - (getPaddingBottom() + (this.d.getHeight() + getPaddingTop()))) <= hm.L(3.0f)) {
-            z2 = false;
-        }
-        this.I.addUpdateListener(new d30((byte) 9, this, z2));
-        this.I.setInterpolator(r53.h);
-        this.I.setStartDelay(150L);
-        this.I.setDuration(400L);
-        this.I.start();
-    }
-
-    public final /* synthetic */ void b(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        set(tL_messages_stickerSet);
-        a(false);
-    }
-
-    public final void c(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        if (tLObject instanceof Vector) {
-            Vector vector = (Vector) tLObject;
-            J = obj;
-            K = vector;
-            int i2 = 0;
-            while (true) {
-                int size = vector.objects.size();
-                arrayList2 = this.s;
-                arrayList3 = this.r;
-                if (i2 >= size) {
-                    break;
-                }
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i2);
-                arrayList3.add(stickerSetCovered);
-                TLRPC.StickerSet stickerSet = stickerSetCovered.set;
-                if (stickerSet != null) {
-                    arrayList2.add(iu6.b0(stickerSet));
-                    TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
-                    if (stickerSet2.emojis) {
-                        this.w = true;
-                    } else if (!stickerSet2.masks) {
-                        this.x = true;
-                    }
-                }
-                i2++;
-            }
-            int size2 = (arrayList != null ? arrayList.size() : 0) + (arrayList3 == null ? 0 : arrayList3.size());
-            if (arrayList2 != null && arrayList != null && !arrayList.isEmpty()) {
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
-                    long j = inputStickerSet.id;
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList2.size()) {
-                            arrayList2.add(inputStickerSet);
-                            break;
-                        } else if (((TLRPC.InputStickerSet) arrayList2.get(i4)).id != j) {
-                            i4++;
-                        }
-                    }
-                }
-                this.w = true;
-            }
-            if (size2 != 1) {
-                set(size2);
-            } else if (arrayList3.size() >= 1) {
-                set((TLRPC.StickerSetCovered) arrayList3.get(0));
-            } else {
-                if (arrayList != null && arrayList.size() >= 1) {
-                    zArr[0] = false;
-                    iu6.d0(i).m0((TLRPC.InputStickerSet) arrayList.get(0), 0, false, false, new qab(this, (byte) 1));
-                    return;
-                }
-                set(0);
-            }
-            a(zArr[0]);
-        }
-    }
-
-    public final /* synthetic */ void d(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        set(tL_messages_stickerSet);
-        a(true);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.E;
-        if (f < 1.0f) {
-            uc6 uc6Var = this.h;
-            uc6Var.setAlpha((int) ((1.0f - f) * 255.0f));
-            this.n.rewind();
-            Path path = this.n;
-            float paddingLeft = getPaddingLeft();
-            float paddingTop = getPaddingTop();
-            float measuredWidth = getMeasuredWidth() - getPaddingRight();
-            float L = hm.L(12.0f) + getPaddingTop();
-            Path.Direction direction = Path.Direction.CW;
-            path.addRect(paddingLeft, paddingTop, measuredWidth, L, direction);
-            this.n.addRect(getPaddingLeft(), hm.L(16.0f) + getPaddingTop(), (((getMeasuredWidth() - getPaddingRight()) - getPaddingLeft()) * 0.46f) + getPaddingLeft(), hm.L(28.0f) + getPaddingTop(), direction);
-            uc6Var.draw(canvas);
-            invalidate();
-        }
-        if (this.d != null) {
-            if (this.E > 0.0f) {
-                canvas.save();
-                canvas.translate(getPaddingLeft() - (nd6.a0 ? 0.0f : this.e), getPaddingTop());
-                this.b.setAlpha((int) (this.E * 255.0f));
-                this.d.draw(canvas);
-                hn.drawAnimatedEmojis(canvas, this.d, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, this.E, this.c);
-                canvas.restore();
-            }
-        }
-    }
-
-    public qz3 getAlert() {
-        ArrayList arrayList = this.s;
-        if (arrayList != null) {
-            return new qz3(null, getContext(), this.a, arrayList);
-        }
-        int i = -this.H;
-        this.H = i;
-        hm.A3(i, this, null);
-        xx0.E.a();
-        return null;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getMode(i) == 1073741824;
-        int paddingTop = getPaddingTop();
-        int L = hm.L(29.0f);
-        StaticLayout staticLayout = this.d;
-        setMeasuredDimension(z ? View.MeasureSpec.getSize(i) : getMinimumWidth(), getPaddingBottom() + hm.U1(this.E, L, staticLayout == null ? hm.L(29.0f) : staticLayout.getHeight()) + paddingTop);
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        if (z) {
-            CharSequence charSequence = this.G;
-            if (charSequence == null && (this.d == null || this.F == size)) {
+            if (!photo.has_stickers) {
                 return;
             }
-            if (charSequence == null) {
-                charSequence = this.d.getText();
+            TLRPC.TL_inputStickeredMediaPhoto tL_inputStickeredMediaPhoto = new TLRPC.TL_inputStickeredMediaPhoto();
+            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+            tL_inputStickeredMediaPhoto.id = tL_inputPhoto;
+            tL_inputPhoto.id = photo.id;
+            tL_inputPhoto.access_hash = photo.access_hash;
+            byte[] bArr2 = photo.file_reference;
+            tL_inputPhoto.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputPhoto.file_reference = new byte[0];
             }
-            setText(charSequence);
-            this.G = null;
-            this.F = size;
+            tL_messages_getAttachedStickers.media = tL_inputStickeredMediaPhoto;
+        }
+        this.e1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_getAttachedStickers, new au0((Object) this, (Object) storyItem, (Object) tL_messages_getAttachedStickers, (Object) new is9(this, (byte) 12), (byte) 26));
+    }
+
+    public final void f() {
+        File file = this.P0;
+        if (file != null) {
+            file.delete();
+            this.P0 = null;
+        }
+        File file2 = this.Y0;
+        if (file2 != null) {
+            file2.delete();
+            this.Y0 = null;
+        }
+        File file3 = this.W0;
+        if (file3 != null) {
+            file3.delete();
+            this.W0 = null;
+        }
+        File file4 = this.X0;
+        if (file4 != null) {
+            file4.delete();
+            this.X0 = null;
+        }
+        File file5 = this.R0;
+        if (file5 != null) {
+            file5.delete();
+            this.R0 = null;
         }
     }
 
-    public void setText(CharSequence charSequence) {
-        if (getMeasuredWidth() <= 0) {
-            this.G = charSequence;
+    public final rab g() {
+        rab rabVar = new rab();
+        rabVar.b = this.b;
+        rabVar.c = this.c;
+        rabVar.d = this.d;
+        rabVar.e = this.e;
+        rabVar.f = this.f;
+        rabVar.g = this.g;
+        rabVar.h = this.h;
+        rabVar.i = this.i;
+        rabVar.j = this.j;
+        rabVar.k = this.k;
+        rabVar.l = this.l;
+        rabVar.m = this.m;
+        rabVar.w = this.w;
+        rabVar.x = this.x;
+        rabVar.y = this.y;
+        rabVar.z = this.z;
+        rabVar.A = this.A;
+        rabVar.B = this.B;
+        rabVar.C = this.C;
+        rabVar.D = this.D;
+        rabVar.E = this.E;
+        rabVar.F = this.F;
+        rabVar.G = this.G;
+        rabVar.H = this.H;
+        rabVar.I = this.I;
+        rabVar.J = this.J;
+        rabVar.K = this.K;
+        rabVar.L = this.L;
+        rabVar.M = this.M;
+        boolean z = this.M;
+        int i = this.a;
+        if (z) {
+            File w = w(i, k(this.L));
+            rabVar.L = w;
+            gl.F(this.L, w);
+        }
+        rabVar.N = this.N;
+        rabVar.Y = this.Y;
+        rabVar.Z = this.Z;
+        rabVar.a0 = this.a0;
+        rabVar.h0 = this.h0;
+        rabVar.k0 = this.k0;
+        rabVar.l0 = this.l0;
+        rabVar.i0 = this.i0;
+        rabVar.j0 = this.j0;
+        rabVar.v0 = this.v0;
+        rabVar.R = this.R;
+        rabVar.n0.set(this.n0);
+        rabVar.A0 = this.A0;
+        rabVar.B0 = this.B0;
+        rabVar.C0 = this.C0;
+        rabVar.D0 = this.D0;
+        rabVar.E0 = this.E0;
+        ArrayList arrayList = rabVar.F0;
+        arrayList.clear();
+        arrayList.addAll(this.F0);
+        rabVar.G0 = this.G0;
+        rabVar.H0 = this.H0;
+        rabVar.I0 = this.I0;
+        rabVar.M0 = this.M0;
+        rabVar.N0 = this.N0;
+        rabVar.w0 = this.w0;
+        File file = this.N0;
+        if (file != null && file.exists()) {
+            File w2 = w(i, k(this.N0));
+            rabVar.N0 = w2;
+            gl.F(this.N0, w2);
+        }
+        rabVar.O0 = this.O0;
+        File file2 = this.O0;
+        if (file2 != null && file2.exists()) {
+            File w3 = w(i, k(this.O0));
+            rabVar.O0 = w3;
+            gl.F(this.O0, w3);
+        }
+        rabVar.P0 = this.P0;
+        File file3 = this.P0;
+        if (file3 != null && file3.exists()) {
+            File w4 = w(i, k(this.P0));
+            rabVar.P0 = w4;
+            gl.F(this.P0, w4);
+        }
+        rabVar.W0 = this.W0;
+        File file4 = this.W0;
+        if (file4 != null && file4.exists()) {
+            File w5 = w(i, k(this.W0));
+            rabVar.W0 = w5;
+            gl.F(this.W0, w5);
+        }
+        rabVar.Y0 = this.Y0;
+        File file5 = this.Y0;
+        if (file5 != null && file5.exists()) {
+            File w6 = w(i, k(this.Y0));
+            rabVar.Y0 = w6;
+            gl.F(this.Y0, w6);
+        }
+        rabVar.Q0 = this.Q0;
+        File file6 = this.Q0;
+        if (file6 != null && file6.exists()) {
+            File w7 = w(i, k(this.Q0));
+            rabVar.Q0 = w7;
+            gl.F(this.Q0, w7);
+        }
+        rabVar.R0 = this.R0;
+        File file7 = this.R0;
+        if (file7 != null && file7.exists()) {
+            File w8 = w(i, k(this.R0));
+            rabVar.R0 = w8;
+            gl.F(this.R0, w8);
+        }
+        rabVar.S0 = this.S0;
+        rabVar.T0 = new ArrayList();
+        if (this.T0 != null) {
+            for (int i2 = 0; i2 < this.T0.size(); i2++) {
+                rabVar.T0.add(((dhc) this.T0.get(i2)).a());
+            }
+        }
+        rabVar.U0 = this.U0;
+        rabVar.V0 = this.V0;
+        rabVar.Z0 = this.Z0;
+        File file8 = this.Z0;
+        if (file8 != null && file8.exists()) {
+            File w9 = w(i, k(this.Z0));
+            rabVar.Z0 = w9;
+            gl.F(this.Z0, w9);
+        }
+        rabVar.a1 = this.a1;
+        rabVar.b1 = this.b1;
+        rabVar.c1 = this.c1;
+        rabVar.O = this.O;
+        rabVar.n = this.n;
+        rabVar.o = this.o;
+        rabVar.o0 = this.o0;
+        rabVar.s0 = this.s0;
+        rabVar.t0 = this.t0;
+        rabVar.q0 = this.q0;
+        rabVar.p0 = this.p0;
+        rabVar.r0 = this.r0;
+        rabVar.u0 = this.u0;
+        rabVar.b0 = this.b0;
+        rabVar.J0 = this.J0;
+        rabVar.K0 = this.K0;
+        rabVar.L0 = this.L0;
+        rabVar.e0 = this.e0;
+        rabVar.T = this.T;
+        rabVar.S = this.S;
+        rabVar.U = this.U;
+        rabVar.X = this.X;
+        rabVar.P = this.P;
+        return rabVar;
+    }
+
+    public final void h(String str) {
+        if (str != null) {
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(str, options);
+                this.k0 = options.outWidth;
+                this.l0 = options.outHeight;
+            } catch (Exception unused) {
+            }
+        }
+        if (this.K) {
             return;
         }
-        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-        if (measuredWidth <= 0) {
-            this.G = charSequence;
-            return;
-        }
-        StaticLayout staticLayout = new StaticLayout(charSequence, this.b, measuredWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        this.e = staticLayout.getLineCount() > 0 ? this.d.getLineLeft(0) : 0.0f;
-        if (this.d.getLineCount() > 0) {
-            this.d.getLineWidth(0);
-        }
-        this.f = hn.update(0, this, this.f, this.d);
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        try {
-            TextPaint textPaint = this.b;
-            if (textPaint != null) {
-                textPaint.setColor(brb.v0(brb.E8, this.a));
-                invalidate();
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.h || super.verifyDrawable(drawable);
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    private void set(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        TLRPC.Document document;
-        CharSequence charSequence;
-        String M0;
-        if (tL_messages_stickerSet == null) {
-            return;
-        }
-        SpannableString spannableString = new SpannableString("x " + tL_messages_stickerSet.set.title);
-        spannableString.setSpan(new kp4(brb.Xc, this.h.a), 0, spannableString.length(), 33);
-        spannableString.setSpan(new bbc(hm.o()), 0, spannableString.length(), 33);
-        ArrayList<TLRPC.Document> arrayList = tL_messages_stickerSet.documents;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                document = null;
-                break;
-            } else {
-                if (arrayList.get(i).id == tL_messages_stickerSet.set.thumb_document_id) {
-                    document = arrayList.get(i);
-                    break;
-                }
-                i++;
-            }
-        }
-        if (document == null && !arrayList.isEmpty()) {
-            document = arrayList.get(0);
-        }
-        if (document != null) {
-            spannableString.setSpan(new hn(document, this.b.getFontMetricsInt()), 0, 1, 33);
-            charSequence = spannableString;
+        if (((int) Math.max(this.k0, (this.l0 / 16.0f) * 9.0f)) <= 900) {
+            this.i0 = 720;
+            this.j0 = 1280;
         } else {
-            charSequence = spannableString.subSequence(2, spannableString.length());
+            this.i0 = 1080;
+            this.j0 = 1920;
         }
-        if (!this.w) {
-            M0 = nd6.M0(2131744314, null);
-        } else if (this.x) {
-            M0 = nd6.M0(2131744317, null);
-        } else {
-            M0 = nd6.M0(2131744322, null);
-        }
-        setText(hm.G2(M0, charSequence, "%s"));
     }
 
-    private void set(int i) {
-        boolean z = this.w;
-        uc6 uc6Var = this.h;
+    public final void i(boolean z) {
+        if (this.M0 != null) {
+            this.M0 = null;
+        }
+        File file = this.N0;
+        if (file != null) {
+            file.delete();
+            this.N0 = null;
+        }
         if (!z) {
-            setText(hm.N2(nd6.G(i, "StoryContainsStickers", new Object[0]), 0, brb.v0(brb.Xc, uc6Var.a), null, null));
-        } else if (this.x) {
-            setText(hm.N2(nd6.G(i, "StoryContainsStickersEmoji", new Object[0]), 0, brb.v0(brb.Xc, uc6Var.a), null, null));
-        } else {
-            setText(hm.N2(nd6.G(i, "StoryContainsEmoji", new Object[0]), 0, brb.v0(brb.Xc, uc6Var.a), null, null));
+            f();
+            File file2 = this.Z0;
+            if (file2 != null) {
+                file2.delete();
+                this.Z0 = null;
+            }
+            File file3 = this.L;
+            if (file3 != null) {
+                if (this.M && (!this.g || this.j)) {
+                    file3.delete();
+                }
+                this.L = null;
+            }
+            if (this.N != null) {
+                if (this.M) {
+                    new File(this.N).delete();
+                }
+                this.N = null;
+            }
+            ArrayList arrayList = this.T0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    dhc dhcVar = (dhc) obj;
+                    if (dhcVar.a == 2 && !TextUtils.isEmpty(dhcVar.t)) {
+                        try {
+                            new File(dhcVar.t).delete();
+                        } catch (Exception e) {
+                            yc4.g(e, true);
+                        }
+                        dhcVar.t = "";
+                    }
+                }
+            }
+            File file4 = this.o0;
+            if (file4 != null && (!this.g || this.j)) {
+                file4.delete();
+                this.o0 = null;
+            }
+            if (this.p0 != null && (!this.g || this.j)) {
+                try {
+                    new File(this.p0).delete();
+                } catch (Exception unused) {
+                }
+                this.p0 = null;
+            }
         }
+        this.O = null;
+        if (this.T != null) {
+            for (int i2 = 0; i2 < this.T.size(); i2++) {
+                ((rab) this.T.get(i2)).i(z);
+            }
+        }
+        if (this.e1 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.e1, true);
+        }
+    }
+
+    public final int r() {
+        if (!this.K || v() || this.g) {
+            return 1;
+        }
+        long j = this.h0;
+        if (j <= 0 || this.n) {
+            return 1;
+        }
+        if (((long) ((this.a0 - this.Z) * j)) >= 68999) {
+            return (int) Math.ceil(r0 / 59000.0f);
+        }
+        return 1;
+    }
+
+    public final void s(gfc gfcVar) {
+        int i;
+        if (!D()) {
+            gfcVar.a(null);
+            return;
+        }
+        if (!this.K && ((i = this.i0) > 720 || this.j0 > 1280)) {
+            float f = 720.0f / i;
+            this.n0.postScale(f, f, 0.0f, 0.0f);
+            this.i0 = 720;
+            this.j0 = 1280;
+        }
+        File file = this.L;
+        String absolutePath = file == null ? null : file.getAbsolutePath();
+        int[][] iArr = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, Math.max(1, v() ? this.T.size() : 0), 11);
+        iArr[0] = new int[11];
+        uua uuaVar = new uua((Object) this, (Object) absolutePath, (Object) iArr, (Object) gfcVar, (byte) 10);
+        if (!v()) {
+            if (this.L == null) {
+                uuaVar.run();
+                return;
+            } else {
+                Utilities.e.c(new dva((Object) absolutePath, (Object) iArr, (Object) uuaVar, (byte) 19));
+                return;
+            }
+        }
+        String[] strArr = new String[this.T.size()];
+        for (int i2 = 0; i2 < this.T.size(); i2++) {
+            strArr[i2] = ((rab) this.T.get(i2)).L == null ? null : ((rab) this.T.get(i2)).L.getAbsolutePath();
+            iArr[i2] = new int[11];
+        }
+        Utilities.e.c(new dva((Object) strArr, (Object) iArr, (Object) uuaVar, (byte) 18));
+    }
+
+    public final boolean t() {
+        if (v()) {
+            for (int i = 0; i < this.T.size(); i++) {
+                if (((rab) this.T.get(i)).K) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean v() {
+        return (this.S == null || this.T == null) ? false : true;
+    }
+
+    public final void y(Runnable runnable) {
+        Bitmap bitmap;
+        if (this.K && this.A0 == 0 && this.B0 == 0) {
+            if (this.N == null) {
+                Bitmap bitmap2 = this.O;
+                if (bitmap2 != null) {
+                    int[] b = yle.b(bitmap2, true);
+                    this.A0 = b[0];
+                    this.B0 = b[1];
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                if (this.N.startsWith("vthumb://")) {
+                    long parseInt = Integer.parseInt(this.N.substring(9));
+                    options.inJustDecodeBounds = true;
+                    MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), parseInt, 1, options);
+                    options.inSampleSize = d(options, ep7.O3, ep7.O3);
+                    options.inJustDecodeBounds = false;
+                    options.inPreferredConfig = Bitmap.Config.RGB_565;
+                    options.inDither = true;
+                    bitmap = MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), parseInt, 1, options);
+                } else {
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(this.N);
+                    options.inSampleSize = d(options, ep7.O3, ep7.O3);
+                    options.inJustDecodeBounds = false;
+                    options.inPreferredConfig = Bitmap.Config.RGB_565;
+                    options.inDither = true;
+                    bitmap = BitmapFactory.decodeFile(this.N);
+                }
+            } catch (Exception unused) {
+                bitmap = null;
+            }
+            if (bitmap != null) {
+                int[] b2 = yle.b(bitmap, true);
+                this.A0 = b2[0];
+                this.B0 = b2[1];
+                bitmap.recycle();
+                runnable.run();
+            }
+        }
+    }
+
+    public final void z() {
+        Matrix matrix = this.n0;
+        matrix.reset();
+        int i = this.k0;
+        int i2 = this.l0;
+        int i3 = this.Q;
+        int i4 = this.R;
+        matrix.postScale(i4 == 1 ? -1.0f : 1.0f, i4 == 2 ? -1.0f : 1.0f, i / 2.0f, i2 / 2.0f);
+        if (i3 != 0) {
+            matrix.postTranslate((-i) / 2.0f, (-i2) / 2.0f);
+            matrix.postRotate(i3);
+            if (i3 == 90 || i3 == 270) {
+                i2 = i;
+                i = i2;
+            }
+            matrix.postTranslate(i / 2.0f, i2 / 2.0f);
+        }
+        float f = i;
+        float f2 = this.i0 / f;
+        if (this.J0 != 0) {
+            f2 = Math.min(f2, this.j0 / i2);
+        } else {
+            float f3 = i2;
+            if (f3 / f > 1.29f) {
+                f2 = Math.max(f2, this.j0 / f3);
+            }
+        }
+        matrix.postScale(f2, f2);
+        matrix.postTranslate(b00.c(f, f2, this.i0, 2.0f), b00.c(i2, f2, this.j0, 2.0f));
     }
 }

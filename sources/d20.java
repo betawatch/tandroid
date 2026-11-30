@@ -1,116 +1,175 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d20 implements Runnable {
+public final /* synthetic */ class d20 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i30 b;
-    public final /* synthetic */ s67 c;
-    public final /* synthetic */ bw5 d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ d20(i30 i30Var, bw5 bw5Var, s67 s67Var, byte b) {
+    public /* synthetic */ d20(byte b, Object obj, boolean z) {
         this.a = b;
-        this.b = i30Var;
-        this.d = bw5Var;
-        this.c = s67Var;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList t;
-        TLRPC.TL_document tL_document;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ViewGroup viewGroup;
+        u0a u0aVar;
         byte b = this.a;
-        bw5 bw5Var = this.d;
-        s67 s67Var = this.c;
-        i30 i30Var = this.b;
+        boolean z = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                i30Var.M0(s67Var, true, new c20(i30Var, bw5Var, (byte) 4), false);
+                de0 de0Var = (de0) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                de0Var.setScaleX(floatValue);
+                de0Var.setScaleY(floatValue);
+                if (!z) {
+                    de0Var.setAlpha(valueAnimator.getAnimatedFraction());
+                    break;
+                }
                 break;
             case 1:
-                long e = aec.h(i30Var.a).e();
-                int i = aec.t0;
-                int i2 = i30Var.a;
-                if (i != i2) {
-                    i30Var.z2.N0(i2);
-                }
-                if (s67Var.e1() < 0) {
-                    if (s67Var.F0() instanceof TLRPC.TL_document) {
-                        tL_document = (TLRPC.TL_document) s67Var.F0();
-                        t = null;
-                    }
-                    bw5Var.u();
-                    ht2.v(null, 2131753870, new d41((FrameLayout) i30Var.b, i30Var.J0), R.raw.saved_messages, 36);
+                ob0 ob0Var = (ob0) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ob0Var.l0(false, floatValue2);
+                if (z) {
+                    fb0 fb0Var = ob0Var.a;
+                    fb0Var.x = floatValue2;
+                    fb0Var.invalidate();
                     break;
-                } else {
-                    t = te4.t(s67Var);
-                    tL_document = null;
                 }
-                int i3 = i30Var.a;
-                if (t != null) {
-                    jaa.B(i3).p0(t, e, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-                } else {
-                    jaa B = jaa.B(i3);
-                    haa e2 = haa.e(tL_document, null, s67Var.k.attachPath, e, null, null, null, null, null, true, 0, 0, 0, i30Var.p2, false);
-                    e = e;
-                    B.q0(e2);
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    d41.b0(Q).Q(R.raw.forward, 36, e == aec.h(i30Var.a).e() ? nd6.M0(2131750427, null) : e > 0 ? nd6.a0(null, null, 2131750426, fh3.s(e)) : nd6.a0(null, null, 2131750431, fh3.s(e))).j();
-                }
-                bw5Var.u();
-                ht2.v(null, 2131753870, new d41((FrameLayout) i30Var.b, i30Var.J0), R.raw.saved_messages, 36);
+                break;
             case 2:
-                i30Var.L0(s67Var);
-                bw5Var.u();
+                ec2 ec2Var = (ec2) obj;
+                ec2Var.Fb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ec2Var.invalidate();
+                if (z && ec2Var.getParent() != null) {
+                    ((View) ec2Var.getParent()).invalidate();
+                    break;
+                }
                 break;
             case 3:
-                bw5Var.u();
-                i30Var.H0(s67Var);
+                n53 n53Var = (n53) obj;
+                n53Var.y = null;
+                n53Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n53Var.k();
+                n53Var.l();
+                n53Var.n.setCustomEmojiEnterProgress(Utilities.i(n53Var.j, 1.0f, 0.0f));
+                n53Var.a.invalidate();
+                n53Var.m.invalidateOutline();
+                if (n53Var.x) {
+                    n53Var.j(z, n53Var.j);
+                    break;
+                }
                 break;
             case 4:
-                bw5Var.u();
-                i30Var.Q0(s67Var);
+                wz5 wz5Var = (wz5) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wz5Var.e = floatValue3;
+                if (!z) {
+                    wz5Var.c.setAlpha(1.0f - floatValue3);
+                }
+                wz5Var.b.invalidate();
                 break;
             case 5:
-                i30Var.M0(s67Var, false, new d20(i30Var, s67Var, bw5Var, (byte) 8), false);
+                u47 u47Var = (u47) obj;
+                u47Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u47Var.invalidate();
+                if (z) {
+                    u47Var.requestLayout();
+                    break;
+                }
                 break;
             case 6:
-                bw5Var.u();
-                i30Var.H0(s67Var);
+                x77 x77Var = (x77) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x77Var.E = floatValue4;
+                x77Var.H.setAlpha(floatValue4);
+                x77Var.K.setAlpha(x77Var.E);
+                if (!z && (viewGroup = x77Var.Z) != null) {
+                    viewGroup.setAlpha(x77Var.E);
+                }
+                x77Var.F.invalidate();
+                x77Var.G.invalidate();
                 break;
             case 7:
-                bw5Var.u();
-                i30Var.Q0(s67Var);
+                yy7 yy7Var = (yy7) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yy7Var.e = floatValue5;
+                if (!z) {
+                    yy7Var.c.setAlpha(1.0f - floatValue5);
+                }
+                yy7Var.b.invalidate();
+                break;
+            case 8:
+                v0a v0aVar = (v0a) obj;
+                v0aVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v0aVar.b.invalidate();
+                v0aVar.c.invalidate();
+                if (v0aVar.T) {
+                    v0aVar.O.invalidate();
+                }
+                v0aVar.e();
+                TextView textView = v0aVar.E;
+                if (textView != null) {
+                    textView.setAlpha(v0aVar.s);
+                }
+                if (!v0aVar.T && (u0aVar = v0aVar.O) != null && u0aVar.getSeekBarWaveform() != null) {
+                    i1a seekBarWaveform = v0aVar.O.getSeekBarWaveform();
+                    seekBarWaveform.L = (z ? t43.g : t43.i).getInterpolation(Utilities.i(v0aVar.s * 1.25f, 1.0f, 0.0f));
+                    ec2 ec2Var2 = seekBarWaveform.n;
+                    if (ec2Var2 != null) {
+                        ec2Var2.invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                jab jabVar = (jab) obj;
+                jabVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jabVar.invalidate();
+                if (z) {
+                    jabVar.requestLayout();
+                    break;
+                }
+                break;
+            case 10:
+                rob robVar = (rob) obj;
+                robVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bpb bpbVar = robVar.C;
+                if (bpbVar != null) {
+                    bpbVar.invalidate();
+                }
+                xob xobVar = robVar.W;
+                if (xobVar != null && ((ec2) xobVar).getCurrentMessagesGroup() == null && z) {
+                    ((ec2) robVar.W).setSelectedBackgroundProgress(1.0f - robVar.U);
+                    break;
+                }
                 break;
             default:
-                te7 te7Var = i30Var.p2;
-                TLRPC.Document a = te7Var.a();
-                te7Var.c.remove(s67Var);
-                if (te7Var.a() != a) {
-                    te7Var.e();
+                dpc dpcVar = (dpc) obj;
+                TextView[] textViewArr = dpcVar.h;
+                dpcVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dpcVar.invalidate();
+                if (z) {
+                    textViewArr[0].setAlpha(1.0f - dpcVar.s);
+                    textViewArr[0].setScaleX(1.0f - dpcVar.s);
+                    textViewArr[0].setScaleY(1.0f - dpcVar.s);
+                    textViewArr[1].setAlpha(dpcVar.s);
+                    textViewArr[1].setScaleX(dpcVar.s);
+                    textViewArr[1].setScaleY(dpcVar.s);
+                    break;
                 }
-                i30Var.q2.remove(s67Var);
-                i30Var.t1.f();
-                bw5Var.u();
-                i30Var.P0(false);
-                ht2.v(null, 2131753872, new d41((FrameLayout) i30Var.b, i30Var.J0), R.raw.ic_delete, 36);
                 break;
         }
-    }
-
-    public /* synthetic */ d20(i30 i30Var, s67 s67Var, bw5 bw5Var, byte b) {
-        this.a = b;
-        this.b = i30Var;
-        this.c = s67Var;
-        this.d = bw5Var;
     }
 }

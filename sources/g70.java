@@ -1,20 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class g70 implements et7 {
+public final class g70 implements us7 {
     public static final g70 a = new g70();
-    public static final vb4 b = vb4.c("name");
-    public static final vb4 c = vb4.c("code");
-    public static final vb4 d = vb4.c("address");
+    public static final ob4 b = new ob4("logSource", b00.n(b00.m(ty8.class, new vx(1))));
+    public static final ob4 c = new ob4("logEventDropped", b00.n(b00.m(ty8.class, new vx(2))));
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        s03 s03Var = (s03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((z90) s03Var).a);
-        z90 z90Var = (z90) s03Var;
-        ft7Var.a(c, z90Var.b);
-        ft7Var.g(d, z90Var.c);
+        jf6 jf6Var = (jf6) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, jf6Var.a);
+        vs7Var.a(c, jf6Var.b);
     }
 }

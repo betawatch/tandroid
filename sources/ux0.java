@@ -1,18 +1,43 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class ux0 extends e32 {
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1() && !hm.E && !hm.N1()) {
-            Point point = hm.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ux0 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ gfc b;
+    public final /* synthetic */ boolean[] c;
+
+    public /* synthetic */ ux0(gfc gfcVar, boolean[] zArr) {
+        this.b = gfcVar;
+        this.c = zArr;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        gfc gfcVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    gfcVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    gfcVar.a(Boolean.FALSE);
+                    break;
+                }
+                break;
         }
-        super.onMeasure(i, i2);
+    }
+
+    public /* synthetic */ ux0(boolean[] zArr, gfc gfcVar) {
+        this.c = zArr;
+        this.b = gfcVar;
     }
 }

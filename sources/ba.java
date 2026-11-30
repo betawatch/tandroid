@@ -1,54 +1,102 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ba extends c4 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public static final hg6 f = new hg6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ba> CREATOR = new iod((byte) 8);
+public final class ba {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
+    public final int a;
+    public final Uri[] b;
+    public final ju6[] c;
+    public final int[] d;
+    public final long[] e;
+    public final String[] f;
+    public final ca[] g;
 
-    public ba(long j, long j2, String str, String str2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
-        this.e = j3;
+    static {
+        String str = xec.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
+        o = "7";
+        p = "8";
+        q = "9";
+        r = "a";
+        s = "b";
+    }
+
+    public ba(int i2, int[] iArr, ju6[] ju6VarArr, long[] jArr, String[] strArr, ca[] caVarArr) {
+        Uri uri;
+        int i3 = 0;
+        yye.f(iArr.length == ju6VarArr.length);
+        yye.f(iArr.length == caVarArr.length);
+        this.a = i2;
+        this.d = iArr;
+        this.c = ju6VarArr;
+        this.e = jArr;
+        this.b = new Uri[ju6VarArr.length];
+        while (true) {
+            Uri[] uriArr = this.b;
+            if (i3 >= uriArr.length) {
+                this.f = strArr;
+                this.g = caVarArr;
+                return;
+            }
+            ju6 ju6Var = ju6VarArr[i3];
+            if (ju6Var == null) {
+                uri = null;
+            } else {
+                eu6 eu6Var = ju6Var.b;
+                eu6Var.getClass();
+                uri = eu6Var.a;
+            }
+            uriArr[i3] = uri;
+            i3++;
+        }
+    }
+
+    public final int a(int i2) {
+        int i3;
+        int i4 = i2 + 1;
+        while (true) {
+            int[] iArr = this.d;
+            if (i4 >= iArr.length || (i3 = iArr[i4]) == 0 || i3 == 1) {
+                break;
+            }
+            i4++;
+        }
+        return i4;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof ba)) {
+        if (obj == null || ba.class != obj.getClass()) {
             return false;
         }
         ba baVar = (ba) obj;
-        return this.a == baVar.a && this.b == baVar.b && re1.d(this.c, baVar.c) && re1.d(this.d, baVar.d) && this.e == baVar.e;
+        return this.a == baVar.a && Arrays.equals(this.c, baVar.c) && Arrays.equals(this.d, baVar.d) && Arrays.equals(this.e, baVar.e) && Arrays.equals(this.f, baVar.f) && Arrays.equals(this.g, baVar.g);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, Long.valueOf(this.e)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        m1f.l(parcel, 4, this.c);
-        m1f.l(parcel, 5, this.d);
-        m1f.q(parcel, 6, 8);
-        parcel.writeLong(this.e);
-        m1f.s(parcel, r);
+        return (Arrays.hashCode(this.g) + ((((Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + ((Arrays.hashCode(this.c) + (((this.a * 31) - 1) * 961)) * 31)) * 31)) * 29791) + Arrays.hashCode(this.f)) * 31)) * 31;
     }
 }

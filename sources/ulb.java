@@ -1,37 +1,78 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ulb extends ViewGroup.MarginLayoutParams {
-    public wlb a;
-    public wlb b;
+public final class ulb extends FrameLayout {
+    public final xlb a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ulb() {
-        super(-2, -2);
-        wlb wlbVar = wlb.e;
-        this.a = wlbVar;
-        this.b = wlbVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = wlbVar;
-        this.b = wlbVar;
+    public ulb(xlb xlbVar, View view, boolean z) {
+        super(xlbVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = xlbVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(gl.M(12.66f), gl.M(9.33f), gl.M(12.66f), gl.M(9.33f));
+        }
+        addView(view, que.c(-1.0f, -1));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        xlb xlbVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = gl.M(10.0f);
+            float[] fArr = xlbVar.c;
+            float f = xlbVar.h;
+            boolean z2 = this.b;
+            float f2 = (z2 && this.d) ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            float f3 = (z2 && this.e) ? M : 0.0f;
+            fArr[3] = f3;
+            fArr[2] = f3;
+            boolean z3 = this.c;
+            float f4 = (z3 && this.e) ? M : 0.0f;
+            fArr[5] = f4;
+            fArr[4] = f4;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = xlbVar.b;
+            path.rewind();
+            RectF rectF = gl.P;
+            rectF.set(f, f, getWidth() - f, ((this.c ? -1.0f : 1.0f) * f) + getHeight());
+            if (!this.e) {
+                rectF.right += xlbVar.f;
+            }
+            path2 = xlbVar.b;
+            path2.addRoundRect(rectF, xlbVar.c, Path.Direction.CW);
+            path3 = xlbVar.b;
+            canvas2.drawPath(path3, xlbVar.e);
+        } else {
+            float f5 = xlbVar.h;
+            float f6 = xlbVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, xlbVar.e);
         }
-        if (obj == null || ulb.class != obj.getClass()) {
-            return false;
-        }
-        ulb ulbVar = (ulb) obj;
-        return this.b.equals(ulbVar.b) && this.a.equals(ulbVar.a);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+        super.onDraw(canvas2);
     }
 }

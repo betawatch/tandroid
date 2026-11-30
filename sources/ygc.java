@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ygc {
-    public final byte a;
-    public final byte b;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-    public ygc(int i) {
-        this.a = (byte) (i & op7.A3);
-        this.b = (byte) (i & 31);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ygc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoCapturerDevice b;
+
+    public /* synthetic */ ygc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ygc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                break;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                break;
+        }
     }
 }

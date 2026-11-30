@@ -1,55 +1,37 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ms5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ms5 implements Parcelable {
+    public static final Parcelable.Creator<ms5> CREATOR = new h31((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ ms5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public ms5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        as9 as9Var;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                as9 as9Var2 = rVar.S;
-                if (as9Var2 != null && as9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                break;
-            default:
-                int i2 = r.N0;
-                bs9 bs9Var = rVar.Q;
-                if (bs9Var != null && (as9Var = rVar.S) != null) {
-                    if (as9Var.a != 3) {
-                        if (as9Var.e) {
-                            bs9Var.p();
-                            break;
-                        }
-                    } else {
-                        rVar.r();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

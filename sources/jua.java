@@ -1,49 +1,37 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jua implements mfc {
+public final /* synthetic */ class jua implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sxa b;
+    public final /* synthetic */ oza b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public /* synthetic */ jua(sxa sxaVar, byte b) {
+    public /* synthetic */ jua(oza ozaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = sxaVar;
+        this.b = ozaVar;
+        this.c = tL_starGiftUnique;
     }
 
-    @Override // mfc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        oza ozaVar = this.b;
+        switch (b) {
             case 0:
-                boolean booleanValue = ((Boolean) obj3).booleanValue();
-                this.b.v2((View) obj2, (CharSequence) obj, booleanValue);
+                if (ozaVar instanceof of9) {
+                    ((of9) ozaVar).q(tL_starGiftUnique);
+                    break;
+                }
                 break;
             default:
-                ArrayList arrayList = (ArrayList) obj;
-                kfc kfcVar = (kfc) obj2;
-                Runnable runnable = (Runnable) obj3;
-                sxa sxaVar = this.b;
-                fg9 fg9Var = sxaVar.R2;
-                if (fg9Var != null) {
-                    fg9Var.b();
-                    sxaVar.R2 = null;
+                if (ozaVar instanceof of9) {
+                    ((of9) ozaVar).q(tL_starGiftUnique);
+                    break;
                 }
-                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
-                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
-                }
-                ConnectionsManager.getInstance(sxaVar.a).sendRequestTyped(craftstargift, new lc((byte) 0), new nv0((Object) sxaVar, (Object) kfcVar, (Object) arrayList, (Object) runnable, (byte) 14));
                 break;
         }
     }

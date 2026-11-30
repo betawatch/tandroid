@@ -1,46 +1,46 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xp4 b;
+public abstract class wp4 implements o4c {
+    public final o4c a;
 
-    public /* synthetic */ wp4(xp4 xp4Var, byte b) {
-        this.a = b;
-        this.b = xp4Var;
+    public wp4(o4c o4cVar) {
+        this.a = o4cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xp4 xp4Var = this.b;
-        switch (b) {
-            case 0:
-                ViewParent parent = xp4Var.d.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                    break;
-                }
-                break;
-            default:
-                xp4Var.a();
-                View view = xp4Var.d;
-                if (view.isEnabled() && !view.isLongClickable() && xp4Var.c()) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    view.onTouchEvent(obtain);
-                    obtain.recycle();
-                    xp4Var.h = true;
-                    break;
-                }
-                break;
-        }
+    @Override // o4c
+    public void a(long j, int i, int i2, int i3, n4c n4cVar) {
+        this.a.a(j, i, i2, i3, n4cVar);
+    }
+
+    @Override // o4c
+    public void b(b08 b08Var, int i, int i2) {
+        this.a.b(b08Var, i, i2);
+    }
+
+    @Override // o4c
+    public int c(i73 i73Var, int i, boolean z) {
+        return this.a.c(i73Var, i, z);
+    }
+
+    @Override // o4c
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override // o4c
+    public void e(int i, b08 b08Var) {
+        this.a.e(i, b08Var);
+    }
+
+    @Override // o4c
+    public int f(i73 i73Var, int i, boolean z) {
+        return this.a.f(i73Var, i, z);
+    }
+
+    @Override // o4c
+    public void g(ip4 ip4Var) {
+        this.a.g(ip4Var);
     }
 }

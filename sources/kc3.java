@@ -1,227 +1,67 @@
 // default package
 
-import java.io.EOFException;
-import java.io.InterruptedIOException;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class kc3 implements i94 {
-    public final h83 b;
-    public final long c;
-    public long d;
-    public int f;
-    public int h;
-    public byte[] e = new byte[65536];
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final class kc3 implements h46 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        ev6.a("media3.extractor");
+    public kc3(Object obj) {
+        this.a = (byte) 2;
+        this.b = obj;
+        vi2 vi2Var = vi2.c;
+        Class<?> cls = obj.getClass();
+        ti2 ti2Var = (ti2) vi2Var.a.get(cls);
+        this.c = ti2Var == null ? vi2Var.a(cls, null) : ti2Var;
     }
 
-    public kc3(h83 h83Var, long j, long j2) {
-        this.b = h83Var;
-        this.d = j;
-        this.c = j2;
-    }
-
-    public final boolean a(int i, boolean z) {
-        f(i);
-        int i2 = this.h - this.f;
-        while (i2 < i) {
-            kc3 kc3Var = this;
-            int i3 = i;
-            boolean z2 = z;
-            i2 = kc3Var.k(this.e, this.f, i3, i2, z2);
-            if (i2 == -1) {
-                return false;
-            }
-            kc3Var.h = kc3Var.f + i2;
-            this = kc3Var;
-            i = i3;
-            z = z2;
-        }
-        this.f += i;
-        return true;
-    }
-
-    @Override // i94
-    public final void b(int i, int i2, byte[] bArr) {
-        d(bArr, i, i2, false);
-    }
-
-    @Override // i94
-    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
-        int min;
-        int i3 = this.h;
-        if (i3 == 0) {
-            min = 0;
-        } else {
-            min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            n(min);
-        }
-        int i4 = min;
-        while (i4 < i2 && i4 != -1) {
-            i4 = k(bArr, i, i2, i4, z);
-        }
-        if (i4 != -1) {
-            this.d += i4;
-        }
-        return i4 != -1;
-    }
-
-    @Override // i94
-    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
-        if (!a(i2, z)) {
-            return false;
-        }
-        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
-        return true;
-    }
-
-    @Override // i94
-    public final long e() {
-        return this.d + this.f;
-    }
-
-    public final void f(int i) {
-        int i2 = this.f + i;
-        byte[] bArr = this.e;
-        if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, ifc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
+    @Override // h46
+    public final void b(k46 k46Var, a46 a46Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                qx3 qx3Var = (qx3) obj;
+                int i = jc3.a[a46Var.ordinal()];
+                if (i == 3) {
+                    (Build.VERSION.SDK_INT >= 28 ? vr2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new sv((byte) 7), 500L);
+                    qx3Var.a.b(qx3Var);
+                } else if (i == 7) {
+                    kr5.i("ON_ANY must not been send by anybody");
+                    break;
+                }
+                h46 h46Var = (h46) obj2;
+                if (h46Var != null) {
+                    h46Var.b(k46Var, a46Var);
+                    break;
+                }
+                break;
+            case 1:
+                if (a46Var == a46.ON_START) {
+                    ((c46) obj).b(this);
+                    ((oo) obj2).g();
+                    break;
+                }
+                break;
+            default:
+                HashMap hashMap = ((ti2) obj2).a;
+                ti2.a((List) hashMap.get(a46Var), k46Var, a46Var, obj);
+                ti2.a((List) hashMap.get(a46.ON_ANY), k46Var, a46Var, obj);
+                break;
         }
     }
 
-    @Override // i94
-    public final void g(int i) {
-        a(i, false);
-    }
-
-    @Override // i94
-    public final long getLength() {
-        return this.c;
-    }
-
-    @Override // i94
-    public final long getPosition() {
-        return this.d;
-    }
-
-    @Override // i94
-    public final void h() {
-        this.f = 0;
-    }
-
-    @Override // i94
-    public final void i(int i) {
-        m(i, false);
-    }
-
-    public final int j(int i, int i2, byte[] bArr) {
-        kc3 kc3Var;
-        int min;
-        f(i2);
-        int i3 = this.h;
-        int i4 = this.f;
-        int i5 = i3 - i4;
-        if (i5 == 0) {
-            kc3Var = this;
-            min = kc3Var.k(this.e, i4, i2, 0, true);
-            if (min == -1) {
-                return -1;
-            }
-            kc3Var.h += min;
-        } else {
-            kc3Var = this;
-            min = Math.min(i2, i5);
-        }
-        System.arraycopy(kc3Var.e, kc3Var.f, bArr, i, min);
-        kc3Var.f += min;
-        return min;
-    }
-
-    public final int k(byte[] bArr, int i, int i2, int i3, boolean z) {
-        if (Thread.interrupted()) {
-            throw new InterruptedIOException();
-        }
-        int read = this.b.read(bArr, i + i3, i2 - i3);
-        if (read != -1) {
-            return i3 + read;
-        }
-        if (i3 == 0 && z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    public final int l(int i) {
-        kc3 kc3Var;
-        int min = Math.min(this.h, i);
-        n(min);
-        if (min == 0) {
-            byte[] bArr = this.a;
-            kc3Var = this;
-            min = kc3Var.k(bArr, 0, Math.min(i, bArr.length), 0, true);
-        } else {
-            kc3Var = this;
-        }
-        if (min != -1) {
-            kc3Var.d += min;
-        }
-        return min;
-    }
-
-    public final boolean m(int i, boolean z) {
-        int min = Math.min(this.h, i);
-        n(min);
-        int i2 = min;
-        while (i2 < i && i2 != -1) {
-            byte[] bArr = this.a;
-            i2 = k(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
-        }
-        if (i2 != -1) {
-            this.d += i2;
-        }
-        return i2 != -1;
-    }
-
-    public final void n(int i) {
-        int i2 = this.h - i;
-        this.h = i2;
-        this.f = 0;
-        byte[] bArr = this.e;
-        byte[] bArr2 = i2 < bArr.length - TLObject.FLAG_19 ? new byte[65536 + i2] : bArr;
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        this.e = bArr2;
-    }
-
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        kc3 kc3Var;
-        int i3 = this.h;
-        int i4 = 0;
-        if (i3 != 0) {
-            int min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            n(min);
-            i4 = min;
-        }
-        if (i4 == 0) {
-            kc3Var = this;
-            i4 = kc3Var.k(bArr, i, i2, 0, true);
-        } else {
-            kc3Var = this;
-        }
-        if (i4 != -1) {
-            kc3Var.d += i4;
-        }
-        return i4;
-    }
-
-    @Override // i94
-    public final void readFully(byte[] bArr, int i, int i2) {
-        c(bArr, i, i2, false);
+    public /* synthetic */ kc3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

@@ -1,41 +1,24 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class eb3 {
-    public final String a;
-    public final np4 b;
-    public final np4 c;
-    public final byte d;
-    public final int e;
+public final class eb3 implements yr3 {
+    public final wr3 a;
+    public tr3 b;
+    public boolean c;
+    public final /* synthetic */ fb3 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public eb3(String str, np4 np4Var, np4 np4Var2, int i, int i2) {
-        kze.f(i == 0 || i2 == 0);
-        kze.f(!TextUtils.isEmpty(str));
-        this.a = str;
-        np4Var.getClass();
-        this.b = np4Var;
-        np4Var2.getClass();
-        this.c = np4Var2;
-        this.d = i;
-        this.e = i2;
+    public eb3(fb3 fb3Var, wr3 wr3Var) {
+        this.d = fb3Var;
+        this.a = wr3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || eb3.class != obj.getClass()) {
-            return false;
-        }
-        eb3 eb3Var = (eb3) obj;
-        return this.d == eb3Var.d && this.e == eb3Var.e && this.a.equals(eb3Var.a) && this.b.equals(eb3Var.b) && this.c.equals(eb3Var.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((this.b.hashCode() + ht2.j((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
+    @Override // yr3
+    public final void release() {
+        Handler handler = this.d.K;
+        handler.getClass();
+        xec.X(handler, new ee2(this, (byte) 26));
     }
 }

@@ -1,40 +1,179 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.content.DialogInterface;
+import android.graphics.Paint;
 import android.view.View;
-import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cn implements en {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public hn d;
-    public Rect e;
-    public wm f;
-    public qw3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class cn extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public cn(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public /* synthetic */ cn(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // en
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                nx0 nx0Var = (nx0) this.c;
+                AnimatorSet animatorSet = nx0Var.A0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    nx0Var.A0 = null;
+                    nx0Var.B0 = (byte) 0;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
-        } else {
-            ((View) view.getParent()).invalidate();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        long cameraFlipElapsedMs;
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((gn) obj).u(i);
+                break;
+            case 1:
+                xw0 xw0Var = (xw0) obj;
+                Paint paint = xw0Var.R;
+                paint.setColor(i);
+                xw0Var.F();
+                xw0Var.f.invalidate();
+                cw cwVar = xw0Var.Z0;
+                if (cwVar != null) {
+                    cwVar.b(gl.B(paint.getColor()) <= 0.721f, false);
+                    xw0Var.Z0.setBackgroundColor(paint.getColor());
+                }
+                xw0Var.K();
+                break;
+            case 2:
+                nx0 nx0Var = (nx0) obj;
+                AnimatorSet animatorSet = nx0Var.A0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    nx0Var.A0 = null;
+                    nx0Var.B0 = (byte) 0;
+                    DialogInterface.OnClickListener onClickListener = nx0Var.L;
+                    if (onClickListener != null) {
+                        onClickListener.onClick(nx0Var, i);
+                    }
+                    gl.d3(new fv0(this, (byte) 4));
+                }
+                ep7.e().k(100, 512);
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                jpa jpaVar = chatActivityEnterView.b2;
+                chatActivityEnterView.p4 = false;
+                chatActivityEnterView.q4 = null;
+                py1 py1Var = chatActivityEnterView.V0;
+                if (py1Var != null) {
+                    if (chatActivityEnterView.I7 == null) {
+                        py1Var.getLayoutParams().height = i;
+                    }
+                    chatActivityEnterView.V0.setLayerType(0, null);
+                }
+                if (jpaVar != null) {
+                    jpaVar.requestLayout();
+                    jpaVar.setForeground(null);
+                    jpaVar.setWillNotDraw(false);
+                }
+                if (chatActivityEnterView.o3 && chatActivityEnterView.U0()) {
+                    chatActivityEnterView.i2(0, chatActivityEnterView.U2, true, true);
+                }
+                pv1 pv1Var = chatActivityEnterView.s0;
+                if (pv1Var != null) {
+                    pv1Var.run();
+                    chatActivityEnterView.s0 = null;
+                }
+                chatActivityEnterView.z4.e();
+                break;
+            case 4:
+                o22 o22Var = (o22) obj;
+                pw0 pw0Var = o22Var.n;
+                if (pw0Var.getWebView() != null) {
+                    pw0Var.getWebView().setScrollY(i);
+                }
+                if (animator == o22Var.r) {
+                    o22Var.r = null;
+                    break;
+                }
+                break;
+            case 5:
+                r rVar = (r) obj;
+                if (i == rVar.v0) {
+                    rVar.y.setRotationY(0.0f);
+                    rVar.t0 = true;
+                    rVar.e0 = null;
+                    StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
+                    cameraFlipElapsedMs = rVar.getCameraFlipElapsedMs();
+                    sb.append(cameraFlipElapsedMs);
+                    yc4.b(sb.toString());
+                    rVar.q();
+                    break;
+                }
+                break;
+            case 6:
+                ((LaunchActivity) obj).D0(i);
+                break;
+            case 7:
+                lq8 lq8Var = (lq8) obj;
+                lq8Var.y = -1;
+                lq8Var.w = i;
+                lq8Var.s = 0.0f;
+                lq8Var.V = null;
+                lq8Var.e();
+                break;
+            case 8:
+                fv8 fv8Var = (fv8) obj;
+                fv8Var.I = null;
+                fv8Var.Q.e1.delete(i);
+                break;
+            case 9:
+                q89 q89Var = (q89) ((w32) obj).d;
+                q89Var.b.remove(i);
+                q89Var.d = true;
+                q89Var.a.invalidate();
+                break;
+            case 10:
+                ul9 ul9Var = (ul9) obj;
+                ul9Var.a0 = i;
+                ul9Var.b0 = 0.0f;
+                ul9Var.requestLayout();
+                ul9Var.invalidate();
+                break;
+            case 11:
+                cn9 cn9Var = (cn9) obj;
+                cn9Var.b0 = i;
+                cn9Var.c0 = 0.0f;
+                View view = cn9Var.W;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            default:
+                uja ujaVar = (uja) obj;
+                ujaVar.e.S1.remove(i);
+                ujaVar.a.invalidate();
+                break;
         }
     }
 }

@@ -1,21 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class t80 implements et7 {
-    public static final t80 a = new t80();
-    public static final vb4 b = vb4.c("processName");
-    public static final vb4 c = vb4.c("pid");
-    public static final vb4 d = vb4.c("importance");
-    public static final vb4 e = vb4.c("defaultProcess");
+public final class t80 extends h03 {
+    public final long a;
+    public final String b;
+    public final v80 c;
+    public final f90 d;
+    public final g90 e;
+    public final k90 f;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        zq8 zq8Var = (zq8) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, zq8Var.a);
-        ft7Var.e(c, zq8Var.b);
-        ft7Var.e(d, zq8Var.c);
-        ft7Var.d(e, zq8Var.d);
+    public t80(long j, String str, v80 v80Var, f90 f90Var, g90 g90Var, k90 k90Var) {
+        this.a = j;
+        this.b = str;
+        this.c = v80Var;
+        this.d = f90Var;
+        this.e = g90Var;
+        this.f = k90Var;
+    }
+
+    public final s80 a() {
+        s80 s80Var = new s80();
+        s80Var.a = this.a;
+        s80Var.b = this.b;
+        s80Var.c = this.c;
+        s80Var.d = this.d;
+        s80Var.e = this.e;
+        s80Var.f = this.f;
+        s80Var.g = (byte) 1;
+        return s80Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof h03)) {
+            return false;
+        }
+        t80 t80Var = (t80) ((h03) obj);
+        if (this.a != t80Var.a || !this.b.equals(t80Var.b) || !this.c.equals(t80Var.c) || !this.d.equals(t80Var.d)) {
+            return false;
+        }
+        g90 g90Var = t80Var.e;
+        g90 g90Var2 = this.e;
+        if (g90Var2 == null) {
+            if (g90Var != null) {
+                return false;
+            }
+        } else if (!g90Var2.equals(g90Var)) {
+            return false;
+        }
+        k90 k90Var = t80Var.f;
+        k90 k90Var2 = this.f;
+        return k90Var2 == null ? k90Var == null : k90Var2.equals(k90Var);
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        g90 g90Var = this.e;
+        int hashCode2 = (hashCode ^ (g90Var == null ? 0 : g90Var.hashCode())) * 1000003;
+        k90 k90Var = this.f;
+        return hashCode2 ^ (k90Var != null ? k90Var.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

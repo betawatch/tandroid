@@ -1,107 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vt2 extends z11 {
-    public final x11 G;
+public final class vt2 implements it3, wfd {
+    public final /* synthetic */ byte a;
+    public String b;
 
-    public vt2(int i, x11 x11Var) {
-        super(i);
-        this.G = x11Var;
-        if (x11Var != x11.a) {
-            if (i >= 1) {
-                return;
-            }
-            vpa.c(te4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
-        }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + kb9.a(z11.class).b() + " instead").toString());
+    public /* synthetic */ vt2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
-    
-        return r8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object G(Object obj, boolean z) {
-        x11 x11Var = this.G;
-        x11 x11Var2 = x11.c;
-        icc iccVar = icc.a;
-        if (x11Var == x11Var2) {
-            Object d = super.d(obj);
-            return (!(d instanceof ok1) || (d instanceof nk1)) ? d : iccVar;
+    public static vt2 c(b08 b08Var) {
+        String str;
+        b08Var.O(2);
+        int A = b08Var.A();
+        int i = A >> 1;
+        byte b = 1;
+        int A2 = ((A & 1) << 5) | ((b08Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
+            }
+            str = "dav1";
         }
-        Object obj2 = b21.d;
-        qk1 qk1Var = (qk1) fy.a.getObjectVolatile(this, z11.E);
-        while (true) {
-            long andIncrement = z11.b.getAndIncrement(this);
-            long j = 1152921504606846975L & andIncrement;
-            boolean r = r(andIncrement, false);
-            int i = b21.b;
-            long j2 = i;
-            long j3 = j / j2;
-            int i2 = (int) (j % j2);
-            if (qk1Var.d != j3) {
-                qk1 i3 = i(j3, qk1Var);
-                if (i3 != null) {
-                    qk1Var = i3;
-                } else if (r) {
-                    return new nk1(n());
-                }
-            }
-            int D = D(qk1Var, i2, obj, j, obj2, r);
-            if (D == 0) {
-                qk1Var.b();
-                return iccVar;
-            }
-            if (D == 1) {
-                break;
-            }
-            if (D != 2) {
-                if (D == 3) {
-                    okb.g("unexpected");
-                    return null;
-                }
-                if (D == 4) {
-                    if (j < m()) {
-                        qk1Var.b();
-                    }
-                    return new nk1(n());
-                }
-                if (D == 5) {
-                    qk1Var.b();
-                }
-            } else {
-                if (r) {
-                    qk1Var.i();
-                    return new nk1(n());
-                }
-                rrc rrcVar = obj2 instanceof rrc ? (rrc) obj2 : null;
-                if (rrcVar != null) {
-                    rrcVar.a(qk1Var, i2 + i);
-                }
-                f((qk1Var.d * j2) + i2);
-            }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        return new vt2(sb.toString(), b);
+    }
+
+    @Override // it3
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override // it3
+    public final boolean b(int i) {
+        return false;
+    }
+
+    @Override // it3
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // it3
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // it3
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return this.b;
+            default:
+                return super.toString();
         }
     }
 
-    @Override // z11, g7a
-    public final Object a(fy2 fy2Var, Object obj) {
-        if (G(obj, true) instanceof nk1) {
-            throw n();
+    @Override // wfd
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = wdd.g.getContentResolver();
+        Uri uri = dpf.a;
+        synchronized (dpf.class) {
+            dpf.c(contentResolver);
+            obj = dpf.k;
         }
-        return icc.a;
+        HashMap hashMap = dpf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) dpf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = dpf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (dpf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!dpf.d.matcher(b).matches()) {
+                    Log.w("Gservices", b00.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                dpf.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            dpf.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // z11, g7a
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override // z11
-    public final boolean u() {
-        return this.G == x11.b;
+    public /* synthetic */ vt2(byte b) {
+        this.a = b;
     }
 }

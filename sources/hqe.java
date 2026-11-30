@@ -1,17 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hqe {
-    public final b1f a;
-    public final jpe b;
-    public final voe c;
-    public final hwe d;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public /* synthetic */ hqe(nba nbaVar) {
-        this.a = (b1f) nbaVar.a;
-        this.b = (jpe) nbaVar.b;
-        this.c = (voe) nbaVar.c;
-        this.d = (hwe) nbaVar.d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class hqe {
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        wtb.i(glGetShaderInfoLog);
+        return 0;
+    }
+
+    public static boolean b(int i, AtomicFile atomicFile) {
+        DataInputStream dataInputStream;
+        if (!atomicFile.getBaseFile().isFile()) {
+            return false;
+        }
+        try {
+            dataInputStream = new DataInputStream(atomicFile.openRead());
+            try {
+            } finally {
+            }
+        } catch (Exception unused) {
+        }
+        if (dataInputStream.readInt() != 1145524273) {
+            throw new IllegalStateException("Invalid program cache");
+        }
+        int readInt = dataInputStream.readInt();
+        int readInt2 = dataInputStream.readInt();
+        if (readInt2 <= 0 || readInt2 > 16777216) {
+            throw new IllegalStateException("Invalid binary length");
+        }
+        int[] iArr = new int[1];
+        byte[] bArr = new byte[readInt2];
+        dataInputStream.readFully(bArr);
+        if (dataInputStream.read() != -1) {
+            throw new IllegalStateException("Invalid binary size");
+        }
+        ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
+        order.put(bArr).position(0);
+        while (GLES20.glGetError() != 0) {
+        }
+        GLES30.glProgramBinary(i, readInt, order, readInt2);
+        int glGetError = GLES20.glGetError();
+        GLES20.glGetProgramiv(i, 35714, iArr, 0);
+        if (glGetError == 0 && iArr[0] != 0) {
+            dataInputStream.close();
+            return true;
+        }
+        dataInputStream.close();
+        atomicFile.delete();
+        return false;
+    }
+
+    public static void c(int i, AtomicFile atomicFile) {
+        FileOutputStream fileOutputStream = null;
+        try {
+            int[] iArr = new int[1];
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(i, 34625, iArr, 0);
+            int i2 = iArr[0];
+            if (i2 <= 0 || i2 > 16777216) {
+                return;
+            }
+            ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
+            GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
+            int i3 = iArr[0];
+            if (i3 > 0) {
+                byte[] bArr = new byte[i3];
+                order.position(0);
+                order.get(bArr);
+                fileOutputStream = atomicFile.startWrite();
+                DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
+                dataOutputStream.writeInt(1145524273);
+                dataOutputStream.writeInt(iArr2[0]);
+                dataOutputStream.writeInt(i3);
+                dataOutputStream.write(bArr);
+                dataOutputStream.flush();
+                atomicFile.finishWrite(fileOutputStream);
+            }
+        } catch (Exception unused) {
+            if (fileOutputStream != null) {
+                atomicFile.failWrite(fileOutputStream);
+            }
+        }
     }
 }

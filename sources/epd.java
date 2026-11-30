@@ -1,43 +1,51 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class epd implements OnCompleteListener, Runnable {
-    public static final tb9 d = new tb9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public hvd b;
-    public Task c;
+public final class epd extends lpd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ lpd w;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        hvd hvdVar = this.b;
-        if (hvdVar != null) {
-            Task task = this.c;
-            int i = hvd.d;
-            hvdVar.a(task);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public epd(lpd lpdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = lpdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    @Override // java.util.List
+    public final Object get(int i) {
+        a8f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    @Override // y6d
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // y6d
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // y6d
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override // lpd, java.util.List
+    /* renamed from: z */
+    public final lpd subList(int i, int i2) {
+        a8f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

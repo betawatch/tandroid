@@ -1,23 +1,36 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class wy2 {
-    public static final Collection a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wy2 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oy0 b;
 
-    static {
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new el()).iterator();
-            it.getClass();
-            a = dba.a(new qu2(new eba(it, b)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+    public /* synthetic */ wy2(oy0 oy0Var, byte b) {
+        this.a = b;
+        this.b = oy0Var;
+    }
+
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        oy0 oy0Var = this.b;
+        switch (b) {
+            case 0:
+                ((az2) oy0Var).W1.addAll((List) obj2);
+                break;
+            default:
+                ((e5a) oy0Var).f2.addAll((List) obj2);
+                break;
         }
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

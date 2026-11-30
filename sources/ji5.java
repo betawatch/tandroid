@@ -1,42 +1,18 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ji5 extends yi2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+public abstract class ji5 implements dh4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
 
-    @Override // nc6
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + TLObject.FLAG_14) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, TLObject.FLAG_14);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            wje.a(this.r);
-        }
-    }
-
-    @Override // nc6
-    public final void c() {
-        this.w = true;
+    public ji5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
     }
 }

@@ -1,79 +1,112 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class e41 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class e41 extends ImageView {
+    public final /* synthetic */ byte a;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i5 = 0;
-        while (true) {
-            int i6 = i5 / 8;
-            if (bArr.length <= i6) {
-                i2 = -1;
-            } else {
-                int i7 = bArr.length - 1 == i6 ? 0 : bArr[i6 + 1];
-                int i8 = (i5 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 == 1) {
-                        i3 = (bArr[i6] << 4) & 48;
-                        i4 = (i7 >> 4) & 15;
-                    } else if (i8 == 2) {
-                        i3 = (bArr[i6] << 2) & 60;
-                        i4 = (i7 >> 6) & 3;
-                    } else if (i8 != 3) {
-                        i2 = 0;
-                    } else {
-                        i = bArr[i6];
-                    }
-                    i2 = i3 | i4;
-                } else {
-                    i = bArr[i6] >> 2;
-                }
-                i2 = i & 63;
-            }
-            if (i2 < 0) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e41(su3 su3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
                 break;
-            }
-            sb.append((char) a[i2]);
-            i5 += 6;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
     }
 
-    public static bc9 b(gt4 gt4Var, ArrayList arrayList) {
-        hq5 p = kq5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(gt4Var.apply(bundle));
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        return p.f();
     }
 
-    public static ArrayList c(Collection collection, gt4 gt4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            arrayList.add((Bundle) gt4Var.apply(it.next()));
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        return arrayList;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                break;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e41(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

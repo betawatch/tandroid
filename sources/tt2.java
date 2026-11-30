@@ -1,50 +1,55 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class tt2 extends st2 implements p1a {
+    public final long i;
+    public final long j;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class tt2 extends bt2 {
-    public int d;
-    public fs e;
-    public TimeUnit f;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v1, types: [st2] */
-    /* JADX WARN: Type inference failed for: r5v0, types: [bt2, tt2] */
-    public final ut2 u(pt2 pt2Var) {
-        if (this.e == null) {
-            long j = this.d;
-            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
-        }
-        if (this.f == null) {
-            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
-        }
-        String s = s();
-        fs fsVar = this.e;
-        if (fsVar == null) {
-            final long j2 = this.d;
-            fsVar = new LongSupplier(j2) { // from class: st2
-                public final /* synthetic */ int a;
-
-                {
-                    this.a = (int) j2;
-                }
-
-                @Override // java.util.function.LongSupplier
-                public final long getAsLong() {
-                    return this.a;
-                }
-            };
-        }
-        ut2 ut2Var = new ut2(s, fsVar, this.f, this.a);
-        q(pt2Var, ut2Var);
-        return ut2Var;
+    public tt2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    public final void v(long j) {
-        this.d = (int) j;
-        this.e = null;
+    @Override // p1a
+    public final long a() {
+        return this.j;
+    }
+
+    @Override // p1a
+    public final long b() {
+        return this.b;
+    }
+
+    @Override // st2, k1a
+    public final j1a e(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                m1a m1aVar = new m1a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new j1a(m1aVar, m1aVar);
+            }
+        }
+        return super.e(j);
+    }
+
+    @Override // p1a
+    public final long f(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // p1a
+    public final int g() {
+        return this.e;
+    }
+
+    @Override // st2, k1a
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

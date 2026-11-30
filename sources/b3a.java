@@ -1,36 +1,25 @@
 // default package
 
-import android.graphics.Outline;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class b3a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final /* synthetic */ Integer b;
-    public final /* synthetic */ g4a c;
+public final class b3a extends FrameLayout {
+    public FrameLayout a;
+    public ri b;
+    public rm8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public b3a(g4a g4aVar, Integer num) {
-        this.c = g4aVar;
-        this.b = num;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        g4a g4aVar = this.c;
-        byte b = g4aVar.e1;
-        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + hm.L(20.0f);
-        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = g4aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            rect.set((int) ((width - (g4aVar.b1 * width)) + view.getPaddingLeft()), (int) te4.A(1.0f, g4aVar.c1, hm.L(b), te4.A(1.0f, g4aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * g4aVar.b1) + view.getPaddingLeft() + width), (int) te4.A(1.0f, g4aVar.c1, hm.L(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((width - (g4aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * g4aVar.b1) + view.getPaddingLeft() + width), (int) ((height * g4aVar.c1) + view.getPaddingTop()));
-        }
-        outline.setRoundRect(rect, hm.L(12.0f));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(gl.M(5.0f), gl.M(8.0f), gl.M(5.0f), gl.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), TLObject.FLAG_30));
     }
 }

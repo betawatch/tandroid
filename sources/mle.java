@@ -1,26 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public abstract class mle {
-    public static final Object a(long j, fy2 fy2Var) {
-        if (j > 0) {
-            xb1 xb1Var = new xb1(1, hte.a(fy2Var));
-            xb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(xb1Var.e).b(j, xb1Var);
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.F()) {
+            ArrayList arrayList = new ArrayList();
+            HashMap hashMap = sn3.a;
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            sn3.b(linkedHashMap, context);
+            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
             }
-            Object q = xb1Var.q();
-            if (q == bz2.a) {
-                return q;
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.N((String) obj2) != null) {
+                    return true;
+                }
             }
         }
-        return icc.a;
-    }
-
-    public static final ff3 b(sy2 sy2Var) {
-        qy2 qy2Var = sy2Var.get(yk2.b);
-        ff3 ff3Var = qy2Var instanceof ff3 ? (ff3) qy2Var : null;
-        return ff3Var == null ? jc3.a : ff3Var;
+        return false;
     }
 }

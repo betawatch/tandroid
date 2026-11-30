@@ -1,24 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class prc {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
+import android.view.View;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public prc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class prc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ trc b;
+
+    public /* synthetic */ prc(trc trcVar, byte b) {
+        this.a = b;
+        this.b = trcVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        trc trcVar = this.b;
+        switch (b) {
+            case 0:
+                fl1 fl1Var = trcVar.a;
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                trcVar.p();
+                break;
+        }
     }
 }

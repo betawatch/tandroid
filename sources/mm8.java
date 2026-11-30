@@ -1,6 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class mm8 {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mm8 extends mr {
+    public rxa e;
+    public Paint f;
+    public float h;
+
+    @Override // mr, android.view.View
+    public final void draw(Canvas canvas) {
+        int M = gl.M(10.0f);
+        rxa rxaVar = this.e;
+        rxaVar.c.set(gl.M(5.0f), gl.M(5.0f), getMeasuredWidth() - gl.M(5.0f), getMeasuredHeight() - gl.M(5.0f));
+        float f = -M;
+        rxaVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        rxaVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.f);
+        super.draw(canvas);
+    }
 }

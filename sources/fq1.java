@@ -1,48 +1,66 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class fq1 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ um b;
+public final class fq1 extends m01 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ec2 f;
+    public final /* synthetic */ cv1 g;
 
-    public /* synthetic */ fq1(um umVar, byte b) {
-        this.a = b;
-        this.b = umVar;
+    public /* synthetic */ fq1(cv1 cv1Var, int i, ec2 ec2Var, byte b) {
+        this.d = b;
+        this.g = cv1Var;
+        this.e = i;
+        this.f = ec2Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        um umVar = this.b;
-        switch (b) {
+    @Override // m01
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 16), 240L);
+                    break;
+                }
                 break;
             case 1:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 18), 240L);
+                    break;
+                }
                 break;
             default:
-                umVar.a();
+                if (!z) {
+                    gl.e3(new yd((Object) this, this.e, (byte) 19), 240L);
+                    break;
+                }
                 break;
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        um umVar = this.b;
+    @Override // m01
+    public final void d() {
+        byte b = this.d;
+        ec2 ec2Var = this.f;
+        int i = this.e;
+        cv1 cv1Var = this.g;
         switch (b) {
             case 0:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 6;
+                ec2Var.invalidate();
                 break;
             case 1:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 5;
+                cv1Var.pc = null;
+                ec2Var.invalidate();
                 break;
             default:
-                umVar.b();
+                cv1Var.mc = i;
+                cv1Var.nc = 7;
+                ec2Var.invalidate();
                 break;
         }
     }

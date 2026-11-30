@@ -1,29 +1,44 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kbb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pbb b;
+public final class kbb extends FrameLayout {
+    public final TL_stories.MediaArea a;
+    public final pe6 b;
 
-    public /* synthetic */ kbb(pbb pbbVar, byte b) {
-        this.a = b;
-        this.b = pbbVar;
+    public kbb(Context context, pe6 pe6Var, TL_stories.MediaArea mediaArea) {
+        super(context);
+        this.a = mediaArea;
+        this.b = pe6Var;
+        addView(pe6Var);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        pbb pbbVar = this.b;
-        switch (b) {
-            case 0:
-                pbbVar.a1();
-                break;
-            default:
-                pbbVar.d1();
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        pe6 pe6Var = this.b;
+        pe6Var.measure(i, i2);
+        int measuredWidth = (pe6Var.getMeasuredWidth() - pe6Var.getPaddingLeft()) - pe6Var.getPaddingRight();
+        int measuredHeight = (pe6Var.getMeasuredHeight() - pe6Var.getPaddingTop()) - pe6Var.getPaddingBottom();
+        float f = measuredWidth;
+        float f2 = f / 2.0f;
+        pe6Var.setPivotX(pe6Var.getPaddingLeft() + f2);
+        float f3 = measuredHeight;
+        float f4 = f3 / 2.0f;
+        pe6Var.setPivotY(pe6Var.getPaddingTop() + f4);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f5 = size;
+        float f6 = size2;
+        float min = Math.min(f5 / f, f6 / f3);
+        pe6Var.setTranslationX((f5 / 2.0f) - (f2 + pe6Var.getPaddingLeft()));
+        pe6Var.setTranslationY((f6 / 2.0f) - (f4 + pe6Var.getPaddingTop()));
+        pe6Var.setScaleX(min);
+        pe6Var.setScaleY(min);
     }
 }

@@ -1,57 +1,60 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cmd extends xid {
-    public final transient hfd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class cmd extends c4 implements Parcelable {
+    public static final Parcelable.Creator<cmd> CREATOR = new zgd(25);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public cmd(hfd hfdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = hfdVar;
-        this.n = objArr;
-        this.r = true;
+    public cmd(String str, String str2, String str3) {
+        vye.h(str);
+        this.a = str;
+        vye.h(str2);
+        this.b = str2;
+        vye.h(str3);
+        this.c = str3;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return false;
-    }
-
-    @Override // zgd
-    public final int h(Object[] objArr) {
-        cid cidVar = this.f;
-        if (cidVar == null) {
-            cidVar = new xld(this);
-            this.f = cidVar;
+        if (!(obj instanceof cmd)) {
+            return false;
         }
-        return cidVar.h(objArr);
+        cmd cmdVar = (cmd) obj;
+        return this.a.equals(cmdVar.a) && txe.a(cmdVar.b, this.b) && txe.a(cmdVar.c, this.c);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        cid cidVar = this.f;
-        if (cidVar == null) {
-            cidVar = new xld(this);
-            this.f = cidVar;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
         }
-        return cidVar.listIterator(0);
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return b00.k(mqb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 2, this.a);
+        a1f.l(parcel, 3, this.b);
+        a1f.l(parcel, 4, this.c);
+        a1f.s(parcel, r);
     }
 }

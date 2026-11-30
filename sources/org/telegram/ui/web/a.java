@@ -11,58 +11,58 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a implements rfc {
-    public final /* synthetic */ rvb a;
+public final /* synthetic */ class a implements gfc {
+    public final /* synthetic */ fvb a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ svb c;
-    public final /* synthetic */ z0d d;
-    public final /* synthetic */ rfc e;
+    public final /* synthetic */ gvb c;
+    public final /* synthetic */ o0d d;
+    public final /* synthetic */ gfc e;
 
-    public /* synthetic */ a(rvb rvbVar, boolean[] zArr, svb svbVar, z0d z0dVar, rfc rfcVar) {
-        this.a = rvbVar;
+    public /* synthetic */ a(fvb fvbVar, boolean[] zArr, gvb gvbVar, o0d o0dVar, gfc gfcVar) {
+        this.a = fvbVar;
         this.b = zArr;
-        this.c = svbVar;
-        this.d = z0dVar;
-        this.e = rfcVar;
+        this.c = gvbVar;
+        this.d = o0dVar;
+        this.e = gfcVar;
     }
 
-    @Override // rfc
+    @Override // gfc
     public final void a(Object obj) {
-        rvb rvbVar = this.a;
+        fvb fvbVar = this.a;
         boolean[] zArr = this.b;
-        svb svbVar = this.c;
-        z0d z0dVar = this.d;
-        rfc rfcVar = this.e;
+        gvb gvbVar = this.c;
+        o0d o0dVar = this.d;
+        gfc gfcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        svb.a(rvbVar);
+        gvb.a(fvbVar);
         if (zArr[0]) {
             return;
         }
-        rvb d = svb.d(svbVar, "readHTML");
-        String str = z0dVar.a;
-        final hv0 hv0Var = new hv0(d, zArr, svbVar, z0dVar, rfcVar, (byte) 9);
+        fvb d = gvb.d(gvbVar, "readHTML");
+        String str = o0dVar.a;
+        final hu0 hu0Var = new hu0(d, zArr, gvbVar, o0dVar, gfcVar, (byte) 9);
         if (inputStream == null) {
-            hv0Var.a(null);
+            hu0Var.a(null);
             return;
         }
         Context context = LaunchActivity.H1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity W = hm.W(context);
-        if (W == null) {
-            hv0Var.a(null);
+        Activity X = gl.X(context);
+        if (X == null) {
+            hu0Var.a(null);
             return;
         }
-        View rootView = W.findViewById(R.id.content).getRootView();
+        View rootView = X.findViewById(R.id.content).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            hv0Var.a(null);
+            hu0Var.a(null);
             return;
         }
-        final xt8 xt8Var = new xt8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(xt8Var);
+        final ot8 ot8Var = new ot8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(ot8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -74,14 +74,14 @@ public final /* synthetic */ class a implements rfc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new u0d(z0dVar, inputStream));
-        webView.setWebChromeClient(new v0d());
-        xt8Var.addView(webView, dve.c(-1.0f, -1));
+        webView.setWebViewClient(new j0d(o0dVar, inputStream));
+        webView.setWebChromeClient(new k0d());
+        ot8Var.addView(webView, que.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                hm.c3(new pza(zArr2, webView, xt8Var, str2, hv0Var, (byte) 11));
+                gl.d3(new hza(zArr2, webView, ot8Var, str2, hu0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

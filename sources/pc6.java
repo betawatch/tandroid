@@ -1,24 +1,21 @@
 // default package
 
-import java.io.IOException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class pc6 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pc6(Throwable th) {
-        super(r0.toString(), th);
-        String str;
-        StringBuilder sb = new StringBuilder("Unexpected ");
-        sb.append(th.getClass().getSimpleName());
-        if (th.getMessage() != null) {
-            str = ": " + th.getMessage();
-        } else {
-            str = "";
+public final class pc6 {
+    public boolean a;
+    public long b;
+    public int c;
+    public int d;
+    public ArrayList e;
+
+    public final void a() {
+        ArrayList arrayList = this.e;
+        this.e = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((Runnable) arrayList.get(i)).run();
         }
-        sb.append(str);
     }
 }

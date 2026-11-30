@@ -1,23 +1,62 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class sja extends FragmentContextView {
-    public final /* synthetic */ zla X0;
+public final class sja extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sla b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sja(zla zlaVar, Context context, e eVar, zla zlaVar2, wqb wqbVar) {
-        super(context, eVar, zlaVar2, false, wqbVar);
-        this.X0 = zlaVar;
+    public /* synthetic */ sja(sla slaVar, byte b) {
+        this.a = b;
+        this.b = slaVar;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        zla zlaVar = this.X0;
-        zlaVar.S0.j(zlaVar.T0, i == 0, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sla slaVar = this.b;
+        switch (b) {
+            case 0:
+                slaVar.O0 = null;
+                break;
+            default:
+                r7 r7Var = slaVar.q0;
+                slaVar.i1 = null;
+                boolean z = slaVar.l1;
+                nka[] nkaVarArr = slaVar.n0;
+                if (z) {
+                    nkaVarArr[1].setVisibility(8);
+                    if (r7Var == null || slaVar.q()) {
+                        slaVar.r0 = slaVar.V(0.0f);
+                        slaVar.K1(0.0f);
+                    } else {
+                        slaVar.setSearchItemVisibility(slaVar.s0() ? 8 : 4);
+                        slaVar.r0 = 0.0f;
+                    }
+                    slaVar.G1(false);
+                    slaVar.A0 = (byte) 0;
+                } else {
+                    nka nkaVar = nkaVarArr[0];
+                    nkaVarArr[0] = nkaVarArr[1];
+                    nkaVarArr[1] = nkaVar;
+                    nkaVar.setVisibility(8);
+                    if (r7Var != null && slaVar.A0 == 2) {
+                        slaVar.setSearchItemVisibility(slaVar.s0() ? 8 : 4);
+                    }
+                    slaVar.A0 = (byte) 0;
+                    slaVar.g1(1.0f, nkaVarArr[0].F);
+                    slaVar.S0();
+                    slaVar.q1();
+                }
+                slaVar.j1 = false;
+                slaVar.B1 = false;
+                slaVar.A1 = false;
+                slaVar.setHeaderEnabled(true);
+                slaVar.L0.setEnabled(true);
+                break;
+        }
     }
 }

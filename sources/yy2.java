@@ -1,36 +1,30 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class yy2 {
-    public static final yy2 a;
-    public static final yy2 b;
-    public static final yy2 c;
-    public static final yy2 d;
-    public static final yy2 e;
-    public static final /* synthetic */ yy2[] f;
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-    static {
-        yy2 yy2Var = new yy2("CPU_ACQUIRED", 0);
-        a = yy2Var;
-        yy2 yy2Var2 = new yy2("BLOCKING", 1);
-        b = yy2Var2;
-        yy2 yy2Var3 = new yy2("PARKING", 2);
-        c = yy2Var3;
-        yy2 yy2Var4 = new yy2("DORMANT", 3);
-        d = yy2Var4;
-        yy2 yy2Var5 = new yy2("TERMINATED", 4);
-        e = yy2Var5;
-        f = new yy2[]{yy2Var, yy2Var2, yy2Var3, yy2Var4, yy2Var5};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yy2 extends x99 {
+    public final k25 a = new k25(2);
+    public final /* synthetic */ kqb b;
+    public final /* synthetic */ az2 c;
+
+    public yy2(az2 az2Var, kqb kqbVar) {
+        this.c = az2Var;
+        this.b = kqbVar;
     }
 
-    public static yy2 valueOf(String str) {
-        return (yy2) Enum.valueOf(yy2.class, str);
-    }
-
-    public static yy2[] values() {
-        return (yy2[]) f.clone();
+    @Override // x99
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        az2 az2Var = this.c;
+        int max = Math.max(0, gl.M(80.0f) + ((int) az2Var.b2.getTranslationY()) + ((int) az2Var.S1.f));
+        int v0 = pqb.v0(pqb.h5, this.b);
+        k25 k25Var = this.a;
+        k25Var.b(v0);
+        k25Var.setBounds(0, max, recyclerView.getWidth(), gl.M(8.0f) + max);
+        k25Var.draw(canvas);
+        az2Var.Z0();
+        az2Var.a1();
     }
 }

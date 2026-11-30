@@ -1,9 +1,16 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface tm5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+public final class tm5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tm5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

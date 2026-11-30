@@ -1,33 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e1b implements qna {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d35 b;
+public final class e1b extends ClickableSpan {
+    public final /* synthetic */ nx0[] a;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ e1b(d35 d35Var, byte b) {
-        this.a = b;
-        this.b = d35Var;
+    public e1b(nx0[] nx0VarArr, long j) {
+        this.a = nx0VarArr;
+        this.b = j;
     }
 
-    @Override // qna
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        d35 d35Var = this.b;
-        switch (b) {
-            case 0:
-                u99 u99Var = (u99) recyclerView;
-                ul0.a(u99Var, canvas, rectF, u99Var, d35Var);
-                break;
-            default:
-                u99 u99Var2 = (u99) recyclerView;
-                ul0.a(u99Var2, canvas, rectF, u99Var2, d35Var);
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(cv1.ga(this.b));
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

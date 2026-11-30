@@ -1,23 +1,126 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tcc extends tg0 {
-    public ByteBuffer d;
+public abstract class tcc {
+    public final Unsafe a;
 
-    static {
-        Logger.getLogger(tcc.class.getName());
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override // tg0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
+        }
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            ucc.i(th);
+            return false;
+        }
+    }
+
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

@@ -1,163 +1,60 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class kt7 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final boolean h;
+public final class kt7 extends c06 implements ps4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ qt7 c;
 
-    public kt7(jt7 jt7Var) {
-        boolean z;
-        boolean e;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = jt7Var.a;
-        ByteBuffer byteBuffer = jt7Var.b;
-        boolean z2 = true;
-        kze.f(b4 == 1);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        ze1 ze1Var = new ze1(remaining, bArr);
-        this.g = ze1Var.f(3);
-        ze1Var.m();
-        boolean e2 = ze1Var.e();
-        this.a = e2;
-        if (e2) {
-            ze1Var.f(5);
-            this.b = false;
-            this.h = false;
-        } else {
-            if (ze1Var.e()) {
-                ze1Var.n(64);
-                if (ze1Var.e()) {
-                    int i = 0;
-                    while (!ze1Var.e()) {
-                        i++;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ kt7(qt7 qt7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = qt7Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // ps4
+    public final Object invoke() {
+        zq4 zq4Var;
+        byte b = this.b;
+        xbc xbcVar = xbc.a;
+        qt7 qt7Var = this.c;
+        switch (b) {
+            case 0:
+                qt7Var.a();
+                break;
+            case 1:
+                zq4 zq4Var2 = qt7Var.c;
+                if (zq4Var2 == null) {
+                    ks ksVar = qt7Var.b;
+                    ListIterator listIterator = ksVar.listIterator(ksVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            zq4Var = listIterator.previous();
+                            if (((zq4) zq4Var).a) {
+                            }
+                        } else {
+                            zq4Var = 0;
+                        }
                     }
-                    if (i < 32) {
-                        ze1Var.n(i);
-                    }
+                    zq4Var2 = zq4Var;
                 }
-                boolean e3 = ze1Var.e();
-                this.b = e3;
-                if (e3) {
-                    ze1Var.n(47);
+                qt7Var.c = null;
+                if (zq4Var2 != null) {
+                    zq4Var2.a();
+                    break;
                 }
-            } else {
-                this.b = false;
-            }
-            this.h = ze1Var.e();
-            int f = ze1Var.f(5);
-            for (int i2 = 0; i2 <= f; i2++) {
-                ze1Var.n(12);
-                if (i2 == 0) {
-                    if (ze1Var.f(5) > 7) {
-                        ze1Var.e();
-                    }
-                } else if (ze1Var.f(5) > 7) {
-                    ze1Var.m();
-                }
-                if (this.b) {
-                    ze1Var.m();
-                }
-                if (this.h && ze1Var.e()) {
-                    if (i2 == 0) {
-                        ze1Var.f(4);
-                    } else {
-                        ze1Var.n(4);
-                    }
-                }
-            }
+                break;
+            default:
+                qt7Var.a();
+                break;
         }
-        int f2 = ze1Var.f(4);
-        int f3 = ze1Var.f(4);
-        ze1Var.n(f2 + 1);
-        ze1Var.n(f3 + 1);
-        if (this.a) {
-            this.c = false;
-            z = false;
-        } else {
-            z = ze1Var.e();
-            this.c = z;
-        }
-        if (z) {
-            ze1Var.n(4);
-            ze1Var.n(3);
-        }
-        ze1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            ze1Var.n(4);
-            boolean e4 = ze1Var.e();
-            if (e4) {
-                ze1Var.n(2);
-            }
-            if (ze1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = ze1Var.e();
-                this.d = e;
-            }
-            if (!e) {
-                this.e = true;
-            } else if (ze1Var.e()) {
-                this.e = true;
-            } else {
-                this.e = ze1Var.e();
-            }
-            if (e4) {
-                this.f = ze1Var.f(3) + 1;
-            } else {
-                this.f = 0;
-            }
-        }
-        ze1Var.n(3);
-        boolean e5 = (this.g == 2 && ze1Var.e()) ? ze1Var.e() : false;
-        boolean e6 = this.g != 1 ? ze1Var.e() : false;
-        if (ze1Var.e()) {
-            b2 = (byte) ze1Var.f(8);
-            b3 = (byte) ze1Var.f(8);
-            b = (byte) ze1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (e6) {
-            ze1Var.m();
-        } else if (b2 != 1 || b3 != 13 || b != 0) {
-            ze1Var.m();
-            int i3 = this.g;
-            if (i3 == 0) {
-                r1 = true;
-            } else if (i3 == 1) {
-                z2 = false;
-            } else if (e5) {
-                boolean e7 = ze1Var.e();
-                z2 = e7 ? ze1Var.e() : false;
-                r1 = e7;
-            } else {
-                z2 = false;
-                r1 = true;
-            }
-            if (r1 && z2) {
-                ze1Var.f(2);
-            }
-        }
-        ze1Var.m();
+        return xbcVar;
     }
 }

@@ -1,31 +1,44 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ol implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ol implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ rl b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ HashSet d;
 
-    public /* synthetic */ ol(View view, byte b) {
+    public /* synthetic */ ol(rl rlVar, ArrayList arrayList, HashSet hashSet, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = rlVar;
+        this.c = arrayList;
+        this.d = hashSet;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        View view = this.b;
+        HashSet hashSet = this.d;
+        ArrayList arrayList = this.c;
+        rl rlVar = this.b;
         switch (b) {
             case 0:
-                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * hm.L(4.0f)));
+                gl.d3(new ol(rlVar, arrayList, hashSet, (byte) 1));
                 break;
             default:
-                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin);
-                view.setScaleY(sin);
+                rlVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
+                    tL_messages_getCustomEmojiDocuments.document_id = arrayList2;
+                    ConnectionsManager.getInstance(rlVar.e).sendRequest(tL_messages_getCustomEmojiDocuments, new pl(rlVar, arrayList2, (byte) 0));
+                    break;
+                }
                 break;
         }
     }

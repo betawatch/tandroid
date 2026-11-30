@@ -1,46 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class gwe {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class gwe implements us7 {
+    public static final gwe a = new gwe();
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw fxe.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw fxe.a();
-            }
-        } catch (fxe e) {
-            throw new IllegalArgumentException(e);
-        }
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static nve b(Object obj, Object obj2) {
-        nve nveVar = (nve) ((qle) obj);
-        jve jveVar = (jve) nveVar.d(5);
-        jveVar.a(nveVar);
-        qle qleVar = (qle) obj2;
-        if (jveVar.a.getClass().isInstance(qleVar)) {
-            jveVar.a((nve) qleVar);
-            return jveVar.e();
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        no5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        throw null;
     }
 }

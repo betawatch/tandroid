@@ -1,21 +1,33 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class km5 extends ActionBarLayout {
-    public final /* synthetic */ zg0 z1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public interface km5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public km5(Activity activity, zg0 zg0Var) {
-        super(activity, false);
-        this.z1 = zg0Var;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, qm5
-    public final my0 getBottomSheet() {
-        return ((my0[]) this.z1.b)[0];
-    }
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

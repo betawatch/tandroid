@@ -1,56 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class i3f {
-    public static String a(n61 n61Var) {
-        StringBuilder sb = new StringBuilder(n61Var.size());
-        for (int i = 0; i < n61Var.size(); i++) {
-            byte h = n61Var.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
-        }
-        return sb.toString();
+    public static uq9 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = g2f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(g2f.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        bd1 bd1Var = new bd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, g2f.a(jSONObject2.optString("name")), g2f.a(jSONObject2.optString("address_line1")), g2f.a(jSONObject2.optString("address_line2")), g2f.a(jSONObject2.optString("address_city")), g2f.a(jSONObject2.optString("address_state")), g2f.a(jSONObject2.optString("address_zip")), g2f.a(jSONObject2.optString("address_country")), j2f.a(g2f.a(jSONObject2.optString("brand"))), g2f.a(jSONObject2.optString("last4")), g2f.a(jSONObject2.optString("fingerprint")), j2f.b(g2f.a(jSONObject2.optString("funding"))), g2f.a(jSONObject2.optString("country")), g2f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new uq9(a, valueOf, bd1Var, str2);
     }
 }

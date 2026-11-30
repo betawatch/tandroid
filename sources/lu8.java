@@ -1,1469 +1,12265 @@
 // default package
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.UserInfoActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class lu8 extends t99 {
-    public final Context c;
-    public final HashMap d = new HashMap();
-    public final /* synthetic */ ProfileActivity e;
+public class lu8 extends k99 {
+    public String E;
+    public TLRPC.WebPage F;
+    public boolean G;
+    public ku8[] c;
+    public final e e;
+    public final int f;
+    public final Context h;
+    public boolean x;
+    public wp8 y;
+    public final ArrayList d = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public ArrayList r = new ArrayList();
+    public ArrayList s = new ArrayList();
+    public final ArrayList w = new ArrayList();
 
-    public lu8(ProfileActivity profileActivity, Context context) {
-        this.e = profileActivity;
-        this.c = context;
+    public lu8(e eVar, Context context) {
+        this.e = eVar;
+        this.f = eVar.getCurrentAccount();
+        this.h = context;
+        this.c = H(eVar);
+        J();
     }
 
-    @Override // aa9
-    public final void A(xa9 xa9Var) {
-        int b = xa9Var.b();
-        ProfileActivity profileActivity = this.e;
-        if (b == profileActivity.P2) {
-            profileActivity.N2 = null;
+    public static boolean F(int i, int i2) {
+        if (!ce7.s1(i).M3() || pdc.h(i).p()) {
+            return i2 == -1 || ce7.s1(i).E0.get(i2, -1) != -1;
         }
+        return false;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        ProfileActivity profileActivity = this.e;
-        if (profileActivity.g3 != -1) {
-            int b = xa9Var.b();
-            if (b != profileActivity.g3 && b != profileActivity.U2 && b != profileActivity.i3 && b != profileActivity.h3 && b != profileActivity.W2 && b != profileActivity.X2 && b != profileActivity.A3 && b != profileActivity.j3 && b != profileActivity.k3 && b != profileActivity.r3 && b != profileActivity.o3 && b != profileActivity.l3 && b != profileActivity.n3 && b != profileActivity.s3 && b != profileActivity.t3 && b != profileActivity.w3 && b != profileActivity.x3 && b != profileActivity.y3 && b != profileActivity.z3 && b != profileActivity.P2 && b != profileActivity.d4 && b != profileActivity.f4 && b != profileActivity.j4 && b != profileActivity.i4 && b != profileActivity.m3 && b != profileActivity.V2 && b != profileActivity.R2 && b != profileActivity.g4 && b != profileActivity.h4 && b != profileActivity.t4) {
-                return false;
+    public static ku8[] H(final e eVar) {
+        ku8 ku8Var;
+        ku8 ku8Var2;
+        ku8 ku8Var3;
+        ku8 ku8Var4;
+        ku8 ku8Var5;
+        ku8 ku8Var6;
+        ku8 ku8Var7;
+        ku8 ku8Var8;
+        ku8 ku8Var9;
+        ku8 ku8Var10;
+        ku8 ku8Var11;
+        ku8 ku8Var12;
+        ku8 ku8Var13;
+        ku8 ku8Var14;
+        ku8 ku8Var15;
+        ku8 ku8Var16;
+        ku8 ku8Var17;
+        ku8 ku8Var18;
+        ku8 ku8Var19;
+        ku8 ku8Var20;
+        final int currentAccount = eVar.getCurrentAccount();
+        ku8 ku8Var21 = new ku8(500, sc6.L0(2131751221), 0, new wp8(eVar, eVar.getResourceProvider(), (byte) 16));
+        final byte b = 28;
+        ku8 ku8Var22 = new ku8(501, sc6.L0(2131752510), 0, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b2) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var22.h = "tg://settings/edit/change-number";
+        final byte b2 = 10;
+        ku8 ku8Var23 = new ku8(502, sc6.L0(2131754461), 0, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b3) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var23.h = "tg://settings/edit/add-account";
+        final byte b3 = 21;
+        ku8 ku8Var24 = new ku8(1, sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b3;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var24.h = "tg://settings/notifications";
+        ku8 ku8Var25 = new ku8(2, sc6.L0(2131747597), sc6.L0(2131747641), R.drawable.msg_notifications, new ju8(eVar, (byte) 3));
+        ku8Var25.h = "tg://settings/notifications/private-chats";
+        ku8 ku8Var26 = new ku8(3, sc6.L0(2131747626), sc6.L0(2131747641), R.drawable.msg_notifications, new ju8(eVar, (byte) 15));
+        ku8Var26.h = "tg://settings/notifications/groups";
+        ku8 ku8Var27 = new ku8(4, sc6.L0(2131747640), sc6.L0(2131747641), R.drawable.msg_notifications, new bw1(eVar, (byte) 11));
+        ku8Var27.h = "tg://settings/notifications/channels";
+        ku8 ku8Var28 = new ku8(5, sc6.L0(2131742923), "callsSectionRow", sc6.L0(2131747641), R.drawable.msg_notifications, new bw1(eVar, (byte) 23));
+        final byte b4 = 5;
+        ku8 ku8Var29 = new ku8(6, sc6.L0(2131753718), "badgeNumberSection", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b5 = b4;
+                e eVar2 = eVar;
+                switch (b5) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b5 = 17;
+        ku8 ku8Var30 = new ku8(7, sc6.L0(2131748965), "inappSectionRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b5;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8 ku8Var31 = new ku8(8, sc6.L0(2131751747), "contactJoinedRow", sc6.L0(2131747641), R.drawable.msg_notifications, new bw1(eVar, (byte) 27));
+        ku8Var31.h = "tg://settings/notifications/new-contacts";
+        final byte b6 = 28;
+        ku8 ku8Var32 = new ku8(9, sc6.L0(2131746947), "pinnedMessageRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b6;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var32.h = "tg://settings/notifications/pinned-messages";
+        ku8 ku8Var33 = new ku8(10, sc6.L0(2131745831), "resetNotificationsRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var33.h = "tg://settings/notifications/reset";
+        ku8 ku8Var34 = new ku8(11, sc6.L0(2131747595), "notificationsServiceRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b7 = 22;
+        ku8 ku8Var35 = new ku8(12, sc6.L0(2131747594), "notificationsServiceConnectionRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b7;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b8 = 23;
+        ku8 ku8Var36 = new ku8(13, sc6.L0(2131745994), "repeatRow", sc6.L0(2131747641), R.drawable.msg_notifications, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b8;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b9 = 24;
+        ku8 ku8Var37 = new ku8(100, sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b9;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var37.h = "tg://settings/privacy";
+        final byte b10 = 25;
+        ku8 ku8Var38 = new ku8(ep7.t1, sc6.L0(2131743585), sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b10;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var38.h = "tg://settings/privacy/2sv";
+        final byte b11 = 0;
+        ku8 ku8Var39 = new ku8(ep7.H1, sc6.L0(2131753835), sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: hu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b12 = b11;
+                e eVar2 = eVar;
+                int i = currentAccount;
+                switch (b12) {
+                    case 0:
+                        if (pdc.h(i).q0 >= 0) {
+                            eVar2.presentFragment(new w60());
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!pdc.h(i).p()) {
+                            e31 b0 = e31.b0(eVar2);
+                            b0.getClass();
+                            d21 d21Var = new d21(b0.X(), null);
+                            byte b13 = 0;
+                            d21Var.h(R.raw.voip_muted, new String[0]);
+                            String M0 = sc6.M0(2131746476, null);
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                            int indexOf = M0.indexOf(42);
+                            int lastIndexOf = M0.lastIndexOf(42);
+                            if (indexOf >= 0) {
+                                spannableStringBuilder.replace(indexOf, lastIndexOf + 1, (CharSequence) M0.substring(indexOf + 1, lastIndexOf));
+                                spannableStringBuilder.setSpan(new b31(b0, b13), indexOf, lastIndexOf - 1, 33);
+                            }
+                            d21Var.b.setText(spannableStringBuilder);
+                            d21Var.b.setSingleLine(false);
+                            d21Var.b.setMaxLines(2);
+                            b0.b(d21Var, 2750).j();
+                            break;
+                        } else {
+                            eVar2.presentFragment(new PrivacyControlActivity(8, true));
+                            break;
+                        }
+                }
+            }
+        });
+        ku8Var39.h = "tg://settings/privacy/auto-delete";
+        final byte b12 = 26;
+        ku8 ku8Var40 = new ku8(ep7.s1, sc6.L0(2131747376), sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b12;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b22) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var40.h = "tg://settings/privacy/passcode";
+        ku8 ku8Var41 = null;
+        if (kha.i1) {
+            ku8Var = ku8Var38;
+            final byte b13 = 29;
+            ku8Var2 = new ku8(ep7.I1, sc6.L0(2131751159), "emailLoginRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b22 = b13;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b22) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+            ku8Var2.h = "tg://settings/privacy/login-email";
+        } else {
+            ku8Var = ku8Var38;
+            ku8Var2 = null;
+        }
+        final byte b14 = 0;
+        ku8 ku8Var42 = new ku8(101, sc6.L0(2131753666), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b14;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var42.h = "tg://settings/privacy/blocked";
+        final byte b15 = 1;
+        ku8 ku8Var43 = new ku8(ep7.u1, sc6.L0(2131745271), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b15;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var43.h = "tg://settings/devices";
+        final byte b16 = 2;
+        ku8 ku8Var44 = new ku8(ep7.p1, sc6.L0(2131746511), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b16;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var44.h = "tg://settings/privacy/phone-number/";
+        final byte b17 = 3;
+        ku8 ku8Var45 = new ku8(ep7.m1, sc6.L0(2131746536), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b17;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var45.h = "tg://settings/privacy/last-seen";
+        final byte b18 = 4;
+        ku8 ku8Var46 = new ku8(ep7.n1, sc6.L0(2131746498), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b18;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var46.h = "tg://settings/privacy/profile-photos";
+        final byte b19 = 5;
+        ku8 ku8Var47 = new ku8(ep7.o1, sc6.L0(2131746558), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b19;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var47.h = "tg://settings/privacy/forwards";
+        final byte b20 = 6;
+        ku8 ku8Var48 = new ku8(ep7.F1, sc6.L0(2131746521), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b20;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var48.h = "tg://settings/privacy/calls/p2p";
+        final byte b21 = 7;
+        ku8 ku8Var49 = new ku8(ep7.q1, sc6.L0(2131752569), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b21;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var49.h = "tg://settings/privacy/calls";
+        final byte b22 = 9;
+        ku8 ku8Var50 = new ku8(ep7.r1, sc6.L0(2131746538), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b22;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var50.h = "tg://settings/privacy/invites";
+        final byte b23 = 1;
+        ku8 ku8Var51 = new ku8(ep7.G1, sc6.L0(2131746479), sc6.L0(2131746492), R.drawable.msg_secret, new Runnable() { // from class: hu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b122 = b23;
+                e eVar2 = eVar;
+                int i = currentAccount;
+                switch (b122) {
+                    case 0:
+                        if (pdc.h(i).q0 >= 0) {
+                            eVar2.presentFragment(new w60());
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!pdc.h(i).p()) {
+                            e31 b0 = e31.b0(eVar2);
+                            b0.getClass();
+                            d21 d21Var = new d21(b0.X(), null);
+                            byte b132 = 0;
+                            d21Var.h(R.raw.voip_muted, new String[0]);
+                            String M0 = sc6.M0(2131746476, null);
+                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                            int indexOf = M0.indexOf(42);
+                            int lastIndexOf = M0.lastIndexOf(42);
+                            if (indexOf >= 0) {
+                                spannableStringBuilder.replace(indexOf, lastIndexOf + 1, (CharSequence) M0.substring(indexOf + 1, lastIndexOf));
+                                spannableStringBuilder.setSpan(new b31(b0, b132), indexOf, lastIndexOf - 1, 33);
+                            }
+                            d21Var.b.setText(spannableStringBuilder);
+                            d21Var.b.setSingleLine(false);
+                            d21Var.b.setMaxLines(2);
+                            b0.b(d21Var, 2750).j();
+                            break;
+                        } else {
+                            eVar2.presentFragment(new PrivacyControlActivity(8, true));
+                            break;
+                        }
+                }
+            }
+        });
+        ku8Var51.h = "tg://settings/privacy/voice";
+        if (ce7.s1(currentAccount).l4.T0.f()) {
+            ku8Var3 = ku8Var51;
+            final byte b24 = 11;
+            ku8Var4 = new ku8(121, sc6.L0(2131754156), "newChatsRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b32 = b24;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b32) {
+                        case 0:
+                            bq8 bq8Var = new bq8();
+                            bq8Var.getMessagesController().F0(true);
+                            eVar2.presentFragment(bq8Var);
+                            return;
+                        case 1:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 2:
+                            eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                            return;
+                        case 3:
+                            eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                            return;
+                        case 4:
+                            eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                            return;
+                        case 5:
+                            eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                            return;
+                        case 6:
+                            eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                            return;
+                        case 7:
+                            eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                            return;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 1, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            return;
+                        case 9:
+                            eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                            return;
+                        case 10:
+                            break;
+                        case 11:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 12:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 13:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 14:
+                            eVar2.presentFragment(new SessionsActivity(1));
+                            return;
+                        case 15:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 16:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 17:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 2, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            return;
+                        case 19:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 20:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            return;
+                        case 22:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 23:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 24:
+                            SessionsActivity sessionsActivity = new SessionsActivity(0);
+                            sessionsActivity.W = true;
+                            eVar2.presentFragment(sessionsActivity);
+                            return;
+                        case 25:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 26:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 27:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        case 28:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        default:
+                            an8 an8Var3 = new an8(eVar2, 8, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            return;
+                    }
+                    while (true) {
+                        if (i >= 4) {
+                            i = -1;
+                        } else if (pdc.h(i).o()) {
+                            i++;
+                        }
+                    }
+                    if (i >= 0) {
+                        eVar2.presentFragment(new vi6(i));
+                    }
+                }
+            });
+            ku8Var4.h = "tg://settings/privacy/archive-and-mute";
+        } else {
+            ku8Var3 = ku8Var51;
+            ku8Var4 = null;
+        }
+        final byte b25 = 12;
+        ku8 ku8Var52 = new ku8(ep7.w1, sc6.L0(2131751553), "deleteAccountRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b25;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var52.h = "tg://settings/privacy/self-destruct";
+        final byte b26 = 13;
+        ku8 ku8Var53 = new ku8(ep7.x1, sc6.L0(2131746518), "paymentsClearRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b26;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var53.h = "tg://settings/privacy/data-settings/clear-payment-info";
+        final byte b27 = 14;
+        ku8 ku8Var54 = new ku8(ep7.y1, sc6.L0(2131742534), sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b27;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var54.h = "tg://settings/privacy/active-websites";
+        final byte b28 = 15;
+        ku8 ku8Var55 = new ku8(ep7.z1, sc6.L0(2131743941), "contactsDeleteRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b28;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var55.h = "tg://settings/privacy/data-settings/delete-synced";
+        final byte b29 = 16;
+        ku8 ku8Var56 = new ku8(ep7.A1, sc6.L0(2131743943), "contactsSyncRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b29;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var56.h = "tg://settings/privacy/data-settings/sync-contacts";
+        final byte b30 = 17;
+        ku8 ku8Var57 = new ku8(ep7.B1, sc6.L0(2131744057), "contactsSuggestRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b30;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var57.h = "tg://settings/privacy/data-settings/suggest-contacts";
+        final byte b31 = 19;
+        ku8 ku8Var58 = new ku8(ep7.C1, sc6.L0(2131748435), "secretMapRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b32 = b31;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b32) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var58.h = "tg://settings/privacy/data-settings/map-provider";
+        final byte b32 = 20;
+        ku8 ku8Var59 = new ku8(ep7.D1, sc6.L0(2131745404), "secretWebpageRow", sc6.L0(2131746492), R.drawable.msg2_secret, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b32;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var59.h = "tg://settings/privacy/data-settings/link-previews";
+        final byte b33 = 22;
+        ku8 ku8Var60 = new ku8(ep7.E1, sc6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b33;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var60.h = "tg://settings/devices";
+        final byte b34 = 23;
+        ku8 ku8Var61 = new ku8(121, sc6.L0(2131743853), "terminateAllSessionsRow", sc6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b34;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var61.h = "tg://settings/devices/terminate-sessions";
+        final byte b35 = 24;
+        ku8 ku8Var62 = new ku8(ep7.F1, sc6.L0(2131748663), sc6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b35;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var62.h = "tg://settings/devices/link-desktop";
+        final byte b36 = 25;
+        ku8 ku8Var63 = new ku8(ep7.d3, sc6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b36;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var63.h = "tg://settings/privacy/data-settings";
+        final byte b37 = 26;
+        ku8 ku8Var64 = new ku8(ep7.e3, sc6.L0(2131751633), "usageSectionRow", sc6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b37;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        final byte b38 = 27;
+        ku8 ku8Var65 = new ku8(ep7.f3, sc6.L0(2131744465), sc6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b38;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8Var65.h = "tg://settings/data/storage";
+        final byte b39 = 28;
+        ku8 ku8Var66 = new ku8(203, sc6.L0(2131748806), "keepMediaRow", sc6.L0(2131751634), sc6.L0(2131744465), R.drawable.msg2_data, new Runnable() { // from class: iu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b322 = b39;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b322) {
+                    case 0:
+                        bq8 bq8Var = new bq8();
+                        bq8Var.getMessagesController().F0(true);
+                        eVar2.presentFragment(bq8Var);
+                        return;
+                    case 1:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 2:
+                        eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                        return;
+                    case 3:
+                        eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                        return;
+                    case 4:
+                        eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                        return;
+                    case 5:
+                        eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                        return;
+                    case 6:
+                        eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                        return;
+                    case 7:
+                        eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                        return;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 1, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        return;
+                    case 9:
+                        eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                        return;
+                    case 10:
+                        break;
+                    case 11:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 12:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 13:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 14:
+                        eVar2.presentFragment(new SessionsActivity(1));
+                        return;
+                    case 15:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 16:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 17:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 2, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        return;
+                    case 19:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 20:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        return;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        return;
+                    case 22:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 23:
+                        eVar2.presentFragment(new SessionsActivity(0));
+                        return;
+                    case 24:
+                        SessionsActivity sessionsActivity = new SessionsActivity(0);
+                        sessionsActivity.W = true;
+                        eVar2.presentFragment(sessionsActivity);
+                        return;
+                    case 25:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 26:
+                        eVar2.presentFragment(new DataSettingsActivity());
+                        return;
+                    case 27:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    case 28:
+                        eVar2.presentFragment(new a71());
+                        return;
+                    default:
+                        an8 an8Var3 = new an8(eVar2, 8, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        return;
+                }
+                while (true) {
+                    if (i >= 4) {
+                        i = -1;
+                    } else if (pdc.h(i).o()) {
+                        i++;
+                    }
+                }
+                if (i >= 0) {
+                    eVar2.presentFragment(new vi6(i));
+                }
+            }
+        });
+        ku8 ku8Var67 = new ku8(ep7.h3, sc6.L0(2131752032), "cacheRow", sc6.L0(2131751634), sc6.L0(2131744465), R.drawable.msg2_data, new ju8(eVar, (byte) 0));
+        ku8 ku8Var68 = new ku8(ep7.i3, sc6.L0(2131748520), "databaseRow", sc6.L0(2131751634), sc6.L0(2131744465), R.drawable.msg2_data, new ju8(eVar, (byte) 1));
+        ku8 ku8Var69 = new ku8(ep7.j3, sc6.L0(2131748044), sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 2));
+        ku8Var69.h = "tg://settings/data/usage";
+        ku8 ku8Var70 = new ku8(ep7.k3, sc6.L0(2131753752), "mediaDownloadSectionRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 4));
+        ku8 ku8Var71 = new ku8(ep7.l3, sc6.L0(2131742507), sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 5));
+        ku8 ku8Var72 = new ku8(ep7.m3, sc6.L0(2131742509), sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 6));
+        ku8 ku8Var73 = new ku8(ep7.n3, sc6.L0(2131742508), sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 7));
+        ku8 ku8Var74 = new ku8(211, sc6.L0(2131745830), "resetDownloadRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 8));
+        ku8Var74.h = "tg://settings/data/auto-download/reset";
+        ku8 ku8Var75 = new ku8(ep7.r3, sc6.L0(2131744083), "streamSectionRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 9));
+        ku8 ku8Var76 = new ku8(ep7.s3, sc6.L0(2131751101), "enableStreamRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 11));
+        ku8 ku8Var77 = new ku8(ep7.t3, sc6.L0(2131752569), "callsSectionRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 12));
+        ku8 ku8Var78 = new ku8(ep7.u3, sc6.L0(2131742873), "useLessDataForCallsRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 13));
+        ku8Var78.h = "tg://settings/data/use-less-data";
+        ku8 ku8Var79 = new ku8(ep7.v3, sc6.L0(2131742902), "quickRepliesRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 14));
+        ku8 ku8Var80 = new ku8(ep7.w3, sc6.L0(2131746320), sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 16));
+        ku8Var80.h = "tg://settings/data/proxy";
+        ku8 ku8Var81 = new ku8(ep7.v1, sc6.L0(2131746562), "clearDraftsRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 17));
+        ku8Var81.h = "tg://settings/privacy/data-settings/delete-cloud-drafts";
+        ku8 ku8Var82 = new ku8(ep7.y3, sc6.L0(2131745649), "saveToGallerySectionRow", sc6.L0(2131751634), R.drawable.msg2_data, new ju8(eVar, (byte) 18));
+        ku8 ku8Var83 = new ku8(ep7.z3, sc6.L0(2131745639), "saveToGalleryPeerRow", sc6.L0(2131751634), sc6.L0(2131745649), R.drawable.msg2_data, new ju8(eVar, (byte) 19));
+        ku8Var83.h = "tg://settings/data/save-to-photos/chats";
+        ku8 ku8Var84 = new ku8(ep7.A3, sc6.L0(2131745646), "saveToGalleryGroupsRow", sc6.L0(2131751634), sc6.L0(2131745649), R.drawable.msg2_data, new ju8(eVar, (byte) 20));
+        ku8Var84.h = "tg://settings/data/save-to-photos/groups";
+        ku8 ku8Var85 = new ku8(ep7.B3, sc6.L0(2131745648), "saveToGalleryChannelsRow", sc6.L0(2131751634), sc6.L0(2131745649), R.drawable.msg2_data, new bw1(eVar, (byte) 6));
+        ku8Var85.h = "tg://settings/data/save-to-photos/channels";
+        ku8 ku8Var86 = new ku8(ep7.W4, sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 7));
+        ku8Var86.h = "tg://settings/appearance/themes";
+        ku8 ku8Var87 = new ku8(ep7.X4, sc6.L0(2131743836), "textSizeHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 8));
+        ku8Var87.h = "tg://settings/appearance/text-size";
+        ku8 ku8Var88 = new ku8(ep7.Y4, sc6.L0(2131752523), sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 9));
+        ku8Var88.h = "tg://settings/appearance/wallpapers";
+        ku8 ku8Var89 = new ku8(ep7.Z4, sc6.L0(2131745258), null, sc6.L0(2131752167), sc6.L0(2131752201), R.drawable.msg2_discussion, new bw1(eVar, (byte) 10));
+        ku8 ku8Var90 = new ku8(ep7.a5, sc6.L0(2131745827), "resetRow", sc6.L0(2131752167), sc6.L0(2131752201), R.drawable.msg2_discussion, new bw1(eVar, (byte) 12));
+        ku8 ku8Var91 = new ku8(ep7.c5, sc6.L0(2131751968), "themeHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 13));
+        ku8 ku8Var92 = new ku8(ep7.p5, sc6.L0(2131752851), null, sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 14));
+        ku8 ku8Var93 = new ku8(ep7.q5, sc6.L0(2131751669), "createNewThemeRow", sc6.L0(2131752167), sc6.L0(2131752851), R.drawable.msg2_discussion, new bw1(eVar, (byte) 15));
+        ku8Var93.h = "tg://settings/appearance/themes/create";
+        ku8 ku8Var94 = new ku8(ep7.r5, sc6.L0(2131752813), "bubbleRadiusHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 17));
+        ku8Var94.h = "tg://settings/appearance/message-corners";
+        ku8 ku8Var95 = new ku8(ep7.s5, sc6.L0(2131752182), "chatListHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 18));
+        ku8 ku8Var96 = new ku8(ep7.t5, sc6.L0(2131752179), "swipeGestureHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 19));
+        ku8 ku8Var97 = new ku8(ep7.u5, sc6.L0(2131754225), "appIconHeaderRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 20));
+        ku8Var97.h = "tg://settings/appearance/app-icon";
+        ku8 ku8Var98 = new ku8(ep7.b5, sc6.L0(2131753769), sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 21));
+        ku8 ku8Var99 = new ku8(ep7.y5, sc6.L0(2131747972), "nextMediaTapRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 22));
+        ku8Var99.h = "tg://settings/appearance/tap-for-next-media";
+        ku8 ku8Var100 = new ku8(ep7.x5, sc6.L0(2131746146), "raiseToListenRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 24));
+        ku8Var100.h = "tg://settings/data/raise-to-listen";
+        ku8 ku8Var101 = new ku8(ep7.g5, sc6.L0(2131746144), "raiseToSpeakRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 25));
+        ku8Var101.h = "tg://settings/data/raise-to-speak";
+        ku8 ku8Var102 = new ku8(ep7.w5, sc6.L0(2131747151), "pauseOnMediaRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 26));
+        ku8Var102.h = "tg://settings/data/pause-music";
+        ku8 ku8Var103 = new ku8(ep7.v5, sc6.L0(2131748185), "bluetoothScoRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 28));
+        ku8 ku8Var104 = new ku8(ep7.e5, sc6.L0(2131751395), "directShareRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new bw1(eVar, (byte) 29));
+        final byte b40 = 0;
+        ku8 ku8Var105 = new ku8(ep7.h5, sc6.L0(2131745352), "sendByEnterRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b40;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b41 = 1;
+        ku8 ku8Var106 = new ku8(ep7.o5, sc6.L0(2131751324), "distanceRow", sc6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b41;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b42 = 2;
+        ku8 ku8Var107 = new ku8(600, sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b42;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var107.h = "tg://settings/appearance/stickers-and-emoji";
+        final byte b43 = 3;
+        ku8 ku8Var108 = new ku8(601, sc6.L0(2131744047), "suggestRow", sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b43;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b44 = 4;
+        ku8 ku8Var109 = new ku8(602, sc6.L0(2131750790), "featuredStickersHeaderRow", sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b44;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b45 = 6;
+        ku8 ku8Var110 = new ku8(603, sc6.L0(2131748425), null, sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b45;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b46 = 7;
+        ku8 ku8Var111 = new ku8(604, sc6.L0(2131754113), null, sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b46;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var111.h = "tg://settings/appearance/stickers-and-emoji/archived";
+        final byte b47 = 9;
+        ku8 ku8Var112 = new ku8(605, sc6.L0(2131754118), null, sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b47;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b48 = 10;
+        ku8 ku8Var113 = new ku8(606, sc6.L0(2131748780), "largeEmojiRow", sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b48;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var113.h = "tg://settings/appearance/stickers-and-emoji/emoji/large";
+        final byte b49 = 11;
+        ku8 ku8Var114 = new ku8(607, sc6.L0(2131748468), null, sc6.L0(2131746787), sc6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b49;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b50 = 12;
+        ku8 ku8Var115 = new ku8(608, sc6.L0(2131751153), null, sc6.L0(2131744506), R.drawable.input_smile, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b50;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var115.h = "tg://settings/appearance/stickers-and-emoji/emoji";
+        final byte b51 = 13;
+        ku8 ku8Var116 = new ku8(609, sc6.L0(2131744061), "suggestAnimatedEmojiRow", sc6.L0(2131744506), sc6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b52 = b51;
+                e eVar2 = eVar;
+                switch (b52) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var116.h = "tg://settings/appearance/stickers-and-emoji/emoji/suggest";
+        final byte b52 = 14;
+        ku8 ku8Var117 = new ku8(610, sc6.L0(2131750792), "featuredStickersHeaderRow", sc6.L0(2131744506), sc6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b52;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b53 = 15;
+        ku8 ku8Var118 = new ku8(611, sc6.L0(2131751307), null, sc6.L0(2131744506), R.drawable.msg2_sticker, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b53;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var118.h = "tg://settings/appearance/stickers-and-emoji/emoji/quick-reaction";
+        final byte b54 = 16;
+        ku8 ku8Var119 = new ku8(700, sc6.L0(2131750648), null, R.drawable.msg2_folder, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b54;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var119.h = "tg://settings/folders";
+        final byte b55 = 25;
+        ku8 ku8Var120 = new ku8(701, sc6.L0(2131751673), "createFilterRow", sc6.L0(2131750648), R.drawable.msg2_folder, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b55;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var120.h = "tg://settings/folders/create";
+        if (F(currentAccount, -1)) {
+            ku8Var5 = ku8Var120;
+            ku8Var6 = ku8Var111;
+            ku8Var7 = ku8Var113;
+            final byte b56 = 6;
+            ku8Var8 = ku8Var115;
+            ku8Var9 = new ku8(800, sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b222 = b56;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b222) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var5 = ku8Var120;
+            ku8Var6 = ku8Var111;
+            ku8Var7 = ku8Var113;
+            ku8Var8 = ku8Var115;
+            ku8Var9 = null;
+        }
+        if (F(currentAccount, 0)) {
+            final byte b57 = 17;
+            ku8Var10 = new ku8(801, sc6.L0(2131746719), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b222 = b57;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b222) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var10 = null;
+        }
+        if (F(currentAccount, 11)) {
+            final byte b58 = 27;
+            ku8Var11 = new ku8(802, sc6.L0(2131746728), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b222 = b58;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b222) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var11 = null;
+        }
+        if (F(currentAccount, 1)) {
+            final byte b59 = 8;
+            ku8Var12 = new ku8(803, sc6.L0(2131746685), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: iu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b322 = b59;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b322) {
+                        case 0:
+                            bq8 bq8Var = new bq8();
+                            bq8Var.getMessagesController().F0(true);
+                            eVar2.presentFragment(bq8Var);
+                            return;
+                        case 1:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 2:
+                            eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                            return;
+                        case 3:
+                            eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                            return;
+                        case 4:
+                            eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                            return;
+                        case 5:
+                            eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                            return;
+                        case 6:
+                            eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                            return;
+                        case 7:
+                            eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                            return;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 1, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            return;
+                        case 9:
+                            eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                            return;
+                        case 10:
+                            break;
+                        case 11:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 12:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 13:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 14:
+                            eVar2.presentFragment(new SessionsActivity(1));
+                            return;
+                        case 15:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 16:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 17:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 2, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            return;
+                        case 19:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 20:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            return;
+                        case 22:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 23:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 24:
+                            SessionsActivity sessionsActivity = new SessionsActivity(0);
+                            sessionsActivity.W = true;
+                            eVar2.presentFragment(sessionsActivity);
+                            return;
+                        case 25:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 26:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 27:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        case 28:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        default:
+                            an8 an8Var3 = new an8(eVar2, 8, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            return;
+                    }
+                    while (true) {
+                        if (i >= 4) {
+                            i = -1;
+                        } else if (pdc.h(i).o()) {
+                            i++;
+                        }
+                    }
+                    if (i >= 0) {
+                        eVar2.presentFragment(new vi6(i));
+                    }
+                }
+            });
+        } else {
+            ku8Var12 = null;
+        }
+        if (F(currentAccount, 2)) {
+            final byte b60 = 18;
+            ku8Var13 = new ku8(804, sc6.L0(2131746733), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: iu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b322 = b60;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b322) {
+                        case 0:
+                            bq8 bq8Var = new bq8();
+                            bq8Var.getMessagesController().F0(true);
+                            eVar2.presentFragment(bq8Var);
+                            return;
+                        case 1:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 2:
+                            eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                            return;
+                        case 3:
+                            eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                            return;
+                        case 4:
+                            eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                            return;
+                        case 5:
+                            eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                            return;
+                        case 6:
+                            eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                            return;
+                        case 7:
+                            eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                            return;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 1, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            return;
+                        case 9:
+                            eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                            return;
+                        case 10:
+                            break;
+                        case 11:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 12:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 13:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 14:
+                            eVar2.presentFragment(new SessionsActivity(1));
+                            return;
+                        case 15:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 16:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 17:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 2, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            return;
+                        case 19:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 20:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            return;
+                        case 22:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 23:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 24:
+                            SessionsActivity sessionsActivity = new SessionsActivity(0);
+                            sessionsActivity.W = true;
+                            eVar2.presentFragment(sessionsActivity);
+                            return;
+                        case 25:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 26:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 27:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        case 28:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        default:
+                            an8 an8Var3 = new an8(eVar2, 8, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            return;
+                    }
+                    while (true) {
+                        if (i >= 4) {
+                            i = -1;
+                        } else if (pdc.h(i).o()) {
+                            i++;
+                        }
+                    }
+                    if (i >= 0) {
+                        eVar2.presentFragment(new vi6(i));
+                    }
+                }
+            });
+        } else {
+            ku8Var13 = null;
+        }
+        if (F(currentAccount, 8)) {
+            final byte b61 = 29;
+            ku8Var14 = new ku8(805, sc6.L0(2131746683), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: iu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b322 = b61;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b322) {
+                        case 0:
+                            bq8 bq8Var = new bq8();
+                            bq8Var.getMessagesController().F0(true);
+                            eVar2.presentFragment(bq8Var);
+                            return;
+                        case 1:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 2:
+                            eVar2.presentFragment(new PrivacyControlActivity(6, true));
+                            return;
+                        case 3:
+                            eVar2.presentFragment(new PrivacyControlActivity(0, true));
+                            return;
+                        case 4:
+                            eVar2.presentFragment(new PrivacyControlActivity(4, true));
+                            return;
+                        case 5:
+                            eVar2.presentFragment(new PrivacyControlActivity(5, true));
+                            return;
+                        case 6:
+                            eVar2.presentFragment(new PrivacyControlActivity(3, true));
+                            return;
+                        case 7:
+                            eVar2.presentFragment(new PrivacyControlActivity(2, true));
+                            return;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 1, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            return;
+                        case 9:
+                            eVar2.presentFragment(new PrivacyControlActivity(1, true));
+                            return;
+                        case 10:
+                            break;
+                        case 11:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 12:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 13:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 14:
+                            eVar2.presentFragment(new SessionsActivity(1));
+                            return;
+                        case 15:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 16:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 17:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 2, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            return;
+                        case 19:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 20:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            return;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            return;
+                        case 22:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 23:
+                            eVar2.presentFragment(new SessionsActivity(0));
+                            return;
+                        case 24:
+                            SessionsActivity sessionsActivity = new SessionsActivity(0);
+                            sessionsActivity.W = true;
+                            eVar2.presentFragment(sessionsActivity);
+                            return;
+                        case 25:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 26:
+                            eVar2.presentFragment(new DataSettingsActivity());
+                            return;
+                        case 27:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        case 28:
+                            eVar2.presentFragment(new a71());
+                            return;
+                        default:
+                            an8 an8Var3 = new an8(eVar2, 8, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            return;
+                    }
+                    while (true) {
+                        if (i >= 4) {
+                            i = -1;
+                        } else if (pdc.h(i).o()) {
+                            i++;
+                        }
+                    }
+                    if (i >= 0) {
+                        eVar2.presentFragment(new vi6(i));
+                    }
+                }
+            });
+        } else {
+            ku8Var14 = null;
+        }
+        ku8 ku8Var121 = F(currentAccount, 3) ? new ku8(806, sc6.L0(2131746713), sc6.L0(2131743876), R.drawable.msg_settings_premium, new ju8(eVar, (byte) 10)) : null;
+        ku8 ku8Var122 = F(currentAccount, 4) ? new ku8(807, sc6.L0(2131746704), sc6.L0(2131743876), R.drawable.msg_settings_premium, new ju8(eVar, (byte) 21)) : null;
+        ku8 ku8Var123 = F(currentAccount, 5) ? new ku8(808, sc6.L0(2131746697), sc6.L0(2131743876), R.drawable.msg_settings_premium, new bw1(eVar, (byte) 16)) : null;
+        if (F(currentAccount, 9)) {
+            final byte b62 = 8;
+            ku8Var15 = new ku8(809, sc6.L0(2131746746), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: fu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b522 = b62;
+                    e eVar2 = eVar;
+                    switch (b522) {
+                        case 0:
+                        case 1:
+                            ck9.o(0, eVar2);
+                            break;
+                        case 2:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 3:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 4:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 5:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new StickersActivity(1, null));
+                            break;
+                        case 7:
+                            eVar2.presentFragment(new hs(0));
+                            break;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 9, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 9:
+                            eVar2.presentFragment(new hs(1));
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 11:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(3);
+                            t96Var.Y(2);
+                            break;
+                        case 12:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 13:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 14:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new v69());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 17:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 6, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 19:
+                            an8 an8Var3 = new an8(eVar2, 7, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            break;
+                        case 20:
+                            an8 an8Var4 = new an8(eVar2, 10, false);
+                            an8Var4.G0();
+                            eVar2.showDialog(an8Var4);
+                            break;
+                        case 21:
+                            an8 an8Var5 = new an8(eVar2, 12, false);
+                            an8Var5.G0();
+                            eVar2.showDialog(an8Var5);
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new t96());
+                            break;
+                        case 23:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Y(3);
+                            break;
+                        case 24:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Z(3);
+                            t96Var3.Y(1);
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 26:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(3);
+                            t96Var4.Y(2);
+                            break;
+                        case 27:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Y(28700);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        default:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(28700);
+                            t96Var6.Y(16388);
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var15 = null;
+        }
+        if (F(currentAccount, 6)) {
+            final byte b63 = 18;
+            ku8Var16 = new ku8(810, sc6.L0(2131746708), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: fu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b522 = b63;
+                    e eVar2 = eVar;
+                    switch (b522) {
+                        case 0:
+                        case 1:
+                            ck9.o(0, eVar2);
+                            break;
+                        case 2:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 3:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 4:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 5:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new StickersActivity(1, null));
+                            break;
+                        case 7:
+                            eVar2.presentFragment(new hs(0));
+                            break;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 9, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 9:
+                            eVar2.presentFragment(new hs(1));
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 11:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(3);
+                            t96Var.Y(2);
+                            break;
+                        case 12:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 13:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 14:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new v69());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 17:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 6, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 19:
+                            an8 an8Var3 = new an8(eVar2, 7, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            break;
+                        case 20:
+                            an8 an8Var4 = new an8(eVar2, 10, false);
+                            an8Var4.G0();
+                            eVar2.showDialog(an8Var4);
+                            break;
+                        case 21:
+                            an8 an8Var5 = new an8(eVar2, 12, false);
+                            an8Var5.G0();
+                            eVar2.showDialog(an8Var5);
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new t96());
+                            break;
+                        case 23:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Y(3);
+                            break;
+                        case 24:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Z(3);
+                            t96Var3.Y(1);
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 26:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(3);
+                            t96Var4.Y(2);
+                            break;
+                        case 27:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Y(28700);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        default:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(28700);
+                            t96Var6.Y(16388);
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var16 = null;
+        }
+        if (F(currentAccount, 7)) {
+            final byte b64 = 19;
+            ku8Var17 = new ku8(811, sc6.L0(2131746743), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: fu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b522 = b64;
+                    e eVar2 = eVar;
+                    switch (b522) {
+                        case 0:
+                        case 1:
+                            ck9.o(0, eVar2);
+                            break;
+                        case 2:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 3:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 4:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 5:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new StickersActivity(1, null));
+                            break;
+                        case 7:
+                            eVar2.presentFragment(new hs(0));
+                            break;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 9, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 9:
+                            eVar2.presentFragment(new hs(1));
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 11:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(3);
+                            t96Var.Y(2);
+                            break;
+                        case 12:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 13:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 14:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new v69());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 17:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 6, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 19:
+                            an8 an8Var3 = new an8(eVar2, 7, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            break;
+                        case 20:
+                            an8 an8Var4 = new an8(eVar2, 10, false);
+                            an8Var4.G0();
+                            eVar2.showDialog(an8Var4);
+                            break;
+                        case 21:
+                            an8 an8Var5 = new an8(eVar2, 12, false);
+                            an8Var5.G0();
+                            eVar2.showDialog(an8Var5);
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new t96());
+                            break;
+                        case 23:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Y(3);
+                            break;
+                        case 24:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Z(3);
+                            t96Var3.Y(1);
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 26:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(3);
+                            t96Var4.Y(2);
+                            break;
+                        case 27:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Y(28700);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        default:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(28700);
+                            t96Var6.Y(16388);
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var17 = null;
+        }
+        if (F(currentAccount, 10)) {
+            final byte b65 = 20;
+            ku8Var18 = new ku8(812, sc6.L0(2131746741), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: fu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b522 = b65;
+                    e eVar2 = eVar;
+                    switch (b522) {
+                        case 0:
+                        case 1:
+                            ck9.o(0, eVar2);
+                            break;
+                        case 2:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 3:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 4:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 5:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new StickersActivity(1, null));
+                            break;
+                        case 7:
+                            eVar2.presentFragment(new hs(0));
+                            break;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 9, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 9:
+                            eVar2.presentFragment(new hs(1));
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 11:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(3);
+                            t96Var.Y(2);
+                            break;
+                        case 12:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 13:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 14:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new v69());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 17:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 6, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 19:
+                            an8 an8Var3 = new an8(eVar2, 7, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            break;
+                        case 20:
+                            an8 an8Var4 = new an8(eVar2, 10, false);
+                            an8Var4.G0();
+                            eVar2.showDialog(an8Var4);
+                            break;
+                        case 21:
+                            an8 an8Var5 = new an8(eVar2, 12, false);
+                            an8Var5.G0();
+                            eVar2.showDialog(an8Var5);
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new t96());
+                            break;
+                        case 23:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Y(3);
+                            break;
+                        case 24:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Z(3);
+                            t96Var3.Y(1);
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 26:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(3);
+                            t96Var4.Y(2);
+                            break;
+                        case 27:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Y(28700);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        default:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(28700);
+                            t96Var6.Y(16388);
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var18 = null;
+        }
+        if (F(currentAccount, 12)) {
+            final byte b66 = 21;
+            ku8Var19 = new ku8(813, sc6.L0(2131746725), sc6.L0(2131743876), R.drawable.msg_settings_premium, new Runnable() { // from class: fu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b522 = b66;
+                    e eVar2 = eVar;
+                    switch (b522) {
+                        case 0:
+                        case 1:
+                            ck9.o(0, eVar2);
+                            break;
+                        case 2:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 3:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 4:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 5:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new StickersActivity(1, null));
+                            break;
+                        case 7:
+                            eVar2.presentFragment(new hs(0));
+                            break;
+                        case 8:
+                            an8 an8Var = new an8(eVar2, 9, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 9:
+                            eVar2.presentFragment(new hs(1));
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new StickersActivity(0, null));
+                            break;
+                        case 11:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(3);
+                            t96Var.Y(2);
+                            break;
+                        case 12:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 13:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 14:
+                            eVar2.presentFragment(new StickersActivity(5, null));
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new v69());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 17:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 18:
+                            an8 an8Var2 = new an8(eVar2, 6, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 19:
+                            an8 an8Var3 = new an8(eVar2, 7, false);
+                            an8Var3.G0();
+                            eVar2.showDialog(an8Var3);
+                            break;
+                        case 20:
+                            an8 an8Var4 = new an8(eVar2, 10, false);
+                            an8Var4.G0();
+                            eVar2.showDialog(an8Var4);
+                            break;
+                        case 21:
+                            an8 an8Var5 = new an8(eVar2, 12, false);
+                            an8Var5.G0();
+                            eVar2.showDialog(an8Var5);
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new t96());
+                            break;
+                        case 23:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Y(3);
+                            break;
+                        case 24:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Z(3);
+                            t96Var3.Y(1);
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new FiltersSetupActivity());
+                            break;
+                        case 26:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(3);
+                            t96Var4.Y(2);
+                            break;
+                        case 27:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Y(28700);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        default:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(28700);
+                            t96Var6.Y(16388);
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var19 = null;
+        }
+        final byte b67 = 22;
+        ku8 ku8Var124 = new ku8(900, sc6.L0(2131746787), null, R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b67;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var124.h = "tg://settings/power-saving";
+        final byte b68 = 23;
+        ku8 ku8Var125 = new ku8(901, sc6.L0(2131748596), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b68;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var125.h = "tg://settings/power-saving/stickers";
+        final byte b69 = 24;
+        ku8 ku8Var126 = new ku8(902, sc6.L0(2131748608), null, sc6.L0(2131746787), sc6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b69;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b70 = 26;
+        ku8 ku8Var127 = new ku8(903, sc6.L0(2131748610), null, sc6.L0(2131746787), sc6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b70;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b71 = 27;
+        ku8 ku8Var128 = new ku8(904, sc6.L0(2131748601), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b71;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        ku8Var128.h = "tg://settings/power-saving/emoji";
+        final byte b72 = 29;
+        ku8 ku8Var129 = new ku8(905, sc6.L0(2131748608), null, sc6.L0(2131746787), sc6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: fu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b522 = b72;
+                e eVar2 = eVar;
+                switch (b522) {
+                    case 0:
+                    case 1:
+                        ck9.o(0, eVar2);
+                        break;
+                    case 2:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 3:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 4:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 5:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new StickersActivity(1, null));
+                        break;
+                    case 7:
+                        eVar2.presentFragment(new hs(0));
+                        break;
+                    case 8:
+                        an8 an8Var = new an8(eVar2, 9, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 9:
+                        eVar2.presentFragment(new hs(1));
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new StickersActivity(0, null));
+                        break;
+                    case 11:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(3);
+                        t96Var.Y(2);
+                        break;
+                    case 12:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 13:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 14:
+                        eVar2.presentFragment(new StickersActivity(5, null));
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new v69());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 17:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 18:
+                        an8 an8Var2 = new an8(eVar2, 6, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 19:
+                        an8 an8Var3 = new an8(eVar2, 7, false);
+                        an8Var3.G0();
+                        eVar2.showDialog(an8Var3);
+                        break;
+                    case 20:
+                        an8 an8Var4 = new an8(eVar2, 10, false);
+                        an8Var4.G0();
+                        eVar2.showDialog(an8Var4);
+                        break;
+                    case 21:
+                        an8 an8Var5 = new an8(eVar2, 12, false);
+                        an8Var5.G0();
+                        eVar2.showDialog(an8Var5);
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new t96());
+                        break;
+                    case 23:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Y(3);
+                        break;
+                    case 24:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Z(3);
+                        t96Var3.Y(1);
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new FiltersSetupActivity());
+                        break;
+                    case 26:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(3);
+                        t96Var4.Y(2);
+                        break;
+                    case 27:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Y(28700);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    default:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(28700);
+                        t96Var6.Y(16388);
+                        break;
+                }
+            }
+        });
+        final byte b73 = 0;
+        ku8 ku8Var130 = new ku8(906, sc6.L0(2131748607), null, sc6.L0(2131746787), sc6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b73;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b74 = 1;
+        ku8 ku8Var131 = new ku8(907, sc6.L0(2131748610), null, sc6.L0(2131746787), sc6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b74;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b75 = 2;
+        ku8 ku8Var132 = new ku8(908, sc6.L0(2131748602), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b75;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var132.h = "tg://settings/power-saving/effects";
+        final byte b76 = 3;
+        ku8 ku8Var133 = new ku8(909, sc6.L0(2131748605), null, sc6.L0(2131746787), sc6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b76;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var133.h = "tg://settings/power-saving/background";
+        final byte b77 = 4;
+        ku8 ku8Var134 = new ku8(910, sc6.L0(2131748593), null, sc6.L0(2131746787), sc6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b77;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b78 = 5;
+        ku8 ku8Var135 = new ku8(911, sc6.L0(2131748597), null, sc6.L0(2131746787), sc6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b78;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        if (kha.o() >= 1) {
+            final byte b79 = 7;
+            ku8Var20 = new ku8(ep7.w5, sc6.L0(2131748604), null, sc6.L0(2131746787), sc6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b222 = b79;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b222) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+        } else {
+            ku8Var20 = null;
+        }
+        final byte b80 = 8;
+        ku8 ku8Var136 = new ku8(912, sc6.L0(2131748598), null, sc6.L0(2131746787), sc6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b80;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        final byte b81 = 9;
+        ku8 ku8Var137 = new ku8(913, sc6.L0(2131748603), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b81;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var137.h = "tg://settings/power-saving/call-animations";
+        final byte b82 = 11;
+        ku8 ku8Var138 = new ku8(ep7.q3, sc6.L0(2131748606), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b82;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var138.h = "tg://settings/power-saving/videos";
+        final byte b83 = 12;
+        ku8 ku8Var139 = new ku8(ep7.p3, sc6.L0(2131748609), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b83;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var139.h = "tg://settings/power-saving/gifs";
+        final byte b84 = 13;
+        ku8 ku8Var140 = new ku8(914, sc6.L0(2131748592), sc6.L0(2131746787), R.drawable.msg2_battery, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b84;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var140.h = "tg://settings/power-saving/transitions";
+        final byte b85 = 14;
+        ku8 ku8Var141 = new ku8(400, sc6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b85;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var141.h = "tg://settings/language";
+        final byte b86 = 15;
+        ku8 ku8Var142 = new ku8(405, sc6.L0(2131745047), sc6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b86;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var142.h = "tg://settings/language/show-button";
+        if (ce7.s1(currentAccount).j4.r()) {
+            final byte b87 = 16;
+            ku8 ku8Var143 = new ku8(406, sc6.L0(2131751315), sc6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: gu8
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b222 = b87;
+                    int i = 0;
+                    e eVar2 = eVar;
+                    switch (b222) {
+                        case 0:
+                            t96 t96Var = new t96();
+                            eVar2.presentFragment(t96Var);
+                            t96Var.Z(28700);
+                            t96Var.Y(8200);
+                            break;
+                        case 1:
+                            t96 t96Var2 = new t96();
+                            eVar2.presentFragment(t96Var2);
+                            t96Var2.Z(28700);
+                            t96Var2.Y(4112);
+                            break;
+                        case 2:
+                            t96 t96Var3 = new t96();
+                            eVar2.presentFragment(t96Var3);
+                            t96Var3.Y(360928);
+                            break;
+                        case 3:
+                            t96 t96Var4 = new t96();
+                            eVar2.presentFragment(t96Var4);
+                            t96Var4.Z(360928);
+                            t96Var4.Y(32);
+                            break;
+                        case 4:
+                            t96 t96Var5 = new t96();
+                            eVar2.presentFragment(t96Var5);
+                            t96Var5.Z(360928);
+                            t96Var5.Y(64);
+                            break;
+                        case 5:
+                            t96 t96Var6 = new t96();
+                            eVar2.presentFragment(t96Var6);
+                            t96Var6.Z(360928);
+                            t96Var6.Y(128);
+                            break;
+                        case 6:
+                            eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                            break;
+                        case 7:
+                            t96 t96Var7 = new t96();
+                            eVar2.presentFragment(t96Var7);
+                            t96Var7.Z(360928);
+                            t96Var7.Y(256);
+                            break;
+                        case 8:
+                            t96 t96Var8 = new t96();
+                            eVar2.presentFragment(t96Var8);
+                            t96Var8.Z(360928);
+                            t96Var8.Y(32768);
+                            break;
+                        case 9:
+                            t96 t96Var9 = new t96();
+                            eVar2.presentFragment(t96Var9);
+                            t96Var9.Y(512);
+                            break;
+                        case 10:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 11:
+                            t96 t96Var10 = new t96();
+                            eVar2.presentFragment(t96Var10);
+                            t96Var10.Y(1024);
+                            break;
+                        case 12:
+                            t96 t96Var11 = new t96();
+                            eVar2.presentFragment(t96Var11);
+                            t96Var11.Y(2048);
+                            break;
+                        case 13:
+                            t96 t96Var12 = new t96();
+                            eVar2.presentFragment(t96Var12);
+                            while (true) {
+                                ArrayList arrayList = t96Var12.s;
+                                if (i >= arrayList.size()) {
+                                    break;
+                                } else if (((n96) arrayList.get(i)).f) {
+                                    t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                    break;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        case 14:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 15:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 16:
+                            eVar2.presentFragment(new LanguageSelectActivity());
+                            break;
+                        case 17:
+                            an8 an8Var = new an8(eVar2, 0, false);
+                            an8Var.G0();
+                            eVar2.showDialog(an8Var);
+                            break;
+                        case 18:
+                            eVar2.showDialog(ij.R(eVar2, null));
+                            break;
+                        case 19:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                            break;
+                        case 20:
+                            n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                            break;
+                        case 21:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 22:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 23:
+                            eVar2.presentFragment(new NotificationsSettingsActivity());
+                            break;
+                        case 24:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                        case 25:
+                            eVar2.presentFragment(new TwoStepVerificationActivity());
+                            break;
+                        case 26:
+                            eVar2.presentFragment(PasscodeActivity.l0());
+                            break;
+                        case 27:
+                            an8 an8Var2 = new an8(eVar2, 11, false);
+                            an8Var2.G0();
+                            eVar2.showDialog(an8Var2);
+                            break;
+                        case 28:
+                            eVar2.presentFragment(new u8(3));
+                            break;
+                        default:
+                            eVar2.presentFragment(new PrivacySettingsActivity());
+                            break;
+                    }
+                }
+            });
+            ku8Var143.h = "tg://settings/language/do-not-translate";
+            ku8Var41 = ku8Var143;
+        }
+        final byte b88 = 18;
+        ku8 ku8Var144 = new ku8(402, sc6.L0(2131753971), sc6.L0(2131745199), R.drawable.msg2_help, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b88;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var144.h = "tg://settings/ask-question";
+        final byte b89 = 19;
+        ku8 ku8Var145 = new ku8(403, sc6.L0(2131743887), sc6.L0(2131745199), R.drawable.msg2_help, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b89;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var145.h = "tg://settings/faq";
+        final byte b90 = 20;
+        ku8 ku8Var146 = new ku8(404, sc6.L0(2131746504), sc6.L0(2131745199), R.drawable.msg2_help, new Runnable() { // from class: gu8
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b222 = b90;
+                int i = 0;
+                e eVar2 = eVar;
+                switch (b222) {
+                    case 0:
+                        t96 t96Var = new t96();
+                        eVar2.presentFragment(t96Var);
+                        t96Var.Z(28700);
+                        t96Var.Y(8200);
+                        break;
+                    case 1:
+                        t96 t96Var2 = new t96();
+                        eVar2.presentFragment(t96Var2);
+                        t96Var2.Z(28700);
+                        t96Var2.Y(4112);
+                        break;
+                    case 2:
+                        t96 t96Var3 = new t96();
+                        eVar2.presentFragment(t96Var3);
+                        t96Var3.Y(360928);
+                        break;
+                    case 3:
+                        t96 t96Var4 = new t96();
+                        eVar2.presentFragment(t96Var4);
+                        t96Var4.Z(360928);
+                        t96Var4.Y(32);
+                        break;
+                    case 4:
+                        t96 t96Var5 = new t96();
+                        eVar2.presentFragment(t96Var5);
+                        t96Var5.Z(360928);
+                        t96Var5.Y(64);
+                        break;
+                    case 5:
+                        t96 t96Var6 = new t96();
+                        eVar2.presentFragment(t96Var6);
+                        t96Var6.Z(360928);
+                        t96Var6.Y(128);
+                        break;
+                    case 6:
+                        eVar2.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                        break;
+                    case 7:
+                        t96 t96Var7 = new t96();
+                        eVar2.presentFragment(t96Var7);
+                        t96Var7.Z(360928);
+                        t96Var7.Y(256);
+                        break;
+                    case 8:
+                        t96 t96Var8 = new t96();
+                        eVar2.presentFragment(t96Var8);
+                        t96Var8.Z(360928);
+                        t96Var8.Y(32768);
+                        break;
+                    case 9:
+                        t96 t96Var9 = new t96();
+                        eVar2.presentFragment(t96Var9);
+                        t96Var9.Y(512);
+                        break;
+                    case 10:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 11:
+                        t96 t96Var10 = new t96();
+                        eVar2.presentFragment(t96Var10);
+                        t96Var10.Y(1024);
+                        break;
+                    case 12:
+                        t96 t96Var11 = new t96();
+                        eVar2.presentFragment(t96Var11);
+                        t96Var11.Y(2048);
+                        break;
+                    case 13:
+                        t96 t96Var12 = new t96();
+                        eVar2.presentFragment(t96Var12);
+                        while (true) {
+                            ArrayList arrayList = t96Var12.s;
+                            if (i >= arrayList.size()) {
+                                break;
+                            } else if (((n96) arrayList.get(i)).f) {
+                                t96Var12.b.i1(new vg(t96Var12, i, (byte) 11), 700, true);
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                    case 14:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 15:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 16:
+                        eVar2.presentFragment(new LanguageSelectActivity());
+                        break;
+                    case 17:
+                        an8 an8Var = new an8(eVar2, 0, false);
+                        an8Var.G0();
+                        eVar2.showDialog(an8Var);
+                        break;
+                    case 18:
+                        eVar2.showDialog(ij.R(eVar2, null));
+                        break;
+                    case 19:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131743885, null));
+                        break;
+                    case 20:
+                        n01.u(eVar2.getParentActivity(), sc6.M0(2131746502, null));
+                        break;
+                    case 21:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 22:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 23:
+                        eVar2.presentFragment(new NotificationsSettingsActivity());
+                        break;
+                    case 24:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                    case 25:
+                        eVar2.presentFragment(new TwoStepVerificationActivity());
+                        break;
+                    case 26:
+                        eVar2.presentFragment(PasscodeActivity.l0());
+                        break;
+                    case 27:
+                        an8 an8Var2 = new an8(eVar2, 11, false);
+                        an8Var2.G0();
+                        eVar2.showDialog(an8Var2);
+                        break;
+                    case 28:
+                        eVar2.presentFragment(new u8(3));
+                        break;
+                    default:
+                        eVar2.presentFragment(new PrivacySettingsActivity());
+                        break;
+                }
+            }
+        });
+        ku8Var146.h = "tg://settings/privacy-policy";
+        return new ku8[]{ku8Var21, ku8Var22, ku8Var23, ku8Var24, ku8Var25, ku8Var26, ku8Var27, ku8Var28, ku8Var29, ku8Var30, ku8Var31, ku8Var32, ku8Var33, ku8Var34, ku8Var35, ku8Var36, ku8Var37, ku8Var, ku8Var39, ku8Var40, ku8Var2, ku8Var42, ku8Var43, ku8Var44, ku8Var45, ku8Var46, ku8Var47, ku8Var48, ku8Var49, ku8Var50, ku8Var3, ku8Var4, ku8Var52, ku8Var53, ku8Var54, ku8Var55, ku8Var56, ku8Var57, ku8Var58, ku8Var59, ku8Var60, ku8Var61, ku8Var62, ku8Var63, ku8Var64, ku8Var65, ku8Var66, ku8Var67, ku8Var68, ku8Var69, ku8Var70, ku8Var71, ku8Var72, ku8Var73, ku8Var74, ku8Var75, ku8Var76, ku8Var77, ku8Var78, ku8Var79, ku8Var80, ku8Var81, ku8Var82, ku8Var83, ku8Var84, ku8Var85, ku8Var86, ku8Var87, ku8Var88, ku8Var89, ku8Var90, ku8Var91, ku8Var92, ku8Var93, ku8Var94, ku8Var95, ku8Var96, ku8Var97, ku8Var98, ku8Var99, ku8Var100, ku8Var101, ku8Var102, ku8Var103, ku8Var104, ku8Var105, ku8Var106, ku8Var107, ku8Var108, ku8Var109, ku8Var110, ku8Var6, ku8Var112, ku8Var7, ku8Var114, ku8Var8, ku8Var116, ku8Var117, ku8Var118, ku8Var119, ku8Var5, ku8Var9, ku8Var10, ku8Var11, ku8Var12, ku8Var13, ku8Var14, ku8Var121, ku8Var122, ku8Var123, ku8Var15, ku8Var16, ku8Var17, ku8Var18, ku8Var19, ku8Var124, ku8Var125, ku8Var126, ku8Var127, ku8Var128, ku8Var129, ku8Var130, ku8Var131, ku8Var132, ku8Var133, ku8Var134, ku8Var135, ku8Var20, ku8Var136, ku8Var137, ku8Var138, ku8Var139, ku8Var140, ku8Var141, ku8Var142, ku8Var41, ku8Var144, ku8Var145, ku8Var146};
+    }
+
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return na9Var.f == 0;
+    }
+
+    public final void E(Object obj) {
+        ArrayList arrayList = this.w;
+        int indexOf = arrayList.indexOf(obj);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+        }
+        arrayList.add(0, obj);
+        if (!this.x) {
+            f();
+        }
+        if (arrayList.size() > 20) {
+            me4.v(1, arrayList);
+        }
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            Object obj2 = arrayList.get(i);
+            if (obj2 instanceof ku8) {
+                ((ku8) obj2).g = i;
+            } else if (obj2 instanceof pd7) {
+                ((pd7) obj2).d = i;
+            }
+            linkedHashSet.add(obj2.toString());
+        }
+        ce7.e1().edit().putStringSet("settingsSearchRecent2", linkedHashSet).commit();
+    }
+
+    public final void G() {
+        int i = this.f;
+        TLRPC.WebPage webPage = ce7.s1(i).j2;
+        this.F = webPage;
+        if (webPage != null) {
+            this.d.addAll(ce7.s1(i).i2);
+        }
+        if (this.F != null || this.G) {
+            return;
+        }
+        this.G = true;
+        TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
+        tL_messages_getWebPage.url = sc6.M0(2131743885, null);
+        tL_messages_getWebPage.hash = 0;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWebPage, new t25(this, (byte) 22));
+    }
+
+    public final void I(String str) {
+        this.E = str;
+        if (this.y != null) {
+            Utilities.g.a(this.y);
+            this.y = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            dp3 dp3Var = Utilities.g;
+            wp8 wp8Var = new wp8(this, str, (byte) 18);
+            this.y = wp8Var;
+            dp3Var.d(wp8Var, 300L);
+            return;
+        }
+        this.x = false;
+        this.r.clear();
+        this.s.clear();
+        this.n.clear();
+        e eVar = this.e;
+        if (eVar instanceof ProfileActivity) {
+            try {
+                ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
+                ((ProfileActivity) this.e).P.d.setText(sc6.M0(2131745197, null));
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+        f();
+    }
+
+    public final void J() {
+        String[] strArr;
+        ku8 ku8Var;
+        HashMap hashMap = new HashMap();
+        int i = 0;
+        while (true) {
+            ku8[] ku8VarArr = this.c;
+            if (i >= ku8VarArr.length) {
+                break;
+            }
+            ku8 ku8Var2 = ku8VarArr[i];
+            if (ku8Var2 != null) {
+                hashMap.put(Integer.valueOf(ku8Var2.f), this.c[i]);
+            }
+            i++;
+        }
+        Set<String> stringSet = ce7.e1().getStringSet("settingsSearchRecent2", null);
+        ArrayList arrayList = this.w;
+        if (stringSet != null) {
+            Iterator<String> it = stringSet.iterator();
+            while (it.hasNext()) {
+                try {
+                    SerializedData serializedData = new SerializedData(Utilities.v(it.next()));
+                    int readInt32 = serializedData.readInt32(false);
+                    int readInt322 = serializedData.readInt32(false);
+                    if (readInt322 == 0) {
+                        String readString = serializedData.readString(false);
+                        int readInt323 = serializedData.readInt32(false);
+                        if (readInt323 > 0) {
+                            strArr = new String[readInt323];
+                            for (int i2 = 0; i2 < readInt323; i2++) {
+                                strArr[i2] = serializedData.readString(false);
+                            }
+                        } else {
+                            strArr = null;
+                        }
+                        pd7 pd7Var = new pd7(readString, strArr, serializedData.readString(false));
+                        pd7Var.d = readInt32;
+                        arrayList.add(pd7Var);
+                    } else if (readInt322 == 1 && (ku8Var = (ku8) hashMap.get(Integer.valueOf(serializedData.readInt32(false)))) != null) {
+                        ku8Var.g = readInt32;
+                        arrayList.add(ku8Var);
+                    }
+                } catch (Exception unused) {
+                }
+            }
+        }
+        Collections.sort(arrayList, new sn7(this, (byte) 10));
+    }
+
+    @Override // r99
+    public final int b() {
+        int size;
+        int size2;
+        int i = 0;
+        if (this.x) {
+            size = this.r.size();
+            if (!this.s.isEmpty()) {
+                size2 = this.s.size();
+                i = size2 + 1;
             }
         } else {
-            View view = xa9Var.a;
-            if (view instanceof xdc) {
-                Object currentObject = ((xdc) view).getCurrentObject();
-                if ((currentObject instanceof TLRPC.User) && nec.D((TLRPC.User) currentObject)) {
-                    return false;
-                }
-            }
-            int i = xa9Var.f;
-            if (i == 1 || i == 5 || i == 7 || i == 11 || i == 31 || i == 28 || i == 12 || i == 13 || i == 9 || i == 10 || i == 25 || i == 34 || i == 32) {
-                return false;
+            ArrayList arrayList = this.w;
+            size = arrayList.isEmpty() ? 0 : arrayList.size() + 1;
+            ArrayList arrayList2 = this.d;
+            if (!arrayList2.isEmpty()) {
+                size2 = arrayList2.size();
+                i = size2 + 1;
             }
         }
-        return true;
+        return size + i;
     }
 
-    public final CharSequence E(String str, ArrayList arrayList, String str2) {
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            int i = 0;
-            while (i < arrayList2.size()) {
-                if (!((TLRPC.TL_username) arrayList2.get(i)).active || (str != null && str.equals(((TLRPC.TL_username) arrayList2.get(i)).username))) {
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            }
-            if (arrayList2.size() > 0) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    TLRPC.TL_username tL_username = (TLRPC.TL_username) arrayList2.get(i2);
-                    SpannableString spannableString = new SpannableString(b10.i("@", tL_username.username));
-                    HashMap hashMap = this.d;
-                    ClickableSpan clickableSpan = (ClickableSpan) hashMap.get(tL_username);
-                    if (clickableSpan == null) {
-                        du8 du8Var = new du8(this, tL_username, tL_username.username);
-                        hashMap.put(tL_username, du8Var);
-                        clickableSpan = du8Var;
-                    }
-                    spannableString.setSpan(clickableSpan, 0, spannableString.length(), 33);
-                    spannableString.setSpan(new kp4(brb.Xc, this.e.A0), 0, spannableString.length(), 33);
-                    spannableStringBuilder.append((CharSequence) spannableString);
-                    if (i2 < arrayList2.size() - 1) {
-                        spannableStringBuilder.append((CharSequence) ", ");
-                    }
-                }
-                String M0 = nd6.M0(2131743291, null);
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(M0);
-                int indexOf = M0.indexOf("%1$s");
-                if (indexOf >= 0) {
-                    spannableStringBuilder2.replace(indexOf, indexOf + 4, (CharSequence) spannableStringBuilder);
-                }
-                return spannableStringBuilder2;
-            }
-        }
-        return str2;
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.e.O2;
-    }
-
-    @Override // aa9
+    @Override // r99
     public final int d(int i) {
-        int i2;
-        int i3;
-        int i4;
-        ProfileActivity profileActivity = this.e;
-        if (i == profileActivity.E3 || i == profileActivity.B4 || i == profileActivity.f3 || i == profileActivity.T2 || i == profileActivity.q3 || i == profileActivity.v3 || i == profileActivity.v4) {
-            return 1;
+        if (!this.x) {
+            ArrayList arrayList = this.w;
+            if (i == 0) {
+                if (!arrayList.isEmpty()) {
+                    return 2;
+                }
+            } else if (arrayList.isEmpty() || i != arrayList.size() + 1) {
+                return 0;
+            }
+        } else if (i < this.r.size() || i != this.r.size()) {
+            return 0;
         }
-        if (i == profileActivity.H3 || i == profileActivity.J3 || i == profileActivity.U2 || i == profileActivity.V2) {
-            return 2;
-        }
-        if (i == profileActivity.M3 || i == profileActivity.W2) {
-            return 19;
-        }
-        if (i == profileActivity.I3) {
-            return 30;
-        }
-        if (i == profileActivity.K3 || i == profileActivity.L3 || i == profileActivity.X2) {
-            return 3;
-        }
-        if (i == profileActivity.y4 || i == profileActivity.z4 || i == profileActivity.W3 || i == profileActivity.Y3 || i == profileActivity.X3 || i == profileActivity.F4 || i == profileActivity.G4 || i == profileActivity.H4 || i == profileActivity.I4 || i == profileActivity.O4 || i == profileActivity.E4 || i == profileActivity.U4 || i == profileActivity.T4 || i == profileActivity.V3 || i == profileActivity.g3 || i == profileActivity.i3 || i == profileActivity.h3 || i == profileActivity.j3 || i == profileActivity.k3 || i == profileActivity.r3 || i == profileActivity.o3 || i == profileActivity.l3 || i == profileActivity.n3 || i == profileActivity.s3 || i == profileActivity.t3 || i == profileActivity.w3 || i == profileActivity.x3 || i == profileActivity.y3 || i == profileActivity.z3 || i == profileActivity.P2 || i == profileActivity.d4 || i == profileActivity.b4 || i == profileActivity.a4 || i == profileActivity.m3 || i == profileActivity.j4 || i == profileActivity.i4 || i == profileActivity.J4 || i == profileActivity.K4 || i == profileActivity.L4) {
-            return 4;
-        }
-        i2 = profileActivity.botPermissionLocation;
-        if (i == i2) {
-            return 4;
-        }
-        i3 = profileActivity.botPermissionBiometry;
-        if (i == i3) {
-            return 4;
-        }
-        i4 = profileActivity.botPermissionEmojiStatus;
-        if (i == i4 || i == profileActivity.h4) {
-            return 4;
-        }
-        if (i == profileActivity.N3) {
-            return 5;
-        }
-        if (i == profileActivity.O3) {
-            return 6;
-        }
-        if (i == profileActivity.R3) {
-            return 20;
-        }
-        if (i == profileActivity.V4 || i == profileActivity.P4 || i == profileActivity.u4 || i == profileActivity.A4 || i == profileActivity.e3 || i == profileActivity.p3 || i == profileActivity.u3 || i == profileActivity.Q2 || i == profileActivity.c3 || i == profileActivity.Y2 || i == profileActivity.k4 || i == profileActivity.Z3 || i == profileActivity.c4 || i == profileActivity.S2 || i == profileActivity.a3 || i == profileActivity.N4 || i == profileActivity.x4 || i == profileActivity.M4 || i == profileActivity.s4) {
-            return 7;
-        }
-        if (i >= profileActivity.C4 && i < profileActivity.D4) {
-            return 8;
-        }
-        if (i == profileActivity.B3) {
-            return 11;
-        }
-        if (i == profileActivity.C3) {
-            return 31;
-        }
-        if (i == profileActivity.D3) {
-            return 12;
-        }
-        if (i == profileActivity.S4) {
-            return 13;
-        }
-        if (i == profileActivity.A3) {
-            return 14;
-        }
-        if (i == profileActivity.d3 || i == profileActivity.b3 || i == profileActivity.Z2) {
-            return 15;
-        }
-        if (i == profileActivity.e4) {
-            return 17;
-        }
-        if (i == profileActivity.f4) {
-            return 18;
-        }
-        if (i == profileActivity.g4) {
-            return 24;
-        }
-        if (i == profileActivity.Q3) {
-            return 21;
-        }
-        if (i == profileActivity.P3) {
-            return 22;
-        }
-        if (i == profileActivity.R2) {
-            return 23;
-        }
-        if (i == profileActivity.l4) {
-            return 25;
-        }
-        if (i == profileActivity.m4) {
-            return 34;
-        }
-        if (i >= profileActivity.n4 && i < profileActivity.o4) {
-            return 35;
-        }
-        if (i == profileActivity.p4) {
-            return 4;
-        }
-        if (i == profileActivity.S3 || i == profileActivity.U3 || i == profileActivity.q4) {
-            return 26;
-        }
-        if (i == profileActivity.r4) {
-            return 32;
-        }
-        if (i == profileActivity.t4) {
-            return 33;
-        }
-        if (i == profileActivity.T3) {
-            return 27;
-        }
-        return (i == profileActivity.F3 || i == profileActivity.G3) ? 28 : 0;
+        return 1;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:310:0x069e  */
-    /* JADX WARN: Removed duplicated region for block: B:315:0x06ac  */
-    /* JADX WARN: Removed duplicated region for block: B:731:0x1066  */
-    /* JADX WARN: Removed duplicated region for block: B:734:0x106a  */
-    /* JADX WARN: Removed duplicated region for block: B:763:0x1106  */
-    /* JADX WARN: Removed duplicated region for block: B:766:0x111a  */
-    /* JADX WARN: Removed duplicated region for block: B:784:0x1143  */
-    /* JADX WARN: Removed duplicated region for block: B:807:0x1174  */
-    /* JADX WARN: Removed duplicated region for block: B:808:0x110c  */
-    @Override // aa9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(xa9 xa9Var, int i) {
-        int i2;
-        String L0;
-        CharSequence charSequence;
-        String str;
-        int i3;
-        String str2;
-        boolean z;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        boolean z2;
-        TLRPC.TL_username tL_username;
-        String str7;
-        int i4;
-        CharSequence h0;
-        String L02;
-        String str8;
-        byte b;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        boolean z3;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        boolean z4;
-        String L03;
-        boolean z5;
-        String str9;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        TL_payments.starRefProgram starrefprogram;
-        TL_payments.starRefProgram starrefprogram2;
-        TL_bots.BotVerification botVerification;
-        TLRPC.User Y1;
-        TL_payments.starRefProgram starrefprogram3;
-        TLRPC.User Y12;
-        int i18;
-        int i19;
-        ProfileActivity profileActivity = this.e;
-        ArrayList arrayList = profileActivity.a5;
-        HashSet hashSet = profileActivity.s5;
-        int i20 = xa9Var.f;
-        View view = xa9Var.a;
-        String str10 = "";
-        String str11 = null;
-        r11 = null;
-        String str12 = null;
-        TLRPC.ChatParticipant chatParticipant = null;
-        final byte b2 = 0;
-        switch (i20) {
-            case 1:
-                fh5 fh5Var = (fh5) view;
-                if (i == profileActivity.E3) {
-                    if (!de2.T(profileActivity.F2) || profileActivity.F2.megagroup || profileActivity.L3 == -1) {
-                        fh5Var.setText(nd6.L0(2131748919));
-                    } else {
-                        fh5Var.setText(nd6.L0(2131745923));
-                    }
-                } else if (i == profileActivity.B4) {
-                    fh5Var.setText(nd6.L0(2131752317));
-                } else if (i == profileActivity.f3) {
-                    fh5Var.setText(nd6.L0(2131745679));
-                } else if (i == profileActivity.T2) {
-                    fh5Var.setText(nd6.L0(2131754705));
-                } else if (i == profileActivity.q3) {
-                    fh5Var.setText(nd6.L0(2131745175));
-                } else if (i == profileActivity.v3) {
-                    fh5Var.setText(nd6.L0(2131745182));
-                } else if (i == profileActivity.v4) {
-                    fh5Var.setText(nd6.L0(2131752957));
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        int i2 = na9Var.f;
+        View view = na9Var.a;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                ((m65) view).setText(sc6.M0(2131745202, null));
+                return;
+            } else {
+                if (i2 == 2) {
+                    ((kg5) view).setText(sc6.M0(2131745189, null));
+                    return;
                 }
-                int themedColor = profileActivity.getThemedColor(brb.L6);
-                RectF rectF = ProfileActivity.e7;
-                fh5Var.setTextColor(themedColor);
-                break;
-            case 2:
-            case 19:
-            case op7.S /* 30 */:
-                dob dobVar = (dob) view;
-                if (i == profileActivity.V2) {
-                    TLRPC.UserFull Z1 = profileActivity.getMessagesController().Z1(profileActivity.e1);
-                    if (Z1 != null && Z1.birthday != null) {
-                        boolean d = pk0.d(Z1);
-                        TL_account.TL_birthday tL_birthday = Z1.birthday;
-                        boolean z12 = (tL_birthday.flags & 1) != 0;
-                        int years = z12 ? Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears() : -1;
-                        String d0 = UserInfoActivity.d0(Z1.birthday);
-                        dobVar.c(uw3.p(z12 ? nd6.G(years, d ? "ProfileBirthdayTodayValueYear" : "ProfileBirthdayValueYear", d0) : nd6.Z(d ? 2131746418 : 2131746415, d0), dobVar.a, new d85((Object) this, (Object) xa9Var, i, (byte) 27)), nd6.L0(d ? 2131746419 : 2131746421), (!profileActivity.q1 && profileActivity.P3 == -1 && profileActivity.Q3 == -1) ? false : true);
-                        if (!profileActivity.s1 && d && !profileActivity.getMessagesController().O3()) {
-                            b = 1;
-                            z = false;
-                            b2 = b;
-                        }
-                    }
-                    b = 0;
-                    z = false;
-                    b2 = b;
-                } else {
-                    if (i == profileActivity.H3) {
-                        TLRPC.User Y13 = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1));
-                        if (Y13 != null) {
-                            if (!TextUtils.isEmpty(profileActivity.n5)) {
-                                L02 = yqb.k(new StringBuilder("+"), profileActivity.n5, o98.f());
-                                str8 = profileActivity.n5;
-                            } else if (!TextUtils.isEmpty(Y13.phone)) {
-                                String k = yqb.k(new StringBuilder("+"), Y13.phone, o98.f());
-                                str8 = Y13.phone;
-                                L02 = k;
-                            }
-                            boolean z13 = str8 == null && str8.matches("888\\d{8}");
-                            profileActivity.l5 = z13;
-                            dobVar.c(L02, nd6.L0(!z13 ? 2131754212 : 2131746986), false);
-                        }
-                        L02 = nd6.L0(2131746989);
-                        str8 = null;
-                        if (str8 == null) {
-                        }
-                        profileActivity.l5 = z13;
-                        dobVar.c(L02, nd6.L0(!z13 ? 2131754212 : 2131746986), false);
-                    } else if (i == profileActivity.I3) {
-                        TLRPC.UserFull Z12 = profileActivity.getMessagesController().Z1(profileActivity.e1);
-                        if (Z12 != null) {
-                            TLRPC.TL_textWithEntities tL_textWithEntities = Z12.note;
-                            i4 = ((e) profileActivity).currentAccount;
-                            if (aec.h(i4).p()) {
-                                h0 = s67.h0(tL_textWithEntities, false);
-                                if (!(h0 instanceof SpannableStringBuilder)) {
-                                    h0 = new SpannableStringBuilder(h0);
-                                }
-                                hm.c((SpannableStringBuilder) h0, 1, false, false);
-                            } else {
-                                h0 = s67.h0(s67.w5(tL_textWithEntities), false);
-                            }
-                            dobVar.d(h0, nd6.L0(2131746345), nd6.L0(2131746344));
-                        }
-                    } else if (i == profileActivity.M3) {
-                        ArrayList arrayList2 = new ArrayList();
-                        if (profileActivity.e1 != 0) {
-                            TLRPC.User Y14 = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1));
-                            if (Y14 != null) {
-                                arrayList2.addAll(Y14.usernames);
-                                if (!TextUtils.isEmpty(Y14.username)) {
-                                    tL_username = fh3.b(Y14.username, arrayList2);
-                                    str5 = Y14.username;
-                                    ArrayList arrayList3 = Y14 != null ? new ArrayList() : new ArrayList(Y14.usernames);
-                                    if (TextUtils.isEmpty(str5)) {
-                                        int i21 = 0;
-                                        while (true) {
-                                            if (i21 < arrayList3.size()) {
-                                                TLRPC.TL_username tL_username2 = (TLRPC.TL_username) arrayList3.get(i21);
-                                                if (tL_username2 == null || !tL_username2.active || TextUtils.isEmpty(tL_username2.username)) {
-                                                    i21++;
-                                                } else {
-                                                    str5 = tL_username2.username;
-                                                    tL_username = tL_username2;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    String L04 = nd6.L0(2131743297);
-                                    if (str5 == null) {
-                                        String concat = "@".concat(str5);
-                                        if (tL_username == null || tL_username.editable) {
-                                            str7 = concat;
-                                        } else {
-                                            SpannableString spannableString = new SpannableString(concat);
-                                            HashMap hashMap = this.d;
-                                            ClickableSpan clickableSpan = (ClickableSpan) hashMap.get(tL_username);
-                                            if (clickableSpan == null) {
-                                                du8 du8Var = new du8(this, tL_username, tL_username.username);
-                                                hashMap.put(tL_username, du8Var);
-                                                clickableSpan = du8Var;
-                                            }
-                                            spannableString.setSpan(clickableSpan, 0, spannableString.length(), 33);
-                                            str7 = spannableString;
-                                        }
-                                    } else {
-                                        str7 = "—";
-                                    }
-                                    z = !profileActivity.s1;
-                                    ArrayList arrayList4 = arrayList3;
-                                    str3 = str7;
-                                    arrayList2 = arrayList4;
-                                    str4 = L04;
-                                }
-                            }
-                            tL_username = null;
-                            str5 = null;
-                            if (Y14 != null) {
-                            }
-                            if (TextUtils.isEmpty(str5)) {
-                            }
-                            String L042 = nd6.L0(2131743297);
-                            if (str5 == null) {
-                            }
-                            z = !profileActivity.s1;
-                            ArrayList arrayList42 = arrayList3;
-                            str3 = str7;
-                            arrayList2 = arrayList42;
-                            str4 = L042;
-                        } else if (profileActivity.F2 != null) {
-                            TLRPC.Chat N0 = profileActivity.getMessagesController().N0(Long.valueOf(profileActivity.f1));
-                            String K = de2.K(N0, false);
-                            if (N0 != null) {
-                                arrayList2.addAll(N0.usernames);
-                            }
-                            if (de2.t0(N0)) {
-                                z2 = !profileActivity.s1;
-                                StringBuilder sb = new StringBuilder();
-                                um8.z(profileActivity.getMessagesController().N2, "/", K, sb);
-                                String str13 = str10;
-                                if (profileActivity.g1 != 0) {
-                                    str13 = "/" + profileActivity.g1;
-                                }
-                                sb.append(str13);
-                                str6 = sb.toString();
-                                str4 = nd6.L0(2131748871);
-                            } else {
-                                StringBuilder sb2 = new StringBuilder();
-                                sb2.append(profileActivity.getMessagesController().N2);
-                                sb2.append("/c/");
-                                sb2.append(profileActivity.f1);
-                                String str14 = str10;
-                                if (profileActivity.g1 != 0) {
-                                    str14 = "/" + profileActivity.g1;
-                                }
-                                sb2.append(str14);
-                                String sb3 = sb2.toString();
-                                str4 = nd6.L0(2131748867);
-                                str6 = sb3;
-                                z2 = false;
-                            }
-                            str5 = K;
-                            z = z2;
-                            str3 = str6;
-                        } else {
-                            arrayList2 = new ArrayList();
-                            z = false;
-                            str3 = "";
-                            str4 = str3;
-                            str5 = null;
-                        }
-                        dobVar.c(str3, E(str5, arrayList2, str4), profileActivity.G3 == -1 && !(!profileActivity.q1 && profileActivity.P3 == -1 && profileActivity.Q3 == -1) && profileActivity.V2 < 0);
-                    } else if (i == profileActivity.J3) {
-                        TLRPC.ChatFull chatFull = profileActivity.v2;
-                        if (chatFull != null) {
-                            TLRPC.ChannelLocation channelLocation = chatFull.location;
-                            if (channelLocation instanceof TLRPC.TL_channelLocation) {
-                                dobVar.c(((TLRPC.TL_channelLocation) channelLocation).address, nd6.L0(2131753922), false);
-                            }
-                        }
-                    } else if (i == profileActivity.U2) {
-                        i3 = ((e) profileActivity).currentAccount;
-                        TLRPC.User f = aec.h(i3).f();
-                        dobVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? nd6.L0(2131747527) : yqb.k(new StringBuilder("+"), f.phone, o98.f()), nd6.L0(2131743881), true);
-                        dobVar.setContentDescriptionValueFirst(false);
-                    } else if (i == profileActivity.W2) {
-                        i2 = ((e) profileActivity).currentAccount;
-                        TLRPC.User f2 = aec.h(i2).f();
-                        String L05 = nd6.L0(2131743297);
-                        if (f2 == null || f2.usernames.size() <= 0) {
-                            String p = nec.p(f2);
-                            if (f2 == null || TextUtils.isEmpty(p)) {
-                                L0 = nd6.L0(2131743284);
-                                charSequence = L05;
-                            } else {
-                                L0 = b10.i("@", p);
-                                charSequence = L05;
-                            }
-                        } else {
-                            int i22 = 0;
-                            while (true) {
-                                if (i22 < f2.usernames.size()) {
-                                    TLRPC.TL_username tL_username3 = f2.usernames.get(i22);
-                                    if (tL_username3 == null || !tL_username3.active || TextUtils.isEmpty(tL_username3.username)) {
-                                        i22++;
-                                    } else {
-                                        str = tL_username3.username;
-                                    }
-                                } else {
-                                    str = null;
-                                }
-                            }
-                            if (str == null) {
-                                str = f2.username;
-                            }
-                            L0 = (str == null || TextUtils.isEmpty(str)) ? nd6.L0(2131743284) : "@".concat(str);
-                            charSequence = E(str, f2.usernames, L05);
-                        }
-                        dobVar.c(L0, charSequence, true);
-                        dobVar.setContentDescriptionValueFirst(true);
-                    }
-                    z = false;
-                }
-                if (b2 != 0) {
-                    Drawable drawable = dobVar.getContext().getDrawable(R.drawable.msg_input_gift);
-                    int themedColor2 = profileActivity.getThemedColor(brb.V6);
-                    RectF rectF2 = ProfileActivity.e7;
-                    drawable.setColorFilter(new PorterDuffColorFilter(themedColor2, PorterDuff.Mode.MULTIPLY));
-                    profileActivity.Z6 = drawable;
-                    if (nec.c(profileActivity.w2)) {
-                        dobVar.setImage(null);
-                        dobVar.setImageClickListener(null);
-                    } else {
-                        dobVar.b(drawable, nd6.L0(2131749437));
-                        dobVar.setImageClickListener(new ur8(profileActivity, (byte) 12));
-                    }
-                } else if (z) {
-                    Drawable drawable2 = dobVar.getContext().getDrawable(R.drawable.header_qr_24);
-                    int themedColor3 = profileActivity.getThemedColor(brb.v8);
-                    RectF rectF3 = ProfileActivity.e7;
-                    drawable2.setColorFilter(new PorterDuffColorFilter(themedColor3, PorterDuff.Mode.MULTIPLY));
-                    profileActivity.a7 = drawable2;
-                    dobVar.b(drawable2, nd6.L0(2131750401));
-                    dobVar.setImageClickListener(new ur8(profileActivity, (byte) 12));
-                } else {
-                    dobVar.setImage(null);
-                    dobVar.setImageClickListener(null);
-                }
-                dobVar.setTag(Integer.valueOf(i));
-                dobVar.a.setLoading(profileActivity.t5);
-                dobVar.b.setLoading(profileActivity.t5);
-                break;
-            case 3:
-                t1 t1Var = (t1) view;
-                if (i == profileActivity.K3) {
-                    TLRPC.User user = profileActivity.w2.user;
-                    if (user == null) {
-                        user = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.w2.id));
-                    }
-                    t1Var.f(profileActivity.w2.about, nd6.L0(2131743388), profileActivity.s2 || !(user == null || !user.premium || profileActivity.w2.about == null));
-                    break;
-                } else if (i == profileActivity.L3) {
-                    String str15 = profileActivity.v2.about;
-                    while (str15.contains("\n\n\n")) {
-                        str15 = str15.replace("\n\n\n", "\n\n");
-                    }
-                    t1Var.f(str15, nd6.L0(2131751392), de2.T(profileActivity.F2) && !profileActivity.F2.megagroup);
-                    break;
-                } else if (i == profileActivity.X2) {
-                    TLRPC.UserFull userFull = profileActivity.w2;
-                    if (userFull == null || !TextUtils.isEmpty(userFull.about)) {
-                        TLRPC.UserFull userFull2 = profileActivity.w2;
-                        t1Var.f(userFull2 == null ? nd6.L0(2131748501) : userFull2.about, nd6.L0(2131743388), profileActivity.getUserConfig().p());
-                        TLRPC.UserFull userFull3 = profileActivity.w2;
-                        profileActivity.A2 = userFull3 != null ? userFull3.about : null;
-                    } else {
-                        t1Var.f(nd6.L0(2131743388), nd6.L0(2131743387), false);
-                        profileActivity.A2 = null;
-                    }
-                    t1Var.setMoreButtonDisabled(true);
-                    break;
-                }
-                break;
-            case 4:
-            case 18:
-            case 24:
-                tnb tnbVar = (tnb) view;
-                int i23 = brb.m6;
-                int i24 = brb.G6;
-                tnbVar.g(i23, i24);
-                tnbVar.setTag(Integer.valueOf(i24));
-                if (i == profileActivity.y4) {
-                    int i25 = profileActivity.getMessagesController().b1(Integer.valueOf(fh3.h(profileActivity.i1))).ttl;
-                    tnbVar.q(nd6.L0(2131748309), i25 == 0 ? nd6.L0(2131745057) : nd6.c0(i25), false, false);
-                } else if (i == profileActivity.T4) {
-                    tnbVar.k(nd6.L0(2131743534), false);
-                    tnbVar.g(-1, brb.p7);
-                } else if (i == profileActivity.z4) {
-                    vn5 vn5Var = new vn5();
-                    TLRPC.EncryptedChat b1 = profileActivity.getMessagesController().b1(Integer.valueOf(fh3.h(profileActivity.i1)));
-                    byte[] bArr = b1.key_hash;
-                    vn5Var.a = bArr;
-                    if (bArr == null) {
-                        byte[] bArr2 = b1.auth_key;
-                        Typeface typeface = hm.a;
-                        byte[] bArr3 = new byte[16];
-                        System.arraycopy(Utilities.n(bArr2), 0, bArr3, 0, 16);
-                        vn5Var.a = bArr3;
-                        b1.key_hash = bArr3;
-                    }
-                    vn5Var.invalidateSelf();
-                    tnbVar.v(nd6.L0(2131751065), vn5Var, false);
-                } else if (i == profileActivity.U4) {
-                    tnbVar.g(-1, brb.o6);
-                    if (profileActivity.F2.megagroup) {
-                        tnbVar.k(nd6.L0(2131746356), false);
-                    } else {
-                        tnbVar.k(nd6.L0(2131746357), false);
-                    }
-                } else if (i == profileActivity.F4) {
-                    TLRPC.ChatFull chatFull2 = profileActivity.v2;
-                    TLRPC.Chat chat = profileActivity.F2;
-                    if (chatFull2 != null) {
-                        if (!de2.T(chat) || profileActivity.F2.megagroup) {
-                            tnbVar.s(nd6.L0(2131752317), nd6.E(profileActivity.v2.participants_count, ','), R.drawable.msg_groups, i != profileActivity.P4 + (-1));
-                        } else {
-                            tnbVar.s(nd6.L0(2131752223), nd6.E(profileActivity.v2.participants_count, ','), R.drawable.msg_groups, i != profileActivity.P4 + (-1));
-                        }
-                    } else if (!de2.T(chat) || profileActivity.F2.megagroup) {
-                        tnbVar.o(R.drawable.msg_groups, nd6.L0(2131752317), i != profileActivity.P4 + (-1));
-                    } else {
-                        tnbVar.o(R.drawable.msg_groups, nd6.L0(2131752223), i != profileActivity.P4 + (-1));
-                    }
-                } else if (i == profileActivity.G4) {
-                    if (profileActivity.v2 != null) {
-                        tnbVar.s(nd6.L0(2131744057), String.format("%d", Integer.valueOf(profileActivity.v2.requests_pending)), R.drawable.msg_requests, i != profileActivity.P4 - 1);
-                    }
-                } else if (i == profileActivity.H4) {
-                    if (profileActivity.v2 != null) {
-                        tnbVar.s(nd6.L0(2131752460), String.format("%d", Integer.valueOf(profileActivity.v2.admins_count)), R.drawable.msg_admins, i != profileActivity.P4 - 1);
-                    } else {
-                        tnbVar.o(R.drawable.msg_admins, nd6.L0(2131752460), i != profileActivity.P4 - 1);
-                    }
-                } else if (i == profileActivity.I4) {
-                    tnbVar.o(R.drawable.msg_customize, nd6.L0(2131752462), i != profileActivity.P4 - 1);
-                } else if (i == profileActivity.L4) {
-                    i15 = ((e) profileActivity).currentAccount;
-                    TL_stars.StarsAmount c = ku0.g(i15).c(-profileActivity.f1);
-                    i16 = ((e) profileActivity).currentAccount;
-                    long i26 = ku0.g(i16).i(-profileActivity.f1);
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    if (i26 > 0) {
-                        double d2 = i26 / 1.0E9d;
-                        if (d2 > 1000.0d) {
-                            spannableStringBuilder.append((CharSequence) "TON ").append((CharSequence) hm.o0((int) d2, 0));
-                        } else {
-                            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-                            decimalFormatSymbols.setDecimalSeparator('.');
-                            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-                            decimalFormat.setMinimumFractionDigits(2);
-                            decimalFormat.setMaximumFractionDigits(3);
-                            decimalFormat.setGroupingUsed(false);
-                            spannableStringBuilder.append((CharSequence) "TON ").append((CharSequence) decimalFormat.format(d2));
-                        }
-                    }
-                    if (c.amount > 0) {
-                        if (spannableStringBuilder.length() > 0) {
-                            spannableStringBuilder.append((CharSequence) " ");
-                        }
-                        spannableStringBuilder.append((CharSequence) "XTR ").append((CharSequence) h2b.I0(c, 0.777f, ' '));
-                    }
-                    tnbVar.s(nd6.L0(2131752224), jk1.L(h2b.b1(false, spannableStringBuilder, 0.7f, null), tnbVar.getTextView().getPaint(), 1.0f, 0.0f, true), R.drawable.menu_feature_paid, true);
-                } else if (i == profileActivity.p4) {
-                    tnbVar.g(brb.v6, brb.u6);
-                    tnbVar.o(R.drawable.ai_model_add, nd6.L0(2131754299), false);
-                    tnbVar.x = 17;
-                    tnbVar.s = 61;
-                } else if (i == profileActivity.J4) {
-                    i14 = ((e) profileActivity).currentAccount;
-                    TL_stars.StarsAmount c2 = ku0.g(i14).c(profileActivity.e1);
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                    if (c2.amount > 0) {
-                        spannableStringBuilder2.append((CharSequence) "XTR ").append((CharSequence) h2b.I0(c2, 0.777f, ' '));
-                    }
-                    tnbVar.s(nd6.L0(2131753072), jk1.L(h2b.b1(false, spannableStringBuilder2, 0.7f, null), tnbVar.getTextView().getPaint(), 1.0f, 0.0f, true), R.drawable.menu_premium_main, true);
-                } else if (i == profileActivity.K4) {
-                    i13 = ((e) profileActivity).currentAccount;
-                    long i27 = ku0.g(i13).i(profileActivity.e1);
-                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
-                    if (i27 > 0) {
-                        double d3 = i27 / 1.0E9d;
-                        if (d3 > 1000.0d) {
-                            spannableStringBuilder3.append((CharSequence) "TON ").append((CharSequence) hm.o0((int) d3, 0));
-                        } else {
-                            DecimalFormatSymbols decimalFormatSymbols2 = new DecimalFormatSymbols(Locale.US);
-                            decimalFormatSymbols2.setDecimalSeparator('.');
-                            DecimalFormat decimalFormat2 = new DecimalFormat("#.##", decimalFormatSymbols2);
-                            decimalFormat2.setMinimumFractionDigits(2);
-                            decimalFormat2.setMaximumFractionDigits(3);
-                            decimalFormat2.setGroupingUsed(false);
-                            spannableStringBuilder3.append((CharSequence) "TON ").append((CharSequence) decimalFormat2.format(d3));
-                        }
-                    }
-                    tnbVar.s(nd6.L0(2131753071), jk1.L(h2b.b1(false, spannableStringBuilder3, 0.7f, null), tnbVar.getTextView().getPaint(), 1.0f, 0.0f, true), R.drawable.outline_gram_24, true);
-                } else if (i == profileActivity.O4) {
-                    if (profileActivity.v2 != null) {
-                        String L06 = nd6.L0(2131752395);
-                        TLRPC.ChatFull chatFull3 = profileActivity.v2;
-                        tnbVar.s(L06, String.format("%d", Integer.valueOf(Math.max(chatFull3.banned_count, chatFull3.kicked_count))), R.drawable.msg_user_remove, i != profileActivity.P4 - 1);
-                    } else {
-                        tnbVar.o(R.drawable.msg_user_remove, nd6.L0(2131752395), i != profileActivity.P4 - 1);
-                    }
-                } else if (i == profileActivity.E4) {
-                    tnbVar.g(i23, i24);
-                    int i28 = i + 1;
-                    tnbVar.o(R.drawable.msg_contact_add, nd6.L0(2131754394), profileActivity.P4 == -1 || (i28 >= profileActivity.C4 && i28 < profileActivity.D4));
-                } else if (i == profileActivity.V3) {
-                    tnbVar.k(nd6.L0(2131745295), true);
-                } else if (i == profileActivity.a4) {
-                    tnbVar.o(R.drawable.msg_contact_add, nd6.L0(2131754370), false);
-                    tnbVar.g(i23, i24);
-                } else if (i == profileActivity.X3) {
-                    tnbVar.o(R.drawable.menu_reaction_delete_24, nd6.L0(2131751440), false);
-                    tnbVar.g(brb.q7, brb.p7);
-                } else if (i == profileActivity.Y3) {
-                    TLRPC.Chat N02 = profileActivity.getMessagesController().N0(Long.valueOf(-profileActivity.k5));
-                    if (N02 == null || !de2.w(2, N02)) {
-                        tnbVar.o(R.drawable.msg_report, nd6.L0(2131745906), false);
-                    } else {
-                        tnbVar.o(R.drawable.msg_block2, nd6.L0(2131745905), false);
-                    }
-                    tnbVar.g(brb.q7, brb.p7);
-                } else if (i == profileActivity.W3) {
-                    tnbVar.k(nd6.L0(2131745881), false);
-                    int i29 = brb.p7;
-                    tnbVar.g(-1, i29);
-                    tnbVar.g(-1, i29);
-                } else if (i == profileActivity.h3) {
-                    tnbVar.u(nd6.L0(2131748776), nd6.j0(), false, R.drawable.msg2_language, false);
-                    tnbVar.setImageLeft(23);
-                } else if (i == profileActivity.g3) {
-                    tnbVar.o(R.drawable.msg2_notifications, nd6.L0(2131747617), true);
-                } else if (i == profileActivity.i3) {
-                    tnbVar.o(R.drawable.msg2_secret, nd6.L0(2131746468), true);
-                } else if (i == profileActivity.j3) {
-                    tnbVar.o(R.drawable.msg2_data, nd6.L0(2131751610), true);
-                } else if (i == profileActivity.k3) {
-                    tnbVar.o(R.drawable.msg2_discussion, nd6.L0(2131752143), true);
-                } else if (i == profileActivity.l3) {
-                    tnbVar.o(R.drawable.msg2_folder, nd6.L0(2131750624), true);
-                } else if (i == profileActivity.n3) {
-                    tnbVar.o(R.drawable.msg2_sticker, nd6.L0(2131744482), true);
-                } else if (i == profileActivity.m3) {
-                    tnbVar.o(R.drawable.msg2_battery, nd6.L0(2131746763), true);
-                } else if (i == profileActivity.r3) {
-                    tnbVar.o(R.drawable.msg2_ask_question, nd6.L0(2131753947), true);
-                } else if (i == profileActivity.s3) {
-                    tnbVar.o(R.drawable.msg2_help, nd6.L0(2131743863), true);
-                } else if (i == profileActivity.t3) {
-                    tnbVar.o(R.drawable.msg2_policy, nd6.L0(2131746480), false);
-                } else if (i == profileActivity.w3) {
-                    tnbVar.k(nd6.L0(2131751546), true);
-                } else if (i == profileActivity.x3) {
-                    tnbVar.k(nd6.L0(2131751547), true);
-                } else if (i == profileActivity.y3) {
-                    tnbVar.k(nd6.L0(2131751583), profileActivity.z3 != -1);
-                } else if (i == profileActivity.z3) {
-                    tnbVar.k("Switch Backend", false);
-                } else if (i == profileActivity.o3) {
-                    tnbVar.o(R.drawable.msg2_devices, nd6.L0(2131751388), true);
-                } else if (i == profileActivity.P2) {
-                    profileActivity.W.K(86);
-                    profileActivity.W.G();
-                    tnbVar.p(nd6.L0(2131745212), profileActivity.W, false);
-                    tnbVar.g(brb.v6, brb.u6);
-                    tnbVar.getImageView().setPadding(0, 0, 0, hm.L(8.0f));
-                    tnbVar.setImageLeft(12);
-                    profileActivity.N2 = tnbVar;
-                } else if (i == profileActivity.b4) {
-                    tnbVar.o(R.drawable.msg_contact_add, nd6.L0(2131753012), false);
-                    tnbVar.g(brb.v6, brb.u6);
-                } else if (i == profileActivity.d4) {
-                    tnbVar.o(R.drawable.msg_groups_create, nd6.L0(2131754365), false);
-                } else if (i == profileActivity.f4) {
-                    tnbVar.p(nd6.L0(2131743852), new vm(hm.L(24.0f), hm.L(24.0f), nn8.d().f), true);
-                    tnbVar.setImageLeft(23);
-                } else if (i == profileActivity.g4) {
-                    i12 = ((e) profileActivity).currentAccount;
-                    e0b t = e0b.t(i12);
-                    long j = t.m().amount;
-                    String L07 = nd6.L0(2131748326);
-                    CharSequence charSequence2 = str10;
-                    if (t.e) {
-                        charSequence2 = str10;
-                        if (j > 0) {
-                            charSequence2 = h2b.H0(t.m(), 0.85f, ' ');
-                        }
-                    }
-                    tnbVar.t(L07, charSequence2, new vm(hm.L(24.0f), hm.L(24.0f), nn8.d().h), true);
-                    tnbVar.setImageLeft(23);
-                } else if (i == profileActivity.h4) {
-                    i11 = ((e) profileActivity).currentAccount;
-                    e0b I = e0b.I(i11);
-                    long j2 = I.m().amount;
-                    String L08 = nd6.L0(2131748022);
-                    CharSequence charSequence3 = str10;
-                    if (I.e) {
-                        charSequence3 = str10;
-                        if (j2 > 0) {
-                            charSequence3 = h2b.H0(I.m(), 0.85f, ' ');
-                        }
-                    }
-                    tnbVar.s(L08, charSequence3, R.drawable.settings_gram_24, true);
-                    tnbVar.setImageLeft(23);
-                } else if (i == profileActivity.i4) {
-                    tnbVar.o(R.drawable.menu_shop, nd6.L0(2131743873), true);
-                    tnbVar.setImageLeft(23);
-                } else if (i == profileActivity.j4) {
-                    tnbVar.o(R.drawable.menu_gift, nd6.L0(2131745335), false);
-                    tnbVar.setImageLeft(23);
-                } else {
-                    i5 = profileActivity.botPermissionLocation;
-                    if (i == i5) {
-                        String L09 = nd6.L0(2131752958);
-                        tr0 tr0Var = profileActivity.t2;
-                        boolean z14 = tr0Var != null && tr0Var.f();
-                        int themedColor4 = profileActivity.getThemedColor(brb.lk);
-                        i10 = profileActivity.botPermissionBiometry;
-                        tnbVar.m(L09, z14, R.drawable.filled_access_location, themedColor4, i10 != -1);
-                    } else {
-                        i6 = profileActivity.botPermissionBiometry;
-                        if (i == i6) {
-                            String L010 = nd6.L0(2131752960);
-                            up0 up0Var = profileActivity.u2;
-                            tnbVar.m(L010, up0Var != null && up0Var.e, R.drawable.filled_access_fingerprint, profileActivity.getThemedColor(brb.ok), false);
-                        } else {
-                            i7 = profileActivity.botPermissionEmojiStatus;
-                            if (i == i7) {
-                                String L011 = nd6.L0(2131752959);
-                                TLRPC.UserFull userFull4 = profileActivity.w2;
-                                boolean z15 = userFull4 != null && userFull4.bot_can_manage_emoji_status;
-                                int themedColor5 = profileActivity.getThemedColor(brb.jk);
-                                i8 = profileActivity.botPermissionLocation;
-                                if (i8 == -1) {
-                                    i9 = profileActivity.botPermissionBiometry;
-                                    if (i9 == -1) {
-                                        z3 = false;
-                                        tnbVar.m(L011, z15, R.drawable.filled_access_sleeping, themedColor5, z3);
-                                    }
-                                }
-                                z3 = true;
-                                tnbVar.m(L011, z15, R.drawable.filled_access_sleeping, themedColor5, z3);
-                            }
-                        }
-                    }
-                }
-                asb.U(tnbVar.c, brb.I6, profileActivity.A0);
-                break;
-            case 6:
-                zq7 zq7Var = (zq7) view;
-                if (i == profileActivity.O3) {
-                    i17 = ((e) profileActivity).currentAccount;
-                    SharedPreferences x1 = ye7.x1(i17);
-                    long j3 = profileActivity.i1;
-                    if (j3 == 0) {
-                        j3 = profileActivity.e1;
-                        if (j3 == 0) {
-                            j3 = -profileActivity.f1;
-                        }
-                    }
-                    String p2 = nr7.p(j3, profileActivity.g1, false);
-                    boolean z16 = x1.getBoolean("custom_" + p2, false);
-                    boolean contains = x1.contains("notify2_" + p2);
-                    int g = ow6.g("notify2_", p2, x1, 0);
-                    int g2 = ow6.g("notifyuntil_", p2, x1, 0);
-                    if (g == 3 && g2 != Integer.MAX_VALUE) {
-                        int currentTime = g2 - profileActivity.getConnectionsManager().getCurrentTime();
-                        if (currentTime <= 0) {
-                            str11 = z16 ? nd6.L0(2131747613) : nd6.L0(2131747587);
-                            z5 = true;
-                        } else {
-                            if (currentTime < 3600) {
-                                str11 = nd6.Y(2131742464, "WillUnmuteIn", nd6.G(currentTime / 60, "Minutes", new Object[0]));
-                            } else if (currentTime < 86400) {
-                                str11 = nd6.Y(2131742464, "WillUnmuteIn", nd6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
-                            } else if (currentTime < 31536000) {
-                                str11 = nd6.Y(2131742464, "WillUnmuteIn", nd6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
-                            }
-                            z5 = false;
-                        }
-                    } else if (g == 0) {
-                        if (!contains) {
-                            z4 = profileActivity.getNotificationsController().w(j3);
-                            if (z4) {
-                                L03 = nd6.L0(2131747589);
-                            } else if (z16) {
-                                str11 = nd6.L0(2131747613);
-                                z5 = z4;
-                            } else {
-                                L03 = nd6.L0(2131747587);
-                            }
-                            str11 = L03;
-                            z5 = z4;
-                        }
-                        z4 = true;
-                        if (z4) {
-                        }
-                        str11 = L03;
-                        z5 = z4;
-                    } else {
-                        if (g != 1) {
-                            z4 = false;
-                            if (z4) {
-                            }
-                            str11 = L03;
-                            z5 = z4;
-                        }
-                        z4 = true;
-                        if (z4) {
-                        }
-                        str11 = L03;
-                        z5 = z4;
-                    }
-                    if (str11 == null) {
-                        str11 = nd6.L0(2131747589);
-                    }
-                    if (hashSet != null && !hashSet.isEmpty()) {
-                        str11 = String.format(Locale.US, nd6.J0(hashSet.size(), "NotificationTopicExceptionsDesctription"), str11, Integer.valueOf(hashSet.size()));
-                    }
-                    String str16 = str11;
-                    zq7Var.setAnimationsEnabled(profileActivity.w5);
-                    zq7Var.b(nd6.L0(2131747619), str16, 0, z5, 0, false, profileActivity.l4 >= 0, false);
-                    break;
-                }
-                break;
-            case 7:
-                view.setTag(Integer.valueOf(i));
-                break;
-            case 8:
-                xdc xdcVar = (xdc) view;
-                try {
-                    boolean isEmpty = arrayList.isEmpty();
-                    ArrayList arrayList5 = profileActivity.Z4;
-                    chatParticipant = !isEmpty ? (TLRPC.ChatParticipant) arrayList5.get(((Integer) arrayList.get(i - profileActivity.C4)).intValue()) : (TLRPC.ChatParticipant) arrayList5.get(i - profileActivity.C4);
-                } catch (Exception e) {
-                    fd4.f(e);
-                }
-                if (chatParticipant != null) {
-                    if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                        TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                        String str17 = channelParticipant.rank;
-                        if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                            if (TextUtils.isEmpty(str17)) {
-                                str17 = nd6.L0(2131752365);
-                            }
-                            z9 = false;
-                            z10 = true;
-                            z11 = true;
-                        } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                            if (TextUtils.isEmpty(str17)) {
-                                str17 = nd6.L0(2131752463);
-                            }
-                            z9 = channelParticipant.promoted_by == profileActivity.getUserConfig().e();
-                            z11 = false;
-                            z10 = true;
-                        } else {
-                            z9 = false;
-                            z10 = false;
-                            z11 = false;
-                        }
-                        z6 = z9;
-                        z7 = z10;
-                        z8 = z11;
-                        str9 = str17;
-                    } else {
-                        String str18 = chatParticipant.rank;
-                        if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                            if (TextUtils.isEmpty(str18)) {
-                                str18 = nd6.L0(2131752365);
-                            }
-                            str9 = str18;
-                            z6 = false;
-                            z7 = true;
-                            z8 = true;
-                        } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                            if (TextUtils.isEmpty(str18)) {
-                                str18 = nd6.L0(2131752463);
-                            }
-                            z6 = chatParticipant.inviter_id == profileActivity.getUserConfig().e();
-                            str9 = str18;
-                            z8 = false;
-                            z7 = true;
-                        } else {
-                            str9 = str18;
-                            z6 = false;
-                            z7 = false;
-                            z8 = false;
-                        }
-                    }
-                    TLRPC.User Y15 = profileActivity.getMessagesController().Y1(Long.valueOf(chatParticipant.user_id));
-                    xdcVar.a(str9, z7, z8, nec.D(Y15) && de2.h(profileActivity.getMessagesController().N0(Long.valueOf(profileActivity.f1))), new mu5(this, Y15, str9, z7, z8, z6, (byte) 1));
-                    xdcVar.e(Y15, i != profileActivity.D4 + (-1));
-                    break;
-                }
-                break;
-            case 12:
-                view.requestLayout();
-                break;
-            case 15:
-                zea zeaVar = (zea) view;
-                if (i == profileActivity.d3) {
-                    zeaVar.setType(1);
-                    break;
-                } else if (i == profileActivity.b3) {
-                    zeaVar.setType(0);
-                    break;
-                } else if (i == profileActivity.Z2) {
-                    zeaVar.setType(2);
-                    break;
-                }
-                break;
-            case 17:
-                ((job) view).setText(nd6.L0(2131753115));
-                break;
-            case 20:
-                ((xnb) view).f(nd6.L0(2131747619), !profileActivity.getMessagesController().p2(profileActivity.a(), profileActivity.g1), false);
-                break;
-            case 21:
-                gx8 gx8Var = (gx8) view;
-                TLRPC.UserFull userFull5 = profileActivity.w2;
-                gx8Var.a(userFull5 != null ? userFull5.business_location : null, profileActivity.N3 < 0 && !profileActivity.s1);
-                break;
-            case 22:
-                bx8 bx8Var = (bx8) view;
-                bx8Var.setOnTimezoneSwitchClick(new zt8(this, (byte) 2));
-                TLRPC.UserFull userFull6 = profileActivity.w2;
-                bx8Var.a(userFull6 != null ? userFull6.business_work_hours : null, profileActivity.W4, profileActivity.X4, (profileActivity.N3 < 0 && !profileActivity.s1) || profileActivity.Q3 >= 0);
-                break;
-            case 23:
-                jv8 jv8Var = (jv8) view;
-                TLRPC.Chat N03 = profileActivity.getMessagesController().N0(Long.valueOf(profileActivity.w2.personal_channel_id));
-                iv8 iv8Var = profileActivity.x2;
-                jv8Var.a(iv8Var != null ? iv8Var.d : null, N03);
-                break;
-            case 26:
-                job jobVar = (job) view;
-                jobVar.setLinkTextRippleColor(null);
-                int i30 = profileActivity.S3;
-                if (i != i30 || profileActivity.m4 < 0) {
-                    if (i == profileActivity.q4) {
-                        jobVar.setFixedSize(0);
-                        jobVar.setText(nd6.L0(2131754268));
-                        break;
-                    } else if (i == i30) {
-                        profileActivity.getMessagesController().c2(profileActivity.a());
-                        TLRPC.UserFull userFull7 = profileActivity.w2;
-                        if (userFull7 != null) {
-                            botVerification = userFull7.bot_verification;
-                        } else {
-                            TLRPC.ChatFull chatFull4 = profileActivity.v2;
-                            botVerification = chatFull4 != null ? chatFull4.bot_verification : null;
-                        }
-                        Long valueOf = (userFull7 == null || !TLObject.hasFlag(userFull7.flags2, 33554432)) ? null : Long.valueOf(profileActivity.w2.bot_manager_id);
-                        TLRPC.UserFull userFull8 = profileActivity.w2;
-                        TLRPC.PeerSettings peerSettings = userFull8 != null ? userFull8.settings : null;
-                        TLRPC.User Y16 = (peerSettings == null || peerSettings.bot_inviter_id == 0) ? null : profileActivity.getMessagesController().Y1(Long.valueOf(peerSettings.bot_inviter_id));
-                        TLRPC.User Y17 = (peerSettings == null || peerSettings.bot_owner_id == 0) ? null : profileActivity.getMessagesController().Y1(Long.valueOf(peerSettings.bot_owner_id));
-                        if (profileActivity.l4 >= 0 || botVerification != null || valueOf != null || Y16 != null || Y17 != null) {
-                            jobVar.setFixedSize(0);
-                            TLRPC.User Y18 = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1));
-                            boolean z17 = Y18 != null && Y18.bot && Y18.bot_can_edit;
-                            SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder();
-                            if (profileActivity.l4 >= 0) {
-                                spannableStringBuilder4.append(hm.P2(nd6.L0(z17 ? 2131746400 : 2131746402), new z58((byte) 4, (Object) this, z17)));
-                                if (botVerification != null || valueOf != null) {
-                                    spannableStringBuilder4.append("\n\n\n");
-                                }
-                            }
-                            if (botVerification != null) {
-                                spannableStringBuilder4.append("x");
-                                spannableStringBuilder4.setSpan(new hn(botVerification.icon, jobVar.getTextView().getPaint().getFontMetricsInt()), spannableStringBuilder4.length() - 1, spannableStringBuilder4.length(), 33);
-                                spannableStringBuilder4.append(" ");
-                                SpannableString spannableString2 = new SpannableString(s67.h0(botVerification.description, false));
-                                try {
-                                    hm.c(spannableString2, 1, false, false);
-                                    for (URLSpan uRLSpan : (URLSpan[]) spannableString2.getSpans(0, spannableString2.length(), URLSpan.class)) {
-                                        int spanStart = spannableString2.getSpanStart(uRLSpan);
-                                        int spanEnd = spannableString2.getSpanEnd(uRLSpan);
-                                        String url = uRLSpan.getURL();
-                                        spannableString2.removeSpan(uRLSpan);
-                                        spannableString2.setSpan(new cu8(this, url, url), spanStart, spanEnd, 33);
-                                    }
-                                } catch (Exception e2) {
-                                    fd4.f(e2);
-                                }
-                                spannableStringBuilder4.append((CharSequence) spannableString2);
-                            } else if (valueOf != null && (Y1 = profileActivity.getMessagesController().Y1(valueOf)) != null) {
-                                int length = spannableStringBuilder4.length();
-                                spannableStringBuilder4.append("</>");
-                                spannableStringBuilder4.setSpan(new do2(R.drawable.managed_bot), length, spannableStringBuilder4.length(), 33);
-                                spannableStringBuilder4.append(" ");
-                                spannableStringBuilder4.append(hm.M2(nd6.Z(2131746404, nec.p(Y1)), brb.Xc, profileActivity.A0, new lr8(this, valueOf, (byte) 13), false));
-                            }
-                            if (Y16 != null || Y17 != null) {
-                                if (spannableStringBuilder4.length() > 0) {
-                                    spannableStringBuilder4.append("\n\n");
-                                }
-                                if (Y16 != null) {
-                                    final long j4 = Y16.id;
-                                    spannableStringBuilder4.append(hm.M2(nd6.Z(2131746407, nec.r(Y16)), brb.Xc, profileActivity.A0, new Runnable(this) { // from class: au8
-                                        public final /* synthetic */ lu8 b;
-
-                                        {
-                                            this.b = this;
-                                        }
-
-                                        @Override // java.lang.Runnable
-                                        public final void run() {
-                                            byte b3 = b2;
-                                            long j5 = j4;
-                                            lu8 lu8Var = this.b;
-                                            switch (b3) {
-                                                case 0:
-                                                    lu8Var.e.presentFragment(ProfileActivity.S2(j5));
-                                                    break;
-                                                default:
-                                                    lu8Var.e.presentFragment(ProfileActivity.S2(j5));
-                                                    break;
-                                            }
-                                        }
-                                    }, false));
-                                }
-                                if (Y17 != null) {
-                                    if (Y16 != null) {
-                                        spannableStringBuilder4.append("\n");
-                                    }
-                                    final long j5 = Y17.id;
-                                    final byte b3 = 1;
-                                    spannableStringBuilder4.append(hm.M2(nd6.Z(2131746408, nec.r(Y17)), brb.Xc, profileActivity.A0, new Runnable(this) { // from class: au8
-                                        public final /* synthetic */ lu8 b;
-
-                                        {
-                                            this.b = this;
-                                        }
-
-                                        @Override // java.lang.Runnable
-                                        public final void run() {
-                                            byte b32 = b3;
-                                            long j52 = j5;
-                                            lu8 lu8Var = this.b;
-                                            switch (b32) {
-                                                case 0:
-                                                    lu8Var.e.presentFragment(ProfileActivity.S2(j52));
-                                                    break;
-                                                default:
-                                                    lu8Var.e.presentFragment(ProfileActivity.S2(j52));
-                                                    break;
-                                            }
-                                        }
-                                    }, false));
-                                }
-                            }
-                            jobVar.setLinkTextRippleColor(Integer.valueOf(brb.p1(0.2f, profileActivity.getThemedColor(brb.B6))));
-                            jobVar.setText(spannableStringBuilder4);
-                            break;
-                        } else {
-                            jobVar.setFixedSize(14);
-                            jobVar.setText(null);
-                            break;
-                        }
-                    } else if (i == profileActivity.U3) {
-                        TLRPC.User Y19 = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1));
-                        if (Y19 == null || !Y19.bot || !Y19.bot_can_edit) {
-                            jobVar.setFixedSize(0);
-                            String r = nec.r(Y19);
-                            TLRPC.UserFull userFull9 = profileActivity.w2;
-                            jobVar.setText(nd6.Z(2131746410, r, cc.J0((userFull9 == null || (starrefprogram = userFull9.starref_program) == null) ? 0 : starrefprogram.commission_permille)));
-                            break;
-                        } else {
-                            jobVar.setFixedSize(0);
-                            String r2 = nec.r(Y19);
-                            TLRPC.UserFull userFull10 = profileActivity.w2;
-                            jobVar.setText(nd6.Z(2131746409, r2, cc.J0((userFull10 == null || (starrefprogram2 = userFull10.starref_program) == null) ? 0 : starrefprogram2.commission_permille)));
-                            break;
-                        }
-                    }
-                } else {
-                    jobVar.setFixedSize(0);
-                    jobVar.setText(nd6.L0(2131754269));
-                    break;
-                }
-                break;
-            case 27:
-                zb zbVar = (zb) view;
-                zbVar.a(profileActivity.getThemedColor(brb.lk), R.drawable.filled_affiliate, nd6.L0(2131746411), null);
-                TLRPC.UserFull userFull11 = profileActivity.w2;
-                if (userFull11 != null && (starrefprogram3 = userFull11.starref_program) != null) {
-                    str12 = cc.J0(starrefprogram3.commission_permille);
-                }
-                zbVar.setPercent(str12);
-                break;
-            case 32:
-                TextView textView = (TextView) view;
-                textView.setPadding(hm.L(16.0f), hm.L(10.0f), hm.L(16.0f), hm.L(10.0f));
-                if (i == profileActivity.r4) {
-                    SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder("⚠️");
-                    do2 do2Var = new do2(R.drawable.round_warn);
-                    do2Var.d(hm.L(1.0f));
-                    do2Var.y = brb.v0(brb.nk, profileActivity.A0);
-                    profileActivity.c7 = do2Var;
-                    spannableStringBuilder5.setSpan(do2Var, 0, spannableStringBuilder5.length(), 33);
-                    spannableStringBuilder5.append((CharSequence) " ");
-                    spannableStringBuilder5.append((CharSequence) nd6.Z(2131746316, nec.l(profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1)))));
-                    textView.setText(spannableStringBuilder5);
-                    break;
-                }
-                break;
-            case 33:
-                gp2 gp2Var = (gp2) view;
-                if (profileActivity.F2 != null) {
-                    i19 = ((e) profileActivity).currentAccount;
-                    gp2Var.a(i19, profileActivity.getMessagesController().N0(Long.valueOf(profileActivity.F2.linked_community_id)));
-                    break;
-                } else if (profileActivity.e1 != 0 && (Y12 = profileActivity.getMessagesController().Y1(Long.valueOf(profileActivity.e1))) != null) {
-                    i18 = ((e) profileActivity).currentAccount;
-                    gp2Var.a(i18, profileActivity.getMessagesController().N0(Long.valueOf(Y12.linked_community_id)));
-                    break;
-                }
-                break;
-            case 35:
-                nc D0 = profileActivity.getMessagesController().D0();
-                int i31 = i - profileActivity.n4;
-                TL_agent.settings settingsVar = D0.d;
-                if (settingsVar != null && i31 >= 0 && i31 < settingsVar.keys.size()) {
-                    String str19 = D0.d.keys.get(i31).provider;
-                    ((dd) view).a(D0.d(str19), str19, true, TextUtils.equals(str19, D0.d.active_provider), false, true);
-                    break;
-                }
-                break;
+                return;
+            }
+        }
+        rea reaVar = (rea) view;
+        if (this.x) {
+            int size = this.r.size();
+            ArrayList arrayList = this.r;
+            if (i >= size) {
+                int k = ks2.k(1, i, arrayList);
+                reaVar.a((CharSequence) this.n.get(this.r.size() + k), ((pd7) this.s.get(k)).b, true, k < this.r.size() - 1);
+                return;
+            } else {
+                ku8 ku8Var = (ku8) arrayList.get(i);
+                ku8 ku8Var2 = i > 0 ? (ku8) this.r.get(i - 1) : null;
+                reaVar.b((CharSequence) this.n.get(i), ku8Var.d, (ku8Var2 == null || ku8Var2.e != ku8Var.e) ? ku8Var.e : 0, i < this.r.size() - 1);
+                return;
+            }
+        }
+        ArrayList arrayList2 = this.w;
+        if (!arrayList2.isEmpty()) {
+            i--;
+        }
+        if (i >= arrayList2.size()) {
+            int k2 = ks2.k(1, i, arrayList2);
+            pd7 pd7Var = (pd7) this.d.get(k2);
+            reaVar.a(pd7Var.a, pd7Var.b, true, k2 < arrayList2.size() - 1);
+            return;
+        }
+        Object obj = arrayList2.get(i);
+        if (obj instanceof ku8) {
+            ku8 ku8Var3 = (ku8) obj;
+            reaVar.a(ku8Var3.a, ku8Var3.d, false, i < arrayList2.size() - 1);
+        } else if (obj instanceof pd7) {
+            pd7 pd7Var2 = (pd7) obj;
+            reaVar.a(pd7Var2.a, pd7Var2.b, true, i < arrayList2.size() - 1);
         }
     }
 
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View fh5Var;
-        View view;
-        View hu8Var;
-        View view2;
-        int i2;
-        byte b = 0;
-        Context context = this.c;
-        ProfileActivity profileActivity = this.e;
-        switch (i) {
-            case 1:
-                fh5Var = new fh5(this.c, brb.L6, 18, 7, false, profileActivity.A0);
-                break;
-            case 2:
-            case 19:
-            case op7.S /* 30 */:
-                eu8 eu8Var = new eu8(18, profileActivity.A0, this.c, i == 30, i == 19);
-                eu8Var.setContentDescriptionValueFirst(true);
-                view = eu8Var;
-                fh5Var = view;
-                break;
-            case 3:
-                fu8 fu8Var = new fu8(this, context, profileActivity, profileActivity.A0);
-                profileActivity.o6 = fu8Var;
-                view2 = fu8Var;
-                fh5Var = view2;
-                break;
-            case 4:
-                view2 = new ha2(this, context, profileActivity.A0);
-                fh5Var = view2;
-                break;
-            case 5:
-                View oq3Var = new oq3(context, profileActivity.A0);
-                oq3Var.setPadding(hm.L(20.0f), hm.L(4.0f), 0, 0);
-                fh5Var = oq3Var;
-                break;
-            case 6:
-                fh5Var = new gu8(context, 18, 70, false, profileActivity.A0);
-                break;
-            case 7:
-                fh5Var = new kfa(context, (mk9) null);
-                break;
-            case 8:
-                view = new xdc(profileActivity.E4 == -1 ? 9 : 6, 0, profileActivity.A0, this.c, true, false);
-                fh5Var = view;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 16:
-            case 29:
-            default:
-                job jobVar = new job(10, profileActivity.A0, context);
-                jobVar.getTextView().setGravity(1);
-                asb.X(jobVar.getTextView(), brb.A6, profileActivity.A0);
-                jobVar.getTextView().setMovementMethod(null);
-                jobVar.setText(hm.C0());
-                jobVar.getTextView().setPadding(0, hm.L(14.0f), 0, hm.L(14.0f));
-                fh5Var = jobVar;
-                break;
-            case 11:
-            case 31:
-                hu8Var = new hu8(context, hm.L(i == 31 ? 12.0f : 6.0f));
-                hu8Var.setTag(-33024);
-                fh5Var = hu8Var;
-                break;
-            case 12:
-                hu8Var = new iu8(this, context);
-                hu8Var.setBackground(new ColorDrawable(0));
-                hu8Var.setTag(-33024);
-                fh5Var = hu8Var;
-                break;
-            case 13:
-                if (profileActivity.O.getParent() != null) {
-                    ((ViewGroup) profileActivity.O.getParent()).removeView(profileActivity.O);
-                }
-                View view3 = profileActivity.O;
-                view3.setTag(-33024);
-                fh5Var = view3;
-                break;
-            case 15:
-                view2 = new ku8(this, context, profileActivity.A0);
-                fh5Var = view2;
-                break;
-            case 17:
-                fh5Var = new job(context, profileActivity.A0);
-                break;
-            case 18:
-            case 24:
-                View qx8Var = new qx8(i == 18 ? (byte) 0 : (byte) 1, profileActivity.A0, context);
-                asb.h(brb.d6, profileActivity.A0, qx8Var);
-                fh5Var = qx8Var;
-                break;
-            case 20:
-                fh5Var = new xnb(18, profileActivity.A0, context, false);
-                break;
-            case 21:
-                View gx8Var = new gx8(context, profileActivity.A0);
-                asb.h(brb.d6, profileActivity.A0, gx8Var);
-                fh5Var = gx8Var;
-                break;
-            case 22:
-                View ju8Var = new ju8(context, profileActivity.A0);
-                asb.h(brb.d6, profileActivity.A0, ju8Var);
-                fh5Var = ju8Var;
-                break;
-            case 23:
-                fh5Var = new bu8(profileActivity);
-                break;
-            case 25:
-                FrameLayout frameLayout = new FrameLayout(context);
-                c61 c61Var = new c61(profileActivity.A0, context, true);
-                c61Var.f();
-                c61Var.i(nd6.M0(2131746403, null), false, true);
-                c61Var.setOnClickListener(new zt8(this, r6));
-                frameLayout.addView(c61Var, dve.d(-1, 48.0f, op7.D1, 18.0f, 14.0f, 18.0f, 14.0f));
-                asb.h(brb.d6, profileActivity.A0, frameLayout);
-                view2 = frameLayout;
-                fh5Var = view2;
-                break;
-            case 26:
-                fh5Var = new job(context, profileActivity.A0);
-                break;
-            case 27:
-                fh5Var = new zb(context, profileActivity.A0);
-                break;
-            case 28:
-                View w72Var = new w72(context, (byte) 21);
-                w72Var.setTag(-33024);
-                fh5Var = w72Var;
-                break;
-            case 32:
-                fh5Var = new wu8(profileActivity, context);
-                break;
-            case 33:
-                fh5Var = new gp2(context, profileActivity.A0);
-                break;
-            case 34:
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                c61 c61Var2 = new c61(profileActivity.A0, context, true);
-                c61Var2.f();
-                c61Var2.i(nd6.M0(2131754298, null), false, true);
-                c61Var2.setOnClickListener(new zt8(this, b));
-                frameLayout2.addView(c61Var2, dve.d(-1, 48.0f, op7.D1, 18.0f, 10.0f, 18.0f, 10.0f));
-                frameLayout2.setBackgroundColor(brb.v0(brb.d6, profileActivity.A0));
-                view2 = frameLayout2;
-                fh5Var = view2;
-                break;
-            case 35:
-                i2 = ((e) profileActivity).currentAccount;
-                fh5Var = new dd(i2, profileActivity.A0, context);
-                break;
-        }
-        if (i != 13) {
-            fh5Var.setLayoutParams(new ja9(-1, -2));
-        }
-        return new e99(fh5Var);
-    }
-
-    @Override // aa9
-    public final void y(xa9 xa9Var) {
-        View view = xa9Var.a;
-        ProfileActivity profileActivity = this.e;
-        if (view == profileActivity.O) {
-            profileActivity.Q = true;
-        }
-        if (view instanceof dob) {
-            ((dob) view).a.setLoading(profileActivity.t5);
-            ((dob) view).b.setLoading(profileActivity.t5);
-        }
-    }
-
-    @Override // aa9
-    public final void z(xa9 xa9Var) {
-        View view = xa9Var.a;
-        ProfileActivity profileActivity = this.e;
-        if (view == profileActivity.O) {
-            profileActivity.Q = false;
-        }
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        Context context = this.h;
+        View kg5Var = i != 0 ? i != 1 ? new kg5(context, 16) : new m65(context, null) : new rea(context);
+        kg5Var.setLayoutParams(new z99(-1, -2));
+        return new v89(kg5Var);
     }
 }

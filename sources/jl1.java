@@ -1,96 +1,84 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public enum jl1 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(new int[]{0, 2}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(new int[]{1, 3}, "ISO-8859-1"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(4, "ISO-8859-2"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59(5, "ISO-8859-3"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF73(6, "ISO-8859-4"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF87(7, "ISO-8859-5"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF106(8, "ISO-8859-6"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF125(9, "ISO-8859-7"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF144(10, "ISO-8859-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(11, "ISO-8859-9"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF180(12, "ISO-8859-10"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF197(13, "ISO-8859-11"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF218(15, "ISO-8859-13"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF237(16, "ISO-8859-14"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF256(17, "ISO-8859-15"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF277(18, "ISO-8859-16"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF296(20, "Shift_JIS"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF315(21, "windows-1250"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF334(22, "windows-1251"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF353(23, "windows-1252"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF372(24, "windows-1256"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF393(25, "UTF-16BE", "UnicodeBig"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF412(26, "UTF-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, op7.z2}, "US-ASCII"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF457(new int[]{28}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF480(29, "GB2312", "EUC_CN", "GBK"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF499(30, "EUC-KR");
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jl1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cv1 b;
+    public final /* synthetic */ String c;
 
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
+    public /* synthetic */ jl1(cv1 cv1Var, String str, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = str;
+    }
 
-    static {
-        for (jl1 jl1Var : values()) {
-            if (Charset.isSupported(jl1Var.name())) {
-                for (int i : jl1Var.a) {
-                    c.put(Integer.valueOf(i), jl1Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                cv1 cv1Var = this.b;
+                String str = this.c;
+                cv1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    cv1Var.getMessagesController().M4(str, cv1Var.f);
+                    break;
+                } else {
+                    cv1Var.getSendMessagesHelper().q0(caa.b("/start", cv1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    break;
                 }
-                d.put(jl1Var.name(), jl1Var);
-                for (String str : jl1Var.b) {
-                    d.put(str, jl1Var);
+                break;
+            case 1:
+                this.b.Ba(this.c);
+                break;
+            case 2:
+                this.b.V8(this.c);
+                break;
+            case 3:
+                this.b.sa(this.c, false);
+                break;
+            case 4:
+                cv1 cv1Var2 = this.b;
+                String str2 = this.c;
+                cv1Var2.getClass();
+                cv1Var2.presentFragment(new zwc(str2));
+                break;
+            case 5:
+                cv1 cv1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = cv1Var3.getMessagesController().l4.O1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
                 }
-            }
+                n01.w(cv1Var3.getParentActivity(), str4 + Uri.encode(str3), false);
+                break;
+            case 6:
+                n01.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 7:
+                cv1 cv1Var4 = this.b;
+                gl.g(this.c);
+                e31.b0(cv1Var4).i(sc6.M0(2131747014, null)).j();
+                break;
+            case 8:
+                this.b.W8(this.c);
+                break;
+            case 9:
+                n01.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 10:
+                cv1 cv1Var5 = this.b;
+                gl.g(this.c);
+                e31.b0(cv1Var5).i(sc6.M0(2131747014, null)).j();
+                break;
+            default:
+                n01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                break;
         }
-    }
-
-    jl1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static jl1 a(Charset charset) {
-        return (jl1) d.get(charset.name());
-    }
-
-    jl1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
     }
 }

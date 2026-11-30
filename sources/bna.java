@@ -1,113 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
 import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class bna {
-    public final cna a;
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public bna(Context context, ShortcutInfo shortcutInfo) {
-        k98[] k98VarArr;
-        String string;
-        cna cnaVar = new cna();
-        this.a = cnaVar;
-        cnaVar.a = context;
-        cnaVar.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        cnaVar.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        cnaVar.d = shortcutInfo.getActivity();
-        cnaVar.e = shortcutInfo.getShortLabel();
-        cnaVar.f = shortcutInfo.getLongLabel();
-        cnaVar.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
+    public bna(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
         }
-        cnaVar.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        yf6 yf6Var = null;
-        if (extras == null || !extras.containsKey("extraPersonCount")) {
-            k98VarArr = null;
-        } else {
-            int i = extras.getInt("extraPersonCount");
-            k98VarArr = new k98[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                k98 k98Var = new k98();
-                k98Var.a = string2;
-                k98Var.b = null;
-                k98Var.c = string3;
-                k98Var.d = string4;
-                k98Var.e = z;
-                k98Var.f = z2;
-                k98VarArr[i2] = k98Var;
-                i2 = i3;
-            }
-        }
-        cnaVar.i = k98VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        cna cnaVar2 = this.a;
-        if (i4 < 29) {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                yf6Var = new yf6(string);
-            }
-        } else if (shortcutInfo.getLocusId() != null) {
-            LocusId locusId = shortcutInfo.getLocusId();
-            oze.a(locusId, "locusId cannot be null");
-            String id = locusId.getId();
-            if (TextUtils.isEmpty(id)) {
-                no5.i("id cannot be empty");
-                throw null;
-            }
-            yf6Var = new yf6(id);
-        }
-        cnaVar2.k = yf6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
     }
 
-    public final cna a() {
-        cna cnaVar = this.a;
-        if (TextUtils.isEmpty(cnaVar.e)) {
-            no5.i("Shortcut must have a non-empty label");
-            return null;
+    public final bna a() {
+        return new bna(new Random(this.a.nextLong()));
+    }
+
+    public final bna b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-        Intent[] intentArr = cnaVar.c;
-        if (intentArr != null && intentArr.length != 0) {
-            return cnaVar;
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 >= i2 || i6 != iArr2[i5]) {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            } else {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            }
         }
-        no5.i("Shortcut must have an intent");
-        return null;
+        return new bna(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 >= 0) {
+            return this.b[i2];
+        }
+        return -1;
+    }
+
+    public bna() {
+        this(new Random());
+    }
+
+    public bna(Random random) {
+        this(new int[0], random);
     }
 }

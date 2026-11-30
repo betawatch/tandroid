@@ -1,38 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ze0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sv4 b;
-    public final /* synthetic */ Object c;
+import android.graphics.Point;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ ze0(sv4 sv4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = sv4Var;
-        this.c = obj;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ze0 extends c4 {
+    public static final Parcelable.Creator<ze0> CREATOR = new zgd((byte) 14);
+    public re0 E;
+    public byte[] F;
+    public boolean G;
+    public int a;
+    public String b;
+    public String c;
+    public int d;
+    public Point[] e;
+    public se0 f;
+    public ve0 h;
+    public we0 n;
+    public ye0 r;
+    public xe0 s;
+    public te0 w;
+    public pe0 x;
+    public qe0 y;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        sv4 sv4Var = this.b;
-        switch (b) {
-            case 0:
-                if (sv4Var.a == 0) {
-                    sv4Var.t(obj);
-                    break;
-                }
-                break;
-            default:
-                int i = sv4Var.a - 1;
-                sv4Var.a = i;
-                if (i == 0) {
-                    sv4Var.t(obj);
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        int i2 = this.a;
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        a1f.l(parcel, 3, this.b);
+        a1f.l(parcel, 4, this.c);
+        int i3 = this.d;
+        a1f.q(parcel, 5, 4);
+        parcel.writeInt(i3);
+        a1f.o(parcel, 6, this.e, i);
+        a1f.k(parcel, 7, this.f, i);
+        a1f.k(parcel, 8, this.h, i);
+        a1f.k(parcel, 9, this.n, i);
+        a1f.k(parcel, 10, this.r, i);
+        a1f.k(parcel, 11, this.s, i);
+        a1f.k(parcel, 12, this.w, i);
+        a1f.k(parcel, 13, this.x, i);
+        a1f.k(parcel, 14, this.y, i);
+        a1f.k(parcel, 15, this.E, i);
+        a1f.c(parcel, 16, this.F);
+        boolean z = this.G;
+        a1f.q(parcel, 17, 4);
+        parcel.writeInt(z ? 1 : 0);
+        a1f.s(parcel, r);
     }
 }

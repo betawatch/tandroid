@@ -1,101 +1,71 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.json.JSONObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bu0 implements RequestDelegate {
+public final /* synthetic */ class bu0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ku0 b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ rv0 b;
 
-    public /* synthetic */ bu0(ku0 ku0Var, long j, byte b) {
+    public /* synthetic */ bu0(rv0 rv0Var, byte b) {
         this.a = b;
-        this.b = ku0Var;
-        this.c = j;
+        this.b = rv0Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        rv0 rv0Var = this.b;
+        switch (b) {
             case 0:
-                final byte b = 1;
-                final ku0 ku0Var = this.b;
-                final long j = this.c;
-                hm.c3(new Runnable() { // from class: du0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
-                        TLObject tLObject2 = tLObject;
-                        ku0 ku0Var2 = ku0Var;
-                        switch (b2) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = ku0Var2.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j2), null);
-                                }
-                                ku0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                op7.f(ku0Var2.a).k(op7.D3, Long.valueOf(j2));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = ku0Var2.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j2), null);
-                                }
-                                ku0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                op7.f(ku0Var2.a).k(op7.D3, Long.valueOf(j2));
-                                break;
-                        }
+                uu0 uu0Var = rv0Var.c;
+                if (uu0Var != null) {
+                    uu0Var.b();
+                }
+                LaunchActivity.K();
+                break;
+            case 1:
+                if (rv0Var.T) {
+                    rv0Var.T = false;
+                    uu0 uu0Var2 = rv0Var.c;
+                    if (uu0Var2 != null) {
+                        uu0Var2.t(false);
                     }
-                });
+                }
+                rv0Var.a();
+                rv0Var.O = false;
+                rv0Var.Q = 0L;
+                rv0Var.U = false;
+                nv0 nv0Var = rv0Var.a;
+                if (nv0Var != null) {
+                    nv0Var.onResume();
+                    rv0Var.a.reload();
+                    break;
+                }
                 break;
             default:
-                final byte b2 = 0;
-                final ku0 ku0Var2 = this.b;
-                final long j2 = this.c;
-                hm.c3(new Runnable() { // from class: du0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        long j22 = j2;
-                        TLObject tLObject2 = tLObject;
-                        ku0 ku0Var22 = ku0Var2;
-                        switch (b22) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = ku0Var22.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j22), null);
-                                }
-                                ku0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                op7.f(ku0Var22.a).k(op7.D3, Long.valueOf(j22));
-                                break;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = ku0Var22.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j22), null);
-                                }
-                                ku0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                op7.f(ku0Var22.a).k(op7.D3, Long.valueOf(j22));
-                                break;
+                pv0 pv0Var = rv0Var.K0;
+                tq0 tq0Var = rv0Var.l0;
+                tq0Var.getClass();
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    jSONObject.put("available", tq0Var.c());
+                    if (tq0Var.c()) {
+                        jSONObject.put("access_requested", tq0Var.d);
+                        if (tq0Var.d) {
+                            if (tq0Var.e && tq0Var.a()) {
+                                z = true;
+                            }
+                            jSONObject.put("access_granted", z);
                         }
                     }
-                });
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                }
+                rv0Var.u(pv0Var, "location_checked", jSONObject);
                 break;
         }
     }

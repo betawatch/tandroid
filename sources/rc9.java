@@ -1,25 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xc9 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rc9 extends gy2 {
-    public cm7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ sc9 c;
-    public int d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc9(sc9 sc9Var, gy2 gy2Var) {
-        super(gy2Var);
-        this.c = sc9Var;
+    public /* synthetic */ rc9(xc9 xc9Var, byte b) {
+        this.a = b;
+        this.b = xc9Var;
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xc9 xc9Var = this.b;
+        switch (b) {
+            case 0:
+                wc9 wc9Var = xc9Var.a;
+                if (wc9Var != null) {
+                    wc9Var.u();
+                    break;
+                }
+                break;
+            case 1:
+                xc9Var.c.a(xc9Var.r);
+                vc9 vc9Var = xc9Var.d;
+                vc9Var.getClass();
+                vc9Var.postRunnable(new uc9(vc9Var, (byte) 1));
+                xc9Var.d = null;
+                break;
+            default:
+                xc9Var.c.q(xc9Var.y);
+                break;
+        }
     }
 }

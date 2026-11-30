@@ -2,49 +2,37 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Locale;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum v54 implements Parcelable {
-    b(9),
-    c(11),
-    d(18),
-    e(19),
-    f(20),
-    h(23),
-    n(27),
-    r(28),
-    s(29),
-    w(30),
-    x(35),
-    y(36);
+public final class v54 extends c4 {
+    public static final Parcelable.Creator<v54> CREATOR = new zgd((byte) 12);
+    public String a;
+    public String b;
 
-    public static final Parcelable.Creator<v54> CREATOR = new wnf(7);
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    v54(int i) {
-        this.a = i;
-    }
-
-    public static v54 a(int i) {
-        for (v54 v54Var : values()) {
-            if (i == v54Var.a) {
-                return v54Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof v54) {
+            v54 v54Var = (v54) obj;
+            if (txe.a(this.a, v54Var.a) && txe.a(this.b, v54Var.b)) {
+                return true;
             }
         }
-        Locale locale = Locale.US;
-        throw new u54(te4.n(i, "Error code ", " is not supported"));
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.l(parcel, 2, this.b);
+        a1f.s(parcel, r);
     }
 }

@@ -1,30 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q55 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i45 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class q55 extends fwd {
+    public final /* synthetic */ d51 a;
 
-    public /* synthetic */ q55(i45 i45Var, String str, byte b) {
-        this.a = b;
-        this.b = i45Var;
-        this.c = str;
+    public q55(d51 d51Var) {
+        this.a = d51Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        i45 i45Var = this.b;
-        switch (b) {
-            case 0:
-                i45Var.a(str);
-                break;
-            default:
-                i45Var.a(str);
-                break;
-        }
+    @Override // fwd, ix0
+    public final boolean y() {
+        return !this.a.R;
     }
 }

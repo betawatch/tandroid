@@ -1,42 +1,56 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class nte {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : str;
+public final class nte extends c4 {
+    public static final Parcelable.Creator<nte> CREATOR = new d6e((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public nte(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
+    public final boolean equals(Object obj) {
+        Object obj2;
+        String str;
+        if (this == obj) {
+            return true;
         }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return bq1.m(1, list);
-        }
-        no5.n();
-        return null;
-    }
-
-    public static void c(List list, bm8 bm8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (bm8Var.apply(list.get(size))) {
-                list.remove(size);
+        if (obj != null && nte.class == obj.getClass()) {
+            nte nteVar = (nte) obj;
+            if (this.b == nteVar.b && this.c == nteVar.c && ((str = this.a) == (obj2 = nteVar.a) || (str != null && str.equals(obj2)))) {
+                return true;
             }
         }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return b00.k(ks2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        a1f.s(parcel, r);
     }
 }

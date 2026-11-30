@@ -1,121 +1,145 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.Log;
-import j$.util.DesugarArrays;
-import j$.util.Optional;
-import j$.util.function.Function$-CC;
-import java.io.File;
-import java.io.IOException;
-import java.io.StringReader;
-import java.util.function.Function;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLRPC;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x00 implements Function {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x00 implements View.OnClickListener {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ x00(byte b) {
         this.a = b;
     }
 
-    public final /* synthetic */ Function andThen(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.Function
-    public final Object apply(Object obj) {
-        String lambda$poll$9;
-        long j;
-        int[] array;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
-            case 1:
-                return Long.valueOf(fh3.n((TLRPC.Peer) obj));
-            case 2:
-                return Long.valueOf(((s67) obj).Z0());
-            case 3:
-                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
-                return lambda$poll$9;
-            case 4:
-                String name = ((File) obj).getName();
-                name.getClass();
-                if (name.equals("trigger-type-anomaly")) {
-                    return 8;
-                }
-                return !name.equals("trigger-type-oom") ? 0 : 7;
-            case 5:
-                File file = (File) obj;
-                try {
-                    j13 j13Var = l13.g;
-                    String f = l13.f(file);
-                    j13Var.getClass();
-                    try {
-                        JsonReader jsonReader = new JsonReader(new StringReader(f));
-                        try {
-                            k90 h = j13.h(jsonReader);
-                            jsonReader.close();
-                            return Optional.of(h);
-                        } catch (Throwable th) {
-                            try {
-                                jsonReader.close();
-                            } catch (Throwable th2) {
-                                th.addSuppressed(th2);
-                            }
-                            throw th;
-                        }
-                    } catch (IllegalStateException e) {
-                        throw new IOException(e);
+                if (!MediaController.z().B0) {
+                    if (!MediaController.z().G()) {
+                        MediaController.z().V(MediaController.z().v0, true);
+                        break;
+                    } else {
+                        MediaController.z().W(MediaController.z().v0);
+                        break;
                     }
-                } catch (IOException e2) {
-                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
-                    return Optional.empty();
                 }
+                break;
+            case 1:
+                break;
+            case 2:
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.presentFragment(new PremiumPreviewFragment(0, "contact"));
+                    break;
+                }
+                break;
+            case 3:
+                yx4.g1(false, null);
+                break;
+            case 4:
+                ArrayList arrayList = ExternalActionActivity.y;
+                break;
+            case 5:
             case 6:
-                return Integer.valueOf(((s67) obj).e1());
+                break;
             case 7:
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
-                if (channelParticipant == null) {
-                    return null;
+                float[] fArr = FragmentContextView.W0;
+                MediaController z = MediaController.z();
+                bic bicVar = z.F0;
+                if (bicVar != null) {
+                    bicVar.r0(false);
                 }
-                return channelParticipant.banned_rights;
+                z.q0();
+                z.i();
+                y57 y57Var = z.v0;
+                if (y57Var != null) {
+                    ep7 f = ep7.f(y57Var.K1);
+                    y57 y57Var2 = z.v0;
+                    f.k(ep7.g2, Integer.valueOf(y57Var2 != null ? y57Var2.e1() : 0));
+                    break;
+                }
+                break;
             case 8:
-                return Long.valueOf(fh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                PhotoViewer.q0().b(1.0f, 0.0f, 0.0f, false);
+                break;
             case 9:
-                return Long.valueOf(fh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                String str = LaunchActivity.C1;
+                break;
             case 10:
-                return ((mz2) obj).a;
-            case 11:
-                String str = (String) obj;
-                Pattern pattern = Utilities.a;
-                try {
-                    j = Long.parseLong(str);
-                } catch (Exception unused) {
-                    j = 0;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new otc());
+                    break;
                 }
-                return Long.valueOf(j);
+                break;
+            case 11:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new otc());
+                    break;
+                }
+                break;
             case 12:
-                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new nn((byte) 8)).toArray();
-                return array;
+                PhotoViewer.q0().b(1.0f, 0.0f, 0.0f, false);
+                break;
             case 13:
-                return String.valueOf((Long) obj);
+                RectF rectF = ProfileActivity.Z6;
+                try {
+                    view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
+                    break;
+                } catch (ActivityNotFoundException e) {
+                    yc4.g(e, true);
+                    return;
+                }
             case 14:
-                return ye7.W2((int[]) obj);
             case 15:
-                return ((mz2) obj).a;
+                break;
+            case 16:
+                ((bh2) view).c(!r5.b(), true);
+                break;
             default:
-                return ((u7c) obj).b;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance == null) {
+                    wnc.b();
+                    break;
+                } else {
+                    sharedInstance.hangUp();
+                    break;
+                }
         }
     }
 
-    public final /* synthetic */ Function compose(Function function) {
-        byte b = this.a;
-        return Function$-CC.$default$compose(this, function);
+    public /* synthetic */ x00(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(View view) {
+    }
+
+    private final void c(View view) {
+    }
+
+    private final void d(View view) {
+    }
+
+    private final void e(View view) {
     }
 }

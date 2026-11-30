@@ -1,69 +1,66 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class c39 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ e39 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class c39 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ k42 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ i39 c;
+    public final /* synthetic */ TextView d;
+    public final /* synthetic */ ku0 e;
+    public final /* synthetic */ gfc f;
+    public final /* synthetic */ hd[] g;
+    public final /* synthetic */ View h;
 
-    public c39(e39 e39Var, b39 b39Var) {
-        this.c = e39Var;
-        this.a = e39Var.d(b39Var.b + 4);
-        this.b = b39Var.c;
+    public c39(k42 k42Var, int i, i39 i39Var, TextView textView, ku0 ku0Var, gfc gfcVar, hd[] hdVarArr, View view) {
+        this.a = k42Var;
+        this.b = i;
+        this.c = i39Var;
+        this.d = textView;
+        this.e = ku0Var;
+        this.f = gfcVar;
+        this.g = hdVarArr;
+        this.h = view;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            w3d.j("buffer");
-            return 0;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
+        k42 k42Var = this.a;
+        String obj = k42Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            gl.A3(k42Var);
+            return true;
         }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
+        j39 f = j39.f(this.b);
+        i39 i39Var = this.c;
+        int i2 = i39Var == null ? -1 : i39Var.a;
+        i39 d = f.d(obj);
+        if (d != null && d.a != i2) {
+            gl.A3(k42Var);
+            this.d.setText(sc6.M0(2131752635, null));
+            this.e.a(Boolean.TRUE);
+            return true;
         }
-        if (i2 > i3) {
-            i2 = i3;
+        this.f.a(obj);
+        hd[] hdVarArr = this.g;
+        hd hdVar = hdVarArr[0];
+        if (hdVar != null) {
+            hdVar.dismiss();
         }
-        int i4 = this.a;
-        e39 e39Var = this.c;
-        int d = e39Var.d(i4);
-        int i5 = d + i2;
-        int i6 = e39Var.b;
-        RandomAccessFile randomAccessFile = e39Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - d;
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+        if (hdVarArr[0] == f39.f) {
+            f39.f = null;
         }
-        this.a = e39Var.d(this.a + i2);
-        this.b -= i2;
-        return i2;
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        e39 e39Var = this.c;
-        RandomAccessFile randomAccessFile = e39Var.a;
-        if (this.b == 0) {
-            return -1;
+        View view = this.h;
+        if (view != null) {
+            view.requestFocus();
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = e39Var.d(this.a + 1);
-        this.b--;
-        return read;
+        return true;
     }
 }

@@ -1,148 +1,54 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.provider.ContactsContract;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rw2 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class vv2 extends LinearLayout {
+    public final de0 a;
 
-    public /* synthetic */ vv2(rw2 rw2Var, byte b) {
-        this.a = b;
-        this.b = rw2Var;
+    public vv2(Context context) {
+        super(context);
+        setOrientation(1);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setImageDrawable(new dc6(de0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", gl.M(110.0f), gl.M(110.0f)));
+        if (!gl.P1()) {
+            addView(de0Var, que.r(ep7.u1, ep7.u1, 49));
+        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        nrb.X(textView, pqb.G6, null);
+        textView.setGravity(1);
+        textView.setText(sc6.M0(2131747942, null));
+        textView.setTypeface(gl.o());
+        addView(textView, que.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        nrb.X(textView2, pqb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(sc6.M0(2131747941, null));
+        textView2.setMaxWidth(gl.M(260.0f));
+        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
+        addView(textView2, que.t(-2, -2, 49, 0, 0, 0, 19));
+        d51 d51Var = new d51(null, context, true);
+        d51Var.setUseWrapContent(true);
+        d51Var.f();
+        d51Var.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new fn2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) sc6.M0(2131748029, null));
+        d51Var.i(spannableStringBuilder, false, true);
+        addView(d51Var, que.r(-2, 44, 49));
     }
 
-    private final void a() {
-        rw2 rw2Var = this.b;
-        if (rw2Var.f0.isEmpty() && !rw2Var.h) {
-            rw2Var.A(0L, true);
-            return;
-        }
-        synchronized (rw2Var.c) {
-            rw2Var.b = false;
-        }
-    }
-
-    private final void b() {
-        rw2 rw2Var = this.b;
-        synchronized (rw2Var.c) {
-            rw2Var.b = false;
-        }
-        rw2Var.getNotificationCenter().k(op7.N, new Object[0]);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z = true;
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                rw2 rw2Var = this.b;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    for (int i = 0; i < accountsByType.length; i++) {
-                        Account account = accountsByType[i];
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < 4) {
-                                TLRPC.User f = aec.h(i2).f();
-                                if (f != null) {
-                                    if (account.name.equals("" + f.id)) {
-                                        if (i2 == rw2Var.currentAccount) {
-                                            rw2Var.a = account;
-                                        }
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                try {
-                                    accountManager.removeAccount(accountsByType[i], null, null);
-                                } catch (Exception unused) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable unused2) {
-                }
-                if (rw2Var.getUserConfig().o()) {
-                    synchronized (rw2Var.c) {
-                        if (!rw2Var.b) {
-                            rw2Var.b = true;
-                            Utilities.d.c(new vv2(rw2Var, (byte) 5));
-                        }
-                    }
-                    if (rw2Var.a == null) {
-                        try {
-                            Account account2 = new Account("" + rw2Var.getUserConfig().e(), "org.telegram.messenger");
-                            rw2Var.a = account2;
-                            accountManager.addAccountExplicitly(account2, "", null);
-                            return;
-                        } catch (Exception unused3) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                rw2 rw2Var2 = this.b;
-                if (f21.a) {
-                    fd4.b("force import contacts");
-                }
-                rw2Var2.F(new HashMap(), true, true, true, true, false, false);
-                return;
-            case 2:
-                this.b.A(0L, false);
-                return;
-            case 3:
-                rw2 rw2Var3 = this.b;
-                if (rw2Var3.e()) {
-                    if (f21.a) {
-                        fd4.b("detected contacts change");
-                    }
-                    rw2Var3.F(rw2.q(rw2Var3.Z), true, false, true, false, true, false);
-                    return;
-                }
-                return;
-            case 4:
-                rw2 rw2Var4 = this.b;
-                rw2Var4.s = false;
-                rw2Var4.n0 = 0;
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                rw2 rw2Var5 = this.b;
-                try {
-                    if (rw2.w()) {
-                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new pw2(rw2Var5));
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused4) {
-                    return;
-                }
-            case 7:
-                b();
-                return;
-            case 8:
-                nh7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.c(new ng7(messagesStorage, z, b));
-                return;
-            default:
-                rw2 rw2Var6 = this.b;
-                rw2Var6.n = true;
-                rw2Var6.getNotificationCenter().k(25, new Object[0]);
-                return;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new j49(R.raw.utyan_empty, gl.M(110.0f), gl.M(110.0f)));
     }
 }

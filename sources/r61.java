@@ -1,52 +1,54 @@
 // default package
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class r61 {
-    public static final String b = po2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r61 extends nx0 {
+    public static final /* synthetic */ int m1 = 0;
+    public final /* synthetic */ byte l1;
 
-    public r61() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = po2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r61(int i, kqb kqbVar, Context context, boolean z) {
+        super(i, kqbVar, context, z);
+        this.l1 = (byte) 2;
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    @Override // nx0
+    public final boolean E() {
+        switch (this.l1) {
+            case 0:
+                return false;
+            default:
+                return super.E();
+        }
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // nx0
+    public final void p0() {
+        switch (this.l1) {
+            case 2:
+                super.p0();
+                try {
+                    int v0 = pqb.v0(pqb.h5, this.J0);
+                    if (this.H0 != v0) {
+                        K(v0);
+                        break;
+                    }
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+                break;
+            default:
+                super.p0();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r61(byte b, Context context, boolean z) {
+        super(context, z);
+        this.l1 = b;
     }
 }

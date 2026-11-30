@@ -1,24 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wb3 extends rh0 {
-    public final vb3 d;
+public final /* synthetic */ class wb3 implements rl8 {
+    public final /* synthetic */ byte a;
 
-    public wb3(vb3 vb3Var, long j, long j2) {
-        super(j, j2);
-        this.d = vb3Var;
-    }
-
-    @Override // eo6
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override // eo6
-    public final long c() {
-        b();
-        return this.d.d(this.c);
+    @Override // rl8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                if (((Map.Entry) obj).getKey() != null) {
+                    break;
+                }
+                break;
+            case 1:
+                if (((String) obj) != null) {
+                    break;
+                }
+                break;
+            default:
+                qs5 qs5Var = (qs5) obj;
+                if (qs5Var.b.equals("com.apple.iTunes") && qs5Var.c.equals("iTunSMPB")) {
+                    break;
+                }
+                break;
+        }
+        return true;
     }
 }

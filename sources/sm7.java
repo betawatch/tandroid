@@ -1,19 +1,19 @@
 // default package
 
-import java.io.IOException;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sm7 extends Exception {
-    public final int a;
+public final class sm7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final hw2 a;
 
-    public sm7(String str) {
-        super(str);
-        this.a = 13;
+    public sm7(hw2 hw2Var) {
+        this.a = hw2Var;
     }
 
-    public sm7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
     }
 }

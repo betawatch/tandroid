@@ -1,110 +1,73 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class gha extends Drawable {
-    public final Paint a;
-    public final q49 b;
-    public final Drawable c;
-    public final wqb d;
-    public int e;
-    public int f;
-    public int g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class gha extends FrameLayout {
+    public final de0 a;
+    public final yga b;
+    public final TextView c;
+    public long d;
+    public long e;
+    public final int f;
+    public final kqb h;
 
-    public gha(Context context, View view, boolean z, int i, wqb wqbVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = op7.d4;
-        this.d = wqbVar;
-        this.e = brb.v0(brb.Yk, wqbVar);
-        this.f = brb.v0(brb.Zk, wqbVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, hm.L(56.0f), hm.L(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        if (!z) {
-            this.b = null;
-            Drawable e = b10.e(context, i);
-            this.c = e;
-            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            return;
-        }
-        q49 q49Var = new q49(R.raw.story_repost, hm.L(42.0f), hm.L(42.0f), true, null);
-        this.b = q49Var;
-        q49Var.M(view);
-        hm.d3(new zl1(q49Var, (byte) 8), 450L);
-        this.c = null;
+    public gha(Context context, kqb kqbVar) {
+        super(context);
+        this.f = pdc.t0;
+        this.h = kqbVar;
+        setWillNotDraw(false);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setRoundRadius(gl.M(28.0f));
+        addView(de0Var, que.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        nrb.X(textView, pqb.j5, kqbVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, que.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new yga(this, kqbVar, (byte) 1);
+        int i = pqb.i6;
+        Drawable Y = pqb.Y(pqb.w0(null, i, false), gl.M(2.0f), gl.M(2.0f));
+        jrb M = nrb.M(i);
+        setBackground(Y);
+        nrb.j(this, Y, null, M, null);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        wqb wqbVar = this.d;
-        try {
-            int v0 = brb.v0(brb.Yk, wqbVar);
-            int v02 = brb.v0(brb.Zk, wqbVar);
-            if (v0 != this.e || v02 != this.f) {
-                this.e = v0;
-                this.f = v02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, hm.L(56.0f), hm.L(56.0f), new int[]{v0, v02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = hm.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        int L = hm.L(drawable != null ? 20.0f : 15.0f);
-        Rect rect = hm.Q;
-        rect.set(getBounds().centerX() - L, getBounds().centerY() - L, getBounds().centerX() + L, getBounds().centerY() + L);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
-        }
+    public long getCurrentDialog() {
+        return this.d;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hm.L(56.0f);
+    public long getCurrentTopic() {
+        return this.e;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hm.L(56.0f);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(103.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setAsNewBotForumTopic(boolean z) {
+        this.c.setText(sc6.M0(z ? 2131745155 : 2131745154, null));
+        de0 de0Var = this.a;
+        de0Var.setAnimatedEmojiDrawable(null);
+        mp4 mp4Var = new mp4(mp4.k[0]);
+        u36 u36Var = new u36(1, null);
+        u36Var.a("");
+        u36Var.i = 1.8f;
+        in2 in2Var = new in2(mp4Var, u36Var, 0, 0);
+        in2Var.x = true;
+        de0Var.setImageDrawable(in2Var);
     }
 }

@@ -1,90 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ag0 extends k33 {
-    public final ljd b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface ag0 {
+    void a(boolean z);
 
-    public ag0(ljd ljdVar) {
-        super((byte) 2);
-        this.b = ljdVar;
-    }
+    void b(boolean z);
 
-    @Override // k33
-    public final void d() {
-        super.d();
-        this.b.l();
-    }
+    View d();
 
-    public final SparseArray h(wn3 wn3Var) {
-        zf0[] zf0VarArr;
-        if (wn3Var == null) {
-            no5.i("No frame supplied.");
-            return null;
-        }
-        ukf b = ukf.b(wn3Var);
-        Bitmap bitmap = (Bitmap) wn3Var.d;
-        ljd ljdVar = this.b;
-        if (bitmap != null) {
-            if (ljdVar.k()) {
-                try {
-                    gt7 gt7Var = new gt7(bitmap);
-                    zcf zcfVar = (zcf) ljdVar.m();
-                    hze.h(zcfVar);
-                    Parcel a = zcfVar.a();
-                    int i = evd.a;
-                    a.writeStrongBinder(gt7Var);
-                    evd.a(a, b);
-                    Parcel S = zcfVar.S(a, 2);
-                    zf0[] zf0VarArr2 = (zf0[]) S.createTypedArray(zf0.CREATOR);
-                    S.recycle();
-                    zf0VarArr = zf0VarArr2;
-                } catch (RemoteException e) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
-                    zf0VarArr = new zf0[0];
-                }
-            } else {
-                zf0VarArr = new zf0[0];
-            }
-            if (zf0VarArr == null) {
-                no5.i("Internal barcode detector error; check logcat output.");
-                return null;
-            }
-        } else {
-            ByteBuffer v = wn3Var.v();
-            hze.h(v);
-            if (ljdVar.k()) {
-                try {
-                    gt7 gt7Var2 = new gt7(v);
-                    zcf zcfVar2 = (zcf) ljdVar.m();
-                    hze.h(zcfVar2);
-                    Parcel a2 = zcfVar2.a();
-                    int i2 = evd.a;
-                    a2.writeStrongBinder(gt7Var2);
-                    evd.a(a2, b);
-                    Parcel S2 = zcfVar2.S(a2, 1);
-                    zf0[] zf0VarArr3 = (zf0[]) S2.createTypedArray(zf0.CREATOR);
-                    S2.recycle();
-                    zf0VarArr = zf0VarArr3;
-                } catch (RemoteException e2) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
-                    zf0VarArr = new zf0[0];
-                }
-            } else {
-                zf0VarArr = new zf0[0];
-            }
-        }
-        SparseArray sparseArray = new SparseArray(zf0VarArr.length);
-        for (zf0 zf0Var : zf0VarArr) {
-            sparseArray.append(zf0Var.b.hashCode(), zf0Var);
-        }
-        return sparseArray;
-    }
+    void dismiss();
+
+    int e(int i);
+
+    boolean f();
+
+    void g(int i);
+
+    boolean h();
+
+    e31 j();
+
+    void n(Runnable runnable);
+
+    void p();
+
+    boolean s();
+
+    boolean u(Dialog dialog);
+
+    boolean z();
 }

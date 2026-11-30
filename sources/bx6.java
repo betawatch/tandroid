@@ -1,77 +1,38 @@
 // default package
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bx6 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+public final class bx6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e44 b;
+    public final /* synthetic */ iw6 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ dx6 e;
 
-    public bx6(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str == null) {
-            w3d.j("id must not be null");
-            throw null;
-        }
-        bundle.putString("id", str);
-        if (str2 != null) {
-            bundle.putString("name", str2);
-        } else {
-            w3d.j("name must not be null");
-            throw null;
-        }
+    public /* synthetic */ bx6(dx6 dx6Var, e44 e44Var, iw6 iw6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = dx6Var;
+        this.b = e44Var;
+        this.c = iw6Var;
+        this.d = arrayList;
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList == null) {
-            no5.i("filters must not be null");
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        iw6 iw6Var = this.c;
+        dx6 dx6Var = this.e;
+        e44 e44Var = this.b;
+        switch (b) {
+            case 0:
+                e44Var.P(dx6Var, iw6Var, arrayList);
+                break;
+            default:
+                e44Var.P(dx6Var, iw6Var, arrayList);
+                break;
         }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            IntentFilter intentFilter = (IntentFilter) obj;
-            if (intentFilter != null) {
-                ArrayList arrayList2 = this.c;
-                if (!arrayList2.contains(intentFilter)) {
-                    arrayList2.add(intentFilter);
-                }
-            }
-        }
-    }
-
-    public final cx6 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new cx6(bundle);
-    }
-
-    public bx6(cx6 cx6Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(cx6Var.a);
-        this.b = cx6Var.c();
-        this.c = cx6Var.b();
-        this.d = cx6Var.a();
     }
 }

@@ -1,25 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class do6 extends yi2 {
-    public final long s;
+public final class do6 {
+    public final /* synthetic */ on6 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ go6 c;
 
-    public do6(p83 p83Var, v83 v83Var, np4 np4Var, int i, Object obj, long j, long j2, long j3, String str) {
-        super(p83Var, v83Var, 1, np4Var, i, obj, j, j2, str);
-        np4Var.getClass();
-        this.s = j3;
-    }
-
-    public long b() {
-        long j = this.s;
-        if (j != -1) {
-            return j + 1;
-        }
-        return -1L;
-    }
-
-    public boolean d() {
-        throw null;
+    public do6(go6 go6Var, on6 on6Var, int i, long j) {
+        this.c = go6Var;
+        this.a = on6Var;
+        this.b = i;
     }
 }

@@ -1,64 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class vy2 extends d2 implements qy2 {
-    public static final uy2 b = new uy2(yk2.b, new ty2((byte) 0));
+import android.view.View;
+import android.view.WindowInsets;
 
-    public vy2() {
-        super(yk2.b);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vy2 implements pr4, it7 {
+    public final /* synthetic */ az2 a;
+
+    public /* synthetic */ vy2(az2 az2Var) {
+        this.a = az2Var;
     }
 
-    public void c(sy2 sy2Var, Runnable runnable) {
-        yc3.d.c(sy2Var, runnable);
+    @Override // it7
+    public final i5d S(View view, i5d i5dVar) {
+        WindowInsets g = i5dVar.g();
+        az2 az2Var = this.a;
+        az2Var.q0(g);
+        az2Var.T1.a(i5dVar.a.f(8).d > 0, true);
+        return i5d.b;
     }
 
-    public boolean d(sy2 sy2Var) {
-        return !(this instanceof sbc);
-    }
-
-    public vy2 e(int i) {
-        tve.a(i);
-        return new k66(this, i);
-    }
-
-    @Override // d2, sy2
-    public final qy2 get(ry2 ry2Var) {
-        qy2 qy2Var;
-        ry2Var.getClass();
-        if (!(ry2Var instanceof uy2)) {
-            if (yk2.b == ry2Var) {
-                return this;
-            }
-            return null;
+    @Override // pr4
+    public final void a(int i) {
+        int min = Math.min(i, gl.M(144.0f));
+        if (i > 0) {
+            min -= gl.M(8.0f);
         }
-        uy2 uy2Var = (uy2) ry2Var;
-        ry2 ry2Var2 = this.a;
-        if ((ry2Var2 == uy2Var || uy2Var.b == ry2Var2) && (qy2Var = (qy2) uy2Var.a.invoke(this)) != null) {
-            return qy2Var;
+        az2 az2Var = this.a;
+        if (az2Var.g2 != min) {
+            az2Var.g2 = min;
+            az2Var.S1.a(min);
+            az2Var.c2.postOnAnimation(new ee2(az2Var, (byte) 18));
         }
-        return null;
-    }
-
-    @Override // d2, sy2
-    public final sy2 minusKey(ry2 ry2Var) {
-        ry2Var.getClass();
-        if (ry2Var instanceof uy2) {
-            uy2 uy2Var = (uy2) ry2Var;
-            ry2 ry2Var2 = this.a;
-            if (ry2Var2 != uy2Var && uy2Var.b != ry2Var2) {
-                return this;
-            }
-            if (((qy2) uy2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (yk2.b != ry2Var) {
-            return this;
-        }
-        return z34.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + ta3.a(this);
     }
 }

@@ -1,163 +1,74 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class lk3 implements tp5 {
-    public final /* synthetic */ bl3 a;
+public final class lk3 extends xnb {
+    public long E;
+    public int F;
+    public int G;
+    public final /* synthetic */ pk3 H;
+    public boolean x;
+    public float y;
 
-    public lk3(bl3 bl3Var) {
-        this.a = bl3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lk3(pk3 pk3Var, Context context) {
+        super(context);
+        this.H = pk3Var;
     }
 
-    @Override // tp5
-    public final void H(float f) {
-        v31 v31Var = this.a.k4;
-        if (v31Var != null) {
-            ((m31) v31Var.e).setProgress(f * 0.9f);
+    @Override // xnb
+    public final void a() {
+        pk3 pk3Var = this.H;
+        Drawable drawable = pk3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = pk3Var.P;
+            int i = this.F;
+            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
         }
     }
 
-    @Override // tp5
-    public final void O(boolean z, boolean z2) {
-        wqb wqbVar;
-        wqb wqbVar2;
-        bl3 bl3Var = this.a;
-        v31 v31Var = bl3Var.k4;
-        if (v31Var != null) {
-            v31Var.b();
-            bl3Var.k4 = null;
-        }
-        Activity parentActivity = bl3Var.getParentActivity();
-        wqbVar = ((e) bl3Var).resourceProvider;
-        m31 m31Var = new m31(parentActivity, wqbVar);
-        l31 l31Var = new l31(m31Var, parentActivity);
-        m31Var.b = l31Var;
-        l31Var.setWillNotDraw(false);
-        m31Var.addView(l31Var, dve.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        df0 df0Var = new df0(parentActivity);
-        m31Var.c = df0Var;
-        df0Var.setRoundRadius(hm.L(14.0f));
-        l31Var.addView(df0Var, dve.e(28, 28, 17));
-        jo joVar = new jo(parentActivity, false, false, false);
-        m31Var.d = joVar;
-        joVar.setTypeface(Typeface.SANS_SERIF);
-        joVar.setTextSize(hm.L(15.0f));
-        joVar.setPadding(0, hm.L(8.0f), 0, hm.L(8.0f));
-        m31Var.addView(joVar, dve.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        m31Var.setTextColor(m31Var.getThemedColor(brb.yj));
-        m31Var.setBackground(m31Var.getThemedColor(brb.wj));
-        if (z) {
-            df0Var.setImageBitmap(bl3Var.h4.r);
-        } else {
-            df0Var.setImageBitmap(PhotoViewer.r0().B4.n());
-        }
-        Activity parentActivity2 = bl3Var.getParentActivity();
-        wqbVar2 = ((e) bl3Var).resourceProvider;
-        t31 t31Var = new t31(wqbVar2, parentActivity2, true);
-        t31Var.e(nd6.M0(2131743183, null));
-        t31Var.b = new ke3(this, (byte) 8);
-        m31Var.setButton(t31Var);
-        m31Var.getButton().setVisibility(8);
-        joVar.c(nd6.M0(z2 ? 2131742391 : 2131742393, null), true, true);
-        v31 b = d41.b0(bl3Var).b(m31Var, -1);
-        bl3Var.k4 = b;
-        b.s = false;
-        b.i(false);
-        v31 v31Var2 = bl3Var.k4;
-        v31Var2.t = true;
-        v31Var2.j();
-    }
-
-    @Override // tp5
-    public final void U(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
-        hm.c3(new Runnable() { // from class: kk3
-            @Override // java.lang.Runnable
-            public final void run() {
-                a aVar;
-                lk3 lk3Var = lk3.this;
-                bl3 bl3Var = lk3Var.a;
-                TLRPC.InputFile inputFile3 = inputFile;
-                TLRPC.InputFile inputFile4 = inputFile2;
-                TLRPC.VideoSize videoSize2 = videoSize;
-                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
-                    bl3Var.i4 = photoSize2.location;
-                    bl3Var.j4 = photoSize.location;
-                } else {
-                    if (bl3Var.i4 == null) {
-                        return;
-                    }
-                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
-                    if (inputFile3 != null) {
-                        tL_photos_uploadProfilePhoto.file = inputFile3;
-                        tL_photos_uploadProfilePhoto.flags |= 1;
-                    }
-                    if (inputFile4 != null) {
-                        tL_photos_uploadProfilePhoto.video = inputFile4;
-                        int i = tL_photos_uploadProfilePhoto.flags;
-                        tL_photos_uploadProfilePhoto.video_start_ts = d;
-                        tL_photos_uploadProfilePhoto.flags = i | 6;
-                    }
-                    if (videoSize2 != null) {
-                        tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
-                        tL_photos_uploadProfilePhoto.flags |= 16;
-                    }
-                    bl3Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new wj1(lk3Var, str, z, (byte) 2));
-                }
-                aVar = ((e) bl3Var).actionBar;
-                aVar.u().requestLayout();
+    @Override // xnb
+    public final void b() {
+        pk3 pk3Var = this.H;
+        Drawable drawable = pk3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * gl.M(3.0f));
+            int i = bounds.left;
+            this.F = i;
+            int i2 = bounds.top;
+            this.G = i2;
+            pk3Var.P.setBounds(i + M, gl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + gl.M(1.0f) + this.G);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.E;
+            if (j > 17) {
+                j = 17;
             }
-        });
-    }
-
-    @Override // tp5
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // tp5
-    public final pf8 getCloseIntoObject() {
-        bl3 bl3Var = this.a;
-        v31 v31Var = bl3Var.k4;
-        if (v31Var == null) {
-            return null;
+            this.E = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (z) {
+                float f2 = f - (j / 664.0f);
+                this.y = f2;
+                if (f2 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
+                }
+            } else {
+                float f3 = (j / 664.0f) + f;
+                this.y = f3;
+                if (f3 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
+                }
+            }
+            getTextView().invalidate();
         }
-        m31 m31Var = (m31) v31Var.e;
-        pf8 pf8Var = new pf8();
-        int[] iArr = new int[2];
-        df0 df0Var = m31Var.c;
-        df0 df0Var2 = m31Var.c;
-        df0Var.getLocationInWindow(iArr);
-        pf8Var.b = iArr[0];
-        pf8Var.c = iArr[1];
-        pf8Var.d = bl3Var.fragmentView;
-        ImageReceiver imageReceiver = df0Var2.getImageReceiver();
-        pf8Var.a = imageReceiver;
-        pf8Var.e = imageReceiver.p();
-        pf8Var.i = 0;
-        pf8Var.h = pf8Var.a.X0;
-        pf8Var.k = df0Var2.getScaleX();
-        return pf8Var;
-    }
-
-    @Override // tp5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // tp5
-    public final boolean w() {
-        return true;
-    }
-
-    @Override // tp5
-    public final void T() {
     }
 }

@@ -1,9 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public interface zx4 {
-    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+public final /* synthetic */ class zx4 implements b94, pz4, ci0 {
+    public final /* synthetic */ vy4 a;
+
+    public /* synthetic */ zx4(vy4 vy4Var) {
+        this.a = vy4Var;
+    }
+
+    @Override // ci0
+    public final void b(gi0 gi0Var, List list) {
+        int i;
+        vy4 vy4Var = this.a;
+        ArrayList arrayList = vy4Var.g2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            cr8 cr8Var = (cr8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    mx4 mx4Var = (mx4) obj;
+                    if (mx4Var.h() != null && mx4Var.h().equals(cr8Var.c)) {
+                        mx4Var.h = cr8Var;
+                        if (mx4Var.f() > j) {
+                            j = mx4Var.f();
+                        }
+                    }
+                }
+            }
+        }
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((mx4) obj2).g = j;
+        }
+        gl.d3(new lm4(vy4Var, (byte) 14));
+    }
+
+    @Override // pz4
+    public final int h() {
+        return pqb.v0(pqb.b6, this.a.J0);
+    }
+
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        vna vnaVar = this.a.u2;
+        if (vnaVar != null) {
+            vnaVar.setTitlesAlpha(f);
+        }
+    }
+
+    @Override // b94
+    public final void v0(float f, int i) {
+    }
 }

@@ -1,37 +1,30 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class uk1 extends qn5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final qn5[] f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class uk1 {
+    public final byte a;
+    public int b;
+    public float c;
+    public float d;
+    public ValueAnimator e;
+    public float f = 0.0f;
+    public final /* synthetic */ wk1 g;
 
-    public uk1(String str, boolean z, boolean z2, String[] strArr, qn5[] qn5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = qn5VarArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public uk1(wk1 wk1Var, int i) {
+        this.g = wk1Var;
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uk1.class != obj.getClass()) {
-            return false;
-        }
-        uk1 uk1Var = (uk1) obj;
-        return this.c == uk1Var.c && this.d == uk1Var.d && this.b.equals(uk1Var.b) && Arrays.equals(this.e, uk1Var.e) && Arrays.equals(this.f, uk1Var.f);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+    public final void a() {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.e = ofFloat;
+        ofFloat.setDuration(600L);
+        this.e.setInterpolator(pf0.D1);
+        this.e.addUpdateListener(new g0(this, (byte) 27));
+        this.e.start();
     }
 }

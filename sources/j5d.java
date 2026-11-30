@@ -1,73 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.View;
+import android.view.Window;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class j5d {
-    public final t5d a;
-    public gs5[] b;
+public class j5d extends b6f {
+    public final Window a;
+    public final gh9 b;
 
-    public j5d() {
-        this(new t5d());
+    public j5d(Window window, gh9 gh9Var) {
+        this.a = window;
+        this.b = gh9Var;
     }
 
+    @Override // b6f
     public final void a() {
-        gs5[] gs5VarArr = this.b;
-        if (gs5VarArr != null) {
-            gs5 gs5Var = gs5VarArr[0];
-            gs5 gs5Var2 = gs5VarArr[1];
-            t5d t5dVar = this.a;
-            if (gs5Var2 == null) {
-                gs5Var2 = t5dVar.a.f(2);
-            }
-            if (gs5Var == null) {
-                gs5Var = t5dVar.a.f(1);
-            }
-            g(gs5.a(gs5Var, gs5Var2));
-            gs5 gs5Var3 = this.b[l6f.a(16)];
-            if (gs5Var3 != null) {
-                f(gs5Var3);
-            }
-            gs5 gs5Var4 = this.b[l6f.a(32)];
-            if (gs5Var4 != null) {
-                d(gs5Var4);
-            }
-            gs5 gs5Var5 = this.b[l6f.a(64)];
-            if (gs5Var5 != null) {
-                h(gs5Var5);
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    f(4);
+                } else if (i == 2) {
+                    f(2);
+                } else if (i == 8) {
+                    ((us8) this.b.b).q();
+                }
             }
         }
     }
 
-    public abstract t5d b();
-
-    public void c(int i, gs5 gs5Var) {
-        if (this.b == null) {
-            this.b = new gs5[10];
+    @Override // b6f
+    public final void c(boolean z) {
+        if (!z) {
+            g(TLObject.FLAG_13);
+            return;
         }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            if ((i & i2) != 0) {
-                this.b[l6f.a(i2)] = gs5Var;
+        Window window = this.a;
+        window.clearFlags(67108864);
+        window.addFlags(TLObject.FLAG_31);
+        f(TLObject.FLAG_13);
+    }
+
+    @Override // b6f
+    public final void d() {
+        this.a.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
+    }
+
+    @Override // b6f
+    public final void e() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    g(4);
+                    this.a.clearFlags(1024);
+                } else if (i == 2) {
+                    g(2);
+                } else if (i == 8) {
+                    ((us8) this.b.b).t();
+                }
             }
         }
     }
 
-    public abstract void e(gs5 gs5Var);
-
-    public abstract void g(gs5 gs5Var);
-
-    public j5d(t5d t5dVar) {
-        this.a = t5dVar;
+    public final void f(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    public void d(gs5 gs5Var) {
-    }
-
-    public void f(gs5 gs5Var) {
-    }
-
-    public void h(gs5 gs5Var) {
-    }
-
-    public void i(int i, boolean z) {
+    public final void g(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

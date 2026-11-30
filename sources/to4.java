@@ -1,115 +1,97 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class to4 extends Drawable {
-    public final Drawable a;
-    private final Path b;
-    public boolean c = true;
-    public final Paint d;
-    public final Paint e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class to4 implements ox3 {
+    public final Context a;
+    public final so4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public ome h;
 
-    public to4(Context context, int i, int i2) {
-        this.a = context.getResources().getDrawable(i);
-        if (i2 < 0) {
-            this.b = null;
+    public to4(Context context, so4 so4Var) {
+        cze.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = so4Var;
+    }
+
+    public final void a() {
+        synchronized (this.c) {
+            this.h = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
+            }
             this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
             this.e = null;
-            return;
+            this.f = null;
         }
-        this.b = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setPathEffect(new CornerPathEffect(hm.L(1.0f)));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        paint2.setStyle(Paint.Style.FILL);
-        int[] iArr = brb.r8;
-        paint2.setColor(brb.w0(null, iArr[i2 % iArr.length], false));
-        paint2.setPathEffect(new CornerPathEffect(hm.L(1.0f)));
     }
 
-    public final int a(float f) {
-        return hm.U1(f, getBounds().left, getBounds().right);
-    }
-
-    public final int b(float f) {
-        return hm.U1(f, getBounds().top, getBounds().bottom);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Path path = this.b;
-        Drawable drawable = this.a;
-        if (path == null) {
-            drawable.setBounds(getBounds());
-            drawable.draw(canvas);
-            return;
+    @Override // ox3
+    public final void b(ome omeVar) {
+        synchronized (this.c) {
+            this.h = omeVar;
         }
-        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, op7.d4);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        boolean z = this.c;
-        Paint paint = this.d;
-        if (z) {
-            this.b.rewind();
-            this.b.moveTo(a(0.4871f), b(0.6025f));
-            this.b.lineTo(a(0.8974f), b(0.6025f));
-            this.b.lineTo(a(1.0f), b(0.7564f));
-            this.b.lineTo(a(0.8974f), b(0.9102f));
-            this.b.lineTo(a(0.4871f), b(0.9102f));
-            this.b.close();
-            this.c = false;
-            paint.setStrokeWidth(hm.L(3.0f));
+        c();
+    }
+
+    public final void c() {
+        synchronized (this.c) {
+            if (this.h == null) {
+                return;
+            }
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new ur2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
+            }
+            threadPoolExecutor.execute(new lm4(this, (byte) 6));
         }
-        canvas.drawPath(this.b, paint);
-        canvas.drawPath(this.b, this.e);
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final ep4 d() {
+        try {
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            dp4 a = ro4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (z) {
+                uj4.l(me4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
+                return null;
+            }
+            ep4[] ep4VarArr = (ep4[]) a.b.get(0);
+            if (ep4VarArr != null && ep4VarArr.length != 0) {
+                return ep4VarArr[0];
+            }
+            uj4.l("fetchFonts failed (empty result)");
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            wtb.j("provider not found", e);
+            return null;
+        }
     }
 }

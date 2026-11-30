@@ -1,51 +1,45 @@
 // default package
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class gcc extends ic3 {
+    public final /* synthetic */ hcc F;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class gcc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
-
-    public gcc(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.c = optString;
-        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
-        if (TextUtils.isEmpty(optString)) {
-            no5.i("Product type cannot be empty.");
-            throw null;
-        }
-        jSONObject.optString("serializedDocid");
+    public gcc(hcc hccVar) {
+        this.F = hccVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ic3
+    public final void M() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
         }
-        if (obj instanceof gcc) {
-            return TextUtils.equals(this.a, ((gcc) obj).a);
-        }
-        return false;
+        hccVar.I1();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // ic3
+    public final void O() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
+        }
+        hccVar.I1();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return mk9.l(sb, this.d, "}");
+    @Override // ic3
+    public final void P(na9 na9Var) {
+        hcc hccVar = this.F;
+        hccVar.invalidate();
+        hccVar.I1();
+    }
+
+    @Override // ic3
+    public final void Q() {
+        hcc hccVar = this.F;
+        if (hccVar.f1()) {
+            hccVar.invalidate();
+        }
+        hccVar.I1();
     }
 }

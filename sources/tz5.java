@@ -1,63 +1,35 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tz5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t06 b;
+public final class tz5 extends cx7 {
+    private Path o3;
+    public final /* synthetic */ he8 p3;
 
-    public /* synthetic */ tz5(t06 t06Var, byte b) {
-        this.a = b;
-        this.b = t06Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tz5(he8 he8Var, Context context) {
+        super(context);
+        this.p3 = he8Var;
+        this.o3 = new Path();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 1;
-        t06 t06Var = this.b;
-        switch (b) {
-            case 0:
-                if (!t06Var.J0) {
-                    t06Var.E0(0);
-                    break;
-                } else {
-                    t06Var.t0(null, true);
-                    break;
-                }
-            case 1:
-                int i = t06Var.W0;
-                t06Var.E0(1);
-                t06Var.postDelayed(new xz5(t06Var, b3), 350L);
-                h06 h06Var = new h06(t06Var, t06Var.getContext(), t06Var.G1);
-                t06Var.Q1 = h06Var;
-                h06Var.y1 = new a06(t06Var);
-                h06Var.K0(new q22(t06Var, (byte) 4));
-                h06Var.setOnDismissListener(new c06(t06Var, h06Var, i, b2));
-                h06Var.show();
-                t06Var.q0(true);
-                break;
-            case 2:
-                t06Var.g0();
-                m8 m8Var = t06Var.H1;
-                if (m8Var != null && m8Var.isShowing()) {
-                    t06Var.H1.d(true);
-                    break;
-                }
-                break;
-            case 3:
-                t06Var.n0();
-                break;
-            default:
-                t06Var.E0(2);
-                if (!(t06Var.I0 instanceof tob)) {
-                    t06Var.f0(true);
-                    break;
-                }
-                break;
-        }
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.p3.getBarView();
+        RectF rectF = gl.P;
+        rectF.set(gl.V1(r0.x1, barView.getLeft() - getLeft(), 0), gl.V1(r0.x1, barView.getTop() - getTop(), 0), gl.V1(r0.x1, barView.getRight() - getLeft(), getWidth()), gl.V1(r0.x1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

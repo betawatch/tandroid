@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bp implements r7d {
-    private final v7d a;
-    private final v7d b;
-    private final v7d c;
+public final class bp implements f7d {
+    private final j7d a;
+    private final j7d b;
+    private final j7d c;
 
-    public bp(v7d v7dVar, v7d v7dVar2, v7d v7dVar3, v7d v7dVar4) {
-        this.a = v7dVar;
-        this.b = v7dVar2;
-        this.c = v7dVar3;
+    public bp(j7d j7dVar, j7d j7dVar2, j7d j7dVar3, j7d j7dVar4) {
+        this.a = j7dVar;
+        this.b = j7dVar2;
+        this.c = j7dVar3;
     }
 
-    @Override // v7d
+    @Override // j7d
     public final /* bridge */ /* synthetic */ Object a() {
-        return new bn((Context) this.a.a(), (q8d) this.b.a(), ((au) this.c).a(), new j());
+        return new bn((Context) this.a.a(), (e8d) this.b.a(), ((au) this.c).a(), new j());
     }
 }

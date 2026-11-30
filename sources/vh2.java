@@ -1,165 +1,373 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.CheckBoxBase;
+import android.net.Uri;
+import android.net.wifi.WifiManager;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.Log;
+import android.util.Pair;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
+import org.telegram.messenger.a;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public class vh2 extends View {
-    public final CheckBoxBase a;
-    public Drawable b;
-    public int c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class vh2 extends yl7 {
+    public static final xh2 l;
+    public static final HashMap m;
+    public final ExtendedDefaultDataSourceFactory e;
+    public final h22 f;
+    public final cdf g;
+    public final HashMap h;
+    public Pair i;
+    public boolean j;
+    public final AtomicInteger k;
 
-    public vh2(int i, wqb wqbVar, Context context) {
-        super(context);
-        this.a = new CheckBoxBase(i, wqbVar, this);
+    static {
+        xh2 xh2Var = new xh2(new wh2("image/png", Uri.parse("file:///android_asset/cast/default.png"), "/assets/default"));
+        l = xh2Var;
+        xh2[] xh2VarArr = {xh2Var};
+        HashMap hashMap = new HashMap();
+        m = hashMap;
+        xh2 xh2Var2 = xh2VarArr[0];
+        hashMap.put(xh2Var2.d, xh2Var2);
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a.f(-1, z, z2);
+    public vh2() {
+        this.c = new hh2((byte) 4);
+        this.h = new HashMap();
+        this.i = null;
+        this.j = false;
+        this.k = new AtomicInteger();
+        this.f = new h22((byte) 11);
+        this.g = new cdf((byte) 19);
+        this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
-    public final void b(int i, int i2, int i3) {
-        this.a.h(i, i2, i3);
-    }
-
-    public CheckBoxBase getCheckBoxBase() {
-        return this.a;
-    }
-
-    public boolean getDrawUnchecked() {
-        return this.a.z;
-    }
-
-    public float getProgress() {
-        return this.a.getProgress();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.l = true;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.l = false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b == null) {
-            this.a.a(canvas);
-            return;
-        }
-        int measuredWidth = getMeasuredWidth() >> 1;
-        int measuredHeight = getMeasuredHeight() >> 1;
-        Drawable drawable = this.b;
-        drawable.setBounds(bq1.A(2, measuredWidth, drawable), bq1.y(2, measuredHeight, this.b), bq1.w(2, measuredWidth, this.b), bq1.i(2, measuredHeight, this.b));
-        this.b.draw(canvas);
-        Paint paint = new Paint();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(1.2f));
-        paint.setColor(brb.w0(null, brb.U6, false));
-        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - hm.L(1.5f), paint);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.a.q);
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.e(0, 0, i3 - i, i4 - i2);
-    }
-
-    public void setCirclePaintProvider(fw4 fw4Var) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.G == fw4Var) {
-            return;
-        }
-        checkBoxBase.G = fw4Var;
-        checkBoxBase.b();
-    }
-
-    public void setDrawBackgroundAsArc(int i) {
-        this.a.d(i);
-    }
-
-    public void setDrawUnchecked(boolean z) {
-        this.a.k(z);
-    }
-
-    public void setDuration(long j) {
-        this.a.H = j;
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.k != z) {
-            checkBoxBase.k = z;
-            checkBoxBase.b();
-        }
-        super.setEnabled(z);
-    }
-
-    public void setForbidden(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.n == z) {
-            return;
-        }
-        checkBoxBase.n = z;
-        checkBoxBase.b();
-    }
-
-    public void setIcon(int i) {
-        if (i != this.c) {
-            this.c = i;
-            if (i == 0) {
-                this.b = null;
-                return;
+    public static String h() {
+        int ipAddress = ((WifiManager) a.b.getSystemService("wifi")).getConnectionInfo().getIpAddress();
+        if (ipAddress == 0) {
+            try {
+                Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+                while (networkInterfaces.hasMoreElements()) {
+                    Enumeration<InetAddress> inetAddresses = networkInterfaces.nextElement().getInetAddresses();
+                    while (inetAddresses.hasMoreElements()) {
+                        InetAddress nextElement = inetAddresses.nextElement();
+                        if (nextElement.isSiteLocalAddress()) {
+                            byte[] address = nextElement.getAddress();
+                            ipAddress = ((address[0] + ConnectionsManager.USE_IPV4_ONLY) % 256) + (((address[1] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 8) + (((address[2] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 16) + (((address[3] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 24);
+                        }
+                    }
+                }
+            } catch (SocketException e) {
+                yc4.g(e, true);
             }
-            Drawable mutate = getContext().getDrawable(i).mutate();
-            this.b = mutate;
-            asb.x(this, mutate, brb.U6, null, PorterDuff.Mode.MULTIPLY);
         }
+        return (String.valueOf(ipAddress & ep7.d4) + '.' + ((ipAddress >> 8) & ep7.d4) + '.' + ((ipAddress >> 16) & ep7.d4) + '.' + ((ipAddress >> 24) & ep7.d4)).concat(":61578");
     }
 
-    public void setNum(int i) {
+    public static String i(String str, String str2) {
+        return me4.y("http://", str, str2);
+    }
+
+    @Override // yl7
+    public final wl7 d(ul7 ul7Var) {
         String str;
-        CheckBoxBase checkBoxBase = this.a;
-        if (i >= 0) {
-            checkBoxBase.getClass();
-            str = String.valueOf(i + 1);
-        } else {
-            str = checkBoxBase.p != null ? checkBoxBase.C : null;
+        int incrementAndGet = this.k.incrementAndGet();
+        StringBuilder m2 = ck9.m(incrementAndGet, "Request ", " ");
+        switch (ul7Var.g) {
+            case 1:
+                str = "GET";
+                break;
+            case 2:
+                str = "PUT";
+                break;
+            case 3:
+                str = "POST";
+                break;
+            case 4:
+                str = "DELETE";
+                break;
+            case 5:
+                str = "HEAD";
+                break;
+            case 6:
+                str = "OPTIONS";
+                break;
+            case 7:
+                str = "TRACE";
+                break;
+            case 8:
+                str = "CONNECT";
+                break;
+            case 9:
+                str = "PATCH";
+                break;
+            case 10:
+                str = "PROPFIND";
+                break;
+            case 11:
+                str = "PROPPATCH";
+                break;
+            case 12:
+                str = "MKCOL";
+                break;
+            case 13:
+                str = "MOVE";
+                break;
+            case 14:
+                str = "COPY";
+                break;
+            case 15:
+                str = "LOCK";
+                break;
+            case 16:
+                str = "UNLOCK";
+                break;
+            default:
+                str = "null";
+                break;
         }
-        String str2 = checkBoxBase.C;
-        if (str2 == null) {
-            if (str == null) {
-                return;
-            }
-        } else if (str2.equals(str)) {
-            return;
+        m2.append(str);
+        m2.append(" ");
+        m2.append(ul7Var.f);
+        m2.append(" ");
+        ks2.x(m2, (String) ul7Var.i.get("range"), "CAST_SERVER");
+        try {
+            wl7 j = j(ul7Var);
+            iz1 iz1Var = j.e;
+            iz1Var.put("Access-Control-Allow-Origin", "*");
+            iz1Var.put("Access-Control-Max-Age", "3628800");
+            iz1Var.put("Access-Control-Allow-Methods", "*");
+            iz1Var.put("Access-Control-Allow-Headers", "*");
+            return j;
+        } catch (Throwable unused) {
+            Log.d("CAST_SERVER", "Error " + incrementAndGet);
+            wl7 b = yl7.b(29, "text/plain", "Error reading file");
+            iz1 iz1Var2 = b.e;
+            iz1Var2.put("Access-Control-Allow-Origin", "*");
+            iz1Var2.put("Access-Control-Max-Age", "3628800");
+            iz1Var2.put("Access-Control-Allow-Methods", "*");
+            iz1Var2.put("Access-Control-Allow-Headers", "*");
+            return b;
         }
-        checkBoxBase.C = str;
-        checkBoxBase.b();
     }
 
-    public void setProgressDelegate(xh2 xh2Var) {
-        this.a.D = xh2Var;
+    public final void g() {
+        boolean isEmpty = this.h.isEmpty();
+        boolean z = this.j;
+        if (!isEmpty) {
+            if (z) {
+                return;
+            }
+            try {
+                e();
+                this.j = true;
+                return;
+            } catch (IOException e) {
+                wtb.m(e);
+                return;
+            }
+        }
+        if (z) {
+            try {
+                yl7.c(this.a);
+                ArrayList arrayList = new ArrayList((List) this.c.c);
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    rl7 rl7Var = (rl7) obj;
+                    yl7.c(rl7Var.a);
+                    yl7.c(rl7Var.b);
+                }
+                Thread thread = this.b;
+                if (thread != null) {
+                    thread.join();
+                }
+            } catch (Exception e2) {
+                yl7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
+            }
+            this.j = false;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:69:0x01dc  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x01eb  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0211  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x01e8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final wl7 j(ul7 ul7Var) {
+        String str;
+        sy0 sy0Var;
+        long j;
+        long j2;
+        wl7 b;
+        long parseLong;
+        long j3;
+        long j4;
+        String str2 = (String) ul7Var.i.get("host");
+        StringBuilder l2 = b00.l("http://", str2);
+        l2.append(ul7Var.f);
+        String path = Uri.parse(l2.toString()).getPath();
+        if (km8.c(6, ul7Var.g)) {
+            return yl7.b(2, "text/plain", "");
+        }
+        boolean equals = TextUtils.equals(path, "/");
+        HashMap hashMap = this.h;
+        HashMap hashMap2 = m;
+        int i = 0;
+        if (equals) {
+            StringBuilder sb = new StringBuilder();
+            if (this.i != null) {
+                if (sb.length() > 0) {
+                    sb.append('\n');
+                }
+                sb.append(i(str2, (String) this.i.first));
+            }
+            while (i < 2) {
+                for (Map.Entry entry : (i == 0 ? hashMap2 : hashMap).entrySet()) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(i(str2, (String) entry.getKey()));
+                    qu6 qu6Var = ((xh2) entry.getValue()).b;
+                    if (qu6Var != null) {
+                        Bundle bundle = qu6Var.b;
+                        qu6.c(1, "com.google.android.gms.cast.metadata.TITLE");
+                        String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
+                        qu6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                        String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
+                        if (string != null) {
+                            sb.append(' ');
+                            sb.append(string);
+                        }
+                        if (string2 != null) {
+                            sb.append(" [");
+                            sb.append(string2);
+                            sb.append(']');
+                        }
+                    }
+                }
+                i++;
+            }
+            return yl7.b(2, "text/plain", sb.toString());
+        }
+        xh2 xh2Var = (xh2) hashMap2.get(path);
+        if (xh2Var == null) {
+            xh2Var = (xh2) hashMap.get(path);
+        }
+        if (xh2Var == null) {
+            Pair pair = this.i;
+            File file = (pair == null || !((String) pair.first).equalsIgnoreCase(path)) ? null : (File) this.i.second;
+            return file != null ? new wl7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : yl7.b(16, "text/plain", "file not found");
+        }
+        Uri uri = xh2Var.c;
+        String str3 = (String) ul7Var.i.get("host");
+        String str4 = xh2Var.a;
+        if (uri.toString().startsWith("data:application/x-mpegurl;base64,")) {
+            return yl7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
+        }
+        q73 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
+        Map map = Collections.EMPTY_MAP;
+        long j5 = 0;
+        long j6 = -1;
+        long open = createDataSource.open(new w73(uri, 1, null, map, 0L, -1L, null, 0));
+        createDataSource.close();
+        boolean equals2 = TextUtils.equals(str4, "application/x-mpegURL");
+        if (!equals2) {
+            String str5 = (String) ul7Var.i.get("range");
+            if (!TextUtils.isEmpty(str5)) {
+                String substring = str5.trim().substring(6);
+                if (substring.startsWith("-")) {
+                    parseLong = open - 1;
+                    j3 = parseLong - Long.parseLong(substring.substring(1));
+                } else {
+                    String[] split = substring.split("-");
+                    long parseLong2 = Long.parseLong(split[0]);
+                    parseLong = split.length > 1 ? Long.parseLong(split[1]) : open - 1;
+                    j3 = parseLong2;
+                }
+                long j7 = open - 1;
+                if (parseLong > j7) {
+                    str = "";
+                    j4 = j7;
+                } else {
+                    str = "";
+                    j4 = parseLong;
+                }
+                sy0Var = new sy0(j3, j4);
+                if (sy0Var == null) {
+                    long j8 = sy0Var.b;
+                    long j9 = sy0Var.a;
+                    j6 = (j8 - j9) + 1;
+                    j5 = j9;
+                    j = j6;
+                } else {
+                    j = open;
+                }
+                if (!equals2) {
+                    int i2 = (int) j;
+                    byte[] bArr = new byte[i2];
+                    createDataSource.open(new w73(uri, 1, null, map, j5, j6, null, 0));
+                    createDataSource.read(bArr, 0, i2);
+                    createDataSource.close();
+                    return yl7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
+                }
+                if (j != 0) {
+                    j2 = open;
+                    b = new wl7(sy0Var != null ? 6 : 2, xh2Var.a, new uh2(createDataSource, new w73(uri, 1, null, map, j5, j6, null, 0)), j);
+                } else {
+                    j2 = open;
+                    b = yl7.b(5, str4, str);
+                }
+                wl7 wl7Var = b;
+                if (sy0Var != null) {
+                    wl7Var.e.put("Content-Range", "bytes " + sy0Var.a + "-" + sy0Var.b + "/" + j2);
+                }
+                return wl7Var;
+            }
+        }
+        str = "";
+        sy0Var = null;
+        if (sy0Var == null) {
+        }
+        if (!equals2) {
+        }
+    }
+
+    public final void k(File file, String str) {
+        if (str == null || file == null) {
+            Pair pair = this.i;
+            if (pair != null && ((File) pair.second).exists()) {
+                try {
+                    ((File) this.i.second).delete();
+                } catch (Exception unused) {
+                }
+            }
+            this.i = null;
+        } else {
+            this.i = new Pair(str, file);
+        }
+        g();
     }
 }

@@ -1,40 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bdd implements zr2, OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ byte a;
+public final class bdd extends r6d {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    public /* synthetic */ bdd(je1 je1Var) {
-        this.a = (byte) 3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bdd(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // zr2
-    public final Object b0(hn2 hn2Var) {
-        switch (this.a) {
-            case 0:
-                return new vi7((byte) 0);
-            default:
-                return new qc9(hn2Var.G(pc9.class));
+    @Override // r6d
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                u2f.a(status, Boolean.valueOf(z), this.c);
+                break;
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    @Override // r6d
+    public final void R(Status status, s38 s38Var) {
+        switch (this.b) {
+            case 0:
+                int i = n70.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(ptd.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(s38Var);
+                    break;
+                }
+        }
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        f7f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public /* synthetic */ bdd(byte b) {
-        this.a = b;
+    @Override // r6d
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                u2f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

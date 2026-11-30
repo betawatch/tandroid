@@ -1,33 +1,47 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ldb implements DialogInterface.OnDismissListener {
+public final class ldb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ seb b;
+    public final /* synthetic */ jeb b;
 
-    public /* synthetic */ ldb(seb sebVar, byte b) {
+    public /* synthetic */ ldb(jeb jebVar, byte b) {
         this.a = b;
-        this.b = sebVar;
+        this.b = jebVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        seb sebVar = this.b;
+        jeb jebVar = this.b;
         switch (b) {
             case 0:
-                sebVar.Y0.x(3, false);
-                sebVar.r0 = null;
+                jebVar.k2 = null;
+                jebVar.r.setTranslationY(0.0f);
+                jebVar.r.b(0.0f);
+                break;
+            case 1:
+                jebVar.n.removeView(jebVar.N0);
+                jebVar.N0 = null;
+                jebVar.o2 = null;
+                jebVar.q2 = null;
+                jebVar.d1.M.b(jebVar.g0 != 1);
                 break;
             default:
-                heb hebVar = sebVar.Y0;
-                if (hebVar != null) {
-                    hebVar.x(4, false);
-                    break;
+                tdb tdbVar = jebVar.D2;
+                if (tdbVar != null) {
+                    if (tdbVar.getParent() != null) {
+                        ((ViewGroup) jebVar.D2.getParent()).removeView(jebVar.D2);
+                    }
+                    jebVar.D2 = null;
                 }
+                jebVar.F2 = null;
+                super.onAnimationEnd(animator);
                 break;
         }
     }

@@ -1,160 +1,72 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class xp4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public wp4 e;
-    public wp4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class xp4 extends d51 implements b94 {
+    public final fm0 m0;
+    public final kqb n0;
+    public boolean o0;
 
-    public xp4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    public xp4(Context context, kqb kqbVar) {
+        super(kqbVar, context, true);
+        this.m0 = new fm0(0, this, t43.h, 320L, true);
+        this.n0 = kqbVar;
+        f();
+        setOutlineProvider(pkc.b);
     }
 
-    public final void a() {
-        wp4 wp4Var = this.f;
-        View view = this.d;
-        if (wp4Var != null) {
-            view.removeCallbacks(wp4Var);
-        }
-        wp4 wp4Var2 = this.e;
-        if (wp4Var2 != null) {
-            view.removeCallbacks(wp4Var2);
-        }
+    public final int m(int i) {
+        kqb kqbVar = this.n0;
+        return kqbVar != null ? kqbVar.h(i) : pqb.w0(null, i, false);
     }
 
-    public abstract jna b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        jna b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        dt3 d;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            jna b = b();
-            if (b != null && b.a() && (d = b.d()) != null && d.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                d.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = d.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
-                }
-            }
-            if (d()) {
-                z = false;
-            }
-            z = true;
-        } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f = this.a;
-                                float f2 = -f;
-                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    wp4 wp4Var = this.e;
-                    if (wp4Var == null) {
-                        wp4Var = new wp4(this, (byte) 0);
-                        this.e = wp4Var;
-                    }
-                    view2.postDelayed(wp4Var, this.b);
-                    wp4 wp4Var2 = this.f;
-                    if (wp4Var2 == null) {
-                        wp4Var2 = new wp4(this, (byte) 1);
-                        this.f = wp4Var2;
-                    }
-                    view2.postDelayed(wp4Var2, this.c);
-                }
-            }
-            z = false;
-            if (z) {
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        this.o0 = true;
+        kqb kqbVar = this.n0;
+        boolean a = kqbVar != null ? kqbVar.a() : pqb.I.o();
+        float f3 = this.m0.e;
+        setElevation((1.0f - f3) * gl.M(1.0f));
+        setColor(en2.f(f3, m(pqb.d6), m(pqb.Fi)));
+        setTextColor(en2.f(f3, m(pqb.q7), m(pqb.Ji)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (a) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+            } else {
+                setOutlineAmbientShadowColor(1610612736);
+                setOutlineSpotShadowColor(1610612736);
             }
         }
-        this.h = z;
-        return z || z2;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        wp4 wp4Var = this.e;
-        if (wp4Var != null) {
-            this.d.removeCallbacks(wp4Var);
+    @Override // d51, hqb
+    public final void updateColors() {
+        super.updateColors();
+        fm0 fm0Var = this.m0;
+        if (fm0Var == null || !this.o0) {
+            return;
+        }
+        try {
+            float f = fm0Var.e;
+            int f2 = en2.f(f, m(pqb.d6), m(pqb.Fi));
+            Drawable background = getBackground();
+            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                ((ShapeDrawable) background).getPaint().setColor(f2);
+                background.invalidateSelf();
+            }
+            setTextColor(en2.f(f, m(pqb.q7), m(pqb.Ji)));
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
+    @Override // b94
+    public final void v0(float f, int i) {
     }
 }

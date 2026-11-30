@@ -1,68 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class zca {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final mca d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zca implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
 
-    static {
-        String str = ifc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public /* synthetic */ zca(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public zca(int i, Bundle bundle, long j, mca mcaVar) {
-        boolean z = true;
-        if (mcaVar != null && i >= 0 && i != 1) {
-            z = false;
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.p0();
+                        sessionsActivity.a.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                sessionsActivity.l0((Boolean) obj);
+                break;
         }
-        kze.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (mcaVar == null && i < 0) {
-            mcaVar = new mca(i);
-        }
-        this.d = mcaVar;
-    }
-
-    public static zca a(Bundle bundle) {
-        mca mcaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = ifc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(mca.d, 1000);
-            String string = bundle2.getString(mca.e, "");
-            Bundle o2 = ifc.o(bundle2.getBundle(mca.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            mcaVar = new mca(string, i2, o2);
-        } else {
-            mcaVar = i != 0 ? new mca(i) : null;
-        }
-        mca mcaVar2 = mcaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new zca(i, o, j, mcaVar2);
-    }
-
-    public zca(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

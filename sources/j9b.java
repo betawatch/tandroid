@@ -1,51 +1,39 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class j9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l9b b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+public final class j9b extends m88 {
+    public final /* synthetic */ k9b P3;
 
-    public /* synthetic */ j9b(l9b l9bVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = l9bVar;
-        this.c = j;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j9b(k9b k9bVar, Context context, cfb cfbVar, k88 k88Var, g63 g63Var) {
+        super(context, cfbVar, k88Var, g63Var);
+        this.P3 = k9bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        l9b l9bVar = this.b;
-        switch (b) {
-            case 0:
-                nh7 nh7Var = l9bVar.b;
-                SQLiteDatabase sQLiteDatabase = nh7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    break;
-                } catch (Throwable th) {
-                    nh7Var.p(th, true);
-                    return;
-                }
-            default:
-                nh7 nh7Var2 = l9bVar.b;
-                SQLiteDatabase sQLiteDatabase2 = nh7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    break;
-                } catch (Throwable th2) {
-                    nh7Var2.p(th2, true);
-                }
+    @Override // m88
+    public final boolean C0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.P3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (rj5.c) {
+            rj5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (rj5.c) {
+            rj5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

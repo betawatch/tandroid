@@ -1,41 +1,37 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class j90 extends j03 {
+public final class j90 extends e03 {
     public final String a;
-    public final byte[] b;
+    public final String b;
 
-    public j90(String str, byte[] bArr) {
+    public j90(String str, String str2) {
         this.a = str;
-        this.b = bArr;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof j03)) {
-            return false;
+        if (obj instanceof e03) {
+            j90 j90Var = (j90) ((e03) obj);
+            if (this.a.equals(j90Var.a) && this.b.equals(j90Var.b)) {
+                return true;
+            }
         }
-        j03 j03Var = (j03) obj;
-        j90 j90Var = (j90) j03Var;
-        if (!this.a.equals(j90Var.a)) {
-            return false;
-        }
-        if (j03Var instanceof j90) {
-            j90Var = (j90) j03Var;
-        }
-        return Arrays.equals(this.b, j90Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return b00.k(sb, this.b, "}");
     }
 }

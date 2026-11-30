@@ -1,47 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class te9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ te9 b;
+import android.animation.ValueAnimator;
+import android.widget.LinearLayout;
 
-    static {
-        try {
-            b = new te9();
-        } catch (Throwable th) {
-            a = th;
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class te9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xf9 b;
+
+    public /* synthetic */ te9(xf9 xf9Var, byte b) {
+        this.a = b;
+        this.b = xf9Var;
     }
 
-    public static te9 a() {
-        String stringBuffer;
-        te9 te9Var = b;
-        if (te9Var != null) {
-            return te9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        ro7 ro7Var = new ro7(stringBuffer);
-        ro7Var.a = th;
-        throw ro7Var;
-    }
-
-    public static void b(t1d t1dVar) {
-        Object obj = t1dVar.c;
-        if (obj instanceof z1) {
-            if (((z1) obj).isParsed()) {
-                return;
-            }
-            ((z1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xf9 xf9Var = this.b;
+        switch (b) {
+            case 0:
+                xf9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xf9Var.s0();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xf9Var.U = floatValue;
+                xf9Var.S.setAlpha(floatValue);
+                xf9Var.S.setScaleX(gl.S1(0.6f, 1.0f, floatValue));
+                xf9Var.S.setScaleY(gl.S1(0.6f, 1.0f, floatValue));
+                xf9Var.S.setVisibility(floatValue > 0.0f ? 0 : 4);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) xf9Var.S.getLayoutParams();
+                layoutParams.rightMargin = gl.V1(floatValue, -xf9Var.S.getMeasuredWidth(), gl.M(-4.0f));
+                xf9Var.S.setLayoutParams(layoutParams);
+                break;
         }
     }
 }

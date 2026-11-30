@@ -1,31 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yo2 implements Runnable {
+public final class yo2 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dp2 b;
+    public final /* synthetic */ gp2 b;
 
-    public /* synthetic */ yo2(dp2 dp2Var, byte b) {
+    public /* synthetic */ yo2(gp2 gp2Var, byte b) {
         this.a = b;
-        this.b = dp2Var;
+        this.b = gp2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        dp2 dp2Var = this.b;
+        gp2 gp2Var = this.b;
         switch (b) {
             case 0:
-                dp2Var.b0();
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(gp2Var.L1);
+                gp2Var.L1 = obj;
+                gp2Var.z1.h(0L, gp2Var.o1, 0L, 0L, null, false, obj, isEmpty);
                 break;
             default:
-                op7 notificationCenter = dp2Var.getNotificationCenter();
-                int i = ye7.t5;
-                notificationCenter.k(2, Integer.valueOf(TLObject.FLAG_13));
+                gp2Var.M1 = editable.toString();
+                gp2Var.A1.g3.O(true);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

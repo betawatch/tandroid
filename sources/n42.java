@@ -1,192 +1,70 @@
 // default package
 
-import android.content.Context;
+import android.location.Location;
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class n42 extends t99 {
-    public final /* synthetic */ byte c;
-    public final Context d;
-    public ArrayList e;
-    public final ArrayList f;
-    public Object h;
-    public final /* synthetic */ Object n;
+public final /* synthetic */ class n42 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x42 b;
 
-    public n42(qz2 qz2Var, Context context, HashMap hashMap) {
-        this.c = (byte) 1;
-        this.n = qz2Var;
-        this.f = new ArrayList();
-        this.d = context;
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            Iterator it2 = ((List) it.next()).iterator();
-            while (it2.hasNext()) {
-                this.f.add((mz2) it2.next());
-            }
-        }
+    public /* synthetic */ n42(x42 x42Var, byte b) {
+        this.a = b;
+        this.b = x42Var;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        switch (this.c) {
-            case 0:
-                if (xa9Var.f != 1) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    public final o42 E(int i) {
-        int k;
-        ArrayList arrayList = (ArrayList) this.h;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        if (i < size) {
-            return (o42) arrayList2.get(i);
-        }
-        if (!this.f.isEmpty() || arrayList.isEmpty() || i == size || i == size + 1 || (k = ht2.k(2, i, arrayList2)) >= arrayList.size()) {
-            return null;
-        }
-        return (o42) arrayList.get(k);
-    }
-
-    @Override // aa9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                ArrayList arrayList = (ArrayList) this.h;
-                int size = this.e.size();
-                if (this.f.isEmpty() && !arrayList.isEmpty()) {
-                    size += arrayList.size() + 2;
-                }
-                return size + 1;
-            default:
-                ArrayList arrayList2 = this.e;
-                if (arrayList2 == null) {
-                    return 0;
-                }
-                return arrayList2.size();
-        }
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        switch (this.c) {
-            case 0:
-                if (i == b() - 1) {
-                    return 3;
-                }
-                int size = this.e.size();
-                if (i == size) {
-                    return 2;
-                }
-                return i != size + 1 ? 1 : 0;
-            default:
-                return 0;
-        }
-    }
-
-    @Override // aa9
-    public final void f() {
-        switch (this.c) {
-            case 0:
-                super.f();
-                ((v42) this.n).Y();
-                break;
-            default:
-                super.f();
-                break;
-        }
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        byte b = this.c;
-        Object obj = this.n;
-        String str = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        x42 x42Var = this.b;
         switch (b) {
             case 0:
-                v42 v42Var = (v42) obj;
-                int i2 = xa9Var.f;
-                View view = xa9Var.a;
-                if (i2 == 0) {
-                    fh5 fh5Var = (fh5) view;
-                    if (!v42Var.d0) {
-                        fh5Var.setText(nd6.M0(2131746063, null));
-                        break;
-                    } else {
-                        fh5Var.setText(nd6.M0(2131746062, null));
-                        break;
-                    }
-                } else if (i2 == 1) {
-                    o42 E = E(i);
-                    tha thaVar = (tha) view;
-                    int i3 = E.a;
-                    if (i3 != 0) {
-                        thaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
-                    } else {
-                        thaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
-                    }
-                    File file = E.f;
-                    if (file == null) {
-                        thaVar.b(false, !v42Var.V);
-                        break;
-                    } else {
-                        thaVar.b(v42Var.S.containsKey(file.toString()), !v42Var.V);
-                        break;
-                    }
-                }
+            case 3:
+                x42Var.O();
                 break;
-            default:
-                mz2 mz2Var = (mz2) this.e.get(i);
-                rpb rpbVar = (rpb) xa9Var.a;
-                CharSequence m = uw3.m(qz2.a0(mz2Var), rpbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-                if (((qz2) obj).h) {
-                    str = "+" + mz2Var.c;
-                }
-                rpbVar.c(m, str, false, false);
+            case 1:
+                x42Var.b0();
                 break;
-        }
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View fh5Var;
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                wqb wqbVar = ((v42) this.n).a;
-                if (i == 0) {
-                    fh5Var = new fh5(context, wqbVar);
-                } else if (i == 1) {
-                    fh5Var = new tha(1, wqbVar, context);
-                } else if (i != 2) {
-                    fh5Var = new View(context);
-                    fh5Var.setTag(-33024);
+            case 2:
+                double[] dArr = x42Var.b.x4;
+                x42Var.f0(dArr[0], dArr[1]);
+                break;
+            case 4:
+                x42Var.getClass();
+                gl.d3(new n42(x42Var, (byte) 7));
+                break;
+            case 5:
+                zd6 zd6Var = x42Var.L;
+                if (!x42Var.l0) {
+                    u15 u15Var = x42Var.E;
+                    if (u15Var != null && (location = x42Var.j0) != null) {
+                        location.setLatitude(((zk5) u15Var.d().b).a);
+                        x42Var.j0.setLongitude(((zk5) x42Var.E.d().b).b);
+                    }
+                    zd6Var.L(x42Var.j0);
+                    zd6Var.H();
+                    break;
                 } else {
-                    fh5Var = new kfa(context, (mk9) null);
+                    x42Var.l0 = false;
+                    break;
                 }
-                return new e99(fh5Var);
+            case 6:
+                View view = x42Var.J;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = x42Var.J;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                break;
             default:
-                return new e99(qz2.Z(context));
+                x42Var.f0(0.0d, 0.0d);
+                break;
         }
-    }
-
-    public n42(v42 v42Var, Context context) {
-        this.c = (byte) 0;
-        this.n = v42Var;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.d = context;
     }
 }

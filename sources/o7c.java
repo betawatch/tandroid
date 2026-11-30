@@ -1,64 +1,90 @@
 // default package
 
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o7c implements kfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b8c b;
-    public final /* synthetic */ ofc c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ long g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class o7c extends TLObject {
+    public TLRPC.TL_textWithEntities a;
+    public ArrayList b = new ArrayList();
+    public TLRPC.TL_textWithEntities c;
 
-    public /* synthetic */ o7c(b8c b8cVar, ofc ofcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = b8cVar;
-        this.c = ofcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    public static o7c a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        o7c o7cVar = new o7c();
+        o7cVar.a = poll.question;
+        for (int i = 0; i < poll.answers.size(); i++) {
+            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
+            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
+            tL_pollAnswer.text = pollAnswer.text;
+            tL_pollAnswer.option = pollAnswer.option;
+            o7cVar.b.add(tL_pollAnswer);
+        }
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
+            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            o7cVar.c = tL_textWithEntities;
+            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
+            tL_textWithEntities.text = pollResults2.solution;
+            tL_textWithEntities.entities = pollResults2.solution_entities;
+        }
+        return o7cVar;
     }
 
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.g;
-        String str = this.f;
-        int i = this.e;
-        boolean z = this.d;
-        ofc ofcVar = this.c;
-        b8c b8cVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 == null) {
-                    b8cVar.K(j, false);
-                    op7.e().k(op7.S4, 1, nd6.M0(bool.booleanValue() ? 2131743570 : 2131743569, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    ofcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities, str);
-                    break;
-                }
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 == null) {
-                    b8cVar.K(j, false);
-                    op7.e().k(op7.S4, 1, nd6.M0(bool2.booleanValue() ? 2131743570 : 2131743569, null));
-                    break;
-                } else {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    ofcVar.a(Boolean.valueOf(z), Integer.valueOf(i), tL_textWithEntities2, str);
-                    break;
-                }
+    public static boolean b(y57 y57Var, o7c o7cVar) {
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
+        TLRPC.Poll poll;
+        TLRPC.MessageMedia m1 = y57.m1(y57Var);
+        if (!(m1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1).poll) == null) {
+            return true;
+        }
+        if ((poll.question != null) != (o7cVar.a != null)) {
+            return false;
+        }
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        return (pollResults != null && pollResults.solution != null) == (o7cVar.c != null) && poll.answers.size() == o7cVar.b.size();
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        if ((readInt32 & 1) != 0) {
+            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((readInt32 & 2) != 0) {
+            this.b = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
+        }
+        if ((readInt32 & 4) != 0) {
+            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(613759672);
+        int i = this.a != null ? 1 : 0;
+        ArrayList arrayList = this.b;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            i |= 2;
+        }
+        if (this.c != null) {
+            i |= 4;
+        }
+        outputSerializedData.writeInt32(i);
+        if ((i & 1) != 0) {
+            this.a.serializeToStream(outputSerializedData);
+        }
+        if ((i & 2) != 0) {
+            Vector.serialize(outputSerializedData, this.b);
+        }
+        if ((i & 4) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
     }
 }

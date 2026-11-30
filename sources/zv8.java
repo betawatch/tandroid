@@ -1,59 +1,53 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zv8 implements View.OnClickListener {
+public final /* synthetic */ class zv8 implements gfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ gw8 b;
+    public final /* synthetic */ TL_stars.SavedStarGift c;
 
-    public /* synthetic */ zv8(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public /* synthetic */ zv8(gw8 gw8Var, TL_stars.SavedStarGift savedStarGift, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = gw8Var;
+        this.c = savedStarGift;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // gfc
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        TL_stars.SavedStarGift savedStarGift = this.c;
+        gw8 gw8Var = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                xia xiaVar = (xia) frameLayout;
-                if (xiaVar.e.h() && xiaVar.h.getCurrentPosition() != 0) {
-                    xiaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        uy4.g1(false, pk0.a(i).b());
-                        break;
-                    } else {
-                        rz4 rz4Var = new rz4(xiaVar.getContext(), i, xiaVar.c, null, null);
-                        rz4Var.b1(pk0.a(i).c(xiaVar.c));
-                        rz4Var.show();
-                        break;
-                    }
-                }
+                gw8Var.a.e.b(new zv8(gw8Var, savedStarGift, b2), (String) obj);
                 break;
             default:
-                zla zlaVar = (zla) frameLayout;
-                e eVar = zlaVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
-                    seb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    zlaVar.U0(this.c, zlaVar.m1, eVar);
-                    break;
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                pia piaVar = gw8Var.a;
+                mza mzaVar = piaVar.e;
+                int i = tL_starGiftCollection.collection_id;
+                mzaVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(savedStarGift);
+                mzaVar.a(i, arrayList);
+                piaVar.f(true);
+                llc llcVar = piaVar.n;
+                int i2 = tL_starGiftCollection.collection_id;
+                llcVar.e(i2, piaVar.e.f(i2) + 1);
+                e eVar = piaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).j3(true);
                 }
+                piaVar.o();
+                e31.b0(eVar).R(savedStarGift.gift.getDocument(), gl.T2(sc6.a0(null, null, 2131750346, kxa.u1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                break;
         }
     }
 }

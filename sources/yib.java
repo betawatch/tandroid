@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class yib extends gy2 implements ut4 {
-    private final int arity;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yib {
+    public int a;
+    public float b;
+    public float c;
 
-    public yib(int i, fy2 fy2Var) {
-        super(fy2Var);
-        this.arity = i;
+    public yib(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // ut4
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override // qg0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        kb9.a.getClass();
-        return lb9.a(this);
+    public final Object clone() {
+        return new yib(this.b, this.c, this.a);
     }
 }

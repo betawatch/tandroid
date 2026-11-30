@@ -1,27 +1,61 @@
 // default package
 
-import android.os.FileObserver;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class il7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
+public final class il7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public il7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    /* JADX WARN: Multi-variable type inference failed */
+    public il7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[ep7.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    @Override // android.os.FileObserver
-    public final void onEvent(int i, String str) {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            ((ws4) it.next()).invoke(str);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
+        }
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        yye.p(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
         }
     }
 }

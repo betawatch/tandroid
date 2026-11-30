@@ -1,47 +1,98 @@
 // default package
 
-import android.os.Build;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class ss {
-    public final String a;
-    public final yk b;
-
-    public ss(String str, yk ykVar) {
-        String str2 = Build.MODEL;
-        String str3 = Build.VERSION.RELEASE;
-        str.getClass();
-        str2.getClass();
-        str3.getClass();
-        this.a = str;
-        this.b = ykVar;
+public abstract class ss extends fud {
+    public static boolean a(Object[] objArr, Object obj) {
+        int i;
+        objArr.getClass();
+        if (obj == null) {
+            int length = objArr.length;
+            i = 0;
+            while (i < length) {
+                if (objArr[i] == null) {
+                    break;
+                }
+                i++;
+            }
+            i = -1;
+        } else {
+            int length2 = objArr.length;
+            for (int i2 = 0; i2 < length2; i2++) {
+                if (obj.equals(objArr[i2])) {
+                    i = i2;
+                    break;
+                }
+            }
+            i = -1;
+        }
+        return i >= 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ss)) {
-            return false;
-        }
-        ss ssVar = (ss) obj;
-        if (!pt5.a(this.a, ssVar.a)) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!pt5.a(str, str)) {
-            return false;
-        }
-        String str2 = Build.VERSION.RELEASE;
-        return pt5.a(str2, str2) && this.b.equals(ssVar.b);
+    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr.getClass();
+        iArr2.getClass();
+        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((zf6.b.hashCode() + ht2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
+    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        objArr.getClass();
+        objArr2.getClass();
+        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
     }
 
-    public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + zf6.b + ", androidAppInfo=" + this.b + ')';
+    public static /* synthetic */ void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        if ((i3 & 4) != 0) {
+            i = 0;
+        }
+        c(0, i, i2, objArr, objArr2);
+    }
+
+    public static final void e(int i, int i2, Object[] objArr) {
+        objArr.getClass();
+        Arrays.fill(objArr, i, i2, (Object) null);
+    }
+
+    public static String f(Object[] objArr) {
+        objArr.getClass();
+        StringBuilder sb = new StringBuilder();
+        sb.append((CharSequence) "[");
+        int i = 0;
+        for (Object obj : objArr) {
+            i++;
+            if (i > 1) {
+                sb.append((CharSequence) ",");
+            }
+            vfb.a(sb, obj, null);
+        }
+        sb.append((CharSequence) "]");
+        return sb.toString();
+    }
+
+    public static List g(long[] jArr) {
+        jArr.getClass();
+        int length = jArr.length;
+        if (length == 0) {
+            return g34.a;
+        }
+        int i = 0;
+        if (length == 1) {
+            return cm2.a(Long.valueOf(jArr[0]));
+        }
+        ArrayList arrayList = new ArrayList(jArr.length);
+        int length2 = jArr.length;
+        while (i < length2) {
+            i = a2f.c(i, 1, jArr[i], arrayList);
+        }
+        return arrayList;
+    }
+
+    public static List h(Object[] objArr) {
+        objArr.getClass();
+        int length = objArr.length;
+        return length != 0 ? length != 1 ? new ArrayList(new js(objArr)) : cm2.a(objArr[0]) : g34.a;
     }
 }

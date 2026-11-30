@@ -1,81 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class gk {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.content.Intent;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gk(wqb wqbVar) {
-        this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
-        int i;
-        int w0;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        if (wqbVar != null) {
-            int f = wqbVar.f(brb.j5);
-            int f2 = wqbVar.f(brb.h5);
-            wqbVar.f(brb.Aj);
-            int f3 = wqbVar.f(brb.Ej);
-            int f4 = wqbVar.f(brb.E8);
-            int f5 = wqbVar.f(brb.G8);
-            int f6 = wqbVar.f(brb.i6);
-            int f7 = wqbVar.f(brb.Ji);
-            int f8 = wqbVar.f(brb.Fi);
-            w0 = wqbVar.f(brb.Hi);
-            i = f;
-            i2 = f2;
-            i3 = f3;
-            i4 = f4;
-            i5 = f5;
-            i6 = f6;
-            i7 = f7;
-            i8 = f8;
-        } else {
-            int w02 = brb.w0(null, brb.j5, false);
-            int w03 = brb.w0(null, brb.h5, false);
-            brb.w0(null, brb.Aj, false);
-            int w04 = brb.w0(null, brb.Ej, false);
-            int w05 = brb.w0(null, brb.E8, false);
-            int w06 = brb.w0(null, brb.G8, false);
-            int w07 = brb.w0(null, brb.i6, false);
-            int w08 = brb.w0(null, brb.Ji, false);
-            int w09 = brb.w0(null, brb.Fi, false);
-            i = w02;
-            w0 = brb.w0(null, brb.Hi, false);
-            i2 = w03;
-            i3 = w04;
-            i4 = w05;
-            i5 = w06;
-            i6 = w07;
-            i7 = w08;
-            i8 = w09;
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gk implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+
+    public /* synthetic */ gk(Intent intent, byte b) {
+        this.a = b;
+        this.b = intent;
     }
 
-    public gk(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = pdc.t0;
+                    a.v();
+                    byte b2 = 0;
+                    if (!gl.o2(false) && !kha.B) {
+                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
+                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
+                            TLRPC.User X1 = ce7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = rg7.a0(i).j0(parseLong)) != null) {
+                                ce7.s1(i).i4(X1, true, false);
+                            }
+                            if (X1 != null) {
+                                uv2.r(i);
+                                if (stringExtra2 != null) {
+                                    Utilities.h.c(new zu2(stringExtra2, b2));
+                                }
+                                eaa.B(i).q0(caa.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+                break;
+            case 1:
+                a.b.sendBroadcast(intent);
+                break;
+            case 2:
+                a.b.sendBroadcast(intent);
+                break;
+            case 3:
+                a.b.sendBroadcast(intent);
+                break;
+            case 4:
+                try {
+                    a.b.sendBroadcast(intent);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+            default:
+                a.b.sendBroadcast(intent);
+                break;
+        }
     }
 }

@@ -1,53 +1,141 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
-public final class dpf extends AbstractList implements RandomAccess, rnf {
-    public final pnf a;
+public abstract class dpf {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public dpf(pnf pnfVar) {
-        this.a = pnfVar;
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (dpf.class) {
+            if (!hashMap.containsKey(str)) {
+                return null;
+            }
+            Object obj2 = hashMap.get(str);
+            if (obj2 != null) {
+                obj = obj2;
+            }
+            return obj;
+        }
     }
 
-    @Override // rnf
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
+    
+        if (r14 != null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String b(ContentResolver contentResolver, String str) {
+        Cursor query;
+        String str2;
+        synchronized (dpf.class) {
+            c(contentResolver);
+            Object obj = k;
+            if (f.containsKey(str)) {
+                String str3 = (String) f.get(str);
+                return str3 != null ? str3 : null;
+            }
+            for (String str4 : m) {
+                if (str.startsWith(str4)) {
+                    if (!l || f.isEmpty()) {
+                        String[] strArr = m;
+                        HashMap hashMap = f;
+                        query = contentResolver.query(b, null, null, strArr, null);
+                        TreeMap treeMap = new TreeMap();
+                        if (query != null) {
+                            while (query.moveToNext()) {
+                                try {
+                                    treeMap.put(query.getString(0), query.getString(1));
+                                } finally {
+                                    query.close();
+                                }
+                            }
+                        }
+                        hashMap.putAll(treeMap);
+                        l = true;
+                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
+                            r3 = str2;
+                        }
+                    }
+                    return r3;
+                }
+            }
+            query = contentResolver.query(a, null, null, new String[]{str}, null);
+            if (query != null) {
+                try {
+                    if (query.moveToFirst()) {
+                        String string = query.getString(1);
+                        if (string != null && string.equals(null)) {
+                            string = null;
+                        }
+                        d(obj, str, string);
+                        if (string != null) {
+                            r3 = string;
+                        }
+                        return r3;
+                    }
+                } finally {
+                }
+            }
+            d(obj, str, null);
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new rd1(null, (byte) 3));
+            return;
+        }
+        if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new fkd(this);
+    public static void d(Object obj, String str, String str2) {
+        synchronized (dpf.class) {
+            if (obj == k) {
+                f.put(str, str2);
+            }
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new g7e(this, i);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override // rnf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // rnf
-    public final rnf zzd() {
-        return this;
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (dpf.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
+        }
     }
 }

@@ -1,44 +1,42 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class h8c {
-    public final tb0 a;
-    public final String b;
-    public final s44 c;
-    public final z5c d;
-    public final i8c e;
+    public final /* synthetic */ q8c a;
+    public final /* synthetic */ t8c b;
 
-    public h8c(tb0 tb0Var, String str, s44 s44Var, z5c z5cVar, i8c i8cVar) {
-        this.a = tb0Var;
-        this.b = str;
-        this.c = s44Var;
-        this.d = z5cVar;
-        this.e = i8cVar;
+    public h8c(t8c t8cVar, q8c q8cVar) {
+        this.b = t8cVar;
+        this.a = q8cVar;
     }
 
-    public final void a(pa0 pa0Var, j8c j8cVar) {
-        z5c z5cVar = this.d;
-        if (z5cVar == null) {
-            w3d.j("Null transformer");
-            return;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        t8c t8cVar = this.b;
+        j8c j8cVar = t8cVar.n;
+        if (z) {
+            r99 adapter = j8cVar.getAdapter();
+            p7b p7bVar = t8cVar.w;
+            if (adapter == p7bVar) {
+                return;
+            } else {
+                j8cVar.setAdapter(p7bVar);
+            }
+        } else {
+            r99 adapter2 = j8cVar.getAdapter();
+            s8c s8cVar = t8cVar.s;
+            if (adapter2 == s8cVar) {
+                return;
+            } else {
+                j8cVar.setAdapter(s8cVar);
+            }
         }
-        i8c i8cVar = this.e;
-        zd3 zd3Var = i8cVar.c;
-        tb0 b = this.a.b(pa0Var.c);
-        qa0 qa0Var = new qa0();
-        qa0Var.h = new HashMap();
-        qa0Var.f = Long.valueOf(i8cVar.a.e());
-        qa0Var.g = Long.valueOf(i8cVar.b.e());
-        qa0Var.a = this.b;
-        qa0Var.e = new o44(this.c, (byte[]) z5cVar.apply(pa0Var.b));
-        qa0Var.c = pa0Var.a;
-        jb0 jb0Var = pa0Var.d;
-        if (jb0Var != null) {
-            qa0Var.d = jb0Var.a;
+        if (j8cVar.getAdapter().b() > 0) {
+            t8cVar.r.h1(0, gl.M(58.0f) + (-j8cVar.getPaddingTop()) + t8cVar.F, false);
         }
-        zd3Var.b.execute(new bp1(zd3Var, b, j8cVar, qa0Var.b(), (byte) 12));
     }
 }

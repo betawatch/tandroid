@@ -1,142 +1,56 @@
 // default package
 
-import android.os.Looper;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class sm {
-    public HashMap a;
-    public HashMap b;
-    public HashSet c;
-    public c1 d;
-    public final int e;
+public final class sm extends rl4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public sm(int i) {
-        this.e = i;
+    public /* synthetic */ sm(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static boolean a() {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            return true;
-        }
-        boolean z = f21.a;
-        fd4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
-        return false;
-    }
-
-    public final void b(long j, tm tmVar) {
-        TLRPC.Document document;
-        if (j != 0) {
-            synchronized (this) {
-                HashMap hashMap = this.a;
-                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
-                    if (tmVar != null) {
-                        tmVar.a(document);
-                    }
-                    return;
+    @Override // rl4
+    public final float a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
+                if (intValue < arrayList.size()) {
+                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
                 }
-                if (a()) {
-                    HashMap hashMap2 = this.b;
-                    if (hashMap2 == null) {
-                        hashMap2 = new HashMap();
-                        this.b = hashMap2;
-                    }
-                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
-                    if (arrayList != null) {
-                        arrayList.add(tmVar);
-                        return;
-                    }
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(tmVar);
-                    this.b.put(Long.valueOf(j), arrayList2);
-                    HashSet hashSet = this.c;
-                    if (hashSet == null) {
-                        hashSet = new HashSet();
-                        this.c = hashSet;
-                    }
-                    hashSet.add(Long.valueOf(j));
-                    if (this.d != null) {
-                        return;
-                    }
-                    c1 c1Var = new c1(this, (byte) 16);
-                    this.d = c1Var;
-                    hm.c3(c1Var);
+                return 0.0f;
+            default:
+                return ((tl4) obj2).a;
+        }
+    }
+
+    @Override // rl4
+    public final void b(Object obj, float f) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
+                ArrayList arrayList = animatedPhoneNumberEditText.X1;
+                if (intValue < arrayList.size()) {
+                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
+                    animatedPhoneNumberEditText.invalidate();
+                    break;
                 }
-            }
-        }
-    }
-
-    public final TLRPC.InputStickerSet c(long j) {
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                return null;
-            }
-            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
-            if (document == null) {
-                return null;
-            }
-            return s67.i1(document);
-        }
-    }
-
-    public final void d(ArrayList arrayList) {
-        ArrayList arrayList2;
-        if (a()) {
-            wm.w();
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) instanceof TLRPC.Document) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
-                    e(document);
-                    HashMap hashMap = this.b;
-                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            tm tmVar = (tm) arrayList2.get(i2);
-                            if (tmVar != null) {
-                                tmVar.a(document);
-                            }
-                        }
-                        arrayList2.clear();
-                    }
-                }
-            }
-        }
-    }
-
-    public final void e(TLRPC.Document document) {
-        if (document == null) {
-            return;
-        }
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.a = hashMap;
-            }
-            hashMap.put(Long.valueOf(document.id), document);
-        }
-    }
-
-    public final void f(ArrayList arrayList) {
-        if (arrayList == null) {
-            return;
-        }
-        synchronized (this) {
-            if (this.a == null) {
-                this.a = new HashMap();
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                this.a.put(Long.valueOf(document.id), document);
-            }
+                break;
+            default:
+                ((tl4) obj2).a = f;
+                break;
         }
     }
 }

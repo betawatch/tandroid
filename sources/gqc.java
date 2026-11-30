@@ -1,276 +1,101 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class gqc extends View {
-    public ValueAnimator E;
-    public final mmc F;
-    public ValueAnimator G;
-    public float H;
-    public float I;
-    public float J;
-    public q49 a;
-    public q49 b;
-    public q49 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path h;
-    public final int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public int x;
-    public fqc y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gqc implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mqc b;
 
-    public gqc(Context context, mmc mmcVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.h = new Path();
-        int L = hm.L(26.0f);
-        this.n = L;
-        this.r = L;
-        this.s = 0;
-        this.w = false;
-        this.x = 0;
-        this.H = 1.0f;
-        this.F = mmcVar;
-        mmcVar.a(this);
-        setLayerType(1, null);
-        paint2.setColor(-1);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint3.setColor(-16777216);
-        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
-        paint3.setAlpha(35);
+    public /* synthetic */ gqc(mqc mqcVar, byte b) {
+        this.a = b;
+        this.b = mqcVar;
     }
 
-    private void setPressedBtn(boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 0.8f : 1.0f);
-        this.G = ofFloat;
-        ofFloat.addUpdateListener(new dqc(this, (byte) 0));
-        this.G.setDuration(150L);
-        this.G.start();
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            this.E.removeAllUpdateListeners();
-            this.E.cancel();
-            z2 = false;
-        }
-        int i2 = this.n;
-        if (z2) {
-            q49 q49Var = this.c;
-            ValueAnimator valueAnimator2 = this.E;
-            if (q49Var != null) {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
+    @Override // gfc
+    public final void a(Object obj) {
+        pqc pqcVar;
+        int J0;
+        byte b = this.a;
+        byte b2 = 0;
+        mqc mqcVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (mqcVar.c == 3 && (pqcVar = mqcVar.h) != null) {
+                    pqcVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        mqcVar.n = str;
+                        mqcVar.h.r(str);
+                        break;
+                    }
                 }
-                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
-                this.E = ofInt;
-                ofInt.addUpdateListener(new dqc(this, (byte) 1));
-                this.E.setDuration(200L);
-                this.E.start();
-                if (i == 2) {
-                    this.c.I(0, false, false);
-                    this.c.start();
+                break;
+            default:
+                if (!mqcVar.n.trim().isEmpty()) {
+                    c cVar = mqcVar.b;
+                    String trim = mqcVar.n.trim();
+                    if (!trim.isEmpty() && mqcVar.h != null) {
+                        gl.r(mqcVar.m0);
+                        gl.r(mqcVar.l0);
+                        Drawable drawable = null;
+                        if (p5f.a == mqcVar) {
+                            p5f.a = null;
+                        }
+                        mo3 mo3Var = mqcVar.f;
+                        if (mo3Var != null) {
+                            mo3Var.c();
+                            mqcVar.f = null;
+                        }
+                        cn3 cn3Var = mqcVar.d;
+                        if (cn3Var != null) {
+                            cn3Var.d();
+                            mqcVar.d = null;
+                        }
+                        mqcVar.e = null;
+                        mqcVar.c = (byte) 3;
+                        Log.d("VoiceLive", "review: voice paused, restyling " + trim.length() + " chars");
+                        mqcVar.h.setListening(false);
+                        cVar.e();
+                        if (mqcVar.H == null) {
+                            mqcVar.H = trim;
+                        }
+                        boolean z = obj instanceof mm3;
+                        mqcVar.h.setStyleLabel(z ? ((mm3) obj).a() : null);
+                        pqc pqcVar2 = mqcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            mm3 mm3Var = (mm3) obj;
+                            long j = mm3Var.b;
+                            if (j != 0) {
+                                drawable = vl.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (mm3Var.d) {
+                                drawable = new gc(chatActivityEnterView.getContext());
+                                if (pqb.I.o()) {
+                                    J0 = -1;
+                                } else {
+                                    int i = pqb.G6;
+                                    int i2 = ChatActivityEnterView.X7;
+                                    J0 = chatActivityEnterView.J0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        pqcVar2.setStyleIcon(drawable);
+                        mqcVar.h.setReview(true);
+                        mqcVar.h.setBusy(true);
+                        cVar.f(obj, mqcVar.H, new gqc(mqcVar, b2));
+                        gl.e3(mqcVar.I, 400L);
+                        break;
+                    }
                 }
-            } else {
-                if (valueAnimator2 != null) {
-                    valueAnimator2.removeAllUpdateListeners();
-                    this.E.cancel();
-                }
-                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
-                this.E = ofInt2;
-                if (z) {
-                    this.r = i2;
-                    ofInt2.addUpdateListener(new dqc(this, (byte) 2));
-                    this.E.addListener(new eqc(this, (byte) 0));
-                    this.E.setDuration(200L);
-                    this.E.start();
-                    this.b.I(0, false, false);
-                    this.b.start();
-                } else {
-                    this.s = i2;
-                    ofInt2.addUpdateListener(new dqc(this, (byte) 3));
-                    this.E.setDuration(200L);
-                    this.E.addListener(new eqc(this, (byte) 1));
-                    this.E.start();
-                }
-            }
-        } else if (z) {
-            this.s = i2;
-            this.r = 0;
-            this.x = 100;
-            if (i == 3 || i == 1) {
-                q49 q49Var2 = this.b;
-                q49Var2.I(q49Var2.e[0] - 1, false, false);
-            }
-        } else {
-            this.s = 0;
-            this.r = i2;
-            this.x = 20;
+                break;
         }
-        this.w = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        canvas.save();
-        float f = this.H;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
-        mmc mmcVar = this.F;
-        int i2 = mmcVar.g;
-        Paint paint = mmcVar.j;
-        eq eqVar = mmcVar.a;
-        float f2 = mmcVar.g;
-        float f3 = 1.12f * f2;
-        float f4 = (f3 - mmcVar.f) / 2.0f;
-        float f5 = (f3 - f2) / 2.0f;
-        float f6 = -x;
-        float f7 = f6 - f4;
-        float f8 = -y;
-        eqVar.l(f7, f8 - f5, (i2 * 1.12f) / ((Bitmap) eqVar.c).getHeight(), mmcVar.h);
-        mmcVar.c.j(f6, f8, mmcVar.f - x, mmcVar.g - y);
-        q49 q49Var = this.c;
-        Paint paint2 = this.e;
-        Paint paint3 = this.d;
-        int i3 = this.n;
-        if (q49Var != null) {
-            if (this.x > 20) {
-                Paint paint4 = this.f;
-                paint4.setAlpha((int) ((r1 * 35) / 100.0f));
-                paint2.setAlpha((int) ((this.x * op7.d4) / 100.0f));
-                canvas.drawCircle(width, height, i3, paint2);
-                this.c.l(canvas, paint3, false, 0L, 0);
-                this.c.l(canvas, paint4, false, 0L, 0);
-                return;
-            }
-            float f9 = i3;
-            if (!mmcVar.i) {
-                paint = (Paint) eqVar.a;
-            }
-            canvas.drawCircle(width, height, f9, paint);
-            if (mmcVar.e) {
-                canvas.drawCircle(width, height, f9, (Paint) mmcVar.c.a);
-            }
-            this.c.draw(canvas);
-            return;
-        }
-        if (this.b == null || this.a == null) {
-            return;
-        }
-        int i4 = this.r;
-        boolean z = i4 == i3 && this.s == 0;
-        int i5 = this.s;
-        boolean z2 = i5 == i3 && i4 == 0;
-        if (i5 != i3 || i4 <= 0 || i4 == i3) {
-            i = i3;
-        } else {
-            canvas.drawCircle(width, height, i5, paint2);
-            canvas.drawCircle(width, height, this.r, paint3);
-            this.b.setAlpha(op7.d4);
-            i = i3;
-            this.b.l(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-            this.h.reset();
-            this.h.addCircle(width, height, this.r, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.r, paint3);
-        }
-        if (z || this.r > 0) {
-            float f10 = this.r;
-            if (!mmcVar.i) {
-                paint = (Paint) eqVar.a;
-            }
-            canvas.drawCircle(width, height, f10, paint);
-            if (mmcVar.e) {
-                canvas.drawCircle(width, height, this.r, (Paint) mmcVar.c.a);
-            }
-            this.a.draw(canvas);
-        }
-        if (z2 || (this.s > 0 && this.r == i)) {
-            this.h.reset();
-            this.h.addCircle(width, height, this.s, Path.Direction.CW);
-            canvas.clipPath(this.h);
-            canvas.drawCircle(width, height, this.s, paint2);
-            this.b.setAlpha(op7.d4);
-            this.b.l(canvas, paint3, false, 0L, 0);
-            this.b.setAlpha(35);
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fqc fqcVar;
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            setPressedBtn(true);
-            this.I = motionEvent.getX();
-            this.J = motionEvent.getY();
-            return true;
-        }
-        boolean z = false;
-        if (action == 1) {
-            setPressedBtn(false);
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float f = this.I;
-            float f2 = this.J;
-            float abs = Math.abs(f - x);
-            float abs2 = Math.abs(f2 - y);
-            if (abs <= hm.L(48.0f) && abs2 <= hm.L(48.0f)) {
-                int i = this.r;
-                int i2 = this.n;
-                boolean z2 = i == i2 && this.s == 0;
-                if (this.s == i2 && i == 0) {
-                    z = true;
-                }
-                if ((z2 || z) && (fqcVar = this.y) != null) {
-                    fqcVar.c(this);
-                }
-            }
-        } else if (action == 3) {
-            setPressedBtn(false);
-            return true;
-        }
-        return true;
-    }
-
-    public void setOnBtnClickedListener(fqc fqcVar) {
-        this.y = fqcVar;
     }
 }

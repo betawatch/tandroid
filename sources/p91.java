@@ -1,74 +1,45 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p91 implements RequestDelegate {
+public final class p91 implements VideoSink {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ka1 b;
-    public final /* synthetic */ ie c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ TLRPC.TL_inputGroupCallInviteMessage e;
-    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ViewGroup b;
 
-    public /* synthetic */ p91(ka1 ka1Var, ie ieVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
+    public /* synthetic */ p91(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = ka1Var;
-        this.c = ieVar;
-        this.d = hashSet;
-        this.e = tL_inputGroupCallInviteMessage;
-        this.f = z;
+        this.b = viewGroup;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
         switch (this.a) {
             case 0:
-                final ka1 ka1Var = this.b;
-                ka1Var.getClass();
-                final byte b = 0;
-                final ie ieVar = this.c;
-                final HashSet hashSet = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
-                final boolean z = this.f;
-                hm.c3(new Runnable() { // from class: r91
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b) {
-                            case 0:
-                                ka1Var.i0(ieVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                break;
-                            default:
-                                ka1Var.h0(ieVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                break;
-                        }
-                    }
-                });
+                boolean z = SystemClock.elapsedRealtime() - ((q91) this.b).r > 1000;
+                ((q91) this.b).r = SystemClock.elapsedRealtime();
+                ((q91) this.b).s = videoFrame.getRotatedWidth();
+                ((q91) this.b).w = videoFrame.getRotatedHeight();
+                ((q91) this.b).b.d.onFrame(videoFrame);
+                if (z && !((q91) this.b).x) {
+                    ((q91) this.b).x = true;
+                    gl.d3(((q91) this.b).y);
+                    break;
+                }
                 break;
             default:
-                final byte b2 = 1;
-                final ka1 ka1Var2 = this.b;
-                final ie ieVar2 = this.c;
-                final HashSet hashSet2 = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
-                final boolean z2 = this.f;
-                hm.c3(new Runnable() { // from class: r91
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        switch (b2) {
-                            case 0:
-                                ka1Var2.i0(ieVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                break;
-                            default:
-                                ka1Var2.h0(ieVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                break;
-                        }
-                    }
-                });
+                ((zb5) this.b).s = SystemClock.elapsedRealtime();
+                ((zb5) this.b).w = videoFrame.getRotatedWidth();
+                ((zb5) this.b).x = videoFrame.getRotatedHeight();
+                apc apcVar = ((zb5) this.b).c;
+                if (apcVar != null) {
+                    apcVar.d.onFrame(videoFrame);
+                    break;
+                }
                 break;
         }
     }

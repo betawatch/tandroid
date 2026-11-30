@@ -1,90 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
+import android.view.View;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class za5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+public final class za5 extends ic3 {
+    public final /* synthetic */ bb5 F;
 
-    public za5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(1.5f));
+    public za5(bb5 bb5Var) {
+        this.F = bb5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, hm.L(10.0f), this.a);
-        int i = this.f ? -1147527 : -1;
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, hm.L(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (j / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
-                }
-            } else if (z) {
-                float f2 = this.d - (j / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
-                }
-            }
-            this.g.invalidate();
+    @Override // ic3
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override // ooa
+    public final void w(na9 na9Var) {
+        e79 e79Var;
+        ab5 ab5Var;
+        bb5 bb5Var = this.F;
+        ya5 ya5Var = bb5Var.T0;
+        int b = na9Var.b();
+        List list = ya5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) ya5Var.c.get(b);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return hm.L(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return hm.L(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        if (groupCallMessage == null || (e79Var = groupCallMessage.visibleReaction) == null) {
+            return;
+        }
+        View view = na9Var.a;
+        if (!(view instanceof ta5) || (ab5Var = bb5Var.Y0) == null) {
+            return;
+        }
+        ha5 ha5Var = ((k85) ab5Var).a;
+        a79 a79Var = new a79(ha5Var.getContext(), null, ha5Var.D1, (ta5) view, null, 0.0f, 0.0f, e79Var, ha5Var.a, 1, false);
+        a79.B = a79Var;
+        x69 x69Var = a79Var.i;
+        x69Var.setTag(R.id.parent_tag, 1);
+        ha5Var.c.addView(x69Var);
+        a79Var.s = true;
+        a79Var.y = System.currentTimeMillis();
     }
 }

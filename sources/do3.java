@@ -1,35 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class do3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ io3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ mo3 b;
 
-    public /* synthetic */ do3(io3 io3Var, String str, byte b) {
+    public /* synthetic */ do3(mo3 mo3Var, byte b) {
         this.a = b;
-        this.b = io3Var;
-        this.c = str;
+        this.b = mo3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        io3 io3Var = this.b;
+        mo3 mo3Var = this.b;
         switch (b) {
             case 0:
-                io3Var.D(str);
+                mo3Var.d(null);
+                break;
+            case 1:
+                mo3Var.g = true;
+                mo3Var.d(null);
+                break;
+            case 2:
+                mo3Var.d(null);
                 break;
             default:
-                io3Var.L = str;
-                jn3 jn3Var = new jn3(s6c.F0(s6c.K0(str, null, null)), 0L, null, false);
-                jn3Var.e = str;
-                jn3Var.f = R.drawable.outline_ai_translate2;
-                io3Var.c(jn3Var);
+                mo3Var.f(2, "I recorded it this morning on my way to the office.");
                 break;
         }
     }

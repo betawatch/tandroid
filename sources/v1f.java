@@ -1,32 +1,196 @@
 // default package
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.util.Base64;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
 import android.util.Log;
+import android.util.Xml;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class v1f {
-    public static boolean a(ay9 ay9Var, String str) {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlPullParser.getAttributeValue(null, str) : attributeValue;
+    }
+
+    public static ps b(File file, Context context) {
+        zma c;
+        ps psVar = new ps(0);
         try {
-            Signature[] signatureArr = ay9Var.getPackageManager().getPackageInfo(str, 64).signatures;
-            if (signatureArr == null || signatureArr.length != 1) {
-                Log.d("SAVerificationClientU", "Wrong number of signatures returned");
-                return false;
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                if (file.exists()) {
+                    XmlPullParser newPullParser = Xml.newPullParser();
+                    newPullParser.setInput(fileInputStream, "UTF_8");
+                    while (true) {
+                        int next = newPullParser.next();
+                        if (next == 1) {
+                            break;
+                        }
+                        if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
+                            psVar.put(c.c.b, c);
+                        }
+                    }
+                }
+                fileInputStream.close();
+                return psVar;
+            } finally {
             }
-            String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
-            boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
-            boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
-            Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
-            return equals || equals2;
-        } catch (PackageManager.NameNotFoundException e) {
-            String valueOf = String.valueOf(e);
-            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
-            sb.append("Unexpected NameNotFoundException: ");
-            sb.append(valueOf);
-            Log.d("SAVerificationClientU", sb.toString());
-            return false;
+        } catch (Exception e) {
+            file.delete();
+            Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
+            return psVar;
         }
+    }
+
+    public static zma c(XmlPullParser xmlPullParser, Context context) {
+        zma zmaVar;
+        Intent intent;
+        if (!xmlPullParser.getName().equals("target")) {
+            return null;
+        }
+        String a = a(xmlPullParser, "id");
+        String a2 = a(xmlPullParser, "short_label");
+        if (TextUtils.isEmpty(a) || TextUtils.isEmpty(a2)) {
+            return null;
+        }
+        int parseInt = Integer.parseInt(a(xmlPullParser, "rank"));
+        String a3 = a(xmlPullParser, "long_label");
+        String a4 = a(xmlPullParser, "disabled_message");
+        String a5 = a(xmlPullParser, "component");
+        ComponentName unflattenFromString = TextUtils.isEmpty(a5) ? null : ComponentName.unflattenFromString(a5);
+        String a6 = a(xmlPullParser, "icon_resource_name");
+        String a7 = a(xmlPullParser, "icon_bitmap_path");
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        while (true) {
+            int next = xmlPullParser.next();
+            if (next == 1) {
+                zmaVar = null;
+                break;
+            }
+            if (next != 2) {
+                zmaVar = null;
+                if (next == 3 && xmlPullParser.getName().equals("target")) {
+                    break;
+                }
+            } else {
+                String name = xmlPullParser.getName();
+                name.getClass();
+                if (name.equals("intent")) {
+                    String a8 = a(xmlPullParser, "action");
+                    String a9 = a(xmlPullParser, "targetPackage");
+                    String a10 = a(xmlPullParser, "targetClass");
+                    if (a8 == null) {
+                        intent = null;
+                    } else {
+                        intent = new Intent(a8);
+                        if (!TextUtils.isEmpty(a9) && !TextUtils.isEmpty(a10)) {
+                            intent.setClassName(a9, a10);
+                        }
+                    }
+                    if (intent != null) {
+                        arrayList.add(intent);
+                    }
+                } else if (name.equals("categories")) {
+                    String a11 = a(xmlPullParser, "name");
+                    if (!TextUtils.isEmpty(a11)) {
+                        hashSet.add(a11);
+                    }
+                }
+            }
+        }
+        tma tmaVar = new tma();
+        tmaVar.a = context;
+        tmaVar.b = a;
+        tmaVar.e = a2;
+        tmaVar.m = parseInt;
+        if (!TextUtils.isEmpty(a3)) {
+            tmaVar.f = a3;
+        }
+        if (!TextUtils.isEmpty(a4)) {
+            tmaVar.g = a4;
+        }
+        if (unflattenFromString != null) {
+            tmaVar.d = unflattenFromString;
+        }
+        if (!arrayList.isEmpty()) {
+            tmaVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
+        }
+        if (!hashSet.isEmpty()) {
+            rs rsVar = new rs(0);
+            rsVar.addAll(hashSet);
+            tmaVar.j = rsVar;
+        }
+        if (TextUtils.isEmpty(tmaVar.e)) {
+            kr5.i("Shortcut must have a non-empty label");
+            return zmaVar;
+        }
+        Intent[] intentArr = tmaVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return new zma(tmaVar, a6, a7);
+        }
+        kr5.i("Shortcut must have an intent");
+        return zmaVar;
+    }
+
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        xmlSerializer.attribute(null, str, str2);
+    }
+
+    public static void e(XmlSerializer xmlSerializer, zma zmaVar) {
+        xmlSerializer.startTag(null, "target");
+        tma tmaVar = zmaVar.c;
+        String str = zmaVar.b;
+        String str2 = zmaVar.a;
+        d(xmlSerializer, "id", tmaVar.b);
+        d(xmlSerializer, "short_label", tmaVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(tmaVar.m));
+        if (!TextUtils.isEmpty(tmaVar.f)) {
+            d(xmlSerializer, "long_label", tmaVar.f.toString());
+        }
+        if (!TextUtils.isEmpty(tmaVar.g)) {
+            d(xmlSerializer, "disabled_message", tmaVar.g.toString());
+        }
+        ComponentName componentName = tmaVar.d;
+        if (componentName != null) {
+            d(xmlSerializer, "component", componentName.flattenToString());
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            d(xmlSerializer, "icon_resource_name", str2);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            d(xmlSerializer, "icon_bitmap_path", str);
+        }
+        Intent[] intentArr = tmaVar.c;
+        for (Intent intent : (Intent[]) Arrays.copyOf(intentArr, intentArr.length)) {
+            xmlSerializer.startTag(null, "intent");
+            d(xmlSerializer, "action", intent.getAction());
+            if (intent.getComponent() != null) {
+                d(xmlSerializer, "targetPackage", intent.getComponent().getPackageName());
+                d(xmlSerializer, "targetClass", intent.getComponent().getClassName());
+            }
+            xmlSerializer.endTag(null, "intent");
+        }
+        for (String str3 : tmaVar.j) {
+            if (!TextUtils.isEmpty(str3)) {
+                xmlSerializer.startTag(null, "categories");
+                d(xmlSerializer, "name", str3);
+                xmlSerializer.endTag(null, "categories");
+            }
+        }
+        xmlSerializer.endTag(null, "target");
     }
 }

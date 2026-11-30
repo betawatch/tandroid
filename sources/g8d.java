@@ -1,50 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class g8d extends t7d {
-    @Override // t7d
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) y7d.a(parcel);
-            y7d.b(parcel);
-            e(bundle);
-            return true;
-        }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) y7d.a(parcel);
-            y7d.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) y7d.a(parcel);
-            y7d.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) y7d.a(parcel);
-        y7d.b(parcel);
-        b(bundle4);
-        return true;
+public abstract class g8d implements Runnable {
+    private final TaskCompletionSource a;
+
+    public g8d() {
+        this.a = null;
     }
 
-    public abstract void b(Bundle bundle);
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
 
-    public abstract void c(Bundle bundle);
+    public abstract void b();
 
-    public abstract void d(Bundle bundle);
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
 
-    public abstract void e(Bundle bundle);
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public g8d(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
 }

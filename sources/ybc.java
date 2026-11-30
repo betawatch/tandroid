@@ -1,74 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ybc extends TextView {
-    public boolean a;
-    public final mn b;
-    public kj2 c;
+public final class ybc extends FrameLayout {
+    public int a;
+    public boolean b;
 
-    public ybc(Activity activity) {
-        super(activity);
-        this.b = new mn(this, 0L, 350L, r53.h);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.a;
+        View view = getParent() instanceof View ? (View) getParent() : null;
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
         }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d <= 0.0f) {
-            super.onDraw(canvas);
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
             return;
         }
-        if (d < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            float f = 1.0f - (0.2f * d);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, hm.L(-12.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+        if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
+            return;
         }
-        if (this.c == null) {
-            kj2 kj2Var = new kj2(hm.L(16.0f), hm.L(2.0f), getCurrentTextColor());
-            this.c = kj2Var;
-            kj2Var.setCallback(this);
+        int size = View.MeasureSpec.getSize(i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        measureChildren(makeMeasureSpec, i2);
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
         }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - d;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (hm.L(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * hm.L(12.0f))));
-        this.c.setAlpha((int) (d * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
+        if (size > 0) {
+            i4 = Math.min(i4, size - i3);
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
     }
 
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
+    public void setMinusHeight(int i) {
+        this.a = i;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

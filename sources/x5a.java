@@ -1,84 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class x5a implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ s6a a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class x5a extends my9 {
+    public ep9 f;
+    public final /* synthetic */ k6a h;
 
-    public x5a(s6a s6aVar) {
-        this.a = s6aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x5a(k6a k6aVar, Context context, g63 g63Var) {
+        super(context, 13.0f, g63Var);
+        this.h = k6aVar;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        s6a s6aVar = this.a;
-        s6aVar.d.abortAnimation();
-        ValueAnimator valueAnimator = s6aVar.N;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            s6aVar.N.cancel();
-            s6aVar.N = null;
+    @Override // my9
+    public final void a(String str) {
+        ep9 ep9Var = this.f;
+        if (ep9Var != null) {
+            gl.r(ep9Var);
         }
-        s6aVar.M = false;
-        s6aVar.P.x = false;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        s6a s6aVar = this.a;
-        s6aVar.d.fling((int) s6aVar.e, 0, (int) (-f), 0, (int) s6aVar.f, (int) s6aVar.h, 0, 0);
-        s6aVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        s6a s6aVar = this.a;
-        float f3 = s6aVar.e + f;
-        s6aVar.e = f3;
-        float f4 = s6aVar.f;
-        if (f3 < f4) {
-            s6aVar.e = f4;
-            f3 = f4;
+        this.f = new ep9(this, str, (byte) 26);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ep9 ep9Var2 = this.f;
+        if (isEmpty) {
+            ep9Var2.run();
+        } else {
+            gl.e3(ep9Var2, 300L);
         }
-        float f5 = s6aVar.h;
-        if (f3 > f5) {
-            s6aVar.e = f5;
-        }
-        s6aVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        s6a s6aVar = this.a;
-        ArrayList arrayList = s6aVar.H;
-        for (int i = 0; i < arrayList.size(); i++) {
-            y5a y5aVar = (y5a) arrayList.get(i);
-            if (((y5a) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = s6aVar.L;
-                int i3 = y5aVar.b;
-                if (i2 != i3) {
-                    s6aVar.c(i3, true, false);
-                } else {
-                    s6aVar.O.k(false);
-                }
+        if (this.f != null) {
+            k6a k6aVar = this.h;
+            if (k6aVar.R) {
+                return;
             }
+            k6aVar.R = true;
+            k6aVar.x.E();
+            k6aVar.y.g1(0, -k6aVar.r.getPaddingTop());
         }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

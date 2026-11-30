@@ -1,42 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t21 extends zl4 {
-    public final /* synthetic */ byte a;
+public final class t21 extends r11 {
+    public final m49 a;
+    public final s76 b;
+    public final s76 c;
+    public final LinearLayout d;
+    public final int e;
 
-    public /* synthetic */ t21(byte b) {
-        this.a = b;
+    public t21(Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        int i = pqb.yj;
+        this.e = getThemedColor(i);
+        setBackground(getThemedColor(pqb.wj));
+        m49 m49Var = new m49(context);
+        this.a = m49Var;
+        m49Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(m49Var, que.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        int i2 = pqb.xj;
+        getThemedColor(i2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, que.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        s76 s76Var = new s76(context, null);
+        this.b = s76Var;
+        s76Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        nrb.X(s76Var, i, kqbVar);
+        s76Var.setTextSize(1, 14.0f);
+        s76Var.setTypeface(gl.o());
+        linearLayout.addView(s76Var);
+        s76 s76Var2 = new s76(context, null);
+        this.c = s76Var2;
+        s76Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        nrb.X(s76Var2, i, kqbVar);
+        nrb.G(s76Var2, i2, kqbVar);
+        s76Var2.setTypeface(Typeface.SANS_SERIF);
+        s76Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(s76Var2);
     }
 
-    @Override // zl4
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((z21) obj).inOutOffset;
-            case 1:
-                return ((hl6) obj).O;
-            default:
-                return ((hl6) obj).N;
+    public final void g(int i, int i2, int i3, String... strArr) {
+        m49 m49Var = this.a;
+        m49Var.f(i, i2, i3, null);
+        for (String str : strArr) {
+            m49Var.h(this.e, str);
         }
     }
 
-    @Override // zl4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((z21) obj).setInOutOffset(f);
-                break;
-            case 1:
-                hl6 hl6Var = (hl6) obj;
-                hl6Var.O = f;
-                hl6Var.invalidate();
-                break;
-            default:
-                hl6 hl6Var2 = (hl6) obj;
-                hl6Var2.N = f;
-                hl6Var2.invalidate();
-                break;
-        }
+    @Override // a21
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    }
+
+    @Override // a21
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

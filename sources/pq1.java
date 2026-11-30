@@ -1,82 +1,30 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pq1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final int[] b;
-    public final /* synthetic */ Rect c;
-    public final /* synthetic */ Object d;
+public final class pq1 implements jg7 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ qq1 b;
 
-    public pq1(db5 db5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = db5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public pq1(qq1 qq1Var, boolean z) {
+        this.b = qq1Var;
+        this.a = z;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ga5 ga5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = (zv1) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4) {
-                        zv1Var.M5(true);
-                        break;
-                    }
-                } else {
-                    m8 m8Var = zv1Var.h9;
-                    if (m8Var != null && m8Var.isShowing()) {
-                        View contentView = zv1Var.h9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            zv1Var.M5(true);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                db5 db5Var = (db5) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (ga5Var = db5Var.U4) != null && ga5Var.isShowing()) {
-                        db5Var.U4.dismiss();
-                        break;
-                    }
-                } else {
-                    ga5 ga5Var2 = db5Var.U4;
-                    if (ga5Var2 != null && ga5Var2.isShowing()) {
-                        View contentView2 = db5Var.U4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            db5Var.U4.dismiss();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // jg7
+    public final void A(boolean z) {
+        cv1 cv1Var = this.b.b;
+        if (z) {
+            TLRPC.User user = cv1Var.f;
+            boolean z2 = this.a;
+            if (user != null || z2) {
+                rg7 messagesStorage = cv1Var.getMessagesStorage();
+                messagesStorage.a.c(new sf7(messagesStorage, cv1Var.l6, new oq1((byte) 1, this, z2), (byte) 0));
+                return;
+            }
         }
-        return false;
-    }
-
-    public pq1(zv1 zv1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = zv1Var;
-        this.c = rect;
-        this.b = new int[2];
+        cv1Var.Ha(cv1Var.s4, z);
     }
 }

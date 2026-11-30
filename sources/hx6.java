@@ -1,29 +1,66 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hx6 extends xa9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final /* synthetic */ ix6 z;
+public final class hx6 {
+    public static final hx6 c = new hx6(new Bundle(), null);
+    public final Bundle a;
+    public List b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hx6(ix6 ix6Var, View view) {
-        super(view);
-        this.z = ix6Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
-        xwe.i(ix6Var.r.n, progressBar);
+    public hx6(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
+    }
+
+    public static hx6 b(Bundle bundle) {
+        if (bundle != null) {
+            return new hx6(bundle, null);
+        }
+        return null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hx6)) {
+            return false;
+        }
+        hx6 hx6Var = (hx6) obj;
+        a();
+        hx6Var.a();
+        return this.b.equals(hx6Var.b);
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

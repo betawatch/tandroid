@@ -1,25 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hu9 extends wd3 {
-    @Override // wd3
-    public final void a(Context context, int i, x40 x40Var, Handler handler, q74 q74Var, ArrayList arrayList) {
-        arrayList.add(new gu9(context, this.b, handler, q74Var, x40Var));
+public final class hu9 extends jx2 {
+    public hba a;
+    public hl7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ hba d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hu9(hba hbaVar, jx2 jx2Var) {
+        super(jx2Var);
+        this.d = hbaVar;
     }
 
-    @Override // wd3
-    public final void c(Context context, int i, Handler handler, q74 q74Var, ArrayList arrayList) {
-        yo6 yo6Var = new yo6(context);
-        yo6Var.c = this.b;
-        yo6Var.d = (short) 5000;
-        yo6Var.e = handler;
-        yo6Var.f = q74Var;
-        yo6Var.g = (byte) 50;
-        arrayList.add(new iu9(yo6Var));
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.F(this);
     }
 }

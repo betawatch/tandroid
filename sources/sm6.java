@@ -1,68 +1,63 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class sm6 extends AbstractMap {
-    public final Map a;
-    public final rm6 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class sm6 extends ReplacementSpan {
+    public static final /* synthetic */ int h = 0;
+    public final String a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Paint f;
 
-    public sm6(Map map, rm6 rm6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = rm6Var;
+    public sm6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.a = str;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i4;
+        paint.setColor(i3);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 != null || map.containsKey(obj)) {
-            return this.b.e(obj, obj2);
+    public static sm6 a(String str, int i, float f) {
+        s06 a;
+        if (str == null || str.isEmpty() || (a = s06.a(str, f, true)) == null) {
+            return null;
         }
-        return null;
+        return new sm6(str, a.a, a.b, a.c, i, a.d);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.e(obj, map.remove(obj));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Bitmap bitmap = this.b;
+        if (bitmap == null) {
+            return;
         }
-        return null;
+        int color = paint.getColor();
+        Paint paint2 = this.f;
+        paint2.setColor(color);
+        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            int i3 = this.d;
+            int i4 = this.e;
+            int i5 = -(i3 - i4);
+            fontMetricsInt.ascent = i5;
+            fontMetricsInt.top = i5;
+            fontMetricsInt.descent = i4;
+            fontMetricsInt.bottom = i4;
+        }
+        return this.c;
     }
 }

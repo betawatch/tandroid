@@ -1,43 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.app.Activity;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vq8 {
-    public static final uq8 Companion = new uq8();
-    public final int a;
-    public final String b;
+public final class vq8 extends a34 {
+    final /* synthetic */ wq8 this$0;
 
-    public /* synthetic */ vq8(int i, int i2, String str) {
-        if (3 != (i & 3)) {
-            fze.a(i, 3, tq8.a.d());
-            throw null;
+    /* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+    public static final class a extends a34 {
+        final /* synthetic */ wq8 this$0;
+
+        public a(wq8 wq8Var) {
+            this.this$0 = wq8Var;
         }
-        this.a = i2;
-        this.b = str;
-    }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
         }
-        if (!(obj instanceof vq8)) {
-            return false;
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            wq8 wq8Var = this.this$0;
+            int i = wq8Var.a + 1;
+            wq8Var.a = i;
+            if (i == 1 && wq8Var.d) {
+                wq8Var.f.e(a46.ON_START);
+                wq8Var.d = false;
+            }
         }
-        vq8 vq8Var = (vq8) obj;
-        return this.a == vq8Var.a && pt5.a(this.b, vq8Var.b);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
+    public vq8(wq8 wq8Var) {
+        this.this$0 = wq8Var;
     }
 
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = ae9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((ae9) findFragmentByTag).a = this.this$0.n;
+        }
     }
 
-    public vq8(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
+    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        wq8 wq8Var = this.this$0;
+        int i = wq8Var.b - 1;
+        wq8Var.b = i;
+        if (i == 0) {
+            Handler handler = wq8Var.e;
+            handler.getClass();
+            handler.postDelayed(wq8Var.h, 700L);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        uq8.a(activity, new a(this.this$0));
+    }
+
+    @Override // a34, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        wq8 wq8Var = this.this$0;
+        int i = wq8Var.a - 1;
+        wq8Var.a = i;
+        if (i == 0 && wq8Var.c) {
+            wq8Var.f.e(a46.ON_STOP);
+            wq8Var.d = true;
+        }
     }
 }

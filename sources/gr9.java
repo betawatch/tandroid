@@ -1,44 +1,36 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tr9 b;
+    public final /* synthetic */ Exception c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gr9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ ir9 a;
-
-    public /* synthetic */ gr9(ir9 ir9Var) {
-        this.a = ir9Var;
+    public /* synthetic */ gr9(tr9 tr9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = tr9Var;
+        this.c = exc;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        ir9 ir9Var = this.a;
-        hr9 hr9Var = ir9Var.a;
-        if (ir9Var.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(hr9Var.getCameraSessionObject(), ir9Var.b, false, new gr9(ir9Var), new fr9(ir9Var, (byte) 1), hr9Var, true);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        ir9 ir9Var = this.a;
-        ir9Var.d = currentTimeMillis;
-        hm.r(ir9Var.h);
-        if (ir9Var.y) {
-            return;
-        }
-        if (j <= 1000) {
-            ir9Var.a(false);
-            return;
-        }
-        ir9Var.a.destroy(true, null);
-        qp0 qp0Var = ir9Var.n;
-        if (qp0Var != null) {
-            qp0Var.a(ir9Var.b, str, Long.valueOf(j));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        tr9 tr9Var = this.b;
+        switch (b) {
+            case 0:
+                tr9Var.h(exc);
+                break;
+            case 1:
+                tr9Var.h(exc);
+                break;
+            case 2:
+                tr9Var.h(exc);
+                break;
+            default:
+                tr9Var.h(exc);
+                break;
         }
     }
 }

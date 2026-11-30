@@ -1,35 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class wd7 extends b81 {
-    public final /* synthetic */ ye7 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class wd7 {
+    public final int a;
+    public final HashSet b = new HashSet();
+    public boolean c;
+    public boolean d;
 
-    public wd7(ye7 ye7Var) {
-        this.e = ye7Var;
-    }
-
-    @Override // b81
-    public final void e(int i, Object obj, kfc kfcVar) {
-        this.e.getMessagesStorage().a.c(new ud7(i, (f) kfcVar, (byte) 0));
-    }
-
-    @Override // b81
-    public final void f(int i, Object obj, long j, a81 a81Var) {
-        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
-        tL_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new vd7(a81Var, (byte) 0));
-    }
-
-    @Override // b81
-    public final void g(int i, Object obj, Object obj2) {
-        nh7.a0(i).a.c(new om3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 25));
-    }
-
-    @Override // b81
-    public final boolean j(Object obj) {
-        return false;
+    public wd7(int i) {
+        this.a = i;
+        if (this.c || this.d) {
+            return;
+        }
+        this.c = true;
+        TL_account.getSavedMusicIds getsavedmusicids = new TL_account.getSavedMusicIds();
+        getsavedmusicids.hash = 0L;
+        ConnectionsManager.getInstance(i).sendRequest(getsavedmusicids, new t25(this, (byte) 13));
     }
 }

@@ -1,71 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
-import java.io.Serializable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j44 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public abstract class j44 extends FrameLayout {
+    public boolean a;
+    public final i44 b;
+    public boolean c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ j44(bka bkaVar, int i, eja ejaVar) {
-        this.a = (byte) 3;
-        this.c = bkaVar;
-        this.b = i;
-        this.d = ejaVar;
+    public j44(Context context, i44 i44Var) {
+        super(context);
+        this.b = i44Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                l44 l44Var = (l44) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i2 = 0;
-                while (i2 < 3) {
-                    l44Var.f[i2] = hm.R1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
-                    i2++;
-                }
-                l44Var.a();
-                break;
-            case 1:
-                t06 t06Var = (t06) obj2;
-                t06Var.A1.a = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                p06 p06Var = t06Var.S0;
-                if (p06Var != null) {
-                    p06Var.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                mz7 mz7Var = (mz7) obj2;
-                mz7Var.q1.a = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                iz7 iz7Var = mz7Var.J0;
-                if (iz7Var != null) {
-                    iz7Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((bka) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((eja) obj).invalidate();
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.a && (view instanceof a69)) {
+            return true;
         }
+        return super.drawChild(canvas, view, j);
     }
 
-    public /* synthetic */ j44(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        if (!(view instanceof hob)) {
+            super.measureChildWithMargins(view, i, i2, i3, i4);
+            return;
+        }
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        i44 i44Var = this.b;
+        q44 L = i44Var.L();
+        if (L == null) {
+            return false;
+        }
+        if (motionEvent.getPointerCount() != 1) {
+            L.n = false;
+            L.r = true;
+            this.c = false;
+            this.f = true;
+            invalidate();
+            return true;
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.c = false;
+            L.n = false;
+            L.r = false;
+            this.d = motionEvent.getX();
+            this.e = motionEvent.getY();
+            this.f = false;
+            return true;
+        }
+        if (!this.f && actionMasked == 2) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            if (this.c || awe.a(x, y, this.d, this.e) > gl.e) {
+                this.c = true;
+                L.n = true;
+                L.e(x - this.d, y - this.e);
+                this.d = x;
+                this.e = y;
+                return true;
+            }
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            L.n = false;
+            L.r = true;
+            if (!this.c) {
+                i44Var.e();
+            }
+            invalidate();
+            return false;
+        }
+        return true;
     }
 }

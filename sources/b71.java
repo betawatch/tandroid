@@ -1,83 +1,55 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Pair;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class b71 extends la {
-    public final /* synthetic */ d71 d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b71 implements dfc {
+    public final /* synthetic */ c71 a;
+    public final /* synthetic */ Pair b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public b71(d71 d71Var) {
-        this.d = d71Var;
+    public /* synthetic */ b71(c71 c71Var, Pair pair, Object obj, int i, Object obj2) {
+        this.a = c71Var;
+        this.b = pair;
+        this.c = obj;
+        this.d = i;
+        this.e = obj2;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        return i == 1 || i == 2 || i == 4;
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        return ((c71) this.d.c.get(i)).a;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        d71 d71Var = this.d;
-        ArrayList arrayList = d71Var.c;
-        if (((c71) arrayList.get(i)).a == 2) {
-            xdc xdcVar = (xdc) xa9Var.a;
-            u61 u61Var = ((c71) arrayList.get(i)).c;
-            TLObject c2 = d71Var.getMessagesController().c2(u61Var.a);
-            String str = null;
-            if (c2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) c2;
-                str = user.self ? nd6.M0(2131745597, null) : rw2.m(0, user.first_name, user.last_name);
-            } else if (c2 instanceof TLRPC.Chat) {
-                str = ((TLRPC.Chat) c2).title;
+    @Override // dfc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        Boolean bool = (Boolean) obj;
+        Long l = (Long) obj3;
+        c71 c71Var = this.a;
+        c71Var.getClass();
+        boolean booleanValue = ((Boolean) obj4).booleanValue();
+        Pair pair = this.b;
+        if (booleanValue) {
+            if (c71Var.d == null) {
+                c71Var.d = new HashMap();
             }
-            xdcVar.setSelfAsSavedMessages(true);
-            xdcVar.d(c2, str, w61.f(u61Var.b), i == arrayList.size() - 1 || ((c71) arrayList.get(i + 1)).a == 2);
-        }
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2 = null;
-        if (i != 1) {
-            if (i == 2) {
-                View xdcVar = new xdc(4, 0, null, viewGroup.getContext(), false, false);
-                asb.h(brb.d6, null, xdcVar);
-                view2 = xdcVar;
-            } else if (i == 3) {
-                view = new kfa(viewGroup.getContext(), (mk9) null);
-            } else if (i == 4) {
-                tnb tnbVar = new tnb(viewGroup.getContext());
-                tnbVar.k(nd6.M0(2131747610, null), false);
-                tnbVar.g(-1, brb.p7);
-                asb.h(brb.d6, null, tnbVar);
-                view = tnbVar;
+            long currentTimeMillis = System.currentTimeMillis();
+            c71Var.d.put(pair, Long.valueOf(currentTimeMillis));
+            if (c71Var instanceof cd7) {
+                c71Var.h(pair.hashCode(), currentTimeMillis);
             }
-            return ow6.h(view2, view2, -1, -2);
         }
-        tnb tnbVar2 = new tnb(viewGroup.getContext());
-        tnbVar2.o(R.drawable.msg_contact_add, nd6.M0(2131747618, null), true);
-        tnbVar2.g(brb.v6, brb.u6);
-        asb.h(brb.d6, null, tnbVar2);
-        view = tnbVar2;
-        view2 = view;
-        return ow6.h(view2, view2, -1, -2);
+        boolean z = true;
+        if (bool.booleanValue()) {
+            Object obj5 = this.c;
+            c71Var.a(pair, obj5);
+            gl.d3(new kg((Object) c71Var, (Object) pair, obj5, z, (byte) 2));
+        } else {
+            if (obj2 != null) {
+                l.getClass();
+                c71Var.g(this.d, this.e, obj2);
+                c71Var.a(pair, obj2);
+            }
+            gl.d3(new kg((Object) c71Var, (Object) pair, obj2, z, (byte) 2));
+        }
     }
 }

@@ -1,44 +1,64 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ch7 implements Runnable {
-    public final /* synthetic */ nh7 a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.Reaction d;
-    public final /* synthetic */ short e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ ofc n;
+public final class ch7 {
+    public final ah7[] a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ch7(nh7 nh7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, ofc ofcVar) {
-        this.a = nh7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = ofcVar;
+    public ch7(List list) {
+        this((ah7[]) list.toArray(new ah7[0]));
     }
 
-    /*  JADX ERROR: Type inference failed
-        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
-        */
-    @Override // java.lang.Runnable
-    public final void run() {
-        /*
-            Method dump skipped, instructions count: 665
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: ch7.run():void");
+    public final ch7 a(ah7... ah7VarArr) {
+        if (ah7VarArr.length == 0) {
+            return this;
+        }
+        String str = xec.a;
+        ah7[] ah7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(ah7VarArr2, ah7VarArr2.length + ah7VarArr.length);
+        System.arraycopy(ah7VarArr, 0, copyOf, ah7VarArr2.length, ah7VarArr.length);
+        return new ch7(this.b, (ah7[]) copyOf);
+    }
+
+    public final ch7 b(ch7 ch7Var) {
+        return ch7Var == null ? this : a(ch7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ch7.class == obj.getClass()) {
+            ch7 ch7Var = (ch7) obj;
+            if (Arrays.equals(this.a, ch7Var.a) && this.b == ch7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return qve.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : uv6.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public ch7(long j, ah7... ah7VarArr) {
+        this.b = j;
+        this.a = ah7VarArr;
+    }
+
+    public ch7(ah7... ah7VarArr) {
+        this(-9223372036854775807L, ah7VarArr);
     }
 }

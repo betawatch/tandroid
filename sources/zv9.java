@@ -1,46 +1,54 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class zv9 extends ka {
-    public final bw9 c;
-    public final String d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class zv9 implements dw9 {
+    public final oo a;
+    public boolean b;
+    public Bundle c;
+    public final jjb d;
 
-    public zv9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    public zv9(oo ooVar, jkc jkcVar) {
+        ooVar.getClass();
+        this.a = ooVar;
+        this.d = new jjb(new wd4(jkcVar, (byte) 3));
     }
 
-    public final boolean equals(Object obj) {
-        bw9 bw9Var;
-        if (this == obj) {
-            return true;
+    public final void a() {
+        if (this.b) {
+            return;
         }
-        if (obj == null || zv9.class != obj.getClass()) {
-            return false;
+        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
         }
-        zv9 zv9Var = (zv9) obj;
-        if (this.a != zv9Var.a) {
-            return false;
+        if (c != null) {
+            bundle.putAll(c);
         }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, zv9Var.d);
-        }
-        bw9 bw9Var2 = this.c;
-        return bw9Var2 == null || (bw9Var = zv9Var.c) == null || bw9Var2.d == bw9Var.d;
+        this.c = bundle;
+        this.b = true;
     }
 
-    public zv9(bw9 bw9Var) {
-        super(2, false);
-        this.c = bw9Var;
-    }
-
-    public zv9(int i) {
-        super(i, false);
-        this.c = null;
+    @Override // dw9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((aw9) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((xv9) entry.getValue()).e.c();
+            if (!us5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
     }
 }

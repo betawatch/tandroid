@@ -1,29 +1,41 @@
 // default package
 
-import android.content.DialogInterface;
 import android.view.View;
-import android.widget.AdapterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pd implements AdapterView.OnItemClickListener {
-    public final /* synthetic */ td a;
-    public final /* synthetic */ qd b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pd implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bh2 b;
 
-    public pd(qd qdVar, td tdVar) {
-        this.b = qdVar;
-        this.a = tdVar;
+    public /* synthetic */ pd(bh2 bh2Var, byte b) {
+        this.a = b;
+        this.b = bh2Var;
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        qd qdVar = this.b;
-        DialogInterface.OnClickListener onClickListener = qdVar.j;
-        td tdVar = this.a;
-        onClickListener.onClick(tdVar.b, i);
-        if (qdVar.l) {
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        bh2 bh2Var = this.b;
+        switch (b) {
+            case 0:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
+            case 1:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
+            case 2:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
+            case 3:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
+            case 4:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
+            default:
+                bh2Var.c(!bh2Var.b(), true);
+                break;
         }
-        tdVar.b.dismiss();
     }
 }

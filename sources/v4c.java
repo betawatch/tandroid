@@ -1,45 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class v4c {
-    public static final v4c d = new v4c(new u4c[0]);
-    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
     public final int a;
-    public final bc9 b;
-    public int c;
+    public final k4c b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
     static {
-        String str = ifc.a;
-        e = "0";
+        String str = xec.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    public v4c(u4c... u4cVarArr) {
-        bc9 r = kq5.r(u4cVarArr);
-        this.b = r;
-        this.a = u4cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((u4c) r.get(i)).equals(r.get(i3))) {
-                    rid.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
-                }
-            }
-            i = i2;
+    public v4c(k4c k4cVar, boolean z, int[] iArr, boolean[] zArr) {
+        int i2 = k4cVar.a;
+        this.a = i2;
+        boolean z2 = false;
+        yye.f(i2 == iArr.length && i2 == zArr.length);
+        this.b = k4cVar;
+        if (z && i2 > 1) {
+            z2 = true;
         }
-    }
-
-    public final u4c a(int i) {
-        return (u4c) this.b.get(i);
-    }
-
-    public final int b(u4c u4cVar) {
-        int indexOf = this.b.indexOf(u4cVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
+        this.c = z2;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
     }
 
     public final boolean equals(Object obj) {
@@ -50,20 +45,10 @@ public final class v4c {
             return false;
         }
         v4c v4cVar = (v4c) obj;
-        return this.a == v4cVar.a && this.b.equals(v4cVar.b);
+        return this.c == v4cVar.c && this.b.equals(v4cVar.b) && Arrays.equals(this.d, v4cVar.d) && Arrays.equals(this.e, v4cVar.e);
     }
 
     public final int hashCode() {
-        int i = this.c;
-        if (i != 0) {
-            return i;
-        }
-        int hashCode = this.b.hashCode();
-        this.c = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return this.b.toString();
+        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

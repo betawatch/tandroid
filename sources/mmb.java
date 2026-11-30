@@ -1,14 +1,31 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class mmb extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(16.0f));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class mmb {
+    public final j94[] a;
+    public final boolean b;
+    public final char c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public mmb(j94[] j94VarArr, boolean z, int i) {
+        this.a = j94VarArr;
+        boolean z2 = false;
+        if (j94VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static lmb b() {
+        lmb lmbVar = new lmb();
+        lmbVar.b = true;
+        lmbVar.d = (char) 0;
+        return lmbVar;
+    }
+
+    public abstract void c(a15 a15Var, TaskCompletionSource taskCompletionSource);
 }

@@ -1,27 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ike extends c4 {
-    public static final Parcelable.Creator<ike> CREATOR = new rpe((byte) 1);
-    public final int a;
-    public final boolean b;
-
-    public ike(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.s(parcel, r);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class ike {
+    public static int a(int i) {
+        if (i >= 100 || i < 0) {
+            return i;
+        }
+        if (w6f.G == null) {
+            w6f.G = new w6f((byte) 15);
+        }
+        return Integer.parseInt(String.format(Locale.US, "%s%02d", ks2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
     }
 }

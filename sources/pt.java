@@ -1,108 +1,40 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.net.Uri;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pt implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final /* synthetic */ qt d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pt implements yec {
+    public final /* synthetic */ o a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ vt d;
 
-    public pt(qt qtVar) {
-        this.d = qtVar;
-        this.a = qtVar.c - 1;
+    public /* synthetic */ pt(o oVar, String str, boolean[] zArr, vt vtVar) {
+        this.a = oVar;
+        this.b = str;
+        this.c = zArr;
+        this.d = vtVar;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (!this.c) {
-            okb.g("This container does not support retaining Map.Entry objects");
-            return false;
+    @Override // yec
+    public final Object run() {
+        String str = this.b;
+        if (!n01.g(Uri.parse(str), false, this.c)) {
+            return Boolean.FALSE;
         }
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            int i = this.b;
-            qt qtVar = this.d;
-            if (pt5.a(key, qtVar.f(i)) && pt5.a(entry.getValue(), qtVar.i(this.b))) {
-                return true;
+        o oVar = this.a;
+        vt vtVar = this.d;
+        if (vtVar != null) {
+            vtVar.c = new ef2(oVar, vtVar, (byte) 25);
+        } else {
+            sw swVar = oVar.L;
+            if (swVar != null) {
+                swVar.a(true);
             }
         }
-        return false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        okb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        okb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        if (!this.c) {
-            okb.g("This container does not support retaining Map.Entry objects");
-            return 0;
-        }
-        int i = this.b;
-        qt qtVar = this.d;
-        Object f = qtVar.f(i);
-        Object i2 = qtVar.i(this.b);
-        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            no5.n();
-            return null;
-        }
-        this.b++;
-        this.c = true;
-        return this;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            okb.c();
-            return;
-        }
-        this.d.g(this.b);
-        this.b--;
-        this.a--;
-        this.c = false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        okb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
+        n01.t(oVar.M, Uri.parse(str), true, true, false, vtVar, null, true, true, false, false);
+        return Boolean.TRUE;
     }
 }

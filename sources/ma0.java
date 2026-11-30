@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ma0 extends e13 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final boolean d;
+import java.util.Set;
 
-    public ma0(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ma0 {
+    public final long a;
+    public final long b;
+    public final Set c;
+
+    public ma0(long j, long j2, Set set) {
+        this.a = j;
+        this.b = j2;
+        this.c = set;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof e13) {
-            ma0 ma0Var = (ma0) ((e13) obj);
-            if (this.a == ma0Var.a && this.b.equals(ma0Var.b) && this.c.equals(ma0Var.c) && this.d == ma0Var.d) {
+        if (obj instanceof ma0) {
+            ma0 ma0Var = (ma0) obj;
+            if (this.a == ma0Var.a && this.b == ma0Var.b && this.c.equals(ma0Var.c)) {
                 return true;
             }
         }
@@ -29,10 +29,13 @@ public final class ma0 extends e13 {
     }
 
     public final int hashCode() {
-        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
+        long j = this.a;
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        long j2 = this.b;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

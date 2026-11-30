@@ -1,88 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class ug1 extends rpa {
-    public final /* synthetic */ wg1 m0;
+public final class ug1 extends ja {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ug1(wg1 wg1Var, Context context) {
-        super(context, null);
-        this.m0 = wg1Var;
+    public ug1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final void X(Canvas canvas, RectF rectF) {
-        boolean z;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        wg1 wg1Var = this.m0;
-        if (wg1Var.w.b1()) {
-            canvas.save();
-            canvas.clipRect(rectF);
-            drawChild(canvas, wg1Var.w, uptimeMillis);
-            canvas.restore();
-            return;
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
-        canvas.save();
-        canvas.clipRect(rectF);
-        canvas.translate(0.0f, wg1Var.w.getY());
-        wg1Var.w.getClass();
-        int i = 0;
-        while (true) {
-            int childCount = wg1Var.w.getChildCount();
-            fv fvVar = wg1Var.w;
-            if (i >= childCount) {
-                fvVar.getClass();
-                canvas.restore();
-                return;
-            }
-            View childAt = fvVar.getChildAt(i);
-            RectF rectF2 = wg1Var.Q0;
-            if (rectF == null || wg1Var.w == null || childAt == null) {
-                z = false;
-            } else {
-                rectF2.set(childAt.getX(), wg1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), wg1Var.w.getY() + childAt.getY() + childAt.getHeight());
-                z = !rectF2.intersect(rectF);
-            }
-            if (!z) {
-                if (childAt instanceof bd2) {
-                    canvas.save();
-                    canvas.translate(childAt.getX(), childAt.getY());
-                    bd2 bd2Var = (bd2) childAt;
-                    if (bd2Var.L0()) {
-                        canvas.save();
-                        canvas.translate(0.0f, bd2Var.W);
-                        bd2Var.M0(canvas, true, false);
-                        canvas.restore();
-                    }
-                    canvas.restore();
-                    wg1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                    if (bd2Var.l2()) {
-                        canvas.save();
-                        canvas.translate(bd2Var.getX(), bd2Var.getY());
-                        bd2Var.i1(canvas);
-                        canvas.restore();
-                    }
-                } else {
-                    boolean z2 = childAt instanceof dm1;
-                    fv fvVar2 = wg1Var.w;
-                    if (z2) {
-                        fvVar2.drawChild(canvas, childAt, uptimeMillis);
-                        canvas.save();
-                        canvas.translate(childAt.getX(), childAt.getY());
-                        ((dm1) childAt).K(canvas);
-                        canvas.restore();
-                    } else {
-                        fvVar2.drawChild(canvas, childAt, uptimeMillis);
-                    }
-                }
-            }
-            i++;
+        if (obj == null || ug1.class != obj.getClass()) {
+            return false;
         }
+        ug1 ug1Var = (ug1) obj;
+        TL_stories.Boost boost = ug1Var.d;
+        boolean z2 = ug1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = ug1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == ug1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public ug1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

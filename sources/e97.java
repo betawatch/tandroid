@@ -1,37 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class e97 {
-    public final ok a;
-    public final long b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable[] c;
 
-    public e97(ok okVar, long j) {
-        this.a = okVar;
-        this.b = j;
+    public /* synthetic */ e97(boolean[] zArr, Runnable[] runnableArr, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
-    public static e97 a() {
-        return new e97(ok.h(0L, pk.a), 0L);
-    }
-
-    public static e97 b(TLRPC.SuggestedPost suggestedPost) {
-        return suggestedPost == null ? a() : new e97(ok.m(suggestedPost.price), suggestedPost.schedule_date);
-    }
-
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        ok okVar = this.a;
-        if (okVar != null && !okVar.l()) {
-            suggestedPost.price = okVar.q();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
+                break;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
+                break;
         }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
     }
 }

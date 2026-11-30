@@ -1,342 +1,59 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class zc extends View {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
-    public Object c;
-    public Object d;
+public final class zc extends npb {
+    public final /* synthetic */ byte d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(an4 an4Var, Activity activity) {
-        super(activity);
-        this.d = an4Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeWidth(hm.L(2.0f));
-        paint2.setColor(paint.getColor());
-        paint2.setAlpha((int) (paint.getAlpha() * 0.3f));
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(hm.L(2.0f));
+    public /* synthetic */ zc(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        a aVar;
-        int textColor;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                int[] iArr = (int[]) obj;
-                tb tbVar = (tb) this.c;
-                qa5 qa5Var = (qa5) this.d;
-                Matrix matrix = qa5Var.f;
-                if (qa5Var.h <= 0.0f || qa5Var.d == null) {
-                    canvas2 = canvas;
-                } else {
-                    matrix.reset();
-                    float width = getWidth() / qa5Var.c.getWidth();
-                    matrix.postScale(width, width);
-                    qa5Var.e.setLocalMatrix(matrix);
-                    qa5Var.d.setAlpha((int) (qa5Var.h * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), qa5Var.d);
-                }
-                if (!tbVar.isAttachedToWindow() || tbVar.getAlpha() <= 0.5f) {
-                    qa5Var.dismiss();
-                } else {
-                    tbVar.getLocationInWindow(iArr);
-                }
-                canvas2.save();
-                canvas2.translate(iArr[0] - ((1.0f - tbVar.getScaleX()) * tbVar.getMeasuredWidth()), iArr[1] - ((1.0f - tbVar.getScaleY()) * tbVar.getMeasuredHeight()));
-                if (((ra5) tbVar.b).a(canvas2, tbVar.getMeasuredWidth(), qa5Var.h)) {
-                    invalidate();
-                }
-                canvas2.restore();
-                break;
-            case 3:
-                super.dispatchDraw(canvas);
-                int L = hm.L(48.0f);
-                le5 le5Var = (le5) this.d;
-                int i = L + ((int) le5Var.b.f);
-                Paint paint = (Paint) obj;
-                paint.setColor(le5Var.getThemedColor(brb.s8));
-                RectF rectF = (RectF) this.c;
-                float measuredWidth = getMeasuredWidth();
-                aVar = ((e) le5Var).actionBar;
-                rectF.set(0.0f, 0.0f, measuredWidth, aVar.getMeasuredHeight() + i);
-                le5Var.n0(canvas, rectF, paint);
-                break;
-            case 4:
-            default:
-                super.dispatchDraw(canvas);
-                break;
-            case 5:
-                h4c h4cVar = (h4c) this.d;
-                io ioVar = h4cVar.e;
-                float i2 = ioVar.i();
-                if (i2 > 0.0f) {
-                    float R1 = hm.R1(0.6f, 1.0f, i2);
-                    float max = Math.max(hm.L(16.66f), ioVar.c() + hm.L(10.0f));
-                    RectF rectF2 = hm.P;
-                    rectF2.set(0.0f, 0.0f, max, getHeight());
-                    canvas.save();
-                    canvas.scale(R1, R1, rectF2.centerX(), rectF2.centerY());
-                    float L2 = hm.L(8.33f);
-                    float L3 = hm.L(8.33f);
-                    sn snVar = (sn) obj;
-                    snVar.setColor(snVar.b.a(brb.v0(h4cVar.J, snVar.a), false));
-                    textColor = h4cVar.getTextColor();
-                    snVar.setColor(co2.f(h4cVar.G, snVar.getColor(), textColor));
-                    snVar.setAlpha((int) (snVar.getAlpha() * i2));
-                    canvas.drawRoundRect(rectF2, L2, L3, snVar);
-                    ioVar.p(rectF2);
-                    ioVar.C = (int) (i2 * 255.0f);
-                    ioVar.u(brb.v0(brb.W8, (wqb) this.c));
-                    ioVar.draw(canvas);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 6:
-                super.onAttachedToWindow();
-                ViewTreeObserver viewTreeObserver = getViewTreeObserver();
-                this.d = viewTreeObserver;
-                viewTreeObserver.addOnDrawListener((ms4) this.c);
-                break;
-            case 7:
-                super.onAttachedToWindow();
-                if (((g19) this.c) != null) {
-                    postDelayed((boc) this.d, 200L);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 6:
-                super.onDetachedFromWindow();
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) this.d;
-                if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-                    ((ViewTreeObserver) this.d).removeOnDrawListener((ms4) this.c);
-                }
-                this.d = null;
-                break;
-            case 7:
-                super.onDetachedFromWindow();
-                boc bocVar = (boc) this.d;
-                removeCallbacks(bocVar);
-                bocVar.run();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // android.widget.TextView, android.view.View
+    public final void setEnabled(boolean z) {
+        switch (this.d) {
             case 0:
-                RectF rectF = (RectF) this.c;
-                Paint paint = (Paint) obj;
-                paint.setColor(brb.p1((((((float) Math.sin(SystemClock.elapsedRealtime() / 220.0d)) * 0.5f) + 0.5f) * 0.05f) + 0.06f, brb.v0(brb.E8, ((bd) this.d).d)));
-                float width = nd6.a0 ? getWidth() - hm.L(16.0f) : hm.L(16.0f);
-                float f = nd6.a0 ? -1.0f : 1.0f;
-                rectF.set(Math.min(width, (hm.L(110.0f) * f) + width), hm.L(11.0f), Math.max(width, (hm.L(110.0f) * f) + width), hm.L(23.0f));
-                canvas.drawRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), paint);
-                rectF.set(Math.min(width, (hm.L(170.0f) * f) + width), hm.L(32.0f), Math.max(width, (f * hm.L(170.0f)) + width), hm.L(42.0f));
-                canvas.drawRoundRect(rectF, hm.L(5.0f), hm.L(5.0f), paint);
-                invalidate();
-                return;
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
             case 1:
-                int width2 = getWidth();
-                float L = hm.L(10.0f);
-                float L2 = (width2 - L) - hm.L(10.0f);
-                float height = getHeight() - hm.L(8.0f);
-                an4 an4Var = (an4) this.d;
-                float f2 = an4Var.M;
-                if (f2 != 0.0f) {
-                    canvas2 = canvas;
-                    canvas2.drawLine(L, height, (f2 * L2) + L, height, (Paint) this.c);
-                } else {
-                    canvas2 = canvas;
-                }
-                canvas2.drawLine(L, height, (L2 * an4Var.L) + L, height, (Paint) obj);
-                return;
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
             case 2:
-            case 3:
-            case 5:
-            default:
-                super.onDraw(canvas);
-                return;
-            case 4:
-                super.onDraw(canvas);
-                float f3 = ((fn0) obj).e;
-                is3.b(canvas, (Drawable) this.c, 1.0f - f3);
-                is3.b(canvas, (Drawable) this.d, f3);
-                return;
-            case 6:
-                Trace.beginSection("OnPostDraw");
-                try {
-                    Iterator it = ((jb9) obj).iterator();
-                    while (it.hasNext()) {
-                        ((f05) it.next()).b();
-                    }
-                    return;
-                } finally {
-                    Trace.endSection();
-                }
-            case 7:
-                h19 h19Var = (h19) obj;
-                h19Var.e(canvas, 0.0f, 0.0f, getWidth());
-                if (h19Var.o < 1.0f || h19Var.l > 0) {
-                    invalidate();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(hm.L(16.66f), ((h4c) this.d).e.d + hm.L(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(16.66f), TLObject.FLAG_30));
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
             default:
-                super.onMeasure(i, i2);
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 4:
-                super.onSizeChanged(i, i2, i3, i4);
-                float f = i / 2.0f;
-                float f2 = i2 / 2.0f;
-                is3.d((Drawable) this.c, f, f2, 17);
-                is3.d((Drawable) this.d, f, f2, 17);
+    @Override // npb, android.widget.TextView
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(pqb.H0(gl.M(20.0f), i));
+                break;
+            case 1:
+                super.setTextColor(i);
+                setBackground(pqb.H0(gl.M(20.0f), i));
+                break;
+            case 2:
+                super.setTextColor(i);
+                setBackground(pqb.H0(gl.M(20.0f), i));
                 break;
             default:
-                super.onSizeChanged(i, i2, i3, i4);
+                super.setTextColor(i);
+                setBackgroundDrawable(pqb.H0(gl.M(20.0f), i));
                 break;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 5:
-                return ((h4c) this.d).e == drawable || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public zc(Activity activity) {
-        super(activity);
-        this.b = new fn0(320L, this, r53.h);
-        this.c = activity.getResources().getDrawable(R.drawable.outline_poll_emoji_24).mutate();
-        this.d = activity.getResources().getDrawable(R.drawable.input_keyboard).mutate();
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(bd bdVar, Context context) {
-        super(context);
-        this.d = bdVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(le5 le5Var, Context context) {
-        super(context);
-        this.d = le5Var;
-        this.c = new RectF();
-        this.b = new Paint(1);
-    }
-
-    public zc(Context context) {
-        super(context);
-        this.b = new jb9(0, false);
-        this.c = new ms4(this, (byte) 1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(h4c h4cVar, Context context, wqb wqbVar) {
-        super(context);
-        this.d = h4cVar;
-        this.c = wqbVar;
-        this.b = new sn(this, wqbVar);
-        h4cVar.e.setCallback(this);
-    }
-
-    public zc(Context context, g19 g19Var) {
-        super(context);
-        h19 h19Var = new h19();
-        this.b = h19Var;
-        this.d = new boc(this, (byte) 11);
-        if (h19Var.y != -16777216 || h19Var.z == null) {
-            h19Var.y = -16777216;
-            h19Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
-        }
-        this.c = g19Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(qa5 qa5Var, LaunchActivity launchActivity, tb tbVar) {
-        super(launchActivity);
-        this.d = qa5Var;
-        this.c = tbVar;
-        this.b = new int[2];
     }
 }

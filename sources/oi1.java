@@ -1,26 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oi1 extends n68 {
-    public final /* synthetic */ pi1 H;
+public final /* synthetic */ class oi1 implements ena, ed, efc {
+    public final /* synthetic */ kj1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi1(pi1 pi1Var, Context context, int i, long j, wqb wqbVar) {
-        super(i, j, wqbVar, context);
-        this.H = pi1Var;
+    public /* synthetic */ oi1(kj1 kj1Var) {
+        this.a = kj1Var;
     }
 
-    @Override // n68
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        pi1 pi1Var = this.H;
-        TextView textView = pi1Var.d;
-        if (textView != null) {
-            textView.setTextColor(pi1Var.b.h.getTextColor());
+    @Override // ena
+    public final int b() {
+        return this.a.R0;
+    }
+
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        kj1 kj1Var = this.a;
+        pi1 pi1Var = kj1Var.s1;
+        int i = kj1Var.o0;
+        long j = kj1Var.p0;
+        int i2 = ((tac) obj).d;
+        if (i2 != 1) {
+            if (i2 == 4) {
+                kj1Var.m0.presentFragment(new pg1(j));
+            }
+        } else {
+            if (kj1Var.r0 >= ce7.s1(i).l4.b2.f()) {
+                kj1Var.j1 = !kj1Var.j1;
+                gl.r(pi1Var);
+                gl.e3(pi1Var, 1000L);
+                kj1Var.X0.g3.O(true);
+                return;
+            }
+            if (kj1Var.q0 != null) {
+                o56 o56Var = new o56(30, kj1Var.o0, kj1Var.n0, kj1Var.getContext(), kj1Var.m0);
+                o56Var.t1(j);
+                o56Var.r1(kj1Var.q0, true);
+                ce7.s1(i).G0().b(j, kj1Var.q0, new y0(kj1Var, o56Var, (byte) 16));
+            }
         }
+    }
+
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        this.a.m0.presentFragment(new gac(6, null));
     }
 }

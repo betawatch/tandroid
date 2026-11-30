@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class b0 extends FrameLayout {
     public LinearGradient E;
@@ -53,7 +53,7 @@ public final class b0 extends FrameLayout {
     public b0(ThemeEditorView.EditorAlert editorAlert, Context context) {
         super(context);
         this.J = editorAlert;
-        this.b = hm.L(20.0f);
+        this.b = gl.M(20.0f);
         this.n = new EditTextBoldCursor[4];
         this.s = new float[]{0.0f, 0.0f, 1.0f};
         this.w = 1.0f;
@@ -61,7 +61,7 @@ public final class b0 extends FrameLayout {
         this.I = new DecelerateInterpolator();
         setWillNotDraw(false);
         this.e = new Paint(1);
-        this.f = b10.e(context, R.drawable.knob_shadow);
+        this.f = b00.e(context, R.drawable.knob_shadow);
         Paint paint = new Paint();
         this.c = paint;
         paint.setAntiAlias(true);
@@ -73,18 +73,18 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, dve.e(-2, -2, 49));
+        addView(linearLayout, que.e(-2, -2, 49));
         int i = 0;
         while (i < 4) {
             this.n[i] = new EditTextBoldCursor(context);
             this.n[i].setInputType(2);
             this.n[i].setTextColor(-14606047);
             this.n[i].setCursorColor(-14606047);
-            this.n[i].setCursorSize(hm.L(20.0f));
+            this.n[i].setCursorSize(gl.M(20.0f));
             this.n[i].setCursorWidth(1.5f);
             this.n[i].setTextSize(1, 18.0f);
             this.n[i].setBackground(null);
-            asb.F(this.n[i], brb.u5, brb.v5, brb.q7, null);
+            nrb.F(this.n[i], pqb.u5, pqb.v5, pqb.q7, null);
             this.n[i].setMaxLines(1);
             this.n[i].setTag(Integer.valueOf(i));
             this.n[i].setGravity(17);
@@ -100,25 +100,25 @@ public final class b0 extends FrameLayout {
             byte b = 5;
             this.n[i].setImeOptions((i == 3 ? 6 : 5) | TLObject.FLAG_28);
             this.n[i].setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-            this.a.addView(this.n[i], dve.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
+            this.a.addView(this.n[i], que.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
             this.n[i].addTextChangedListener(new a0(this, i));
-            this.n[i].setOnEditorActionListener(new mi(b));
+            this.n[i].setOnEditorActionListener(new lh(b));
             i++;
         }
     }
 
     public final void a(Canvas canvas, int i, int i2, int i3) {
-        int L = hm.L(13.0f);
+        int M = gl.M(13.0f);
         Drawable drawable = this.f;
-        drawable.setBounds(i - L, i2 - L, i + L, L + i2);
+        drawable.setBounds(i - M, i2 - M, i + M, M + i2);
         drawable.draw(canvas);
         Paint paint = this.e;
         paint.setColor(-1);
         float f = i;
         float f2 = i2;
-        canvas.drawCircle(f, f2, hm.L(11.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(11.0f), paint);
         paint.setColor(i3);
-        canvas.drawCircle(f, f2, hm.L(9.0f), paint);
+        canvas.drawCircle(f, f2, gl.M(9.0f), paint);
     }
 
     public final int b() {
@@ -163,7 +163,7 @@ public final class b0 extends FrameLayout {
         editorAlert.D1 = z;
         AnimatorSet animatorSet2 = new AnimatorSet();
         editorAlert.C1 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Z, to.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
+        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Z, rn.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
         editorAlert.C1.setDuration(150L);
         editorAlert.C1.setInterpolator(this.I);
         editorAlert.C1.start();
@@ -175,7 +175,7 @@ public final class b0 extends FrameLayout {
         int width = getWidth() / 2;
         int i = this.b;
         int i2 = width - (i << 1);
-        int height = (getHeight() / 2) - hm.L(8.0f);
+        int height = (getHeight() / 2) - gl.M(8.0f);
         Bitmap bitmap = this.h;
         int i3 = this.r;
         canvas.drawBitmap(bitmap, i2 - i3, height - i3, (Paint) null);
@@ -193,12 +193,12 @@ public final class b0 extends FrameLayout {
         int i5 = this.r;
         int i6 = i2 + i5 + i;
         int i7 = height - i5;
-        int L = hm.L(9.0f);
+        int M = gl.M(9.0f);
         int i8 = this.r << 1;
         LinearGradient linearGradient = this.y;
         if (linearGradient == null) {
             c = 2;
-            linearGradient = new LinearGradient(i6, i7, i6 + L, i7 + i8, new int[]{-16777216, Color.HSVToColor(fArr2)}, (float[]) null, Shader.TileMode.CLAMP);
+            linearGradient = new LinearGradient(i6, i7, i6 + M, i7 + i8, new int[]{-16777216, Color.HSVToColor(fArr2)}, (float[]) null, Shader.TileMode.CLAMP);
             this.y = linearGradient;
         } else {
             c = 2;
@@ -207,20 +207,20 @@ public final class b0 extends FrameLayout {
         paint.setShader(linearGradient);
         float f3 = i7;
         float f4 = i7 + i8;
-        canvas.drawRect(i6, f3, i6 + L, f4, paint);
-        int i9 = L / 2;
+        canvas.drawRect(i6, f3, i6 + M, f4, paint);
+        int i9 = M / 2;
         float f5 = i8;
         a(canvas, i6 + i9, (int) ((fArr[c] * f5) + f3), Color.HSVToColor(fArr));
         int i10 = i6 + (i << 1);
         LinearGradient linearGradient2 = this.E;
         if (linearGradient2 == null) {
             int HSVToColor = Color.HSVToColor(fArr2);
-            linearGradient2 = new LinearGradient(i10, f3, i10 + L, f4, new int[]{HSVToColor, HSVToColor & 16777215}, (float[]) null, Shader.TileMode.CLAMP);
+            linearGradient2 = new LinearGradient(i10, f3, i10 + M, f4, new int[]{HSVToColor, HSVToColor & 16777215}, (float[]) null, Shader.TileMode.CLAMP);
             this.E = linearGradient2;
         }
         paint.setShader(linearGradient2);
-        canvas.drawRect(i10, f3, L + i10, f4, paint);
-        a(canvas, i10 + i9, (int) te4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        canvas.drawRect(i10, f3, M + i10, f4, paint);
+        a(canvas, i10 + i9, (int) me4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -232,7 +232,7 @@ public final class b0 extends FrameLayout {
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int d = b10.d(20.0f, (i / 2) - (this.b << 1), 1);
+        int d = b00.d(20.0f, (i / 2) - (this.b << 1), 1);
         this.r = d;
         int i5 = d << 1;
         int i6 = d << 1;
@@ -240,7 +240,7 @@ public final class b0 extends FrameLayout {
         int[] iArr = new int[13];
         float[] fArr = {0.0f, 1.0f, 1.0f};
         for (int i7 = 0; i7 < 13; i7++) {
-            fArr[0] = ((i7 * 30) + op7.J2) % 360;
+            fArr[0] = ((i7 * 30) + ep7.J2) % 360;
             iArr[i7] = Color.HSVToColor(fArr);
         }
         iArr[12] = iArr[0];
@@ -313,7 +313,7 @@ public final class b0 extends FrameLayout {
         int i4 = this.b;
         int i5 = i4 << 1;
         int i6 = width - i5;
-        int height = (getHeight() / 2) - hm.L(8.0f);
+        int height = (getHeight() / 2) - gl.M(8.0f);
         int i7 = x - i6;
         int i8 = y - height;
         double sqrt = Math.sqrt((i8 * i8) + (i7 * i7));
@@ -356,11 +356,11 @@ public final class b0 extends FrameLayout {
                             int b = b();
                             i3 = 0;
                             while (i3 < themeEditorView.e.size()) {
-                                int i13 = ((csb) themeEditorView.e.get(i3)).e;
-                                if ((i3 == 0 && i13 == brb.Ee) || i13 == brb.Fe || i13 == brb.Ge || i13 == brb.He || i13 == brb.d6 || i13 == brb.a7) {
+                                int i13 = ((prb) themeEditorView.e.get(i3)).e;
+                                if ((i3 == 0 && i13 == pqb.Ee) || i13 == pqb.Fe || i13 == pqb.Ge || i13 == pqb.He || i13 == pqb.d6 || i13 == pqb.a7) {
                                     b |= -16777216;
                                 }
-                                ((csb) themeEditorView.e.get(i3)).e(b, z6, true);
+                                ((prb) themeEditorView.e.get(i3)).e(b, z6, true);
                                 i3++;
                                 z6 = false;
                             }

@@ -1,69 +1,122 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vl0 implements Runnable {
-    public boolean a;
-    public int b;
-    public int c;
-    public final /* synthetic */ wl0 d;
+public final class vl0 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public vl0(wl0 wl0Var) {
-        this.d = wl0Var;
+    public /* synthetic */ vl0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        wl0 wl0Var = this.d;
-        Paint paint = wl0Var.w;
-        if (wl0Var.f == null) {
-            wl0Var.f = new Bitmap[2];
-            wl0Var.i = new Canvas[2];
-        }
-        int i = (int) (this.b / 15.0f);
-        int i2 = 0;
-        while (i2 < 2) {
-            int i3 = (int) ((i2 == 0 ? wl0Var.s : this.c) / 15.0f);
-            Bitmap bitmap2 = wl0Var.f[i2];
-            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || wl0Var.f[i2].getWidth() != i) && (bitmap = wl0Var.f[i2]) != null)) {
-                bitmap.recycle();
-                wl0Var.f[i2] = null;
-            }
-            System.currentTimeMillis();
-            Bitmap[] bitmapArr = wl0Var.f;
-            if (bitmapArr[i2] == null) {
-                try {
-                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
-                    wl0Var.i[i2] = new Canvas(wl0Var.f[i2]);
-                    wl0Var.i[i2].scale(i / wl0Var.e[i2].getWidth(), i3 / wl0Var.e[i2].getHeight());
-                } catch (Throwable th) {
-                    fd4.g(th, true);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                tl0 tl0Var = (tl0) obj;
+                if (tl0Var != null) {
+                    tl0Var.d.add((xl0) obj2);
+                    break;
                 }
-            }
-            Bitmap[] bitmapArr2 = wl0Var.f;
-            if (i2 == 1) {
-                bitmapArr2[i2].eraseColor(brb.v0(brb.d6, wl0Var.y));
-            } else {
-                bitmapArr2[i2].eraseColor(0);
-            }
-            paint.setAlpha(op7.d4);
-            Utilities.stackBlurBitmap(wl0Var.e[i2], 15);
-            Canvas canvas = wl0Var.i[i2];
-            if (canvas != null) {
-                canvas.drawBitmap(wl0Var.e[i2], 0.0f, 0.0f, paint);
-            }
-            if (this.a) {
-                return;
-            } else {
-                i2++;
-            }
+                break;
+            case 1:
+                enb enbVar = (enb) obj2;
+                enbVar.k = gm.update(enbVar.l, (View) obj, enbVar.k, enbVar.b);
+                break;
+            default:
+                trc trcVar = (trc) obj2;
+                src srcVar = trcVar.m;
+                if (srcVar != null) {
+                    srcVar.setPaused(!trcVar.n);
+                }
+                trcVar.a.isAttachedToWindow();
+                int i = trcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        ep7.f(i).n(trcVar.x0, 68);
+                    }
+                    trcVar.v0 = -1;
+                    break;
+                }
+                break;
         }
-        hm.c3(new f00(this, (byte) 12));
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                xl0 xl0Var = (xl0) obj2;
+                tl0 tl0Var = (tl0) obj;
+                if (tl0Var != null) {
+                    ArrayList arrayList = tl0Var.d;
+                    arrayList.remove(xl0Var);
+                    if (tl0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        tl0Var.n.a();
+                    }
+                }
+                xl0Var.n = null;
+                Paint paint = xl0Var.h;
+                xl0Var.o = null;
+                paint.setShader(null);
+                break;
+            case 1:
+                gm.release((View) obj, ((enb) obj2).k);
+                break;
+            default:
+                trc trcVar = (trc) obj2;
+                fl1 fl1Var = trcVar.a;
+                trcVar.f();
+                trcVar.M = false;
+                trcVar.N = 0L;
+                trcVar.k();
+                hsa hsaVar = trcVar.Z;
+                if (hsaVar != null) {
+                    hsaVar.d();
+                    trcVar.Z = null;
+                }
+                trcVar.a0 = 1.0f;
+                fl1Var.invalidate();
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
+                }
+                trcVar.l();
+                cuc cucVar = trcVar.k;
+                WeakHashMap weakHashMap = cucVar.e;
+                weakHashMap.remove((fl1) obj);
+                if (weakHashMap.isEmpty()) {
+                    cucVar.a();
+                }
+                fl1Var.isAttachedToWindow();
+                int i = trcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        ep7.f(i).n(trcVar.x0, 68);
+                    }
+                    trcVar.v0 = -1;
+                }
+                src srcVar = trcVar.m;
+                if (srcVar != null) {
+                    srcVar.setPaused(true);
+                }
+                trcVar.l.stop();
+                trcVar.H = false;
+                break;
+        }
     }
 }

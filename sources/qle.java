@@ -1,71 +1,44 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class qle {
-    protected int zza;
+public final class qle extends gne {
+    public final boolean a;
 
-    public static void a(List list, List list2) {
-        Charset charset = gwe.a;
-        list.getClass();
-        if (list instanceof eze) {
-            List zzd = ((eze) list).zzd();
-            eze ezeVar = (eze) list2;
-            int size = list2.size();
-            for (Object obj : zzd) {
-                if (obj == null) {
-                    int size2 = ezeVar.size() - size;
-                    StringBuilder sb = new StringBuilder(37);
-                    sb.append("Element at index ");
-                    sb.append(size2);
-                    sb.append(" is null.");
-                    String sb2 = sb.toString();
-                    for (int size3 = ezeVar.size() - 1; size3 >= size; size3--) {
-                        ezeVar.remove(size3);
-                    }
-                    w3d.j(sb2);
-                    return;
-                }
-                if (obj instanceof sqe) {
-                    ezeVar.e((sqe) obj);
-                } else {
-                    ezeVar.add((String) obj);
-                }
-            }
-            return;
-        }
-        if (list instanceof y3f) {
-            list2.addAll(list);
-            return;
-        }
-        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
-            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
-        }
-        int size4 = list2.size();
-        for (Object obj2 : list) {
-            if (obj2 == null) {
-                int size5 = list2.size() - size4;
-                StringBuilder sb3 = new StringBuilder(37);
-                sb3.append("Element at index ");
-                sb3.append(size5);
-                sb3.append(" is null.");
-                String sb4 = sb3.toString();
-                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
-                    list2.remove(size6);
-                }
-                w3d.j(sb4);
-                return;
-            }
-            list2.add(obj2);
-        }
+    public qle(boolean z) {
+        this.a = z;
     }
 
-    public abstract void b(int i);
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        gne gneVar = (gne) obj;
+        int zza = gneVar.zza();
+        int c = gne.c((byte) -32);
+        if (c != zza) {
+            return c - gneVar.zza();
+        }
+        return (true != this.a ? 20 : 21) - (true != ((qle) gneVar).a ? 20 : 21);
+    }
 
-    public abstract int c();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && qle.class == obj.getClass() && this.a == ((qle) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(gne.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override // gne
+    public final int zza() {
+        return gne.c((byte) -32);
+    }
 }

@@ -1,63 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eh2 implements kl6, jy9 {
-    public final /* synthetic */ gh2 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class eh2 extends jw5 {
+    public final xa1 e;
 
-    public /* synthetic */ eh2(gh2 gh2Var) {
-        this.a = gh2Var;
+    public eh2(xa1 xa1Var) {
+        this.e = xa1Var;
     }
 
-    @Override // jy9
-    public final boolean C1(int i) {
+    @Override // jw5
+    public final boolean k() {
         return true;
     }
 
-    @Override // jy9
-    public final zj6 D0() {
-        return null;
-    }
-
-    @Override // kl6
-    public final boolean a(ll6 ll6Var, boolean z) {
-        int intValue = ((Integer) ll6Var.getTag()).intValue();
-        gh2 gh2Var = this.a;
-        TLObject E = gh2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    @Override // jw5
+    public final void l(Throwable th) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        tw5 j = j();
+        xa1 xa1Var = this.e;
+        Throwable p = xa1Var.p(j);
+        if (xa1Var.w()) {
+            ip3 ip3Var = (ip3) xa1Var.d;
+            long j2 = ip3.n;
+            loop0: while (true) {
+                Object objectVolatile = ex.a.getObjectVolatile(ip3Var, j2);
+                px5 px5Var = iac.b;
+                if (us5.a(objectVolatile, px5Var)) {
+                    do {
+                        unsafe = ex.a;
+                        if (unsafe.compareAndSwapObject(ip3Var, ip3.n, px5Var, p)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(ip3Var, j2) == px5Var);
+                } else {
+                    if (objectVolatile instanceof Throwable) {
+                        return;
+                    }
+                    do {
+                        unsafe2 = ex.a;
+                        if (unsafe2.compareAndSwapObject(ip3Var, ip3.n, objectVolatile, (Object) null)) {
+                            break loop0;
+                        }
+                    } while (unsafe2.getObjectVolatile(ip3Var, j2) == objectVolatile);
+                }
+            }
         }
-        return gh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, ll6Var);
-    }
-
-    @Override // jy9
-    public final zj6 a1() {
-        return null;
-    }
-
-    @Override // jy9
-    public final void p(int i) {
-        gh2 gh2Var = this.a;
-        hh2 hh2Var = gh2Var.E;
-        if (gh2Var.h.e()) {
+        xa1Var.m(p);
+        if (xa1Var.w()) {
             return;
         }
-        int i2 = gh2Var.r;
-        gh2Var.f();
-        if (gh2Var.r > i2) {
-            hh2Var.C0(i2);
-        }
-        if (gh2Var.s || gh2Var.r != 0 || i == 0) {
-            return;
-        }
-        hh2Var.b.e(false, true);
-    }
-
-    @Override // jy9
-    public final void X1(ArrayList arrayList) {
+        xa1Var.n();
     }
 }

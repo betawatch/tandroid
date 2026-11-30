@@ -1,35 +1,117 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ee8 extends ViewOutlineProvider {
+public final class ee8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ PhotoViewer c;
 
-    public /* synthetic */ ee8(Object obj, float f, byte b) {
+    public /* synthetic */ ee8(PhotoViewer photoViewer, boolean z, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.c = photoViewer;
+        this.b = z;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        PhotoViewer photoViewer = this.c;
         switch (b) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * hm.L(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    photoViewer.x = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    photoViewer.M = null;
+                    break;
+                }
+                break;
+            case 3:
+                photoViewer.Z7 = null;
                 break;
             default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * hm.L(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    photoViewer.i3.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    if (!z) {
+                        photoViewer.Y0.setVisibility(4);
+                    }
+                    photoViewer.x = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    if (!z) {
+                        photoViewer.G.setVisibility(4);
+                        if (photoViewer.j0.getTag() != null) {
+                            photoViewer.j0.setVisibility(4);
+                        }
+                        if (photoViewer.R1.getTag() != null) {
+                            photoViewer.R1.setVisibility(4);
+                        }
+                    }
+                    photoViewer.M = null;
+                    break;
+                }
+                break;
+            default:
+                if (animator.equals(photoViewer.Z7)) {
+                    photoViewer.Z7 = new AnimatorSet();
+                    if (z) {
+                        photoViewer.T7.setVisibility(0);
+                        photoViewer.U7.setVisibility(0);
+                        AnimatorSet animatorSet = photoViewer.Z7;
+                        gf8 gf8Var = photoViewer.T7;
+                        Property property = View.TRANSLATION_Y;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(gf8Var, (Property<gf8, Float>) property, 0.0f), ObjectAnimator.ofFloat(photoViewer.U7, (Property<wa2, Float>) property, 0.0f));
+                    } else {
+                        if (photoViewer.R4) {
+                            photoViewer.k0.setVisibility(8);
+                            photoViewer.k0.setAlpha(0.0f);
+                            photoViewer.k0.setBackgroundColor(photoViewer.d2 == 11 ? -16777216 : 2130706432);
+                        }
+                        photoViewer.T7.setVisibility(4);
+                        photoViewer.U7.setVisibility(4);
+                        AnimatorSet animatorSet2 = photoViewer.Z7;
+                        jo0 jo0Var = photoViewer.Q0;
+                        Property property2 = View.TRANSLATION_Y;
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(jo0Var, (Property<jo0, Float>) property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, (Property<jo0, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, (Property<mi3, Float>) property2, 0.0f));
+                    }
+                    photoViewer.Z7.addListener(new la8(this, (byte) 10));
+                    photoViewer.Z7.setDuration(200L);
+                    photoViewer.Z7.setInterpolator(gl.F);
+                    photoViewer.Z7.start();
+                    break;
+                }
                 break;
         }
     }

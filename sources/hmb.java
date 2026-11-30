@@ -2,547 +2,347 @@
 
 import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.Point;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.TableLayout;
-import android.widget.TableRow;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hmb extends TableLayout implements tqb {
-    public final wqb a;
-    private final Path b;
-    public final float[] c;
-    public final Paint d;
-    public final Paint e;
-    public final float f;
-    public final float h;
-    public ArrayList n;
-    public ArrayList r;
+public final class hmb extends LinearLayout {
+    public float E;
+    public final int a;
+    public final long b;
+    public final kqb c;
+    public final ala d;
+    public final rb0 e;
+    public final de0 f;
+    public final bk8 h;
+    public final hn n;
+    public y57 r;
+    public boolean s;
+    public boolean w;
+    public gfc x;
+    public boolean y;
 
-    public hmb(Context context, wqb wqbVar) {
+    public hmb(int i, long j, kqb kqbVar, Context context) {
         super(context);
-        this.b = new Path();
-        this.c = new float[8];
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        float max = Math.max(1, hm.L(0.66f));
-        this.f = max;
-        this.h = max / 2.0f;
-        this.a = wqbVar;
-        setClipToPadding(false);
-        setColumnStretchable(1, true);
+        this.E = -6.0f;
+        this.a = i;
+        this.b = j;
+        this.c = kqbVar;
+        setOrientation(1);
+        y81 y81Var = new y81((byte) 9, context, this);
+        y81Var.U(ro8.d(null, i, j, pqb.I.o()));
+        ala alaVar = new ala(context, i);
+        this.d = alaVar;
+        y81Var.addView(alaVar, que.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+        this.e = new rb0((kqb) null);
+        de0 de0Var = new de0(context);
+        this.f = de0Var;
+        de0Var.setRoundRadius(gl.M(21.0f));
+        y81Var.addView(de0Var, que.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
+        addView(y81Var, que.r(-1, -2, 7));
+        bk8 bk8Var = new bk8(context, 0, null, kqbVar);
+        this.h = bk8Var;
+        EditTextBoldCursor textView = bk8Var.getTextView();
+        textView.setEnabled(true);
+        textView.setSingleLine(true);
+        textView.setImeOptions(6);
+        bk8Var.setTextRight(ep7.y1);
+        ImageView k = me4.k(context, R.drawable.menu_delete_old);
+        nrb.s(k, pqb.y6, kqbVar, PorterDuff.Mode.SRC_IN);
+        bk8Var.addView(k, que.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
+        g1f.a(k);
+        k.setOnClickListener(new k(textView, (byte) 1));
+        hn hnVar = new hn(context, false, true, false);
+        this.n = hnVar;
+        hnVar.n = false;
+        hnVar.setTypeface(gl.o());
+        nrb.U(hnVar, pqb.q7, kqbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(17);
+        hnVar.setAllowCancel(true);
+        hnVar.setScaleProperty(0.6f);
+        bk8Var.addView(hnVar, que.d(56, 50.0f, ep7.B1, 0.0f, 0.0f, 44.0f, 0.0f));
+        textView.addTextChangedListener(new si6(this, (byte) 17));
+        addView(bk8Var, que.r(-1, -2, 7));
+        alaVar.setDelegate(new vn4(this, textView, false, (byte) 28));
     }
 
-    public final fmb b(CharSequence charSequence) {
-        osa osaVar = new osa(getContext());
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        asb.X(osaVar, i, wqbVar);
-        asb.G(osaVar, brb.Xc, wqbVar);
-        osaVar.setTextSize(1, 14.0f);
-        osaVar.setText(uw3.m(charSequence, osaVar.getPaint().getFontMetricsInt(), false, null, 0));
-        op7.i(osaVar);
-        osaVar.setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(12.66f), hm.L(9.33f));
-        TableRow tableRow = new TableRow(getContext());
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
-        layoutParams.span = 2;
-        fmb fmbVar = new fmb(this, osaVar, true);
-        tableRow.addView(fmbVar, layoutParams);
-        addView(tableRow);
-        return fmbVar;
-    }
-
-    public final void c(CharSequence charSequence, ArrayList arrayList) {
-        gn gnVar = new gn(getContext());
-        asb.X(gnVar, brb.G6, this.a);
-        gnVar.setTextSize(1, 14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        s67.b(spannableStringBuilder, arrayList, false, false, false, false, 0);
-        gnVar.setText(s67.A5(uw3.m(spannableStringBuilder, gnVar.getPaint().getFontMetricsInt(), false, null, 0), arrayList, gnVar.getPaint().getFontMetricsInt(), false));
-        op7.i(gnVar);
-        TableRow tableRow = new TableRow(getContext());
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
-        layoutParams.span = 2;
-        tableRow.addView(new fmb(this, gnVar, false), layoutParams);
-        addView(tableRow);
-    }
-
-    public final TableRow d(TextView textView, String str) {
-        TableRow tableRow = new TableRow(getContext());
-        tableRow.addView(new gmb(this, str), new TableRow.LayoutParams(-2, -1));
-        tableRow.addView(new emb(this, textView, false), new TableRow.LayoutParams(0, -1, 1.0f));
-        addView(tableRow);
-        return tableRow;
-    }
-
-    public final TableRow e(CharSequence charSequence, String str) {
-        return g(str, charSequence, null, null);
-    }
-
-    public final TableRow f(String str, CharSequence charSequence, String str2, Runnable runnable, Integer num) {
-        y51 y51Var = new y51(getContext());
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        asb.X(y51Var, i, wqbVar);
-        y51Var.setTextSize(1, 14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uw3.m(charSequence, y51Var.getPaint().getFontMetricsInt(), false, null, 0));
-        if (str2 != null) {
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) z51.b(str2, runnable, wqbVar, num));
-        }
-        y51Var.setText(spannableStringBuilder);
-        op7.i(y51Var);
-        TableRow tableRow = new TableRow(getContext());
-        tableRow.addView(new gmb(this, str), new TableRow.LayoutParams(-2, -1));
-        tableRow.addView(new emb(this, y51Var, false), new TableRow.LayoutParams(0, -1, 1.0f));
-        addView(tableRow);
-        return tableRow;
-    }
-
-    public final TableRow g(String str, CharSequence charSequence, gmb[] gmbVarArr, y51[] y51VarArr) {
-        y51 y51Var = new y51(getContext());
-        asb.X(y51Var, brb.G6, this.a);
-        y51Var.setTextSize(1, 14.0f);
-        y51Var.setText(uw3.m(charSequence, y51Var.getPaint().getFontMetricsInt(), false, null, 0));
-        op7.i(y51Var);
-        TableRow tableRow = new TableRow(getContext());
-        TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -1);
-        gmb gmbVar = new gmb(this, str);
-        if (gmbVarArr != null) {
-            gmbVarArr[0] = gmbVar;
-        }
-        tableRow.addView(gmbVar, layoutParams);
-        tableRow.addView(new emb(this, y51Var, false), new TableRow.LayoutParams(0, -1, 1.0f));
-        addView(tableRow);
-        if (y51VarArr != null) {
-            y51VarArr[0] = y51Var;
-        }
-        return tableRow;
-    }
-
-    public final void h(int i, String str) {
-        long j = i * 1000;
-        g(str, nd6.a0(null, null, 2131742382, nd6.D0().r0().format(new Date(j)), nd6.D0().o0().format(new Date(j))), null, null);
-    }
-
-    public final TableRow i(String str, CharSequence charSequence, Runnable runnable, String str2, ssc sscVar) {
-        Context context = getContext();
-        wqb wqbVar = this.a;
-        y51 y51Var = new y51(context, wqbVar);
-        y51Var.setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(12.66f), hm.L(9.33f));
-        y51Var.setEllipsize(TextUtils.TruncateAt.END);
-        int i = brb.Xc;
-        asb.X(y51Var, i, wqbVar);
-        asb.G(y51Var, i, wqbVar);
-        y51Var.setTextSize(1, 14.0f);
-        y51Var.setSingleLine(true);
-        y51Var.setDisablePaddingsOffsetY(true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        spannableStringBuilder.setSpan(new wl(runnable, (byte) 5), 0, spannableStringBuilder.length(), 33);
-        y51Var.setText(spannableStringBuilder);
-        if (str2 != null) {
-            y51Var.P = new z51(str2, sscVar, wqbVar);
-        }
-        return m(y51Var, str);
-    }
-
-    public final void j(String str, CharSequence charSequence, Runnable runnable) {
-        i(str, charSequence, runnable, null, null);
-    }
-
-    public final TableRow k(String str, CharSequence charSequence, int i, naa naaVar, String str2, rsc rscVar) {
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        final n86 n86Var = new n86(getContext(), null);
-        n86Var.setTypeface(hm.n1("fonts/rmono.ttf"));
-        float f = i;
-        n86Var.setTextSize(1, f);
-        int i2 = brb.j5;
-        wqb wqbVar = this.a;
-        asb.X(n86Var, i2, wqbVar);
-        n86Var.setMaxLines(4);
-        n86Var.setSingleLine(false);
-        n86Var.setText(charSequence);
-        n86Var.setDisablePaddingsOffsetY(true);
-        n86Var.setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(10.66f), hm.L(9.33f));
-        frameLayout.addView(n86Var, dve.d(-1, -1.0f, op7.D1, 0.0f, 0.0f, 34.0f, 0.0f));
-        if (str2 != null) {
-            z51 z51Var = new z51(str2, rscVar, wqbVar);
-            final y51 y51Var = new y51(getContext(), wqbVar);
-            y51Var.setTextSize(1, f);
-            y51Var.setPadding(0, hm.L(9.33f), 0, hm.L(9.33f));
-            SpannableString spannableString = new SpannableString("btn");
-            spannableString.setSpan(z51Var, 0, spannableString.length(), 33);
-            y51Var.setText(spannableString);
-            float f2 = (naaVar != null ? 34 : 0) + 12.66f;
-            ((FrameLayout.LayoutParams) n86Var.getLayoutParams()).rightMargin = hm.L(f2) + z51Var.a();
-            frameLayout.addView(y51Var, dve.d(-2, -2.0f, 53, 0.0f, 0.0f, f2, 0.0f));
-            frameLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: cmb
-                @Override // android.view.View.OnLayoutChangeListener
-                public final void onLayoutChange(View view, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10) {
-                    n86 n86Var2 = n86.this;
-                    if (n86Var2.getLayout() == null || n86Var2.getLayout().getLineCount() <= 0) {
-                        return;
-                    }
-                    float lineRight = n86Var2.getLayout().getLineRight(0) + n86Var2.getPaddingLeft() + n86Var2.getLeft() + hm.L(6.0f);
-                    y51Var.setTranslationX(Math.min(0.0f, lineRight - r0.getLeft()));
-                }
-            });
-        }
-        if (naaVar != null) {
-            ImageView imageView = new ImageView(getContext());
-            imageView.setImageResource(R.drawable.msg_copy);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i3 = brb.v6;
-            asb.s(imageView, i3, wqbVar, PorterDuff.Mode.SRC_IN);
-            imageView.setOnClickListener(new y09(charSequence, naaVar, (byte) 29));
-            s1f.a(imageView);
-            hg0 f0 = brb.f0(brb.p1(0.1f, brb.v0(i3, wqbVar)), 7, -1);
-            wrb K = asb.K(0.1f, i3);
-            imageView.setBackground(f0);
-            asb.j(imageView, f0, null, K, wqbVar);
-            frameLayout.addView(imageView, dve.e(30, 30, 21));
-        }
-        return m(frameLayout, str);
-    }
-
-    public final void l(String str, CharSequence charSequence, int i, naa naaVar) {
-        k(str, charSequence, i, naaVar, null, null);
-    }
-
-    public final TableRow m(View view, String str) {
-        TableRow tableRow = new TableRow(getContext());
-        tableRow.addView(new gmb(this, str), new TableRow.LayoutParams(-2, -1));
-        tableRow.addView(new emb(this, view, true), new TableRow.LayoutParams(0, -1, 1.0f));
-        addView(tableRow);
-        return tableRow;
-    }
-
-    public final TableRow n(String str, int i, long j, Runnable runnable, String str2, Runnable runnable2) {
-        String str3;
-        boolean z;
-        String str4;
-        boolean z2;
-        boolean z3;
-        Context context = getContext();
-        wqb wqbVar = this.a;
-        y51 y51Var = new y51(context, wqbVar);
-        y51Var.setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(12.66f), hm.L(9.33f));
-        y51Var.setEllipsize(TextUtils.TruncateAt.END);
-        int i2 = brb.Fi;
-        asb.X(y51Var, i2, wqbVar);
-        asb.G(y51Var, i2, wqbVar);
-        y51Var.setTextSize(1, 14.0f);
-        y51Var.setSingleLine(true);
-        y51Var.setDisablePaddingsOffsetY(true);
-        gd0 gd0Var = new gd0(24.0f, i, y51Var);
-        ImageReceiver imageReceiver = gd0Var.b;
-        if (j == 2666000) {
-            str4 = nd6.M0(2131744574, null);
-            go2 a = c2b.a(44, "anonymous");
-            int L = hm.L(16.0f);
-            int L2 = hm.L(16.0f);
-            a.e = L;
-            a.f = L2;
-            imageReceiver.g0(a);
-            z2 = false;
-            z3 = false;
-        } else if (nec.C(j)) {
-            str4 = nd6.M0(2131744550, null);
-            go2 a2 = c2b.a(44, "fragment");
-            int L3 = hm.L(16.0f);
-            int L4 = hm.L(16.0f);
-            a2.e = L3;
-            a2.f = L4;
-            imageReceiver.g0(a2);
-            z3 = true;
-            z2 = false;
-        } else {
-            if (j >= 0) {
-                TLRPC.User Y1 = ye7.t1(i).Y1(Long.valueOf(j));
-                z2 = Y1 == null;
-                String r = nec.r(Y1);
-                gd0Var.e(Y1);
-                str4 = r;
-            } else {
-                TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-j));
-                if (N0 == null) {
-                    str3 = "";
-                    z = true;
-                } else {
-                    str3 = N0.title;
-                    z = false;
-                }
-                gd0Var.b(N0);
-                str4 = str3;
-                z2 = z;
-            }
-            z3 = true;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  " + ((Object) str4));
-        spannableStringBuilder.setSpan(gd0Var, 0, 1, 33);
-        if (z3) {
-            spannableStringBuilder.setSpan(new wl(runnable, (byte) 4), 3, spannableStringBuilder.length(), 33);
-        }
-        if (str2 != null) {
-            y51Var.P = new z51(str2, runnable2, wqbVar);
-        }
-        y51Var.setText(spannableStringBuilder);
-        if (z2) {
-            return null;
-        }
-        return m(y51Var, str);
-    }
-
-    public final void o(String str, int i, long j, Runnable runnable) {
-        n(str, i, j, runnable, null, null);
-    }
-
-    @Override // android.widget.TableLayout, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        boolean z2;
-        super.onLayout(z, i, i2, i3, i4);
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.e;
-        paint.setStyle(style);
-        paint.setStrokeWidth(this.f);
-        Paint.Style style2 = Paint.Style.FILL;
-        Paint paint2 = this.d;
-        paint2.setStyle(style2);
-        int i5 = brb.hi;
-        wqb wqbVar = this.a;
-        paint.setColor(brb.v0(i5, wqbVar));
-        paint2.setColor(brb.v0(brb.gi, wqbVar));
-        int childCount = getChildCount();
-        int i6 = 0;
-        while (i6 < childCount) {
-            if (getChildAt(i6) instanceof TableRow) {
-                TableRow tableRow = (TableRow) getChildAt(i6);
-                int childCount2 = tableRow.getChildCount();
-                int i7 = 0;
-                while (i7 < childCount2) {
-                    View childAt = tableRow.getChildAt(i7);
-                    if (childAt instanceof gmb) {
-                        gmb gmbVar = (gmb) childAt;
-                        boolean z3 = i6 == 0;
-                        z2 = i6 == childCount + (-1);
-                        if (gmbVar.b != z3 || gmbVar.c != z2) {
-                            gmbVar.b = z3;
-                            gmbVar.c = z2;
-                            gmbVar.invalidate();
-                        }
-                    } else if (childAt instanceof emb) {
-                        emb embVar = (emb) childAt;
-                        boolean z4 = i6 == 0;
-                        boolean z5 = i6 == childCount + (-1);
-                        if (embVar.b != z4 || embVar.c != z5) {
-                            embVar.b = z4;
-                            embVar.c = z5;
-                            embVar.invalidate();
-                        }
-                        boolean z6 = i7 == 0;
-                        z2 = i7 == childCount2 + (-1);
-                        if (embVar.d != z6 || embVar.e != z2) {
-                            embVar.d = z6;
-                            embVar.e = z2;
-                            embVar.invalidate();
-                        }
-                    } else if (childAt instanceof fmb) {
-                        fmb fmbVar = (fmb) childAt;
-                        boolean z7 = i6 == 0;
-                        z2 = i6 == childCount + (-1);
-                        if (fmbVar.c != z7 || fmbVar.d != z2) {
-                            fmbVar.c = z7;
-                            fmbVar.d = z2;
-                            fmbVar.invalidate();
-                        }
-                    }
-                    i7++;
-                }
-            }
-            i6++;
-        }
-    }
-
-    public final TableRow p(String str, final int i, final long j, Runnable runnable) {
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x017d  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x02fc  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0318  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x011a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(final Context context, final int i, final long j, final TLRPC.User user, final String str, final boolean z, final boolean z2, boolean z3, final kqb kqbVar) {
         String str2;
-        boolean z;
-        Context context = getContext();
-        wqb wqbVar = this.a;
-        final l86 l86Var = new l86(context, wqbVar);
-        l86Var.setPadding(hm.L(12.66f), hm.L(9.33f), hm.L(12.66f), hm.L(9.33f));
-        int i2 = brb.Fi;
-        asb.W(l86Var, i2, wqbVar);
-        l86Var.setLinkTextColor(brb.v0(i2, wqbVar));
-        l86Var.setTextSize(14);
-        gd0 gd0Var = new gd0(24.0f, i, l86Var);
-        ImageReceiver imageReceiver = gd0Var.b;
-        if (j == 2666000) {
-            str2 = nd6.M0(2131744574, null);
-            go2 a = c2b.a(44, "anonymous");
-            int L = hm.L(16.0f);
-            int L2 = hm.L(16.0f);
-            a.e = L;
-            a.f = L2;
-            imageReceiver.g0(a);
-            z = false;
-        } else {
-            if (nec.C(j)) {
-                str2 = nd6.M0(2131744550, null);
-                go2 a2 = c2b.a(44, "fragment");
-                int L3 = hm.L(16.0f);
-                int L4 = hm.L(16.0f);
-                a2.e = L3;
-                a2.f = L4;
-                imageReceiver.g0(a2);
-            } else if (j >= 0) {
-                TLRPC.User Y1 = ye7.t1(i).Y1(Long.valueOf(j));
-                String r = nec.r(Y1);
-                gd0Var.e(Y1);
-                str2 = r;
+        int i2;
+        nx0 nx0Var;
+        int i3;
+        int i4;
+        boolean z4;
+        nx0 nx0Var2;
+        int i5;
+        int i6 = i;
+        boolean z5 = z2;
+        kqb kqbVar2 = kqbVar;
+        TLRPC.Chat M0 = ce7.s1(i6).M0(Long.valueOf(-j));
+        if (M0 == null) {
+            return;
+        }
+        nx0 h = ck9.h(1, kqbVar2, context, true);
+        LinearLayout j2 = ck9.j(context, 1);
+        h.O = j2;
+        int i7 = z5 ? -6988581 : z ? -12539616 : -6905171;
+        de0 de0Var = new de0(context);
+        de0Var.setImageResource(R.drawable.large_user_tag);
+        de0Var.setBackground(pqb.K(gl.M(80.0f), i7));
+        j2.addView(de0Var, que.t(80, 80, 49, 0, 18, 0, 0));
+        int i8 = pqb.G6;
+        TextView b = y2f.b(context, 20.0f, i8, true, null);
+        b.setGravity(17);
+        b.setText(sc6.M0(z5 ? 2131743922 : z ? 2131743930 : 2131743924, null));
+        j2.addView(b, que.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
+        TextView b2 = y2f.b(context, 14.0f, i8, false, null);
+        b2.setGravity(17);
+        b2.setLineSpacing(gl.M(3.0f), 1.0f);
+        if (str == null) {
+            if (z5) {
+                i5 = 2131752164;
+            } else if (z) {
+                i5 = 2131752165;
             } else {
-                TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-j));
-                String str3 = N0 == null ? "" : N0.title;
-                gd0Var.b(N0);
-                str2 = str3;
+                str2 = "";
             }
-            z = true;
+            str2 = sc6.M0(i5, null);
+        } else {
+            str2 = str;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  " + ((Object) str2));
-        spannableStringBuilder.setSpan(gd0Var, 0, 1, 33);
-        if (z) {
-            l86Var.setClickable(true);
-            spannableStringBuilder.setSpan(new wl(runnable, (byte) 3), 3, spannableStringBuilder.length(), 33);
-        }
-        final int v0 = brb.v0(i2, wqbVar);
-        final um umVar = new um(hm.L(20.0f), l86Var);
-        umVar.k(Integer.valueOf(v0));
-        umVar.J = hm.L(12.0f);
-        umVar.K = 0;
-        if (this.n == null) {
-            this.n = new ArrayList();
-            this.r = new ArrayList();
-        }
-        this.n.add(l86Var);
-        this.r.add(umVar);
-        l86Var.addOnAttachStateChangeListener(new fq1(umVar, (byte) 2));
-        final Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate();
-        asb.x(this, mutate, i2, wqbVar, PorterDuff.Mode.SRC_IN);
-        rfc rfcVar = new rfc() { // from class: dmb
-            /* JADX WARN: Removed duplicated region for block: B:16:0x0057  */
-            /* JADX WARN: Removed duplicated region for block: B:20:0x0065  */
-            @Override // rfc
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void a(Object obj) {
-                TLRPC.EmojiStatus emojiStatus;
-                boolean z2;
-                long f;
-                long j2 = j;
-                if (j2 == 2666000 || nec.C(j2)) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
+        if (z5) {
+            i2 = -6988581;
+        } else {
+            if (!z) {
+                nx0Var = h;
+                spannableStringBuilder.setSpan(new fp4(pqb.ee, null), 0, spannableStringBuilder.length(), 33);
+                i3 = 2;
+                b2.setText(gl.H2(gl.T2(sc6.a0(null, null, !z5 ? 2131743923 : z ? 2131743931 : 2131743925, cec.k(user, true), M0.title)), spannableStringBuilder, "un1"));
+                j2.addView(b2, que.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(0);
+                j2.addView(linearLayout, que.t(-1, -2, 7, 16, 0, 16, 16));
+                i4 = 0;
+                while (i4 < i3) {
+                    emb embVar = new emb(context, i6);
+                    embVar.setDelegate(new fmb(i4 == 1, z5));
+                    gmb gmbVar = new gmb(context, kqbVar2, embVar);
+                    gmbVar.U(ro8.d(null, i6, j, pqb.I.o()));
+                    gmbVar.addView(embVar, que.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+                    linearLayout.addView(gmbVar, que.q(0, -1, 1.0f, ep7.D1, i4 == 1 ? 6 : 0, 0, i4 == 0 ? 6 : 0, 0));
+                    gmbVar.setClipToOutline(true);
+                    gmbVar.setOutlineProvider(new bmb());
+                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                    tL_message.from_id = ce7.s1(i6).y1(user.id);
+                    tL_message.peer_id = ce7.s1(i6).y1(j);
+                    tL_message.message = "";
+                    tL_message.date = ConnectionsManager.getInstance(i6).getCurrentTime();
+                    tL_message.out = false;
+                    y57 y57Var = new y57(i6, tL_message, true, false);
+                    y57Var.l2 = true;
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("_\n_  ");
+                    spannableStringBuilder2.setSpan(new d68(gl.M(200.0f)), 0, 1, 33);
+                    i3 = 2;
+                    spannableStringBuilder2.setSpan(new d68(gl.M(160.0f)), 2, 3, 33);
+                    y57Var.v = spannableStringBuilder2;
+                    embVar.f6 = true;
+                    embVar.k6 = fd2.T(M0) && M0.megagroup;
+                    y57Var.n0(null);
+                    embVar.z3(y57Var, null, false, false, false, false);
+                    embVar.setTranslationX(-gl.M(140.0f));
+                    i4++;
+                    i6 = i;
+                    z5 = z2;
+                    kqbVar2 = kqbVar;
+                }
+                d51 i9 = mqb.i(24, kqbVar, context, true);
+                z4 = (!fd2.w(25, M0) && (!z || ((!z2 && z3) || cec.D(user)))) || (fd2.h(M0) && cec.D(user));
+                if (!z4 && !fd2.w(25, M0) && !M0.creator && M0.admin_rights == null && !z2) {
+                    TextView b3 = y2f.b(context, 12.0f, pqb.y6, false, null);
+                    ck9.q(b3, 1, null, 2131752536);
+                    j2.addView(b3, que.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
+                }
+                j2.addView(i9, que.t(-1, 48, 7, 16, 16, 16, 16));
+                byte b4 = 1;
+                final boolean[] zArr = new boolean[1];
+                if (z4) {
+                    i9.setText(kxa.l2(sc6.M0(2131743535, null)));
+                    nx0 nx0Var3 = nx0Var;
+                    i9.setOnClickListener(new slb(nx0Var3, zArr, b4));
+                    nx0Var2 = nx0Var3;
+                } else {
+                    final nx0 nx0Var4 = nx0Var;
+                    i9.setText(sc6.M0(cec.D(user) ? TextUtils.isEmpty(str) ? 2131743929 : 2131743927 : TextUtils.isEmpty(str) ? 2131743928 : 2131743926, null));
+                    nx0Var2 = nx0Var4;
+                    i9.setOnClickListener(new View.OnClickListener() { // from class: zlb
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view) {
+                            nx0.this.dismiss();
+                            hmb.c(context, i, j, user, str, z, z2, kqbVar);
+                            boolean[] zArr2 = zArr;
+                            if (zArr2[0]) {
+                                return;
+                            }
+                            ce7.e1().edit().putInt("showchattagsinfo", 0).apply();
+                            zArr2[0] = true;
+                        }
+                    });
+                }
+                nx0Var2.Q0 = true;
+                nx0Var2.t0(pqb.d6);
+                nx0Var2.n(new qm1(zArr, (byte) 8));
+                if (ce7.e1().getInt("showchattagsinfo", 3) <= 0 || !z4) {
+                    nx0Var2.show();
+                } else {
+                    c(context, i, j, user, str, z, z2, kqbVar);
                     return;
                 }
-                int i3 = i;
-                if (j2 > 0) {
-                    TLRPC.User Y12 = ye7.t1(i3).Y1(Long.valueOf(j2));
-                    emojiStatus = Y12 != null ? Y12.emoji_status : null;
-                    if (Y12 != null && Y12.premium) {
-                        z2 = true;
-                        f = fh3.f(emojiStatus);
-                        um umVar2 = umVar;
-                        l86 l86Var2 = l86Var;
-                        if (f == 0) {
-                            umVar2.j(f, true);
-                            umVar2.m(fh3.A(emojiStatus), true);
-                            l86Var2.i(umVar2);
-                        } else if (z2) {
-                            umVar2.g(mutate, true);
-                            umVar2.m(false, true);
-                            l86Var2.i(umVar2);
-                        } else {
-                            l86Var2.i(null);
-                        }
-                        umVar2.k(Integer.valueOf(v0));
-                    }
-                } else {
-                    TLRPC.Chat N02 = ye7.t1(i3).N0(Long.valueOf(-j2));
-                    emojiStatus = N02 != null ? N02.emoji_status : null;
-                }
-                z2 = false;
-                f = fh3.f(emojiStatus);
-                um umVar22 = umVar;
-                l86 l86Var22 = l86Var;
-                if (f == 0) {
-                }
-                umVar22.k(Integer.valueOf(v0));
             }
-        };
-        rfcVar.a(null);
-        l86Var.i(umVar);
-        op7.f(i).h(l86Var, 2, rfcVar);
-        op7.f(i).h(l86Var, op7.p5, rfcVar);
-        l86Var.l(spannableStringBuilder, false);
-        return m(l86Var, str);
+            i2 = -12539616;
+        }
+        nx0Var = h;
+        Paint paint = new Paint(1);
+        paint.setColor(pqb.p1(0.1f, i2));
+        spannableStringBuilder.setSpan(new dmb(i2, paint, str2), 0, spannableStringBuilder.length(), 33);
+        i3 = 2;
+        b2.setText(gl.H2(gl.T2(sc6.a0(null, null, !z5 ? 2131743923 : z ? 2131743931 : 2131743925, cec.k(user, true), M0.title)), spannableStringBuilder, "un1"));
+        j2.addView(b2, que.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        j2.addView(linearLayout2, que.t(-1, -2, 7, 16, 0, 16, 16));
+        i4 = 0;
+        while (i4 < i3) {
+        }
+        d51 i92 = mqb.i(24, kqbVar, context, true);
+        if (fd2.w(25, M0)) {
+        }
+        if (!z4) {
+            TextView b32 = y2f.b(context, 12.0f, pqb.y6, false, null);
+            ck9.q(b32, 1, null, 2131752536);
+            j2.addView(b32, que.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
+        }
+        j2.addView(i92, que.t(-1, 48, 7, 16, 16, 16, 16));
+        byte b42 = 1;
+        final boolean[] zArr2 = new boolean[1];
+        if (z4) {
+        }
+        nx0Var2.Q0 = true;
+        nx0Var2.t0(pqb.d6);
+        nx0Var2.n(new qm1(zArr2, (byte) 8));
+        if (ce7.e1().getInt("showchattagsinfo", 3) <= 0) {
+        }
+        nx0Var2.show();
     }
 
-    @Override // tqb
-    public final void updateColors() {
-        int i = brb.hi;
-        wqb wqbVar = this.a;
-        this.e.setColor(brb.v0(i, wqbVar));
-        this.d.setColor(brb.v0(brb.gi, wqbVar));
-        try {
-            if (this.n != null && this.r != null) {
-                int v0 = brb.v0(brb.Fi, wqbVar);
-                for (int i2 = 0; i2 < this.n.size(); i2++) {
-                    l86 l86Var = (l86) this.n.get(i2);
-                    if (l86Var != null) {
-                        l86Var.setLinkTextColor(v0);
-                        l86Var.invalidate();
-                    }
-                }
-                for (int i3 = 0; i3 < this.r.size(); i3++) {
-                    um umVar = (um) this.r.get(i3);
-                    if (umVar != null) {
-                        umVar.k(Integer.valueOf(v0));
-                    }
-                }
+    public static void c(Context context, int i, long j, TLRPC.User user, String str, final boolean z, boolean z2, kqb kqbVar) {
+        ce7 s1 = ce7.s1(i);
+        s1.M0(Long.valueOf(-j));
+        nx0 h = ck9.h(1, kqbVar, context, true);
+        LinearLayout j2 = ck9.j(context, 1);
+        h.O = j2;
+        LinearLayout linearLayout = new LinearLayout(context);
+        int i2 = pqb.G6;
+        TextView b = y2f.b(context, 20.0f, i2, true, null);
+        b.setText(sc6.M0(2131748373, null));
+        linearLayout.addView(b, que.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_close_white);
+        nrb.s(imageView, i2, kqbVar, PorterDuff.Mode.SRC_IN);
+        int i3 = pqb.i6;
+        hf0 f0 = pqb.f0(pqb.v0(i3, kqbVar), 1, gl.M(18.0f));
+        jrb M = nrb.M(i3);
+        imageView.setBackground(f0);
+        nrb.j(imageView, f0, null, M, kqbVar);
+        linearLayout.addView(imageView, que.t(32, 32, 21, 0, 0, 10, 0));
+        j2.addView(linearLayout, que.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
+        final d51 i4 = mqb.i(24, kqbVar, context, true);
+        boolean z3 = !TextUtils.isEmpty(str) || z;
+        i4.setText(sc6.M0((TextUtils.isEmpty(str) && !z && z3) ? 2131748378 : z3 ? 2131748379 : 2131748380, null));
+        final String[] strArr = {str == null ? "" : str};
+        final boolean z4 = z3;
+        hmb hmbVar = new hmb(i, j, kqbVar, context);
+        hmbVar.setClipToOutline(true);
+        hmbVar.setOutlineProvider(new cmb());
+        nrb.h(pqb.d6, kqbVar, hmbVar);
+        hmbVar.a(user, str, z, z2, new gfc() { // from class: ylb
+            @Override // gfc
+            public final void a(Object obj) {
+                String str2 = (String) obj;
+                strArr[0] = str2;
+                boolean isEmpty = TextUtils.isEmpty(str2);
+                boolean z5 = z4;
+                i4.i(sc6.M0((isEmpty && !z && z5) ? 2131748378 : z5 ? 2131748379 : 2131748380, null), true, true);
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
-        }
-        for (int i4 = 0; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            childAt.invalidate();
-            if (childAt instanceof ViewGroup) {
-                int i5 = 0;
-                while (true) {
-                    ViewGroup viewGroup = (ViewGroup) childAt;
-                    if (i5 < viewGroup.getChildCount()) {
-                        viewGroup.getChildAt(i5).invalidate();
-                        i5++;
-                    }
-                }
-            }
-        }
+        });
+        j2.addView(hmbVar, que.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
+        xnb xnbVar = new xnb(22, kqbVar, context);
+        xnbVar.setText(cec.D(user) ? sc6.M0(2131748375, null) : sc6.a0(null, null, 2131748374, cec.r(user)));
+        j2.addView(xnbVar, que.t(-1, -2, 7, 0, 0, 0, 0));
+        j2.addView(i4, que.t(-1, 48, 7, 14, 19, 14, 12));
+        h.Q0 = true;
+        h.t0(pqb.a7);
+        i4.setOnClickListener(new bg1(i4, hmbVar, s1, j, user, strArr, i, h, (!TextUtils.isEmpty(str) || z || z2) ? false : true, kqbVar));
+        imageView.setOnClickListener(new qg(h, (byte) 6));
+        h.show();
+        EditTextBoldCursor textView = hmbVar.h.getTextView();
+        textView.post(new l(textView, (byte) 8));
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void a(TLRPC.User user, String str, boolean z, boolean z2, gfc gfcVar) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        int i = this.a;
+        tL_message.from_id = ce7.s1(i).y1(user.id);
+        ce7 s1 = ce7.s1(i);
+        long j = this.b;
+        tL_message.peer_id = s1.y1(j);
+        tL_message.message = "";
+        tL_message.date = ConnectionsManager.getInstance(i).getCurrentTime();
+        tL_message.out = false;
+        this.s = z;
+        this.w = z2;
+        y57 y57Var = new y57(i, tL_message, true, false);
+        this.r = y57Var;
+        y57Var.l2 = true;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("_\n_  ");
+        Point point = gl.q;
+        spannableStringBuilder.setSpan(new d68((int) Math.min(point.x * 0.5f, gl.M(200.0f))), 0, 1, 33);
+        spannableStringBuilder.setSpan(new d68((int) Math.min(point.x * 0.44f, gl.M(160.0f))), 2, 3, 33);
+        this.r.v = spannableStringBuilder;
+        TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-j));
+        boolean z3 = M0 != null;
+        ala alaVar = this.d;
+        alaVar.f6 = z3;
+        alaVar.k6 = fd2.T(M0) && M0.megagroup;
+        this.r.n0(null);
+        alaVar.z3(this.r, null, false, false, false, false);
+        rb0 rb0Var = this.e;
+        rb0Var.q(user);
+        this.f.g(user, rb0Var);
+        this.x = gfcVar;
+        this.y = true;
+        this.h.o(str, sc6.M0((!TextUtils.isEmpty(str) || z) ? 2131748376 : 2131748377, null), false);
+        this.y = false;
     }
 }

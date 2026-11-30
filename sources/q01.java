@@ -1,33 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class q01 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+import org.telegram.messenger.beta.R;
 
-    public q01(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class q01 extends w01 {
+    @Override // w01
+    public final float a() {
+        return 1.0f;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return mk9.l(sb, this.d, "}");
-            default:
-                return super.toString();
+    @Override // w01
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // w01
+    public final int d() {
+        return R.raw.photo_blur;
+    }
+
+    @Override // w01
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // w01
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
         }
-    }
-
-    public /* synthetic */ q01() {
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

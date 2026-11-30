@@ -1,84 +1,22 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ul6 extends eme {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ cm6 l;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ul6 implements bt4 {
+    public final /* synthetic */ wl6 a;
 
-    public ul6(cm6 cm6Var) {
-        this.l = cm6Var;
+    public ul6(wl6 wl6Var) {
+        this.a = wl6Var;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
-    }
-
-    @Override // eme
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // eme
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        cm6 cm6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = cm6Var.E) && i2 < cm6Var.F) || (i2 >= cm6Var.I && i2 < cm6Var.J))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= cm6Var.F) ? (TLRPC.TL_chatInviteExported) cm6Var.k0.get(i2 - cm6Var.I) : (TLRPC.TL_chatInviteExported) cm6Var.j0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
-        }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = cm6Var.V) && i2 < cm6Var.W) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
-    }
-
-    @Override // eme
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override // eme
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        cm6 cm6Var = this.l;
-        f(1, cm6Var.r, sparseIntArray);
-        f(2, cm6Var.s, sparseIntArray);
-        f(3, cm6Var.w, sparseIntArray);
-        f(4, cm6Var.x, sparseIntArray);
-        f(5, cm6Var.y, sparseIntArray);
-        f(6, cm6Var.M, sparseIntArray);
-        f(7, cm6Var.O, sparseIntArray);
-        f(8, cm6Var.P, sparseIntArray);
-        f(9, cm6Var.R, sparseIntArray);
-        f(10, cm6Var.S, sparseIntArray);
-        f(11, cm6Var.T, sparseIntArray);
-        f(12, cm6Var.Q, sparseIntArray);
-        f(13, cm6Var.G, sparseIntArray);
+    @Override // bt4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        wl6 wl6Var = this.a;
+        wl6Var.getClass();
+        entry.getClass();
+        return new tl6(entry, wl6Var);
     }
 }

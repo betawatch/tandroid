@@ -1,110 +1,96 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.Path;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class sq3 {
-    public static gjb a(int i) {
-        try {
-            gjb gjbVar = new gjb();
-            zib zibVar = new zib(256.0f, 256.0f, 204.8f);
-            gjbVar.a.add(zibVar);
-            gjbVar.b.put(zibVar, new Paint(1));
-            gjbVar.e = 512;
-            gjbVar.f = 512;
-            gjbVar.e(i, null, 0.65f, false);
-            return gjbVar;
-        } catch (Exception e) {
-            fd4.g(e, true);
-            return null;
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sq3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vq3 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ y57 d;
+
+    public /* synthetic */ sq3(vq3 vq3Var, TLRPC.Document document, y57 y57Var, byte b) {
+        this.a = b;
+        this.b = vq3Var;
+        this.c = document;
+        this.d = y57Var;
     }
 
-    public static gjb b(int i) {
-        Path path = new Path();
-        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
-        path.close();
-        gjb gjbVar = new gjb();
-        gjbVar.a.add(path);
-        gjbVar.b.put(path, new Paint(1));
-        gjbVar.e = 512;
-        gjbVar.f = 512;
-        gjbVar.e(i, null, 1.0f, false);
-        return gjbVar;
-    }
-
-    public static gjb c(float f, int i) {
-        gjb g = hjb.g(R.raw.map_placeholder, -65536);
-        if (g != null) {
-            g.e(i, null, f, false);
-        }
-        return g;
-    }
-
-    public static gjb d(ArrayList arrayList, int i, float f, boolean z) {
-        int size = arrayList.size();
-        int i2 = 512;
-        int i3 = 512;
-        TLRPC.TL_photoPathSize tL_photoPathSize = null;
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
-            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
-                i2 = photoSize.w;
-                i3 = photoSize.h;
-            }
-        }
-        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
-            return null;
-        }
-        gjb i5 = hjb.i(i2, i3, tL_photoPathSize.svgPath);
-        if (i5 != null) {
-            i5.e(i, null, f, false);
-        }
-        return i5;
-    }
-
-    public static gjb e(TLRPC.Document document, int i, float f) {
-        return f(document, i, f, null);
-    }
-
-    public static gjb f(TLRPC.Document document, int i, float f, wqb wqbVar) {
-        int i2;
-        int i3;
-        if (document == null) {
-            return null;
-        }
-        int size = document.thumbs.size();
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                int size2 = document.attributes.size();
-                for (int i5 = 0; i5 < size2; i5++) {
-                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
-                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2 = documentAttribute.w;
-                        i3 = documentAttribute.h;
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        TLRPC.Document F0;
+        TLRPC.Document F02;
+        byte b2 = this.a;
+        y57 y57Var = this.d;
+        TLRPC.Document document = this.c;
+        vq3 vq3Var = this.b;
+        byte b3 = 1;
+        switch (b2) {
+            case 0:
+                ArrayList arrayList = vq3Var.I;
+                ArrayList arrayList2 = vq3Var.H;
+                int i = 0;
+                while (true) {
+                    if (i < arrayList.size()) {
+                        y57 y57Var2 = (y57) arrayList.get(i);
+                        if (y57Var2 == null || (F02 = y57Var2.F0()) == null || F02.id != document.id) {
+                            i++;
+                        } else {
+                            b = 1;
+                        }
+                    } else {
+                        b = 0;
+                    }
+                }
+                if (b == 0) {
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        y57 y57Var3 = (y57) arrayList2.get(i2);
+                        if (y57Var3 != null && (F0 = y57Var3.F0()) != null && F0.id == document.id) {
+                            if (b3 == 0) {
+                                arrayList2.add(0, y57Var);
+                                vq3Var.getMessagesStorage().a.c(new qq3(vq3Var, y57Var, (byte) 2));
+                            }
+                            vq3Var.getNotificationCenter().k(ep7.e5, new Object[0]);
+                            break;
+                        }
+                    }
+                }
+                b3 = b;
+                if (b3 == 0) {
+                }
+                vq3Var.getNotificationCenter().k(ep7.e5, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = vq3Var.I;
+                ArrayList arrayList4 = vq3Var.H;
+                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                    if (((y57) arrayList4.get(i3)).F0() != null && ((y57) arrayList4.get(i3)).F0().id == document.id) {
+                        arrayList4.remove(i3);
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= arrayList3.size()) {
+                                arrayList3.add(0, y57Var);
+                                vq3Var.J.put(y57Var.e1(), y57Var);
+                                p1 p1Var = vq3Var.T;
+                                gl.r(p1Var);
+                                gl.e3(p1Var, 60000L);
+                            } else if (((y57) arrayList3.get(i4)).F0() == null || ((y57) arrayList3.get(i4)).F0().id != document.id) {
+                                i4++;
+                            }
+                        }
+                        vq3Var.getNotificationCenter().k(ep7.e5, new Object[0]);
+                        vq3Var.getMessagesStorage().a.c(new qq3(vq3Var, y57Var, b3));
                         break;
                     }
                 }
-                i2 = 512;
-                i3 = 512;
-                if (i2 == 0 || i3 == 0) {
-                    return null;
-                }
-                gjb i6 = hjb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
-                if (i6 != null) {
-                    i6.e(i, wqbVar, f, false);
-                }
-                return i6;
-            }
+                break;
         }
-        return null;
     }
 }

@@ -1,35 +1,45 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qk4 {
-    public final CountDownLatch a;
-    public zz2 b = null;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qk4 extends gn {
+    public final /* synthetic */ byte e0 = 0;
+    public final /* synthetic */ Object f0;
 
-    public qk4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk4(View view) {
+        super(false, false, false, false, true);
+        this.f0 = view;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                ((View) obj).invalidate();
+                break;
+            case 1:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((hra) obj).invalidate();
+                break;
         }
-        if (!(obj instanceof qk4)) {
-            return false;
-        }
-        qk4 qk4Var = (qk4) obj;
-        return this.a.equals(qk4Var.a) && pt5.a(this.b, qk4Var.b);
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        zz2 zz2Var = this.b;
-        return hashCode + (zz2Var == null ? 0 : zz2Var.hashCode());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk4(Runnable runnable) {
+        super(false, true, true, true, false);
+        this.f0 = runnable;
     }
 
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk4(hra hraVar) {
+        super(false, false, false, true, true);
+        this.f0 = hraVar;
     }
 }

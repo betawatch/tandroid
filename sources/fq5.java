@@ -1,31 +1,21 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fq5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
+public final class fq5 implements gq5 {
+    public final lo7 a;
 
-    public fq5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+    public fq5(lo7 lo7Var) {
+        this.a = lo7Var;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // gq5
+    public final lo7 b() {
+        return this.a;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // gq5
+    public final boolean isActive() {
+        return false;
     }
 }

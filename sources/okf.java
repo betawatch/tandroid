@@ -1,63 +1,31 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class okf extends x9f implements ScheduledFuture, v96, Future {
-    public final ujf b;
-    public final ScheduledFuture c;
+public final class okf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ild e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public okf(ujf ujfVar, ScheduledFuture scheduledFuture) {
-        this.b = ujfVar;
-        this.c = scheduledFuture;
-    }
-
-    @Override // v96
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
-        }
-        return cancel;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof mjf;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public /* synthetic */ okf(d0f d0fVar) {
+        this.a = d0fVar.a;
+        this.b = d0fVar.b;
+        this.c = d0fVar.c;
+        this.d = d0fVar.d;
+        this.e = (ild) d0fVar.k;
+        this.f = d0fVar.e;
+        this.g = d0fVar.f;
+        this.h = d0fVar.g;
+        this.i = d0fVar.h;
+        this.j = d0fVar.i;
+        this.k = d0fVar.j;
     }
 }

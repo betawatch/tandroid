@@ -2,60 +2,51 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class kx0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ wx0 d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lx0 b;
 
-    public kx0(wx0 wx0Var, boolean z, float f, float f2) {
-        this.d = wx0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
+    public /* synthetic */ kx0(lx0 lx0Var, byte b) {
+        this.a = b;
+        this.b = lx0Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        float f;
-        wx0 wx0Var = this.d;
-        ox0 ox0Var = wx0Var.E;
-        tx0 tx0Var = wx0Var.Y;
-        nx0 nx0Var = wx0Var.x;
-        wx0Var.j0 = false;
-        boolean z = this.a;
-        if (z) {
-            nx0Var.setForceOffsetY(-hm.L(24.0f));
-            nx0Var.setTopActionBarOffsetY(-hm.L(24.0f));
-            nx0Var.setSwipeOffsetY(0.0f);
-            f = wx0Var.i0;
-        } else {
-            wx0Var.I();
-            wx0Var.L();
-            float L = hm.L(24.0f);
-            float f2 = this.b;
-            nx0Var.setForceOffsetY(f2 - L);
-            nx0Var.setTopActionBarOffsetY(f2 - hm.L(24.0f));
-            nx0Var.setSwipeOffsetY(0.0f);
-            f = 1.0f - wx0Var.i0;
+        byte b = this.a;
+        lx0 lx0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = lx0Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    lx0Var.h = null;
+                }
+                ep7.e().k(100, 512);
+                break;
+            case 1:
+                lx0Var.E = 0.0f;
+                nx0 nx0Var = lx0Var.H;
+                nx0Var.b.setTranslationX(0.0f);
+                nx0Var.c.invalidate();
+                break;
+            case 2:
+                nx0 nx0Var2 = lx0Var.H;
+                nx0Var2.O0 = true;
+                nx0Var2.b.setTranslationX(lx0Var.getMeasuredWidth());
+                nx0Var2.dismiss();
+                nx0Var2.c.invalidate();
+                break;
+            default:
+                nx0 nx0Var3 = lx0Var.H;
+                nx0Var3.b.setTranslationY(0.0f);
+                nx0Var3.e0();
+                nx0Var3.n0(nx0Var3.b.getTranslationY());
+                lx0Var.invalidate();
+                break;
         }
-        wx0Var.h0 = f;
-        tx0Var.setAlpha(1.0f - f);
-        tx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * wx0Var.h0);
-        wx0Var.o0.setAlpha(wx0Var.h0);
-        if (z) {
-            tx0Var.setVisibility(8);
-        }
-        nx0Var.setSwipeOffsetAnimationDisallowed(false);
-        nx0Var.setTranslationX(hm.R1(this.c, 0.0f, wx0Var.i0));
-        wx0Var.n0.setTranslationX(0.0f);
-        wx0Var.f.invalidate();
-        ox0Var.setViewPortHeightOffset(0.0f);
-        ox0Var.l(true, true);
-        wx0Var.H();
     }
 }

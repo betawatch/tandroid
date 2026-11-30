@@ -1,26 +1,34 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class uq1 extends cb2 {
-    public final /* synthetic */ zv1 N;
+public final class uq1 implements o7, mt1 {
+    public final /* synthetic */ cv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq1(zv1 zv1Var, Activity activity, int i, TLRPC.Document document, wqb wqbVar) {
-        super(activity, i, document, wqbVar);
-        this.N = zv1Var;
+    public /* synthetic */ uq1(cv1 cv1Var) {
+        this.a = cv1Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        zv1 zv1Var = this.N;
-        float y2 = zv1Var.g1.getY() + y;
-        this.K = zv1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    @Override // mt1
+    public final void O(String str) {
+        this.a.sa(str, false);
+    }
+
+    @Override // o7
+    public final void W() {
+        ww9.d(new rl1(this.a, (byte) 0));
+    }
+
+    @Override // mt1
+    public final void c0(int i) {
+        this.a.I(i, 0, 0, 0, true, true);
+    }
+
+    @Override // o7
+    public final void A() {
+    }
+
+    @Override // mt1
+    public final void F(boolean z, boolean z2) {
     }
 }

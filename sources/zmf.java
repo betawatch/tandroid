@@ -1,28 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class zmf {
-    public static x6f a;
+public enum zmf {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(klf.class, klf.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public static synchronized rmf a(fmf fmfVar) {
-        rmf rmfVar;
-        synchronized (zmf.class) {
-            x6f x6fVar = a;
-            if (x6fVar == null) {
-                x6fVar = new x6f((byte) 4);
-                a = x6fVar;
-            }
-            rmfVar = (rmf) x6fVar.c(fmfVar);
-        }
-        return rmfVar;
-    }
+    public final Class a;
 
-    public static synchronized rmf b() {
-        rmf a2;
-        synchronized (zmf.class) {
-            a2 = a(new fmf());
-        }
-        return a2;
+    zmf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

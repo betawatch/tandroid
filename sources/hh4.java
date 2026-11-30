@@ -1,55 +1,122 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hh4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+public final class hh4 extends ye8 {
+    public final /* synthetic */ vh4 a;
 
-    public hh4(v2b v2bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = v2bVar;
-        this.b = f;
-        this.c = i;
+    public hh4(vh4 vh4Var) {
+        this.a = vh4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ih4 ih4Var = (ih4) view;
-                ih4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                ih4Var.E = 0.0f;
-                ih4Var.invalidate();
-                break;
-            case 1:
-                v2b v2bVar = (v2b) view;
-                v2bVar.d0 = f;
-                if (v2bVar.getValue() != i) {
-                    v2bVar.e(v2bVar.getValue());
+    @Override // ye8, ef8
+    public final CharSequence B(int i) {
+        return sc6.s(((y57) this.a.f.get(i)).k.date, false);
+    }
+
+    @Override // ye8, ef8
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver photoImage;
+        View pinnedHeader;
+        if (y57Var != null) {
+            fu fuVar = this.a.b;
+            int childCount = fuVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = fuVar.getChildAt(i2);
+                int[] iArr = new int[2];
+                if (childAt instanceof wla) {
+                    wla wlaVar = (wla) childAt;
+                    photoImage = null;
+                    int i3 = 0;
+                    while (i3 < 6) {
+                        y57 y57Var2 = i3 >= wlaVar.e ? null : wlaVar.b[i3];
+                        if (y57Var2 == null) {
+                            break;
+                        }
+                        if (y57Var2.e1() == y57Var.e1()) {
+                            de0 de0Var = i3 >= wlaVar.e ? null : wlaVar.a[i3].a;
+                            ImageReceiver imageReceiver = de0Var.getImageReceiver();
+                            de0Var.getLocationInWindow(iArr);
+                            photoImage = imageReceiver;
+                        }
+                        i3++;
+                    }
+                } else if (childAt instanceof mha) {
+                    mha mhaVar = (mha) childAt;
+                    if (mhaVar.getMessage().e1() == y57Var.e1()) {
+                        de0 imageView = mhaVar.getImageView();
+                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
+                        imageView.getLocationInWindow(iArr);
+                        photoImage = imageReceiver2;
+                    }
+                    photoImage = null;
+                } else {
+                    if (childAt instanceof ex2) {
+                        ex2 ex2Var = (ex2) childAt;
+                        y57 y57Var3 = (y57) ex2Var.getParentObject();
+                        if (y57Var3 != null && y57Var3.e1() == y57Var.e1()) {
+                            photoImage = ex2Var.getPhotoImage();
+                            ex2Var.getLocationInWindow(iArr);
+                        }
+                    }
+                    photoImage = null;
                 }
-                v2bVar.invalidate();
-                break;
-            default:
-                ((l0d) view).c(i, f, false);
-                break;
+                if (photoImage != null) {
+                    ff8 ff8Var = new ff8();
+                    ff8Var.b = iArr[0];
+                    ff8Var.c = iArr[1];
+                    ff8Var.d = fuVar;
+                    fuVar.getLocationInWindow(iArr);
+                    ff8Var.n = -iArr[1];
+                    ff8Var.a = photoImage;
+                    ff8Var.o = false;
+                    ff8Var.h = photoImage.z();
+                    ff8Var.e = ff8Var.a.p();
+                    ff8Var.d.getLocationInWindow(iArr);
+                    ff8Var.j = 0;
+                    if (PhotoViewer.P0(y57Var) && (pinnedHeader = fuVar.getPinnedHeader()) != null) {
+                        int M = (childAt instanceof mha ? gl.M(8.0f) : 0) - ff8Var.c;
+                        if (M > childAt.getHeight()) {
+                            fuVar.scrollBy(0, -(pinnedHeader.getHeight() + M));
+                            return ff8Var;
+                        }
+                        int height = ff8Var.c - fuVar.getHeight();
+                        if (childAt instanceof mha) {
+                            height -= gl.M(8.0f);
+                        }
+                        if (height >= 0) {
+                            fuVar.scrollBy(0, childAt.getHeight() + height);
+                        }
+                    }
+                    return ff8Var;
+                }
+            }
         }
+        return null;
     }
 
-    public /* synthetic */ hh4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
+    @Override // ye8, ef8
+    public final boolean a0() {
+        vh4 vh4Var = this.a;
+        if (vh4Var.O) {
+            return true;
+        }
+        vh4Var.h(vh4Var.F, vh4Var.G, vh4Var.I, vh4Var.H, vh4Var.E, vh4Var.K, vh4Var.x, false);
+        return true;
+    }
+
+    @Override // ye8, ef8
+    public final CharSequence d0(int i) {
+        return vh4.c((y57) this.a.f.get(i), true, 0, null);
+    }
+
+    @Override // ye8, ef8
+    public final int x() {
+        return this.a.P;
     }
 }

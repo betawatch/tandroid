@@ -1,67 +1,61 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public class mk0 extends qkc {
-    public Executor b;
-    public fwd c;
-    public ik0 d;
-    public hk0 e;
-    public v50 f;
-    public nz6 g;
-    public lk0 h;
-    public String i;
-    public boolean k;
-    public boolean l;
-    public boolean m;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class mk0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public t17 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
     public boolean n;
     public boolean o;
-    public vl7 p;
-    public vl7 q;
-    public vl7 r;
-    public vl7 s;
-    public vl7 t;
-    public vl7 v;
-    public vl7 x;
-    public vl7 y;
-    public byte j = 0;
-    public boolean u = true;
-    public int w = 0;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public static void f(vl7 vl7Var, Object obj) {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            vl7Var.i(obj);
-        } else {
-            vl7Var.g(obj);
-        }
+    public mk0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    public final int c() {
-        ik0 ik0Var = this.d;
-        if (ik0Var != null) {
-            return xud.a(ik0Var, this.e);
-        }
-        return 0;
+    public final boolean a() {
+        return this.c > 0 && this.e;
     }
 
-    public final void d(int i) {
-        vl7 vl7Var = this.x;
-        if (vl7Var == null) {
-            vl7Var = new vl7();
-            this.x = vl7Var;
-        }
-        f(vl7Var, Integer.valueOf(i));
+    public final boolean b() {
+        return this.c > 0;
     }
 
-    public final void e(boolean z) {
-        vl7 vl7Var = this.t;
-        if (vl7Var == null) {
-            vl7Var = new vl7();
-            this.t = vl7Var;
-        }
-        f(vl7Var, Boolean.valueOf(z));
+    public final boolean c() {
+        return this.d > 0;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public mk0(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, r4);
+        long j = u;
+        u = 1 + j;
     }
 }

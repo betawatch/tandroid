@@ -1,86 +1,44 @@
 // default package
 
-import android.os.Build;
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class b5d extends WindowInsetsAnimation$Callback {
-    public final r4d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
-
-    public b5d(r4d r4dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = r4dVar;
+public class b5d extends a5d {
+    public b5d(i5d i5dVar, WindowInsets windowInsets) {
+        super(i5dVar, windowInsets);
     }
 
-    public final e5d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        e5d e5dVar = (e5d) hashMap.get(windowInsetsAnimation);
-        if (e5dVar == null) {
-            e5dVar = new e5d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                e5dVar.a = new c5d(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, e5dVar);
+    @Override // f5d
+    public i5d a() {
+        return i5d.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override // f5d
+    public mp3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        return e5dVar;
+        return new mp3(displayCutout);
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        a(windowInsetsAnimation);
-        this.a.b();
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        a(windowInsetsAnimation);
-        this.a.getClass();
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
+    @Override // z4d, f5d
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            e5d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        if (!(obj instanceof b5d)) {
+            return false;
         }
-        t5d h = t5d.h(null, windowInsets);
-        this.a.c(h, this.b);
-        return h.g();
+        b5d b5dVar = (b5d) obj;
+        return Objects.equals(this.c, b5dVar.c) && Objects.equals(this.g, b5dVar.g) && z4d.B(this.h, b5dVar.h);
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        a(windowInsetsAnimation);
-        gs5 f = c5d.f(bounds);
-        gs5 e = c5d.e(bounds);
-        r4d r4dVar = this.a;
-        if (r4dVar.c == 0) {
-            Iterator it = r4dVar.d.iterator();
-            while (it.hasNext()) {
-                ((q4d) it.next()).v();
-            }
-        }
-        r4dVar.c++;
-        ce3.d();
-        return ce3.a(f.d(), e.d());
+    @Override // f5d
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

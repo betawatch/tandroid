@@ -1,58 +1,33 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tpb extends MetricAffectingSpan {
-    public final int a;
-    public final spb b;
+public final /* synthetic */ class tpb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vpb b;
+    public final /* synthetic */ upb c;
 
-    public tpb(spb spbVar, int i) {
-        this.b = spbVar;
-        if (i > 0) {
-            this.a = i;
-        }
+    public /* synthetic */ tpb(vpb vpbVar, upb upbVar, byte b) {
+        this.a = b;
+        this.b = vpbVar;
+        this.c = upbVar;
     }
 
-    public final void a(TextPaint textPaint) {
-        spb spbVar = this.b;
-        if (nwd.a(spbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (nwd.a(spbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (nwd.a(spbVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        upb upbVar = this.c;
+        vpb vpbVar = this.b;
+        switch (b) {
+            case 0:
+                vpbVar.a(upbVar);
+                break;
+            case 1:
+                vpbVar.a(upbVar);
+                break;
+            default:
+                vpbVar.a(upbVar);
+                break;
         }
-    }
-
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
     }
 }

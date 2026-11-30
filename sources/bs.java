@@ -1,64 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bs implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class bs extends ka {
+    public final /* synthetic */ cs d;
 
-    public bs(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public bs(cs csVar) {
+        this.d = csVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = um8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
-                try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
-                }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        int i = na9Var.f;
+        return (i == 2 || i == 0) ? false : true;
+    }
+
+    @Override // r99
+    public final int b() {
+        return this.d.h.size();
+    }
+
+    @Override // r99
+    public final int d(int i) {
+        ArrayList arrayList = this.d.h;
+        if (i < 0 || i >= arrayList.size()) {
+            return 0;
+        }
+        return ((as) arrayList.get(i)).a;
+    }
+
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        boolean z;
+        if (i < 0 || i >= this.d.h.size()) {
+            return;
+        }
+        as asVar = (as) this.d.h.get(i);
+        int i2 = i + 1;
+        int i3 = 0;
+        boolean z2 = i2 < this.d.h.size() && ((as) this.d.h.get(i2)).a == asVar.a;
+        int i4 = na9Var.f;
+        if (i4 == 0) {
+            ((kg5) na9Var.a).setText(asVar.c);
+            return;
+        }
+        if (i4 == 2) {
+            xnb xnbVar = (xnb) na9Var.a;
+            if (TextUtils.isEmpty(asVar.c)) {
+                xnbVar.setFixedSize(12);
+                xnbVar.setText(null);
+                return;
+            } else {
+                xnbVar.setFixedSize(0);
+                xnbVar.setText(asVar.c);
+                return;
             }
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            et3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            et3.f("Could not execute method for android:onClick", e2);
+        if (i4 == 1) {
+            lnb lnbVar = (lnb) na9Var.a;
+            byte b = asVar.d;
+            if (b == 1) {
+                z = this.d.d.keep_archived_unmuted;
+                lnbVar.setCheckBoxIcon(0);
+            } else if (b == 4) {
+                z = this.d.d.keep_archived_folders;
+                lnbVar.setCheckBoxIcon(0);
+            } else {
+                if (b != 7) {
+                    return;
+                }
+                cs csVar = this.d;
+                boolean z3 = csVar.d.archive_and_mute_new_noncontact_peers;
+                if (!csVar.getUserConfig().p() && !this.d.getMessagesController().l4.T0.f) {
+                    i3 = R.drawable.permission_locked;
+                }
+                lnbVar.setCheckBoxIcon(i3);
+                z = z3;
+            }
+            lnbVar.f(asVar.c, z, z2);
         }
+    }
+
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        cs csVar = this.d;
+        return new v89(i == 0 ? new kg5(csVar.getParentActivity()) : i == 1 ? new lnb(csVar.getParentActivity()) : new xnb(csVar.getParentActivity()));
     }
 }

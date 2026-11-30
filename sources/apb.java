@@ -1,31 +1,22 @@
 // default package
 
-import android.view.Menu;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class apb implements b16, a16 {
-    public final /* synthetic */ dv3 a;
-    public final /* synthetic */ Menu b;
+public interface apb {
+    Layout a();
 
-    public /* synthetic */ apb(dv3 dv3Var, Menu menu) {
-        this.a = dv3Var;
-        this.b = menu;
-    }
+    Rect c();
 
-    @Override // b16
-    public final void a(String str) {
-        dv3 dv3Var = this.a;
-        dv3Var.b = str;
-        dv3Var.b(this.b);
-    }
+    CharSequence getPrefix();
 
-    @Override // a16
-    public final void n(Exception exc) {
-        fd4.d("mlkit: failed to detect language in selection");
-        fd4.g(exc, true);
-        dv3 dv3Var = this.a;
-        dv3Var.b = null;
-        dv3Var.b(this.b);
-    }
+    int getRow();
+
+    CharSequence getText();
+
+    int getX();
+
+    int getY();
 }

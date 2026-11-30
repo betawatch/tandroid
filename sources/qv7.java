@@ -1,43 +1,49 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tv7 b;
+public final class qv7 {
+    public int a;
+    public int b;
 
-    public /* synthetic */ qv7(tv7 tv7Var, byte b) {
-        this.a = b;
-        this.b = tv7Var;
+    public qv7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tv7 tv7Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = tv7Var.r1;
-                editTextBoldCursor.requestFocus();
-                hm.E3(editTextBoldCursor);
-                break;
-            case 1:
-                eua euaVar = tv7Var.n1;
-                if (euaVar != null) {
-                    euaVar.run();
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        sc6 D0 = sc6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = sc6.c0;
+                    D0.c = sc6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
                 }
-                tv7Var.dismiss();
-                break;
-            default:
-                int i = tv7Var.a;
-                String str = tv7Var.l1.slug;
-                HashMap hashMap = av7.a;
-                nh7 a0 = nh7.a0(i);
-                a0.a.c(new sa7(a0, str, (byte) 24));
-                break;
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? sc6.a0(null, null, 2131752721, format) : format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

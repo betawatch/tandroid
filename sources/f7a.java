@@ -1,154 +1,71 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class f7a extends View {
-    public final /* synthetic */ byte a = 0;
-    public final Paint b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-
-    public f7a(Activity activity, wqb wqbVar) {
-        super(activity);
-        this.c = new fn0(380L, this, r53.h);
-        this.b = new Paint(1);
-        this.d = wqbVar;
-        cbc cbcVar = new cbc(true);
-        this.e = cbcVar;
-        cbcVar.setCallback(this);
-        cbcVar.b(-1);
-        cbcVar.i = true;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                ((cbc) this.e).d();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                ((cbc) this.e).e();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                super.onDraw(canvas);
-                int v0 = brb.v0(brb.Pe, (wqb) obj);
-                Paint paint = this.b;
-                paint.setColor(v0);
-                canvas.drawCircle(width, height, hm.L(19.0f), paint);
-                float f = ((fn0) obj2).e;
-                float f2 = 1.0f - f;
-                if (f2 > 0.0f) {
-                    is3.b(canvas, (cbc) obj3, f2 * 1.35f);
-                    invalidate();
-                }
-                if (f > 0.0f) {
-                    float L = hm.L(6.666f) * f;
-                    float L2 = hm.L(2.666f) * f;
-                    canvas.drawRoundRect(width - L, height - L, width + L, height + L, L2, L2, brb.l0(-1));
-                    break;
-                }
-                break;
-            default:
-                btc btcVar = (btc) obj3;
-                int Z0 = btcVar.Z0();
-                Paint paint2 = this.b;
-                paint2.setColor(Z0);
-                ViewGroup viewGroup = btcVar.W1;
-                int[] iArr = (int[]) obj2;
-                viewGroup.getLocationInWindow(iArr);
-                int[] iArr2 = (int[]) obj;
-                getLocationInWindow(iArr2);
-                float f3 = iArr[0] - iArr2[0];
-                View view = ((xlc) viewGroup).getViewPages()[0];
-                if (view != null) {
-                    i2 = view.getPaddingLeft();
-                    i = view.getPaddingRight();
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                canvas.save();
-                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
-                for (View view2 : ((xlc) viewGroup).getViewPages()) {
-                    if (view2 != null && view2.getVisibility() == 0) {
-                        canvas.save();
-                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
-                        canvas.concat(view2.getMatrix());
-                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), hm.L(100.0f) + view2.getHeight(), paint2);
-                        canvas.restore();
-                    }
-                }
-                canvas.restore();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                is3.d((cbc) this.e, i / 2.0f, i2 / 2.0f, 17);
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return super.verifyDrawable(drawable) || (drawable == ((cbc) this.e) && !((fn0) this.c).f);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
+public final class f7a extends jpa {
+    public int g0;
+    public final /* synthetic */ l7a h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7a(btc btcVar, Context context) {
-        super(context);
-        this.e = btcVar;
-        this.b = new Paint(1);
-        this.c = new int[2];
-        this.d = new int[2];
+    public f7a(l7a l7aVar, Context context) {
+        super(context, null);
+        this.h0 = l7aVar;
+        this.g0 = -1;
+    }
+
+    @Override // jpa
+    public final boolean O() {
+        return false;
+    }
+
+    @Override // jpa
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // jpa
+    public final void S() {
+        this.h0.n1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // jpa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        l7a l7aVar = this.h0;
+        LinearLayout linearLayout = l7aVar.d2;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        fl1 fl1Var = l7aVar.f2;
+        fl1Var.j0(fl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.g0 != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.g0;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+            }
+        }
+        super.onMeasure(i, i2);
+        int i4 = this.g0;
+        if (i4 == -1) {
+            this.g0 = Math.max(i4, getMeasuredHeight());
+        }
     }
 }

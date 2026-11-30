@@ -1,21 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class m64 {
-    public final j64[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+public interface m64 {
+    Map b(byte[] bArr);
 
-    public m64(String str, String str2, long[] jArr, j64[] j64VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = j64VarArr;
-    }
+    l64 d();
 
-    public final String a() {
-        return this.c + "/" + this.d;
-    }
+    ls4 g(byte[] bArr);
+
+    byte[] h();
+
+    void i(byte[] bArr, byte[] bArr2);
+
+    void k(byte[] bArr);
+
+    byte[] l(byte[] bArr, byte[] bArr2);
+
+    void m(t05 t05Var);
+
+    void r(byte[] bArr);
+
+    void release();
+
+    k64 u(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int v();
+
+    void x(byte[] bArr, ki8 ki8Var);
+
+    boolean z(String str, byte[] bArr);
 }

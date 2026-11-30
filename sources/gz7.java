@@ -1,28 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class gz7 extends hd9 {
-    public final /* synthetic */ wdb F;
+public final /* synthetic */ class gz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kz7 b;
+    public final /* synthetic */ gfa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gz7(wdb wdbVar, Context context, wz7 wz7Var, Bitmap bitmap, Bitmap bitmap2, tm0 tm0Var) {
-        super(context, wz7Var, bitmap, bitmap2, tm0Var);
-        this.F = wdbVar;
+    public /* synthetic */ gz7(kz7 kz7Var, gfa gfaVar, byte b) {
+        this.a = b;
+        this.b = kz7Var;
+        this.c = gfaVar;
     }
 
-    @Override // hd9
-    public final void g(v11 v11Var) {
-        int indexOf = v11.a.indexOf(v11Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gfa gfaVar = this.c;
+        kz7 kz7Var = this.b;
+        switch (b) {
+            case 0:
+                kz7Var.c = gfaVar;
+                RectF rectF = kz7Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    kz7Var.h = rectF;
+                }
+                kz7Var.c.a(rectF);
+                ui4 ui4Var = kz7Var.a;
+                if (ui4Var != null) {
+                    ui4Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (gfaVar != null && kz7Var.q == 0) {
+                    kz7Var.q = opb.b(kz7Var.g);
+                }
+                byte b2 = 0;
+                if (kz7Var.H == (gfaVar != null)) {
+                    if (gfaVar != kz7Var.d) {
+                        kz7Var.d = gfaVar;
+                        ui4 ui4Var2 = kz7Var.a;
+                        if (ui4Var2 != null) {
+                            ui4Var2.v();
+                            break;
+                        }
+                    }
+                } else {
+                    kz7Var.H = gfaVar != null;
+                    ValueAnimator valueAnimator = kz7Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        kz7Var.K = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(kz7Var.I, kz7Var.H ? 1.0f : 0.0f);
+                    kz7Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new fz7(kz7Var, b2));
+                    kz7Var.K.addListener(new jz7(kz7Var, b2));
+                    kz7Var.K.setInterpolator(t43.h);
+                    kz7Var.K.start();
+                    kz7Var.d = gfaVar;
+                    ui4 ui4Var3 = kz7Var.a;
+                    if (ui4Var3 != null) {
+                        ui4Var3.v();
+                    }
+                    if (kz7Var.H) {
+                        yw0.y.a();
+                        break;
+                    }
+                }
+                break;
         }
-        wdb wdbVar = this.F;
-        wdbVar.a1.b(indexOf);
-        wdbVar.s(v11Var);
     }
 }

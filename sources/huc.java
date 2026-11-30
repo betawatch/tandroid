@@ -1,55 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class huc extends jo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ kuc w;
+public final class huc extends AnimatorListenerAdapter {
+    public final /* synthetic */ s12 a;
+    public final /* synthetic */ uuc b;
+    public final /* synthetic */ iuc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ huc(kuc kucVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = kucVar;
+    public huc(iuc iucVar, s12 s12Var, uuc uucVar) {
+        this.c = iucVar;
+        this.a = s12Var;
+        this.b = uucVar;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
     }
 
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
     }
 
-    @Override // jo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 19;
-        kuc kucVar = this.w;
-        switch (b) {
-            case 0:
-                float c = getDrawable().c();
-                float a = kucVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, kucVar.V / c) : 1.0f) - a) * kucVar.U) + a;
-                kucVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float e = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
-                io drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                kucVar.c(e, new lrb(drawable, b2), new xmc((Object) this, (Object) canvas, (byte) 17));
-                canvas.restoreToCount(save);
-                break;
-            default:
-                float e2 = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
-                io drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                kucVar.c(e2, new lrb(drawable2, b2), new xmc((Object) this, (Object) canvas, (byte) 18));
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            gl.u1(this.b);
         }
     }
 }

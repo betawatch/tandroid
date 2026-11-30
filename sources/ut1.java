@@ -1,28 +1,22 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ut1 extends if8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ zv1 c;
+public abstract class ut1 extends l99 implements y8b {
+    public final /* synthetic */ cv1 f3;
 
-    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = zv1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ut1(cv1 cv1Var, Context context, av1 av1Var) {
+        super(context, av1Var);
+        this.f3 = cv1Var;
     }
 
-    @Override // if8, of8
-    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.G((lq6) this.b.get(0), qhcVar, z, i2, z2, 0L);
-    }
-
-    @Override // if8, of8
-    public final hp5 k(int i) {
-        return new hp5(this.a, null, 0);
+    @Override // y8b
+    public final void b(int[] iArr) {
+        cv1 cv1Var = this.f3;
+        iArr[0] = ((int) cv1Var.Q9) - gl.M(4.0f);
+        iArr[1] = ck9.f(3.0f, cv1Var.A0.getPaddingBottom(), cv1Var.A0.getMeasuredHeight());
     }
 }

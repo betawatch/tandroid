@@ -1,154 +1,80 @@
 // default package
 
-import android.location.Location;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tcd extends d7d {
-    public final /* synthetic */ byte b = 1;
-    public final /* synthetic */ Object c;
+public final class tcd extends sda {
+    public final up2 b;
+    public final /* synthetic */ zed c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var) {
-        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
-        this.c = ux4Var;
+    public tcd(zed zedVar, up2 up2Var) {
+        super((byte) 2);
+        this.c = zedVar;
+        up2Var.getClass();
+        this.b = up2Var;
     }
 
-    @Override // d7d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        byte b = this.b;
-        kdd kddVar = null;
-        bee beeVar = null;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    IBinder readStrongBinder = parcel.readStrongBinder();
-                    if (readStrongBinder != null) {
-                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                        kddVar = queryLocalInterface instanceof kdd ? (kdd) queryLocalInterface : new qpf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
-                    }
-                    sod.a(parcel);
-                    cn6 cn6Var = new cn6(kddVar);
-                    HashMap hashMap = ((p25) ((ux4) obj).b).b;
-                    if (((o25) hashMap.get(cn6Var)) == null) {
-                        hashMap.put(cn6Var, new o25(cn6Var));
-                    }
-                    parcel2.writeNoException();
-                    parcel2.writeInt(1);
-                    break;
-                }
-                break;
-            case 1:
-                if (i == 1) {
-                    IBinder readStrongBinder2 = parcel.readStrongBinder();
-                    if (readStrongBinder2 != null) {
-                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
-                        beeVar = queryLocalInterface2 instanceof bee ? (bee) queryLocalInterface2 : new bee(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
-                    }
-                    sod.a(parcel);
-                    r25 r25Var = (r25) obj;
-                    do4 do4Var = new do4(beeVar);
-                    hn2 hn2Var = r25Var.a;
-                    uu2 uu2Var = r25Var.b;
-                    p25 p25Var = new p25();
-                    p25Var.b = new HashMap();
-                    p25Var.c = new HashMap();
-                    p25Var.a = do4Var;
-                    uu2Var.accept(p25Var);
-                    hn2Var.k((su) hn2Var.b);
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 1) {
-                    um5 T = gt7.T(parcel.readStrongBinder());
-                    sod.a(parcel);
-                    ((o52) ((ux4) obj).b).accept((Location) gt7.U(T));
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 3:
-                if (i == 1) {
-                    ((j52) ((ux4) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 4:
-                if (i == 1) {
-                    int readInt = parcel.readInt();
-                    sod.a(parcel);
-                    vl5 vl5Var = (vl5) ((ux4) obj).b;
-                    int i2 = 2;
-                    if (readInt != 2) {
-                        i2 = 3;
-                        if (readInt != 3) {
-                            i2 = 1;
-                        }
-                    }
-                    vl5Var.c(i2);
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            case 5:
-                if (i == 1) {
-                    ((ce6) ((ux4) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    ((j52) ((ux4) obj).b).run();
-                    parcel2.writeNoException();
-                    break;
-                }
-                break;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
+            }
+            d3Var.next();
+            d3Var.remove();
         }
-        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var, byte b) {
-        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
-        this.c = ux4Var;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var, byte b, boolean z) {
-        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
-        this.c = ux4Var;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var, char c) {
-        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
-        this.c = ux4Var;
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var, int i) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
-        this.c = ux4Var;
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(ux4 ux4Var, short s) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
-        this.c = ux4Var;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tcd(r25 r25Var) {
-        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
-        this.c = r25Var;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

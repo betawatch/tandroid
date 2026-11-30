@@ -1,54 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ax3 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fy3 b;
+import android.content.Context;
 
-    public /* synthetic */ ax3(fy3 fy3Var, byte b) {
-        this.a = b;
-        this.b = fy3Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ax3 extends i5b {
+    public final /* synthetic */ boolean H3;
+    public final /* synthetic */ bx3 I3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax3(bx3 bx3Var, Context context, int i, kqb kqbVar, boolean z) {
+        super(i, kqbVar, context);
+        this.I3 = bx3Var;
+        this.H3 = z;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        fy3 fy3Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                dy0 dy0Var = fy3Var.c;
-                boolean z = fy3Var.u1;
-                boolean z2 = fy3Var.d;
-                if (z != z2) {
-                    fy3Var.u1 = z2;
-                    dy0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (fy3Var.d) {
-                        int i = hm.q.y;
-                        int i2 = fy3Var.f;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - fy3Var.x1, (-i2) / 3.0f));
-                    }
-                    dy0Var.animate().translationY(f).setDuration(250L).setInterpolator(hb.w).start();
+    @Override // i5b
+    public final f5b[] H1(f5b[] f5bVarArr) {
+        if (f5bVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i >= f5bVarArr.length) {
+                    i = -1;
                     break;
                 }
-                break;
-            case 1:
-                is1 is1Var = fy3Var.p1;
-                if (!is1Var.s() && is1Var.getCurrentPosition() != num.intValue()) {
-                    is1Var.F(num.intValue());
-                    ey3 ey3Var = fy3Var.q1;
-                    ey3Var.G = num.intValue();
-                    ey3Var.invalidate();
+                f5b f5bVar = f5bVarArr[i];
+                if (f5bVar != null && f5bVar.b) {
                     break;
                 }
-                break;
-            default:
-                int intValue = num.intValue();
-                int i3 = fy3.C1;
-                fy3Var.I0(intValue);
-                break;
+                i++;
+            }
+            if (i >= 0) {
+                int length = f5bVarArr.length;
+                f5b[] f5bVarArr2 = new f5b[length];
+                f5bVarArr2[0] = f5bVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    f5bVarArr2[i2] = f5bVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return f5bVarArr2;
+            }
         }
+        return f5bVarArr;
+    }
+
+    @Override // i5b
+    public final void K1(int i) {
+        super.K1(i);
+        this.I3.d(false);
     }
 }

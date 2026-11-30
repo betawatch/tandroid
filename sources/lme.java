@@ -1,36 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class lme implements us7 {
+    public static final lme a = new lme();
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class lme {
-    public static float[] a;
-
-    public static int a(int i, boolean z) {
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f = fArr3[1];
-        if (f > 0.1f && f <= 0.95f) {
-            if (f <= 0.5f) {
-                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
-            } else if (f > 0.8f) {
-                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
-            }
-        }
-        return Color.HSVToColor(a);
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

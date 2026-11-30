@@ -1,12 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ydd {
-    public static final hg6 b = new hg6("DiscoveryManager", null);
-    public final sgd a;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public ydd(sgd sgdVar) {
-        this.a = sgdVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ydd extends a15 {
+    @Override // hg0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof xcd ? (xcd) queryLocalInterface : new xcd(iBinder);
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
     }
 }

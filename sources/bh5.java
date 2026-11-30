@@ -2,32 +2,19 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class bh5 extends zxa {
-    public final /* synthetic */ eh5 r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class bh5 extends p2b {
+    public final /* synthetic */ gfc[] n0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bh5(eh5 eh5Var, Context context) {
-        super(context);
-        this.r = eh5Var;
+    public bh5(Context context, g63 g63Var, gfc[] gfcVarArr) {
+        super(context, g63Var);
+        this.n0 = gfcVarArr;
     }
 
-    @Override // zxa, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
-    }
-
-    @Override // zxa, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override // zxa, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hm.L(52.0f));
+    @Override // p2b
+    public final void e(int i) {
+        this.n0[0].a(Integer.valueOf(i));
     }
 }

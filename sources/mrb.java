@@ -1,109 +1,145 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ThemeActivity;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class mrb extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+public final class mrb implements yt2 {
+    public final IdentityHashMap a = new IdentityHashMap();
+    public boolean b;
+    public boolean c;
+    public HashSet d;
+    public boolean e;
 
-    public mrb(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014a  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x014f  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
+    @Override // yt2
+    public final void accept(Object obj) {
+        b((View) obj);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(View view) {
+        fa9 recycledViewPool;
+        if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
             return;
         }
-        if (i == 1) {
-            this.a.v0();
-            return;
-        }
-        if (i == 2) {
-            zqb i2 = brb.B0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().K4(i2.b, i2);
-                op7.e().k(op7.v4, i2.b, i2);
-                return;
+        int i = 0;
+        if (this.c) {
+            HashSet hashSet = this.d;
+            if (view instanceof hqb) {
+                ((hqb) view).addColorKeys(hashSet);
             }
-            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new dha(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
+            irb o = nrb.o(view, false);
+            if (o != null) {
+                for (int i2 = 0; i2 < 6; i2++) {
+                    hrb hrbVar = o.a[i2];
+                    if (hrbVar != null) {
+                        nrb.f(hrbVar, hashSet);
+                    }
+                }
+                if (o.b != null) {
+                    for (int i3 = 0; i3 < o.b.size(); i3++) {
+                        nrb.f((hrb) o.b.get(i3), hashSet);
+                    }
+                }
+                if (o.c != null) {
+                    for (int i4 = 0; i4 < o.c.size(); i4++) {
+                        nrb.f((hrb) o.c.get(i4), hashSet);
+                    }
+                }
+                hrb hrbVar2 = o.e;
+                if (hrbVar2 != null) {
+                    nrb.f(hrbVar2, hashSet);
+                }
+                hrb hrbVar3 = o.f;
+                if (hrbVar3 != null) {
+                    nrb.f(hrbVar3, hashSet);
+                }
+            }
+        } else {
+            if (view instanceof hqb) {
+                try {
+                    ((hqb) view).updateColors();
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                }
+            }
+            try {
+                nrb.a0(view);
+            } catch (Exception e2) {
+                yc4.g(e2, true);
+            }
+            Drawable background = view.getBackground();
+            if (background instanceof hqb) {
+                try {
+                    ((hqb) background).updateColors();
+                } catch (Exception e3) {
+                    yc4.g(e3, true);
+                }
+                background.invalidateSelf();
+            }
+            Drawable foreground = view.getForeground();
+            if (foreground instanceof hqb) {
+                try {
+                    ((hqb) foreground).updateColors();
+                } catch (Exception e4) {
+                    yc4.g(e4, true);
+                }
+                foreground.invalidateSelf();
+            }
+            view.invalidate();
         }
-        if (i == 3) {
-            this.a.w0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = nd6.M0(2131743767, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = nd6.M0(2131743768, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(nd6.M0(2131745813, "Reset"), new lrb(this, (byte) 0));
-                alertDialog$Builder.g(nd6.M0(2131752538, "Cancel"), null);
-                ie ieVar = alertDialog$Builder.a;
-                this.a.showDialog(ieVar);
-                TextView textView = (TextView) ieVar.c(-1);
-                if (textView != null) {
-                    asb.X(textView, brb.q7, null);
-                    return;
+        if (!(view instanceof RecyclerView)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
                 }
                 return;
             }
             return;
         }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (brb.O0(string) == null || brb.O0(string).o()) {
-                string = "Blue";
+        RecyclerView recyclerView = (RecyclerView) view;
+        boolean z = this.b;
+        for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+            b(recyclerView.getChildAt(i5));
+        }
+        for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+            b(recyclerView.X(i6));
+        }
+        for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+            b(recyclerView.P(i7));
+        }
+        for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+            b(recyclerView.Q(i8));
+        }
+        if (!z || (recycledViewPool = recyclerView.getRecycledViewPool()) == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = recycledViewPool.a;
+        for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+            ArrayList arrayList2 = ((ea9) sparseArray.valueAt(i9)).a;
+            for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                arrayList.add(((na9) arrayList2.get(i10)).a);
             }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (brb.O0(string2) == null || !brb.O0(string2).o()) {
-                string2 = "Dark Blue";
-            }
-            arb arbVar = brb.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (arbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(arbVar.k());
-                arb O0 = !equals ? brb.O0(str3) : brb.O0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                op7.e().k(op7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.F0(true);
-                brb.K1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(arbVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            op7.e().k(op7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.F0(true);
-            brb.K1(this.a);
+        }
+        while (i < arrayList.size()) {
+            b((View) arrayList.get(i));
+            i++;
         }
     }
 }

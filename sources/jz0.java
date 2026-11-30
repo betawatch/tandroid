@@ -1,42 +1,290 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import java.util.TreeMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class jz0 extends a {
-    public final /* synthetic */ rpa H1;
-    public final /* synthetic */ nz0 I1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jz0 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jz0(nz0 nz0Var, Context context, rpa rpaVar) {
-        super(context, null);
-        this.I1 = nz0Var;
-        this.H1 = rpaVar;
+    public /* synthetic */ jz0(yz0 yz0Var, int i, wz0 wz0Var, int i2, oz0 oz0Var, pz0 pz0Var) {
+        this.d = yz0Var;
+        this.b = i;
+        this.e = wz0Var;
+        this.c = i2;
+        this.f = oz0Var;
+        this.h = pz0Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        nz0 nz0Var = this.I1;
-        if (nz0Var.F1 && nz0Var.G1) {
-            return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v18 */
+    /* JADX WARN: Type inference failed for: r10v20 */
+    /* JADX WARN: Type inference failed for: r10v25 */
+    /* JADX WARN: Type inference failed for: r10v26 */
+    /* JADX WARN: Type inference failed for: r10v29 */
+    /* JADX WARN: Type inference failed for: r13v14, types: [sc6] */
+    /* JADX WARN: Type inference failed for: r6v10, types: [sc6] */
+    /* JADX WARN: Type inference failed for: r7v0 */
+    /* JADX WARN: Type inference failed for: r7v17 */
+    /* JADX WARN: Type inference failed for: r7v6, types: [boolean, int] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        String str;
+        String str2;
+        String str3;
+        ?? r10;
+        String p;
+        byte b = this.a;
+        int i2 = this.c;
+        byte b2 = 3;
+        ?? r7 = 0;
+        int i3 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b) {
+            case 0:
+                yz0 yz0Var = (yz0) obj4;
+                wz0 wz0Var = (wz0) obj3;
+                oz0 oz0Var = (oz0) obj2;
+                pz0 pz0Var = (pz0) obj;
+                if (i3 == yz0Var.b) {
+                    int i4 = wz0Var.f;
+                    String str4 = wz0Var.a;
+                    if (i4 == i2) {
+                        TreeMap treeMap = yz0Var.d;
+                        long j = oz0Var.a;
+                        if (treeMap.get(Long.valueOf(j)) == oz0Var && oz0Var.k.get(str4) == wz0Var && wz0Var.d != null) {
+                            nz0 nz0Var = yz0Var.a;
+                            long h = nz0Var.h();
+                            wz0Var.d = null;
+                            yz0Var.v--;
+                            byte b3 = pz0Var.a;
+                            if (b3 == 0) {
+                                wz0Var.i = pz0Var.b;
+                                int i5 = pz0Var.c;
+                                wz0Var.j = i5;
+                                oz0Var.l += i5;
+                                yz0Var.x(wz0Var.c, i5);
+                                yz0Var.J.put(str4, Integer.valueOf(wz0Var.c));
+                                yz0Var.i(oz0Var, h);
+                                break;
+                            } else if (b3 == 1) {
+                                yz0Var.A(wz0Var.g, h, wz0Var.h);
+                                wz0Var.e = nz0Var.j(new tu0(yz0Var, oz0Var, wz0Var, (byte) 5), 100L);
+                                break;
+                            } else if (b3 == 2) {
+                                StringBuilder o = km8.o(j, "resync at video ", " ch ");
+                                o.append(wz0Var.b);
+                                nz0Var.c(o.toString());
+                                yz0Var.z(pz0Var.d);
+                                break;
+                            } else if (b3 == 3) {
+                                nz0Var.c("rejoin needed at video " + j);
+                                yz0Var.e(false);
+                                yz0Var.c = (byte) 3;
+                                yz0Var.o = h;
+                                nz0Var.f();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                c32 c32Var = (c32) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                c32Var.getClass();
+                String lowerCase = ((String) obj3).trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = sc6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i6 = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i6];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
+                    int i7 = 0;
+                    while (i7 < arrayList.size()) {
+                        rv2 rv2Var = (rv2) arrayList.get(i7);
+                        c32 c32Var2 = c32Var;
+                        String lowerCase2 = uv2.m(r7, rv2Var.i, rv2Var.j).toLowerCase();
+                        ArrayList arrayList5 = arrayList;
+                        String S02 = sc6.D0().S0(lowerCase2, true, r7);
+                        TLRPC.User user = rv2Var.m;
+                        String[] strArr2 = strArr;
+                        if (user != null) {
+                            String lowerCase3 = uv2.m(r7, user.first_name, user.last_name).toLowerCase();
+                            str2 = sc6.D0().S0(lowerCase2, true, r7);
+                            str = lowerCase3;
+                        } else {
+                            str = null;
+                            str2 = null;
+                        }
+                        if (lowerCase2.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z = r7;
+                        int i8 = r7;
+                        while (i8 < i6) {
+                            int i9 = i8;
+                            String str5 = strArr2[i9];
+                            if ((str == null || !(str.startsWith(str5) || ck9.t(" ", str5, str))) && (str2 == null || !(str2.startsWith(str5) || ck9.t(" ", str5, str2)))) {
+                                str3 = str;
+                                TLRPC.User user2 = rv2Var.m;
+                                r10 = (user2 == null || (p = cec.p(user2)) == null || !p.startsWith(str5)) ? (lowerCase2.startsWith(str5) || ck9.t(" ", str5, lowerCase2) || (S02 != null && (S02.startsWith(str5) || ck9.t(" ", str5, S02)))) ? 3 : z : 2;
+                            } else {
+                                str3 = str;
+                                r10 = 1;
+                            }
+                            String str6 = lowerCase2;
+                            if (r10 == 0 || (rv2Var.e.isEmpty() && rv2Var.g.isEmpty())) {
+                                lowerCase2 = str6;
+                                z = r10;
+                                str = str3;
+                                i8 = i9 + 1;
+                            } else {
+                                if (r10 == 3) {
+                                    arrayList4.add(gl.s0(rv2Var.i, rv2Var.j, str5));
+                                } else {
+                                    TLRPC.User user3 = rv2Var.m;
+                                    if (r10 == 1) {
+                                        arrayList4.add(gl.s0(user3.first_name, user3.last_name, str5));
+                                    } else {
+                                        arrayList4.add(gl.s0("@" + cec.p(user3), null, "@" + str5));
+                                    }
+                                }
+                                TLRPC.User user4 = rv2Var.m;
+                                if (user4 != null) {
+                                    longSparseIntArray.put(user4.id, 1);
+                                }
+                                arrayList3.add(rv2Var);
+                                i7++;
+                                c32Var = c32Var2;
+                                arrayList = arrayList5;
+                                strArr = strArr2;
+                                r7 = 0;
+                            }
+                        }
+                        i7++;
+                        c32Var = c32Var2;
+                        arrayList = arrayList5;
+                        strArr = strArr2;
+                        r7 = 0;
+                    }
+                    c32 c32Var3 = c32Var;
+                    String[] strArr3 = strArr;
+                    int i10 = 0;
+                    while (i10 < arrayList2.size()) {
+                        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i10);
+                        if (longSparseIntArray.indexOfKey(tL_contact.user_id) < 0) {
+                            TLRPC.User X1 = ce7.s1(i3).X1(Long.valueOf(tL_contact.user_id));
+                            String lowerCase4 = uv2.m(0, X1.first_name, X1.last_name).toLowerCase();
+                            String S03 = sc6.D0().S0(lowerCase4, true, false);
+                            if (lowerCase4.equals(S03)) {
+                                S03 = null;
+                            }
+                            int i11 = 0;
+                            char c = 0;
+                            while (i11 < i6) {
+                                String str7 = strArr3[i11];
+                                if (lowerCase4.startsWith(str7) || ck9.t(" ", str7, lowerCase4) || (S03 != null && (S03.startsWith(str7) || ck9.t(" ", str7, S03)))) {
+                                    i = i10;
+                                    c = 1;
+                                } else {
+                                    i = i10;
+                                    String p2 = cec.p(X1);
+                                    if (p2 != null && p2.startsWith(str7)) {
+                                        c = 2;
+                                    }
+                                }
+                                if (c == 0 || X1.phone == null) {
+                                    i11++;
+                                    i10 = i;
+                                } else {
+                                    if (c == 1) {
+                                        arrayList4.add(gl.s0(X1.first_name, X1.last_name, str7));
+                                    } else {
+                                        arrayList4.add(gl.s0("@" + cec.p(X1), null, "@" + str7));
+                                    }
+                                    arrayList3.add(X1);
+                                    i10 = i + 1;
+                                }
+                            }
+                        }
+                        i = i10;
+                        i10 = i + 1;
+                    }
+                    gl.d3(new kq6((Object) c32Var3, this.c, (Object) arrayList3, (Object) arrayList4, (byte) 14));
+                    break;
+                } else {
+                    c32Var.h = -1;
+                    gl.d3(new kq6((Object) c32Var, c32Var.h, (Object) new ArrayList(), (Object) new ArrayList(), (byte) 14));
+                    break;
+                }
+                break;
+            case 2:
+                hu7 hu7Var = (hu7) obj;
+                qu7.e(this.b, this.c, hu7Var.j(), new du7(hu7Var, b2), (kqb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
+                break;
+            default:
+                mi9 mi9Var = (mi9) obj3;
+                qob qobVar = (qob) obj2;
+                rh9 rh9Var = (rh9) obj;
+                sh9 sh9Var = (sh9) ((rn4) obj4).c;
+                if (mi9Var.length() >= i3 && mi9Var.getSelectionStart() != mi9Var.getSelectionEnd() && qobVar.i0(rh9Var.S0(), 0, i2, i3)) {
+                    sh9Var.d = true;
+                    mi9Var.setSelection(i3);
+                    sh9Var.d = false;
+                    break;
+                }
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.H1.invalidate();
-        }
+    public /* synthetic */ jz0(c32 c32Var, String str, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        this.d = c32Var;
+        this.e = str;
+        this.f = arrayList;
+        this.h = arrayList2;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.I1.W0();
+    public /* synthetic */ jz0(rn4 rn4Var, mi9 mi9Var, int i, qob qobVar, rh9 rh9Var, int i2) {
+        this.d = rn4Var;
+        this.e = mi9Var;
+        this.b = i;
+        this.f = qobVar;
+        this.h = rh9Var;
+        this.c = i2;
+    }
+
+    public /* synthetic */ jz0(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, kqb kqbVar, hu7 hu7Var) {
+        this.d = context;
+        this.b = i;
+        this.c = i2;
+        this.e = tL_messageActionStarGiftOnchainOffer;
+        this.f = kqbVar;
+        this.h = hu7Var;
     }
 }

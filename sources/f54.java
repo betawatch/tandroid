@@ -1,90 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class f54 extends FrameLayout {
-    public boolean a;
-    public final e54 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class f54 implements wgb, j09 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    public f54(Context context, e54 e54Var) {
-        super(context);
-        this.b = e54Var;
+    public f54(Executor executor) {
+        this.c = executor;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof i69)) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof tob)) {
-            super.measureChildWithMargins(view, i, i2, i3, i4);
-            return;
-        }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-        view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        e54 e54Var = this.b;
-        m54 H = e54Var.H();
-        if (H == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() != 1) {
-            H.n = false;
-            H.r = true;
-            this.c = false;
-            this.f = true;
-            invalidate();
-            return true;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c = false;
-            H.n = false;
-            H.r = false;
-            this.d = motionEvent.getX();
-            this.e = motionEvent.getY();
-            this.f = false;
-            return true;
-        }
-        if (!this.f && actionMasked == 2) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (this.c || nwe.a(x, y, this.d, this.e) > hm.e) {
-                this.c = true;
-                H.n = true;
-                H.e(x - this.d, y - this.e);
-                this.d = x;
-                this.e = y;
-                return true;
+    public final void a(uj4 uj4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(a73.class)) {
+                this.a.put(a73.class, new ConcurrentHashMap());
             }
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            H.n = false;
-            H.r = true;
-            if (!this.c) {
-                e54Var.d();
-            }
-            invalidate();
-            return false;
+            ((ConcurrentHashMap) this.a.get(a73.class)).put(uj4Var, executor);
         }
-        return true;
     }
 }

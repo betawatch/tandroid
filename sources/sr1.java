@@ -1,34 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class sr1 implements o7, ju1 {
-    public final /* synthetic */ zv1 a;
+public final class sr1 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cv1 b;
 
-    public /* synthetic */ sr1(zv1 zv1Var) {
-        this.a = zv1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sr1(cv1 cv1Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = cv1Var;
     }
 
-    @Override // o7
-    public final void L() {
-        ex9.d(new pm1(this.a, (byte) 0));
+    @Override // android.view.ViewGroup
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                cv1 cv1Var = this.b;
+                if (view == cv1Var.j3) {
+                    ImageView imageView = cv1Var.h3;
+                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
+                    ImageView imageView2 = cv1Var.i3;
+                    if (imageView2 != null && imageView2.getVisibility() != 8) {
+                        i5 += 48;
+                    }
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = gl.M(i5);
+                }
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+            default:
+                super.measureChildWithMargins(view, i, i2, i3, i4);
+                break;
+        }
     }
 
-    @Override // ju1
-    public final void N(String str) {
-        this.a.ta(str, false);
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 2:
+                super.setTranslationY(f);
+                this.b.m1.invalidate();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
     }
 
-    @Override // ju1
-    public final void a0(int i) {
-        this.a.J(i, 0, 0, 0, true, true);
-    }
-
-    @Override // o7
-    public final void z() {
-    }
-
-    @Override // ju1
-    public final void E(boolean z, boolean z2) {
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                this.b.yd.s(2, i == 0, getMeasuredWidth() > 0);
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

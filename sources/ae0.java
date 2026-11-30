@@ -1,19 +1,40 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ae0 extends gy2 {
-    public Iterator a;
-    public /* synthetic */ Object b;
-    public int c;
+public final class ae0 extends vq5 {
+    public static final Pattern e = lm6.m;
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return uvd.b(null, this);
+    @Override // vq5
+    public final dk6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        lm6 lm6Var = this.a;
+        lm6Var.g = i;
+        if (lm6Var.d() == '\n') {
+            y24 y24Var = new y24((byte) 1);
+            this.d++;
+            return y24Var;
+        }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                fnb fnbVar = new fnb(str2.substring(i3, i3 + 1));
+                this.d++;
+                return fnbVar;
+            }
+        }
+        return e("\\");
+    }
+
+    @Override // vq5
+    public final char c() {
+        return '\\';
     }
 }

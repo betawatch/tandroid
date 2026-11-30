@@ -1,22 +1,59 @@
 // default package
 
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wi5 extends xi5 {
-    public final String x;
-    public final kq5 y;
+public final class wi5 implements ah7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public wi5(String str, wi5 wi5Var, String str2, long j, int i, long j2, ps3 ps3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
-        super(str, wi5Var, j, i, j2, ps3Var, str3, str4, j3, j4, z);
-        this.x = str2;
-        this.y = kq5.q(list);
+    public wi5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public wi5(String str, long j, long j2, String str2, String str3) {
-        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, bc9.e);
-        iq5 iq5Var = kq5.b;
+    @Override // ah7
+    public final ip4 a() {
+        return null;
+    }
+
+    @Override // ah7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wi5.class == obj.getClass()) {
+            wi5 wi5Var = (wi5) obj;
+            if (TextUtils.equals(this.a, wi5Var.a) && TextUtils.equals(this.b, wi5Var.b) && this.c.equals(wi5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    }
+
+    public final String toString() {
+        String str = this.a;
+        return "HlsTrackMetadataEntry".concat(str != null ? b00.k(km8.p(" [", str, ", "), this.b, "]") : "");
+    }
+
+    @Override // ah7
+    public final void b(pu6 pu6Var) {
     }
 }

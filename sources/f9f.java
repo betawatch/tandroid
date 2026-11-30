@@ -1,44 +1,44 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f9f {
-    public static jnf j;
-    public static final zpf k;
-    public final String a;
-    public final String b;
-    public final w8f c;
-    public final fma d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new zpf(objArr);
+public abstract class f9f {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = j9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    kr5.i(ck9.k(i2, "negative size: "));
+                    return;
+                }
+                a = j9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public f9f(Context context, fma fmaVar, w8f w8fVar) {
-        this.a = context.getPackageName();
-        this.b = oo2.a(context);
-        this.d = fmaVar;
-        this.c = w8fVar;
-        iaf.O3();
-        this.g = "vision-common";
-        rk6.q();
-        this.e = rk6.F(new xi7(this, (byte) 6));
-        rk6.q();
-        fmaVar.getClass();
-        this.f = rk6.F(new i5f(fmaVar, (byte) 1));
-        zpf zpfVar = k;
-        this.h = zpfVar.containsKey("vision-common") ? eu3.d(context, (String) zpfVar.get("vision-common"), false) : -1;
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            bv3.g(d(i, i2, "index"));
+        }
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : j9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return j9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return j9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        kr5.i(ck9.k(i2, "negative size: "));
+        return null;
     }
 }

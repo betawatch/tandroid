@@ -1,24 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pea extends gy2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ qea b;
-    public int c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class pea extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pea(qea qeaVar, gy2 gy2Var) {
-        super(gy2Var);
-        this.b = qeaVar;
+    static {
+        sac.h(new pea());
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.c(null, this);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        Object obj = tacVar.H;
+        if (obj instanceof ku8) {
+            ku8 ku8Var = (ku8) obj;
+            ((rea) view).b(tacVar.m, ku8Var.d, ku8Var.e, z);
+        } else if (obj instanceof pd7) {
+            ((rea) view).a(tacVar.m, ((pd7) obj).b, true, z);
+        }
+    }
+
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new rea(context);
     }
 }

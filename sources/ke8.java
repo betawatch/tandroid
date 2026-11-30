@@ -1,146 +1,63 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ke8 extends mic {
-    public final /* synthetic */ byte n0;
-    public final /* synthetic */ kp7 o0;
+public final class ke8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ le8 b;
 
-    public /* synthetic */ ke8(kp7 kp7Var, byte b) {
-        this.n0 = b;
-        this.o0 = kp7Var;
+    public /* synthetic */ ke8(le8 le8Var, byte b) {
+        this.a = b;
+        this.b = le8Var;
     }
 
-    @Override // mic
-    public final void f0() {
-        byte b = this.n0;
-        kp7 kp7Var = this.o0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        le8 le8Var = this.b;
         switch (b) {
             case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) kp7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.q1(false);
-                }
-                if (!photoViewer.U8) {
-                    gp.F(S());
-                    gp.z(false);
+                PhotoViewer photoViewer = (PhotoViewer) le8Var.b;
+                photoViewer.R1.getNextView().setText((CharSequence) null);
+                ie8 ie8Var = photoViewer.U1;
+                ie8Var.l0 = false;
+                if (ie8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ie8Var.o0.getLayoutParams()).topMargin = ie8Var.m0;
+                    ie8Var.m0 = -1;
+                    ie8Var.requestLayout();
                     break;
                 }
                 break;
             default:
-                super.f0();
-                ((SecretMediaViewer) kp7Var).V.a(false, true);
+                ((PhotoViewer) le8Var.b).R1.setTranslationY(0.0f);
                 break;
         }
     }
 
-    @Override // mic
-    public final void g0() {
-        byte b = this.n0;
-        kp7 kp7Var = this.o0;
-        switch (b) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
             case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) kp7Var;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.q1(true);
-                if (!photoViewer.U8) {
-                    gp.F(S());
-                    gp.z(true);
-                    break;
-                }
-                break;
-            default:
-                super.g0();
-                ((SecretMediaViewer) kp7Var).V.a(true, true);
-                break;
-        }
-    }
-
-    @Override // mic
-    public final void o0(long j) {
-        switch (this.n0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.o0;
-                if (photoViewer.s1) {
-                    photoViewer.B1(j);
-                }
-                if (!photoViewer.U8) {
-                    gp.F(j);
-                    break;
-                }
-                break;
-            default:
-                super.o0(j);
-                break;
-        }
-    }
-
-    @Override // mic, mi8
-    public final void onRenderedFirstFrame() {
-        zh8 f;
-        switch (this.n0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.o0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
-                }
-                photoViewer.N2();
-                if (!gp.w() && !photoViewer.r) {
-                    z = false;
-                }
-                s0(z);
-                if (!photoViewer.U8) {
-                    gp.F(S());
-                    v74 v74Var = this.d;
-                    float f2 = 1.0f;
-                    if (v74Var != null && (f = v74Var.f()) != null) {
-                        f2 = f.a;
+                ie8 ie8Var = ((PhotoViewer) this.b.b).U1;
+                Method method = ie8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(ie8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        return;
                     }
-                    gp.B(f2);
-                    break;
                 }
                 break;
             default:
-                super.onRenderedFirstFrame();
-                break;
-        }
-    }
-
-    @Override // mic
-    public final void t0(boolean z) {
-        switch (this.n0) {
-            case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.o0).V.a(z, true);
-                break;
-            default:
-                super.t0(z);
-                break;
-        }
-    }
-
-    @Override // mic
-    public final void u0(float f) {
-        switch (this.n0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.o0).U8) {
-                    gp.B(f);
-                    break;
-                }
-                break;
-            default:
-                super.u0(f);
+                super.onAnimationStart(animator);
                 break;
         }
     }

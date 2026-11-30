@@ -1,139 +1,99 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import java.io.File;
-import org.json.JSONObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class et0 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
+public final /* synthetic */ class et0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kt0 b;
 
-    public /* synthetic */ et0(ie ieVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, wqb wqbVar, bv0 bv0Var, p pVar) {
-        this.d = ieVar;
-        this.e = context;
-        this.c = i;
-        this.b = j;
-        this.f = tL_messages_preparedInlineMessage;
-        this.h = fileArr;
-        this.n = wqbVar;
-        this.r = bv0Var;
-        this.s = pVar;
+    public /* synthetic */ et0(kt0 kt0Var, byte b) {
+        this.a = b;
+        this.b = kt0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String h;
-        o65 o65Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.s;
-        Object obj2 = this.r;
-        Object obj3 = this.e;
-        Object obj4 = this.n;
-        Object obj5 = this.h;
-        TLObject tLObject = this.f;
-        Object obj6 = this.d;
+        final kt0 kt0Var = this.b;
         switch (b) {
             case 0:
-                ((ie) obj6).dismiss();
-                new mt0((Context) obj3, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj5)[0], null, (wqb) obj4, (bv0) obj2, (p) obj).show();
-                break;
-            case 1:
-                s65 s65Var = (s65) obj6;
-                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj3;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                v45 v45Var = (v45) obj5;
-                String str = (String) obj4;
-                byte[] bArr = (byte[]) obj2;
-                wf2 wf2Var = (wf2) obj;
-                s65Var.getClass();
-                try {
-                } catch (Exception e) {
-                    e = e;
-                }
-                try {
-                    JSONObject f = s65.f(v45Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, s65Var.f.getCurrentTime());
-                    v45Var = v45Var;
-                    h = null;
-                    o65Var = new o65(tonconnectpending, tonconnectrequest, f, str, bArr);
-                } catch (Exception e2) {
-                    e = e2;
-                    v45Var = v45Var;
-                    h = s65.h("decode request", e);
-                    o65Var = null;
-                    hm.c3(new rf(s65Var, o65Var, wf2Var, h, this.b, this.c, v45Var, (byte) 1));
-                    return;
-                }
-                hm.c3(new rf(s65Var, o65Var, wf2Var, h, this.b, this.c, v45Var, (byte) 1));
-            default:
-                k5 k5Var = (k5) obj5;
-                vx5 vx5Var = (vx5) obj4;
-                Context context = (Context) obj3;
-                e eVar = (e) obj2;
-                TLRPC.Peer peer = (TLRPC.Peer) obj;
-                try {
-                    ((ie) obj6).dismiss();
-                } catch (Exception e3) {
-                    fd4.g(e3, true);
-                }
-                if (tLObject != null) {
-                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
-                    if (joinaspeers.peers.size() != 1) {
-                        xx5.C1 = joinaspeers.peers;
-                        long j = this.b;
-                        xx5.E1 = j;
-                        xx5.D1 = SystemClock.elapsedRealtime();
-                        int i = k5Var.a;
-                        xx5.F1 = i;
-                        ye7.t1(i).d4(joinaspeers.chats, false);
-                        ye7.t1(k5Var.a).k4(joinaspeers.users, false);
-                        xx5.G0(context, j, joinaspeers.peers, eVar, this.c, peer, vx5Var);
-                        break;
-                    } else {
-                        vx5Var.a(ye7.t1(k5Var.a).k1(s67.B1(joinaspeers.peers.get(0))), false, false, false);
-                        break;
+                final byte b2 = 1;
+                gl.d3(new Runnable() { // from class: ct0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        kt0 kt0Var2 = kt0Var;
+                        switch (b3) {
+                            case 0:
+                                kt0Var2.j = new ArrayList();
+                                kt0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        kt0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    ce7.s1(kt0Var2.a).j4(kt0Var2.j, false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                int i2 = kt0Var2.a;
+                                kt0Var2.l = new ArrayList();
+                                kt0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    ce7.s1(i2).c4(messages_chats.chats, false);
+                                    kt0Var2.l.addAll(messages_chats.chats);
+                                }
+                                ep7.f(i2).k(ep7.P3, new Object[0]);
+                                break;
+                        }
                     }
-                }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                gl.d3(new Runnable() { // from class: ct0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        kt0 kt0Var2 = kt0Var;
+                        switch (b32) {
+                            case 0:
+                                kt0Var2.j = new ArrayList();
+                                kt0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        kt0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    ce7.s1(kt0Var2.a).j4(kt0Var2.j, false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                int i2 = kt0Var2.a;
+                                kt0Var2.l = new ArrayList();
+                                kt0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    ce7.s1(i2).c4(messages_chats.chats, false);
+                                    kt0Var2.l.addAll(messages_chats.chats);
+                                }
+                                ep7.f(i2).k(ep7.P3, new Object[0]);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
-    }
-
-    public /* synthetic */ et0(ie ieVar, TLObject tLObject, k5 k5Var, vx5 vx5Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.d = ieVar;
-        this.f = tLObject;
-        this.h = k5Var;
-        this.n = vx5Var;
-        this.b = j;
-        this.e = context;
-        this.r = eVar;
-        this.c = i;
-        this.s = peer;
-    }
-
-    public /* synthetic */ et0(s65 s65Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, v45 v45Var, String str, byte[] bArr, wf2 wf2Var, long j, int i) {
-        this.d = s65Var;
-        this.e = tonconnectpending;
-        this.f = tonconnectrequest;
-        this.h = v45Var;
-        this.n = str;
-        this.r = bArr;
-        this.s = wf2Var;
-        this.b = j;
-        this.c = i;
     }
 }

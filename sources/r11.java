@@ -1,41 +1,75 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r11 extends v11 {
-    @Override // v11
-    public final float a() {
-        return 1.0f;
+public abstract class r11 extends a21 {
+    private q11 button;
+    private int childrenMeasuredWidth;
+    kqb resourcesProvider;
+    public p21 timerView;
+    private boolean wrapWidth;
+
+    public r11(Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.resourcesProvider = kqbVar;
     }
 
-    @Override // v11
-    public final float c() {
-        return 1.0f;
+    public q11 getButton() {
+        return this.button;
     }
 
-    @Override // v11
-    public final int d() {
-        return R.raw.photo_eraser;
-    }
-
-    @Override // v11
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override // v11
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskEraser";
+    @Override // android.view.ViewGroup
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        q11 q11Var = this.button;
+        if (q11Var != null && view != q11Var) {
+            i2 = b00.A(12.0f, q11Var.getMeasuredWidth(), i2);
         }
-        if (i == 1) {
-            return "compositeWithMaskEraser";
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
         }
-        if (i != 2) {
-            return null;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
         }
-        return "brush";
+        super.onMeasure(i, i2);
+        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
+            return;
+        }
+        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+    }
+
+    public void setButton(q11 q11Var) {
+        q11 q11Var2 = this.button;
+        if (q11Var2 != null) {
+            removeCallback(q11Var2);
+            removeView(this.button);
+        }
+        this.button = q11Var;
+        if (q11Var != null) {
+            addCallback(q11Var);
+            addView(q11Var, 0, que.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        p21 p21Var = new p21(getContext(), this.resourcesProvider);
+        this.timerView = p21Var;
+        p21Var.b = 5000L;
+        addView(p21Var, que.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

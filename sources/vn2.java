@@ -1,128 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class vn2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ zn2 n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vn2 implements zec {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vn2(zn2 zn2Var, Context context) {
-        super(context);
-        this.n = zn2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(hm.L(14.0f), hm.L(3.0f), hm.L(14.0f), hm.L(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(hm.L(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
+    public /* synthetic */ vn2(zn2 zn2Var, byte b) {
+        this.a = b;
+        this.b = zn2Var;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                zn2 zn2Var = this.n;
-                zn2Var.p1 = HSVToColor;
-                zn2Var.F0(HSVToColor, 0);
-                invalidate();
-            }
-            f = (f2 - 0.78f) / 0.22000003f;
+    @Override // zec
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        byte b = this.a;
+        zn2 zn2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.add(tac.l(0, zn2Var.h));
+                tac c = tac.c(1, R.drawable.msg_groups_create, sc6.M0(2131751896, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(tac.E(2, gl.M(14.0f)));
+                ArrayList arrayList2 = zn2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(tac.t(3, sc6.M0(2131751926, null)));
+                    ArrayList arrayList3 = zn2Var.n;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj3 = arrayList3.get(i);
+                        i++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull N0 = zn2Var.getMessagesController().N0(chat.id);
+                        tac w = tac.w(chat);
+                        long j = chat.id;
+                        w.d = (int) (j ^ (j >>> 32));
+                        if (N0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
+                            M0 = sc6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                        } else {
+                            M0 = sc6.M0(2131748525, null);
+                        }
+                        w.n = M0;
+                        arrayList.add(w);
+                    }
+                    break;
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    pp2.d(0, zn2Var.b, zn2Var);
+                    break;
+                } else {
+                    e31.b0(zn2Var).g0(tL_error, false);
+                    break;
+                }
         }
-        fArr[1] = hm.R1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? hm.R1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        zn2 zn2Var2 = this.n;
-        zn2Var2.p1 = HSVToColor2;
-        zn2Var2.F0(HSVToColor2, 0);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = hm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), this.a);
-        canvas.drawRoundRect(rectF, hm.L(8.0f), hm.L(8.0f), this.b);
-        float L = hm.L(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = L - (paint.getStrokeWidth() / 2.0f);
-        float L2 = hm.L(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = owe.a(this.d * f, L2, f - L2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = owe.a(this.e * f2, L2, f2 - L2) + getPaddingTop();
-        Rect rect = hm.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - L) - rect.left);
-        int i2 = (int) ((a2 - L) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + L + f3), (int) (a2 + L + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, L, paint);
-        nx7.C1(a, a2, strokeWidth, co2.p(this.n.p1, op7.d4), canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return true;
     }
 }

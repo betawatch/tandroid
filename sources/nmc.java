@@ -1,88 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nmc extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+public final /* synthetic */ class nmc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ enc b;
+    public final /* synthetic */ VoIPService c;
 
-    public nmc(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    public /* synthetic */ nmc(enc encVar, VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = encVar;
+        this.c = voIPService;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt.getVisibility() != 8) {
-                    int i6 = this.c;
-                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        enc encVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new pmc(encVar, (byte) 8));
+                int i = encVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
                 }
-            }
-            return;
-        }
-        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < getChildCount(); i8++) {
-            View childAt2 = getChildAt(i8);
-            if (childAt2.getVisibility() != 8) {
-                int i9 = i7 * measuredWidth;
-                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
-                i7++;
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
-        }
-        this.b = hm.L(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
+                break;
+            default:
+                gl.d3(new pmc(encVar, (byte) 10));
+                int i2 = encVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
                 }
-            }
+                break;
         }
-        setMeasuredDimension(size, Math.max(i4, hm.L(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
     }
 }

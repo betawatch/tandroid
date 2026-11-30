@@ -1,30 +1,72 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import j$.util.Base64;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class ic implements TextWatcher {
-    public final /* synthetic */ kc a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ic {
+    public final int a;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public final ArrayList b = new ArrayList();
+    public int f = -1;
+    public long g = 0;
 
-    public ic(kc kcVar) {
-        this.a = kcVar;
+    public ic(int i) {
+        this.a = i;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        kc kcVar = this.a;
-        kcVar.h2.setVisibility((editable == null || editable.length() == 0) ? 0 : 8);
-        kcVar.d1(false);
-        kcVar.e1();
+    public final void a() {
+        this.g = 0L;
+        if (this.d) {
+            b();
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void b() {
+        ArrayList arrayList = this.b;
+        boolean z = this.e;
+        int i = this.a;
+        if (!z) {
+            this.e = true;
+            try {
+                String string = ce7.s1(i).Y3.getString("ai_styles", null);
+                if (string != null) {
+                    SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
+                    TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                    if (TLdeserialize instanceof TL_aicompose.TL_tones) {
+                        this.c = ((TL_aicompose.TL_tones) TLdeserialize).hash;
+                        arrayList.clear();
+                        arrayList.addAll(((TL_aicompose.TL_tones) TLdeserialize).tones);
+                    }
+                }
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+        if (this.f >= 0 || System.currentTimeMillis() - this.g < 1800000) {
+            return;
+        }
+        TL_aicompose.getTones gettones = new TL_aicompose.getTones();
+        gettones.hash = this.c;
+        this.f = ConnectionsManager.getInstance(i).sendRequestTyped(gettones, new hc((byte) 0), new c(this, (byte) 9));
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c() {
+        ep7.f(this.a).k(ep7.b4, this);
+    }
+
+    public final void d() {
+        TL_aicompose.TL_tones tL_tones = new TL_aicompose.TL_tones();
+        tL_tones.hash = this.c;
+        tL_tones.tones.addAll(this.b);
+        SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
+        tL_tones.serializeToStream(serializedData);
+        ce7.s1(this.a).Y3.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

@@ -1,492 +1,187 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.method.DigitsKeyListener;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t76 extends e {
-    public job E;
-    public fh5 F;
-    public o76 G;
-    public job H;
-    public FrameLayout I;
-    public rpb J;
-    public g1a K;
-    public o76 L;
-    public job M;
-    public int N;
-    public boolean O;
-    public final ArrayList P;
-    public final int[] Q;
-    public final ArrayList R;
-    public final int[] S;
-    public s76 T;
-    public ie U;
-    public boolean V;
-    public int W;
-    public final boolean a;
-    public final long b;
-    public upa c;
-    public upa d;
-    public TLRPC.TL_chatInviteExported e;
-    public q76 f;
-    public job h;
-    public xnb n;
-    public r76 r;
-    public TextView s;
-    public job w;
-    public TextView x;
-    public fh5 y;
+public final class t76 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !l96.e(360928);
+
+    public t76(CharacterStyle characterStyle, kqb kqbVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(pqb.v0(pqb.Ce, kqbVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public t76(int i, long j) {
-        super(null);
-        this.N = -3;
-        this.P = new ArrayList();
-        this.Q = new int[]{3600, 86400, 604800};
-        this.R = new ArrayList();
-        this.S = new int[]{1, 10, 100};
-        this.a = i;
-        this.b = j;
-    }
-
-    public final void a0(int i) {
-        int[] iArr;
-        long j = i;
-        this.x.setText(nd6.s(j, false));
-        int currentTime = i - getConnectionsManager().getCurrentTime();
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        int i2 = 0;
-        boolean z = false;
-        int i3 = 0;
-        while (true) {
-            iArr = this.Q;
-            if (i2 >= iArr.length) {
-                break;
-            }
-            if (!z && currentTime < iArr[i2]) {
-                arrayList.add(Integer.valueOf(currentTime));
-                i3 = i2;
-                z = true;
-            }
-            i2 = te4.g(iArr[i2], i2, 1, arrayList);
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : gl.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
         }
-        if (!z) {
-            arrayList.add(Integer.valueOf(currentTime));
-            i3 = iArr.length;
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
         }
-        int size = arrayList.size();
-        int i4 = size + 1;
-        String[] strArr = new String[i4];
-        for (int i5 = 0; i5 < i4; i5++) {
-            if (i5 == size) {
-                strArr[i5] = nd6.M0(2131747901, null);
-            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[0]) {
-                strArr[i5] = nd6.G(1, "Hours", new Object[0]);
-            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[1]) {
-                strArr[i5] = nd6.G(1, "Days", new Object[0]);
-            } else if (((Integer) arrayList.get(i5)).intValue() == iArr[2]) {
-                strArr[i5] = nd6.G(1, "Weeks", new Object[0]);
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
             } else {
-                long j2 = currentTime;
-                if (j2 < 86400) {
-                    strArr[i5] = nd6.M0(2131748253, null);
-                } else if (j2 < 31449600) {
-                    strArr[i5] = nd6.D0().v0().format(1000 * j);
-                } else {
-                    strArr[i5] = nd6.D0().B0().format(1000 * j);
-                }
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
         }
-        this.d.b(i3, null, strArr);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(brb.Hi));
-        hashSet.add(Integer.valueOf(brb.Fi));
-        hashSet.add(Integer.valueOf(brb.t8));
-        hashSet.add(Integer.valueOf(brb.A8));
-        hashSet.add(Integer.valueOf(brb.v8));
-        hashSet.add(Integer.valueOf(brb.s8));
-        hashSet.add(Integer.valueOf(brb.B6));
-        hashSet.add(Integer.valueOf(brb.L6));
-    }
-
-    public final void b0(int i) {
-        int[] iArr;
-        int i2;
-        ArrayList arrayList = this.R;
-        arrayList.clear();
-        int i3 = 0;
-        boolean z = false;
-        int i4 = 0;
-        while (true) {
-            iArr = this.S;
-            if (i3 >= iArr.length) {
-                break;
-            }
-            if (!z && i <= (i2 = iArr[i3])) {
-                if (i != i2) {
-                    arrayList.add(Integer.valueOf(i));
-                }
-                i4 = i3;
-                z = true;
-            }
-            i3 = te4.g(iArr[i3], i3, 1, arrayList);
-        }
-        if (!z) {
-            arrayList.add(Integer.valueOf(i));
-            i4 = iArr.length;
-        }
-        int size = arrayList.size();
-        int i5 = size + 1;
-        String[] strArr = new String[i5];
-        for (int i6 = 0; i6 < i5; i6++) {
-            if (i6 == size) {
-                strArr[i6] = nd6.M0(2131747901, null);
-            } else {
-                strArr[i6] = ((Integer) arrayList.get(i6)).toString();
-            }
-        }
-        this.c.b(i4, null, strArr);
-    }
-
-    public final void c0() {
-        ArrayList arrayList = this.R;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            int[] iArr = this.S;
-            if (i >= iArr.length) {
-                this.c.b(3, null, "1", "10", "100", nd6.M0(2131747901, null));
-                return;
-            }
-            i = te4.g(iArr[i], i, 1, arrayList);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        boolean z = this.a;
-        if (!z) {
-            this.simpleActionBar.setTitle(nd6.M0(2131747994, null));
-        } else if (z) {
-            this.simpleActionBar.setTitle(nd6.M0(2131751210, null));
-        }
-        byte b2 = 3;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new tn5(this, b2));
-        this.simpleActionBar.u(nd6.M0(!z ? 2131751686 : 2131745642, null));
-        n76 n76Var = new n76(this, context);
-        g1a g1aVar = new g1a(context, n76Var, this.resourceProvider, true);
-        this.K = g1aVar;
-        g1aVar.setDrawBackground(true);
-        this.K.setOverScrollMode(0);
-        byte b3 = 4;
-        y91 y91Var = new y91(b3, context, this);
-        this.fragmentView = y91Var;
-        LayoutTransition layoutTransition = new LayoutTransition();
-        layoutTransition.setDuration(420L);
-        r53 r53Var = r53.h;
-        layoutTransition.setInterpolator(2, r53Var);
-        layoutTransition.setInterpolator(0, r53Var);
-        layoutTransition.setInterpolator(4, r53Var);
-        layoutTransition.setInterpolator(1, r53Var);
-        layoutTransition.setInterpolator(3, r53Var);
-        n76Var.setLayoutTransition(layoutTransition);
-        n76Var.setOrientation(1);
-        n76Var.setPadding(hm.L(12.0f), hm.L(4.0f), hm.L(12.0f), hm.L(91.0f));
-        this.K.addView(n76Var);
-        fh5 fh5Var = new fh5(context);
-        this.y = fh5Var;
-        fh5Var.setText(nd6.M0(2131748704, null));
-        n76Var.addView(this.y);
-        upa upaVar = new upa(context, null);
-        this.d = upaVar;
-        n76Var.addView(upaVar);
-        TextView textView = new TextView(context);
-        this.x = textView;
-        textView.setPadding(hm.L(22.0f), 0, hm.L(22.0f), 0);
-        this.x.setGravity(16);
-        this.x.setTextSize(1, 16.0f);
-        this.x.setHint(nd6.M0(2131743760, null));
-        this.x.setOnClickListener(new qx5(this, context, b3));
-        this.d.setCallback(new j76(this, (byte) 2));
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            int[] iArr = this.Q;
-            if (i >= iArr.length) {
-                break;
-            }
-            i = te4.g(iArr[i], i, 1, arrayList);
-        }
-        this.d.b(3, null, nd6.G(1, "Hours", new Object[0]), nd6.G(1, "Days", new Object[0]), nd6.G(1, "Weeks", new Object[0]), nd6.M0(2131747901, null));
-        n76Var.addView(this.x, dve.o(-1, 50));
-        job jobVar = new job(12, this.resourceProvider, context);
-        this.E = jobVar;
-        jobVar.setText(nd6.M0(2131743761, null));
-        n76Var.addView(this.E);
-        fh5 fh5Var2 = new fh5(context);
-        this.F = fh5Var2;
-        fh5Var2.setText(nd6.M0(2131748702, null));
-        n76Var.addView(this.F);
-        upa upaVar2 = new upa(context, null);
-        this.c = upaVar2;
-        upaVar2.setCallback(new j76(this, b2));
-        c0();
-        n76Var.addView(this.c);
-        o76 o76Var = new o76(context, (byte) 0);
-        this.G = o76Var;
-        o76Var.setPadding(hm.L(22.0f), 0, hm.L(22.0f), 0);
-        this.G.setGravity(16);
-        this.G.setTextSize(1, 16.0f);
-        this.G.setHint(nd6.M0(2131743243, null));
-        this.G.setKeyListener(DigitsKeyListener.getInstance("0123456789."));
-        this.G.setInputType(2);
-        this.G.addTextChangedListener(new p76(this, (byte) 0));
-        n76Var.addView(this.G, dve.o(-1, 50));
-        job jobVar2 = new job(12, this.resourceProvider, context);
-        this.H = jobVar2;
-        jobVar2.setText(nd6.M0(2131743244, null));
-        n76Var.addView(this.H);
-        ye7 messagesController = getMessagesController();
-        long j = this.b;
-        TLRPC.Chat N0 = messagesController.N0(Long.valueOf(j));
-        boolean z2 = (!de2.t0(N0) || N0.join_request || N0.join_to_send) ? false : true;
-        q76 q76Var = new q76(context);
-        this.f = q76Var;
-        int i2 = brb.d6;
-        asb.h(i2, null, q76Var);
-        this.f.setTag(Integer.valueOf(i2));
-        this.f.f(nd6.M0(2131754168, null), false, false);
-        this.f.setOnClickListener(new v6((byte) 4, this, z2));
-        n76Var.addView(this.f, dve.o(-1, 56));
-        job jobVar3 = new job(12, this.resourceProvider, context);
-        this.h = jobVar3;
-        if (z2) {
-            this.f.setCheckBoxIcon(R.drawable.permission_locked);
-            this.h.setText(nd6.M0(2131754142, null));
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
         } else {
-            jobVar3.setText(nd6.M0(2131754163, null));
+            i76 i76Var = (i76) arrayList.get(0);
+            RectF rectF = gl.P;
+            i76Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                i76 i76Var2 = (i76) arrayList.get(i);
+                RectF rectF2 = gl.P;
+                i76Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
         }
-        n76Var.addView(this.h);
-        if (N0 == null || N0.username == null) {
-            TLRPC.ChatFull O0 = ye7.t1(this.currentAccount).O0(j);
-            if ((this.e == null && de2.V(ye7.t1(this.currentAccount).N0(Long.valueOf(j))) && O0 != null && O0.paid_media_allowed) || ((tL_chatInviteExported = this.e) != null && tL_chatInviteExported.subscription_pricing != null)) {
-                xnb xnbVar = new xnb(context);
-                this.n = xnbVar;
-                asb.h(i2, null, xnbVar);
-                this.n.setDrawCheckRipple(true);
-                this.n.f(nd6.M0(2131745854, null), false, true);
-                if (this.e != null) {
-                    this.n.setCheckBoxIcon(R.drawable.permission_locked);
-                    this.n.setEnabled(false);
-                }
-                this.n.setOnClickListener(new qx5(this, new Runnable[1], (byte) 5));
-                n76Var.addView(this.n, dve.o(-1, 48));
-                TextView textView2 = new TextView(context);
-                this.s = textView2;
-                textView2.setTextSize(1, 16.0f);
-                asb.X(this.s, brb.A6, null);
-                r76 r76Var = new r76(this, context, nd6.M0(getConnectionsManager().isTestBackend() ? 2131745848 : 2131745849, null), this.resourceProvider);
-                this.r = r76Var;
-                r76Var.d.setInputType(2);
-                this.r.d.setRawInputType(2);
-                asb.h(i2, getResourceProvider(), this.r);
-                r76 r76Var2 = this.r;
-                r76Var2.getClass();
-                r76Var2.d(new l82(r76Var2, b));
-                this.r.addView(this.s, dve.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-                r76 r76Var3 = this.r;
-                Drawable mutate = getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
-                r76Var3.getClass();
-                ImageView imageView = new ImageView(r76Var3.getContext());
-                imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                imageView.setImageDrawable(mutate);
-                r76Var3.addView(imageView, dve.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-                hv3 hv3Var = r76Var3.d;
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) hv3Var.getLayoutParams();
-                layoutParams.leftMargin = hm.L(24.0f);
-                hv3Var.setLayoutParams(layoutParams);
-                imageView.setScaleX(0.83f);
-                imageView.setScaleY(0.83f);
-                imageView.setTranslationY(hm.L(-1.0f));
-                imageView.setTranslationX(hm.L(1.0f));
-                n76Var.addView(this.r, dve.o(-1, 48));
-                this.r.setVisibility(8);
-                job jobVar4 = new job(12, this.resourceProvider, context);
-                this.w = jobVar4;
-                if (this.e != null) {
-                    jobVar4.setText(nd6.M0(2131745852, null));
-                } else {
-                    jobVar4.setText(hm.X3(nd6.M0(2131745853, null), new m76(this, (byte) 0)));
-                }
-                n76Var.addView(this.w, dve.o(-1, -2));
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+            return z;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.o;
+        if (j < 0) {
+            this.o = elapsedRealtime;
+            j = elapsedRealtime;
+        }
+        float interpolation = t43.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+        float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
+        for (int i3 = z; i3 < this.h; i3++) {
+            ((i76) arrayList.get(i3)).a();
+            canvas.drawPath((Path) arrayList.get(i3), this.c);
+        }
+        this.d.setAlpha((int) (this.f * 0.8f * min));
+        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
+        if (interpolation < 1.0f) {
+            float f4 = interpolation * this.n;
+            canvas.save();
+            this.l.reset();
+            this.l.addCircle(f, f2, f4, Path.Direction.CW);
+            canvas.clipPath(this.l);
+            for (int i4 = z; i4 < this.h; i4++) {
+                canvas.drawPath((Path) arrayList.get(i4), this.d);
+            }
+            canvas.restore();
+        } else {
+            for (int i5 = z; i5 < this.h; i5++) {
+                canvas.drawPath((Path) arrayList.get(i5), this.d);
             }
         }
-        o76 o76Var2 = new o76(context, (byte) 1);
-        this.L = o76Var2;
-        o76Var2.addTextChangedListener(new p76(this, (byte) 1));
-        this.L.setCursorVisible(false);
-        this.L.setFilters(new InputFilter[]{new InputFilter.LengthFilter(32)});
-        this.L.setGravity(16);
-        this.L.setHint(nd6.M0(2131748618, null));
-        o76 o76Var3 = this.L;
-        int i3 = brb.y6;
-        asb.D(o76Var3, i3, null);
-        this.L.setLines(1);
-        this.L.setPadding(hm.L(22.0f), 0, hm.L(22.0f), 0);
-        this.L.setSingleLine();
-        o76 o76Var4 = this.L;
-        int i4 = brb.G6;
-        asb.X(o76Var4, i4, null);
-        this.L.setTextSize(1, 16.0f);
-        n76Var.addView(this.L, dve.o(-1, 50));
-        job jobVar5 = new job(12, this.resourceProvider, context);
-        this.M = jobVar5;
-        jobVar5.setText(nd6.M0(2131748619, null));
-        n76Var.addView(this.M);
-        if (z) {
-            rpb rpbVar = new rpb(context);
-            this.J = rpbVar;
-            asb.h(i2, null, rpbVar);
-            this.J.b(nd6.M0(2131745718, null), false);
-            asb.X(this.J.getTextView(), brb.p7, null);
-            this.J.setOnClickListener(new fc5(this, (byte) 19));
-            n76Var.addView(this.J);
-        }
-        y91Var.addView(this.K, dve.c(-1.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.I = frameLayout;
-        asb.h(brb.a7, getResourceProvider(), frameLayout);
-        new nz5(y91Var, false, new bn0((byte) 17));
-        y91Var.addView(this.I, dve.e(-1, -2, 80));
-        asb.h(i2, null, this.y);
-        asb.h(i2, null, this.d);
-        asb.h(i2, null, this.x);
-        asb.h(i2, null, this.F);
-        asb.h(i2, null, this.c);
-        asb.h(i2, null, this.G);
-        asb.h(i2, null, this.L);
-        asb.X(this.G, i4, null);
-        asb.D(this.G, i3, null);
-        asb.X(this.x, i4, null);
-        asb.D(this.x, i3, null);
-        this.G.setCursorVisible(false);
-        d0(this.e);
-        y91Var.setClipChildren(false);
-        this.K.setClipChildren(false);
-        n76Var.setClipChildren(false);
-        return y91Var;
+        return (interpolation < 1.0f || this.p >= 0) ? z3 : z;
     }
 
-    public final void d0(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.e = tL_chatInviteExported;
-        if (this.fragmentView == null || tL_chatInviteExported == null) {
+    public final i76 b() {
+        ArrayList arrayList = s;
+        i76 i76Var = !arrayList.isEmpty() ? (i76) arrayList.remove(0) : new i76(true);
+        i76Var.c = !this.r;
+        i76Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(i76Var);
+        this.h = arrayList2.size();
+        return i76Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
             return;
         }
-        int i = tL_chatInviteExported.expire_date;
-        if (i > 0) {
-            a0(i);
-            this.W = ((Integer) this.P.get(this.d.getSelectedIndex())).intValue();
-        } else {
-            this.W = 0;
-        }
-        int i2 = tL_chatInviteExported.usage_limit;
-        if (i2 > 0) {
-            b0(i2);
-            this.G.setText(Integer.toString(tL_chatInviteExported.usage_limit));
-        }
-        q76 q76Var = this.f;
-        if (q76Var != null) {
-            asb.h(brb.d6, null, q76Var);
-            this.f.setChecked(tL_chatInviteExported.request_needed);
-        }
-        e0(!tL_chatInviteExported.request_needed);
-        if (!TextUtils.isEmpty(tL_chatInviteExported.title)) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_chatInviteExported.title);
-            uw3.l(spannableStringBuilder, this.L.getPaint().getFontMetricsInt(), false);
-            this.L.setText(spannableStringBuilder);
-        }
-        xnb xnbVar = this.n;
-        if (xnbVar != null) {
-            xnbVar.setChecked(tL_chatInviteExported.subscription_pricing != null);
-        }
-        if (tL_chatInviteExported.subscription_pricing != null) {
-            q76 q76Var2 = this.f;
-            if (q76Var2 != null) {
-                q76Var2.setChecked(false);
-                this.f.setCheckBoxIcon(R.drawable.permission_locked);
-            }
-            job jobVar = this.h;
-            if (jobVar != null) {
-                jobVar.setText(nd6.M0(2131754162, null));
-            }
-        }
-        r76 r76Var = this.r;
-        if (r76Var != null) {
-            r76Var.setVisibility(tL_chatInviteExported.subscription_pricing != null ? 0 : 8);
-            this.r.setText(Long.toString(tL_chatInviteExported.subscription_pricing.amount));
-            this.r.d.setClickable(false);
-            this.r.d.setFocusable(false);
-            this.r.d.setFocusableInTouchMode(false);
-            this.r.d.setLongClickable(false);
-        }
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
     }
 
-    public final void e0(boolean z) {
-        this.F.setVisibility(z ? 0 : 8);
-        this.c.setVisibility(z ? 0 : 8);
-        this.G.setVisibility(z ? 0 : 8);
-        this.H.setVisibility(z ? 0 : 8);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void finishFragment() {
-        this.K.getLayoutParams().height = this.K.getHeight();
-        super.finishFragment();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final g1a getScrollViewForSimpleGlass() {
-        return this.K;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
+        }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
+        }
     }
 }

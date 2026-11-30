@@ -1,49 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.AbstractList;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class i96 extends y1 {
-    public final h96 a = new h96();
-    public final int b;
-    public boolean c;
+public final class i96 extends o5c implements ListIterator {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ AbstractList c;
 
-    public i96(int i) {
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i96(AbstractList abstractList, ListIterator listIterator, byte b) {
+        super(listIterator);
+        this.b = b;
+        this.c = abstractList;
     }
 
-    @Override // y1
-    public final boolean b(hl0 hl0Var) {
-        if (!this.c) {
-            return true;
+    @Override // o5c
+    public final Object a(Object obj) {
+        byte b = this.b;
+        AbstractList abstractList = this.c;
+        switch (b) {
+            case 0:
+                return ((j96) abstractList).b.apply(obj);
+            default:
+                return ((k96) abstractList).b.apply(obj);
         }
-        return true;
     }
 
-    @Override // y1
-    public final hl0 e() {
-        return this.a;
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // y1
-    public final boolean f() {
-        return true;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.a).hasPrevious();
     }
 
-    @Override // y1
-    public final xl2 h(tq3 tq3Var) {
-        if (tq3Var.h) {
-            if (((yk6) this.a.c) == null) {
-                return null;
-            }
-            hl0 e = tq3Var.h().e();
-            this.c = (e instanceof j08) || (e instanceof h96);
-            return xl2.a(tq3Var.e);
-        }
-        int i = tq3Var.g;
-        int i2 = this.b;
-        if (i >= i2) {
-            return new xl2(-1, tq3Var.c + i2, false);
-        }
-        return null;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return ((ListIterator) this.a).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        return a(((ListIterator) this.a).previous());
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return ((ListIterator) this.a).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

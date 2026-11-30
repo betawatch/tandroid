@@ -1,68 +1,57 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xo0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv1 b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class xo0 {
+    public final RectF a = new RectF();
+    public final lm b;
+    public final lm c;
+    public final lm d;
+    public final lm e;
+    public final kl f;
+    public final kl g;
+    public final lm h;
+    public final lm i;
+    public final w41 j;
+    public final Paint k;
+    public final gn l;
+    public int m;
+    public final hf0 n;
+    public final li2 o;
+    public final he1 p;
 
-    public /* synthetic */ xo0(long j, zv1 zv1Var) {
-        this.a = (byte) 7;
-        this.c = j;
-        this.b = zv1Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zv1 zv1Var = this.b;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                d41.b0(zv1Var).I(R.raw.stars_topup, nd6.M0(2131744717, null), hm.S2(nd6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
-                break;
-            case 1:
-                zv1Var.getMessagesController().f3(0, j, true);
-                break;
-            case 2:
-                zv1Var.e6.put(j, 0);
-                m4c m4cVar = zv1Var.g2;
-                if (m4cVar != null) {
-                    m4cVar.setAllTopicsHidden(false);
-                }
-                if (j == zv1Var.s4) {
-                    zv1Var.D0.J(false);
-                    break;
-                }
-                break;
-            case 3:
-                zv1 zv1Var2 = this.b;
-                v31 v = d41.v(zv1Var2.getParentActivity(), zv1Var2, null, 1, this.c, 1, zv1Var2.getThemedColor(brb.wj), zv1Var2.getThemedColor(brb.yj), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                break;
-            case 4:
-                zv1Var.presentFragment(zv1.ha(j));
-                break;
-            case 5:
-                zv1Var.presentFragment(ProfileActivity.S2(j));
-                break;
-            case 6:
-                zv1Var.h9(j);
-                break;
-            default:
-                zv1Var.presentFragment(new ProfileActivity(ow6.k(j, "user_id"), null));
-                break;
-        }
-    }
-
-    public /* synthetic */ xo0(zv1 zv1Var, long j, byte b) {
-        this.a = b;
-        this.b = zv1Var;
-        this.c = j;
+    public xo0(zo0 zo0Var) {
+        t43 t43Var = t43.h;
+        this.b = new lm(zo0Var, 0L, 320L, t43Var);
+        this.c = new lm(zo0Var, 0L, 320L, t43Var);
+        this.d = new lm(zo0Var, 0L, 320L, t43Var);
+        this.e = new lm(zo0Var, 0L, 320L, t43Var);
+        this.f = new kl(zo0Var, 320L, t43Var, 0);
+        this.g = new kl(zo0Var, 320L, t43Var, 0);
+        this.h = new lm(zo0Var, 0L, 320L, t43Var);
+        this.i = new lm(zo0Var, 0L, 320L, t43Var);
+        this.j = new w41(zo0Var);
+        this.k = new Paint(1);
+        gn gnVar = new gn(true, false, true);
+        this.l = gnVar;
+        hf0 Y = pqb.Y(0, 9, 9);
+        this.n = Y;
+        li2 li2Var = new li2(-1);
+        this.o = li2Var;
+        he1 he1Var = new he1();
+        this.p = he1Var;
+        gnVar.b = 17;
+        gnVar.w(gl.M(14.0f));
+        gnVar.x(gl.o());
+        gnVar.N = gl.q.x << 2;
+        gnVar.q(true);
+        gnVar.setCallback(zo0Var);
+        li2Var.setCallback(zo0Var);
+        Y.setCallback(zo0Var);
+        he1Var.l = true;
+        he1Var.m = 2.0f;
     }
 }

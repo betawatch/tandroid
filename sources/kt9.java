@@ -1,38 +1,31 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ie b;
+public final class kt9 extends jl0 {
+    public final RectF j0;
 
-    public /* synthetic */ kt9(ie ieVar, byte b) {
-        this.a = b;
-        this.b = ieVar;
+    public kt9(lt9 lt9Var) {
+        super(lt9Var, lt9Var, lt9Var);
+        this.j0 = new RectF();
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        ie ieVar = this.b;
-        switch (b) {
-            case 0:
-                hm.t1(textView);
-                View c = ieVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                ieVar.c(-1).callOnClick();
-                return true;
+    @Override // jl0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
         }
+        RectF rectF = this.j0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        m19.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

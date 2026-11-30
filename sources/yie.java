@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class yie implements et7 {
-    public static final yie a = new yie();
-
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class yie {
+    public static w73 a(ee9 ee9Var, String str, v49 v49Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = b5f.d(str, v49Var.c);
+        long j = v49Var.a;
+        long j2 = v49Var.b;
+        String a = ee9Var.a();
+        if (a == null) {
+            a = b5f.d(((xg0) ee9Var.b.get(0)).a, v49Var.c).toString();
         }
-        throw null;
+        String str2 = a;
+        yye.l(d, "The uri must be set.");
+        return new w73(d, 1, null, wb9.h, j, j2, str2, i);
     }
 }

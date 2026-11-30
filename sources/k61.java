@@ -1,149 +1,274 @@
 // default package
 
+import android.graphics.RectF;
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class k61 implements Iterator {
-    public final /* synthetic */ byte a = 1;
-    public int b = 0;
-    public final int c;
+public final /* synthetic */ class k61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
     public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public k61(eld eldVar) {
-        this.d = eldVar;
-        this.c = eldVar.size();
+    public /* synthetic */ k61(ot6 ot6Var, ArrayList arrayList, long j, boolean z) {
+        this.a = (byte) 3;
+        this.d = ot6Var;
+        this.e = arrayList;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v13, types: [java.lang.String] */
+    /* JADX WARN: Type inference failed for: r0v9, types: [java.lang.String] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
         switch (this.a) {
             case 0:
-                if (this.b < this.c) {
-                }
-                break;
+                ((a71) this.d).o0(this.c, this.b, (q61) this.e);
+                return;
             case 1:
-                if (this.b < this.c) {
-                }
-                break;
-            case 2:
-                if (this.b < this.c) {
-                }
-                break;
-            case 3:
-                if (this.b < this.c) {
-                }
-                break;
-            case 4:
-                if (this.b < this.c) {
-                }
-                break;
-            default:
-                if (this.b < this.c) {
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((n61) obj).m(i2));
-                }
-                no5.n();
-                return null;
-            case 1:
+                h45 h45Var = (h45) this.d;
+                long j = this.b;
+                boolean z = this.c;
+                ik3 ik3Var = (ik3) this.e;
+                h45Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
                 try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((eld) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
+                    try {
+                        h45Var.f = null;
+                    } catch (Exception e) {
+                        h45Var.m(e);
+                        r1 = e instanceof f45 ? e.getMessage() : "STORAGE_BROKEN";
+                        Iterator it = linkedHashMap.values().iterator();
+                        while (it.hasNext()) {
+                            ((z35) it.next()).close();
+                        }
+                    }
+                    try {
+                        synchronized (h45.g) {
+                            try {
+                                h45Var.c(j);
+                                g45 s = h45Var.s();
+                                if (s.b != z || ((LinkedHashMap) s.e).isEmpty()) {
+                                    if (z && !h45.i(h45Var.a)) {
+                                        throw new f45("AUTH_UNAVAILABLE");
+                                    }
+                                    if (!((LinkedHashMap) s.e).isEmpty()) {
+                                        h45Var.b(j, false);
+                                        for (String str : ((LinkedHashMap) s.e).keySet()) {
+                                            linkedHashMap.put(str, h45Var.h(s, str, j));
+                                        }
+                                    }
+                                    s.b = z;
+                                    ((LinkedHashMap) s.e).clear();
+                                    for (Map.Entry entry : linkedHashMap.entrySet()) {
+                                        ((LinkedHashMap) s.e).put((String) entry.getKey(), h45Var.j(s, (String) entry.getKey(), (z35) entry.getValue(), arrayList, j));
+                                    }
+                                    s.c = false;
+                                    synchronized (h45.g) {
+                                        h45Var.c(j);
+                                        h45Var.w(s, linkedHashMap);
+                                        h45Var.d(s);
+                                    }
+                                }
+                                Iterator it2 = linkedHashMap.values().iterator();
+                                while (it2.hasNext()) {
+                                    ((z35) it2.next()).close();
+                                }
+                                h45Var.e(arrayList);
+                                gl.d3(new jb7((Object) h45Var, (Object) ik3Var, j, (Object) r1, (byte) 9));
+                                return;
+                            } catch (Throwable th) {
+                                th = th;
+                                throw th;
+                            }
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                } catch (Throwable th3) {
+                    Iterator it3 = linkedHashMap.values().iterator();
+                    while (it3.hasNext()) {
+                        ((z35) it3.next()).close();
+                    }
+                    h45Var.e(arrayList);
+                    throw th3;
                 }
+                break;
             case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((z2e) obj).i(i4));
+                w96 w96Var = (w96) this.d;
+                long j2 = this.b;
+                String str2 = (String) this.e;
+                boolean z2 = this.c;
+                if (w96Var.x.d) {
+                    m85 m85Var = w96Var.x.a;
+                    int i = w96Var.a;
+                    ha5 ha5Var = m85Var.a;
+                    if (i == 0) {
+                        TLRPC.Peer peer = ha5Var.u2;
+                        if (peer != null) {
+                            ha5Var.k3.a(ha5Var.n1.a, y57.B1(peer), j2, str2, z2);
+                            return;
+                        }
+                        return;
+                    }
+                    dd2 dd2Var = ha5Var.T2;
+                    r1 = dd2Var != null ? (TLRPC.GroupCallParticipant) dd2Var.p.get(i) : null;
+                    if (r1 != null) {
+                        ha5Var.k3.a(ha5Var.n1.a, y57.B1(r1.peer), j2, str2, z2);
+                        return;
+                    }
+                    return;
                 }
-                no5.n();
-                return null;
+                return;
             case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((qie) obj).i(i5));
+                ot6 ot6Var = (ot6) this.d;
+                ArrayList arrayList2 = (ArrayList) this.e;
+                long j3 = this.b;
+                boolean z3 = this.c;
+                if (arrayList2 != null && j3 != 0) {
+                    ot6Var.q0[z3 ? 1 : 0] = j3;
                 }
-                no5.n();
-                return null;
+                ot6Var.x0[z3 ? 1 : 0] = false;
+                ot6Var.N0(z3, false);
+                return;
             case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((sqe) obj).k(i6));
+                ot6 ot6Var2 = (ot6) this.d;
+                TLObject tLObject = (TLObject) this.e;
+                boolean z4 = this.c;
+                long j4 = this.b;
+                if (tLObject instanceof TLRPC.TL_messages_featuredStickers) {
+                    TLRPC.TL_messages_featuredStickers tL_messages_featuredStickers = (TLRPC.TL_messages_featuredStickers) tLObject;
+                    ot6Var2.v1(z4, tL_messages_featuredStickers.sets, tL_messages_featuredStickers.unread, tL_messages_featuredStickers.premium, false, (int) (System.currentTimeMillis() / 1000), tL_messages_featuredStickers.hash);
+                    return;
+                } else {
+                    if (!(tLObject instanceof TLRPC.TL_messages_featuredStickersNotModified)) {
+                        ot6Var2.v1(z4, null, null, false, false, (int) (System.currentTimeMillis() / 1000), j4);
+                        return;
+                    }
+                    int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                    gl.d3(new cr6(ot6Var2, z4, currentTimeMillis, b));
+                    ot6Var2.K1(z4, null, null, currentTimeMillis, j4, false);
+                    return;
                 }
-                no5.n();
-                return null;
+            case 5:
+                ce7 ce7Var = (ce7) this.d;
+                TLObject tLObject2 = (TLObject) this.e;
+                boolean z5 = this.c;
+                long j5 = this.b;
+                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                    ArrayList<TLRPC.Chat> arrayList3 = ((TLRPC.messages_Chats) tLObject2).chats;
+                    ce7Var.c4(arrayList3, false);
+                    ed7 ed7Var = new ed7();
+                    ed7Var.a = z5;
+                    ed7Var.b.addAll(arrayList3);
+                    if (tLObject2 instanceof TLRPC.TL_messages_chatsSlice) {
+                        ed7Var.c = Math.max(0, ((TLRPC.TL_messages_chatsSlice) tLObject2).count - arrayList3.size());
+                    } else if (!ce7Var.getUserConfig().p()) {
+                        boolean z6 = g11.a;
+                    }
+                    ce7Var.O4.put(Long.valueOf(j5), ed7Var);
+                    ce7Var.getNotificationCenter().k(ep7.h3, Long.valueOf(j5));
+                    return;
+                }
+                if (tLObject2 instanceof TLRPC.Users) {
+                    ArrayList<TLRPC.User> arrayList4 = ((TLRPC.Users) tLObject2).users;
+                    ce7Var.j4(arrayList4, false);
+                    ed7 ed7Var2 = new ed7();
+                    ed7Var2.a = z5;
+                    ed7Var2.b.addAll(arrayList4);
+                    if (tLObject2 instanceof TLRPC.TL_usersSlice) {
+                        ed7Var2.c = Math.max(0, ((TLRPC.TL_usersSlice) tLObject2).count - arrayList4.size());
+                    } else if (!ce7Var.getUserConfig().p()) {
+                        boolean z7 = g11.a;
+                    }
+                    ce7Var.O4.put(Long.valueOf(j5), ed7Var2);
+                    ce7Var.getNotificationCenter().k(ep7.h3, Long.valueOf(j5));
+                    return;
+                }
+                return;
+            case 6:
+                ce7 ce7Var2 = (ce7) this.d;
+                long j6 = this.b;
+                ej6 ej6Var = (ej6) this.e;
+                boolean z8 = this.c;
+                ce7Var2.q1.k(j6, ej6Var);
+                if (z8) {
+                    ce7Var2.r1.delete(j6);
+                    ce7Var2.b3(j6, false);
+                    ce7Var2.getNotificationCenter().k(ep7.u1, Long.valueOf(j6));
+                    return;
+                }
+                return;
+            case 7:
+                ce7 ce7Var3 = (ce7) this.d;
+                boolean z9 = this.c;
+                long j7 = this.b;
+                ArrayList arrayList5 = (ArrayList) this.e;
+                if (z9) {
+                    ce7Var3.getNotificationCenter().k(2, 64);
+                }
+                ce7Var3.z5(0, j7, arrayList5);
+                ce7Var3.getNotificationCenter().k(3, new Object[0]);
+                return;
+            case 8:
+                ((rg7) this.d).getMessagesController().L4(null, (jqb) this.e, this.c, this.b);
+                return;
+            case 9:
+                ProfileActivity profileActivity = (ProfileActivity) this.d;
+                long j8 = this.b;
+                ArrayList arrayList6 = (ArrayList) this.e;
+                boolean z10 = this.c;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.getMessagesController().O1().r0(j8, arrayList6, z10, null);
+                return;
             default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((wlf) obj).i(i7));
-                }
-                no5.n();
-                return null;
+                ((VideoPlayerHolderBase) this.d).lambda$seekTo$12(this.b, this.c, (Runnable) this.e);
+                return;
         }
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public /* synthetic */ k61(rf0 rf0Var, Object obj, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = rf0Var;
+        this.e = obj;
+        this.c = z;
+        this.b = j;
     }
 
-    public k61(z2e z2eVar) {
-        this.d = z2eVar;
-        this.c = z2eVar.j();
+    public /* synthetic */ k61(byte b, long j, ap7 ap7Var, Object obj, boolean z) {
+        this.a = b;
+        this.d = ap7Var;
+        this.c = z;
+        this.b = j;
+        this.e = obj;
     }
 
-    public k61(qie qieVar) {
-        this.d = qieVar;
-        this.c = qieVar.k();
+    public /* synthetic */ k61(Object obj, long j, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.e = obj2;
+        this.c = z;
     }
 
-    public k61(wlf wlfVar) {
-        this.d = wlfVar;
-        this.c = wlfVar.j();
-    }
-
-    public k61(sqe sqeVar) {
-        this.d = sqeVar;
-        this.c = sqeVar.i();
-    }
-
-    public k61(n61 n61Var) {
-        this.d = n61Var;
-        this.c = n61Var.size();
+    public /* synthetic */ k61(Object obj, long j, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = z;
+        this.e = obj2;
     }
 }

@@ -1,36 +1,23 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class d7b extends dha {
-    public final /* synthetic */ p7b U2;
+public final class d7b extends m5b {
+    public final /* synthetic */ e7b P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d7b(p7b p7bVar, Context context, String str, String str2, wqb wqbVar) {
-        super(context, null, str, false, str2, false, wqbVar);
-        this.U2 = p7bVar;
+    public d7b(e7b e7bVar, Context context, kqb kqbVar) {
+        super(kqbVar, context, false);
+        this.P = e7bVar;
     }
 
-    @Override // dha, my0
-    public final void H() {
-        super.H();
-        e eVar = this.U2.F1;
-        if (eVar instanceof zv1) {
-            hm.V2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((zv1) eVar).a0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
-            }
-        }
-    }
-
-    @Override // dha
-    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            hm.d3(new p59(this, zj6Var, i, (byte) 18), 100L);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        i7b i7bVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i7bVar.I1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i7bVar.I1, TLObject.FLAG_30));
     }
 }

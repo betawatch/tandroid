@@ -1,194 +1,195 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.PhotoViewer;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pw7 implements toa, uoa, by7, jp5, js7, nm0, st7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, fe, pv4, lfc {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class pw7 extends t99 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ pw7(byte b) {
+    public /* synthetic */ pw7(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
-    public static /* bridge */ /* synthetic */ Font g(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override // st7
-    public final t5d R(View view, t5d t5dVar) {
-        return t5d.b;
-    }
-
-    @Override // by7
-    public final Typeface a() {
-        switch (this.a) {
-            case 7:
-                return hm.n1("fonts/rmedium.ttf");
-            case 8:
-                return hm.n1("fonts/rmediumitalic.ttf");
-            case 9:
-                return Typeface.create("serif", 1);
-            case 10:
-                return hm.n1("fonts/rcondensedbold.ttf");
-            case 11:
-                return hm.n1("fonts/rmono.ttf");
-            default:
-                return hm.n1("fonts/mw_bold.ttf");
-        }
-    }
-
-    @Override // uoa
-    public final void b(Object obj, float f) {
-        qw7 qw7Var = (qw7) obj;
-        switch (this.a) {
+    @Override // t99
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qw7) obj).f();
+                break;
             case 1:
-                qw7Var.f = f;
-                if (!qw7Var.E || qw7Var.G) {
-                    qw7Var.c.setStrokeWidth(hm.R1(qw7Var.w, qw7Var.x, f));
-                    qw7Var.f();
+                l99 l99Var = (l99) obj;
+                l99Var.N0(true);
+                if (l99Var.r2) {
+                    l99Var.r1 = -1;
+                    if (l99Var.U1 == null) {
+                        l99Var.F1.setEmpty();
+                    }
                 }
-                qw7Var.invalidate();
-                break;
-            case 2:
-            default:
-                qw7Var.s = f;
-                qw7Var.f();
-                break;
-            case 3:
-                qw7Var.n = f;
-                if (!qw7Var.E || qw7Var.G) {
-                    qw7Var.f();
-                }
-                qw7Var.invalidate();
-                break;
-        }
-    }
-
-    @Override // js7
-    public final String c(int i) {
-        return i == 0 ? nd6.M0(2131753760, null) : i == 1 ? nd6.a0("AutoLockInTime", null, 2131753759, nd6.G(1, "Minutes", new Object[0])) : i == 2 ? nd6.a0("AutoLockInTime", null, 2131753759, nd6.G(5, "Minutes", new Object[0])) : i == 3 ? nd6.a0("AutoLockInTime", null, 2131753759, nd6.G(1, "Hours", new Object[0])) : i == 4 ? nd6.a0("AutoLockInTime", null, 2131753759, nd6.G(5, "Hours", new Object[0])) : "";
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Long lambda$getNativePeerConnectionFactory$13;
-        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
-        return lambda$getNativePeerConnectionFactory$13;
-    }
-
-    @Override // pv4
-    public final void d(Object obj, nv4 nv4Var, int[] iArr) {
-        fa8 fa8Var = (fa8) obj;
-        eq eqVar = fa8Var.e;
-        if (eqVar.q(nv4Var, new ba8(fa8Var, (byte) 1)) || fa8Var.d == null) {
-            byte b = fa8Var.E;
-            fa8Var.d = (b == 1 || b == 2 || b == 10 || !fa8Var.F) ? (ArrayList) eqVar.e : (ArrayList) eqVar.d;
-            FrameLayout frameLayout = fa8Var.w;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(8);
-            }
-            u99 u99Var = fa8Var.r;
-            if (u99Var != null && u99Var.getEmptyView() == null) {
-                fa8Var.r.setEmptyView(fa8Var.x);
-            }
-            s30 s30Var = fa8Var.s;
-            if (s30Var != null) {
-                s30Var.f();
-            }
-            fa8Var.h = false;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 18:
-                PeerConnection.lambda$dispose$48(j);
+                l99Var.invalidate();
                 break;
             default:
-                PeerConnectionFactory.lambda$dispose$12(j);
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                recyclerView.v0.f = true;
+                boolean z = g11.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.q0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
+                    break;
+                }
                 break;
         }
     }
 
-    @Override // nm0
-    public final int e(wqb wqbVar, boolean z) {
-        Bitmap bitmap = u19.a;
-        return (((int) ow6.d(okd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
-    }
-
-    @Override // toa
-    public final float get(Object obj) {
-        qw7 qw7Var = (qw7) obj;
+    @Override // t99
+    public final void b(int i, int i2) {
         switch (this.a) {
             case 0:
-                return qw7Var.f;
-            case 1:
-            default:
-                return qw7Var.s;
-            case 2:
-                return qw7Var.n;
+                ((qw7) this.b).l(i + 1, i2);
+                break;
         }
     }
 
-    @Override // lfc
-    public final Object i(Integer num, Object obj) {
-        return num.intValue() == 0 ? h2b.b1(false, nd6.H(',', "Stars", ((Integer) obj).intValue()), 0.66f, null) : nd6.E(r4.intValue(), ',');
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
+    @Override // t99
+    public final void c(int i, int i2, Object obj) {
         switch (this.a) {
-            case 22:
-                ieVar.dismiss();
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.l(null);
+                ha haVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) haVar.d;
+                if (i2 >= 1) {
+                    boolean z = g11.a;
+                    StringBuilder p = ks2.p("onItemRangeChanged(", i, ", ", i2, ", ");
+                    p.append(obj);
+                    p.append(")");
+                    haVar.h(p.toString());
+                    arrayList.add(haVar.i(obj, 4, i, i2));
+                    haVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
                 break;
-            case 23:
-                ieVar.dismiss();
-                break;
-            case 24:
             default:
-                ieVar.dismiss();
-                break;
-            case 25:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                break;
-            case 26:
-                ieVar.dismiss();
+                super.c(i, i2, obj);
                 break;
         }
     }
 
-    @Override // jp5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        q49 y;
-        if (!z || z2 || (y = imageReceiver.y()) == null) {
+    @Override // t99
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qw7) obj).p(i + 1, i2);
+                break;
+            case 1:
+                l99 l99Var = (l99) obj;
+                l99Var.N0(true);
+                View view = l99Var.q1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    l99Var.r1 = -1;
+                    l99Var.k1();
+                    break;
+                }
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ha haVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) haVar.d;
+                if (i2 >= 1) {
+                    boolean z = g11.a;
+                    haVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(haVar.i(null, 1, i, i2));
+                    haVar.b = haVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // t99
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qw7) obj).l(i + 1, i2 + 2);
+                break;
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ha haVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) haVar.d;
+                if (i != i2) {
+                    boolean z = g11.a;
+                    haVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(haVar.i(null, 8, i, i2));
+                    haVar.b = haVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // t99
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qw7) obj).q(i + 1, i2);
+                break;
+            case 1:
+                ((l99) obj).N0(true);
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ha haVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) haVar.d;
+                if (i2 >= 1) {
+                    boolean z = g11.a;
+                    haVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(haVar.i(null, 2, i, i2));
+                    haVar.b = haVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public final void g() {
+        int[] iArr = RecyclerView.R0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (!recyclerView.I || !recyclerView.H) {
+            recyclerView.requestLayout();
             return;
         }
-        y.start();
-    }
-
-    @Override // jp5
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override // jp5
-    public final void G(int i, Drawable drawable) {
+        q99 q99Var = recyclerView.n;
+        WeakHashMap weakHashMap = zjc.a;
+        recyclerView.postOnAnimation(q99Var);
     }
 }

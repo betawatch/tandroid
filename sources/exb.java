@@ -1,39 +1,19 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum exb extends szb {
+public enum exb extends izb {
     public exb() {
-        super("RcdataLessthanSign", 10);
+        super("ScriptDataEscapeStart", 19);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (il1Var.m('/')) {
-            cxbVar.e();
-            cxbVar.a(szb.w);
-            return;
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        if (!kk1Var.m('-')) {
+            swbVar.c = izb.f;
+        } else {
+            swbVar.f('-');
+            swbVar.a(izb.K);
         }
-        if (il1Var.o() && cxbVar.o != null) {
-            String str = "</" + cxbVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (il1Var.p(lowerCase) <= -1 && il1Var.p(upperCase) <= -1) {
-                xwb d = cxbVar.d(false);
-                String str2 = cxbVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                cxbVar.i = d;
-                cxbVar.k();
-                il1Var.q();
-                cxbVar.c = szb.a;
-                return;
-            }
-        }
-        cxbVar.h("<");
-        cxbVar.c = szb.c;
     }
 }

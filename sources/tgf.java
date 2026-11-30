@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tgf extends umf {
-    private static final tgf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+public final class tgf extends c4 {
+    public static final Parcelable.Creator<tgf> CREATOR = new q7f((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
-    static {
-        tgf tgfVar = new tgf();
-        zzb = tgfVar;
-        umf.e(tgf.class, tgfVar);
-    }
-
-    @Override // umf
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new tgf();
-        }
-        if (i2 == 4) {
-            return new vge(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.m(parcel, 1, this.a);
+        a1f.g(parcel, 2, this.b);
+        a1f.k(parcel, 3, this.c, i);
+        a1f.c(parcel, 4, this.d);
+        a1f.s(parcel, r);
     }
 }

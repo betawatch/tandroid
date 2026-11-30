@@ -1,7 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface ih7 {
-    void run(long j);
+public final class ih7 {
+    public final SparseArray a;
+    public yx3 b;
+
+    public ih7(int i) {
+        this.a = new SparseArray(i);
+    }
+
+    public final void a(yx3 yx3Var, int i, int i2) {
+        int a = yx3Var.a(i);
+        SparseArray sparseArray = this.a;
+        ih7 ih7Var = (ih7) sparseArray.get(a);
+        if (ih7Var == null) {
+            ih7Var = new ih7(1);
+            sparseArray.put(yx3Var.a(i), ih7Var);
+        }
+        if (i2 > i) {
+            ih7Var.a(yx3Var, i + 1, i2);
+        } else {
+            ih7Var.b = yx3Var;
+        }
+    }
 }

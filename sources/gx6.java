@@ -1,20 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Bundle;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class gx6 {
-    public final Object a;
-    public final byte b;
+    public ArrayList a;
 
-    public gx6(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof gy6) {
-            this.b = (byte) 2;
-        } else {
-            vr8.c();
-            throw null;
+    public gx6(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
         }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str = (String) obj;
+            if (str == null) {
+                kr5.i("category must not be null");
+                return;
+            }
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
+            }
+        }
+    }
+
+    public final hx6 b() {
+        if (this.a == null) {
+            return hx6.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new hx6(bundle, this.a);
     }
 }

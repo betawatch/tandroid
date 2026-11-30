@@ -1,26 +1,27 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class y4b extends BasePendingResult {
-    public final /* synthetic */ byte o;
+public final /* synthetic */ class y4b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z4b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ y4b(x9d x9dVar, byte b) {
-        super(x9dVar);
-        this.o = b;
+    public /* synthetic */ y4b(z4b z4bVar, byte b) {
+        this.a = b;
+        this.b = z4bVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ ch9 d(Status status) {
-        switch (this.o) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z4b z4bVar = this.b;
+        switch (b) {
             case 0:
-                return status;
+                z4bVar.b();
+                break;
             default:
-                return new xkd(status, (byte) 0);
+                z4bVar.b();
+                break;
         }
     }
 }

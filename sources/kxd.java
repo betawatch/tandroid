@@ -1,71 +1,89 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class kxd extends c4 {
-    public static final Parcelable.Creator<kxd> CREATOR = new rxd(0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+public final class kxd extends p9e {
+    private static final kxd zzb;
+    private nae zzd = cie.e;
 
-    public kxd(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        hze.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            hze.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
-        }
-        this.b = hashMap;
-        this.c = bArr;
+    static {
+        kxd kxdVar = new kxd();
+        zzb = kxdVar;
+        p9e.k(kxd.class, kxdVar);
     }
 
-    public final String toString() {
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
-        HashMap hashMap = this.b;
-        sb.append(", numAssets=" + hashMap.size());
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
-        }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
-        }
-        sb.append("\n  ]");
-        return sb.toString();
+    public static dxd n() {
+        return (dxd) zzb.f();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        hze.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    public static void o(kxd kxdVar, ArrayList arrayList) {
+        nae naeVar = kxdVar.zzd;
+        if (!((ozd) naeVar).a) {
+            naeVar = naeVar.zzd(naeVar.size() << 1);
+            kxdVar.zzd = naeVar;
         }
-        m1f.b(parcel, 4, bundle);
-        m1f.c(parcel, 5, this.c);
-        m1f.s(parcel, r);
+        Charset charset = uae.a;
+        int size = arrayList.size();
+        if (naeVar instanceof ArrayList) {
+            ((ArrayList) naeVar).ensureCapacity(naeVar.size() + size);
+        } else if (naeVar instanceof cie) {
+            cie cieVar = (cie) naeVar;
+            int i = cieVar.c + size;
+            int length = cieVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
+                    }
+                    cieVar.b = Arrays.copyOf(cieVar.b, length);
+                } else {
+                    cieVar.b = new Object[Math.max(i, 10)];
+                }
+            }
+        }
+        int size2 = naeVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String n = me4.n(naeVar.size() - size2, "Element at index ", " is null.");
+                int size4 = naeVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 < size2) {
+                        m6d.h(n);
+                        return;
+                    }
+                    naeVar.remove(size4);
+                }
+            } else {
+                naeVar.add(obj);
+            }
+        }
+    }
+
+    @Override // p9e
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new iie(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", wwd.class});
+        }
+        if (i2 == 3) {
+            return new kxd();
+        }
+        if (i2 == 4) {
+            return new dxd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

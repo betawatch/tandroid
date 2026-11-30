@@ -1,47 +1,21 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class r54 extends q54 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = t54.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            s67 s67Var = new s67(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = s67.B0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
-            }
-            zj6 zj6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) zj6Var.f(B0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                zj6Var.k(B0, tL_messages_messages);
-            }
-            tL_messages_messages.messages.add(b);
-            zj6 zj6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) zj6Var2.f(B0);
-            if (arrayList2 == null) {
-                arrayList2 = te4.s(zj6Var2, B0);
-            }
-            arrayList2.add(s67Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
-        }
+public final class r54 {
+    public final o54[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
+
+    public r54(String str, String str2, long[] jArr, o54[] o54VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = o54VarArr;
+    }
+
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

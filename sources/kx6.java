@@ -1,33 +1,19 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class kx6 implements View.OnClickListener {
+public final /* synthetic */ class kx6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ux6 b;
+    public final /* synthetic */ lx6 b;
 
-    public /* synthetic */ kx6(ux6 ux6Var, byte b) {
+    public /* synthetic */ kx6(lx6 lx6Var, byte b) {
         this.a = b;
-        this.b = ux6Var;
+        this.b = lx6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ux6 ux6Var = this.b;
-        switch (b) {
-            case 0:
-                ux6Var.dismiss();
-                break;
-            default:
-                if (ux6Var.r.g()) {
-                    ux6Var.f.getClass();
-                    iy6.j(2);
-                }
-                ux6Var.dismiss();
-                break;
-        }
+        this.b.j();
     }
 }

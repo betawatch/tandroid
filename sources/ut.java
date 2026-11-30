@@ -1,34 +1,10 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.o;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ut(v2a v2aVar) {
-        this.a = (byte) 3;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return sy0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return c4a.e(view, windowInsets);
-        }
-    }
-
-    public /* synthetic */ ut(byte b) {
-        this.a = b;
+public final class ut extends eqa {
+    @Override // b66
+    public final int p() {
+        return -1;
     }
 }

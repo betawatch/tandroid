@@ -1,49 +1,13 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class zv7 extends f86 {
+    public int g;
+    public char h;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class zv7 {
-    public int a;
-    public int b;
-
-    public zv7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static String a(int i) {
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        nd6 D0 = nd6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = nd6.c0;
-                    D0.c = nd6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
-                }
-            }
-        }
-        String format = D0.c.format(calendar.getTime());
-        return i > 1440 ? nd6.a0(null, null, 2131752697, format) : format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+    @Override // f86, dk6
+    public final void a(wsd wsdVar) {
+        wsdVar.m(this);
     }
 }

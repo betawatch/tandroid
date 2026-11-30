@@ -1,40 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ab0 {
-    public final String a;
-    public final String b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
 
-    public ab0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            w3d.j("Null version");
-            throw null;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ab0 extends nx0 {
+    public final /* synthetic */ byte l1 = 1;
+    public e m1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ab0(ob0 ob0Var, Activity activity) {
+        super(activity, true);
+        this.m1 = ob0Var;
+    }
+
+    @Override // nx0
+    public final boolean D() {
+        switch (this.l1) {
+            case 1:
+                return false;
+            default:
+                return super.D();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // nx0
+    public final boolean E() {
+        switch (this.l1) {
+            case 1:
+                return false;
+            default:
+                return super.E();
         }
-        if (!(obj instanceof ab0)) {
-            return false;
-        }
-        ab0 ab0Var = (ab0) obj;
-        return this.a.equals(ab0Var.a) && this.b.equals(ab0Var.b);
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    public final void E0() {
+        Activity parentActivity = ((dk3) this.m1).getParentActivity();
+        boolean z = false;
+        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z = true;
+        }
+        if (z && z2) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z2) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return b10.k(sb, this.b, "}");
+    @Override // nx0
+    public final void H() {
+        switch (this.l1) {
+            case 0:
+                super.H();
+                ob0 ob0Var = (ob0) this.m1;
+                gl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
+                ob0Var.T = null;
+                break;
+            default:
+                super.H();
+                break;
+        }
+    }
+
+    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        switch (this.l1) {
+            case 0:
+                super.dismiss();
+                ob0 ob0Var = (ob0) this.m1;
+                ob0Var.K.C1(ob0Var.Z);
+                ob0Var.f = true;
+                ob0Var.fragmentView.invalidate();
+                ob0Var.e.animate().setListener(new h0(this, (byte) 15)).alpha(0.0f).setDuration(200L).start();
+                break;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                break;
+        }
+    }
+
+    public /* synthetic */ ab0(Context context, boolean z) {
+        super(context, z);
     }
 }

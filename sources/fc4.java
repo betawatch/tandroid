@@ -1,66 +1,47 @@
 // default package
 
-import org.telegram.messenger.a;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kc4 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ tc4 a;
+    public final /* synthetic */ dc4[] b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ io5 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ ec4 h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ CountDownLatch w;
 
-    public /* synthetic */ fc4(kc4 kc4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = kc4Var;
-        this.c = z;
+    public /* synthetic */ fc4(tc4 tc4Var, dc4[] dc4VarArr, TLRPC.Document document, io5 io5Var, Object obj, int i, ec4 ec4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = tc4Var;
+        this.b = dc4VarArr;
+        this.c = document;
+        this.d = io5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = ec4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        kc4 kc4Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    kc4Var.i(0, z, false);
-                    break;
-                } catch (Exception unused) {
-                    kc4Var.h(0, false);
-                    return;
-                }
-            case 1:
-                String str = kc4Var.P0;
-                if (f21.a) {
-                    fd4.b("finished downloading file to " + kc4Var.L0 + " time = " + (System.currentTimeMillis() - kc4Var.d1) + " dc = " + kc4Var.T + " size = " + hm.i0(kc4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = kc4Var.b1;
-                    if (i == 50331648) {
-                        u4b.c(kc4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        u4b.c(kc4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        u4b.c(kc4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            u4b.c(kc4Var.R).g(a.f(), 5, 1);
-                        } else {
-                            u4b.c(kc4Var.R).g(a.f(), 7, 1);
-                        }
-                    }
-                }
-                kc4Var.g0.c(kc4Var, kc4Var.L0);
-                break;
-            default:
-                kc4Var.Q = 0L;
-                kc4Var.c(null, true, true);
-                kc4Var.y = z;
-                if (kc4Var.j0 != 0 && !kc4Var.e && !kc4Var.j && !kc4Var.r0) {
-                    kc4Var.r();
-                }
-                kc4Var.q(-1);
-                break;
+        TLRPC.Document document = this.c;
+        io5 io5Var = this.d;
+        String str = null;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || io5Var == null) ? null : io5Var.f;
+        if (document == null && io5Var != null) {
+            str = "mp4";
         }
+        this.b[0] = this.a.Z(document, null, null, tL_fileLocationToBeDeprecated, io5Var, this.e, str, (document != null || io5Var == null) ? 0L : io5Var.r, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

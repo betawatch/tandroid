@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class uqd {
+public final class uqd implements us7 {
+    public static final uqd a = new uqd();
+
     static {
-        int i = bnd.a;
-        Class cls = umd.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = bnd.a;
+        throw null;
     }
 }

@@ -1,33 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class r64 extends c4 {
-    public static final Parcelable.Creator<r64> CREATOR = new iod((byte) 19);
-    public String a;
+public final /* synthetic */ class r64 implements e96, xt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof r64) {
-            return fye.a(this.a, ((r64) obj).a);
-        }
-        return false;
+    public /* synthetic */ r64(float f, byte b) {
+        this.a = b;
+        this.b = f;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // xt2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        qi8 qi8Var = (qi8) obj;
+        switch (b) {
+            case 1:
+                qi8Var.d(f);
+                break;
+            default:
+                qi8Var.R(f);
+                break;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.l(parcel, 1, this.a);
-        m1f.s(parcel, r);
+    @Override // e96
+    public final void invoke(Object obj) {
+        ((di8) obj).q(this.b);
     }
 }

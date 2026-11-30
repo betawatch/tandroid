@@ -1,32 +1,40 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class gbc extends URLSpan {
-    public final spb a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class gbc extends OutputStream {
+    public final FileOutputStream a;
 
-    public gbc(String str, spb spbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = spbVar;
+    public gbc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        m11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    @Override // java.io.OutputStream, java.io.Flushable
+    public final void flush() {
+        this.a.flush();
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        spb spbVar = this.a;
-        if (spbVar != null) {
-            spbVar.a(textPaint);
-        }
-        textPaint.setUnderlineText(true);
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override // java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

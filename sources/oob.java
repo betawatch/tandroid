@@ -1,36 +1,31 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oob extends MetricAffectingSpan {
-    public TextPaint a;
+public final /* synthetic */ class oob implements g06, f06 {
+    public final /* synthetic */ eu3 a;
+    public final /* synthetic */ Menu b;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public /* synthetic */ oob(eu3 eu3Var, Menu menu) {
+        this.a = eu3Var;
+        this.b = menu;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    @Override // g06
+    public final void a(String str) {
+        eu3 eu3Var = this.a;
+        eu3Var.b = str;
+        eu3Var.b(this.b);
+    }
+
+    @Override // f06
+    public final void l(Exception exc) {
+        yc4.d("mlkit: failed to detect language in selection");
+        yc4.g(exc, true);
+        eu3 eu3Var = this.a;
+        eu3Var.b = null;
+        eu3Var.b(this.b);
     }
 }

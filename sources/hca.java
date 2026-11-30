@@ -1,47 +1,14 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class hca {
-    public static final gca Companion = new gca();
-    public static final e46[] d = {null, null, kve.a(new fj8())};
-    public final lca a;
-    public final qub b;
-    public final Map c;
+    public final nca a;
+    public final sr b;
 
-    public /* synthetic */ hca(int i, lca lcaVar, qub qubVar, Map map) {
-        if (1 != (i & 1)) {
-            fze.a(i, 1, fca.a.d());
-            throw null;
-        }
-        this.a = lcaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = qubVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
-    }
-
-    public static hca a(hca hcaVar, lca lcaVar, qub qubVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            lcaVar = hcaVar.a;
-        }
-        if ((i & 2) != 0) {
-            qubVar = hcaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = hcaVar.c;
-        }
-        hcaVar.getClass();
-        lcaVar.getClass();
-        return new hca(lcaVar, qubVar, map);
+    public hca(nca ncaVar, sr srVar) {
+        this.a = ncaVar;
+        this.b = srVar;
     }
 
     public final boolean equals(Object obj) {
@@ -52,25 +19,14 @@ public final class hca {
             return false;
         }
         hca hcaVar = (hca) obj;
-        return pt5.a(this.a, hcaVar.a) && pt5.a(this.b, hcaVar.b) && pt5.a(this.c, hcaVar.c);
+        return this.a.equals(hcaVar.a) && this.b.equals(hcaVar.b);
     }
 
     public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        qub qubVar = this.b;
-        int hashCode2 = (hashCode + (qubVar == null ? 0 : qubVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
+        return this.b.hashCode() + ((this.a.hashCode() + (s54.b.hashCode() * 31)) * 31);
     }
 
     public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public hca(lca lcaVar, qub qubVar, Map map) {
-        lcaVar.getClass();
-        this.a = lcaVar;
-        this.b = qubVar;
-        this.c = map;
+        return "SessionEvent(eventType=" + s54.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

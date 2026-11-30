@@ -1,90 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
+import android.content.DialogInterface;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class j41 {
-    public final SharedMemory a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j41 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    public j41(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
+    public /* synthetic */ j41(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public static j41 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
-        }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new j41(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            rid.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] b(Bundle bundle) {
-        ByteBuffer byteBuffer;
-        Throwable th;
-        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(l41.f);
-        if (sharedMemory == null) {
-            return null;
-        }
-        try {
-            byteBuffer = sharedMemory.mapReadOnly();
-            try {
-                try {
-                    byte[] bArr = new byte[sharedMemory.getSize()];
-                    byteBuffer.get(bArr);
-                    SharedMemory.unmap(byteBuffer);
-                    sharedMemory.close();
-                    return bArr;
-                } catch (Exception e) {
-                    e = e;
-                    rid.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
-                    if (byteBuffer != null) {
-                        SharedMemory.unmap(byteBuffer);
-                    }
-                    sharedMemory.close();
-                    return null;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                o41.e = null;
+                if (view != null) {
+                    view.requestFocus();
+                    break;
                 }
-            } catch (Throwable th2) {
-                th = th2;
-                if (byteBuffer != null) {
-                    SharedMemory.unmap(byteBuffer);
+                break;
+            case 1:
+                z84.i = null;
+                view.requestFocus();
+                break;
+            case 2:
+                f39.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    break;
                 }
-                sharedMemory.close();
-                throw th;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            byteBuffer = null;
-        } catch (Throwable th3) {
-            byteBuffer = null;
-            th = th3;
-            if (byteBuffer != null) {
-            }
-            sharedMemory.close();
-            throw th;
+                break;
+            default:
+                zy9.I = null;
+                view.requestFocus();
+                break;
         }
     }
 }

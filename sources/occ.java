@@ -1,20 +1,110 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class occ implements pfc, qfc {
-    public final /* synthetic */ pcc a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class occ implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    @Override // qfc
-    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.c0(ebcVar, view));
+    public occ(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    @Override // pfc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((ebc) obj, (View) obj2);
+    public final void a() {
+        Spannable spannable = this.b;
+        if (!this.a) {
+            byte b = 28;
+            if ((Build.VERSION.SDK_INT < 28 ? new zh7(b) : new ncc(b)).c(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
+        }
+        this.a = true;
+    }
+
+    @Override // java.lang.CharSequence
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override // java.lang.CharSequence
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override // android.text.Spannable
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override // android.text.Spannable
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override // java.lang.CharSequence
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override // java.lang.CharSequence
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream chars() {
+        return lh0.b(this.b);
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream codePoints() {
+        return lh0.c(this.b);
+    }
+
+    public occ(Spannable spannable) {
+        this.b = spannable;
     }
 }

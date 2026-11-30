@@ -1,37 +1,57 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x91 implements pfc, qfc, st7 {
-    public final /* synthetic */ ka1 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class x91 implements a96 {
+    public final WeakReference a;
+    public final w91 b = new w91(this);
 
-    public /* synthetic */ x91(ka1 ka1Var) {
-        this.a = ka1Var;
+    public x91(v91 v91Var) {
+        this.a = new WeakReference(v91Var);
     }
 
-    @Override // st7
-    public final t5d R(View view, t5d t5dVar) {
-        return this.a.onInsetsInternal(view, t5dVar);
+    @Override // a96
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
-    @Override // qfc
-    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = ebcVar.H;
-        if (obj instanceof ha1) {
-            this.a.a0(((ha1) obj).c, (ga1) view);
-            z = true;
-        } else {
-            z = false;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        v91 v91Var = (v91) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && v91Var != null) {
+            v91Var.a = null;
+            v91Var.b = null;
+            v91Var.c.k(null);
         }
-        return Boolean.valueOf(z);
+        return cancel;
     }
 
-    @Override // pfc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((ebc) obj, (View) obj2);
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

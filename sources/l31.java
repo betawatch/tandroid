@@ -1,66 +1,57 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class l31 extends FrameLayout {
-    public final mn a;
-    public final mn b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final /* synthetic */ m31 f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class l31 {
+    public static final int b = p51.a;
+    public final g31 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l31(m31 m31Var, Activity activity) {
-        super(activity);
-        this.f = m31Var;
-        r53 r53Var = r53.h;
-        this.a = new mn(320L, this, r53Var);
-        this.b = new mn(320L, this, r53Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(hm.L(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public l31(byte[] bArr) {
+        lp5 p = op5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = xec.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new g31(p.f());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        m31 m31Var = this.f;
-        float e = this.a.e(false, m31Var.a);
-        float d = this.b.d(m31Var.a >= 1.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float N = width - hm.N(13.0f);
-        float N2 = height - hm.N(13.0f);
-        float N3 = hm.N(13.0f) + width;
-        float N4 = hm.N(13.0f) + height;
-        RectF rectF = this.d;
-        rectF.set(N, N2, N3, N4);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i = 0; i < 4; i++) {
-            aa4 aa4Var = kj2.h;
-            aa4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
-            max += aa4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(m31.g);
+        if (binder != null) {
+            try {
+                op5 a = g31.a(binder);
+                if (a.isEmpty()) {
+                    return xec.b;
+                }
+                byte[] byteArray = ((Bundle) ate.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                bid.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
         }
-        int p1 = brb.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+        return null;
     }
 }

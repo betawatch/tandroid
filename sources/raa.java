@@ -1,42 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class raa extends FrameLayout {
-    public final /* synthetic */ uaa a;
+public final class raa extends r4b {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public raa(uaa uaaVar, Context context) {
-        super(context);
-        this.a = uaaVar;
+    public raa(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(gl.M(2.0f));
+        }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uaa uaaVar = this.a;
-        View contentView = uaaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + uaaVar.E;
-        iArr[1] = iArr[1] + uaaVar.F;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (hm.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
-                }
+    @Override // r4b
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override // r4b
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // r4b
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = pqb.d2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(ep7.d4);
             }
+            float M = (gl.M(5.0f) * i) + (gl.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, gl.M(this.a ? 3.0f : 4.0f), M + gl.M(4.0f), gl.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = gl.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + gl.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, gl.M(f), paint2);
+            i++;
+            canvas = canvas2;
         }
-        if (!uaaVar.A && !uaaVar.D) {
-            uaaVar.D = true;
-            uaaVar.l(new qsa[0]);
+        if (!this.c) {
+            return;
         }
-        return true;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
+        }
+        this.d = (j / 500.0f) + this.d;
+        while (true) {
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
+            }
+            this.d = f2 - 1.0f;
+        }
+    }
+
+    @Override // r4b
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

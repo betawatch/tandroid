@@ -1,57 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rh implements View.OnClickListener {
+public final class rh extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ my0 b;
+    public final /* synthetic */ bh2[] b;
 
-    public /* synthetic */ rh(my0 my0Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ rh(Activity activity, bh2[] bh2VarArr, byte b) {
+        super(activity);
         this.a = b;
-        this.b = my0Var;
+        this.b = bh2VarArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        my0 my0Var = this.b;
+        bh2[] bh2VarArr = this.b;
         switch (b) {
             case 0:
-                my0Var.dismiss();
-                break;
-            case 1:
-                my0Var.I(((Integer) view.getTag()).intValue());
-                break;
-            case 2:
-                my0Var.dismiss();
-                break;
-            case 3:
-                my0Var.dismiss();
-                break;
-            case 4:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    my0Var.dismiss();
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), gl.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
                     break;
                 }
                 break;
-            case 5:
-                my0Var.dismiss();
-                break;
-            case 6:
-                my0Var.dismiss();
-                break;
-            case 7:
-                my0Var.dismiss();
-                break;
             default:
-                my0Var.dismiss();
+                super.onMeasure(i, i2);
+                if (bh2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), gl.M(7.0f) + bh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    break;
+                }
                 break;
         }
     }

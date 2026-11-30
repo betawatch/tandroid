@@ -1,38 +1,29 @@
 // default package
 
-import android.util.Pair;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class z17 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c27 b;
-    public final /* synthetic */ Pair c;
-    public final /* synthetic */ hv6 d;
+    public final /* synthetic */ i27 b;
 
-    public /* synthetic */ z17(c27 c27Var, Pair pair, hv6 hv6Var, byte b) {
+    public /* synthetic */ z17(i27 i27Var, byte b) {
         this.a = b;
-        this.b = c27Var;
-        this.c = pair;
-        this.d = hv6Var;
+        this.b = i27Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        hv6 hv6Var = this.d;
-        Pair pair = this.c;
-        c27 c27Var = this.b;
+        i27 i27Var = this.b;
         switch (b) {
             case 0:
-                mb3 mb3Var = c27Var.b.i;
-                int intValue = ((Integer) pair.first).intValue();
-                s17 s17Var = (s17) pair.second;
-                s17Var.getClass();
-                mb3Var.k(intValue, s17Var, hv6Var);
+                i27Var.e();
+                break;
+            case 1:
+                i27.k(i27Var.q, true, true);
                 break;
             default:
-                c27Var.b.i.j(((Integer) pair.first).intValue(), (s17) pair.second, hv6Var);
+                i27Var.e();
                 break;
         }
     }

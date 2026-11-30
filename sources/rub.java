@@ -1,24 +1,45 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rub implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ avb b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rub extends c4 {
-    public static final Parcelable.Creator<rub> CREATOR = new rpe(23);
-    public long a;
-    public long b;
+    public /* synthetic */ rub(avb avbVar, byte b) {
+        this.a = b;
+        this.b = avbVar;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        long j = this.a;
-        m1f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        m1f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        m1f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        avb avbVar = this.b;
+        switch (b) {
+            case 0:
+                yub yubVar = avbVar.N;
+                if (yubVar != null) {
+                    long j = yubVar.a;
+                    if (j > 0) {
+                        avbVar.I = j;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                uub uubVar = avbVar.a;
+                if (uubVar != null) {
+                    uubVar.S1();
+                    break;
+                }
+                break;
+            default:
+                uub uubVar2 = avbVar.a;
+                if (uubVar2 != null) {
+                    uubVar2.V();
+                    break;
+                }
+                break;
+        }
     }
 }

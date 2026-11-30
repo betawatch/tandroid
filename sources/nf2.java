@@ -1,96 +1,61 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nf2 implements m22 {
-    public final /* synthetic */ uf2 a;
+public final /* synthetic */ class nf2 implements mg7, ed, a99, b99 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kg2 b;
 
-    public nf2(uf2 uf2Var) {
-        this.a = uf2Var;
+    public /* synthetic */ nf2(kg2 kg2Var, byte b) {
+        this.a = b;
+        this.b = kg2Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // m22
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        uf2 uf2Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = uf2Var.R1.d2.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
-            }
-            lq6 lq6Var = (lq6) selectedPhotos.values().iterator().next();
-            String str = lq6Var.h;
-            if (str == null) {
-                str = lq6Var.I;
-            }
-            if (str != null) {
-                File file = new File(ad4.z(4), Utilities.b.nextInt() + ".jpg");
-                Point b1 = hm.b1();
-                Bitmap G = dp5.G(str, null, (float) b1.x, (float) b1.y, true);
-                G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                kf2 kf2Var = new kf2(new fzc(file, file, ""), G, false, (byte) 2);
-                kf2Var.X1 = uf2Var.Y1;
-                kf2Var.H1 = false;
-                kf2Var.G1 = false;
-                kf2Var.p1 = 0.2f;
-                kf2Var.h1(uf2Var.u1.a());
-                kf2Var.K1 = new mf2(this, 0 == true ? 1 : 0);
-                uf2Var.R0(kf2Var);
-            }
-        } catch (Throwable th) {
-            fd4.g(th, true);
-        }
-    }
-
-    @Override // m22
-    public final boolean J() {
+    @Override // a99
+    public final boolean C(View view) {
         return false;
     }
 
-    @Override // m22
-    public final boolean O0() {
-        System.currentTimeMillis();
-        return true;
+    @Override // a99
+    public final void d(float f, float f2, int i, View view) {
+        this.b.q0(i, view);
     }
 
-    @Override // m22
-    public final void c1(vr0 vr0Var) {
-        vr0Var.run();
+    @Override // b99
+    public final boolean e(int i, View view) {
+        kg2 kg2Var = this.b;
+        if (kg2Var.getParentActivity() != null) {
+            r99 adapter = kg2Var.c.getAdapter();
+            gg2 gg2Var = kg2Var.a;
+            if (adapter == gg2Var) {
+                return kg2Var.g0(gg2Var.E(i), false, view);
+            }
+        }
+        return false;
     }
 
-    @Override // m22
-    public final void v0(Object obj) {
-        kf2 kf2Var = new kf2(obj, null, true, (byte) 3);
-        uf2 uf2Var = this.a;
-        kf2Var.X1 = uf2Var.Y1;
-        kf2Var.h1(uf2Var.u1.a());
-        kf2Var.K1 = new mf2(this, 1 == true ? 1 : 0);
-        uf2Var.R0(kf2Var);
+    @Override // mg7
+    public final void run(long j) {
+        this.b.r0(j);
     }
 
-    @Override // m22
-    public final void f0() {
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        kg2 kg2Var = this.b;
+        switch (b) {
+            case 1:
+                kg2Var.x0();
+                break;
+            default:
+                kg2Var.finishFragment();
+                break;
+        }
     }
 
-    @Override // m22
-    public final void m0() {
-    }
-
-    @Override // m22
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override // m22
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    @Override // a99
+    public final void u(View view, float f, float f2) {
     }
 }

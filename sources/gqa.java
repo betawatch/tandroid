@@ -1,43 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gqa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ s67 d;
-    public final /* synthetic */ bd2 e;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
+public final class gqa extends b66 {
+    public final /* synthetic */ ktc r;
 
-    public /* synthetic */ gqa(TLRPC.Document document, int i, s67 s67Var, bd2 bd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = s67Var;
-        this.e = bd2Var;
-        this.f = tL_messages_stickerSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gqa(ktc ktcVar, Context context) {
+        super(context);
+        this.r = ktcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        bd2 bd2Var = this.e;
-        s67 s67Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
-                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                break;
-            default:
-                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
-                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                break;
+    @Override // b66, ja9
+    public final void g(View view, ia9 ia9Var) {
+        va vaVar = this.r.a;
+        if (vaVar != null) {
+            y99 layoutManager = vaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, y99.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                ia9Var.b(i, i2, m, this.j);
+            }
         }
+    }
+
+    @Override // b66
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

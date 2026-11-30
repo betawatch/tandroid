@@ -1,92 +1,22 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class vze {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int length = (bArr != null ? bArr.length : 0) + 32;
-        if (uuidArr != null) {
-            length += (uuidArr.length << 4) + 4;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = b09.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
         }
-        ByteBuffer allocate = ByteBuffer.allocate(length);
-        allocate.putInt(length);
-        allocate.putInt(1886614376);
-        allocate.putInt(uuidArr != null ? 16777216 : 0);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
-            }
-        }
-        if (bArr == null || bArr.length == 0) {
-            allocate.putInt(0);
-        } else {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
-        }
-        return allocate.array();
-    }
-
-    public static h09 b(byte[] bArr) {
-        UUID[] uuidArr;
-        n08 n08Var = new n08(bArr);
-        if (n08Var.c < 32) {
-            return null;
-        }
-        n08Var.N(0);
-        int a = n08Var.a();
-        int m = n08Var.m();
-        if (m != a) {
-            rid.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
-        }
-        int m2 = n08Var.m();
-        if (m2 != 1886614376) {
-            b10.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
-        }
-        int e = zz0.e(n08Var.m());
-        if (e > 1) {
-            b10.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(n08Var.u(), n08Var.u());
-        if (e == 1) {
-            int E = n08Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(n08Var.u(), n08Var.u());
-            }
-        } else {
-            uuidArr = null;
-        }
-        int E2 = n08Var.E();
-        int a2 = n08Var.a();
-        if (E2 == a2) {
-            byte[] bArr2 = new byte[E2];
-            n08Var.k(0, E2, bArr2);
-            return new h09(uuid, e, bArr2, uuidArr);
-        }
-        rid.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-        return null;
-    }
-
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        h09 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (uuid.equals(uuid2)) {
-            return b.b;
-        }
-        rid.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-        return null;
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
     }
 }

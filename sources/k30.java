@@ -1,77 +1,41 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class k30 {
-    public final bc9 a;
-    public final ArrayList b = new ArrayList();
-    public ByteBuffer[] c = new ByteBuffer[0];
-    public boolean d;
+public final /* synthetic */ class k30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ th2 b;
+    public final /* synthetic */ y93 c;
 
-    public k30(bc9 bc9Var) {
-        this.a = bc9Var;
-        l30 l30Var = l30.e;
-        this.d = false;
+    public /* synthetic */ k30(th2 th2Var, y93 y93Var, byte b) {
+        this.a = b;
+        this.b = th2Var;
+        this.c = y93Var;
     }
 
-    public final int a() {
-        return this.c.length - 1;
-    }
-
-    public final boolean b() {
-        return this.d && ((p30) this.b.get(a())).a() && !this.c[a()].hasRemaining();
-    }
-
-    public final boolean c() {
-        return !this.b.isEmpty();
-    }
-
-    public final void d(ByteBuffer byteBuffer) {
-        boolean z;
-        for (boolean z2 = true; z2; z2 = z) {
-            z = false;
-            int i = 0;
-            while (i <= a()) {
-                if (!this.c[i].hasRemaining()) {
-                    ArrayList arrayList = this.b;
-                    p30 p30Var = (p30) arrayList.get(i);
-                    if (!p30Var.a()) {
-                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : p30.a;
-                        long remaining = byteBuffer2.remaining();
-                        p30Var.d(byteBuffer2);
-                        this.c[i] = p30Var.b();
-                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
-                    } else if (!this.c[i].hasRemaining() && i < a()) {
-                        ((p30) arrayList.get(i + 1)).f();
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                th2 th2Var = this.b;
+                y93 y93Var = this.c;
+                synchronized (y93Var) {
                 }
-                i++;
-            }
+                o30 o30Var = (o30) th2Var.c;
+                String str = xec.a;
+                na3 na3Var = ((w64) o30Var).a.s;
+                tj R = na3Var.R((z07) na3Var.d.e);
+                na3Var.V(R, 1013, new ja3(R, y93Var, (byte) 13));
+                break;
+            default:
+                th2 th2Var2 = this.b;
+                y93 y93Var2 = this.c;
+                o30 o30Var2 = (o30) th2Var2.c;
+                String str2 = xec.a;
+                na3 na3Var2 = ((w64) o30Var2).a.s;
+                tj U = na3Var2.U();
+                na3Var2.V(U, 1007, new ja3(U, y93Var2, (byte) 8));
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof k30) {
-            bc9 bc9Var = ((k30) obj).a;
-            bc9 bc9Var2 = this.a;
-            if (bc9Var2.d == bc9Var.d) {
-                for (int i = 0; i < bc9Var2.d; i++) {
-                    if (bc9Var2.get(i) == bc9Var.get(i)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

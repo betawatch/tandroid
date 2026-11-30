@@ -1,54 +1,33 @@
 // default package
 
-import android.content.Context;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class q71 extends my0 {
-    public static final /* synthetic */ int m1 = 0;
-    public final /* synthetic */ byte l1;
+public final class q71 extends ja {
+    public u61 c;
+    public d71 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q71(int i, wqb wqbVar, Context context, boolean z) {
-        super(i, wqbVar, context, z);
-        this.l1 = (byte) 2;
-    }
-
-    @Override // my0
-    public final boolean E() {
-        switch (this.l1) {
-            case 0:
-                return false;
-            default:
-                return super.E();
+    public final boolean equals(Object obj) {
+        d71 d71Var;
+        d71 d71Var2;
+        u61 u61Var;
+        u61 u61Var2;
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // my0
-    public final void q0() {
-        switch (this.l1) {
-            case 2:
-                super.q0();
-                try {
-                    int v0 = brb.v0(brb.h5, this.J0);
-                    if (this.H0 != v0) {
-                        K(v0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
+        if (obj != null && q71.class == obj.getClass()) {
+            q71 q71Var = (q71) obj;
+            int i = this.a;
+            if (i == q71Var.a) {
+                if (i == 1 && (u61Var = this.c) != null && (u61Var2 = q71Var.c) != null) {
+                    return u61Var.a == u61Var2.a;
                 }
-                break;
-            default:
-                super.q0();
-                break;
+                if (i == 2 && (d71Var = this.d) != null && (d71Var2 = q71Var.d) != null) {
+                    return Objects.equals(d71Var.a, d71Var2.a);
+                }
+            }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q71(byte b, Context context, boolean z) {
-        super(context, z);
-        this.l1 = b;
+        return false;
     }
 }

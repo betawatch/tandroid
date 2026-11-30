@@ -1,218 +1,120 @@
 // default package
 
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.o;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dv3 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+public final class dv3 extends fsa {
+    public final p76 V;
+    public t76 W;
+    public boolean a0;
+    public boolean b0;
+    public boolean c0;
 
-    public dv3(opb opbVar) {
-        this.a = (byte) 1;
-        this.c = opbVar;
-        this.b = null;
+    public dv3(Context context) {
+        super(null, context, true);
+        this.V = new p76(this);
     }
 
-    public final void b(Menu menu) {
-        nd6.D0().y.getLanguage();
-        MenuItem findItem = menu.findItem(3);
-        if (findItem == null) {
-            return;
+    @Override // fsa
+    public final ClickableSpan a(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
         }
-        findItem.setVisible((((opb) this.c).k0 == null || ((String) this.b) == null || yg9.c0().contains((String) this.b)) ? false : true);
+        int paddingLeft = i - getPaddingLeft();
+        int paddingTop = i2 - getPaddingTop();
+        int lineForVertical = layout.getLineForVertical(paddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = getLayout().getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !gl.B1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        CharSequence r;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (((gv3) obj).H(menuItem.getItemId())) {
-                    actionMode.finish();
+    @Override // fsa, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        if (!this.a0) {
+            canvas.translate(this.b0 ? 0.0f : getPaddingLeft(), this.c0 ? 0.0f : getPaddingTop());
+        }
+        if (this.V.g(canvas)) {
+            invalidate();
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        p76 p76Var = this.V;
+        if (p76Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (a != null && motionEvent.getAction() == 0) {
+                t76 t76Var = new t76(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.W = t76Var;
+                p76Var.a(t76Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.W.i);
+                int spanEnd = spannableString.getSpanEnd(this.W.i);
+                i76 b = this.W.b();
+                b.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b);
+                gl.e3(new tm3(this, t76Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                p76Var.e(true);
+                t76 t76Var2 = this.W;
+                if (t76Var2 != null && (characterStyle = t76Var2.i) == a) {
+                    if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.W = null;
                     return true;
                 }
-                try {
-                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
-                } catch (Exception unused) {
-                    return true;
-                }
-            default:
-                opb opbVar = (opb) obj;
-                bab babVar = opbVar.m0;
-                if (opbVar.w()) {
-                    int itemId = menuItem.getItemId();
-                    if (itemId == 16908321) {
-                        if (opbVar.w() && opbVar.a()) {
-                            if (!opbVar.B()) {
-                                CharSequence q = opbVar.q();
-                                if (q != null) {
-                                    hm.g(q);
-                                }
-                            }
-                            opbVar.t();
-                            opbVar.e(true);
-                            l3f l3fVar = opbVar.D;
-                            if (l3fVar != null) {
-                                l3fVar.b();
-                            }
-                        }
-                    } else if (itemId == 16908319) {
-                        if (!opbVar.I() && (r = opbVar.r(opbVar.W, false)) != null) {
-                            opbVar.u = 0;
-                            opbVar.v = r.length();
-                            opbVar.t();
-                            opbVar.v();
-                            hm.r(babVar);
-                            hm.c3(babVar);
-                        }
-                    } else if (itemId == 3) {
-                        if (opbVar.k0 != null) {
-                            String language = nd6.D0().y.getLanguage();
-                            xt xtVar = opbVar.k0;
-                            CharSequence q2 = opbVar.q();
-                            String str = (String) this.b;
-                            bab babVar2 = new bab(this, (byte) 20);
-                            o oVar = xtVar.a;
-                            s6c.R0(oVar.M, oVar.N, str, language, q2, null, babVar2);
-                        }
-                        opbVar.t();
-                    } else if (itemId == R.id.menu_quote) {
-                        if (opbVar.w()) {
-                            jpb jpbVar = opbVar.W;
-                            s67 messageObject = jpbVar instanceof bd2 ? ((bd2) jpbVar).getMessageObject() : null;
-                            if (messageObject != null && opbVar.q() != null) {
-                                opbVar.H(opbVar.u, opbVar.v, messageObject);
-                                opbVar.e(true);
-                            }
-                        }
-                        opbVar.t();
-                    } else if (itemId == 16908320) {
-                        opbVar.C();
-                        opbVar.t();
-                    } else if (itemId == 16908322) {
-                        opbVar.G();
-                        opbVar.t();
-                    } else {
-                        opbVar.e(false);
-                    }
-                }
-                return true;
+                this.W = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                p76Var.e(true);
+                this.W = null;
+            }
         }
+        return this.W != null || super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                ((gv3) this.c).F();
-                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
-            default:
-                menu.add(0, android.R.id.copy, 0, android.R.string.copy);
-                menu.add(0, R.id.menu_quote, 1, nd6.M0(2131746135, null));
-                menu.add(0, 3, 2, nd6.M0(2131743579, null));
-                menu.add(0, android.R.id.cut, 3, android.R.string.cut);
-                menu.add(0, android.R.id.paste, 4, android.R.string.paste);
-                menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);
-                return true;
-        }
+    @Override // fsa
+    public void setDisablePaddingsOffset(boolean z) {
+        this.a0 = z;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        switch (this.a) {
-            case 0:
-                ((gv3) this.c).E();
-                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
-                break;
-        }
+    @Override // fsa
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.b0 = z;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        Context context;
-        ClipboardManager clipboardManager;
-        boolean z;
-        opb opbVar;
-        jpb jpbVar;
-        switch (this.a) {
-            case 0:
-                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
-            default:
-                MenuItem findItem = menu.findItem(R.id.menu_quote);
-                if (findItem != null) {
-                    findItem.setVisible(((opb) this.c).d());
-                }
-                MenuItem findItem2 = menu.findItem(android.R.id.copy);
-                if (findItem2 != null) {
-                    findItem2.setVisible(((opb) this.c).a());
-                }
-                MenuItem findItem3 = menu.findItem(android.R.id.selectAll);
-                if (findItem3 != null && (jpbVar = (opbVar = (opb) this.c).W) != null) {
-                    CharSequence r = opbVar.r(jpbVar, false);
-                    if (!((opb) this.c).a()) {
-                        findItem3.setVisible(false);
-                    } else if (((opb) this.c).i()) {
-                        findItem3.setVisible(true);
-                    } else {
-                        opb opbVar2 = (opb) this.c;
-                        if (opbVar2.Z || (opbVar2.u <= 0 && opbVar2.v >= r.length() - 1)) {
-                            findItem3.setVisible(false);
-                        } else {
-                            findItem3.setVisible(true);
-                        }
-                    }
-                }
-                MenuItem findItem4 = menu.findItem(android.R.id.cut);
-                if (findItem4 != null) {
-                    findItem4.setVisible(((opb) this.c) instanceof vk9);
-                }
-                MenuItem findItem5 = menu.findItem(android.R.id.paste);
-                if (findItem5 != null) {
-                    opb opbVar3 = (opb) this.c;
-                    if (opbVar3 instanceof vk9) {
-                        try {
-                            npb npbVar = opbVar3.C;
-                            context = npbVar != null ? npbVar.getContext() : a.b;
-                        } catch (Exception unused) {
-                        }
-                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
-                            if (clipboardManager.hasPrimaryClip()) {
-                                z = true;
-                                findItem5.setVisible(z);
-                            }
-                        }
-                    }
-                    z = false;
-                    findItem5.setVisible(z);
-                }
-                opb opbVar4 = (opb) this.c;
-                if (opbVar4.k0 == null || opbVar4.q() == null) {
-                    this.b = null;
-                    b(menu);
-                } else {
-                    jue.b(((opb) this.c).q().toString(), new apb(this, menu), new apb(this, menu), false);
-                }
-                return true;
-        }
+    @Override // fsa
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.c0 = z;
     }
 
-    public dv3(gv3 gv3Var, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = gv3Var;
-        this.b = callback;
-    }
-
-    private final void a(ActionMode actionMode) {
+    @Override // fsa, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

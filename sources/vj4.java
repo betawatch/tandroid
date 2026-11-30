@@ -1,89 +1,64 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vj4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wj4 b;
+public final class vj4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public /* synthetic */ vj4(wj4 wj4Var, byte b) {
-        this.a = b;
-        this.b = wj4Var;
+    public vj4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
+        int i = tfb.a;
+        vye.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
+        this.b = str;
+        this.a = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
+        this.g = str7;
+        this.h = str8;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        ib0 x;
-        ib0 j;
-        int i;
-        byte b = this.a;
-        wj4 wj4Var = this.b;
-        switch (b) {
-            case 0:
-                wj4Var.c();
-                return;
-            case 1:
-                wj4Var.c();
-                return;
-            default:
-                synchronized (wj4.l) {
-                    oj4 oj4Var = wj4Var.a;
-                    oj4Var.a();
-                    nz6 e = nz6.e(oj4Var.a);
-                    try {
-                        x = wj4Var.c.x();
-                    } finally {
-                        if (e != null) {
-                            e.F();
-                        }
-                    }
-                }
-                try {
-                    int i2 = x.b;
-                    if (!(i2 == 5)) {
-                        if (!(i2 == 3)) {
-                            if (wj4Var.d.a(x)) {
-                                j = wj4Var.d(x);
-                                wj4Var.g(j);
-                                wj4Var.b(x, j);
-                                if (j.b == 4) {
-                                    wj4Var.m(j.a);
-                                }
-                                i = j.b;
-                                if (i != 5) {
-                                    wj4Var.k(new yj4());
-                                    return;
-                                } else if (i == 2 || i == 1) {
-                                    wj4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
-                                    return;
-                                } else {
-                                    wj4Var.l(j);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    j = wj4Var.j(x);
-                    wj4Var.g(j);
-                    wj4Var.b(x, j);
-                    if (j.b == 4) {
-                    }
-                    i = j.b;
-                    if (i != 5) {
-                    }
-                } catch (yj4 e2) {
-                    wj4Var.k(e2);
-                    return;
-                }
+    public static vj4 a(Context context) {
+        vn4 vn4Var = new vn4(context, (byte) 27);
+        String C = vn4Var.C("google_app_id");
+        if (TextUtils.isEmpty(C)) {
+            return null;
         }
+        return new vj4(C, vn4Var.C("google_api_key"), vn4Var.C("firebase_database_url"), vn4Var.C("ga_trackingId"), vn4Var.C("gcm_defaultSenderId"), vn4Var.C("google_storage_bucket"), vn4Var.C("recaptcha_site_key"), vn4Var.C("project_id"));
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vj4)) {
+            return false;
+        }
+        vj4 vj4Var = (vj4) obj;
+        return Objects.equals(this.b, vj4Var.b) && Objects.equals(this.a, vj4Var.a) && Objects.equals(this.c, vj4Var.c) && Objects.equals(this.d, vj4Var.d) && Objects.equals(this.e, vj4Var.e) && Objects.equals(this.f, vj4Var.f) && Objects.equals(this.g, vj4Var.g) && Objects.equals(this.h, vj4Var.h);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a, this.c, this.d, this.e, this.f, this.g, this.h);
+    }
+
+    public final String toString() {
+        rn4 rn4Var = new rn4(this);
+        rn4Var.a(this.b, "applicationId");
+        rn4Var.a(this.a, "apiKey");
+        rn4Var.a(this.c, "databaseUrl");
+        rn4Var.a(this.e, "gcmSenderId");
+        rn4Var.a(this.f, "storageBucket");
+        rn4Var.a(this.g, "recaptchaSiteKey");
+        rn4Var.a(this.h, "projectId");
+        return rn4Var.toString();
     }
 }

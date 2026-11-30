@@ -1,42 +1,38 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lw5 implements Iterator {
-    public static final lw5 a;
-    public static final /* synthetic */ lw5[] b;
+public final class lw5 extends jw5 {
+    public final tw5 e;
+    public final mw5 f;
+    public final gh2 h;
+    public final Object n;
 
-    static {
-        lw5 lw5Var = new lw5("INSTANCE", 0);
-        a = lw5Var;
-        b = new lw5[]{lw5Var};
+    public lw5(tw5 tw5Var, mw5 mw5Var, gh2 gh2Var, Object obj) {
+        this.e = tw5Var;
+        this.f = mw5Var;
+        this.h = gh2Var;
+        this.n = obj;
     }
 
-    public static lw5 valueOf(String str) {
-        return (lw5) Enum.valueOf(lw5.class, str);
-    }
-
-    public static lw5[] values() {
-        return (lw5[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
+    @Override // jw5
+    public final boolean k() {
         return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        kze.o("no calls to next() since the last call to remove()", false);
+    @Override // jw5
+    public final void l(Throwable th) {
+        gh2 gh2Var = this.h;
+        gh2 E = tw5.E(gh2Var);
+        tw5 tw5Var = this.e;
+        mw5 mw5Var = this.f;
+        Object obj = this.n;
+        if (E == null || !tw5Var.O(mw5Var, E, obj)) {
+            mw5Var.a.c(new j86(2), 2);
+            gh2 E2 = tw5.E(gh2Var);
+            if (E2 == null || !tw5Var.O(mw5Var, E2, obj)) {
+                tw5Var.f(tw5Var.p(mw5Var, obj));
+            }
+        }
     }
 }

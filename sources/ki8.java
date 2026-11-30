@@ -1,54 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class ki8 {
-    public static final ki8 b = new ji8().b();
-    public static final String c;
-    public final pl4 a;
+    public static final ki8 c;
+    public final String a;
+    public final ji8 b;
 
     static {
-        String str = ifc.a;
-        c = "0";
+        new ki8("");
+        c = new ki8("preload");
     }
 
-    public ki8(pl4 pl4Var) {
-        this.a = pl4Var;
+    public ki8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new ji8() : null;
     }
 
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            pl4 pl4Var = this.a;
-            if (i >= pl4Var.a.size()) {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
-            arrayList.add(Integer.valueOf(pl4Var.a(i)));
-            i++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ki8) {
-            return this.a.equals(((ki8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final synchronized LogSessionId a() {
+        ji8 ji8Var;
+        ji8Var = this.b;
+        ji8Var.getClass();
+        return ji8Var.a;
     }
 }

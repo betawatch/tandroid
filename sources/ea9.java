@@ -1,12 +1,12 @@
 // default package
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class ea9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
-    }
+public final class ea9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

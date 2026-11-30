@@ -1,99 +1,142 @@
 // default package
 
-import java.math.BigInteger;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class xu9 {
-    public static byte[] a(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length > 256) {
-            byte[] bArr = new byte[256];
-            System.arraycopy(byteArray, 1, bArr, 0, 256);
-            return bArr;
+public class xu9 implements Iterable {
+    public uu9 a;
+    public uu9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
+    
+        if (r1.hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
+    
+        if (((tu9) r6).hasNext() != false) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
+    
+        return true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
+    
+        return false;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (byteArray.length >= 256) {
-            return byteArray;
+        if (!(obj instanceof xu9)) {
+            return false;
         }
-        byte[] bArr2 = new byte[256];
-        System.arraycopy(byteArray, 0, bArr2, 256 - byteArray.length, byteArray.length);
-        for (int i = 0; i < 256 - byteArray.length; i++) {
-            bArr2[i] = 0;
+        xu9 xu9Var = (xu9) obj;
+        if (this.d != xu9Var.d) {
+            return false;
         }
-        return bArr2;
+        Iterator it = iterator();
+        Iterator it2 = xu9Var.iterator();
+        while (true) {
+            tu9 tu9Var = (tu9) it;
+            if (!tu9Var.hasNext()) {
+                break;
+            }
+            tu9 tu9Var2 = (tu9) it2;
+            if (!tu9Var2.hasNext()) {
+                break;
+            }
+            Map.Entry entry = (Map.Entry) tu9Var.next();
+            Object next = tu9Var2.next();
+            if (entry == null) {
+                if (next != null) {
+                    break;
+                }
+            } else if (!entry.equals(next)) {
+                break;
+            }
+        }
+        return false;
     }
 
-    public static byte[] b(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-        Pattern pattern = Utilities.a;
-        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
-            return null;
+    public uu9 h(Object obj) {
+        uu9 uu9Var = this.a;
+        while (uu9Var != null && !uu9Var.a.equals(obj)) {
+            uu9Var = uu9Var.c;
         }
-        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-        a(valueOf);
-        return a(valueOf.modPow(new BigInteger(1, c(bArr, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)), new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p)));
+        return uu9Var;
     }
 
-    public static byte[] c(byte[] bArr, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        byte[] bArr2 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1;
-        byte[] q = Utilities.q(bArr2, bArr, bArr2);
-        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        byte[] m = Utilities.m(Utilities.q(bArr3, q, bArr3), tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1);
-        byte[] bArr4 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2;
-        return Utilities.q(bArr4, m, bArr4);
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            tu9 tu9Var = (tu9) it;
+            if (!tu9Var.hasNext()) {
+                return i;
+            }
+            i += ((Map.Entry) tu9Var.next()).hashCode();
+        }
     }
 
-    public static TLRPC.TL_inputCheckPasswordSRP d(byte[] bArr, long j, byte[] bArr2, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-        if (bArr == null || bArr2 == null || bArr2.length == 0) {
+    public Object i(Object obj) {
+        uu9 h = h(obj);
+        if (h == null) {
             return null;
         }
-        byte[] bArr3 = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p;
-        int i = tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g;
-        Pattern pattern = Utilities.a;
-        if (!ConnectionsManager.native_isGoodPrime(bArr3, i)) {
-            return null;
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            Iterator it = weakHashMap.keySet().iterator();
+            while (it.hasNext()) {
+                ((wu9) it.next()).a(h);
+            }
         }
-        BigInteger valueOf = BigInteger.valueOf(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.g);
-        byte[] a = a(valueOf);
-        BigInteger bigInteger = new BigInteger(1, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-        BigInteger bigInteger2 = new BigInteger(1, Utilities.q(tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p, a));
-        BigInteger bigInteger3 = new BigInteger(1, bArr);
-        byte[] bArr4 = new byte[256];
-        Utilities.b.nextBytes(bArr4);
-        BigInteger bigInteger4 = new BigInteger(1, bArr4);
-        byte[] a2 = a(valueOf.modPow(bigInteger4, bigInteger));
-        BigInteger bigInteger5 = new BigInteger(1, bArr2);
-        BigInteger bigInteger6 = BigInteger.ZERO;
-        if (bigInteger5.compareTo(bigInteger6) <= 0 || bigInteger5.compareTo(bigInteger) >= 0) {
-            return null;
+        uu9 uu9Var = h.d;
+        uu9 uu9Var2 = h.c;
+        if (uu9Var != null) {
+            uu9Var.c = uu9Var2;
+        } else {
+            this.a = uu9Var2;
         }
-        byte[] a3 = a(bigInteger5);
-        BigInteger bigInteger7 = new BigInteger(1, Utilities.q(a2, a3));
-        if (bigInteger7.compareTo(bigInteger6) == 0) {
-            return null;
+        uu9 uu9Var3 = h.c;
+        if (uu9Var3 != null) {
+            uu9Var3.d = uu9Var;
+        } else {
+            this.b = uu9Var;
         }
-        BigInteger subtract = bigInteger5.subtract(bigInteger2.multiply(valueOf.modPow(bigInteger3, bigInteger)).mod(bigInteger));
-        if (subtract.compareTo(bigInteger6) < 0) {
-            subtract = subtract.add(bigInteger);
+        h.c = null;
+        h.d = null;
+        return h.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        tu9 tu9Var = new tu9(this.a, this.b, (byte) 0);
+        this.c.put(tu9Var, Boolean.FALSE);
+        return tu9Var;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            tu9 tu9Var = (tu9) it;
+            if (!tu9Var.hasNext()) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(((Map.Entry) tu9Var.next()).toString());
+            if (tu9Var.hasNext()) {
+                sb.append(", ");
+            }
         }
-        if (!Utilities.w(subtract, bigInteger)) {
-            return null;
-        }
-        byte[] o = Utilities.o(r1.length, a(subtract.modPow(bigInteger4.add(bigInteger7.multiply(bigInteger3)), bigInteger)));
-        byte[] o2 = Utilities.o(r3.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.p);
-        byte[] o3 = Utilities.o(a.length, a);
-        for (int i2 = 0; i2 < o2.length; i2++) {
-            o2[i2] = (byte) (o3[i2] ^ o2[i2]);
-        }
-        TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordSRP();
-        tL_inputCheckPasswordSRP.M1 = Utilities.q(o2, Utilities.o(r5.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt1), Utilities.o(r2.length, tL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow.salt2), a2, a3, o);
-        tL_inputCheckPasswordSRP.A = a2;
-        tL_inputCheckPasswordSRP.srp_id = j;
-        return tL_inputCheckPasswordSRP;
     }
 }

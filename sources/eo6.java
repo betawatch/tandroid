@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.os.Handler;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface eo6 {
-    public static final iaf z = new iaf((byte) 21);
+public final class eo6 {
+    public final Context a;
+    public boolean b;
+    public vj0 c;
+    public short d;
+    public Handler e;
+    public w64 f;
+    public byte g;
 
-    long a();
-
-    long c();
-
-    boolean next();
+    public eo6(Context context) {
+        this.a = context;
+        this.c = new vj0(context, (byte) 2);
+    }
 }

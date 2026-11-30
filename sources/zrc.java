@@ -1,32 +1,85 @@
 // default package
 
 import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zrc implements Runnable {
+public final /* synthetic */ class zrc implements gfc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dsc b;
+    public final /* synthetic */ otc b;
 
-    public /* synthetic */ zrc(dsc dscVar, byte b) {
+    public /* synthetic */ zrc(otc otcVar, byte b) {
         this.a = b;
-        this.b = dscVar;
+        this.b = otcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // gfc
+    public final void a(Object obj) {
         byte b = this.a;
-        dsc dscVar = this.b;
+        byte b2 = 3;
+        otc otcVar = this.b;
         switch (b) {
             case 0:
-                dm1 dm1Var = dscVar.a;
-                if (dm1Var.getParent() instanceof View) {
-                    ((View) dm1Var.getParent()).invalidate();
+                Boolean bool = (Boolean) obj;
+                otcVar.E0.setClickable(!bool.booleanValue());
+                otcVar.F0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    otcVar.f0 = 1;
+                    otcVar.s0.setPosition(1);
+                    otcVar.s0.post(new wrc(otcVar, b2));
                     break;
                 }
                 break;
+            case 1:
+                otcVar.l0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                hcc[] hccVarArr = otcVar.u0;
+                hcc hccVar = hccVarArr[1];
+                if (hccVar != null) {
+                    otc.b1(hccVar, true);
+                    hccVarArr[1].y0(0);
+                    hccVarArr[1].post(new wrc(otcVar, b2));
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (otcVar.D0 != floatValue) {
+                    otcVar.D0 = floatValue;
+                    float x = dp1.x(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = otcVar.C0.getChildCount();
+                        drb drbVar = otcVar.C0;
+                        if (i >= childCount) {
+                            drbVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            otcVar.C0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = drbVar.getChildAt(i);
+                            childAt.setAlpha(x);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                otcVar.E0((String) obj);
+                break;
             default:
-                dscVar.p();
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!otcVar.isFinished) {
+                    if (user != null) {
+                        otcVar.presentFragment(new zwc(user));
+                        break;
+                    } else {
+                        gl.d3(new wrc(otcVar, (byte) 9));
+                        break;
+                    }
+                }
                 break;
         }
     }

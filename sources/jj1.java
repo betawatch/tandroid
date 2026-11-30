@@ -1,143 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class jj1 implements xt4 {
-    public final sy2 a;
-    public final int b;
-    public final x11 c;
-    public final /* synthetic */ byte d;
-    public final Object e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class jj1 extends FrameLayout {
+    public final kqb a;
+    public final fm b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    public jj1(Object obj, sy2 sy2Var, int i, x11 x11Var, byte b) {
-        this.d = b;
-        this.a = sy2Var;
-        this.b = i;
-        this.c = x11Var;
-        this.e = obj;
+    public jj1(Context context, kqb kqbVar) {
+        super(context);
+        this.a = kqbVar;
+        LinearLayout j = ck9.j(context, 1);
+        addView(j, que.d(-1, -2.0f, ep7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        nrb.X(textView, pqb.G6, kqbVar);
+        j.addView(textView, que.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        nrb.X(textView2, pqb.y6, kqbVar);
+        j.addView(textView2, que.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        fm fmVar = new fm(context);
+        this.b = fmVar;
+        fmVar.setTypeface(gl.o());
+        fmVar.setTextSize(1, 13.0f);
+        addView(fmVar, que.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
-    @Override // xt4
-    public final pn4 D(int i, x11 x11Var) {
-        x11 x11Var2;
-        sy2 sy2Var = this.a;
-        sy2Var.getClass();
-        x11 x11Var3 = x11.a;
-        x11 x11Var4 = this.c;
-        int i2 = this.b;
-        if (x11Var != x11Var3) {
-            x11Var2 = x11Var;
-        } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            }
-                        }
-                    }
-                }
-                i = i2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.f) {
+            kqb kqbVar = this.a;
+            Paint d = kqbVar != null ? kqbVar.d("paintDivider") : pqb.j0;
+            if (d != null) {
+                canvas.drawLine(sc6.a0 ? 0.0f : gl.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(17.0f) : 0), getMeasuredHeight() - 1, d);
             }
-            x11Var2 = x11Var4;
-        }
-        if (sy2Var.equals(sy2Var) && i == i2 && x11Var2 == x11Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return new jj1((i93) obj, sy2Var, i, x11Var2, (byte) 0);
-            default:
-                return new jj1((pn4) obj, sy2Var, i, x11Var2, (byte) 1);
         }
     }
 
-    public final Object a(qn4 qn4Var, fy2 fy2Var) {
-        Object b = nhe.b(new hj1(qn4Var, this, null, (byte) 0), fy2Var);
-        return b == bz2.a ? b : icc.a;
-    }
-
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        z34 z34Var = z34.a;
-        sy2 sy2Var = this.a;
-        if (sy2Var != z34Var) {
-            arrayList.add("context=" + sy2Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        x11 x11Var = x11.a;
-        x11 x11Var2 = this.c;
-        if (x11Var2 != x11Var) {
-            arrayList.add("onBufferOverflow=" + x11Var2);
-        }
-        return getClass().getSimpleName() + '[' + zm2.f(arrayList, ", ", null, null, null, 62) + ']';
-    }
-
-    @Override // pn4
-    public final Object j(qn4 qn4Var, fy2 fy2Var) {
-        Object a;
-        switch (this.d) {
-            case 1:
-                int i = this.b;
-                bz2 bz2Var = bz2.a;
-                icc iccVar = icc.a;
-                if (i == -3) {
-                    sy2 context = fy2Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    eo2 eo2Var = new eo2((byte) 2);
-                    sy2 sy2Var = this.a;
-                    sy2 plus = !((Boolean) sy2Var.fold(bool, eo2Var)).booleanValue() ? context.plus(sy2Var) : wge.a(context, sy2Var, false);
-                    if (pt5.a(plus, context)) {
-                        a = ((pn4) this.e).j(qn4Var, fy2Var);
-                        if (a != bz2Var) {
-                            a = iccVar;
-                        }
-                        if (a != bz2Var) {
-                            return iccVar;
-                        }
-                    } else {
-                        yk2 yk2Var = yk2.b;
-                        if (pt5.a(plus.get(yk2Var), context.get(yk2Var))) {
-                            sy2 context2 = fy2Var.getContext();
-                            if (!(qn4Var instanceof waa)) {
-                                qn4Var = new bo4(qn4Var, context2);
-                            }
-                            a = wyd.a(plus, qn4Var, lld.b(plus), new ij1(this, null, (byte) 1), fy2Var);
-                            if (a != bz2Var) {
-                                return iccVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(qn4Var, fy2Var);
-                if (a != bz2Var) {
-                    return iccVar;
-                }
-                return a;
-            default:
-                return a(qn4Var, fy2Var);
-        }
-    }
-
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return "block[" + ((i93) obj) + "] -> " + b();
-            default:
-                return ((pn4) obj) + " -> " + b();
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

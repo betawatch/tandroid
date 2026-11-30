@@ -1,43 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ng1 extends fc2 {
-    public int W;
-    public vs0 X;
-    public final /* synthetic */ wg1 Y;
+import android.content.Context;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ng1(wg1 wg1Var, u99 u99Var, wqb wqbVar) {
-        super(null, u99Var, wqbVar);
-        this.Y = wg1Var;
-        this.W = -1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ng1 extends sac {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        sac.h(new ng1());
     }
 
-    @Override // fc2, hd3
-    public final void N() {
-        super.N();
-        vs0 vs0Var = this.X;
-        if (vs0Var != null) {
-            hm.r(vs0Var);
-        }
-        vs0 vs0Var2 = new vs0(this, (byte) 26);
-        this.X = vs0Var2;
-        hm.c3(vs0Var2);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        og1 og1Var = (og1) view;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        og1Var.setText(charSequence);
+        og1Var.r.setText(charSequence2);
     }
 
-    @Override // fc2
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(wg1.S0, this.W, false);
-        }
-        vs0 vs0Var = this.X;
-        if (vs0Var != null) {
-            hm.r(vs0Var);
-            this.X = null;
-        }
-        if (f21.a) {
-            fd4.b("admin logs chatItemAnimator disable notifications");
-        }
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new og1(context, kqbVar);
+    }
+
+    @Override // sac
+    public final boolean f() {
+        return false;
     }
 }

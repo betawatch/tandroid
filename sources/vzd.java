@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vzd implements et7 {
-    public static final vzd a = new vzd();
+import java.util.Arrays;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class vzd {
+    public final adf a;
+    public final Boolean b;
+    public final bkf c;
+
+    public /* synthetic */ vzd(ewd ewdVar) {
+        this.a = (adf) ewdVar.b;
+        this.b = (Boolean) ewdVar.c;
+        this.c = (bkf) ewdVar.d;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof vzd)) {
+            return false;
+        }
+        vzd vzdVar = (vzd) obj;
+        return txe.a(this.a, vzdVar.a) && txe.a(this.b, vzdVar.b) && txe.a(null, null) && txe.a(this.c, vzdVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

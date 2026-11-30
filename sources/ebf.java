@@ -1,49 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ebf extends umf {
-    private static final ebf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private cnf zzi;
-    private cnf zzj;
-    private String zzk;
-
-    static {
-        ebf ebfVar = new ebf();
-        zzb = ebfVar;
-        umf.e(ebf.class, ebfVar);
+public abstract class ebf {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
+        }
+        throw twe.c();
     }
 
-    public ebf() {
-        qof qofVar = qof.d;
-        this.zzi = qofVar;
-        this.zzj = qofVar;
-        this.zzk = "";
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw twe.c();
+        }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
     }
 
-    @Override // umf
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw twe.c();
         }
-        if (i2 == 2) {
-            return new rof(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", vi7.h, "zzf", "zzg", yk2.r, "zzh", "zzi", xgf.class, "zzj", xgf.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new ebf();
-        }
-        if (i2 == 4) {
-            return new vge(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

@@ -1,101 +1,101 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.media.AudioAttributes;
+import android.os.Build;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class nz extends v2b {
-    public final /* synthetic */ tz n0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class nz {
+    public static final nz i = new nz(0, 0, 1, 1, false, 0, true);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final boolean g;
+    public AudioAttributes h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz(tz tzVar, Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        this.n0 = tzVar;
+    static {
+        String str = xec.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override // v2b
-    public final boolean d(float f) {
-        byte b = 0;
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
-        }
-        tz tzVar = this.n0;
-        Context context = tzVar.getContext();
-        Activity W = hm.W(context);
-        e Q = LaunchActivity.Q();
-        if (W != null) {
-            W.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tzVar.J0, context);
-        String M0 = nd6.M0(2131750272, null);
-        ie ieVar = alertDialog$Builder.a;
-        ieVar.S = M0;
-        ieVar.U = nd6.a0(null, null, 2131750271, Integer.valueOf(tzVar.g2.d.gifts_per_round));
-        pz pzVar = new pz(context, tzVar.J0, b10.e(context, R.drawable.star_small_inner));
-        pzVar.setTextSize(1, 18.0f);
-        asb.X(pzVar, brb.j5, tzVar.J0);
-        asb.l(pzVar, 34, brb.Oi, tzVar.J0);
-        pzVar.setHintText(nd6.M0(2131750270, null));
-        pzVar.setFocusable(true);
-        byte b2 = 2;
-        pzVar.setInputType(2);
-        pzVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        asb.F(pzVar, brb.k6, brb.l6, brb.p7, tzVar.J0);
-        pzVar.setImeOptions(268435462);
-        pzVar.setBackgroundDrawable(null);
-        pzVar.l1 = hm.L(24.0f);
-        pzVar.setPadding(hm.L(24.0f), hm.L(6.0f), 0, hm.L(6.0f));
-        pzVar.addTextChangedListener(new qz(tzVar, viewArr, b));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(pzVar, dve.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        ieVar.a = hm.L(300.0f);
-        alertDialog$Builder.j(nd6.M0(2131750274, null), new o(tzVar, pzVar, (byte) 15));
-        alertDialog$Builder.g(nd6.M0(2131752538, null), new bh((byte) 29));
-        ie[] ieVarArr = {ieVar};
-        if (Q != null) {
-            hm.U2(W, Q.getClassGuid());
-        }
-        ieVarArr[0].setOnDismissListener(new dg(pzVar, Q, W, b2));
-        ieVarArr[0].setOnShowListener(new ih(pzVar, (byte) 1));
-        ieVarArr[0].show();
-        View c = ieVarArr[0].c(-1);
-        viewArr[0] = c;
-        c.setAlpha(0.6f);
-        ieVarArr[0].k0 = false;
-        pzVar.setSelection(pzVar.getText().length());
-        return true;
+    public nz(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.e = i6;
+        this.f = z;
+        this.g = z2;
     }
 
-    @Override // v2b, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - hm.L(48.0f)) {
-            return false;
+    public static nz a(Bundle bundle) {
+        String str = j;
+        int i2 = bundle.containsKey(str) ? bundle.getInt(str) : 0;
+        String str2 = k;
+        int i3 = bundle.containsKey(str2) ? bundle.getInt(str2) : 0;
+        String str3 = l;
+        int i4 = bundle.containsKey(str3) ? bundle.getInt(str3) : 1;
+        String str4 = m;
+        int i5 = bundle.containsKey(str4) ? bundle.getInt(str4) : 1;
+        String str5 = n;
+        int i6 = bundle.containsKey(str5) ? bundle.getInt(str5) : 0;
+        String str6 = o;
+        boolean z = bundle.containsKey(str6) ? bundle.getBoolean(str6) : false;
+        String str7 = p;
+        return new nz(i2, i3, i4, i5, z, i6, bundle.containsKey(str7) ? bundle.getBoolean(str7) : true);
+    }
+
+    public final AudioAttributes b() {
+        AudioAttributes audioAttributes = this.h;
+        if (audioAttributes != null) {
+            return audioAttributes;
         }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
+        AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            rr.p(usage, this.d);
+            rr.t(usage, this.g);
+        }
+        if (i2 >= 32) {
+            mz.b(usage, this.e);
+            mz.a(usage, this.f);
+        }
+        AudioAttributes build = usage.build();
+        this.h = build;
+        return build;
     }
 
-    @Override // v2b
-    public final void e(int i) {
-        this.n0.b1(i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && nz.class == obj.getClass()) {
+            nz nzVar = (nz) obj;
+            if (this.a == nzVar.a && this.b == nzVar.b && this.c == nzVar.c && this.d == nzVar.d && this.e == nzVar.e && this.f == nzVar.f && this.g == nzVar.g) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // v2b
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.b1(i);
+    public final int hashCode() {
+        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
     }
 }

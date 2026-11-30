@@ -1,37 +1,26 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fw8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class fw8 extends kxa {
+    public final /* synthetic */ byte y3;
+    public final /* synthetic */ gw8 z3;
 
-    public /* synthetic */ fw8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fw8(gw8 gw8Var, Context context, int i, long j, kqb kqbVar, byte b) {
+        super(context, i, j, kqbVar, null);
+        this.y3 = b;
+        this.z3 = gw8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+    @Override // kxa, nx0, ag0
+    public final e31 j() {
+        byte b = this.y3;
+        gw8 gw8Var = this.z3;
         switch (b) {
-            case 0:
-                profileActivity.n3(true);
-                break;
-            case 1:
-                profileActivity.n3(true);
-                break;
-            default:
-                vt8 vt8Var = profileActivity.O;
-                if (vt8Var != null) {
-                    vt8Var.f1(14);
-                    profileActivity.n3(false);
-                    break;
-                }
-                break;
         }
+        return e31.b0(gw8Var.a.a);
     }
 }

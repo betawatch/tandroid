@@ -1,55 +1,53 @@
 // default package
 
-import android.util.Property;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qy1 extends Property {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class qy1 implements gj, ed {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qy1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public /* synthetic */ qy1(ty1 ty1Var, View view, Object obj, String str, Object obj2, rp6 rp6Var, boolean z) {
+        this.c = ty1Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = rp6Var;
+        this.b = z;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((bd2) obj).xd);
-            case 2:
-                return Float.valueOf(((uf8) obj).a);
-            case 3:
-                return Float.valueOf(((x69) obj).w);
-            default:
-                return Float.valueOf(((wtb) obj).h);
-        }
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        kg2 kg2Var = (kg2) this.c;
+        TLRPC.User user = (TLRPC.User) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        kg2Var.getClass();
+        kg2Var.w0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, kg2Var.e1 == 1 ? 0 : 1, false);
     }
 
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                break;
-            case 1:
-                ((bd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                break;
-            case 2:
-                ((uf8) obj).b(((Float) obj2).floatValue());
-                break;
-            case 3:
-                ((x69) obj).setTransitionProgress(((Float) obj2).floatValue());
-                break;
-            default:
-                wtb wtbVar = (wtb) obj;
-                wtbVar.h = ((Float) obj2).floatValue();
-                wtbVar.invalidate();
-                break;
-        }
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
+        ((ty1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (rp6) this.h, this.b);
+    }
+
+    public /* synthetic */ qy1(kg2 kg2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = kg2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

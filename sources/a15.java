@@ -1,50 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class a15 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
+import android.content.Context;
+import android.os.Looper;
+import com.google.android.gms.common.api.Scope;
+import java.util.Iterator;
+import java.util.Set;
 
-    public a15(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class a15 extends hg0 {
+    public final Set E;
 
-    public final boolean a() {
-        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
-            return false;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public a15(int i, h15 h15Var, i15 i15Var, f0c f0cVar, Context context, Looper looper) {
+        super(context, looper, r5, i, new r29((Object) h15Var, (byte) 25), new t29(i15Var, (byte) 22), (String) f0cVar.e);
+        xgf xgfVar;
+        synchronized (xgf.g) {
+            xgf xgfVar2 = xgf.h;
+            if (xgfVar2 == null) {
+                xgfVar2 = new xgf(context.getApplicationContext(), context.getMainLooper());
+                xgf.h = xgfVar2;
+            }
+            xgfVar = xgfVar2;
         }
-        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
-    }
-
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        return f == f2 && this.h == f2;
-    }
-
-    public a15(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+        Object obj = f15.d;
+        vye.h(h15Var);
+        vye.h(i15Var);
+        Set set = (Set) f0cVar.b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            if (!set.contains((Scope) it.next())) {
+                wtb.i("Expanding scopes is not permitted, use implied scopes instead");
+                throw null;
+            }
+        }
+        this.E = set;
     }
 }

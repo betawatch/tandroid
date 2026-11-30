@@ -1,100 +1,103 @@
 // default package
 
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class l28 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final Object b;
-    public String c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ z28 b;
 
-    public l28(yn2 yn2Var) {
-        this.a = (byte) 3;
-        this.d = yn2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    public /* synthetic */ l28(z28 z28Var, byte b) {
+        this.a = b;
+        this.b = z28Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b7  */
     @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
+        boolean z;
+        String str;
+        int indexOf;
         byte b = this.a;
-        boolean z = true;
-        Object obj = this.b;
-        Object obj2 = this.d;
+        z28 z28Var = this.b;
         switch (b) {
             case 0:
-                ((j38) obj2).P0((EditTextBoldCursor) obj, this.c, editable, false);
-                break;
-            case 1:
-                j38 j38Var = (j38) obj2;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < editable.length()) {
-                        char charAt = editable.charAt(i2);
-                        if ((charAt >= '0' && charAt <= '9') || ((charAt >= 'a' && charAt <= 'z') || ((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
-                            i2++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !j38Var.v0) {
-                    editTextBoldCursor.setErrorText(nd6.M0(2131747144, null));
-                    break;
-                } else {
-                    j38Var.u0[intValue] = z;
-                    j38Var.P0(editTextBoldCursor, this.c, editable, false);
+                if (!z28Var.a1 && z28Var.U0 != 0 && z28Var.Z[0].length() == z28Var.U0) {
+                    z28Var.M.callOnClick();
                     break;
                 }
-                break;
-            case 2:
-                ((j38) obj2).P0((EditTextBoldCursor) obj, this.c, editable, false);
                 break;
             default:
-                yn2 yn2Var = (yn2) obj2;
-                zn2 zn2Var = yn2Var.f;
-                EditTextBoldCursor editTextBoldCursor2 = yn2Var.d;
-                if (!yn2Var.e && this.c != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(this.c.toString(), editable.toString())) {
-                    String obj3 = editable.toString();
-                    if (obj3.length() > 8) {
-                        editTextBoldCursor2.setText(obj3.substring(2, 8).toUpperCase());
-                        editTextBoldCursor2.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj3.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj3, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = zn2Var.p1;
-                            } else {
-                                parseLong = Long.parseLong(obj3, 16);
+                ArrayList arrayList = z28Var.V0;
+                HashMap hashMap = z28Var.X0;
+                if (!z28Var.a1) {
+                    z28Var.a1 = true;
+                    String h = d98.h(z28Var.Z[1].getText().toString(), false);
+                    z28Var.Z[1].setText(h);
+                    eh5 eh5Var = (eh5) z28Var.Z[2];
+                    if (h.length() == 0) {
+                        eh5Var.setHintText((String) null);
+                        eh5Var.setHint(sc6.M0(2131747091, null));
+                        z28Var.Z[0].setText(sc6.M0(2131752091, null));
+                    } else {
+                        int i = 4;
+                        if (h.length() > 4) {
+                            while (true) {
+                                if (i >= 1) {
+                                    String substring = h.substring(0, i);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = h.substring(i) + z28Var.Z[2].getText().toString();
+                                        z28Var.Z[1].setText(substring);
+                                        str = str2;
+                                        h = substring;
+                                        z = true;
+                                    } else {
+                                        i--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
                             }
-                            if (i == zn2Var.p1) {
-                                zn2Var.F0(i, 5);
-                                break;
+                            if (!z) {
+                                str = h.substring(1) + z28Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = z28Var.Z[1];
+                                h = h.substring(0, 1);
+                                editTextBoldCursor.setText(h);
                             }
                         } else {
-                            parseLong = Long.parseLong("FF" + obj3.charAt(0) + obj3.charAt(0) + obj3.charAt(1) + obj3.charAt(1) + obj3.charAt(2) + obj3.charAt(2), 16);
+                            z = false;
+                            str = null;
                         }
-                        i = (int) parseLong;
-                        if (i == zn2Var.p1) {
+                        String str3 = (String) hashMap.get(h);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            eh5Var.setHintText((String) null);
+                            eh5Var.setHint(sc6.M0(2131747091, null));
+                            z28Var.Z[0].setText(sc6.M0(2131742482, null));
+                        } else {
+                            z28Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) z28Var.Y0.get(h);
+                            if (str4 != null) {
+                                eh5Var.setHintText(str4.replace('X', (char) 8211));
+                                eh5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = z28Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            eh5Var.requestFocus();
+                            eh5Var.setText(str);
+                            eh5Var.setSelection(eh5Var.length());
                         }
                     }
+                    z28Var.a1 = false;
+                    break;
                 }
                 break;
         }
@@ -102,27 +105,12 @@ public final class l28 implements TextWatcher {
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-                break;
-            default:
-                this.c = charSequence.toString();
-                break;
-        }
+        byte b = this.a;
     }
 
     @Override // android.text.TextWatcher
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.a;
-    }
-
-    public /* synthetic */ l28(j38 j38Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
-        this.a = b;
-        this.d = j38Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {
@@ -135,14 +123,5 @@ public final class l28 implements TextWatcher {
     }
 
     private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

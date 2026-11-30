@@ -1,60 +1,98 @@
 // default package
 
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kl implements yt3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class kl {
+    public final View a;
+    public final Runnable b;
+    public int c;
+    public int d;
+    public boolean e;
+    public final short f;
+    public final t43 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    public /* synthetic */ kl(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public kl(View view, long j, t43 t43Var) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
     }
 
-    @Override // yt3
-    public final void a(qsa qsaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z || j <= 0 || this.e) {
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
+        } else if (this.d != i) {
+            this.h = true;
+            this.d = i;
+            this.j = this.c;
+            this.i = elapsedRealtime;
+        }
+        if (this.h) {
+            float a = bwe.a((elapsedRealtime - this.i) / j, 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                t43 t43Var = this.g;
+                if (t43Var == null) {
+                    this.c = en2.f(a, i2, i3);
+                } else {
+                    this.c = en2.f(t43Var.getInterpolation(a), i2, i3);
+                }
+            }
+            if (a >= 1.0f) {
+                this.h = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
                 if (runnable != null) {
                     runnable.run();
                 }
-                view.setTranslationX(f3);
-                view.setTag(R.id.spring_tag, null);
-                view.setTag(R.id.spring_was_translation_x_tag, null);
-                break;
-            default:
-                kv4 kv4Var = (kv4) obj2;
-                hv4 hv4Var = (hv4) obj;
-                jv4 jv4Var = kv4Var.l1;
-                if (!z) {
-                    jv4Var.setTranslationY(f3);
-                    jv4Var.L = false;
-                    kv4Var.n1 = null;
-                    kv4Var.o1 = null;
-                    if (hv4Var != null) {
-                        hv4Var.run();
-                        break;
-                    }
-                }
-                break;
+            }
         }
+        return this.c;
     }
 
-    public /* synthetic */ kl(kv4 kv4Var, float f, hv4 hv4Var) {
-        this.c = kv4Var;
-        this.b = f;
-        this.d = hv4Var;
+    public kl(View view) {
+        this.f = (short) 200;
+        this.g = t43.f;
+        this.a = view;
+        this.e = true;
+    }
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public kl(View view, long j, t43 t43Var, int i) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public kl(Runnable runnable, long j, t43 t43Var) {
+        this.f = (short) 200;
+        t43 t43Var2 = t43.f;
+        this.b = runnable;
+        this.f = (int) j;
+        this.g = t43Var;
+        this.e = true;
     }
 }

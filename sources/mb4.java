@@ -1,148 +1,158 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.identitycredentials.GetCredentialRequest;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mb4 {
-    public final fb4 a;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int k;
-    public kb4 l;
-    public final ArrayList b = new ArrayList();
-    public final HashMap c = new HashMap();
-    public final zw3 d = new zw3((Object) this, (byte) 18);
-    public int j = 100;
+public final class mb4 extends e15 implements s79 {
+    public static final yn l = new yn("Fido.FIDO2_API", new rs5(22), new wn());
+    public static final yn m = new yn("IdentityCredentials.API", new rs5(0), new wn());
+    public static final yn n = new yn("ClientNotification.API", new rs5(5), new wn());
+    public static final yn o = new yn("ClientTelemetry.API", new rs5(6), new wn());
+    public static final yn p = new yn("ModuleInstall.API", new rs5(4), new wn());
+    public static final yn q = new yn("SmsRetriever.API", new rs5(11), new wn());
+    public static final yn r = new yn("LocationServices.API", new rs5(14), new wn());
+    public static final yn s = new yn("RecaptchaBase.API", new rs5(19), new wn());
+    public static final yn t = new yn("CloudMessaging.API", new rs5(17), new wn());
+    public static final yn u = new yn("CastApi.API", new rs5(20), new wn());
+    public static byte v = 1;
 
-    public mb4(fb4 fb4Var) {
-        this.a = fb4Var;
+    public mb4(Context context, d15 d15Var) {
+        super(context, lzc.a, kzc.a, d15Var);
     }
 
-    public final void a(int i, int i2, ArrayList arrayList) {
-        if (i == this.k && this.f) {
-            this.f = false;
-            int size = arrayList.size();
-            HashMap hashMap = this.c;
-            ArrayList arrayList2 = this.b;
-            if (i2 == -1 || i2 == -2) {
-                arrayList2.subList(0, size).clear();
-                int size2 = arrayList.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    hashMap.remove(Long.valueOf(((kb4) obj).c));
-                }
-                c();
-                this.j = 100;
-                this.i = 0;
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                d(0L);
-                return;
-            }
-            if (i2 >= 0) {
-                d(Math.max(i2 * 1000, 2000L));
-                return;
-            }
-            if (i2 == -3) {
-                if (size > 1) {
-                    this.j = size / 2;
-                    d(0L);
-                    return;
-                }
-                kb4 kb4Var = (kb4) arrayList2.remove(0);
-                Integer num = (Integer) hashMap.remove(Long.valueOf(kb4Var.c));
-                int intValue = num == null ? 1 : num.intValue() + 1;
-                if (intValue < 3) {
-                    arrayList2.add(kb4Var);
-                    hashMap.put(Long.valueOf(kb4Var.c), Integer.valueOf(intValue));
-                }
-                c();
-                this.j = 100;
-                int size3 = arrayList2.size();
-                int i4 = 0;
-                while (i4 < size3) {
-                    Object obj2 = arrayList2.get(i4);
-                    i4++;
-                    if (!hashMap.containsKey(Long.valueOf(((kb4) obj2).c))) {
-                        d(0L);
-                        return;
-                    }
-                }
-            }
-            if (i2 != -5) {
-                this.i = Math.min(this.i + 1, 8);
-            }
-            this.h = i2 == -3;
-            d(i2 != -5 ? 2000 << (this.i - 1) : 2000L);
-        }
-    }
-
-    public final void b() {
-        fb4 fb4Var = this.a;
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        ArrayList arrayList = new ArrayList();
-        String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + fb4Var.a, "").split("\n");
-        int length = split.length;
+    public final Task f(uv7... uv7VarArr) {
         boolean z = false;
-        for (int i = 0; i < length; i++) {
-            String trim = split[i].trim();
-            if (!trim.isEmpty()) {
-                try {
-                    boolean startsWith = trim.startsWith("~");
-                    if (startsWith) {
-                        trim = trim.substring(1);
-                    }
-                    arrayList.add(kb4.a(trim));
-                    z |= startsWith;
-                } catch (RuntimeException unused) {
-                    z = true;
-                }
+        vye.a("Please provide at least one OptionalModuleApi.", uv7VarArr.length > 0);
+        for (uv7 uv7Var : uv7VarArr) {
+            vye.i(uv7Var, "Requested API must not be null.");
+        }
+        eo b = eo.b(Arrays.asList(uv7VarArr), false);
+        if (b.a.isEmpty()) {
+            return Tasks.forResult(new di7(0, true));
+        }
+        lmb b2 = mmb.b();
+        b2.c = new j94[]{kld.a};
+        b2.d = (char) 27301;
+        b2.b = false;
+        b2.a = new qkc(this, b, z, (byte) 6);
+        return e(0, b2.a());
+    }
+
+    public final Task g(GetCredentialRequest getCredentialRequest) {
+        lmb b = mmb.b();
+        b.c = new j94[]{zld.a};
+        b.a = new rde((Object) getCredentialRequest, (byte) 3);
+        b.d = (char) 32701;
+        Task e = e(0, b.a());
+        e.getClass();
+        return e;
+    }
+
+    public final Intent h() {
+        int l2 = l();
+        int i = l2 - 1;
+        if (l2 == 0) {
+            throw null;
+        }
+        vn vnVar = this.e;
+        Context context = this.a;
+        if (i == 2) {
+            vbd.a.a("getFallbackSignInIntent()", new Object[0]);
+            Intent a = vbd.a(context, (GoogleSignInOptions) vnVar);
+            a.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
+            return a;
+        }
+        if (i == 3) {
+            return vbd.a(context, (GoogleSignInOptions) vnVar);
+        }
+        vbd.a.a("getNoImplementationSignInIntent()", new Object[0]);
+        Intent a2 = vbd.a(context, (GoogleSignInOptions) vnVar);
+        a2.setAction("com.google.android.gms.auth.NO_IMPL");
+        return a2;
+    }
+
+    public final Task i(xmb xmbVar) {
+        lmb b = mmb.b();
+        b.c = new j94[]{jld.a};
+        b.b = false;
+        b.a = new gh9((Object) xmbVar, (byte) 22);
+        return e(2, b.a());
+    }
+
+    public final void j(LocationRequest locationRequest, o15 o15Var, Looper looper) {
+        if (looper == null) {
+            looper = Looper.myLooper();
+            vye.i(looper, "invalid null looper");
+        }
+        d96 T = jj3.T(looper, o15Var, o15.class.getSimpleName());
+        qx qxVar = new qx(this, T);
+        qkc qkcVar = new qkc(qxVar, locationRequest, false, (byte) 10);
+        ob9 ob9Var = new ob9();
+        ob9Var.e = true;
+        ob9Var.a = qkcVar;
+        ob9Var.b = qxVar;
+        ob9Var.c = T;
+        ob9Var.f = (short) 2436;
+        b(ob9Var.a());
+    }
+
+    public final Task k() {
+        BasePendingResult basePendingResult;
+        byte b = 0;
+        boolean z = l() == 3;
+        vbd.a.a("Signing out", new Object[0]);
+        vbd.b(this.a);
+        l9d l9dVar = this.i;
+        if (z) {
+            BasePendingResult s4bVar = new s4b(l9dVar, b);
+            s4bVar.a(Status.e);
+            basePendingResult = s4bVar;
+        } else {
+            tbd tbdVar = new tbd(l9dVar, (byte) 0);
+            l9dVar.b.d(1, tbdVar);
+            basePendingResult = tbdVar;
+        }
+        return mjd.a(basePendingResult, new rlf((byte) 29));
+    }
+
+    public final synchronized int l() {
+        byte b;
+        b = v;
+        if (b == 1) {
+            Context context = this.a;
+            f15 f15Var = f15.e;
+            int c = f15Var.c(context, 12451000);
+            if (c == 0) {
+                b = 4;
+                v = (byte) 4;
+            } else if (f15Var.a(c, context, null) != null || ft3.a(context, "com.google.android.gms.auth.api.fallback") == 0) {
+                b = 2;
+                v = (byte) 2;
+            } else {
+                b = 3;
+                v = (byte) 3;
             }
         }
-        this.b.addAll(0, arrayList);
-        if (z) {
-            c();
-        }
+        return b;
     }
 
-    public final void c() {
-        StringBuilder sb = new StringBuilder();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sb.append(((kb4) obj).b());
-            sb.append('\n');
-        }
-        if (this.l != null) {
-            sb.append('~');
-            sb.append(this.l.b());
-            sb.append('\n');
-        }
-        fb4 fb4Var = this.a;
-        String sb2 = sb.toString();
-        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + fb4Var.a, sb2).apply();
-    }
-
-    public final void d(long j) {
-        if (this.g || this.f) {
-            return;
-        }
-        this.g = true;
-        hb4.e.postRunnable(this.d, j);
+    public final Task m(String[] strArr) {
+        lmb b = mmb.b();
+        b.a = new rde(this, strArr);
+        b.c = new j94[]{wld.b};
+        b.b = false;
+        b.d = (char) 8425;
+        return e(0, b.a());
     }
 }

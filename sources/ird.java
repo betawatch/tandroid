@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class ird {
-    public static final ird c;
-    public static final ird d;
-    public final boolean a;
-    public final RuntimeException b;
+    public static final ird c = new ird();
+    public volatile Thread a;
+    public volatile ird b;
 
-    static {
-        if (asd.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new ird(false, null);
-            c = new ird(true, null);
-        }
-    }
-
-    public ird(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    public ird() {
+        ord.h.d(this, Thread.currentThread());
     }
 }

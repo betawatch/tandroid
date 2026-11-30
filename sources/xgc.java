@@ -1,47 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class xgc extends c4 {
-    public static final Parcelable.Creator<xgc> CREATOR = new jz6((byte) 23);
-    public final int a;
-    public final String b;
-    public final int c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xgc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ VideoCapturerDevice b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public xgc(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    public /* synthetic */ xgc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                break;
+            default:
+                videoCapturerDevice.lambda$onStateChanged$7(j, i);
+                break;
         }
-        if (!(obj instanceof xgc)) {
-            return false;
-        }
-        xgc xgcVar = (xgc) obj;
-        return this.a == xgcVar.a && pt5.a(this.b, xgcVar.b) && this.c == xgcVar.c;
     }
 
-    public final int hashCode() {
-        return ht2.j(this.a * 31, 31, this.b) + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.l(parcel, 2, this.b);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m1f.s(parcel, r);
+    public /* synthetic */ xgc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

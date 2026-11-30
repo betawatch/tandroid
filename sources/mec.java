@@ -1,78 +1,178 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class mec {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class mec extends FrameLayout {
+    public ValueAnimator a;
+    public float b;
+    public boolean c;
+    public Boolean d;
+    public final /* synthetic */ oec e;
 
-    public mec(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mec(oec oecVar, Context context) {
+        super(context);
+        this.e = oecVar;
+        this.c = false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final p59 a(String str, String str2, rfc rfcVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            lec lecVar = (lec) lruCache.get(str);
-            if (lecVar != null) {
-                long j = lecVar.a;
-                if (System.currentTimeMillis() - lecVar.b < 3600000) {
-                    rfcVar.a(Long.valueOf(j));
-                    fd4.b("resolve username from cache " + str + " " + j);
-                    return null;
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        oec oecVar = this.e;
+        Drawable drawable = oecVar.q1;
+        RectF rectF = oecVar.w1;
+        int M = gl.M(6.0f) + (oecVar.x1 - oecVar.t0);
+        int M2 = (oecVar.x1 - oecVar.t0) - gl.M(13.0f);
+        int M3 = gl.M(50.0f) + getMeasuredHeight();
+        int i = oecVar.t0;
+        int i2 = gl.m;
+        int i3 = M2 + i2;
+        int i4 = M + i2;
+        int i5 = (M3 + i) - i2;
+        float translationY = getTranslationY() + i + i3;
+        int i6 = gl.m;
+        if (translationY < (i6 << 1)) {
+            int min = (int) Math.min(i6, ((r8 - i3) - oecVar.t0) - getTranslationY());
+            i3 -= min;
+            i5 += min;
+            f = 1.0f - Math.min(1.0f, (min << 1) / gl.m);
+        } else {
+            f = 1.0f;
+        }
+        float translationY2 = getTranslationY() + oecVar.t0 + i3;
+        float f2 = gl.m;
+        int min2 = translationY2 < f2 ? (int) Math.min(f2, ((r7 - i3) - oecVar.t0) - getTranslationY()) : 0;
+        drawable.setBounds(0, i3, getMeasuredWidth(), i5);
+        drawable.draw(canvas);
+        if (!oecVar.M1) {
+            if (f != 1.0f) {
+                pqb.s0.setColor(oecVar.z1);
+                rectF.set(oecVar.u0, oecVar.t0 + i3, getMeasuredWidth() - oecVar.u0, gl.M(24.0f) + oecVar.t0 + i3);
+                canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, pqb.s0);
+            }
+            int M4 = gl.M(36.0f);
+            rectF.set((getMeasuredWidth() - M4) / 2, i4, (getMeasuredWidth() + M4) / 2, gl.M(4.0f) + i4);
+            pqb.s0.setColor(pqb.w0(null, oecVar.C1, false));
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
+        }
+        if (min2 > 0) {
+            pqb.s0.setColor(oecVar.z1);
+        }
+        boolean z = min2 > gl.m / 2;
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            boolean z2 = gl.B(pqb.v0(pqb.h5, oecVar.J0)) > 0.721f;
+            boolean z3 = gl.B(pqb.v(pqb.v0(pqb.s8, oecVar.J0), 855638016)) > 0.721f;
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            gl.o3(oecVar.getWindow(), z2);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            oec oecVar = this.e;
+            if (y < oecVar.x1) {
+                oecVar.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.M0();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i2);
+        this.c = true;
+        oec oecVar = this.e;
+        ry9 ry9Var = oecVar.n1;
+        int i3 = oecVar.u0;
+        setPadding(i3, gl.m, i3, 0);
+        this.c = false;
+        int paddingTop = size - getPaddingTop();
+        if (oecVar.d) {
+            M = gl.M(8.0f);
+            oecVar.r0(false);
+            int i4 = oecVar.x1;
+            if (i4 != 0) {
+                float f = i4;
+                this.b = f;
+                setTranslationY(f);
+                ValueAnimator valueAnimator = this.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    this.a.cancel();
                 }
-                lruCache.remove(str);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
+                this.a = ofFloat;
+                ofFloat.addUpdateListener(new h2c(this, (byte) 5));
+                this.a.setDuration(250L);
+                this.a.setInterpolator(gb.w);
+                this.a.addListener(new epb(this, (byte) 13));
+                this.a.start();
+            } else if (this.a != null) {
+                setTranslationY(this.b);
             }
+        } else {
+            M = (paddingTop - ((paddingTop / 5) * 3)) + gl.M(8.0f);
+            oecVar.r0 = true;
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(rfcVar);
-            return null;
+        if (ry9Var.getPaddingTop() != M) {
+            this.c = true;
+            ry9Var.setPadding(0, M, 0, 0);
+            this.c = false;
         }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(rfcVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = hm.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
-            }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
-        }
-        return new p59((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new dva(this, str, (byte) 21)), (byte) 29);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.e.J && super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.c) {
             return;
         }
-        String str2 = user.username;
-        LruCache lruCache = this.b;
-        lruCache.remove(str2);
-        String str3 = user2.username;
-        if (str3 != null) {
-            lruCache.put(str3, new lec(user2.id));
-        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
     }
 }

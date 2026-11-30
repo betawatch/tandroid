@@ -1,48 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class xk1 {
-    public static final char[] a = new char[op7.B1];
-    public static final byte[] b = new byte[op7.J1];
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
+import android.view.View;
+import android.view.WindowInsets;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class xk1 {
+    public static void a(hhb hhbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            hhbVar.a(view.getUniqueDrawingId());
+        } else {
+            hhbVar.b = true;
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
-        }
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static /* synthetic */ void j() {
+    }
+
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static /* synthetic */ void l() {
+    }
+
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("debug");
+    }
+
+    public static /* synthetic */ void n() {
+    }
+
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static /* synthetic */ void p() {
+    }
+
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static /* synthetic */ void r() {
     }
 }

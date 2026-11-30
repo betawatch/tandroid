@@ -1,70 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ik1 extends FrameLayout {
-    public final wqb a;
-    public final gn b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ik1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    public ik1(Context context, wqb wqbVar) {
-        super(context);
-        this.a = wqbVar;
-        LinearLayout j = mk9.j(context, 1);
-        addView(j, dve.d(-1, -2.0f, op7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        asb.X(textView, brb.G6, wqbVar);
-        j.addView(textView, dve.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        asb.X(textView2, brb.y6, wqbVar);
-        j.addView(textView2, dve.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        gn gnVar = new gn(context);
-        this.b = gnVar;
-        gnVar.setTypeface(hm.o());
-        gnVar.setTextSize(1, 13.0f);
-        addView(gnVar, dve.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public ik1(char c, char c2) {
+        this.a = c2;
+        boolean z = us5.b(c, c2) <= 0;
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.f) {
-            wqb wqbVar = this.a;
-            Paint d = wqbVar != null ? wqbVar.d("paintDivider") : brb.j0;
-            if (d != null) {
-                canvas.drawLine(nd6.a0 ? 0.0f : hm.L(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(17.0f) : 0), getMeasuredHeight() - 1, d);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.c;
+        if (i != this.a) {
+            this.c = i + 1;
+        } else {
+            if (!this.b) {
+                kr5.n();
+                return null;
             }
+            this.b = false;
         }
+        return Character.valueOf((char) i);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

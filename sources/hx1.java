@@ -1,46 +1,44 @@
 // default package
 
-import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx1 implements lr0, fe, ev3, k8 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class hx1 implements gjc, gj {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ hx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public /* synthetic */ hx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // ev3
-    public final void c() {
-        int i = ChatActivityEnterView.f8;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F0.f();
-        xz1 xz1Var = chatActivityEnterView.O3;
-        if (xz1Var != null) {
-            xz1Var.c1(chatActivityEnterView.F0.getTextToUse());
-        }
-    }
-
-    @Override // k8
-    public final void q(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        oy1 oy1Var;
-        int i = ChatActivityEnterView.f8;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (oy1Var = (chatActivityEnterView = this.a).O0) != null && oy1Var.isShowing()) {
-            chatActivityEnterView.O0.dismiss();
-        }
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        int i2 = ChatActivityEnterView.f8;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.T();
-        ty1 ty1Var = chatActivityEnterView.F0;
-        if (ty1Var != null) {
-            ty1Var.setText("");
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 1:
+                this.b.F1(z, i, 0, 0L, true);
+                break;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                boolean F1 = chatActivityEnterView.F1(z, i, i2, 0L, true);
+                x77 x77Var = chatActivityEnterView.M0;
+                if (x77Var != null) {
+                    x77Var.f(!F1);
+                    chatActivityEnterView.M0 = null;
+                    break;
+                }
+                break;
+            default:
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                boolean F12 = chatActivityEnterView2.F1(z, i, i2, 0L, true);
+                x77 x77Var2 = chatActivityEnterView2.M0;
+                if (x77Var2 != null) {
+                    x77Var2.f(!F12);
+                    chatActivityEnterView2.M0 = null;
+                    break;
+                }
+                break;
         }
     }
 }

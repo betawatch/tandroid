@@ -1,60 +1,110 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class zga extends vm3 {
-    public final /* synthetic */ aha n;
+public final class zga extends Drawable {
+    public final Paint a;
+    public final j49 b;
+    public final Drawable c;
+    public final kqb d;
+    public int e;
+    public int f;
+    public int g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zga(aha ahaVar, Context context, int i, wqb wqbVar) {
-        super(i, wqbVar, context, true, true);
-        this.n = ahaVar;
+    public zga(Context context, View view, boolean z, int i, kqb kqbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = ep7.d4;
+        this.d = kqbVar;
+        this.e = pqb.v0(pqb.Yk, kqbVar);
+        this.f = pqb.v0(pqb.Zk, kqbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, gl.M(56.0f), gl.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = b00.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        j49 j49Var = new j49(R.raw.story_repost, gl.M(42.0f), gl.M(42.0f), true, null);
+        this.b = j49Var;
+        j49Var.M(view);
+        gl.e3(new bl1(j49Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    @Override // vm3, aa9
-    public final void t(xa9 xa9Var, int i) {
-        TLRPC.Chat chat;
-        yh5 yh5Var = (yh5) xa9Var.a;
-        dha dhaVar = this.n.L;
-        TLRPC.User user = null;
-        if (dhaVar.c2 || dhaVar.d2) {
-            int i2 = brb.eh;
-            int i3 = brb.Wg;
-            asb.X(yh5Var.b, i2, null);
-            yh5Var.I = i3;
-            yh5Var.w.b(brb.B5, i3, brb.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) iu6.d0(dhaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = ye7.t1(dhaVar.a).Y1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        kqb kqbVar = this.d;
+        try {
+            int v0 = pqb.v0(pqb.Yk, kqbVar);
+            int v02 = pqb.v0(pqb.Zk, kqbVar);
+            if (v0 != this.e || v02 != this.f) {
+                this.e = v0;
+                this.f = v02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, gl.M(56.0f), gl.M(56.0f), new int[]{v0, v02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        boolean z = j == yh5Var.getDialogId();
-        yh5Var.setTag(Long.valueOf(j));
-        yh5Var.a(j, true, user != null ? nec.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = dhaVar.P1.h(j) >= 0;
-        if (yh5Var.x) {
-            yh5Var.w.a(z2, z);
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = gl.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = gl.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
         }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(56.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

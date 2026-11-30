@@ -1,40 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class wof {
-    public static final hg6 a = new hg6("MediaSessionUtils", null);
+public abstract class wof extends ngd implements Set {
+    public transient wmf f;
 
-    public static ArrayList a(e1e e1eVar) {
-        try {
-            Parcel T = e1eVar.T(e1eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(ap7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", e1e.class.getSimpleName()};
-            hg6 hg6Var = a;
-            Log.e(hg6Var.a, hg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    public static int[] b(e1e e1eVar) {
-        try {
-            Parcel T = e1eVar.T(e1eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", e1e.class.getSimpleName()};
-            hg6 hg6Var = a;
-            Log.e(hg6Var.a, hg6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
+        return i;
+    }
+
+    public final wmf l() {
+        wmf wmfVar = this.f;
+        if (wmfVar != null) {
+            return wmfVar;
+        }
+        mpf mpfVar = new mpf((scd) this);
+        this.f = mpfVar;
+        return mpfVar;
     }
 }

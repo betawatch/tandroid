@@ -1,16 +1,19 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class ikc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+public final class ikc {
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((ekc) it.next()).a();
+        }
+        linkedHashMap.clear();
     }
 }

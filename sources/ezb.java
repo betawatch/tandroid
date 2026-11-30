@@ -1,40 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum ezb extends szb {
+public enum ezb extends izb {
     public ezb() {
-        super("AfterDoctypePublicIdentifier", 58);
+        super("ScriptData", 5);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            cxbVar.c = szb.x0;
-            return;
-        }
-        if (d == '\"') {
-            cxbVar.m(this);
-            cxbVar.c = szb.A0;
-            return;
-        }
-        if (d == '\'') {
-            cxbVar.m(this);
-            cxbVar.c = szb.B0;
-            return;
-        }
-        nxb nxbVar = szb.a;
-        if (d == '>') {
-            cxbVar.j();
-            cxbVar.c = nxbVar;
-        } else if (d != 65535) {
-            cxbVar.m(this);
-            cxbVar.c = szb.D0;
-        } else {
-            cxbVar.l(this);
-            cxbVar.j();
-            cxbVar.c = nxbVar;
-        }
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        izb.d(swbVar, kk1Var, this, izb.G);
     }
 }

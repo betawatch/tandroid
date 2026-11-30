@@ -1,62 +1,73 @@
 // default package
 
-import java.io.File;
-import java.util.Comparator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f42 implements Comparator {
+public final /* synthetic */ class f42 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v42 b;
+    public final /* synthetic */ m42 b;
 
-    public /* synthetic */ f42(v42 v42Var, byte b) {
+    public /* synthetic */ f42(m42 m42Var, byte b) {
         this.a = b;
-        this.b = v42Var;
+        this.b = m42Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        v42 v42Var = this.b;
-        o42 o42Var = (o42) obj;
-        o42 o42Var2 = (o42) obj2;
+        byte b2 = 4;
+        m42 m42Var = this.b;
         switch (b) {
             case 0:
-                File file = o42Var.f;
-                if (file != null) {
-                    if (o42Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != o42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else {
-                        if (isDirectory || v42Var.d0) {
-                            return o42Var.f.getName().compareToIgnoreCase(o42Var2.f.getName());
-                        }
-                        long lastModified = o42Var.f.lastModified();
-                        long lastModified2 = o42Var2.f.lastModified();
-                        if (lastModified == lastModified2) {
-                            return 0;
-                        }
-                        if (lastModified <= lastModified2) {
-                            return 1;
-                        }
+                m42Var.Y();
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = m42Var.T;
+                if (!m42Var.L && !m42Var.O0 && !m42Var.b.J && m42Var.M0 && m42Var.U0 == null && editTextBoldCursor.hasFocus() && m42Var.isShown()) {
+                    gl.F3(editTextBoldCursor);
+                    break;
+                }
+                break;
+            case 2:
+                if (!m42Var.L && m42Var.M0 && m42Var.isShown()) {
+                    m42Var.b0();
+                    break;
+                }
+                break;
+            case 3:
+                if (!m42Var.L) {
+                    float f = m42Var.n0;
+                    if (f < 1.0f && m42Var.m0 == null) {
+                        hsa hsaVar = new hsa(new tl4(f));
+                        m42Var.m0 = hsaVar;
+                        isa isaVar = new isa(1.0f);
+                        isaVar.a(0.55f);
+                        isaVar.b(65.0f);
+                        hsaVar.m = isaVar;
+                        m42Var.m0.f(0.001f);
+                        m42Var.m0.b(new h10(m42Var, b2));
+                        m42Var.m0.a(new iw0(m42Var, b2));
+                        m42Var.m0.h();
+                        break;
                     }
                 }
-                return -1;
+                break;
+            case 4:
+                if (m42Var.M0 && !m42Var.L) {
+                    m42Var.a0();
+                    if (m42Var.N0) {
+                        m42Var.b0();
+                        break;
+                    }
+                }
+                break;
             default:
-                if (v42Var.d0) {
-                    return o42Var.f.getName().compareToIgnoreCase(o42Var2.f.getName());
+                if (!m42Var.q0) {
+                    m42Var.p0.setVisibility(4);
+                    break;
                 }
-                long lastModified3 = o42Var.f.lastModified();
-                long lastModified4 = o42Var2.f.lastModified();
-                if (lastModified3 == lastModified4) {
-                    return 0;
-                }
-                return lastModified3 > lastModified4 ? -1 : 1;
+                break;
         }
     }
 }

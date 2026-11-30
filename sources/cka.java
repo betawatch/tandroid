@@ -1,62 +1,30 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cka implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class cka extends pla {
+    public final /* synthetic */ sla H;
 
-    public /* synthetic */ cka(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cka(sla slaVar, Context context) {
+        super(slaVar, context, 0, false);
+        this.H = slaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                zla zlaVar = (zla) callback;
-                zlaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                zlaVar.N(i);
-                break;
-            default:
-                zec zecVar = (zec) callback;
-                az9 az9Var = zecVar.n1;
-                az9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = az9Var.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = az9Var.getChildAt(i2);
-                    az9Var.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && az9Var.getAdapter() == zecVar.o1 && (childAt instanceof h75)) {
-                            childAt = ((h75) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(az9Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / az9Var.getMeasuredHeight()) * 100.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay(min);
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                break;
+    @Override // pla, r99
+    public final void f() {
+        super.f();
+        sla slaVar = this.H;
+        nka P = slaVar.P(8);
+        if (P != null && P.n.getVisibility() == 0) {
+            slaVar.g0.f();
         }
-        return true;
+        if (P != null) {
+            jja jjaVar = P.w;
+            l8b l8bVar = this.s;
+            jjaVar.e(l8bVar != null && (l8bVar.k() || (slaVar.d0() && this.s.g() > 0)), true);
+        }
     }
 }

@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m implements rfc {
+public final /* synthetic */ class m implements gfc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
     public final /* synthetic */ a1 c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class m implements rfc {
         this.c = a1Var;
     }
 
-    @Override // rfc
+    @Override // gfc
     public final void a(Object obj) {
         byte b = this.a;
         a1 a1Var = this.c;

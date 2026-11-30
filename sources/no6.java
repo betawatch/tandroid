@@ -1,30 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class no6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final lo6 c;
-    public final String d;
+import org.telegram.messenger.MediaController;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public no6(np4 np4Var, so6 so6Var, boolean z, int i) {
-        this(r3, so6Var, r5, z, null, r10.toString());
-        String str = "Decoder init failed: [" + i + "], " + np4Var;
-        String str2 = np4Var.t;
-        StringBuilder l = b10.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
-        l.append(Math.abs(i));
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class no6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ hd c;
+
+    public /* synthetic */ no6(hd hdVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = hdVar;
+        this.b = zArr;
     }
 
-    public no6(String str, Throwable th, String str2, boolean z, lo6 lo6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = lo6Var;
-        this.d = str3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        hd hdVar = this.c;
+        switch (b) {
+            case 0:
+                String[] strArr = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    break;
+                }
+                break;
+            case 1:
+                String[] strArr2 = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    break;
+                }
+                break;
+            case 2:
+                String[] strArr3 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                    return;
+                }
+            default:
+                String[] strArr4 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e2) {
+                    yc4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    public /* synthetic */ no6(boolean[] zArr, hd hdVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = hdVar;
     }
 }

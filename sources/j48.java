@@ -1,66 +1,35 @@
 // default package
 
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j48 implements OnCompleteListener, fe, pz2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class j48 implements x48 {
+    public final /* synthetic */ p a;
 
-    public /* synthetic */ j48(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public j48(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // pz2
-    public final void E(mz2 mz2Var) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 2:
-                pVar.B0 = mz2Var;
-                pVar.f[4].setText(mz2Var.a);
-                break;
-            default:
-                pVar.B0 = mz2Var;
-                pVar.f[4].setText(mz2Var.a);
-                pVar.C0 = mz2Var.d;
-                break;
-        }
+    @Override // x48
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        if (!task.isSuccessful()) {
-            fd4.e("isReadyToPay failed", task.getException());
-            return;
-        }
-        FrameLayout frameLayout = this.b.P;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(0);
-        }
+    @Override // x48
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.G0(tL_payments_validateRequestedInfo.info);
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 1:
-                pVar.O0(pVar.S0[0]);
-                break;
-            case 2:
-            default:
-                pVar.J0(true);
-                pVar.E0();
-                break;
-            case 3:
-                pVar.G0(true);
-                break;
-        }
+    @Override // x48
+    public final void b() {
+    }
+
+    @Override // x48
+    public final void a(TL_account.Password password) {
     }
 }

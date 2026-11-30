@@ -1,42 +1,32 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class hr0 extends gr0 {
-    public final TL_keyboard.KeyboardInlineButton a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class hr0 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public hr0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-        this.a = keyboardInlineButton;
+    static {
+        sac.h(new hr0());
     }
 
-    @Override // gr0
-    public final int a() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle == null) {
-            return 1;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ir0 ir0Var = (ir0) view;
+        k7c k7cVar = (k7c) tacVar.H;
+        ir0Var.a.setText(k7cVar.b);
+        ir0Var.b.setText(k7cVar.c);
+        if (ir0Var.c != z) {
+            ir0Var.invalidate();
         }
-        if (keyboardButtonStyle.bg_success) {
-            return 3;
-        }
-        if (keyboardButtonStyle.bg_danger) {
-            return 4;
-        }
-        return keyboardButtonStyle.bg_primary ? 2 : 1;
+        ir0Var.c = z;
+        ir0Var.setWillNotDraw(!z);
     }
 
-    @Override // gr0
-    public final long b() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            return keyboardButtonStyle.icon;
-        }
-        return 0L;
-    }
-
-    @Override // gr0
-    public final String d() {
-        return this.a.text;
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ir0(context);
     }
 }

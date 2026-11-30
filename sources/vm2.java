@@ -1,109 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class vm2 extends dbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class vm2 extends elc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        dbc.h(new vm2());
+    public /* synthetic */ vm2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        wm2 wm2Var = (wm2) view;
-        boolean z2 = false;
-        wm2Var.setGrid(ebcVar.v == 1);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
-        TextView textView = wm2Var.d;
-        TextView textView2 = wm2Var.c;
-        df0 df0Var = wm2Var.b;
-        ep5 ep5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(nd6.M0(2131742795, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new um2(), indexOf, spannableStringBuilder.length(), 33);
-            }
-            textView2.setText(spannableStringBuilder);
+    @Override // elc
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((ep2) view).getClass();
+                break;
+            case 2:
+                g93 g93Var = (g93) view;
+                g93Var.g3 = i;
+                g93Var.n3.clear();
+                g93Var.u3 = g93Var.C1(6) + g93Var.E1(6) <= 0;
+                g93Var.F1();
+                g93Var.G1(false);
+                g93Var.y0(0);
+                break;
         }
-        String b2 = wm2.b(nftitem, "Model");
-        String b3 = wm2.b(nftitem, "Backdrop");
-        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
-            textView.setText(nftitem.description);
-        } else {
-            textView.setText(nd6.V(null, null, 2131742793, b2, b3));
-        }
-        ep5 c = wm2.c(nftitem, !wm2Var.f);
-        int v0 = brb.v0(brb.y6, wm2Var.a);
-        Drawable mutate = wm2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        ShapeDrawable b0 = brb.b0(hm.L(wm2Var.f ? 11.0f : 8.0f), brb.p1(0.1f, v0));
-        go2 go2Var = new go2(b0, mutate);
-        wm2Var.h = mutate;
-        wm2Var.n = b0;
-        wm2Var.r = v0;
-        if (c == null) {
-            df0Var.setImageDrawable(go2Var);
-        } else if (wm2Var.f) {
-            if (nftitem.image_small != null && nftitem.image != null) {
-                ep5Var = wm2.c(nftitem, true);
-            }
-            df0Var.a.Z(c, "160_160", ep5Var, "100_100", go2Var, 0L, null, nftitem, 0);
-            df0Var.f();
-        } else {
-            df0Var.n(c, "46_46", go2Var, nftitem);
-        }
-        if (z && !wm2Var.f) {
-            z2 = true;
-        }
-        wm2Var.e = z2;
-        wm2Var.updateColors();
-        wm2Var.invalidate();
     }
 
-    @Override // dbc
-    public final boolean c(ebc ebcVar, ebc ebcVar2) {
-        if (!e(ebcVar, ebcVar2)) {
-            return false;
+    @Override // elc
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ah2 ah2Var = (ah2) obj;
+                return i != 1 ? i != 2 ? (ym2) ah2Var.b : (an2) ah2Var.d : (xm2) ah2Var.c;
+            case 1:
+                gp2 gp2Var = (gp2) obj;
+                return i == 2 ? gp2Var.w1 : i == 0 ? gp2Var.u1 : gp2Var.v1;
+            case 2:
+                j93 j93Var = (j93) obj;
+                g93 g93Var = new g93(j93Var, j93Var.getParentActivity());
+                j93Var.e.add(g93Var);
+                return g93Var;
+            case 3:
+                return (View) ((dm7) obj).m1.get(i);
+            default:
+                g68 g68Var = (g68) obj;
+                if (i == 1) {
+                    return g68Var.h;
+                }
+                if (i == 0) {
+                    return g68Var.n;
+                }
+                return null;
         }
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ebcVar2.H;
-        if (nftitem != nftitem2) {
-            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && Objects.equals(nftitem.extra, nftitem2.extra);
+    }
+
+    @Override // elc
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                return ((gp2) obj).H1 ? 1 : 3;
+            case 2:
+                return 4;
+            case 3:
+                return ((dm7) obj).m1.size();
+            default:
+                return 2;
         }
-        return true;
     }
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new wm2(context, wqbVar);
+    @Override // elc
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                return i != 1 ? i != 2 ? sc6.M0(2131747388, null).toUpperCase() : sc6.M0(2131747387, null).toUpperCase() : sc6.M0(2131747382, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : sc6.M0(2131748041, null) : sc6.M0(2131748039, null) : sc6.M0(2131748042, null) : sc6.M0(2131748043, null);
+        }
     }
 
-    @Override // dbc
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) ebcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) ebcVar2.H;
-        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
+    @Override // elc
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((gp2) this.b).H1 || i == 2) {
+                    return 2;
+                }
+                return i == 0 ? 0 : 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
     }
 
-    @Override // dbc
-    public final boolean f() {
-        return true;
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

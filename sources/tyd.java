@@ -1,75 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class tyd {
-    public static void a(long j, n08 n08Var, y4c[] y4cVarArr) {
-        int i;
-        while (true) {
-            if (n08Var.a() <= 1) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (n08Var.a() == 0) {
-                    i = -1;
-                    break;
-                }
-                int A = n08Var.A();
-                i2 += A;
-                if (A != 255) {
-                    i = i2;
-                    break;
-                }
-            }
-            int i3 = 0;
-            while (true) {
-                if (n08Var.a() == 0) {
-                    i3 = -1;
-                    break;
-                }
-                int A2 = n08Var.A();
-                i3 += A2;
-                if (A2 != 255) {
-                    break;
-                }
-            }
-            int i4 = n08Var.b + i3;
-            if (i3 == -1 || i3 > n08Var.a()) {
-                rid.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                i4 = n08Var.c;
-            } else if (i == 4 && i3 >= 8) {
-                int A3 = n08Var.A();
-                int H = n08Var.H();
-                int m = H == 49 ? n08Var.m() : 0;
-                int A4 = n08Var.A();
-                if (H == 47) {
-                    n08Var.O(1);
-                }
-                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
-                if (H == 49) {
-                    z &= m == 1195456820;
-                }
-                if (z) {
-                    b(j, n08Var, y4cVarArr);
-                }
-            }
-            n08Var.N(i4);
-        }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class tyd extends azd {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ azd e;
+
+    public tyd(azd azdVar, int i, int i2) {
+        this.e = azdVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static void b(long j, n08 n08Var, y4c[] y4cVarArr) {
-        int A = n08Var.A();
-        if ((A & 64) != 0) {
-            n08Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = n08Var.b;
-            for (y4c y4cVar : y4cVarArr) {
-                n08Var.N(i2);
-                y4cVar.e(i, n08Var);
-                kze.p(j != -9223372036854775807L);
-                y4cVar.a(j, 1, i, 0, null);
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        z8f.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // nyd
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override // nyd
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override // nyd
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override // azd, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final azd subList(int i, int i2) {
+        z8f.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

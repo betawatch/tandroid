@@ -1,500 +1,653 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.os.Bundle;
-import android.os.HandlerThread;
-import android.os.Looper;
-import android.text.SpannableStringBuilder;
-import android.util.Log;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hof implements od9, OnSuccessListener {
-    public static hof e;
-    public int a;
-    public final Object b;
-    public Object c;
-    public Object d;
+public abstract class hof {
+    public static final Class a;
+    public static final qof b;
+    public static final qof c;
 
-    public hof(byte b) {
-        switch (b) {
-            case 3:
-                io ioVar = new io(true, true, true);
-                this.d = ioVar;
-                Paint paint = new Paint(1);
-                ioVar.w(hm.L(13.0f));
-                ioVar.u(-1);
-                ioVar.x(hm.o());
-                paint.setColor(co2.p(-16777216, 58));
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                this.b = spannableStringBuilder;
-                spannableStringBuilder.append((CharSequence) " ").setSpan(new vg3(hm.L(1.0f)), 0, 1, 0);
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                this.c = spannableStringBuilder2;
-                spannableStringBuilder2.append((CharSequence) " ").setSpan(new vg3(hm.L(1.0f)), 0, 1, 0);
-                break;
-            default:
-                this.b = new Object();
-                this.c = null;
-                this.d = null;
-                this.a = 0;
-                break;
-        }
-    }
-
-    public static synchronized hof t(Context context) {
-        hof hofVar;
-        synchronized (hof.class) {
-            hofVar = e;
-            if (hofVar == null) {
-                hofVar = new hof(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new qs7("MessengerIpcClient"))));
-                e = hofVar;
-            }
-        }
-        return hofVar;
-    }
-
-    public final hof a(hba hbaVar) {
-        byte b;
-        hbaVar.getClass();
-        my5 my5Var = (my5) this.b;
-        u6d b2 = o6f.b(my5Var, hbaVar);
-        e5c e5cVar = (e5c) this.d;
-        kq kqVar = (kq) e5cVar.c;
-        int i = kqVar.b + 1;
-        kqVar.b = i;
-        Object[] objArr = (Object[]) kqVar.c;
-        if (i == objArr.length) {
-            int i2 = i << 1;
-            kqVar.c = Arrays.copyOf(objArr, i2);
-            kqVar.d = Arrays.copyOf((int[]) kqVar.d, i2);
-        }
-        ((Object[]) kqVar.c)[i] = hbaVar;
-        e5cVar.h(b2.a);
-        String str = (String) e5cVar.f;
-        int i3 = e5cVar.b;
-        while (true) {
-            int r = e5cVar.r(i3);
-            b = 10;
-            if (r == -1) {
-                e5cVar.b = r;
-                break;
-            }
-            char charAt = str.charAt(r);
-            if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
-                e5cVar.b = r;
-                b = zsd.a(charAt);
-                break;
-            }
-            i3 = r + 1;
-        }
-        if (b != 4) {
-            int ordinal = b2.ordinal();
-            return (ordinal == 1 || ordinal == 2 || ordinal == 3) ? new hof(my5Var, b2, e5cVar, hbaVar) : ((u6d) this.c) == b2 ? this : new hof(my5Var, b2, e5cVar, hbaVar);
-        }
-        e5c.m(e5cVar, "Unexpected leading comma", 0, 6);
-        throw null;
-    }
-
-    public final int b(hba hbaVar) {
-        my5 my5Var = (my5) this.b;
-        e5c e5cVar = (e5c) this.d;
-        hbaVar.getClass();
-        u6d u6dVar = (u6d) this.c;
-        int ordinal = u6dVar.ordinal();
-        boolean z = false;
-        byte b = 2;
-        int i = -1;
-        if (ordinal == 0) {
-            boolean u = e5cVar.u();
-            if (e5cVar.e()) {
-                String g = e5cVar.g();
-                e5cVar.h(':');
-                hbaVar.getClass();
-                g.getClass();
-                nid.a(my5Var, hbaVar);
-                int d = hbaVar.d(g);
-                if (d != -3) {
-                    i = d;
-                } else {
-                    tp9 tp9Var = my5Var.c;
-                    w33 w33Var = new w33(hbaVar, my5Var, b);
-                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) tp9Var.b;
-                    Map map = (Map) concurrentHashMap.get(hbaVar);
-                    jh5 jh5Var = nid.a;
-                    Object obj = map != null ? map.get(jh5Var) : null;
-                    if (obj == null) {
-                        obj = null;
-                    }
-                    if (obj == null) {
-                        obj = w33Var.invoke();
-                        Object obj2 = concurrentHashMap.get(hbaVar);
-                        if (obj2 == null) {
-                            obj2 = new ConcurrentHashMap(2);
-                            concurrentHashMap.put(hbaVar, obj2);
-                        }
-                        ((Map) obj2).put(jh5Var, obj);
-                    }
-                    Integer num = (Integer) ((Map) obj).get(g);
-                    i = num != null ? num.intValue() : -3;
-                }
-                if (i == -3) {
-                    String obj3 = ((String) e5cVar.f).subSequence(0, e5cVar.b).toString();
-                    obj3.getClass();
-                    e5cVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
-                    throw null;
-                }
-            } else if (u) {
-                rte.a(e5cVar, "object");
-                throw null;
-            }
-        } else if (ordinal != 2) {
-            boolean u2 = e5cVar.u();
-            if (e5cVar.e()) {
-                int i2 = this.a;
-                if (i2 != -1 && !u2) {
-                    e5c.m(e5cVar, "Expected end of the array or comma", 0, 6);
-                    throw null;
-                }
-                i = i2 + 1;
-                this.a = i;
-            } else if (u2) {
-                rte.a(e5cVar, "array");
-                throw null;
-            }
-        } else {
-            int i3 = this.a;
-            boolean z2 = i3 % 2 != 0;
-            if (!z2) {
-                e5cVar.h(':');
-            } else if (i3 != -1) {
-                z = e5cVar.u();
-            }
-            if (e5cVar.e()) {
-                if (z2) {
-                    int i4 = this.a;
-                    int i5 = e5cVar.b;
-                    if (i4 == -1) {
-                        if (z) {
-                            e5c.m(e5cVar, "Unexpected leading comma", i5, 4);
-                            throw null;
-                        }
-                    } else if (!z) {
-                        e5c.m(e5cVar, "Expected comma after the key-value pair", i5, 4);
-                        throw null;
-                    }
-                }
-                i = this.a + 1;
-                this.a = i;
-            } else if (z) {
-                rte.a(e5cVar, "object");
-                throw null;
-            }
-        }
-        if (u6dVar != u6d.e) {
-            kq kqVar = (kq) e5cVar.c;
-            ((int[]) kqVar.d)[kqVar.b] = i;
-        }
-        return i;
-    }
-
-    @Override // od9
-    public final void c() {
-        q();
-    }
-
-    public final int d() {
-        e5c e5cVar = (e5c) this.d;
-        long i = e5cVar.i();
-        int i2 = (int) i;
-        if (i == i2) {
-            return i2;
-        }
-        e5c.m(e5cVar, "Failed to parse int for input '" + i + '\'', 0, 6);
-        throw null;
-    }
-
-    public final int e(hba hbaVar, int i) {
-        hbaVar.getClass();
-        return d();
-    }
-
-    @Override // od9
-    public final void f(pd9 pd9Var) {
-        q();
-    }
-
-    public final long g() {
-        return ((e5c) this.d).i();
-    }
-
-    public final long h(hba hbaVar, int i) {
-        hbaVar.getClass();
-        return g();
-    }
-
-    public final boolean i() {
-        boolean z;
-        e5c e5cVar = (e5c) this.d;
-        int r = e5cVar.r(e5cVar.t());
-        String str = (String) e5cVar.f;
-        int length = str.length() - r;
-        if (length >= 4 && r != -1) {
-            int i = 0;
-            while (true) {
-                if (i < 4) {
-                    if ("null".charAt(i) != str.charAt(r + i)) {
-                        break;
-                    }
-                    i++;
-                } else if (length <= 4 || zsd.a(str.charAt(r + 4)) != 0) {
-                    e5cVar.b = r + 4;
-                    z = true;
-                }
-            }
-        }
-        z = false;
-        return !z;
-    }
-
-    public final Object j(hba hbaVar, int i, dz5 dz5Var, Object obj) {
-        hbaVar.getClass();
-        dz5Var.getClass();
-        if (dz5Var.d().c() || i()) {
-            return l(dz5Var);
-        }
-        return null;
-    }
-
-    public final Object k(hba hbaVar, int i, dz5 dz5Var, Object obj) {
-        kq kqVar = (kq) ((e5c) this.d).c;
-        hbaVar.getClass();
-        dz5Var.getClass();
-        boolean z = ((u6d) this.c) == u6d.e && (i & 1) == 0;
-        if (z) {
-            int[] iArr = (int[]) kqVar.d;
-            int i2 = kqVar.b;
-            if (iArr[i2] == -2) {
-                ((Object[]) kqVar.c)[i2] = vi7.c;
-            }
-        }
-        Object l = l(dz5Var);
-        if (z) {
-            int[] iArr2 = (int[]) kqVar.d;
-            int i3 = kqVar.b;
-            if (iArr2[i3] != -2) {
-                int i4 = i3 + 1;
-                kqVar.b = i4;
-                Object[] objArr = (Object[]) kqVar.c;
-                if (i4 == objArr.length) {
-                    int i5 = i4 << 1;
-                    kqVar.c = Arrays.copyOf(objArr, i5);
-                    iArr2 = Arrays.copyOf((int[]) kqVar.d, i5);
-                    kqVar.d = iArr2;
-                }
-            }
-            Object[] objArr2 = (Object[]) kqVar.c;
-            int i6 = kqVar.b;
-            objArr2[i6] = l;
-            iArr2[i6] = -2;
-        }
-        return l;
-    }
-
-    public final Object l(dz5 dz5Var) {
-        dz5Var.getClass();
+    static {
+        Class<?> cls;
+        Class<?> cls2;
+        qof qofVar = null;
         try {
-            return dz5Var.c(this);
-        } catch (mi7 e2) {
-            String message = e2.getMessage();
-            message.getClass();
-            if (egb.f(0, 2, message, "at path") >= 0) {
-                throw e2;
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused2) {
+            cls2 = null;
+        }
+        if (cls2 != null) {
+            try {
+                qofVar = (qof) cls2.getConstructor(null).newInstance(null);
+            } catch (Throwable unused3) {
             }
-            throw new mi7(e2.a, e2.getMessage() + " at path: " + ((kq) ((e5c) this.d).c).m(), e2);
         }
+        b = qofVar;
+        c = new qof();
     }
 
-    public final String m() {
-        return ((e5c) this.d).j();
-    }
-
-    public final String n(hba hbaVar, int i) {
-        hbaVar.getClass();
-        return m();
-    }
-
-    public final void o(hba hbaVar) {
-        e5c e5cVar = (e5c) this.d;
-        hbaVar.getClass();
-        if (e5cVar.u()) {
-            rte.a(e5cVar, "");
-            throw null;
+    public static void a(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
         }
-        e5cVar.h(((u6d) this.c).b);
-        kq kqVar = (kq) e5cVar.c;
-        int i = kqVar.b;
-        int[] iArr = (int[]) kqVar.d;
-        if (iArr[i] == -2) {
-            iArr[i] = -1;
-            i--;
-            kqVar.b = i;
-        }
-        if (i != -1) {
-            kqVar.b = i - 1;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSuccess(Object obj) {
-        gee geeVar = (gee) this.b;
-        String str = (String) this.c;
-        int i = this.a;
-        SharedPreferences sharedPreferences = (SharedPreferences) this.d;
-        Bundle bundle = (Bundle) obj;
-        uca ucaVar = geeVar.a;
-        hze.h(ucaVar);
-        yld yldVar = geeVar.b;
-        byte b = 3;
-        if (i != 3) {
-            if (i == 2) {
-                i = 2;
-            }
-            if (i != 1 || i == 2) {
-                e0f e0fVar = new e0f(sharedPreferences, geeVar, geeVar.c, bundle, str);
-                ucaVar.a(new u6e(e0fVar, b));
-                if (yldVar == null) {
-                    yue yueVar = new yue(e0fVar, (byte) 0);
-                    yld.i.b("register callback = %s", yueVar);
-                    hze.e("Must be called from the main thread.");
-                    yldVar.b.add(yueVar);
-                    return;
-                }
-                return;
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                ulfVar.j(i << 3);
+                ulfVar.j((intValue << 1) ^ (intValue >> 31));
+                i2++;
             }
             return;
         }
-        hn2 hn2Var = new hn2(geeVar, geeVar.c, str);
-        ucaVar.a(new ptd((Object) hn2Var, (byte) 6));
-        if (yldVar != null) {
-            yue yueVar2 = new yue(hn2Var, (byte) 1);
-            yld.i.b("register callback = %s", yueVar2);
-            hze.e("Must be called from the main thread.");
-            yldVar.b.add(yueVar2);
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            int intValue2 = ((Integer) list.get(i4)).intValue();
+            i3 += ulf.o((intValue2 << 1) ^ (intValue2 >> 31));
         }
-        if (i != 1) {
-        }
-        e0f e0fVar2 = new e0f(sharedPreferences, geeVar, geeVar.c, bundle, str);
-        ucaVar.a(new u6e(e0fVar2, b));
-        if (yldVar == null) {
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            int intValue3 = ((Integer) list.get(i2)).intValue();
+            ulfVar.j((intValue3 << 1) ^ (intValue3 >> 31));
+            i2++;
         }
     }
 
-    public final Looper p() {
-        Looper looper;
-        synchronized (this.b) {
-            looper = (Looper) this.c;
-            if (looper == null) {
-                kze.p(this.a == 0 && ((HandlerThread) this.d) == null);
-                HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
-                this.d = handlerThread;
-                handlerThread.start();
-                looper = ((HandlerThread) this.d).getLooper();
-                this.c = looper;
+    public static void b(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                long longValue = ((Long) list.get(i2)).longValue();
+                ulfVar.k(i, (longValue << 1) ^ (longValue >> 63));
+                i2++;
             }
-            this.a++;
+            return;
         }
-        return looper;
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            long longValue2 = ((Long) list.get(i4)).longValue();
+            i3 += ulf.p((longValue2 << 1) ^ (longValue2 >> 63));
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            long longValue3 = ((Long) list.get(i2)).longValue();
+            ulfVar.l((longValue3 << 1) ^ (longValue3 >> 63));
+            i2++;
+        }
     }
 
-    public final void q() {
-        float[] fArr = (float[]) this.b;
-        Arrays.fill(fArr, 0.0f);
-        Iterator it = ((pd9) this.d).iterator();
-        while (it.hasNext()) {
-            w86 w86Var = (w86) it.next();
-            fArr[((Integer) w86Var.a).intValue()] = w86Var.c();
+    public static void c(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
         }
-        ((hn1) this.c).run();
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                ulfVar.j(i << 3);
+                ulfVar.j(intValue);
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += ulf.o(((Integer) list.get(i4)).intValue());
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.j(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
     }
 
-    public final void r() {
-        HandlerThread handlerThread;
-        synchronized (this.b) {
-            kze.p(this.a > 0);
-            int i = this.a - 1;
-            this.a = i;
-            if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
-                handlerThread.quit();
-                this.d = null;
-                this.c = null;
+    public static void d(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.k(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += ulf.p(((Long) list.get(i4)).longValue());
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.l(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static boolean e(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
+    }
+
+    public static int f(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof jmf)) {
+            int i2 = 0;
+            while (i < size) {
+                i2 += ulf.m(((Integer) list.get(i)).intValue());
+                i++;
+            }
+            return i2;
+        }
+        jmf jmfVar = (jmf) list;
+        int i3 = 0;
+        while (i < size) {
+            jmfVar.i(i);
+            i3 += ulf.m(jmfVar.b[i]);
+            i++;
+        }
+        return i3;
+    }
+
+    public static int g(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (ulf.o(i << 3) + 4) * size;
+    }
+
+    public static int h(int i, List list) {
+        int size = list.size();
+        if (size == 0) {
+            return 0;
+        }
+        return (ulf.o(i << 3) + 8) * size;
+    }
+
+    public static int i(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof jmf)) {
+            int i2 = 0;
+            while (i < size) {
+                i2 += ulf.m(((Integer) list.get(i)).intValue());
+                i++;
+            }
+            return i2;
+        }
+        jmf jmfVar = (jmf) list;
+        int i3 = 0;
+        while (i < size) {
+            jmfVar.i(i);
+            i3 += ulf.m(jmfVar.b[i]);
+            i++;
+        }
+        return i3;
+    }
+
+    public static int j(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof mnf)) {
+            int i2 = 0;
+            while (i < size) {
+                i2 += ulf.p(((Long) list.get(i)).longValue());
+                i++;
+            }
+            return i2;
+        }
+        mnf mnfVar = (mnf) list;
+        int i3 = 0;
+        while (i < size) {
+            mnfVar.i(i);
+            i3 += ulf.p(mnfVar.b[i]);
+            i++;
+        }
+        return i3;
+    }
+
+    public static int k(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof jmf)) {
+            int i2 = 0;
+            while (i < size) {
+                int intValue = ((Integer) list.get(i)).intValue();
+                i2 += ulf.o((intValue << 1) ^ (intValue >> 31));
+                i++;
+            }
+            return i2;
+        }
+        jmf jmfVar = (jmf) list;
+        int i3 = 0;
+        while (i < size) {
+            jmfVar.i(i);
+            int i4 = jmfVar.b[i];
+            i3 += ulf.o((i4 << 1) ^ (i4 >> 31));
+            i++;
+        }
+        return i3;
+    }
+
+    public static int l(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof mnf)) {
+            int i2 = 0;
+            while (i < size) {
+                long longValue = ((Long) list.get(i)).longValue();
+                i2 += ulf.p((longValue << 1) ^ (longValue >> 63));
+                i++;
+            }
+            return i2;
+        }
+        mnf mnfVar = (mnf) list;
+        int i3 = 0;
+        while (i < size) {
+            mnfVar.i(i);
+            long j = mnfVar.b[i];
+            i3 += ulf.p((j << 1) ^ (j >> 63));
+            i++;
+        }
+        return i3;
+    }
+
+    public static int m(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof jmf)) {
+            int i2 = 0;
+            while (i < size) {
+                i2 += ulf.o(((Integer) list.get(i)).intValue());
+                i++;
+            }
+            return i2;
+        }
+        jmf jmfVar = (jmf) list;
+        int i3 = 0;
+        while (i < size) {
+            jmfVar.i(i);
+            i3 += ulf.o(jmfVar.b[i]);
+            i++;
+        }
+        return i3;
+    }
+
+    public static int n(List list) {
+        int size = list.size();
+        int i = 0;
+        if (size == 0) {
+            return 0;
+        }
+        if (!(list instanceof mnf)) {
+            int i2 = 0;
+            while (i < size) {
+                i2 += ulf.p(((Long) list.get(i)).longValue());
+                i++;
+            }
+            return i2;
+        }
+        mnf mnfVar = (mnf) list;
+        int i3 = 0;
+        while (i < size) {
+            mnfVar.i(i);
+            i3 += ulf.p(mnfVar.b[i]);
+            i++;
+        }
+        return i3;
+    }
+
+    public static void o(qof qofVar, Object obj, Object obj2) {
+        qofVar.getClass();
+        imf imfVar = (imf) obj;
+        pof pofVar = imfVar.zzc;
+        pof pofVar2 = ((imf) obj2).zzc;
+        pof pofVar3 = pof.e;
+        if (!pofVar3.equals(pofVar2)) {
+            if (pofVar3.equals(pofVar)) {
+                pofVar.getClass();
+                pofVar2.getClass();
+                int[] copyOf = Arrays.copyOf(pofVar.a, 0);
+                System.arraycopy(pofVar2.a, 0, copyOf, 0, 0);
+                Object[] copyOf2 = Arrays.copyOf(pofVar.b, 0);
+                System.arraycopy(pofVar2.b, 0, copyOf2, 0, 0);
+                pofVar = new pof(copyOf, copyOf2, true);
+            } else {
+                pofVar.getClass();
+                if (!pofVar2.equals(pofVar3)) {
+                    if (!pofVar.d) {
+                        m6d.a();
+                        return;
+                    } else {
+                        System.arraycopy(pofVar2.a, 0, pofVar.a, 0, 0);
+                        System.arraycopy(pofVar2.b, 0, pofVar.b, 0, 0);
+                    }
+                }
             }
         }
+        imfVar.zzc = pofVar;
     }
 
-    public final void s(int i, boolean z, boolean z2) {
-        int numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(this.a);
-        int b = nwd.b(this.a, 1 << i, z);
-        this.a = b;
-        int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
-        if (numberOfLeadingZeros != numberOfLeadingZeros2) {
-            ((pd9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
+    public static void p(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                boolean booleanValue = ((Boolean) list.get(i2)).booleanValue();
+                ulfVar.j(i << 3);
+                ulfVar.a(booleanValue ? (byte) 1 : (byte) 0);
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Boolean) list.get(i4)).getClass();
+            i3++;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.a(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
+            i2++;
         }
     }
 
-    public final synchronized Task u(djf djfVar) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            Log.d("MessengerIpcClient", "Queueing ".concat(djfVar.toString()));
+    public static void q(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
         }
-        if (!((lff) this.d).a(djfVar)) {
-            lff lffVar = new lff(this);
-            this.d = lffVar;
-            lffVar.a(djfVar);
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.f(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+                i2++;
+            }
+            return;
         }
-        return djfVar.b.getTask();
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Double) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.g(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
+            i2++;
+        }
     }
 
-    public hof(Context context, ScheduledExecutorService scheduledExecutorService) {
-        this.d = new lff(this);
-        this.a = 1;
-        this.c = scheduledExecutorService;
-        this.b = context.getApplicationContext();
+    public static void r(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                ulfVar.j(i << 3);
+                if (intValue >= 0) {
+                    ulfVar.j(intValue);
+                } else {
+                    ulfVar.l(intValue);
+                }
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += ulf.m(((Integer) list.get(i4)).intValue());
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            int intValue2 = ((Integer) list.get(i2)).intValue();
+            if (intValue2 >= 0) {
+                ulfVar.j(intValue2);
+            } else {
+                ulfVar.l(intValue2);
+            }
+            i2++;
+        }
     }
 
-    public hof(hn1 hn1Var) {
-        this.b = new float[32];
-        this.a = 1;
-        this.d = new pd9(this, vo.a, 240L);
-        this.c = hn1Var;
+    public static void s(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.d(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.e(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
     }
 
-    public hof(my5 my5Var, u6d u6dVar, e5c e5cVar, hba hbaVar) {
-        hbaVar.getClass();
-        this.b = my5Var;
-        this.c = u6dVar;
-        this.d = e5cVar;
-        this.a = -1;
+    public static void t(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.f(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.g(((Long) list.get(i2)).longValue());
+            i2++;
+        }
     }
 
-    public /* synthetic */ hof(gee geeVar, String str, int i, SharedPreferences sharedPreferences) {
-        this.b = geeVar;
-        this.c = str;
-        this.a = i;
-        this.d = sharedPreferences;
+    public static void u(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.d(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Float) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.e(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
+            i2++;
+        }
+    }
+
+    public static void v(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                int intValue = ((Integer) list.get(i2)).intValue();
+                ulfVar.j(i << 3);
+                if (intValue >= 0) {
+                    ulfVar.j(intValue);
+                } else {
+                    ulfVar.l(intValue);
+                }
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += ulf.m(((Integer) list.get(i4)).intValue());
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            int intValue2 = ((Integer) list.get(i2)).intValue();
+            if (intValue2 >= 0) {
+                ulfVar.j(intValue2);
+            } else {
+                ulfVar.l(intValue2);
+            }
+            i2++;
+        }
+    }
+
+    public static void w(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.k(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            i3 += ulf.p(((Long) list.get(i4)).longValue());
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.l(((Long) list.get(i2)).longValue());
+            i2++;
+        }
+    }
+
+    public static void x(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.d(i, ((Integer) list.get(i2)).intValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Integer) list.get(i4)).getClass();
+            i3 += 4;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.e(((Integer) list.get(i2)).intValue());
+            i2++;
+        }
+    }
+
+    public static void y(int i, List list, ltd ltdVar, boolean z) {
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        ulf ulfVar = (ulf) ltdVar.a;
+        int i2 = 0;
+        if (!z) {
+            while (i2 < list.size()) {
+                ulfVar.f(i, ((Long) list.get(i2)).longValue());
+                i2++;
+            }
+            return;
+        }
+        ulfVar.i(i, 2);
+        int i3 = 0;
+        for (int i4 = 0; i4 < list.size(); i4++) {
+            ((Long) list.get(i4)).getClass();
+            i3 += 8;
+        }
+        ulfVar.j(i3);
+        while (i2 < list.size()) {
+            ulfVar.g(((Long) list.get(i2)).longValue());
+            i2++;
+        }
     }
 }

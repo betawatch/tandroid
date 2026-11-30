@@ -1,40 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zfa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dha b;
+public final class zfa extends yo {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ xga d;
 
-    public /* synthetic */ zfa(dha dhaVar, byte b) {
-        this.a = b;
-        this.b = dhaVar;
+    public /* synthetic */ zfa(xga xgaVar, byte b) {
+        this.c = b;
+        this.d = xgaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dha dhaVar = this.b;
+    @Override // yo
+    public final int i(int i) {
+        byte b = this.c;
+        xga xgaVar = this.d;
         switch (b) {
             case 0:
-                dhaVar.v2 = true;
-                tr4 tr4Var = dhaVar.t2;
-                tr4Var.r.setText("");
-                hm.E3(tr4Var.r);
-                break;
-            default:
-                qi6 qi6Var = new qi6((byte) 24);
-                if (!dhaVar.d) {
-                    qi6Var.run();
-                    break;
-                } else {
-                    tr4 tr4Var2 = dhaVar.t2;
-                    if (tr4Var2 != null) {
-                        hm.t1(tr4Var2.r);
-                    }
-                    hm.d3(qi6Var, 300L);
-                    break;
+                if (i == 0) {
+                    return xgaVar.C1.J;
                 }
+                return 1;
+            case 1:
+                uga ugaVar = xgaVar.H1;
+                return (i == ugaVar.x || i == ugaVar.y || i == ugaVar.E || i == ugaVar.G || ugaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return xgaVar.D1.J;
+                }
+                return 1;
         }
     }
 }

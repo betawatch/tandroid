@@ -1,47 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vf2 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class vf2 implements vd2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ kg2 b;
 
-    public /* synthetic */ vf2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vf2(kg2 kg2Var, TLObject tLObject) {
+        this.b = kg2Var;
+        this.a = tLObject;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((aq3) obj).c(runnable);
-                break;
-            case 1:
-                ((xjb) obj).e(runnable);
-                break;
-            case 2:
-                ((q15) obj).post(runnable);
-                break;
-            case 3:
-                ifc.X(((vz6) obj).l, runnable);
-                break;
-            case 4:
-                ((n07) obj).m0(runnable);
-                break;
-            case 5:
-                ((p17) obj).R(runnable);
-                break;
-            case 6:
-                ((ku9) obj).b.post(runnable);
-                break;
-            default:
-                ((bq3) obj).postRunnable(runnable);
-                break;
+    @Override // vd2
+    public final void a(TLRPC.User user) {
+        this.b.u0(user);
+    }
+
+    @Override // vd2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
     }
 }

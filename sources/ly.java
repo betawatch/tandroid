@@ -1,117 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ly extends sg0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ly implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public ly(Context context) {
-        super(false);
-        this.a = context.getAssets();
+    public /* synthetic */ ly(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // p83
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ty tyVar = (ty) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!cec.C(j)) {
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                            if (j == pdc.h(tyVar.a).e()) {
+                                bundle.putBoolean("my_profile", true);
+                            }
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        bundle.putBoolean("open_gifts", true);
+                        S.presentFragment(new ProfileActivity(bundle, null));
+                    }
                 }
-            } catch (IOException e) {
-                throw new ky(e, 2000);
-            }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
-            }
-        }
-    }
-
-    @Override // p83
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override // p83
-    public final long open(v83 v83Var) {
-        try {
-            Uri uri = v83Var.a;
-            long j = v83Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            transferInitializing(v83Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) < j) {
-                throw new ky(null, 2008);
-            }
-            long j2 = v83Var.f;
-            if (j2 != -1) {
-                this.d = j2;
-            } else {
-                long available = this.c.available();
-                this.d = available;
-                if (available == 2147483647L) {
-                    this.d = -1L;
+                Runnable runnable = tyVar.i2;
+                if (runnable != null) {
+                    runnable.run();
                 }
-            }
-            this.e = true;
-            transferStarted(v83Var);
-            return this.d;
-        } catch (ky e) {
-            throw e;
-        } catch (IOException e2) {
-            throw new ky(e2, e2 instanceof FileNotFoundException ? 2005 : 2000);
-        }
-    }
-
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new ky(e, 2000);
+                tyVar.dismiss();
+                break;
+            case 1:
+                dk3 dk3Var = (dk3) obj;
+                ce7 messagesController = dk3Var.getMessagesController();
+                long j2 = this.b;
+                boolean p2 = messagesController.p2(j2, 0L, null);
+                if (p2) {
+                    dk3Var.getNotificationsController().T(j2, 4, 0L);
+                } else {
+                    dk3Var.getNotificationsController().T(j2, 3, 0L);
                 }
-            }
-            InputStream inputStream = this.c;
-            String str = ifc.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
+                e31.A(dk3Var, !p2, null).j();
+                dk3Var.finishPreviewFragment();
+                break;
+            case 2:
+                vy4 vy4Var = (vy4) obj;
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    vy4Var.dismiss();
+                    S2.presentFragment(ProfileActivity.P2(j));
+                    break;
                 }
-                bytesTransferred(read);
-                return read;
-            }
+                break;
+            case 3:
+                kx5 kx5Var = (kx5) obj;
+                kx5Var.dismiss();
+                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
+                tL_messages_importChatInvite.hash = kx5Var.m1;
+                ConnectionsManager.getInstance(kx5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new fw4((Object) kx5Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
+                break;
+            case 4:
+                m88 m88Var = (m88) obj;
+                Bundle bundle2 = new Bundle();
+                if (j >= 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
+                }
+                m88Var.t0.L(new ProfileActivity(bundle2, null));
+                break;
+            default:
+                ((y79) obj).f.a(Long.valueOf(j));
+                break;
         }
-        return -1;
     }
 }

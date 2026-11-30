@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class c0 extends t99 {
+public final class c0 extends k99 {
     public Context c;
     public ArrayList d;
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
+    @Override // k99
+    public final boolean D(na9 na9Var) {
         return true;
     }
 
-    @Override // aa9
+    @Override // r99
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty()) {
@@ -25,35 +25,35 @@ public final class c0 extends t99 {
         return arrayList.size() + 1;
     }
 
-    @Override // aa9
+    @Override // r99
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        if (xa9Var.f == 0) {
-            csb csbVar = (csb) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = csbVar.e == brb.Ee ? 0 : csbVar.c();
-            aob aobVar = (aob) xa9Var.a;
-            aobVar.a.setText(n3f.c(csbVar.e));
-            aobVar.b = c;
-            aobVar.setWillNotDraw(c == 0);
-            aobVar.invalidate();
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        if (na9Var.f == 0) {
+            prb prbVar = (prb) ((ArrayList) this.d.get(i - 1)).get(0);
+            int c = prbVar.e == pqb.Ee ? 0 : prbVar.c();
+            onb onbVar = (onb) na9Var.a;
+            onbVar.a.setText(b3f.c(prbVar.e));
+            onbVar.b = c;
+            onbVar.setWillNotDraw(c == 0);
+            onbVar.invalidate();
         }
     }
 
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View aobVar;
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        View onbVar;
         Context context = this.c;
         if (i != 0) {
-            aobVar = new View(context);
-            aobVar.setLayoutParams(new ja9(-1, hm.L(56.0f)));
+            onbVar = new View(context);
+            onbVar.setLayoutParams(new z99(-1, gl.M(56.0f)));
         } else {
-            aobVar = new aob(context);
-            aobVar.setLayoutParams(new ja9(-1, -2));
+            onbVar = new onb(context);
+            onbVar.setLayoutParams(new z99(-1, -2));
         }
-        return new e99(aobVar);
+        return new v89(onbVar);
     }
 }

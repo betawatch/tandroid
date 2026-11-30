@@ -1,123 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class r8e extends kh0 {
-    public final /* synthetic */ byte q = 0;
-    public final /* synthetic */ byte[] r;
-    public final /* synthetic */ String s;
-    public final Object t;
+public final class r8e extends bve {
+    private static final r8e zzl;
+    private static volatile r3f zzm;
+    private int zzc;
+    private boolean zze;
+    private int zzf;
+    private long zzg;
+    private long zzh;
+    private long zzi;
+    private boolean zzk;
+    private String zzd = "";
+    private String zzj = "";
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r8e(x9d x9dVar, byte[] bArr, String str) {
-        super(lv9.a, x9dVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new ehf(this);
+    static {
+        r8e r8eVar = new r8e();
+        zzl = r8eVar;
+        bve.g(r8e.class, r8eVar);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, lh0
-    public final /* bridge */ /* synthetic */ void a(ch9 ch9Var) {
-        switch (this.q) {
-            case 0:
-                a(ch9Var);
-                break;
-            default:
-                a(ch9Var);
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ ch9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new nae(status, -1);
-            default:
-                return new iff(status, null);
-        }
-    }
-
-    @Override // kh0
-    public final void n(w15 w15Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                m7e m7eVar = (m7e) ((jse) w15Var).k();
-                gre greVar = new gre();
-                greVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(m7eVar.c);
-                int i = bpd.a;
-                obtain.writeStrongBinder(greVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    m7eVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, r3f] */
+    @Override // bve
+    public final Object d(int i) {
+        r3f r3fVar;
+        switch (y9e.a[i - 1]) {
+            case 1:
+                return new r8e();
+            case 2:
+                return new m8e(zzl);
+            case 3:
+                return new g4f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", oae.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+            case 4:
+                return zzl;
+            case 5:
+                r3f r3fVar2 = zzm;
+                if (r3fVar2 != null) {
+                    return r3fVar2;
                 }
-            default:
-                ped pedVar = (ped) w15Var;
-                ehf ehfVar = (ehf) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = pedVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
+                synchronized (r8e.class) {
+                    r3f r3fVar3 = zzm;
+                    r3fVar = r3fVar3;
+                    if (r3fVar3 == null) {
+                        ?? wueVar = new wue();
+                        zzm = wueVar;
+                        r3fVar = wueVar;
                     }
                 }
-                hke hkeVar = (hke) pedVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = zod.a;
-                if (ehfVar == null) {
-                    obtain.writeStrongBinder(null);
-                } else {
-                    obtain.writeStrongBinder(ehfVar);
-                }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    hkeVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
+                return r3fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                m6d.a();
+            case 7:
+                return null;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r8e(x9d x9dVar, String str, String str2, byte[] bArr) {
-        super(vzc.a, x9dVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
     }
 }

@@ -1,55 +1,49 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.app.Activity;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class w44 extends FrameLayout {
-    public final v44 a;
-    public final TransitionSet b;
-    public boolean c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class w44 {
+    public final u44 a = new u44();
+    public final u44 b = new u44();
+    public final v44 c = new v44();
+    public final v44 d = new v44();
+    public final v44 e = new v44();
 
-    public w44(Activity activity) {
-        super(activity);
-        this.c = false;
-        setWillNotDraw(false);
-        v44 v44Var = new v44(activity);
-        this.a = v44Var;
-        addView(v44Var, dve.e(52, 52, 5));
-        TransitionSet transitionSet = new TransitionSet();
-        this.b = transitionSet;
-        transitionSet.setOrdering(0);
-        transitionSet.addTransition(new a6((byte) 1));
-        transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) r53.f);
-    }
-
-    public final void a(View.OnClickListener onClickListener, boolean z) {
-        if (this.c) {
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
             return;
         }
-        this.c = true;
-        if (z) {
-            TransitionManager.beginDelayedTransition(this, this.b);
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
         }
-        v44 v44Var = this.a;
-        v44Var.w = op7.d4;
-        v44Var.n = -1;
-        v44Var.s = 0;
-        v44Var.r = hm.L(8.0f);
-        ViewGroup.LayoutParams layoutParams = v44Var.getLayoutParams();
-        layoutParams.width = -1;
-        v44Var.setLayoutParams(layoutParams);
-        hm.d3(new lx3(this, onClickListener, (byte) 9), 500L);
+        TLRPC.TL_message b = x44.b(ephemeralMessage);
+        y57 y57Var = new y57(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, y57Var);
     }
 
-    public v44 getEndCloseView() {
-        return this.a;
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
+                return;
+            }
+            TLRPC.TL_message b = x44.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new y57(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        }
     }
 }

@@ -1,158 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class hpf {
-    public static final njd a;
+public final class hpf {
+    public final /* synthetic */ od1 a;
 
-    static {
-        if (fpf.e && fpf.d) {
-            int i = mlf.a;
-        }
-        a = new njd((byte) 4);
+    public hpf(od1 od1Var) {
+        this.a = od1Var;
     }
 
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).a();
         }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                no5.f();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
+    public final void b(int i) {
+        od1 od1Var = this.a;
+        od1.g(od1Var, i);
+        od1Var.d(i);
+        Iterator it = new HashSet(od1Var.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).b(i);
         }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new gpf(i6, length);
-                        }
-                        w3d.m(charAt2, i7);
-                        return 0;
-                    }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | op7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
-                    }
-                    throw new gpf(i6 - 1, length);
-                }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
-            }
-            i6++;
-        }
-        return i7;
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).c();
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new gpf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).d();
         }
-        if (i2 >= length) {
-            return i2;
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).e();
         }
-        w3d.i(i2 + 4294967296L);
-        return 0;
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((hpf) it.next()).f();
+        }
     }
 }

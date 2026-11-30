@@ -1,176 +1,174 @@
 // default package
 
-import java.util.Arrays;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ucc {
-    public static final ucc f = new ucc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+public abstract class ucc {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final tcc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public ucc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
+    static {
+        Unsafe unsafe;
+        tcc tccVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 == 1) {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = em2.g(i6) + 8;
-                } else if (i7 == 2) {
-                    n61 n61Var = (n61) this.c[i4];
-                    int g3 = em2.g(i6);
-                    int size = n61Var.size();
-                    i3 = ow6.f(size, size, g3, i3);
-                } else if (i7 == 3) {
-                    g = em2.g(i6) << 1;
-                    i = ((ucc) this.c[i4]).b();
-                } else {
-                    if (i7 != 5) {
-                        ou9.i(wt5.b());
-                        return 0;
-                    }
-                    ((Integer) this.c[i4]).getClass();
-                    g2 = em2.g(i6) + 4;
-                }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = em2.g(i6);
-                i = em2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (!this.e) {
-            w3d.b();
-            return;
-        }
-        a(this.a + 1);
-        int[] iArr = this.b;
-        int i2 = this.a;
-        iArr[i2] = i;
-        this.c[i2] = obj;
-        this.a = i2 + 1;
-    }
-
-    public final void d(jcd jcdVar) {
-        if (this.a != 0) {
-            jcdVar.getClass();
-            em2 em2Var = (em2) jcdVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    em2Var.D(i3, ((Long) obj).longValue());
-                } else if (i4 == 1) {
-                    em2Var.s(i3, ((Long) obj).longValue());
-                } else if (i4 == 2) {
-                    em2Var.o(i3, (n61) obj);
-                } else if (i4 == 3) {
-                    em2Var.A(i3, 3);
-                    ((ucc) obj).d(jcdVar);
-                    em2Var.A(i3, 4);
-                } else {
-                    if (i4 != 5) {
-                        okb.i(wt5.b());
-                        return;
-                    }
-                    em2Var.q(i3, ((Integer) obj).intValue());
-                }
+        a = unsafe;
+        b = wj.a;
+        boolean d2 = d(Long.TYPE);
+        boolean d3 = d(Integer.TYPE);
+        if (unsafe != null) {
+            if (!wj.a()) {
+                tccVar = new scc(unsafe);
+            } else if (d2) {
+                tccVar = new rcc(unsafe, (byte) 1);
+            } else if (d3) {
+                tccVar = new rcc(unsafe, (byte) 0);
             }
         }
+        c = tccVar;
+        d = tccVar == null ? false : tccVar.i();
+        e = tccVar == null ? false : tccVar.h();
+        f = a(byte[].class);
+        a(boolean[].class);
+        b(boolean[].class);
+        a(int[].class);
+        b(int[].class);
+        a(long[].class);
+        b(long[].class);
+        a(float[].class);
+        b(float[].class);
+        a(double[].class);
+        b(double[].class);
+        a(Object[].class);
+        b(Object[].class);
+        Field c2 = c();
+        if (c2 != null && tccVar != null) {
+            tccVar.a.objectFieldOffset(c2);
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static int a(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-        if (obj == null || !(obj instanceof ucc)) {
+        return -1;
+    }
+
+    public static void b(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field c() {
+        Field field;
+        Field field2;
+        if (wj.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean d(Class cls) {
+        if (!wj.a()) {
             return false;
         }
-        ucc uccVar = (ucc) obj;
-        int i = this.a;
-        if (i == uccVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = uccVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = uccVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+    public static boolean e(long j, Object obj) {
+        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & ep7.d4)) != 0;
+    }
+
+    public static int f(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object h(long j, Object obj) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void i(Throwable th) {
+        Logger.getLogger(ucc.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
+    }
+
+    public static void j(byte[] bArr, long j, byte b2) {
+        c.e(f + j, bArr, b2);
+    }
+
+    public static void k(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int f2 = f(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        m(j2, obj, (f2 & (~(ep7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void l(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        m(j2, obj, (f(j2, obj) & (~(ep7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void m(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void n(Object obj, long j, long j2) {
+        c.a.putLong(obj, j, j2);
+    }
+
+    public static void o(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
     }
 }

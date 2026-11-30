@@ -1,52 +1,58 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class ipb extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+public final class ipb extends MetricAffectingSpan {
+    public final int a;
+    public final hpb b;
 
-    private ipb() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
-    }
-
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        ArrayList arrayList = d;
-        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+    public ipb(hpb hpbVar, int i) {
+        this.b = hpbVar;
+        if (i > 0) {
+            this.a = i;
         }
     }
 
-    @Override // android.graphics.Path
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
+    public final void a(TextPaint textPaint) {
+        hpb hpbVar = this.b;
+        if (svd.a(hpbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (svd.a(hpbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (svd.a(hpbVar.a, TLObject.FLAG_14)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
         }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
     }
 
-    public /* synthetic */ ipb(int i) {
-        this();
+    public final boolean b() {
+        return (this.b.a & 256) > 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

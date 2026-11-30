@@ -1,47 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class lld {
-    public static final ky5 a = new ky5("NO_THREAD_ELEMENTS", (byte) 1);
-    public static final eo2 b = new eo2(6);
-    public static final eo2 c = new eo2(7);
-    public static final eo2 d = new eo2(8);
+public final class lld extends qhd {
+    public final /* synthetic */ qld h;
 
-    public static final void a(sy2 sy2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof hub)) {
-                sy2Var.fold(null, c).getClass();
-                xjc.d();
-                return;
-            }
-            oy2[] oy2VarArr = ((hub) obj).b;
-            int length = oy2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            oy2 oy2Var = oy2VarArr[length];
-            throw null;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lld(qld qldVar) {
+        super((byte) 0);
+        this.h = qldVar;
     }
 
-    public static final Object b(sy2 sy2Var) {
-        Object fold = sy2Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        qld qldVar = this.h;
+        caf.a(i, qldVar.r ? 1 : 0);
+        Object[] objArr = qldVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public static final Object c(sy2 sy2Var, Object obj) {
-        if (obj == null) {
-            obj = b(sy2Var);
-        }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return sy2Var.fold(new hub(((Number) obj).intValue(), sy2Var), d);
-        }
-        xjc.d();
-        return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

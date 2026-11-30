@@ -1,37 +1,35 @@
 // default package
 
+import android.graphics.RuntimeShader;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qi7 extends qn5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qi7 {
+    public final RuntimeShader a;
+    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
+    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
 
-    public qi7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public qi7(int i) {
+        pn3.c();
+        this.a = pn3.b(gl.w2(null, i));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(float[] fArr) {
+        float[] fArr2 = this.b;
+        if (Arrays.equals(fArr, fArr2)) {
+            return;
         }
-        if (obj == null || qi7.class != obj.getClass()) {
-            return false;
-        }
-        qi7 qi7Var = (qi7) obj;
-        return this.b == qi7Var.b && this.c == qi7Var.c && this.d == qi7Var.d && Arrays.equals(this.e, qi7Var.e) && Arrays.equals(this.f, qi7Var.f);
+        System.arraycopy(fArr, 0, fArr2, 0, 4);
+        this.a.setFloatUniform("transformGradient", fArr2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+    public final void b(float[] fArr) {
+        float[] fArr2 = this.c;
+        if (Arrays.equals(fArr, fArr2)) {
+            return;
+        }
+        System.arraycopy(fArr, 0, fArr2, 0, 4);
+        this.a.setFloatUniform("transformPattern", fArr2);
     }
 }

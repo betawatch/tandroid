@@ -1,35 +1,29 @@
 // default package
 
 import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class py1 extends r87 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class py1 extends x24 {
+    public final /* synthetic */ ChatActivityEnterView V2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ py1(Object obj, Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public py1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, kqb kqbVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, kqbVar, z3, z4);
+        this.V2 = chatActivityEnterView;
     }
 
-    @Override // r87
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                break;
-            default:
-                o22 o22Var = (o22) obj;
-                v12 v12Var = o22Var.F2;
-                o22Var.K2 = j;
-                v12Var.setEffect(j);
-                break;
+    @Override // x24, android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.V2;
+        if (chatActivityEnterView.W0 == null || chatActivityEnterView.d4 != 0) {
+            return;
         }
+        chatActivityEnterView.O3.o(f);
     }
 }

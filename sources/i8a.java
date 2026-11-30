@@ -1,56 +1,37 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class i8a implements Runnable {
-    public final /* synthetic */ e97 E;
-    public final /* synthetic */ wk8 F;
-    public final /* synthetic */ ArrayList G;
-    public final /* synthetic */ ArrayList H;
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ s67 f;
-    public final /* synthetic */ s67 h;
-    public final /* synthetic */ ov1 n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ u7a w;
-    public final /* synthetic */ long x;
-    public final /* synthetic */ long y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eaa b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ List d;
 
-    public /* synthetic */ i8a(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, s67 s67Var, s67 s67Var2, ov1 ov1Var, boolean z, int i, u7a u7aVar, long j2, long j3, e97 e97Var, wk8 wk8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = k5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = s67Var;
-        this.h = s67Var2;
-        this.n = ov1Var;
-        this.r = z;
-        this.s = i;
-        this.w = u7aVar;
-        this.x = j2;
-        this.y = j3;
-        this.E = e97Var;
-        this.F = wk8Var;
-        this.G = arrayList4;
-        this.H = arrayList5;
+    public /* synthetic */ i8a(eaa eaaVar, String str, List list, byte b) {
+        this.a = b;
+        this.b = eaaVar;
+        this.c = str;
+        this.d = list;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
-            return;
+        byte b = this.a;
+        List list = this.d;
+        String str = this.c;
+        eaa eaaVar = this.b;
+        switch (b) {
+            case 0:
+                eaaVar.r.remove(str);
+                list.remove(str);
+                break;
+            default:
+                eaaVar.r.remove(str);
+                list.remove(str);
+                break;
         }
-        jaa.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
     }
 }

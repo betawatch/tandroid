@@ -1,0 +1,114 @@
+// default package
+
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class y02 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ s12 d;
+
+    public y02(s12 s12Var, e eVar) {
+        this.d = s12Var;
+        this.c = eVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        s12 s12Var = this.d;
+        hn hnVar = s12Var.t1;
+        w02 w02Var = s12Var.M2;
+        int i2 = s12Var.G3;
+        hn hnVar2 = s12Var.u1;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            k12 k12Var = s12Var.v2;
+            if (k12Var != null) {
+                k12Var.E(k12Var.getSelectedItemsCount());
+            }
+            this.b = !this.b;
+        }
+        boolean z2 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            yv3.l(editable, w02Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        s12Var.F1 = codePointCount;
+        s12Var.o1.a(codePointCount > 0, true);
+        int i3 = s12Var.E1;
+        if (i3 <= 0 || (i = i3 - s12Var.F1) > 100) {
+            hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new lb1(this, (byte) 12));
+            hnVar.setAlpha(0.0f);
+            z = true;
+        } else {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            hnVar2.c(sc6.E(j, ','), hnVar2.getVisibility() == 0, true);
+            if (hnVar2.getVisibility() != 0) {
+                hnVar2.setVisibility(0);
+                hnVar2.setAlpha(0.0f);
+                hnVar2.setScaleX(0.5f);
+                hnVar2.setScaleY(0.5f);
+            }
+            hnVar2.animate().setListener(null).cancel();
+            hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                nrb.U(hnVar2, pqb.p7, s12Var.J0);
+                z = false;
+            } else {
+                nrb.U(hnVar2, pqb.y6, s12Var.J0);
+                z = true;
+            }
+            hnVar.c(sc6.E(j, ','), false, true);
+            hnVar.setAlpha(1.0f);
+        }
+        if (s12Var.R2 != z) {
+            s12Var.R2 = z;
+            s12Var.F2.invalidate();
+        }
+        if (!s12Var.f4 && !ce7.s1(i2).M3() && !pdc.h(i2).p() && s12Var.F1 > ce7.s1(i2).l4.o1.f() && s12Var.F1 < ce7.s1(i2).l4.p1.f()) {
+            s12Var.f4 = true;
+            s12Var.z1(this.c);
+        }
+        if (s12Var.W1) {
+            if (w02Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(w02Var.getText().toString().trim())) {
+                z2 = true;
+            }
+            s12Var.x1(z2);
+        }
+        s12Var.J0(true);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        s12 s12Var = this.d;
+        if (s12Var.B4 == null) {
+            s12Var.P0();
+        }
+        if (s12Var.B4.getAdapter() != null) {
+            s12Var.B4.setReversed(true);
+            s12Var.B4.getAdapter().U(charSequence, s12Var.M2.getEditText().getSelectionStart(), null, false, false);
+            s12Var.F1();
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+}

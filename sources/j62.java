@@ -1,71 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class j62 extends u99 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout g3;
+public final /* synthetic */ class j62 implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g72 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.f3 = b;
-        this.g3 = chatAttachAlertPhotoLayout;
+    public /* synthetic */ j62(g72 g72Var, int i, byte b) {
+        this.a = b;
+        this.b = g72Var;
+        this.c = i;
     }
 
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.b.Y3[0] - hm.L(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                PhotoViewer.r0().r();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.g3.b.Y3[0] - hm.L(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.f3) {
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        g72 g72Var = this.b;
+        switch (b) {
             case 0:
-                if (!this.g3.K0) {
-                    super.requestLayout();
-                    break;
-                }
+                g72Var.g0(i, (bj8) obj);
                 break;
             default:
-                super.requestLayout();
+                g72Var.g0(i, new gj8((String) obj));
                 break;
         }
     }

@@ -1,48 +1,38 @@
 // default package
 
-import android.media.MediaFormat;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class r74 implements uhc, wi8 {
-    public uhc a;
-    public r74 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r74 extends ccc {
+    public final /* synthetic */ byte Q;
 
-    public final void a() {
-        r74 r74Var = this.b;
-        if (r74Var != null) {
-            r74Var.a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r74(l99 l99Var, Context context, int i, int i2, boolean z, zec zecVar, kqb kqbVar, byte b) {
+        super(l99Var, context, i, i2, z, zecVar, kqbVar);
+        this.Q = b;
+    }
+
+    @Override // ccc, k99
+    public final boolean D(na9 na9Var) {
+        switch (this.Q) {
+            case 0:
+                return false;
+            default:
+                return super.D(na9Var);
         }
     }
 
-    @Override // uhc
-    public final void b(long j, long j2, np4 np4Var, MediaFormat mediaFormat) {
-        uhc uhcVar = this.a;
-        if (uhcVar != null) {
-            uhcVar.b(j, j2, np4Var, mediaFormat);
-        }
-    }
-
-    public final void c() {
-        r74 r74Var = this.b;
-        if (r74Var != null) {
-            r74Var.c();
-        }
-    }
-
-    @Override // wi8
-    public final void d(int i, Object obj) {
-        if (i == 7) {
-            this.a = (uhc) obj;
-            return;
-        }
-        if (i == 8) {
-            this.b = (r74) obj;
-        } else {
-            if (i != 10000 || obj == null) {
-                return;
-            }
-            xjc.d();
+    @Override // ccc
+    public final int I(int i) {
+        switch (this.Q) {
+            case 1:
+                if (i == pqb.i5) {
+                    return -15921907;
+                }
+                return pqb.v0(i, this.x);
+            default:
+                return super.I(i);
         }
     }
 }

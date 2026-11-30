@@ -1,71 +1,40 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class nb6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final w73 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            mb6 mb6Var = (mb6) obj;
-            if (mb6Var.g > 0) {
-                i = Math.min(i, mb6Var.d);
-                i2 = Math.max(i2, xh5.b(this.a, (int) mb6Var.g, 0) + mb6Var.d);
-            }
-        }
-        Typeface typeface = hm.a;
-        return (currentTime - i2) / (i - i2);
+    public nb6(mb6 mb6Var) {
+        this.a = mb6Var.a;
+        this.b = mb6Var.b;
+        this.c = mb6Var.d;
+        this.d = mb6Var.e;
+        this.e = mb6Var.c;
+        this.f = mb6Var.f;
+        this.g = mb6Var.g;
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            mb6 mb6Var = (mb6) obj;
-            long j = mb6Var.g;
-            if (j > 0 && currentTime - mb6Var.d <= xh5.b(this.a, (int) j, 0)) {
-                i += (int) mb6Var.g;
-            }
-        }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            mb6 mb6Var = (mb6) obj;
-            if (mb6Var.g > 0) {
-                currentTime = Math.min(currentTime, mb6Var.d);
-            }
-        }
-        this.c = currentTime;
+    public final mb6 a() {
+        mb6 mb6Var = new mb6();
+        mb6Var.a = this.a;
+        mb6Var.b = this.b;
+        mb6Var.d = this.c;
+        mb6Var.e = this.d;
+        mb6Var.c = this.e;
+        mb6Var.f = this.f;
+        mb6Var.g = this.g;
+        return mb6Var;
     }
 }

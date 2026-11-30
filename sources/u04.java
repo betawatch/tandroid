@@ -1,23 +1,39 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class u04 implements View.OnFocusChangeListener {
-    public final /* synthetic */ t34 a;
+public final class u04 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ x24 c;
 
-    public u04(t34 t34Var) {
-        this.a = t34Var;
+    public /* synthetic */ u04(x24 x24Var, boolean z, byte b) {
+        this.a = b;
+        this.c = x24Var;
+        this.b = z;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] F0 = hm.F0();
-            t34 t34Var = this.a;
-            t34Var.X0 = F0;
-            iu6.d0(t34Var.d1).O(t34Var.X0, false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        x24 x24Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    x24Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    x24Var.E.setVisibility(4);
+                    break;
+                }
+                break;
         }
     }
 }

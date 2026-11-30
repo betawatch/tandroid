@@ -1,35 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kfc b;
-    public final /* synthetic */ String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ g6c(kfc kfcVar, String str, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class g6c extends View {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ g6c(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = kfcVar;
-        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        kfc kfcVar = this.b;
-        switch (b) {
-            case 0:
-                kfcVar.a(str, Boolean.FALSE);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                kfcVar.a(null, str);
-                break;
-            case 2:
-                kfcVar.a(null, str);
+                canvas.drawLine(sc6.a0 ? 0.0f : gl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(20.0f) : 0), getMeasuredHeight() - 1, pqb.j0);
                 break;
             default:
-                kfcVar.a(null, str);
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (gl.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
                 break;
         }
     }

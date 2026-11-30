@@ -1,46 +1,36 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i30 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ h20 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ f20(i30 i30Var, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ f20(h20 h20Var, String str, byte b) {
         this.a = b;
-        this.b = i30Var;
-        this.c = tL_error;
+        this.b = h20Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        FrameLayout frameLayout;
-        wqb wqbVar;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        i30 i30Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                frameLayout = (FrameLayout) i30Var.b;
-                wqbVar = i30Var.J0;
-                break;
-            case 1:
-                frameLayout = (FrameLayout) i30Var.b;
-                wqbVar = i30Var.J0;
-                break;
-            case 2:
-                frameLayout = (FrameLayout) i30Var.b;
-                wqbVar = i30Var.J0;
+                h20 h20Var = this.b;
+                String str = this.c;
+                h20Var.f = null;
+                gl.d3(new f20(h20Var, str, (byte) 1));
                 break;
             default:
-                frameLayout = (FrameLayout) i30Var.b;
-                wqbVar = i30Var.J0;
+                h20 h20Var2 = this.b;
+                String str2 = this.c;
+                h20Var2.getClass();
+                Utilities.g.c(new g20(h20Var2, str2, new ArrayList(h20Var2.n.q2)));
                 break;
         }
-        um8.u(frameLayout, wqbVar, tL_error, false);
     }
 }

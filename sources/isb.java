@@ -1,185 +1,168 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class isb implements jp5, j99, tyc, fe {
+public final class isb extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ stb b;
+    public final /* synthetic */ ap7 b;
+    public final Object c;
 
-    public /* synthetic */ isb(stb stbVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isb(ftb ftbVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = stbVar;
-    }
-
-    @Override // tyc
-    public final void d(int i, int i2) {
-        stb stbVar = this.b;
-        if (stbVar.G1) {
-            stbVar.z0.getBackground();
-            float scaleX = stbVar.D0 != null ? (stbVar.z0.getScaleX() - 1.0f) / (stbVar.A1 - 1.0f) : 1.0f;
-            stbVar.z0.setTranslationX(i * scaleX);
-            stbVar.z0.setTranslationY(i2 * scaleX);
-        }
-    }
-
-    @Override // j99
-    public final void h(float f, float f2, int i, View view) {
-        if (view instanceof bd2) {
-            bd2 bd2Var = (bd2) view;
-            boolean E2 = bd2Var.E2(f);
-            stb stbVar = this.b;
-            if (!E2) {
-                stbVar.d1(2, true);
-            } else if (bd2Var.getMessageObject().O3()) {
-                stbVar.d1(3, true);
-            } else {
-                stbVar.d1(1, true);
-            }
-        }
-    }
-
-    @Override // j99
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        stb stbVar = this.b;
         switch (b) {
-            case 3:
-                stbVar.u0.getActionBarMenuOnItemClick().b(4);
-                break;
-            case 4:
-                stbVar.P0(false);
-                break;
-            case 5:
-                zqb zqbVar = stbVar.w;
-                if (zqbVar.j == 4294967296L) {
-                    zqbVar.j = 0L;
-                    zqbVar.k = 0L;
-                    zqbVar.l = 0L;
-                    zqbVar.m = 0L;
-                    stbVar.r1(false);
-                    brb.r1(false, false);
-                }
-                stbVar.x = true;
-                brb.t1(true);
-                stbVar.d1(2, false);
-                break;
-            case 6:
-                zqb zqbVar2 = stbVar.w;
-                if (brb.a1() && brb.I.j0.d != 0) {
-                    vqb vqbVar = zqbVar2.y;
-                    zqbVar2.j = vqbVar.d;
-                    zqbVar2.k = vqbVar.e;
-                    zqbVar2.l = vqbVar.f;
-                    zqbVar2.m = vqbVar.g;
-                    zqbVar2.n = vqbVar.h;
-                    String str = vqbVar.c;
-                    zqbVar2.o = str;
-                    float f = vqbVar.k;
-                    zqbVar2.p = f;
-                    stbVar.n1 = f;
-                    if (str == null || "c".equals(str)) {
-                        stbVar.Y0 = null;
-                    } else {
-                        int size = stbVar.W0.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) stbVar.W0.get(i2);
-                                if (tL_wallPaper.pattern && zqbVar2.o.equals(tL_wallPaper.slug)) {
-                                    stbVar.Y0 = tL_wallPaper;
-                                } else {
-                                    i2++;
-                                }
-                            }
-                        }
-                    }
-                    stbVar.x = true;
-                    stbVar.L0[1].a(stbVar.Y0 != null, true);
-                    stbVar.r1(false);
-                    brb.r1(false, false);
-                }
-                Drawable background = stbVar.z0.getBackground();
-                if (background instanceof lj7) {
-                    lj7 lj7Var = (lj7) background;
-                    lj7Var.r(100, null);
-                    boolean o = brb.I.o();
-                    float f2 = stbVar.n1;
-                    if (o) {
-                        if (f2 < 0.0f) {
-                            stbVar.z0.getImageReceiver().W(lj7Var.k);
-                        }
-                        b01 b01Var = stbVar.V0;
-                        if (b01Var != null) {
-                            b01Var.setTwoSided(true);
-                        }
-                    } else if (f2 < 0.0f) {
-                        stbVar.n1 = -f2;
-                    }
-                }
-                b01 b01Var2 = stbVar.V0;
-                if (b01Var2 != null) {
-                    b01Var2.setProgress(stbVar.n1);
-                }
-                brb.t1(true);
-                stbVar.d1(2, false);
+            case 1:
+                this.b = ftbVar;
+                super(context);
+                this.c = new int[2];
                 break;
             default:
-                zqb zqbVar3 = stbVar.w;
-                if (zqbVar3.j == 4294967296L) {
-                    zqbVar3.j = 0L;
-                    zqbVar3.k = 0L;
-                    zqbVar3.l = 0L;
-                    zqbVar3.m = 0L;
-                    stbVar.r1(false);
-                    brb.r1(false, false);
-                }
-                stbVar.x = true;
-                brb.t1(true);
-                stbVar.d1(2, false);
+                this.b = ftbVar;
+                this.c = new Paint();
                 break;
         }
     }
 
-    @Override // jp5
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        stb stbVar = this.b;
-        if (stbVar.D1 instanceof ezc) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        Drawable t = imageReceiver.t();
-        if (!z || t == null) {
-            return;
-        }
-        tsb tsbVar = stbVar.a;
-        hm.q(t);
-        tsbVar.k(stbVar.Q0(t), t, Float.valueOf(stbVar.n1));
-        if (!z2 && stbVar.H1 && stbVar.y1 == null) {
-            stbVar.z0.getImageReceiver().B0 = false;
-            stbVar.n1();
-            stbVar.z0.getImageReceiver().B0 = true;
-        }
-        stbVar.X0();
     }
 
-    @Override // jp5
-    public final void t(ImageReceiver imageReceiver) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 3:
+                otc otcVar = (otc) this.b;
+                if (view != otcVar.v0 || !otcVar.G) {
+                    return super.drawChild(canvas, view, j);
+                }
+                int save = canvas.save();
+                canvas.concat(otcVar.J);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restoreToCount(save);
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
-    @Override // jp5
-    public final void G(int i, Drawable drawable) {
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.a) {
+            case 1:
+                super.invalidate();
+                k7 k7Var = ((ftb) this.b).v0;
+                if (k7Var != null) {
+                    k7Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 
-    @Override // j99
-    public final void r(View view, float f, float f2) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 3:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((gs1) this.c);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 3:
+                getViewTreeObserver().removeOnPreDrawListener((gs1) this.c);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.c;
+        ap7 ap7Var = this.b;
+        switch (b) {
+            case 0:
+                int intrinsicHeight = pqb.i3.getIntrinsicHeight();
+                pqb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                pqb.i3.draw(canvas);
+                Paint paint = (Paint) obj;
+                paint.setColor(((ftb) ap7Var).getThemedColor(pqb.Je));
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                break;
+            case 1:
+                int[] iArr = (int[]) obj;
+                ftb ftbVar = (ftb) ap7Var;
+                if (!gl.D) {
+                    getLocationInWindow(iArr);
+                    if (ftbVar.u0.getTranslationY() != iArr[1]) {
+                        ftbVar.u0.setTranslationY(-r0);
+                        ftbVar.v0.invalidate();
+                    }
+                    if (SystemClock.elapsedRealtime() < ftbVar.R) {
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                canvas.save();
+                vnc vncVar = ((wnc) ap7Var).b;
+                canvas.scale(vncVar.getScaleX(), vncVar.getScaleY(), vncVar.getPivotX() + vncVar.getLeft(), vncVar.getPivotY() + vncVar.getTop());
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(vncVar.getLeft() - gl.M(2.0f), vncVar.getTop() - gl.M(2.0f), gl.M(2.0f) + vncVar.getRight(), gl.M(2.0f) + vncVar.getBottom());
+                drawable.draw(canvas);
+                canvas.restore();
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isb(otc otcVar, Context context) {
+        super(context);
+        this.a = (byte) 3;
+        this.b = otcVar;
+        this.c = new gs1(this, (byte) 7);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isb(wnc wncVar, Context context, Drawable drawable) {
+        super(context);
+        this.a = (byte) 2;
+        this.b = wncVar;
+        this.c = drawable;
     }
 }

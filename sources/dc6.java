@@ -1,154 +1,111 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class dc6 extends TextureView implements ju9, TextureView.SurfaceTextureListener {
-    public final dj4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class dc6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final de0 h;
+    public int i;
+    public int j;
 
-    public dc6(Context context, dj4 dj4Var) {
-        super(context);
-        this.a = dj4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
-    }
-
-    @Override // ju9
-    public final void a(int i, int i2) {
-        hm.c3(new bu((Object) this, i, i2, (byte) 9));
-    }
-
-    @Override // ju9
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // ju9
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
+    public dc6(de0 de0Var, String str, int i, int i2) {
+        Bitmap bitmap;
+        try {
+            Path b = xib.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            yc4.g(e, true);
+            bitmap = null;
         }
+        this.a = bitmap;
+        this.h = de0Var;
+        this.e = new Matrix();
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        ct9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        ct9.I(this, new bc6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        xb6 xb6Var = (xb6) this.a.b;
-        if (!xb6Var.y) {
-            xb6Var.onFirstFrameRendered();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
         }
-        dc6 dc6Var = xb6Var.e;
-        if (dc6Var != null && dc6Var.isAvailable() && ga6.e(512)) {
-            int videoWidth = xb6Var.e.getVideoWidth();
-            int videoHeight = xb6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
+        int i = pqb.h5;
+        int i2 = pqb.i5;
+        int w0 = pqb.w0(null, i, false);
+        int w02 = pqb.w0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != w0 || this.j != w02) {
+            this.i = w0;
+            this.j = w02;
+            int x0 = gl.x0(w02, w0);
+            paint.setColor(w02);
+            float M = gl.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, x0, w02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = uv6.d(abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f < f2) {
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
                 return;
             }
-            if (xb6Var.e.getMeasuredWidth() < xb6Var.getMeasuredWidth() || xb6Var.e.getMeasuredHeight() < xb6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - xb6Var.n >= 100) {
-                    xb6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                    } else {
-                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                        i = 48;
-                    }
-                    Bitmap bitmap = xb6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || xb6Var.h.getHeight() != i) {
-                        xb6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        xb6Var.e.getBitmap(xb6Var.h);
-                        Utilities.stackBlurBitmap(xb6Var.h, 3);
-                        b91 b91Var = xb6Var.f;
-                        b91Var.c = xb6Var.h;
-                        b91Var.invalidate();
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                    }
-                }
-            }
+            this.f = f - f2;
         }
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

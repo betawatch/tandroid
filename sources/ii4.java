@@ -1,69 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ii4 extends ImageView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ii4(Object obj, Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ii4 extends ic3 {
+    @Override // ic3
+    public final void D(na9 na9Var) {
+        View view = na9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(na9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new db2(this, na9Var, animate, view)).start();
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                ji4 ji4Var = (ji4) this.c;
-                uc6 uc6Var = ji4Var.s;
-                if (ji4Var.r) {
-                    int i = this.b / 2;
-                    uc6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    uc6Var.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // ic3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((z95) ((ad5) this.c).d).l1.x(this.b, true);
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                break;
-        }
+    @Override // ic3
+    public final long L() {
+        return 0L;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return drawable == ((ji4) this.c).s || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
+    @Override // w99
+    public final long h() {
+        return 220L;
+    }
+
+    @Override // w99
+    public final long j() {
+        return 220L;
+    }
+
+    @Override // ic3, ooa
+    public final void p(na9 na9Var) {
+        super.p(na9Var);
+        View view = na9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

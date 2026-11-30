@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class e2e extends z2e {
-    public final int d;
+public final class e2e implements us7 {
+    public static final e2e a = new e2e();
 
-    public e2e(int i, byte[] bArr) {
-        super(bArr);
-        z2e.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
     }
 
-    @Override // z2e
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // z2e
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // z2e
-    public final int j() {
-        return this.d;
+        throw null;
     }
 }

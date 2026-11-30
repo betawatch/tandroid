@@ -1,34 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ii2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ji2 b;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-    public /* synthetic */ ii2(ji2 ji2Var, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ii2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ ii2(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = ji2Var;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ji2 ji2Var = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                wa waVar = ji2Var.a;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mi2 mi2Var = (mi2) obj2;
+                ki2 ki2Var = (ki2) obj;
+                mi2.b(floatValue, ki2Var);
+                mi2Var.a(floatValue, ki2Var, false);
+                mi2Var.invalidateSelf();
+                break;
+            case 1:
+                k6b k6bVar = (k6b) obj2;
+                k6bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k6bVar.invalidate();
+                ((hx9) obj).invalidate();
                 break;
             default:
-                wa waVar2 = ji2Var.a;
-                if (waVar2 != null) {
-                    waVar2.g3.O(true);
-                    break;
-                }
+                ((mlc) obj2).G((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

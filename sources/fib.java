@@ -1,24 +1,104 @@
 // default package
 
-import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fib {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+public final class fib extends ActionMode {
+    public final Context a;
+    public final f9 b;
 
-    public fib(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
+    public fib(Context context, f9 f9Var) {
+        this.a = context;
+        this.b = f9Var;
+    }
+
+    @Override // android.view.ActionMode
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override // android.view.ActionMode
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override // android.view.ActionMode
+    public final Menu getMenu() {
+        return new h47(this.a, this.b.d());
+    }
+
+    @Override // android.view.ActionMode
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override // android.view.ActionMode
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override // android.view.ActionMode
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override // android.view.ActionMode
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override // android.view.ActionMode
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override // android.view.ActionMode
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.n(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(CharSequence charSequence) {
+        this.b.p(charSequence);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.q(z);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setSubtitle(int i) {
+        this.b.m(i);
+    }
+
+    @Override // android.view.ActionMode
+    public final void setTitle(int i) {
+        this.b.o(i);
     }
 }

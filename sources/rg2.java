@@ -1,49 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rg2 implements te2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ hh2 d;
+public final /* synthetic */ class rg2 implements ed, efc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg2 b;
 
-    public rg2(hh2 hh2Var, TLObject tLObject, long j, boolean z) {
-        this.d = hh2Var;
-        this.a = tLObject;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ rg2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
-    @Override // te2
-    public final void a(TLRPC.User user) {
-        this.d.w0(user);
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.b.c0((tac) obj, (View) obj2);
     }
 
-    @Override // te2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-        }
-        hh2 hh2Var = this.d;
-        ah2 ah2Var = hh2Var.m1;
-        if (ah2Var != null) {
-            long j = this.b;
-            if (i == 1) {
-                ah2Var.b(j);
-            } else {
-                ah2Var.c(j, tLObject);
-            }
-        }
-        if (this.c) {
-            hh2Var.removeSelfFromStack();
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.d0();
+                break;
+            case 1:
+                vg2Var.finishFragment();
+                break;
+            default:
+                vg2Var.d0();
+                break;
         }
     }
 }

@@ -1,33 +1,56 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.app.AlertDialog;
+import android.hardware.fingerprint.FingerprintManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class l45 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ byte[] f;
-    public final /* synthetic */ kfc h;
-    public final /* synthetic */ c n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class l45 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ m45 a;
 
-    public l45(c cVar, String str, long j, String str2, byte[] bArr, kfc kfcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = kfcVar;
+    public l45(m45 m45Var) {
+        this.a = m45Var;
     }
 
-    @Override // java.lang.Runnable
-    public final synchronized void run() {
-        if (this.a) {
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        if (this.a.f()) {
+            m45 m45Var = this.a;
+            if (m45Var.f) {
+                return;
+            }
+            if (i == 5) {
+                m45Var.c("AUTH_CANCELED");
+            } else {
+                m45Var.a();
+            }
+        }
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        AlertDialog alertDialog;
+        if (!this.a.f() || (alertDialog = this.a.i) == null) {
             return;
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new wf2((Object) this, (Object) this.h, (byte) 22));
+        alertDialog.setMessage(sc6.M0(2131742759, null));
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        AlertDialog alertDialog;
+        if (!this.a.f() || (alertDialog = this.a.i) == null) {
+            return;
+        }
+        alertDialog.setMessage(charSequence);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        m45 m45Var = this.a;
+        if (m45Var.f) {
+            return;
+        }
+        m45Var.c(null);
     }
 }

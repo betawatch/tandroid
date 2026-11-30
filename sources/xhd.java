@@ -1,35 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xhd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tid b;
+public final class xhd extends c4 {
+    public static final Parcelable.Creator<xhd> CREATOR = new zgd((byte) 7);
+    public final String a;
 
-    public /* synthetic */ xhd(tid tidVar, byte b) {
-        this.a = b;
-        this.b = tidVar;
+    public xhd(String str) {
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tid tidVar = this.b;
-        switch (b) {
-            case 0:
-                ufb ufbVar = tidVar.e;
-                iy6 iy6Var = (iy6) ufbVar.c;
-                if (iy6Var == null) {
-                    iy6Var = iy6.d((Context) ufbVar.b);
-                    ufbVar.c = iy6Var;
-                }
-                iy6Var.h(tidVar);
-                break;
-            default:
-                tidVar.n();
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof xhd) {
+            return txe.a(this.a, ((xhd) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.l(parcel, 1, this.a);
+        a1f.s(parcel, r);
     }
 }

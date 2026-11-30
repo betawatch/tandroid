@@ -1,14 +1,21 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pja extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(16.0f));
+public final class pja extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ sla q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pja(sla slaVar, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.q0 = slaVar;
+    }
+
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int e(int i) {
+        return this.q0.c1(i);
     }
 }

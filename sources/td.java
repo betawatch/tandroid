@@ -1,108 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
+import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
-import android.os.Message;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewStub;
-import android.view.Window;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class td {
-    public final Context a;
-    public final je b;
-    public final Window c;
-    public CharSequence d;
-    public AlertController$RecycleListView e;
-    public View f;
-    public Button h;
-    public Button i;
-    public CharSequence j;
-    public Message k;
-    public Button l;
-    public NestedScrollView m;
-    public Drawable n;
-    public ImageView o;
-    public TextView p;
-    public TextView q;
-    public View r;
-    public ListAdapter s;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final boolean y;
-    public final rd z;
-    public boolean g = false;
-    public int t = -1;
-    public final g6 A = new g6(this, 1);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class td implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public td(Context context, je jeVar, Window window) {
-        this.a = context;
-        this.b = jeVar;
-        this.c = window;
-        rd rdVar = new rd();
-        rdVar.b = new WeakReference(jeVar);
-        this.z = rdVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, l49.e, R.attr.alertDialogStyle, 0);
-        this.u = obtainStyledAttributes.getResourceId(0, 0);
-        obtainStyledAttributes.getResourceId(2, 0);
-        this.v = obtainStyledAttributes.getResourceId(4, 0);
-        obtainStyledAttributes.getResourceId(5, 0);
-        this.w = obtainStyledAttributes.getResourceId(7, 0);
-        this.x = obtainStyledAttributes.getResourceId(3, 0);
-        this.y = obtainStyledAttributes.getBoolean(6, true);
-        obtainStyledAttributes.getDimensionPixelSize(1, 0);
-        obtainStyledAttributes.recycle();
-        jeVar.c().c(1);
+    public /* synthetic */ td(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    public static boolean a(View view) {
-        if (view.onCheckIsTextEditor()) {
-            return true;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.d9;
+                runnable.run();
+                break;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        if (!(view instanceof ViewGroup)) {
-            return false;
-        }
-        ViewGroup viewGroup = (ViewGroup) view;
-        int childCount = viewGroup.getChildCount();
-        while (childCount > 0) {
-            childCount--;
-            if (a(viewGroup.getChildAt(childCount))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static ViewGroup b(View view, View view2) {
-        if (view == null) {
-            if (view2 instanceof ViewStub) {
-                view2 = ((ViewStub) view2).inflate();
-            }
-            return (ViewGroup) view2;
-        }
-        if (view2 != null) {
-            ViewParent parent = view2.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(view2);
-            }
-        }
-        if (view instanceof ViewStub) {
-            view = ((ViewStub) view).inflate();
-        }
-        return (ViewGroup) view;
     }
 }

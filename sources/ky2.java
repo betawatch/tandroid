@@ -1,58 +1,34 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ky2 {
+    public final jy2 a;
+    public long b;
+    public boolean c;
+    public final ee2 d = new ee2(this, (byte) 17);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ky2 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
-
-    public final int h(us3 us3Var) {
-        int intValue;
-        synchronized (this.a) {
-            intValue = this.b.containsKey(us3Var) ? ((Integer) this.b.get(us3Var)).intValue() : 0;
-        }
-        return intValue;
+    public ky2(jy2 jy2Var) {
+        this.a = jy2Var;
     }
 
-    public final void i(us3 us3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(us3Var);
-            if (num == null) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(us3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(us3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(us3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(us3Var, Integer.valueOf(num.intValue() - 1));
-            }
+    public final void a(long j) {
+        if (this.c && this.b == j) {
+            return;
         }
+        this.b = j;
+        if (j <= 0) {
+            b();
+            return;
+        }
+        this.c = true;
+        ee2 ee2Var = this.d;
+        gl.r(ee2Var);
+        gl.e3(ee2Var, 1000L);
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
-        }
-        return it;
+    public final void b() {
+        this.c = false;
+        gl.r(this.d);
     }
 }

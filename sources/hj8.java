@@ -1,45 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hj8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
+public final class hj8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ImageReceiver b;
 
-    public hj8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+    public /* synthetic */ hj8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
     }
 
-    public final float a(hj8 hj8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - hj8Var.c, 2.0d) + Math.pow(this.b - hj8Var.b, 2.0d) + Math.pow(this.a - hj8Var.a, 2.0d));
-    }
-
-    public final hj8 b(hj8 hj8Var) {
-        return new hj8((this.a + hj8Var.a) * 0.5d, (this.b + hj8Var.b) * 0.5d, (this.c + hj8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.I();
+                break;
+            default:
+                imageReceiver.I();
+                break;
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof hj8)) {
-            return false;
-        }
-        hj8 hj8Var = (hj8) obj;
-        return this.a == hj8Var.a && this.b == hj8Var.b && this.c == hj8Var.c;
     }
 
-    public hj8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.K();
+                break;
+            default:
+                imageReceiver.K();
+                break;
+        }
     }
 }

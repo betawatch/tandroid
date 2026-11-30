@@ -1,23 +1,36 @@
 // default package
 
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tl7 extends k33 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tl7(k33 k33Var) {
-        super((byte) 0);
-        k33Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) k33Var.a);
+public final class tl7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
+
+    public tl7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
     }
 
-    @Override // k33
-    public final Object b(j33 j33Var) {
-        return ((LinkedHashMap) this.a).get(j33Var);
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (it.hasNext()) {
+            throw uv6.l(it);
+        }
     }
 
-    public tl7() {
-        this(i33.b);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

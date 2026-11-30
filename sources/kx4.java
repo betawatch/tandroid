@@ -1,46 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class kx4 extends jx4 {
-    public final /* synthetic */ lx4 r;
+public final class kx4 implements TextWatcher {
+    public final /* synthetic */ lx4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kx4(lx4 lx4Var, wqb wqbVar) {
-        super(wqbVar);
-        this.r = lx4Var;
+    public kx4(lx4 lx4Var) {
+        this.a = lx4Var;
     }
 
-    @Override // jx4
-    public final void E() {
-        lx4 lx4Var = this.r;
-        String str = lx4Var.V1;
-        new d41(lx4Var.c, lx4Var.J0).Q(R.raw.chats_infotip, 36, ((str == null || str.isEmpty()) && lx4Var.S1.to_id == -1) ? nd6.M0(2131753295, null) : nd6.M0(2131753294, null)).k(true);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        int indexOf;
+        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
+        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+        }
+        lx4 lx4Var = this.a;
+        lx4Var.F0(!z ? nj.i(editable.toString(), lx4Var.A1.a) : nj.j(0L, lx4Var.A1.a), false, false, true);
     }
 
-    @Override // jx4
-    public final void F(TLObject tLObject) {
-        lx4 lx4Var = this.r;
-        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = lx4Var.S1;
-        e eVar = lx4Var.r1;
-        lx4Var.dismiss();
-        if (tLObject instanceof TLRPC.Chat) {
-            eVar.presentFragment(zv1.ha(-((TLRPC.Chat) tLObject).id));
-            return;
-        }
-        if (tLObject instanceof TLRPC.User) {
-            eVar.presentFragment(zv1.ha(((TLRPC.User) tLObject).id));
-            return;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", -fh3.n(tL_payments_checkedGiftCode.from_id));
-        bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
-        eVar.presentFragment(new zv1(bundle));
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

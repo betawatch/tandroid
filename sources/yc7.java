@@ -1,77 +1,148 @@
 // default package
 
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yc7 implements kfc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ kp7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yc7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ f c;
 
-    public /* synthetic */ yc7(ye7 ye7Var, long j, e eVar, TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights, boolean z) {
-        this.d = ye7Var;
-        this.c = j;
-        this.e = eVar;
-        this.f = tL_messages_editChatDefaultBannedRights;
-        this.b = z;
+    public /* synthetic */ yc7(int i, f fVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = fVar;
     }
 
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
+    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
+    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        TLRPC.help_AppConfig help_appconfig;
+        NativeByteBuffer byteBufferValue;
+        SQLiteCursor sQLiteCursor2;
+        TLRPC.messages_AvailableEffects messages_availableeffects;
+        NativeByteBuffer byteBufferValue2;
         byte b = this.a;
-        Object obj3 = this.f;
-        boolean z = this.b;
-        Object obj4 = this.e;
-        kp7 kp7Var = this.d;
+        SQLiteCursor sQLiteCursor3 = null;
+        f fVar = this.c;
+        ?? r7 = this.b;
         switch (b) {
             case 0:
-                ye7 ye7Var = (ye7) kp7Var;
-                e eVar = (e) obj4;
-                TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    jk.c0(ye7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
-                    break;
-                } else {
-                    ye7Var.getClass();
-                    hm.d3(new w97(ye7Var, this.c, (byte) 18), 1000L);
-                    break;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = rg7.a0(r7).b;
+                        if (sQLiteDatabase != null) {
+                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
+                            try {
+                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                    help_appconfig = null;
+                                } else {
+                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
+                                    byteBufferValue.reuse();
+                                }
+                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
+                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
+                                } else {
+                                    fVar.a(0L, null);
+                                }
+                                sQLiteCursor3 = sQLiteCursor;
+                            } catch (Exception e) {
+                                e = e;
+                                yc4.g(e, true);
+                                fVar.a(0L, null);
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
                 }
+                break;
             default:
-                jxc jxcVar = (jxc) kp7Var;
-                String str = (String) obj4;
-                c cVar = (c) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (str2 == null) {
-                    wallettransaction.peer = c.h(jxcVar.f, jxcVar.h, jxcVar.n);
-                    wallettransaction.comment = str;
-                    wallettransaction.comment_encrypted = z;
-                    wallettransaction.date = jxcVar.getConnectionsManager().getCurrentTime();
-                    hm.t1(jxcVar.I);
-                    ytc.I0(jxcVar.getParentActivity(), jxcVar.getCurrentAccount(), wallettransaction, new bxc(jxcVar, cVar, this.c, (byte) 1), new zwc(jxcVar, (byte) 4), jxcVar.n0(), null, jxcVar.getResourceProvider());
-                    hm.d3(new xwc(jxcVar, (byte) 3), 1000L);
-                    break;
-                } else {
-                    jxcVar.e0.setLoading(false);
-                    d41.b0(jxcVar).f0(str2, false);
-                    break;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase2 = rg7.a0(r7).b;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
+                            try {
+                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
+                                    messages_availableeffects = null;
+                                } else {
+                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
+                                    byteBufferValue2.reuse();
+                                }
+                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
+                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
+                                } else {
+                                    fVar.a(0L, null);
+                                }
+                                sQLiteCursor3 = sQLiteCursor2;
+                            } catch (Exception e3) {
+                                e = e3;
+                                yc4.g(e, true);
+                                fVar.a(0L, null);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                    sQLiteCursor2 = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
                 }
+                break;
         }
-    }
-
-    public /* synthetic */ yc7(jxc jxcVar, String str, boolean z, c cVar, long j) {
-        this.d = jxcVar;
-        this.e = str;
-        this.b = z;
-        this.f = cVar;
-        this.c = j;
     }
 }

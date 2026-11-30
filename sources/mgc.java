@@ -1,126 +1,47 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Paint;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mgc extends pgc {
-    public kq d;
-    public float e;
-    public kq f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+public final class mgc extends c4 {
+    public static final Parcelable.Creator<mgc> CREATOR = new qy6((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    @Override // ogc
-    public final boolean a() {
-        return this.f.n() || this.d.n();
+    public mgc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
-    @Override // ogc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(int[] iArr) {
-        boolean z;
-        kq kqVar;
-        kq kqVar2 = this.f;
-        boolean z2 = true;
-        if (kqVar2.n()) {
-            ColorStateList colorStateList = (ColorStateList) kqVar2.d;
-            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
-            if (colorForState != kqVar2.b) {
-                kqVar2.b = colorForState;
-                z = true;
-                kqVar = this.d;
-                if (kqVar.n()) {
-                    ColorStateList colorStateList2 = (ColorStateList) kqVar.d;
-                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
-                    if (colorForState2 != kqVar.b) {
-                        kqVar.b = colorForState2;
-                        return z | z2;
-                    }
-                }
-                z2 = false;
-                return z | z2;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        z = false;
-        kqVar = this.d;
-        if (kqVar.n()) {
+        if (!(obj instanceof mgc)) {
+            return false;
         }
-        z2 = false;
-        return z | z2;
+        mgc mgcVar = (mgc) obj;
+        return this.a == mgcVar.a && us5.a(this.b, mgcVar.b) && this.c == mgcVar.c;
     }
 
-    public float getFillAlpha() {
-        return this.h;
+    public final int hashCode() {
+        return ks2.j(this.a * 31, 31, this.b) + this.c;
     }
 
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        a1f.l(parcel, 2, this.b);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        a1f.s(parcel, r);
     }
 }

@@ -1,25 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class l00 extends Exception {
+    public final int a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class l00 extends FrameLayout {
-    public final /* synthetic */ float a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l00(Context context, float f) {
-        super(context);
-        this.a = f;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public l00(int i, boolean z) {
+        super(ck9.k(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
     }
 }

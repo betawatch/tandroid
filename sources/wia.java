@@ -1,152 +1,55 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.util.SparseArray;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class wia extends ks0 {
-    public final /* synthetic */ zla H;
+public final class wia extends yo {
+    public final /* synthetic */ uia c;
+    public final /* synthetic */ sla d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wia(zla zlaVar, Context context, e eVar, long j) {
-        super(context, eVar, j);
-        this.H = zlaVar;
+    public wia(sla slaVar, uia uiaVar) {
+        this.d = slaVar;
+        this.c = uiaVar;
     }
 
-    @Override // ks0
-    public final boolean c(s67 s67Var) {
-        zla zlaVar = this.H;
-        return zlaVar.c1[(s67.B0(s67Var.k) > zlaVar.m1 ? 1 : (s67.B0(s67Var.k) == zlaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(s67Var.e1()) >= 0;
-    }
-
-    @Override // ks0
-    public final boolean e(s67 s67Var) {
-        zla zlaVar = this.H;
-        ArrayList arrayList = zlaVar.Q0;
-        SparseArray[] sparseArrayArr = zlaVar.c1;
-        if (s67Var != null) {
-            char c = s67.B0(s67Var.k) == zlaVar.m1 ? (char) 0 : (char) 1;
-            if (sparseArrayArr[c].indexOfKey(s67Var.e1()) < 0) {
-                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
-                    sparseArrayArr[c].put(s67Var.e1(), s67Var);
-                    if (!s67Var.s(null, false)) {
-                        zlaVar.d1++;
-                    }
-                    if (zlaVar.F1) {
-                        zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
-                    } else {
-                        hm.t1(zlaVar.y1.getParentActivity().getCurrentFocus());
-                        int i = 8;
-                        zlaVar.o0.setVisibility(zlaVar.d1 == 0 ? 0 : 8);
-                        r7 r7Var = zlaVar.x0;
-                        if (r7Var != null) {
-                            r7Var.setVisibility((zlaVar.getClosestTab() == 8 || zlaVar.getClosestTab() == 13) ? 8 : 0);
-                        }
-                        r7 r7Var2 = zlaVar.y0;
-                        if (r7Var2 != null) {
-                            r7Var2.setVisibility(8);
-                        }
-                        r7 r7Var3 = zlaVar.z0;
-                        if (r7Var3 != null) {
-                            r7Var3.setVisibility(8);
-                        }
-                        r7 r7Var4 = zlaVar.w0;
-                        if (r7Var4 != null) {
-                            if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
-                                i = 0;
-                            }
-                            r7Var4.setVisibility(i);
-                        }
-                        zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
-                        AnimatorSet animatorSet = new AnimatorSet();
-                        ArrayList arrayList2 = new ArrayList();
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            View view = (View) arrayList.get(i2);
-                            hm.y(view);
-                            arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.1f, 1.0f));
-                        }
-                        animatorSet.playTogether(arrayList2);
-                        animatorSet.setDuration(250L);
-                        animatorSet.start();
-                        zlaVar.e1 = false;
-                        zlaVar.l1(true);
-                    }
-                    j();
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // ks0
-    public final boolean g(s67 s67Var) {
-        zla zlaVar = this.H;
-        ArrayList arrayList = zlaVar.Q0;
-        SparseArray[] sparseArrayArr = zlaVar.c1;
-        if (s67Var != null) {
-            char c = s67.B0(s67Var.k) == zlaVar.m1 ? (char) 0 : (char) 1;
-            if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
-                sparseArrayArr[c].remove(s67Var.e1());
-                if (!s67Var.s(null, false)) {
-                    zlaVar.d1--;
-                }
-                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
-                    hm.t1(zlaVar.y1.getParentActivity().getCurrentFocus());
-                    sparseArrayArr[0].clear();
-                    sparseArrayArr[1].clear();
-                    int i = 8;
-                    zlaVar.o0.setVisibility(zlaVar.d1 == 0 ? 0 : 8);
-                    r7 r7Var = zlaVar.x0;
-                    if (r7Var != null) {
-                        r7Var.setVisibility((zlaVar.getClosestTab() == 8 || zlaVar.getClosestTab() == 13) ? 8 : 0);
-                    }
-                    r7 r7Var2 = zlaVar.y0;
-                    if (r7Var2 != null) {
-                        r7Var2.setVisibility(8);
-                    }
-                    r7 r7Var3 = zlaVar.z0;
-                    if (r7Var3 != null) {
-                        r7Var3.setVisibility(8);
-                    }
-                    r7 r7Var4 = zlaVar.w0;
-                    if (r7Var4 != null) {
-                        if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
-                            i = 0;
-                        }
-                        r7Var4.setVisibility(i);
-                    }
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        View view = (View) arrayList.get(i2);
-                        hm.y(view);
-                        arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f, 0.1f));
-                    }
-                    animatorSet.playTogether(arrayList2);
-                    animatorSet.setDuration(250L);
-                    animatorSet.start();
-                    zlaVar.e1 = false;
-                    hm.d3(new xy9(this, (byte) 23), 20L);
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
+    
+        if (r4.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
+    
+        r1 = 1;
+     */
+    @Override // yo
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        sla slaVar = this.d;
+        int[] iArr = slaVar.p1;
+        ika ikaVar = slaVar.R;
+        uia uiaVar = this.c;
+        int i2 = iArr[sla.j0(uiaVar.F) ? 1 : 0];
+        r99 adapter = uiaVar.h.getAdapter();
+        zja zjaVar = slaVar.K;
+        if (adapter != zjaVar) {
+            int x1 = slaVar.x1(uiaVar.h.getAdapter());
+            xia xiaVar = uiaVar.h;
+            if (x1 == -1) {
+                if (xiaVar.getAdapter() != ikaVar) {
+                    i2 = uiaVar.x.J;
+                } else if (uiaVar.h.getAdapter() == ikaVar && slaVar.w1[5].a.isEmpty()) {
+                    i2 = uiaVar.x.J;
                 } else {
-                    zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                    via viaVar = uiaVar.x;
+                    viaVar.z1();
+                    i2 = viaVar.R.get(i);
                 }
-                j();
-                return true;
             }
         }
-        return false;
-    }
-
-    @Override // ks0
-    public final int getStartedTrackingX() {
-        return this.H.C1;
+        return Math.min(i2, uiaVar.x.J);
     }
 }

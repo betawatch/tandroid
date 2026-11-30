@@ -1,137 +1,215 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class yyc extends k99 {
+    public ryc E;
+    public final /* synthetic */ WallpapersListActivity F;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public /* synthetic */ yyc(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+    public yyc(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.F = wallpapersListActivity;
+        this.c = context;
+    }
+
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return na9Var.f != 2;
+    }
+
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = uv6.o(this.n, " ", str, new StringBuilder("#color"));
+        }
+        ryc rycVar = this.E;
+        if (rycVar != null) {
+            gl.r(rycVar);
+            this.E = null;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        byte b = 1;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
+            }
+            wallpapersListActivity.L.c();
+        } else {
+            wallpapersListActivity.L.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
+            } else {
+                ryc rycVar2 = new ryc(this, str, b);
+                this.E = rycVar2;
+                gl.e3(rycVar2, 500L);
+            }
+        }
+        f();
+    }
+
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
+        }
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        ce7 s1 = ce7.s1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject c2 = s1.c2(ce7.s1(i2).q3);
+        if (!(c2 instanceof TLRPC.User)) {
+            if (!z || this.x) {
+                return;
+            }
+            this.x = true;
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            i7 = ((e) wallpapersListActivity).currentAccount;
+            tL_contacts_resolveUsername.username = ce7.s1(i7).q3;
+            i8 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i8).sendRequest(tL_contacts_resolveUsername, new is9(this, (byte) 26));
+            return;
+        }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.query = b00.i("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        tL_messages_getInlineBotResults.bot = ce7.s1(i3).q1((TLRPC.User) c2);
+        tL_messages_getInlineBotResults.offset = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(tL_messages_getInlineBotResults, new g22(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
+    }
+
+    @Override // r99
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
+        }
+        return (int) Math.ceil(this.d.size() / this.F.O);
+    }
+
+    @Override // r99
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            return i == 0 ? 2 : 1;
+        }
+        return 0;
+    }
+
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        int i2 = na9Var.f;
+        View view = na9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((m65) view).setText(sc6.M0(2131745535, null));
+                return;
+            }
+            return;
+        }
+        zxc zxcVar = (zxc) view;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        int i3 = i * wallpapersListActivity.O;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.O);
+        byte b = wallpapersListActivity.O;
+        zxcVar.d(b, i3 == 0, i3 / b == ceil - 1);
+        for (int i4 = 0; i4 < wallpapersListActivity.O; i4++) {
+            int i5 = i3 + i4;
+            zxcVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
+        }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        boolean z;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        TLRPC.WallPaperSettings wallPaperSettings3;
-        TLRPC.Document document;
-        int i2;
-        int writeFrame;
-        byte b = this.a;
-        boolean z2 = true;
-        char c = 2;
-        boolean z3 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = wallpapersListActivity.Y;
-                HashMap hashMap = wallpapersListActivity.Z;
-                boolean z4 = wallpapersListActivity.r;
-                HashMap hashMap2 = wallpapersListActivity.e0;
-                ArrayList arrayList2 = wallpapersListActivity.b0;
-                if (tLObject instanceof TL_account.TL_wallPapers) {
-                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
-                    wallpapersListActivity.d0.clear();
-                    hashMap2.clear();
-                    if (z4 != 1 && z4 != 2) {
-                        arrayList2.clear();
-                        hashMap.clear();
-                        arrayList.clear();
-                        arrayList.addAll(tL_wallPapers.wallpapers);
-                        arrayList2.addAll(wallpapersListActivity.c0);
-                    }
-                    int size = tL_wallPapers.wallpapers.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i3);
-                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
-                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
-                                hashMap.put(wallPaper.slug, wallPaper);
-                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
-                                    wallpapersListActivity.d0.add(wallPaper);
-                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
-                                }
-                                if (z4 != z2 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z4 != c || z) && (brb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
-                                    arrayList2.add(wallPaper);
-                                }
-                            } else if (wallPaper.settings.background_color != 0 && (brb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
-                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
-                                int i4 = wallPaperSettings4.second_background_color;
-                                ezc ezcVar = (i4 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new ezc(wallPaperSettings4.background_color, i4, wallPaperSettings4.rotation, null) : new ezc(wallPaperSettings4.background_color, i4, i, wallPaperSettings4.fourth_background_color, null);
-                                ezcVar.a = wallPaper.slug;
-                                ezcVar.h = wallPaperSettings4.intensity / 100.0f;
-                                ezcVar.f = hm.q1(wallPaperSettings4.rotation, false);
-                                ezcVar.k = wallPaper;
-                                arrayList2.add(ezcVar);
-                            }
-                        }
-                        i3++;
-                        z2 = true;
-                        c = 2;
-                    }
-                    wallpapersListActivity.B0();
-                    wallpapersListActivity.getMessagesStorage().q1(1, tL_wallPapers.wallpapers);
-                }
-                ie ieVar = wallpapersListActivity.M;
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                    if (!z3) {
-                        wallpapersListActivity.G.A0(0);
-                        break;
-                    }
-                }
-                break;
-            default:
-                e14 e14Var = (e14) obj2;
-                ByteBuffer byteBuffer = (ByteBuffer) obj;
-                MediaController mediaController = (MediaController) e14Var.b;
-                while (byteBuffer.hasRemaining()) {
-                    int remaining = byteBuffer.remaining();
-                    ByteBuffer byteBuffer2 = mediaController.z1;
-                    if (remaining > byteBuffer2.remaining()) {
-                        i2 = byteBuffer.limit();
-                        byteBuffer.limit(byteBuffer.position() + byteBuffer2.remaining());
-                    } else {
-                        i2 = -1;
-                    }
-                    byteBuffer2.put(byteBuffer);
-                    if (byteBuffer2.position() == byteBuffer2.limit() || z3) {
-                        writeFrame = mediaController.writeFrame(byteBuffer2, !z3 ? byteBuffer2.limit() : byteBuffer.position());
-                        if (writeFrame != 0) {
-                            byteBuffer2.rewind();
-                            mediaController.l1 += (byteBuffer2.limit() / 2) / (mediaController.B1 / 1000);
-                            mediaController.m1++;
-                        } else {
-                            fd4.d("writing frame failed");
-                        }
-                    }
-                    if (i2 != -1) {
-                        byteBuffer.limit(i2);
-                    }
-                }
-                mediaController.N1.c(new mp6((Object) e14Var, (Object) byteBuffer, (byte) 3));
-                break;
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r5v5, types: [m65] */
+    /* JADX WARN: Type inference failed for: r6v4, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, frb, l99] */
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        q22 q22Var;
+        byte b = 2;
+        Context context = this.c;
+        if (i != 0) {
+            q22Var = null;
+            if (i == 1) {
+                ?? frbVar = new frb(context, 0 == true ? 1 : 0, (byte) 14);
+                frbVar.setItemAnimator(null);
+                frbVar.setLayoutAnimation(null);
+                zr zrVar = new zr((byte) 20);
+                frbVar.setPadding(gl.M(7.0f), 0, gl.M(7.0f), 0);
+                frbVar.setClipToPadding(false);
+                zrVar.i1(0);
+                frbVar.setLayoutManager(zrVar);
+                frbVar.setAdapter(new ox0(this, (byte) 12));
+                frbVar.setOnItemClickListener(new xyc(this, (byte) 0));
+                q22Var = frbVar;
+            } else if (i == 2) {
+                q22Var = new m65(context, null);
+            }
+        } else {
+            q22Var = new q22(this, context, b);
+            q22Var.setTag(-33024);
         }
+        if (i == 1) {
+            q22Var.setLayoutParams(new z99(-1, gl.M(60.0f)));
+        } else {
+            q22Var.setLayoutParams(new z99(-1, -2));
+        }
+        return new v89(q22Var);
     }
 }

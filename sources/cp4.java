@@ -1,20 +1,19 @@
 // default package
 
-import android.graphics.Typeface;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class cp4 {
-    public final Typeface a;
-    public final int b;
+public final class cp4 implements zo4 {
+    public final so4 a;
+    public final so4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public cp4(int i) {
-        this.a = null;
-        this.b = i;
-    }
-
-    public cp4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
+    public cp4(so4 so4Var, so4 so4Var2, int i, int i2, String str) {
+        this.a = so4Var;
+        this.b = so4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

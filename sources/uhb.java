@@ -1,22 +1,314 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class uhb extends fh5 {
-    public final jo r;
+public final class uhb {
+    public final kqb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public uhb(Context context, wqb wqbVar) {
-        super(context, wqbVar);
-        jo joVar = new jo(context, true, true, true);
-        this.r = joVar;
-        joVar.b(0.45f, 240L, r53.h);
-        joVar.setGravity(nd6.a0 ? 3 : 5);
-        joVar.setTextSize(hm.L(15.0f));
-        joVar.setTypeface(hm.o());
-        asb.U(joVar, brb.L6, wqbVar);
-        addView(joVar, dve.d(-2, 24.0f, (nd6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        asb.h(brb.h5, wqbVar, this);
+    public uhb(kqb kqbVar) {
+        this.a = kqbVar;
+    }
+
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(sc6.M0(2131743990, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
+        }
+        sb.append(sc6.M0(i, null));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x01a6, code lost:
+    
+        r3 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01ad, code lost:
+    
+        if (r8.document != null) goto L96;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x01af, code lost:
+    
+        r8 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x01b4, code lost:
+    
+        if (r3 == r8) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x01b2, code lost:
+    
+        r8 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x01a9, code lost:
+    
+        r3 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x0193, code lost:
+    
+        r2 = r2 | 8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:145:0x0191, code lost:
+    
+        if (r11 != (r8.photo == null ? r18 : r17)) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x01c3, code lost:
+    
+        if (r3 == (r8 != null ? r18 : r17)) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0125, code lost:
+    
+        if (r14.b == r3.b) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0180, code lost:
+    
+        if (r11.id != r12.id) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
+    
+        r3 = r3.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0197, code lost:
+    
+        if (r3 == null) goto L92;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0199, code lost:
+    
+        r11 = r8.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x019b, code lost:
+    
+        if (r11 == null) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01a3, code lost:
+    
+        if (r3.id == r11.id) goto L107;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0166  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(y57 y57Var) {
+        float f;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.SuggestedPost suggestedPost;
+        TLRPC.SuggestedPost suggestedPost2;
+        int i5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.MessageMedia messageMedia2;
+        int i6;
+        int i7;
+        TLRPC.Message message;
+        TLRPC.SuggestedPost suggestedPost3 = (y57Var == null || (message = y57Var.k) == null) ? null : message.suggested_post;
+        if (suggestedPost3 == null) {
+            return;
+        }
+        nj njVar = i87.b(suggestedPost3).a;
+        kqb kqbVar = this.a;
+        Paint d = kqbVar != null ? kqbVar.d("paintChatActionText3") : null;
+        if (d == null) {
+            d = pqb.T0("paintChatActionText3");
+        }
+        TextPaint textPaint = (TextPaint) d;
+        this.g = gl.M(14.0f) << 1;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        if (njVar != null && !njVar.l()) {
+            arrayList.add(new thb(new enb(sc6.M0(2131743993, null), textPaint), new enb(sc6.g(njVar.g()), textPaint)));
+        }
+        if (suggestedPost3.schedule_date > 0) {
+            arrayList.add(new thb(new enb(sc6.M0(2131743992, null), textPaint), new enb(sc6.g(sc6.x(suggestedPost3.schedule_date, true)), textPaint)));
+        }
+        int size = arrayList.size();
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        int i8 = 0;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            thb thbVar = (thb) obj;
+            f2 = Math.max(f2, thbVar.a.j());
+            f3 = Math.max(f3, thbVar.b.j());
+            int h = ((int) thbVar.a.h()) + this.g;
+            this.g = h;
+            this.g = gl.M(7.0f) + h;
+        }
+        int M = (int) (f3 + f2 + gl.M(11.0f));
+        int max = Math.max(M, gl.M(160.0f));
+        String k = fg3.k(pdc.t0, y57Var.Z0());
+        y57 y57Var2 = y57Var.C;
+        TLRPC.Message message2 = y57Var2 != null ? y57Var2.k : null;
+        TLRPC.Message message3 = y57Var.k;
+        if (message2 == null || (suggestedPost = message2.suggested_post) == null || message3 == null || (suggestedPost2 = message3.suggested_post) == null) {
+            f = 11.0f;
+            i = 1;
+            i2 = 0;
+            i3 = 0;
+        } else {
+            TL_stars.StarsAmount starsAmount = suggestedPost.price;
+            f = 11.0f;
+            TL_stars.StarsAmount starsAmount2 = suggestedPost2.price;
+            nj m = nj.m(starsAmount);
+            nj m2 = nj.m(starsAmount2);
+            if (m == m2) {
+                i = 1;
+                i2 = 0;
+            } else {
+                if (m == null || m2 == null) {
+                    i = 1;
+                    i2 = 0;
+                } else {
+                    i2 = 0;
+                    i = 1;
+                    if (m.a == m2.a) {
+                    }
+                }
+                i5 = i2;
+                i3 = i5 ^ 1;
+                if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+                    i3 |= 2;
+                }
+                if (!TextUtils.equals(y57Var.v, y57Var.C.v)) {
+                    i3 |= 4;
+                }
+                if (!TextUtils.equals(y57Var.z, y57Var.C.z)) {
+                    i3 |= 4;
+                }
+                messageMedia = message2.media;
+                messageMedia2 = message3.media;
+                if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia = null;
+                }
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia2 = null;
+                }
+                if (messageMedia != null) {
+                    i6 = i;
+                } else if (messageMedia2 != null) {
+                    if (messageMedia.getClass() == messageMedia2.getClass()) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null) {
+                            TLRPC.Photo photo2 = messageMedia2.photo;
+                            if (photo2 == null) {
+                                i7 = i2;
+                            }
+                        } else {
+                            i7 = i;
+                        }
+                    }
+                    i3 |= 8;
+                } else {
+                    i6 = i2;
+                }
+            }
+            i5 = i;
+            i3 = i5 ^ 1;
+            if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+            }
+            if (!TextUtils.equals(y57Var.v, y57Var.C.v)) {
+            }
+            if (!TextUtils.equals(y57Var.z, y57Var.C.z)) {
+            }
+            messageMedia = message2.media;
+            messageMedia2 = message3.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia != null) {
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (i3 != 0) {
+            y57 y57Var3 = y57Var.C;
+            if (y57Var3 != null) {
+                fg3.k(pdc.t0, y57Var3.Z0());
+            }
+            StringBuilder sb = new StringBuilder();
+            int i9 = i3 & 4;
+            int i10 = i3 & 2;
+            int i11 = i3 & 8;
+            int i12 = i3 & 1;
+            int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
+            if (i12 != 0) {
+                b(sb, 2131743986, i13 == 1 ? 1 : i2);
+                i4 = 1;
+            } else {
+                i4 = i2;
+            }
+            if (i10 != 0) {
+                i4++;
+                b(sb, 2131743984, i13 == i4 ? 1 : i2);
+            }
+            if (i9 != 0) {
+                i4++;
+                b(sb, 2131743985, i13 == i4 ? 1 : i2);
+            }
+            if (i11 != 0) {
+                b(sb, 2131743987, i13 == i4 + 1 ? 1 : i2);
+            }
+            if (y57Var.O3()) {
+                Object[] objArr = new Object[1];
+                objArr[i2] = sb;
+                spannableStringBuilder.append((CharSequence) sc6.a0(null, null, 2131743988, objArr));
+            } else {
+                Object[] objArr2 = new Object[2];
+                objArr2[i2] = k;
+                objArr2[1] = sb;
+                spannableStringBuilder.append((CharSequence) sc6.a0(null, null, 2131743989, objArr2));
+            }
+        } else if (y57Var.O3()) {
+            spannableStringBuilder.append((CharSequence) sc6.M0(2131743983, null));
+        } else {
+            Object[] objArr3 = new Object[i];
+            objArr3[i2] = k;
+            spannableStringBuilder.append((CharSequence) sc6.a0(null, null, 2131743991, objArr3));
+        }
+        this.b = new StaticLayout(gl.R2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        int i14 = i2;
+        int i15 = i14;
+        while (i14 < this.b.getLineCount()) {
+            i15 = (int) Math.max(i15, this.b.getLineWidth(i14));
+            i14++;
+        }
+        int height = this.b.getHeight() + this.g;
+        this.g = height;
+        this.g = gl.M(5.0f) + height;
+        int max2 = Math.max(M, i15) + (gl.M(24.0f) << 1);
+        this.h = max2;
+        this.d = (max2 - max) / 2;
+        this.e = (max2 - M) / 2;
+        this.f = (int) (gl.M(f) + r1 + f2);
     }
 }

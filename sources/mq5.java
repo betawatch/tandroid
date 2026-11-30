@@ -1,65 +1,36 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mq5 implements Serializable {
-    public static final mq5 c = new mq5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+public final class mq5 extends op5 {
+    public final /* synthetic */ xp5 c;
 
-    public mq5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public mq5(xp5 xp5Var) {
+        this.c = xp5Var;
     }
 
-    public final long a(int i) {
-        kze.j(i, this.b);
-        return this.a[i];
+    @Override // java.util.List
+    public final Object get(int i) {
+        xp5 xp5Var = this.c;
+        switch (xp5Var.d) {
+            case 0:
+                rs7 rs7Var = ((xb9) xp5Var.e).e;
+                yye.j(i, rs7Var.c);
+                return new qs7(rs7Var, i);
+            default:
+                rs7 rs7Var2 = ((xb9) xp5Var.e).e;
+                yye.j(i, rs7Var2.c);
+                return rs7Var2.a[i];
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof mq5) {
-            mq5 mq5Var = (mq5) obj;
-            int i = mq5Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (a(i3) == mq5Var.a(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // ip5
+    public final boolean m() {
+        return this.c.m();
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + dwe.b(this.a[i2]);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

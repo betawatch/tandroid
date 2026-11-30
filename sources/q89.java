@@ -1,71 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
+import android.animation.Animator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class q89 extends FrameLayout {
-    public final k86 a;
-    public final n86 b;
-    public final CheckBoxSquare c;
+public final class q89 {
+    public final l99 a;
+    public boolean d;
+    public final boolean e;
+    public final SparseArray b = new SparseArray();
+    public final HashSet c = new HashSet();
+    public final boolean f = true;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public q89(Context context, wqb wqbVar) {
-        super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, dve.d(18, 18.0f, (nd6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        k86 k86Var = new k86(this);
-        this.a = k86Var;
-        n86 n86Var = new n86(context, k86Var, wqbVar);
-        this.b = n86Var;
-        asb.X(n86Var, brb.G6, wqbVar);
-        asb.G(n86Var, brb.J6, wqbVar);
-        n86Var.setTextSize(1, 15.0f);
-        n86Var.setMaxLines(2);
-        n86Var.setGravity((nd6.a0 ? 5 : 3) | 16);
-        n86Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = nd6.a0;
-        addView(n86Var, dve.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
+    public q89(l99 l99Var, boolean z) {
+        this.a = l99Var;
+        this.e = z;
+        l99Var.setItemsEnterAnimator(this);
     }
 
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        k86 k86Var = this.a;
-        if (k86Var != null) {
-            canvas.save();
-            n86 n86Var = this.b;
-            canvas.translate(n86Var.getLeft(), n86Var.getTop());
-            if (k86Var.g(canvas)) {
-                invalidate();
+    public final void a() {
+        ArrayList arrayList = this.g;
+        int i = 0;
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                ((AnimatorSet) arrayList2.get(i2)).end();
+                ((AnimatorSet) arrayList2.get(i2)).cancel();
             }
-            canvas.restore();
+        }
+        arrayList.clear();
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            int size = arrayList3.size();
+            l99 l99Var = this.a;
+            if (i >= size) {
+                arrayList3.clear();
+                this.b.clear();
+                l99Var.invalidate();
+                this.d = true;
+                return;
+            }
+            l99Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
+            i++;
         }
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final void b(int i) {
+        l99 l99Var = this.a;
+        int childCount = l99Var.getChildCount();
+        View view = null;
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = l99Var.getChildAt(i2);
+            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof pl4)) {
+                view = childAt;
+            }
+        }
+        y99 layoutManager = l99Var.getLayoutManager();
+        if (view != null && layoutManager != null) {
+            l99Var.removeView(view);
+            this.c.add(view);
+            l99Var.addView(view);
+            layoutManager.L(view);
+            Animator ofFloat = this.f ? ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f) : ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addListener(new xf8(this, (pl4) view, layoutManager));
+            ofFloat.start();
+            i--;
+        }
+        w32 w32Var = new w32(this, (pl4) view, i, (byte) 3);
+        this.h.add(w32Var);
+        l99Var.getViewTreeObserver().addOnPreDrawListener(w32Var);
     }
 }

@@ -1,44 +1,37 @@
 // default package
 
-import android.content.DialogInterface;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nx1 implements DialogInterface.OnDismissListener {
+public final class nx1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ kp7 c;
+    public final /* synthetic */ Dialog b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    public /* synthetic */ nx1(kp7 kp7Var, boolean z, byte b) {
+    public /* synthetic */ nx1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
         this.a = b;
-        this.c = kp7Var;
-        this.b = z;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
         byte b = this.a;
-        boolean z = this.b;
-        kp7 kp7Var = this.c;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kp7Var;
-                int i = ChatActivityEnterView.f8;
-                boolean z2 = gd.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
-                if (z2 || z) {
-                    hm.d3(new vw1(chatActivityEnterView, z2, (byte) 0), 180L);
-                    break;
-                }
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new io1(dialog, (byte) 12), 100L);
+                break;
             default:
-                seb sebVar = (seb) kp7Var;
-                sebVar.B2 = false;
-                sebVar.Y0.x(7, true);
-                if (z) {
-                    sebVar.p(true);
-                    break;
-                }
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new io1(dialog, (byte) 12), 100L);
                 break;
         }
+        return true;
     }
 }

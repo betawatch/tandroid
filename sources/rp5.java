@@ -1,40 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rp5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rp5 extends if8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ up5 b;
-
-    public rp5(up5 up5Var, ArrayList arrayList) {
-        this.b = up5Var;
-        this.a = arrayList;
+    public rp5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // if8, of8
-    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((lq6) this.a.get(0));
-    }
-
-    @Override // if8, of8
-    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        tp5 tp5Var = this.b.b;
-        if (tp5Var == null) {
-            return null;
-        }
-        return tp5Var.getCloseIntoObject();
-    }
-
-    @Override // if8, of8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // if8, of8
-    public final boolean y() {
-        return false;
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

@@ -1,69 +1,42 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class era implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class era implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ira b;
 
-    public era(Object obj) {
-        this.a = obj;
+    public /* synthetic */ era(ira iraVar, byte b) {
+        this.a = b;
+        this.b = iraVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof abc)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof abc)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        va vaVar;
+        ccc cccVar;
+        byte b = this.a;
+        ira iraVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(iraVar.n, DictationAsr.I()) && iraVar.getParentActivity() != null && iraVar.a != null) {
+                    iraVar.c0(iraVar.getParentActivity());
+                    iraVar.a.g3.O(true);
+                    break;
+                } else if (iraVar.s != DictationAsr.l() && (vaVar = iraVar.a) != null && (cccVar = vaVar.g3) != null) {
+                    cccVar.O(true);
+                    break;
+                } else {
+                    iraVar.e0();
+                    break;
                 }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-                }
-            }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            default:
+                iraVar.showDialog(new an8((e) iraVar, 8, true));
+                break;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof abc)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

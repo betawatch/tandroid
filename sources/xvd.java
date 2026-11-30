@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class xvd extends tud {
-    @Override // tud
-    public final void a(long j, Object obj) {
-        ((fid) ((msd) v7e.l(j, obj))).a = false;
+public final class xvd implements us7 {
+    public static final xvd a = new xvd();
+
+    static {
+        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
     }
 
-    @Override // tud
-    public final void b(vqd vqdVar, vqd vqdVar2, long j) {
-        msd msdVar = (msd) v7e.l(j, vqdVar);
-        msd msdVar2 = (msd) v7e.l(j, vqdVar2);
-        int size = msdVar.size();
-        int size2 = msdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((fid) msdVar).a) {
-                msdVar = msdVar.f(size2 + size);
-            }
-            msdVar.addAll(msdVar2);
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            msdVar2 = msdVar;
-        }
-        v7e.d(j, vqdVar, msdVar2);
+        throw null;
     }
 }

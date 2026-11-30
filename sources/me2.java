@@ -1,82 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class me2 extends FrameLayout implements tqb {
-    public final wqb a;
-    public final ImageView b;
-    public final yoa c;
-    public final yoa d;
-    public final yoa e;
-    public final le2 f;
-    public boolean h;
-    public boolean n;
+public final /* synthetic */ class me2 implements etb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s12 b;
+    public final /* synthetic */ ch1 c;
 
-    public me2(Context context, wqb wqbVar) {
-        super(context);
-        this.a = wqbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, dve.e(52, 46, 51));
-        yoa yoaVar = new yoa(context);
-        this.c = yoaVar;
-        yoaVar.setTextSize(14);
-        yoaVar.setTypeface(hm.o());
-        addView(yoaVar, dve.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        yoa yoaVar2 = new yoa(context);
-        this.d = yoaVar2;
-        yoaVar2.setTextSize(14);
-        op7.i(yoaVar2);
-        addView(yoaVar2, dve.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        yoa yoaVar3 = new yoa(context);
-        this.e = yoaVar3;
-        yoaVar3.setTextSize(14);
-        yoaVar3.l(nd6.M0(2131743893, null), false);
-        yoaVar3.setAlpha(0.0f);
-        addView(yoaVar3, dve.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
-        le2 le2Var = new le2(this, context, new isa());
-        this.f = le2Var;
-        le2Var.setRoundRadius(hm.L(6.0f));
-        addView(le2Var, dve.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
-        updateColors();
+    public /* synthetic */ me2(s12 s12Var, ch1 ch1Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
+        this.c = ch1Var;
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.lf));
-        hashSet.add(Integer.valueOf(brb.nf));
-        hashSet.add(Integer.valueOf(brb.Ol));
-        hashSet.add(Integer.valueOf(brb.Xc));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.n) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // etb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ch1 ch1Var = this.c;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                break;
+            default:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                break;
         }
-        return false;
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        int i = brb.lf;
-        wqb wqbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(brb.v0(i, wqbVar), PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(brb.v0(brb.nf, wqbVar));
-        int i2 = brb.Ol;
-        int v0 = brb.v0(i2, wqbVar);
-        yoa yoaVar = this.d;
-        yoaVar.setTextColor(v0);
-        yoaVar.setLinkTextColor(brb.v0(brb.Xc, wqbVar));
-        this.e.setTextColor(brb.v0(i2, wqbVar));
     }
 }

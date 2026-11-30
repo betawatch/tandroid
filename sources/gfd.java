@@ -1,41 +1,53 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class gfd {
-    public final Context a;
-    public final String b;
-    public final tdd c;
-    public final me1 d;
-    public final qkd e;
+public final class gfd extends qed {
+    public static final gfd w = new gfd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public gfd(Context context, me1 me1Var, qkd qkdVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(me1Var.b).isEmpty();
-        String str = me1Var.a;
-        if (isEmpty) {
-            s = myd.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(me1Var.b);
-            if (str == null) {
-                no5.i("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                no5.i("namespaces cannot be null");
-                throw null;
-            }
-            s = ufb.s(new ufb(str, unmodifiableList));
-        }
-        this.c = new tdd(this);
-        this.a = context.getApplicationContext();
-        hze.f(s);
-        this.b = s;
-        this.d = me1Var;
-        this.e = qkdVar;
+    public gfd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        sbf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // y6d
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override // y6d
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // y6d
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // qed, y6d
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

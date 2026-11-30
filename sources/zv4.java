@@ -1,58 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class zv4 implements Cloneable {
-    public final bw4 a;
-    public bw4 b;
+public final class zv4 extends s23 {
+    public final String e;
 
-    public zv4(bw4 bw4Var) {
-        this.a = bw4Var;
-        if (bw4Var.g()) {
-            no5.i("Default instance must be immutable.");
-            throw null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zv4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, j34.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        this.b = bw4Var.i();
-    }
-
-    public final bw4 a() {
-        bw4 b = b();
-        b.getClass();
-        if (bw4.f(b, true)) {
-            return b;
-        }
-        throw new hcc();
-    }
-
-    public final bw4 b() {
-        boolean g = this.b.g();
-        bw4 bw4Var = this.b;
-        if (!g) {
-            return bw4Var;
-        }
-        bw4Var.getClass();
-        dz8 dz8Var = dz8.c;
-        dz8Var.getClass();
-        dz8Var.a(bw4Var.getClass()).c(bw4Var);
-        bw4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        bw4 i = this.a.i();
-        bw4 bw4Var = this.b;
-        dz8 dz8Var = dz8.c;
-        dz8Var.getClass();
-        dz8Var.a(i.getClass()).b(i, bw4Var);
-        this.b = i;
-    }
-
-    public final Object clone() {
-        zv4 zv4Var = (zv4) this.a.c(5);
-        zv4Var.b = b();
-        return zv4Var;
+        kr5.i("credentialJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

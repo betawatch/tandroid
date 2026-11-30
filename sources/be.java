@@ -1,69 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class be extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
+public final /* synthetic */ class be implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ gfc e;
+    public final /* synthetic */ long f;
 
-    public be(Context context, wqb wqbVar) {
-        super(context);
-        int i = brb.I5;
-        Drawable f0 = brb.f0(brb.v0(i, wqbVar), 2, -1);
-        wrb M = asb.M(i);
-        setBackground(f0);
-        asb.j(this, f0, null, M, wqbVar);
-        setPadding(hm.L(23.0f), 0, hm.L(23.0f), 0);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        asb.s(imageView, brb.J5, wqbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, dve.e(-2, 40, (nd6.a0 ? 5 : 3) | 16));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        asb.X(textView, brb.j5, wqbVar);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, dve.e(-2, -2, (nd6.a0 ? 5 : 3) | 16));
+    public /* synthetic */ be(int i, long j, long j2, gfc gfcVar, long j3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = gfcVar;
+        this.f = j3;
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        ImageView imageView = this.b;
-        if (i == 0) {
-            imageView.setVisibility(4);
-            textView.setPadding(0, 0, 0, 0);
-        } else {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-            textView.setPadding(nd6.a0 ? 0 : hm.L(56.0f), 0, nd6.a0 ? hm.L(56.0f) : 0, 0);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0070  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        kqb g63Var;
+        switch (this.a) {
+            case 0:
+                int i = this.b;
+                long j = wza.v(i, false).m().amount;
+                long j2 = this.c;
+                gfc gfcVar = this.e;
+                long j3 = this.f;
+                if (j >= j2) {
+                    gfcVar.a(Long.valueOf(j3));
+                    break;
+                } else {
+                    Activity v0 = gl.v0();
+                    e S = LaunchActivity.S();
+                    if (!PhotoViewer.q0().V0()) {
+                        if (S == null) {
+                            g63Var = null;
+                        } else if (!S.hasShownSheet()) {
+                            g63Var = S.getResourceProvider();
+                        }
+                        kqb kqbVar = g63Var;
+                        if (v0 == null) {
+                            long j4 = this.d;
+                            new r1b(v0, kqbVar, j2, 13, fg3.r(i, j4), new ue(gfcVar, j3, (byte) 0), j4).show();
+                            break;
+                        }
+                    }
+                    g63Var = new g63();
+                    kqb kqbVar2 = g63Var;
+                    if (v0 == null) {
+                    }
+                }
+                break;
+            default:
+                int i2 = this.b;
+                be beVar = new be(i2, this.c, this.d, this.e, this.f, (byte) 0);
+                if (!wza.v(i2, false).e) {
+                    wza v = wza.v(i2, false);
+                    v.e = false;
+                    v.n(beVar, false, true);
+                    v.e = true;
+                    break;
+                } else {
+                    beVar.run();
+                    break;
+                }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), TLObject.FLAG_30));
-    }
-
-    public void setGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
     }
 }

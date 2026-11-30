@@ -1,20 +1,31 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fz5 {
-    public static final /* synthetic */ fz5[] a = {new fz5("PUBLIC", 0), new fz5("PROTECTED", 1), new fz5("INTERNAL", 2), new fz5("PRIVATE", 3)};
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    fz5 EF5;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fz5 implements k8, cfc {
+    public final /* synthetic */ yz5 a;
 
-    public static fz5 valueOf(String str) {
-        return (fz5) Enum.valueOf(fz5.class, str);
+    public /* synthetic */ fz5(yz5 yz5Var) {
+        this.a = yz5Var;
     }
 
-    public static fz5[] values() {
-        return (fz5[]) a.clone();
+    @Override // cfc
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        oz5 e0 = this.a.e0(obj, document, true);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
+        }
+    }
+
+    @Override // k8
+    public final void o(KeyEvent keyEvent) {
+        yz5 yz5Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (yz5Var = this.a).B1) != null && m8Var.isShowing()) {
+            yz5Var.B1.d(true);
+        }
     }
 }

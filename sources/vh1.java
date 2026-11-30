@@ -1,80 +1,32 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vh1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ rfc d;
+public final class vh1 implements ResultCallback {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ wh1 b;
 
-    public /* synthetic */ vh1(e0b e0bVar, TLObject tLObject, TLRPC.TL_error tL_error, rfc rfcVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = rfcVar;
+    public vh1(wh1 wh1Var, int i) {
+        this.b = wh1Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rfc rfcVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject == null) {
-                    e Q = LaunchActivity.Q();
-                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
-                        d41.Y().g0(tL_error, false);
-                    } else {
-                        LaunchActivity launchActivity = LaunchActivity.H1;
-                        if (launchActivity == null || !launchActivity.isFinishing()) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                            String M0 = nd6.M0(R.string.AppName, null);
-                            ie ieVar = alertDialog$Builder.a;
-                            ieVar.S = M0;
-                            HashMap hashMap = new HashMap();
-                            int i = brb.L5;
-                            hashMap.put("info1", Integer.valueOf(brb.w0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(brb.w0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, brb.w0(null, i, false), hashMap);
-                            ieVar.X = true;
-                            ieVar.S = nd6.M0(2131752267, null);
-                            ieVar.U = nd6.M0(2131752383, null);
-                            b10.u(null, 2131751974, alertDialog$Builder, null);
-                        }
-                    }
-                    rfcVar.a(null);
-                    break;
-                } else {
-                    rfcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
-                    break;
-                }
-                break;
-            default:
-                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    e0b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    rfcVar.a(null);
-                    break;
-                } else {
-                    rfcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
-                    break;
-                }
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ep7.f(this.a).d(new a31(this, (List) obj, (byte) 24));
     }
 
-    public /* synthetic */ vh1(TLObject tLObject, rfc rfcVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = rfcVar;
-        this.c = tL_error;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

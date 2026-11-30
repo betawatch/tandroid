@@ -1,71 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class lj9 extends HorizontalScrollView {
-    public final wn3 a;
-    public final mn b;
-    public final mn c;
-    public final /* synthetic */ qj9 d;
+public final class lj9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lj9(qj9 qj9Var, Context context) {
-        super(context);
-        this.d = qj9Var;
-        this.a = new wn3((byte) 8);
-        r53 r53Var = r53.h;
-        this.b = new mn(300L, this, r53Var);
-        this.c = new mn(300L, this, r53Var);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), op7.d4, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2.save();
-            wn3 wn3Var = this.a;
-            if (d > 0.0f) {
-                RectF rectF = hm.P;
-                rectF.set(getScrollX(), 0.0f, hm.L(48.0f) + getScrollX(), getHeight());
-                wn3Var.r(canvas2, rectF, 0, d);
+    public static void a(TL_iv.RichText richText, int i, lj9 lj9Var) {
+        if (richText != null) {
+            lj9Var.a = uo9.l(richText).length() + lj9Var.a;
+            int c = c(richText) + i;
+            if (c > lj9Var.c) {
+                lj9Var.c = c;
             }
-            if (d2 > 0.0f) {
-                RectF rectF2 = hm.P;
-                rectF2.set((getWidth() + getScrollX()) - hm.L(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                wn3Var.r(canvas2, rectF2, 2, d2);
-            }
-            canvas2.restore();
         }
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
+    public static void b(TL_iv.PageBlock pageBlock, int i, lj9 lj9Var) {
+        int i2;
+        if (pageBlock != null) {
+            if (i > lj9Var.c) {
+                lj9Var.c = i;
+            }
+            a(pageBlock.text, i, lj9Var);
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                a(((TL_iv.pageBlockBlockquote) pageBlock).caption, i, lj9Var);
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                a(((TL_iv.pageBlockPullquote) pageBlock).caption, i, lj9Var);
+                return;
+            }
+            int i3 = 0;
+            if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
+                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
+                a(pageblockblockquoteblocks.caption, i, lj9Var);
+                lj9Var.b = pageblockblockquoteblocks.blocks.size() + lj9Var.b;
+                while (i3 < pageblockblockquoteblocks.blocks.size()) {
+                    b(pageblockblockquoteblocks.blocks.get(i3), i + 1, lj9Var);
+                    i3++;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+                a(pageblockdetails.title, i, lj9Var);
+                lj9Var.b = pageblockdetails.blocks.size() + lj9Var.b;
+                while (i3 < pageblockdetails.blocks.size()) {
+                    b(pageblockdetails.blocks.get(i3), i + 1, lj9Var);
+                    i3++;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockList) {
+                TL_iv.pageBlockList pageblocklist = (TL_iv.pageBlockList) pageBlock;
+                lj9Var.b = pageblocklist.items.size() + lj9Var.b;
+                for (int i4 = 0; i4 < pageblocklist.items.size(); i4++) {
+                    TL_iv.PageListItem pageListItem = pageblocklist.items.get(i4);
+                    int i5 = i + 1;
+                    if (pageListItem instanceof TL_iv.TL_pageListItemText) {
+                        a(((TL_iv.TL_pageListItemText) pageListItem).text, i5, lj9Var);
+                    } else if (pageListItem instanceof TL_iv.TL_pageListItemBlocks) {
+                        ArrayList<TL_iv.PageBlock> arrayList = ((TL_iv.TL_pageListItemBlocks) pageListItem).blocks;
+                        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                            b(arrayList.get(i6), i5, lj9Var);
+                        }
+                    }
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
+                TL_iv.pageBlockOrderedList pageblockorderedlist = (TL_iv.pageBlockOrderedList) pageBlock;
+                lj9Var.b = pageblockorderedlist.items.size() + lj9Var.b;
+                for (int i7 = 0; i7 < pageblockorderedlist.items.size(); i7++) {
+                    TL_iv.PageListOrderedItem pageListOrderedItem = pageblockorderedlist.items.get(i7);
+                    int i8 = i + 1;
+                    if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemText) {
+                        a(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem).text, i8, lj9Var);
+                    } else if (pageListOrderedItem instanceof TL_iv.TL_pageListOrderedItemBlocks) {
+                        ArrayList<TL_iv.PageBlock> arrayList2 = ((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem).blocks;
+                        for (int i9 = 0; i9 < arrayList2.size(); i9++) {
+                            b(arrayList2.get(i9), i8, lj9Var);
+                        }
+                    }
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockTable) {
+                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
+                a(pageblocktable.title, i, lj9Var);
+                ArrayList<TL_iv.pageTableRow> arrayList3 = pageblocktable.rows;
+                if (arrayList3 != null) {
+                    lj9Var.b = arrayList3.size() + lj9Var.b;
+                    for (int i10 = 0; i10 < pageblocktable.rows.size(); i10++) {
+                        TL_iv.pageTableRow pagetablerow = pageblocktable.rows.get(i10);
+                        if (pagetablerow.cells != null) {
+                            i2 = 0;
+                            for (int i11 = 0; i11 < pagetablerow.cells.size(); i11++) {
+                                TL_iv.pageTableCell pagetablecell = pagetablerow.cells.get(i11);
+                                i2 += plb.n(pagetablecell);
+                                a(pagetablecell.text, i + 1, lj9Var);
+                            }
+                        } else {
+                            i2 = 0;
+                        }
+                        if (i2 > lj9Var.e) {
+                            lj9Var.e = i2;
+                        }
+                    }
+                    return;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                ArrayList<TL_keyboard.PageButton> arrayList4 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
+                if (arrayList4 != null) {
+                    int size = arrayList4.size();
+                    while (i3 < size) {
+                        TL_keyboard.PageButton pageButton = arrayList4.get(i3);
+                        i3++;
+                        TL_keyboard.PageButton pageButton2 = pageButton;
+                        if (pageButton2 != null) {
+                            a(pageButton2.text, i + 1, lj9Var);
+                        }
+                    }
+                    return;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                TL_iv.PageCaption pageCaption = pageBlock.caption;
+                if (pageCaption != null) {
+                    a(pageCaption.text, i, lj9Var);
+                    a(pageCaption.credit, i, lj9Var);
+                }
+                ArrayList<TL_iv.PageBlock> arrayList5 = ((TL_iv.pageBlockCollage) pageBlock).items;
+                while (i3 < arrayList5.size()) {
+                    b(arrayList5.get(i3), i + 1, lj9Var);
+                    i3++;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                TL_iv.PageCaption pageCaption2 = pageBlock.caption;
+                if (pageCaption2 != null) {
+                    a(pageCaption2.text, i, lj9Var);
+                    a(pageCaption2.credit, i, lj9Var);
+                }
+                ArrayList<TL_iv.PageBlock> arrayList6 = ((TL_iv.pageBlockSlideshow) pageBlock).items;
+                while (i3 < arrayList6.size()) {
+                    b(arrayList6.get(i3), i + 1, lj9Var);
+                    i3++;
+                }
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockMath) {
+                String str = ((TL_iv.pageBlockMath) pageBlock).source;
+                if (str != null) {
+                    lj9Var.a = str.length() + lj9Var.a;
+                    return;
+                }
+                return;
+            }
+            TL_iv.PageCaption pageCaption3 = pageBlock.caption;
+            if (pageCaption3 == null) {
+                return;
+            }
+            a(pageCaption3.text, i, lj9Var);
+            a(pageCaption3.credit, i, lj9Var);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+    }
+
+    public static int c(TL_iv.RichText richText) {
+        int i = 0;
+        if (richText == null || (richText instanceof TL_iv.textEmpty) || (richText instanceof TL_iv.textPlain) || (richText instanceof TL_iv.textCustomEmoji)) {
+            return 0;
         }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        if (!(richText instanceof TL_iv.textConcat)) {
+            return c(richText.text) + 1;
+        }
+        ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            TL_iv.RichText richText2 = arrayList.get(i2);
+            i2++;
+            i = Math.max(i, c(richText2));
+        }
+        return i;
     }
 }

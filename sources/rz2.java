@@ -1,69 +1,37 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class rz2 {
+    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
+    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
+    public static final float[] c = {95.047f, 100.0f, 108.883f};
+    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rz2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xz2 b;
-
-    public /* synthetic */ rz2(xz2 xz2Var, byte b) {
-        this.a = b;
-        this.b = xz2Var;
+    public static int a(float f) {
+        if (f < 1.0f) {
+            return -16777216;
+        }
+        if (f > 99.0f) {
+            return -1;
+        }
+        float f2 = (f + 16.0f) / 116.0f;
+        float f3 = f > 8.0f ? f2 * f2 * f2 : f / 903.2963f;
+        float f4 = f2 * f2 * f2;
+        if (f4 <= 0.008856452f) {
+            f4 = ((f2 * 116.0f) - 16.0f) / 903.2963f;
+        }
+        float f5 = f4;
+        float[] fArr = c;
+        return en2.e(f5 * fArr[0], f3 * fArr[1], f4 * fArr[2]);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xz2 xz2Var = this.b;
-        switch (b) {
-            case 0:
-                p15 p15Var = xz2Var.f2;
-                if (p15Var != null) {
-                    ArrayList arrayList = new ArrayList(xz2Var.e2.keySet());
-                    d82 d82Var = (d82) p15Var.a;
-                    ArrayList arrayList2 = d82Var.Q0;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = d82Var.M0;
-                    if (i >= 0) {
-                        d82Var.r.g(i);
-                    }
-                }
-                xz2Var.dismiss();
-                break;
-            case 1:
-                p15 p15Var2 = xz2Var.f2;
-                if (p15Var2 != null) {
-                    ArrayList arrayList3 = new ArrayList(xz2Var.e2.keySet());
-                    d82 d82Var2 = (d82) p15Var2.a;
-                    ArrayList arrayList4 = d82Var2.Q0;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = d82Var2.M0;
-                    if (i2 >= 0) {
-                        d82Var2.r.g(i2);
-                    }
-                }
-                xz2Var.dismiss();
-                break;
-            case 2:
-                HashMap hashMap = xz2Var.e2;
-                hashMap.clear();
-                xz2Var.c2.b();
-                xz2Var.Y1.O(true);
-                xz2Var.Z1.c(hashMap.size(), true);
-                break;
-            case 3:
-                xz2Var.c1(view);
-                break;
-            default:
-                int i3 = xz2.m2;
-                xz2Var.c1(view);
-                break;
-        }
+    public static float b(int i) {
+        float f = i / 255.0f;
+        return (f <= 0.04045f ? f / 12.92f : (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d)) * 100.0f;
+    }
+
+    public static float c() {
+        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
     }
 }

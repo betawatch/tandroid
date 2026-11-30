@@ -1,77 +1,193 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.text.Editable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class k12 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ t12 c;
+public abstract class k12 extends FrameLayout {
+    public final kqb a;
+    public final s12 b;
+    public l99 c;
+    public l99 d;
+    public int e;
+    public boolean f;
+    public boolean h;
 
-    public /* synthetic */ k12(t12 t12Var, boolean z, byte b) {
-        this.a = b;
-        this.c = t12Var;
-        this.b = z;
+    public k12(s12 s12Var, kqb kqbVar, Context context) {
+        super(context);
+        this.a = kqbVar;
+        this.b = s12Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int L;
-        byte b = this.a;
-        boolean z = this.b;
-        t12 t12Var = this.c;
-        switch (b) {
-            case 0:
-                o22 o22Var = t12Var.e;
-                if (z) {
-                    o22Var.u3.setVisibility(8);
-                    L = hm.L(36.0f);
-                } else {
-                    o22Var.B3.setVisibility(8);
-                    L = 0;
-                }
-                for (int i = 0; i < o22Var.u2.size(); i++) {
-                    ((k32) o22Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                }
-                if (t12Var.a == animator) {
-                    t12Var.a = null;
-                    break;
-                }
-                break;
-            default:
-                o22 o22Var2 = t12Var.e;
-                o22Var2.y3 = z;
-                if (!z) {
-                    o22Var2.z3.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    public abstract void C(int i, int i2);
+
+    public boolean G(int i) {
+        return false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                o22 o22Var = this.c.e;
-                if (this.b) {
-                    o22Var.B3.setAlpha(0.0f);
-                    o22Var.B3.setVisibility(0);
-                    int L = hm.L(36.0f);
-                    for (int i = 0; i < o22Var.u2.size(); i++) {
-                        ((k32) o22Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                    }
-                    break;
-                } else {
-                    o22Var.u3.setAlpha(0.0f);
-                    o22Var.u3.setVisibility(0);
-                    break;
-                }
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    public boolean L(boolean z, int i, int i2, long j, boolean z2) {
+        return false;
+    }
+
+    public boolean M() {
+        return !(this instanceof x42);
+    }
+
+    public boolean N() {
+        return true;
+    }
+
+    public boolean b() {
+        return true;
+    }
+
+    public boolean c() {
+        return true;
+    }
+
+    public boolean e() {
+        return this instanceof m42;
+    }
+
+    public boolean f() {
+        return this instanceof m42;
+    }
+
+    public boolean g() {
+        return false;
+    }
+
+    public int getButtonsHideOffset() {
+        return gl.M(j() != 0 ? 12.0f : 17.0f);
+    }
+
+    public int getCurrentItemTop() {
+        return 0;
+    }
+
+    public int getCustomActionBarBackground() {
+        return 0;
+    }
+
+    public int getCustomBackground() {
+        return 0;
+    }
+
+    public int getFirstOffset() {
+        return 0;
+    }
+
+    public int getListTopPadding() {
+        return 0;
+    }
+
+    public int getSelectedItemsCount() {
+        return 0;
+    }
+
+    public ArrayList<prb> getThemeDescriptions() {
+        return null;
+    }
+
+    public boolean h() {
+        return this instanceof m42;
+    }
+
+    public boolean i() {
+        return false;
+    }
+
+    public int j() {
+        return 0;
+    }
+
+    public boolean k() {
+        return false;
+    }
+
+    public void n(float f, float f2) {
+        m(f);
+    }
+
+    public boolean o(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean q() {
+        return false;
+    }
+
+    public boolean s() {
+        return true;
+    }
+
+    public void setBlur3Capture(l99 l99Var) {
+        int i = s12.G4;
+        this.b.X0.b(l99Var);
+        this.c = l99Var;
+    }
+
+    public void B() {
+    }
+
+    public void D() {
+    }
+
+    public void I() {
+    }
+
+    public void J() {
+    }
+
+    public void d() {
+    }
+
+    public void l() {
+    }
+
+    public void p() {
+    }
+
+    public void u() {
+    }
+
+    public void v() {
+    }
+
+    public void y() {
+    }
+
+    public void z() {
+    }
+
+    public void E(int i) {
+    }
+
+    public void H(k12 k12Var) {
+    }
+
+    public void a(Editable editable) {
+    }
+
+    public void m(float f) {
+    }
+
+    public void r(int i) {
+    }
+
+    public void w(float f) {
+    }
+
+    public void x(int i) {
+    }
+
+    public void A(int i, boolean z) {
+    }
+
+    public void F(float f, float f2) {
     }
 }

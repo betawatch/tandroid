@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public class MusicPlayerReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -18,26 +18,26 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
             int keyCode = keyEvent.getKeyCode();
             if (keyCode == 79 || keyCode == 85) {
                 if (MediaController.z().G()) {
-                    MediaController.z().V(MediaController.z().v0);
+                    MediaController.z().W(MediaController.z().v0);
                     return;
                 } else {
-                    MediaController.z().U(MediaController.z().v0, true);
+                    MediaController.z().V(MediaController.z().v0, true);
                     return;
                 }
             }
             if (keyCode == 87) {
-                MediaController.z().X(false);
+                MediaController.z().Y(false);
                 return;
             }
             if (keyCode == 88) {
-                MediaController.z().Y();
+                MediaController.z().Z();
                 return;
             } else if (keyCode == 126) {
-                MediaController.z().V(MediaController.z().v0);
+                MediaController.z().W(MediaController.z().v0);
                 return;
             } else {
                 if (keyCode == 127) {
-                    MediaController.z().U(MediaController.z().v0, true);
+                    MediaController.z().V(MediaController.z().v0, true);
                 }
                 return;
             }
@@ -46,30 +46,30 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
         action.getClass();
         switch (action) {
             case "org.telegram.android.musicplayer.repeat":
-                rha.D((rha.O0 + 1) % 3);
+                kha.D((kha.O0 + 1) % 3);
                 break;
             case "org.telegram.android.musicplayer.close":
                 MediaController.z().m(true, true, false, false);
                 break;
             case "org.telegram.android.musicplayer.pause":
             case "android.media.AUDIO_BECOMING_NOISY":
-                MediaController.z().U(MediaController.z().v0, true);
+                MediaController.z().V(MediaController.z().v0, true);
                 break;
             case "org.telegram.android.musicplayer.next":
-                MediaController.z().X(false);
+                MediaController.z().Y(false);
                 break;
             case "org.telegram.android.musicplayer.play":
-                MediaController.z().V(MediaController.z().v0);
+                MediaController.z().W(MediaController.z().v0);
                 break;
             case "org.telegram.android.musicplayer.previous":
-                MediaController.z().Y();
+                MediaController.z().Z();
                 break;
             case "org.telegram.android.musicplayer.shuffle":
-                if (!rha.J0) {
-                    MediaController.z().n0(2);
+                if (!kha.J0) {
+                    MediaController.z().o0(2);
                     break;
                 } else {
-                    MediaController.z().n0(0);
+                    MediaController.z().o0(0);
                     break;
                 }
         }

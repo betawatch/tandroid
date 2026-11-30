@@ -1,95 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.app.Activity;
+import android.graphics.PorterDuff;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class jd0 extends View {
+public final class jd0 extends FrameLayout {
     public final id0 a;
-    public mn8 b;
-    public qnb c;
-    public Paint d;
+    public boolean b;
+    public boolean c;
+    public gfc d;
 
-    public jd0(Context context, boolean z) {
-        super(context);
-        this.a = new id0(this, z);
+    public jd0(Activity activity, kqb kqbVar) {
+        super(activity);
+        id0 id0Var = new id0(this, activity);
+        this.a = id0Var;
+        id0Var.setHapticFeedbackEnabled(true);
+        id0Var.setImageResource(R.drawable.smiles_tab_clear);
+        nrb.s(id0Var, pqb.Jf, kqbVar, PorterDuff.Mode.MULTIPLY);
+        id0Var.setScaleType(ImageView.ScaleType.CENTER);
+        id0Var.setContentDescription(sc6.M0(2131754916, null));
+        id0Var.setFocusable(true);
+        id0Var.setOnClickListener(new x00((byte) 1));
+        addView(id0Var, que.e(36, 36, 17));
+        int w0 = pqb.w0(null, pqb.i6, false);
+        int M = gl.M(36.0f);
+        int i = pqb.d6;
+        hf0 h0 = pqb.h0(M, kqbVar != null ? kqbVar.h(i) : pqb.w0(null, i, false), w0);
+        jrb M2 = nrb.M(i);
+        id0Var.setBackground(h0);
+        nrb.j(id0Var, h0, M2, null, kqbVar);
+        id0Var.setOutlineProvider(new mp9(18));
+        id0Var.setElevation(gl.M(1.0f));
+        id0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
-    public final void a(boolean z) {
-        this.a.a(z, true);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30));
     }
 
-    public final void b(int i, int i2, TLObject tLObject) {
-        this.a.j(i, i2, tLObject);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.e();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.f();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.g(canvas);
-        if (this.c != null) {
-            RectF rectF = hm.P;
-            rectF.set(getWidth() - hm.L(22.0f), getHeight() - hm.L(22.0f), getWidth() - hm.L(0.0f), getHeight() - hm.L(0.0f));
-            this.b.e(rectF);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + hm.L(1.33f), this.d);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
-            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredWidth = getMeasuredWidth();
-        id0 id0Var = this.a;
-        id0Var.p = measuredWidth;
-        id0Var.o = getMeasuredHeight();
-    }
-
-    public void setAvatarsTextSize(int i) {
-        this.a.h(i);
-    }
-
-    public void setCentered(boolean z) {
-        this.a.l = z;
-    }
-
-    public void setCount(int i) {
-        this.a.i(i);
-    }
-
-    public void setDelegate(Runnable runnable) {
-        this.a.j = runnable;
-    }
-
-    public void setSize(int i) {
-        this.a.s = i;
-    }
-
-    public void setStepFactor(float f) {
-        this.a.t = f;
-    }
-
-    public void setStyle(int i) {
-        id0 id0Var = this.a;
-        id0Var.k = i;
-        id0Var.d();
+    public void setOnBackspace(gfc gfcVar) {
+        this.d = gfcVar;
     }
 }

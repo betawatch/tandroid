@@ -1,5 +1,6 @@
 // default package
 
+import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -21,7 +22,7 @@ import org.telegram.ui.j;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,68 +34,83 @@ public final /* synthetic */ class c1 implements Runnable {
     }
 
     private final void a() {
-        int i;
-        int i2;
-        e1 e1Var = (e1) this.b;
-        while (true) {
-            synchronized (e1Var.a) {
-                while (!e1Var.e) {
-                    try {
-                        e1Var.a.wait();
-                    } catch (InterruptedException unused) {
-                    }
-                }
-                i = e1Var.f;
-                i2 = e1Var.g + 1;
-                e1Var.g = i2;
+        ux uxVar = (ux) this.b;
+        synchronized (uxVar.a) {
+            if (uxVar.m) {
+                return;
             }
-            e1Var.b.obtainMessage(1, i2, i).sendToTarget();
-            try {
-                Thread.sleep(5000L);
-                if (e1Var.e && e1Var.f == i && e1Var.h != i2 && !e1Var.i) {
-                    e1Var.i = true;
-                    try {
-                        e1Var.d.run();
-                    } catch (Throwable th) {
-                        fd4.g(th, true);
-                    }
-                }
-            } catch (InterruptedException unused2) {
+            long j = uxVar.l - 1;
+            uxVar.l = j;
+            if (j > 0) {
+                return;
+            }
+            if (j < 0) {
+                uxVar.c(new IllegalStateException());
+            } else {
+                uxVar.a();
             }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00e1  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00e2  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00e4  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        hx hxVar;
         int i;
         int i2;
+        hw hwVar;
         int i3;
-        int i4 = 0;
+        int i4;
+        int i5;
+        int i6 = 0;
         switch (this.a) {
             case 0:
-                a();
-                return;
+                e1 e1Var = (e1) this.b;
+                while (true) {
+                    synchronized (e1Var.a) {
+                        while (!e1Var.e) {
+                            try {
+                                e1Var.a.wait();
+                            } catch (InterruptedException unused) {
+                            }
+                        }
+                        i = e1Var.f;
+                        i2 = e1Var.g + 1;
+                        e1Var.g = i2;
+                    }
+                    e1Var.b.obtainMessage(1, i2, i).sendToTarget();
+                    try {
+                        Thread.sleep(5000L);
+                        if (e1Var.e && e1Var.f == i && e1Var.h != i2 && !e1Var.i) {
+                            e1Var.i = true;
+                            try {
+                                e1Var.d.run();
+                            } catch (Throwable th) {
+                                yc4.g(th, true);
+                            }
+                        }
+                    } catch (InterruptedException unused2) {
+                    }
+                }
+                break;
             case 1:
                 q1 q1Var = (q1) this.b;
-                uc6 uc6Var = q1Var.d;
-                if (uc6Var != null) {
-                    q1Var.h.F.m(uc6Var, true);
+                zb6 zb6Var = q1Var.d;
+                if (zb6Var != null) {
+                    q1Var.h.F.m(zb6Var, true);
                     return;
                 }
                 return;
             case 2:
-                ((eh7) this.b).run();
+                ((ig7) this.b).run();
                 return;
             case 3:
-                er6 er6Var = (er6) this.b;
+                kq6 kq6Var = (kq6) this.b;
                 Drawable drawable = ActionBarLayout.w1;
-                hm.c3(er6Var);
+                gl.d3(kq6Var);
                 return;
             case 4:
                 ((q7) this.b).setSelectedForDelete(false);
@@ -102,121 +118,115 @@ public final /* synthetic */ class c1 implements Runnable {
             case 5:
                 w7 w7Var = (w7) this.b;
                 w7Var.a0 = true;
-                hm.j2(new zf2(w7Var, r5), 8.0f);
+                gl.k2(new cf2(w7Var, r5), 8.0f);
                 return;
             case 6:
-                ((fb) this.b).x.g3.O(true);
+                ((eb) this.b).x.g3.O(true);
                 return;
             case 7:
-                ((hb) this.b).c();
+                ((gb) this.b).c();
                 return;
             case 8:
-                ((bd) this.b).k(true);
-                return;
-            case 9:
-                ((xc) this.b).a();
-                return;
-            case 10:
-                de deVar = (de) this.b;
-                ie ieVar = deVar.d;
-                int i5 = hm.q.x;
-                ieVar.M = i5;
-                int min = Math.min(hm.O1() ? hm.N1() ? hm.L(446.0f) : hm.L(496.0f) : hm.L(356.0f), i5 - hm.L(56.0f));
-                Rect rect = ieVar.B0;
-                int i6 = min + rect.left + rect.right;
-                if (ieVar.Y0) {
-                    ViewGroup.LayoutParams layoutParams = deVar.getLayoutParams();
-                    if (layoutParams == null || layoutParams.width == i6) {
+                cd cdVar = (cd) this.b;
+                hd hdVar = cdVar.d;
+                int i7 = gl.q.x;
+                hdVar.M = i7;
+                int min = Math.min(gl.P1() ? gl.O1() ? gl.M(446.0f) : gl.M(496.0f) : gl.M(356.0f), i7 - gl.M(56.0f));
+                Rect rect = hdVar.B0;
+                int i8 = min + rect.left + rect.right;
+                if (hdVar.Y0) {
+                    ViewGroup.LayoutParams layoutParams = cdVar.getLayoutParams();
+                    if (layoutParams == null || layoutParams.width == i8) {
                         return;
                     }
-                    layoutParams.width = i6;
-                    deVar.requestLayout();
+                    layoutParams.width = i8;
+                    cdVar.requestLayout();
                     return;
                 }
-                Window window = ieVar.getWindow();
+                Window window = hdVar.getWindow();
                 WindowManager.LayoutParams layoutParams2 = new WindowManager.LayoutParams();
                 layoutParams2.copyFrom(window.getAttributes());
-                layoutParams2.width = i6;
+                layoutParams2.width = i8;
                 try {
                     window.setAttributes(layoutParams2);
                     return;
-                } catch (Throwable th) {
-                    fd4.g(th, true);
+                } catch (Throwable th2) {
+                    yc4.g(th2, true);
                     return;
                 }
-            case 11:
+            case 9:
                 Animation animation = null;
-                oe oeVar = (oe) this.b;
-                oeVar.n1.setVisibility(0);
-                oeVar.p1.setAlpha(0.0f);
-                int i7 = oeVar.l1;
-                if (i7 != 0 && i7 != -1) {
+                nd ndVar = (nd) this.b;
+                ndVar.n1.setVisibility(0);
+                ndVar.p1.setAlpha(0.0f);
+                int i9 = ndVar.l1;
+                if (i9 != 0 && i9 != -1) {
                     try {
-                        animation = AnimationUtils.loadAnimation(oeVar.getContext(), i7);
+                        animation = AnimationUtils.loadAnimation(ndVar.getContext(), i9);
                     } catch (Resources.NotFoundException e) {
-                        fd4.g(e, true);
+                        yc4.g(e, true);
                     }
                 }
-                ViewGroup viewGroup = oeVar.o1;
+                ViewGroup viewGroup = ndVar.o1;
                 if (animation != null) {
                     viewGroup.startAnimation(animation);
                 } else {
                     viewGroup.setAlpha(0.0f);
-                    oeVar.o1.animate().setDuration(300L).alpha(1.0f).start();
+                    ndVar.o1.animate().setDuration(300L).alpha(1.0f).start();
                 }
-                oeVar.p1.animate().setDuration(300L).alpha(1.0f).setListener(new le(oeVar, (byte) 0)).start();
+                ndVar.p1.animate().setDuration(300L).alpha(1.0f).setListener(new kd(ndVar, (byte) 0)).start();
+                return;
+            case 10:
+                hj hjVar = (hj) this.b;
+                hjVar.requestFocus();
+                gl.F3(hjVar);
+                return;
+            case 11:
+                gl.F3((EditText) this.b);
                 return;
             case 12:
-                ik ikVar = (ik) this.b;
-                ikVar.requestFocus();
-                hm.E3(ikVar);
+                xia xiaVar = (xia) this.b;
+                if (xiaVar.getAdapter() != null) {
+                    xiaVar.getAdapter().f();
+                    return;
+                }
                 return;
             case 13:
-                hm.E3((EditText) this.b);
+                vl vlVar = (vl) this.b;
+                SparseArray sparseArray = vl.r;
+                vlVar.u();
                 return;
             case 14:
-                eja ejaVar = (eja) this.b;
-                if (ejaVar.getAdapter() != null) {
-                    ejaVar.getAdapter().f();
-                    return;
-                }
+                rl rlVar = (rl) this.b;
+                ArrayList arrayList = new ArrayList(rlVar.c);
+                rlVar.c.clear();
+                rg7.a0(rlVar.e).a.c(new nl(rlVar, arrayList, (byte) 0));
+                rlVar.d = null;
                 return;
             case 15:
-                wm wmVar = (wm) this.b;
-                SparseArray sparseArray = wm.r;
-                wmVar.u();
+                ((tl) this.b).invalidate();
                 return;
             case 16:
-                sm smVar = (sm) this.b;
-                ArrayList arrayList = new ArrayList(smVar.c);
-                smVar.c.clear();
-                nh7.a0(smVar.e).a.c(new om(smVar, arrayList, (byte) 0));
-                smVar.d = null;
+                ((hsa) this.b).h();
                 return;
             case 17:
-                ((um) this.b).invalidate();
-                return;
-            case 18:
-                ((qsa) this.b).h();
-                return;
-            case 19:
-                jo joVar = (jo) this.b;
-                CharSequence charSequence = joVar.f;
+                hn hnVar = (hn) this.b;
+                CharSequence charSequence = hnVar.f;
                 if (charSequence != null) {
-                    joVar.c(charSequence, joVar.h, true);
-                    joVar.f = null;
-                    joVar.h = false;
+                    hnVar.c(charSequence, hnVar.h, true);
+                    hnVar.f = null;
+                    hnVar.h = false;
                     return;
                 }
                 return;
+            case 18:
+                ((cs) this.b).presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            case 19:
+                ((eu) this.b).a(2, false);
+                return;
             case 20:
-                ((ct) this.b).presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 21:
-                ((ev) this.b).a(2, false);
-                return;
-            case 22:
-                o oVar = ((av) this.b).a;
+                o oVar = ((au) this.b).a;
                 oVar.T0.e();
                 Runnable runnable = oVar.b0;
                 if (runnable != null) {
@@ -225,109 +235,104 @@ public final /* synthetic */ class c1 implements Runnable {
                     return;
                 }
                 return;
-            case 23:
-                o oVar2 = ((j) ((rv) this.b).b).y;
+            case 21:
+                o oVar2 = ((j) ((ru) this.b).b).y;
                 View view = oVar2.P;
                 if (view != null) {
-                    oVar2.Q.addView(view, dve.c(-1.0f, -1));
+                    oVar2.Q.addView(view, que.c(-1.0f, -1));
                     oVar2.Q.setVisibility(0);
                     return;
                 }
                 return;
+            case 22:
+                n01.u(((j) ((su) this.b).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 23:
+                ((cv) this.b).requestLayout();
+                return;
             case 24:
-                m11.u(((j) ((sv) this.b).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                sw swVar = (sw) this.b;
+                swVar.release();
+                swVar.L.p();
                 return;
             case 25:
-                ((cw) this.b).requestLayout();
-                return;
-            case 26:
-                sx sxVar = (sx) this.b;
-                sxVar.release();
-                sxVar.L.p();
-                return;
-            case 27:
-                ey eyVar = (ey) this.b;
-                ArrayList arrayList2 = new ArrayList(eyVar.d);
+                dx dxVar = (dx) this.b;
+                ArrayList arrayList2 = new ArrayList(dxVar.d);
                 int size = arrayList2.size();
-                o oVar3 = eyVar.N;
-                int i8 = size + (oVar3.L == null ? (byte) 0 : (byte) 1);
-                int[] iArr = new int[i8];
-                int[] iArr2 = new int[i8];
+                o oVar3 = dxVar.N;
+                int i10 = size + (oVar3.L == null ? (byte) 0 : (byte) 1);
+                int[] iArr = new int[i10];
+                int[] iArr2 = new int[i10];
                 m mVar = oVar3.v0[0];
-                if (mVar == null || (hxVar = mVar.b) == null) {
+                if (mVar == null || (hwVar = mVar.b) == null) {
                     return;
                 }
-                Point point = hm.q;
+                Point point = gl.q;
                 int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31);
                 int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31);
-                int i9 = 0;
-                int i10 = 0;
-                while (i9 < i8) {
-                    if (!eyVar.J) {
-                        i = i9;
-                    } else if (i9 == 0) {
-                        iArr[i4] = i4;
-                        i2 = i9;
-                        i3 = i10;
-                        int i11 = i2 - 1;
-                        iArr2[i2] = (i11 < 0 ? 0 : iArr2[i11]) + iArr[i2];
-                        i10 = i3 + iArr[i2];
-                        i9 = i2 + 1;
-                        i4 = 0;
+                int i11 = 0;
+                int i12 = 0;
+                while (i11 < i10) {
+                    if (!dxVar.J) {
+                        i3 = i11;
+                    } else if (i11 == 0) {
+                        iArr[i6] = i6;
+                        i4 = i11;
+                        i5 = i12;
+                        int i13 = i4 - 1;
+                        iArr2[i4] = (i13 < 0 ? 0 : iArr2[i13]) + iArr[i4];
+                        i12 = i5 + iArr[i4];
+                        i11 = i4 + 1;
+                        i6 = 0;
                     } else {
-                        i = i9 - 1;
+                        i3 = i11 - 1;
                     }
-                    TL_iv.PageBlock pageBlock = (i < 0 || i >= arrayList2.size()) ? null : (TL_iv.PageBlock) arrayList2.get(i);
+                    TL_iv.PageBlock pageBlock = (i3 < 0 || i3 >= arrayList2.size()) ? null : (TL_iv.PageBlock) arrayList2.get(i3);
                     if (pageBlock == null || pageBlock.cachedHeight == 0 || pageBlock.cachedWidth != View.MeasureSpec.getSize(makeMeasureSpec)) {
-                        xa9 a = eyVar.a(hxVar, ey.I(pageBlock));
+                        na9 a = dxVar.a(hwVar, dx.I(pageBlock));
                         View view2 = a.a;
-                        i2 = i9;
-                        i3 = i10;
-                        eyVar.H(a.f, a, pageBlock, i, arrayList2.size(), true);
+                        i4 = i11;
+                        i5 = i12;
+                        dxVar.H(a.f, a, pageBlock, i3, arrayList2.size(), true);
                         view2.measure(makeMeasureSpec, makeMeasureSpec2);
                         int measuredHeight = view2.getMeasuredHeight();
-                        iArr[i2] = measuredHeight;
+                        iArr[i4] = measuredHeight;
                         if (pageBlock != null) {
                             pageBlock.cachedHeight = measuredHeight;
                             pageBlock.cachedWidth = View.MeasureSpec.getSize(makeMeasureSpec);
                         }
-                        int i112 = i2 - 1;
-                        iArr2[i2] = (i112 < 0 ? 0 : iArr2[i112]) + iArr[i2];
-                        i10 = i3 + iArr[i2];
-                        i9 = i2 + 1;
-                        i4 = 0;
+                        int i132 = i4 - 1;
+                        iArr2[i4] = (i132 < 0 ? 0 : iArr2[i132]) + iArr[i4];
+                        i12 = i5 + iArr[i4];
+                        i11 = i4 + 1;
+                        i6 = 0;
                     } else {
-                        iArr[i9] = pageBlock.cachedHeight;
-                        i2 = i9;
-                        i3 = i10;
-                        int i1122 = i2 - 1;
-                        iArr2[i2] = (i1122 < 0 ? 0 : iArr2[i1122]) + iArr[i2];
-                        i10 = i3 + iArr[i2];
-                        i9 = i2 + 1;
-                        i4 = 0;
+                        iArr[i11] = pageBlock.cachedHeight;
+                        i4 = i11;
+                        i5 = i12;
+                        int i1322 = i4 - 1;
+                        iArr2[i4] = (i1322 < 0 ? 0 : iArr2[i1322]) + iArr[i4];
+                        i12 = i5 + iArr[i4];
+                        i11 = i4 + 1;
+                        i6 = 0;
                     }
                 }
-                hm.c3(new eh7(eyVar, i10, iArr, iArr2));
+                gl.d3(new ig7(dxVar, i12, iArr, iArr2));
+                return;
+            case 26:
+                a();
+                return;
+            case 27:
+                ty tyVar = (ty) this.b;
+                tyVar.c2.setTranslationX(tyVar.b2.getAnimatedWidth() + gl.M(28.0f));
+                return;
+            case 28:
+                ((lz) this.b).onBackPressed();
                 return;
             default:
-                vy vyVar = (vy) this.b;
-                synchronized (vyVar.a) {
-                    if (vyVar.m) {
-                        return;
-                    }
-                    long j = vyVar.l - 1;
-                    vyVar.l = j;
-                    if (j > 0) {
-                        return;
-                    }
-                    if (j < 0) {
-                        vyVar.c(new IllegalStateException());
-                        return;
-                    } else {
-                        vyVar.a();
-                        return;
-                    }
-                }
+                si4 si4Var = (si4) this.b;
+                ((Context) si4Var.b).unregisterReceiver((pz) si4Var.c);
+                return;
         }
     }
 }

@@ -1,40 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class qn2 extends ScrollView {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ zn2 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class qn2 {
+    public static final qn2 a;
+    public static final HashMap b;
+    public static final /* synthetic */ qn2[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn2(zn2 zn2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = zn2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    /* JADX INFO: Fake field, exist only in values array */
+    qn2 EF0;
+
+    static {
+        qn2 qn2Var = new qn2("X86_32", 0);
+        qn2 qn2Var2 = new qn2("X86_64", 1);
+        qn2 qn2Var3 = new qn2("ARM_UNKNOWN", 2);
+        qn2 qn2Var4 = new qn2("PPC", 3);
+        qn2 qn2Var5 = new qn2("PPC64", 4);
+        qn2 qn2Var6 = new qn2("ARMV6", 5);
+        qn2 qn2Var7 = new qn2("ARMV7", 6);
+        qn2 qn2Var8 = new qn2("UNKNOWN", 7);
+        a = qn2Var8;
+        qn2 qn2Var9 = new qn2("ARMV7S", 8);
+        qn2 qn2Var10 = new qn2("ARM64", 9);
+        c = new qn2[]{qn2Var, qn2Var2, qn2Var3, qn2Var4, qn2Var5, qn2Var6, qn2Var7, qn2Var8, qn2Var9, qn2Var10};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", qn2Var7);
+        hashMap.put("armeabi", qn2Var6);
+        hashMap.put("arm64-v8a", qn2Var10);
+        hashMap.put("x86", qn2Var);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + hm.L(1.0f);
-        int L = hm.L(36.0f);
-        RectF rectF = hm.P;
-        rectF.set((getMeasuredWidth() - L) / 2.0f, y, (getMeasuredWidth() + L) / 2.0f, hm.L(4.0f) + y);
-        brb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, hm.L(2.0f), hm.L(2.0f), brb.s0);
+    public static qn2 valueOf(String str) {
+        return (qn2) Enum.valueOf(qn2.class, str);
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.l1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - hm.L(24.0f)) * 0.8333333f) + hm.L(88.0f));
+    public static qn2[] values() {
+        return (qn2[]) c.clone();
     }
 }

@@ -1,27 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class nl9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+public final class nl9 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    static {
+        sac.h(new nl9());
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        return hashMap != null && hashMap.containsKey(str);
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ol9) view).g((mk0) tacVar.H, (ml9) tacVar.I);
+    }
+
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ol9(i, kqbVar, context);
+    }
+
+    @Override // sac
+    public final boolean f() {
+        return false;
     }
 }

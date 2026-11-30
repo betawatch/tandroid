@@ -1,52 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class ii9 extends dbc {
-    public static final /* synthetic */ int b = 0;
+public final class ii9 implements TextWatcher {
+    public final /* synthetic */ mi9 a;
 
-    static {
-        dbc.h(new ii9());
+    public ii9(mi9 mi9Var) {
+        this.a = mi9Var;
     }
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ji9 ji9Var = (ji9) view;
-        ml0 ml0Var = (ml0) ebcVar.H;
-        qk9 qk9Var = (qk9) ebcVar.I;
-        vi9 vi9Var = ji9Var.d;
-        boolean z2 = ji9Var.f != ml0Var;
-        ji9Var.f = ml0Var;
-        ji9Var.h = qk9Var;
-        TL_iv.PageBlock pageBlock = ml0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockDetails) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-            ji9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
-            SpannableStringBuilder r = ep9.r(pageblockdetails.title, null, true);
-            if (!ml0Var.s) {
-                ml0Var.s = true;
-                ml0Var.r = r.length() == 0 || (ep9.q(0, r.length(), r) & 1) != 0;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        Editable editable2;
+        mi9 mi9Var = this.a;
+        if (mi9Var.j2 || mi9Var.f2 == null) {
+            return;
+        }
+        if (!mi9Var.r2 || editable.length() <= 0) {
+            editable2 = editable;
+        } else {
+            editable2 = editable;
+            uo9.o(editable2, 0, editable.length(), 1, true, mi9Var.y2);
+        }
+        if (mi9Var.o2 || mi9Var.k2 || mi9Var.l2) {
+            mi9Var.f2.Q(editable2);
+            return;
+        }
+        mi9Var.j2 = true;
+        boolean z = false;
+        for (int length = editable2.length() - 1; length >= 0; length--) {
+            if (editable2.charAt(length) == '\n') {
+                editable2.delete(length, length + 1);
+                z = true;
             }
-            vi9Var.setAutoBold(ml0Var.r);
-            if (z2 || !String.valueOf(vi9Var.getText()).equals(ep9.l(pageblockdetails.title))) {
-                vi9Var.setTextSilently(r);
-                vi9Var.f();
-            }
+        }
+        mi9Var.j2 = false;
+        li9 li9Var = mi9Var.f2;
+        if (z) {
+            li9Var.U(mi9Var);
+        } else {
+            li9Var.Q(editable2);
         }
     }
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new ji9(context, wqbVar);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        li9 li9Var;
+        mi9 mi9Var = this.a;
+        if (mi9Var.j2 || (li9Var = mi9Var.f2) == null) {
+            return;
+        }
+        li9Var.l(i2, i3);
     }
 
-    @Override // dbc
-    public final boolean f() {
-        return false;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        mi9 mi9Var = this.a;
+        if (i2 > 0 && i3 == 0) {
+            mi9Var.z2 = SystemClock.uptimeMillis();
+        }
+        mi9Var.w2 = true;
+        mi9Var.N();
+        mi9Var.setLongClickable(mi9Var.length() == 0);
     }
 }

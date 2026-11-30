@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bbf extends umf {
-    private static final bbf zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        bbf bbfVar = new bbf();
-        zzb = bbfVar;
-        umf.e(bbf.class, bbfVar);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class bbf implements lbf {
+    public final ArrayList a;
+
+    public bbf(Context context, vaf vafVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        vafVar.getClass();
+        arrayList.add(new ecf(context, vafVar));
     }
 
-    @Override // umf
-    public final Object h(int i, umf umfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // lbf
+    public final void a(qx qxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lbf) obj).a(qxVar);
         }
-        if (i2 == 2) {
-            return new rof(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new bbf();
-        }
-        if (i2 == 4) {
-            return new vge(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -1,36 +1,70 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class tp3 implements Executor {
-    public static final tp3 a;
-    public static final /* synthetic */ tp3[] b;
+public final class tp3 extends y1 {
+    public final /* synthetic */ byte a;
+    public final hk0 b;
 
-    static {
-        tp3 tp3Var = new tp3("INSTANCE", 0);
-        a = tp3Var;
-        b = new tp3[]{tp3Var};
+    public tp3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new ypb();
+                break;
+            default:
+                this.b = new sp3();
+                break;
+        }
     }
 
-    public static tp3 valueOf(String str) {
-        return (tp3) Enum.valueOf(tp3.class, str);
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
     }
 
-    public static tp3[] values() {
-        return (tp3[]) b.clone();
+    @Override // y1
+    public final boolean b(hk0 hk0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(hk0Var);
+        }
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // y1
+    public final hk0 e() {
+        byte b = this.a;
+        hk0 hk0Var = this.b;
+        switch (b) {
+            case 0:
+                return (sp3) hk0Var;
+            default:
+                return (ypb) hk0Var;
+        }
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    @Override // y1
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override // y1
+    public final zk2 h(wp3 wp3Var) {
+        switch (this.a) {
+            case 0:
+                return zk2.a(wp3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

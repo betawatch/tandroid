@@ -1,85 +1,143 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
+import android.text.Layout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class n2d {
-    public int a;
-    public long b;
-    public long c;
-    public long d;
-    public String e;
-    public String f;
-    public int g;
-    public int h;
-    public long i;
-    public TLRPC.BotApp j;
-    public boolean k;
-    public String l;
-    public TLRPC.User m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public TLObject q;
-    public long r;
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static n2d b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
-        n2d n2dVar = new n2d();
-        n2dVar.a = i;
-        n2dVar.b = j;
-        n2dVar.c = j2;
-        n2dVar.e = str;
-        n2dVar.f = str2;
-        n2dVar.g = i2;
-        n2dVar.h = i3;
-        n2dVar.i = j3;
-        n2dVar.j = botApp;
-        n2dVar.k = z;
-        n2dVar.l = str3;
-        n2dVar.m = user;
-        n2dVar.n = i4;
-        n2dVar.o = z2;
-        n2dVar.p = z3;
-        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
-            try {
-                Uri parse = Uri.parse(str2);
-                n2dVar.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
-                n2dVar.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
-                return n2dVar;
-            } catch (Exception e) {
-                fd4.g(e, true);
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final u43 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
+        }
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
+                        }
+                    }
+                }
+                i = 2;
             }
+            i = 0;
         }
-        return n2dVar;
-    }
-
-    public final void a(TLObject tLObject) {
-        this.q = tLObject;
-        this.r = System.currentTimeMillis();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof n2d)) {
-            return false;
+        u43 u43Var = new u43();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            b00.p(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            }
+            u43Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                u43Var.e = f3;
+                u43Var.f = z ? 1 : 0;
+                u43Var.g = this.g;
+                u43Var.h = f2;
+                u43Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    wtb.i(String.valueOf(i));
+                    return null;
+                }
+                u43Var.l = Math.min(f4, f2);
+                u43Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    u43Var.a = charSequence;
+                    u43Var.b = null;
+                }
+                return u43Var;
+            }
+            f3 = 1.0f;
+            u43Var.e = f3;
+            u43Var.f = z ? 1 : 0;
+            u43Var.g = this.g;
+            u43Var.h = f2;
+            u43Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            u43Var.l = Math.min(f42, f2);
+            u43Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return u43Var;
         }
-        n2d n2dVar = (n2d) obj;
-        if (this.a != n2dVar.a || this.b != n2dVar.b || this.c != n2dVar.c || !TextUtils.equals(this.f, n2dVar.f) || this.g != n2dVar.g || this.h != n2dVar.h) {
-            return false;
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        u43Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
         }
-        TLRPC.BotApp botApp = this.j;
-        long j = botApp == null ? 0L : botApp.id;
-        TLRPC.BotApp botApp2 = n2dVar.j;
-        if (j != (botApp2 == null ? 0L : botApp2.id) || this.k != n2dVar.k || !TextUtils.equals(this.l, n2dVar.l)) {
-            return false;
+        if (f == -3.4028235E38f) {
         }
-        TLRPC.User user = this.m;
-        long j2 = user == null ? 0L : user.id;
-        TLRPC.User user2 = n2dVar.m;
-        return j2 == (user2 != null ? user2.id : 0L) && this.n == n2dVar.n;
+        u43Var.e = f3;
+        u43Var.f = z2 ? 1 : 0;
+        u43Var.g = this.g;
+        u43Var.h = f2;
+        u43Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        u43Var.l = Math.min(f422, f2);
+        u43Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return u43Var;
     }
 }

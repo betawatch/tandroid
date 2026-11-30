@@ -1,149 +1,139 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class go8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public kr8 f;
-    public jr8 g;
-    public int h;
+public final class go8 extends View {
+    public final /* synthetic */ ho8 a;
 
-    public go8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public go8(ho8 ho8Var, Context context) {
+        super(context);
+        this.a = ho8Var;
     }
 
-    public final void a() {
-        kr8 kr8Var = this.f;
-        if (kr8Var == null || this.g != null) {
-            return;
-        }
-        ArrayList arrayList = kr8Var.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            jr8 jr8Var = (jr8) obj;
-            String str = ((ir8) jr8Var.b.a.get(0)).d;
-            int i2 = this.a.months;
-            if (i2 != 12) {
-                Locale locale = Locale.ROOT;
-                if (str.equals("P" + i2 + "M")) {
-                    this.g = jr8Var;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        boolean z;
+        boolean z2;
+        super.draw(canvas);
+        ho8 ho8Var = this.a;
+        um8 um8Var = ho8Var.w;
+        ImageReceiver imageReceiver2 = ho8Var.c;
+        ImageReceiver imageReceiver3 = ho8Var.d;
+        if (ho8Var.s) {
+            imageReceiver2.d0(io5.b(ho8Var.r), null, vp3.f(ho8Var.r, pqb.a7, 0.5f, null), "webp", null, 1);
+            if (y57.W3(ho8Var.r)) {
+                imageReceiver = imageReceiver3;
+                imageReceiver.b0(io5.d(y57.F1(ho8Var.r), ho8Var.r), "140_140", null, null, "tgs", null, 1);
+                if (!ho8Var.e) {
+                    if (ho8Var.h == 0.0f) {
+                        ho8Var.h = 1.0f;
+                        if (imageReceiver.y() != null) {
+                            imageReceiver.y().I(0, false, false);
+                        }
+                    }
+                    if (imageReceiver.y() != null) {
+                        imageReceiver.y().start();
+                    }
+                    if (imageReceiver.y() != null && imageReceiver.y().v() && um8Var.v3) {
+                        gl.r(um8Var.m3);
+                        gl.e3(um8Var.m3, 0L);
+                    }
+                } else if (imageReceiver.y() != null) {
+                    imageReceiver.y().stop();
+                }
+                if (ho8Var.f) {
+                    if (imageReceiver2.y() != null) {
+                        imageReceiver2.y().stop();
+                    }
+                } else if (imageReceiver2.y() != null) {
+                    imageReceiver2.y().start();
+                }
+                z = ho8Var.f;
+                float f = ho8Var.n;
+                if (z) {
+                    if (f != 0.0f) {
+                        ho8Var.n = f - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f != 1.0f) {
+                    ho8Var.n = f + 0.10666667f;
+                    invalidate();
+                }
+                ho8Var.n = Utilities.i(ho8Var.n, 1.0f, 0.0f);
+                z2 = ho8Var.e;
+                float f2 = ho8Var.h;
+                if (z2) {
+                    if (f2 != 0.0f) {
+                        ho8Var.h = f2 - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f2 != 1.0f) {
+                    ho8Var.h = f2 + 0.10666667f;
+                    invalidate();
+                }
+                ho8Var.h = Utilities.i(ho8Var.h, 1.0f, 0.0f);
+                float f3 = um8Var.s3 * 0.45f;
+                float f4 = 1.499267f * f3;
+                float measuredWidth = getMeasuredWidth() - f4;
+                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
+                float f5 = f4 - f3;
+                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
+                imageReceiver2.setAlpha((ho8Var.n * 0.7f) + 0.3f);
+                imageReceiver2.h(canvas, null);
+                if (ho8Var.h == 0.0f) {
+                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
+                    imageReceiver.setAlpha(ho8Var.h);
+                    imageReceiver.h(canvas, null);
                     return;
                 }
-            } else if (str.equals("P1Y")) {
-                this.g = jr8Var;
                 return;
             }
         }
-    }
-
-    public final String b() {
-        boolean b = f21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.currency;
+        imageReceiver = imageReceiver3;
+        if (!ho8Var.e) {
         }
-        if (this.f == null) {
-            return "";
+        if (ho8Var.f) {
         }
-        a();
-        jr8 jr8Var = this.g;
-        return jr8Var == null ? "" : ((ir8) jr8Var.b.a.get(0)).c;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
+        z = ho8Var.f;
+        float f6 = ho8Var.n;
+        if (z) {
         }
-        return this.b;
-    }
-
-    public final String d() {
-        if (f21.b() || this.a.store_product == null) {
-            return dj0.h().e(g(), b());
+        ho8Var.n = Utilities.i(ho8Var.n, 1.0f, 0.0f);
+        z2 = ho8Var.e;
+        float f22 = ho8Var.h;
+        if (z2) {
         }
-        if (this.f == null) {
-            return "";
+        ho8Var.h = Utilities.i(ho8Var.h, 1.0f, 0.0f);
+        float f32 = um8Var.s3 * 0.45f;
+        float f42 = 1.499267f * f32;
+        float measuredWidth2 = getMeasuredWidth() - f42;
+        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
+        float f52 = f42 - f32;
+        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
+        imageReceiver2.setAlpha((ho8Var.n * 0.7f) + 0.3f);
+        imageReceiver2.h(canvas, null);
+        if (ho8Var.h == 0.0f) {
         }
-        dj0.h();
-        return dj0.f(b(), 6, g(), false);
-    }
-
-    public final String e() {
-        if (f21.b() || this.a.store_product == null) {
-            return dj0.h().e(h(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        dj0.h();
-        return dj0.f(b(), 6, h(), false);
-    }
-
-    public final String f() {
-        if (f21.b() || this.a.store_product == null) {
-            return dj0.h().e(i(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        dj0.h();
-        return dj0.f(b(), 6, i(), false);
-    }
-
-    public final long g() {
-        boolean b = f21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.amount;
-        }
-        if (this.f == null) {
-            return 0L;
-        }
-        a();
-        jr8 jr8Var = this.g;
-        if (jr8Var == null) {
-            return 0L;
-        }
-        return ((ir8) jr8Var.b.a.get(0)).b;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

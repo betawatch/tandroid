@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class pke implements et7 {
+public final class pke implements us7 {
     public static final pke a = new pke();
-    public static final vb4 b = new vb4("inferenceCommonLogEvent", b10.n(yqb.q(ksd.class, new crd(1))));
-    public static final vb4 c = new vb4("options", b10.n(yqb.q(ksd.class, new crd(2))));
-    public static final vb4 d = new vb4("imageInfo", b10.n(yqb.q(ksd.class, new crd(3))));
-    public static final vb4 e = new vb4("labelCount", b10.n(yqb.q(ksd.class, new crd(4))));
-    public static final vb4 f = new vb4("highestConfidence", b10.n(yqb.q(ksd.class, new crd(5))));
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        q4f q4fVar = (q4f) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, q4fVar.a);
-        ft7Var.a(c, q4fVar.b);
-        ft7Var.a(d, q4fVar.c);
-        ft7Var.a(e, null);
-        ft7Var.a(f, null);
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

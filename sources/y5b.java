@@ -1,45 +1,68 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h6b b;
+public final class y5b {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public ux1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public y57 r;
+    public fhc s;
+    public float t;
+    public float u;
 
-    public /* synthetic */ y5b(h6b h6bVar, byte b) {
-        this.a = b;
-        this.b = h6bVar;
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                yc4.g(e2, true);
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h6b h6bVar = this.b;
-        switch (b) {
-            case 0:
-                iqb iqbVar = h6bVar.T;
-                if (iqbVar != null) {
-                    h6bVar.T = null;
-                    h6bVar.removeView(iqbVar);
-                    break;
-                }
-                break;
-            default:
-                f6b f6bVar = h6bVar.a0;
-                if (f6bVar != null) {
-                    if (f6bVar.r != null) {
-                        MediaController.z().d(h6bVar.a0.r);
-                        ad4.G(h6bVar.a).b(h6bVar.a0.b, false);
-                        h6bVar.a0.getClass();
-                    }
-                    h6bVar.a0.a();
-                    h6bVar.a0 = null;
-                }
-                h6bVar.e0.a();
-                h6bVar.e0 = null;
-                break;
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
         }
+        return mqb.z(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

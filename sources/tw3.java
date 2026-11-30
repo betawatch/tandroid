@@ -1,86 +1,67 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class tw3 extends qw3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public pw3 c;
-    public boolean d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class tw3 extends gz3 {
+    public final /* synthetic */ xw3 g0;
 
-    @Override // qw3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = uw3.f;
-        pw3 pw3Var = this.c;
-        return bitmapArr[pw3Var.a][pw3Var.b] != null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tw3(xw3 xw3Var, Context context, kqb kqbVar) {
+        super(context, kqbVar, false, false, false, true, 0, null, pqb.v0(pqb.v6, kqbVar), false);
+        this.g0 = xw3Var;
     }
 
-    @Override // qw3
-    public final void b() {
-        if (a()) {
-            return;
+    @Override // gz3
+    public final boolean h(int i) {
+        int i2;
+        int paddingTop;
+        ax3 ax3Var;
+        xw3 xw3Var = this.g0;
+        mw3 mw3Var = xw3Var.b;
+        ww3 ww3Var = xw3Var.c;
+        bx3 bx3Var = xw3Var.f;
+        int i3 = 0;
+        if (this.d) {
+            return false;
         }
-        pw3 pw3Var = this.c;
-        uw3.i(pw3Var.a, pw3Var.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        pw3 pw3Var = this.c;
-        if (!a()) {
-            uw3.i(pw3Var.a, pw3Var.b);
-            Paint paint = uw3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
+        if (bx3Var != null && (ax3Var = bx3Var.h) != null) {
+            if (ax3Var.getSelectedCategory() != null) {
+                int i4 = mw3.q3;
+                mw3Var.C1(0, 0);
+                bx3Var.h.L1(null);
+            }
+            bx3Var.h.J1();
+            bx3Var.b();
         }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? uw3.c : uw3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? uw3.c : uw3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? uw3.c : uw3.b) / 2);
-            bounds.bottom = ((z2 ? uw3.c : uw3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
+        if (ww3Var != null) {
+            ww3Var.D(null);
         }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
+        while (true) {
+            if (i3 >= ww3Var.E.size()) {
+                i2 = -1;
+                break;
+            }
+            i2 = ww3Var.E.keyAt(i3);
+            if (ww3Var.E.valueAt(i3) == i) {
+                break;
+            }
+            i3++;
         }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        if (i2 >= 0) {
+            float f = xw3Var.n;
+            if (f >= 0.0f) {
+                paddingTop = mw3Var.getPaddingTop();
+            } else {
+                f = xw3Var.b();
+                xw3Var.n = f;
+                paddingTop = mw3Var.getPaddingTop();
+            }
+            int M = ((int) (f + paddingTop)) - gl.M(102.0f);
+            int i5 = mw3.q3;
+            mw3Var.C1(i2, M);
         }
-        canvas.drawBitmap(uw3.f[pw3Var.a][pw3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return true;
     }
 }

@@ -1,121 +1,53 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public final class r51 {
-    public static volatile r51[] e = new r51[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c = false;
-    public boolean d = false;
+    public static final String c;
+    public static final Set d;
+    public static final r51 e;
+    public static final r51 f;
+    public final String a;
+    public final String b;
 
     static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
-        }
+        String a = c2f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = c2f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = c2f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new w34("proto"), new w34("json"))));
+        e = new r51(a, null);
+        f = new r51(a2, a3);
     }
 
-    public r51(int i) {
-        this.a = i;
+    public r51(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static r51 d(int i) {
-        r51 r51Var;
-        r51 r51Var2 = e[i];
-        if (r51Var2 != null) {
-            return r51Var2;
+    public static r51 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        if (!str.startsWith("1$")) {
+            kr5.i("Version marker missing from extras");
+            return null;
         }
-        synchronized (f[i]) {
-            r51Var = e[i];
-            if (r51Var == null) {
-                r51[] r51VarArr = e;
-                r51 r51Var3 = new r51(i);
-                r51VarArr[i] = r51Var3;
-                r51Var = r51Var3;
-            }
+        String[] split = str.substring(2).split("\\Q\\\\E", 2);
+        if (split.length != 2) {
+            kr5.i("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
         }
-        return r51Var;
-    }
-
-    public final void a(n51 n51Var, String str) {
-        TL_account.TL_businessChatLink c = c(str);
-        if (c != null) {
-            ArrayList arrayList = this.b;
-            int indexOf = arrayList.indexOf(c);
-            arrayList.remove(c);
-            op7.f(this.a).k(op7.J1, new Object[0]);
-            byte b = 8;
-            d41.b0(n51Var).U(nd6.M0(2131752664, null), true, new eh7(this, indexOf, c, b), new tv0(this, str, c, b)).j();
+        String str2 = split[0];
+        if (str2.isEmpty()) {
+            kr5.i("Missing endpoint in CCTDestination extras");
+            return null;
         }
-    }
-
-    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, ix1 ix1Var) {
-        TL_account.editBusinessChatLink editbusinesschatlink = new TL_account.editBusinessChatLink();
-        editbusinesschatlink.slug = tL_businessChatLink.link;
-        if (!tL_inputBusinessChatLink.entities.isEmpty()) {
-            tL_inputBusinessChatLink.flags |= 1;
-        }
-        if (!TextUtils.isEmpty(tL_inputBusinessChatLink.title)) {
-            tL_inputBusinessChatLink.flags |= 2;
-        }
-        editbusinesschatlink.link = tL_inputBusinessChatLink;
-        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new fo0((Object) this, (Object) tL_businessChatLink, (Object) ix1Var, (byte) 9));
-    }
-
-    public final TL_account.TL_businessChatLink c(String str) {
-        TL_account.TL_businessChatLink tL_businessChatLink;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return null;
-            }
-            tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
-            if (!TextUtils.equals(tL_businessChatLink.link, str)) {
-                if (!TextUtils.equals(tL_businessChatLink.link, "https://" + str)) {
-                    if (!TextUtils.equals(tL_businessChatLink.link, "https://t.me/m/" + str)) {
-                        if (TextUtils.equals(tL_businessChatLink.link, "tg://message?slug=" + str)) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        return tL_businessChatLink;
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.c) {
-            return;
-        }
-        if (!this.d || (z2 && !z)) {
-            this.c = true;
-            int i = this.a;
-            if (z) {
-                nh7 a0 = nh7.a0(i);
-                a0.a.c(new ec7((Object) this, (Object) a0, z2, (byte) 6));
-            } else {
-                ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new p51(this, (byte) 0));
-            }
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = new ArrayList(this.b);
-        nh7 a0 = nh7.a0(this.a);
-        a0.a.c(new q51(a0, arrayList, (byte) 0));
+        String str3 = split[1];
+        return new r51(str2, str3.isEmpty() ? null : str3);
     }
 }

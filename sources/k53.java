@@ -1,75 +1,37 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class k53 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l53 b;
+public final class k53 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final /* synthetic */ n53 d;
 
-    public /* synthetic */ k53(l53 l53Var, byte b) {
-        this.a = b;
-        this.b = l53Var;
+    public k53(n53 n53Var) {
+        this.d = n53Var;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.invalidateSelf();
-                    break;
-                }
-                break;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.invalidateSelf();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        l53 l53Var = this.b;
-        switch (b) {
-            case 0:
-                if (l53Var.c < 1.0f) {
-                    l53Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (l53Var.c > 0.0f) {
-                    l53Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        n53 n53Var = this.d;
+        float S1 = gl.S1(n53Var.e, gl.M(8.0f), n53Var.j);
+        float measuredWidth = view.getMeasuredWidth();
+        float measuredHeight = view.getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        RectF rectF2 = n53Var.f;
+        float f = n53Var.j;
+        RectF rectF3 = this.c;
+        gl.W1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, S1);
     }
 }

@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class k60 implements et7 {
+public final class k60 implements us7 {
     public static final k60 a = new k60();
-    public static final vb4 b = vb4.c("clearBlob");
-    public static final vb4 c = vb4.c("encryptedBlob");
+    public static final ob4 b = ob4.c("batteryLevel");
+    public static final ob4 c = ob4.c("batteryVelocity");
+    public static final ob4 d = ob4.c("proximityOn");
+    public static final ob4 e = ob4.c("orientation");
+    public static final ob4 f = ob4.c("ramUsed");
+    public static final ob4 g = ob4.c("diskUsed");
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        i84 i84Var = (i84) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((ta0) i84Var).a);
-        ft7Var.a(c, ((ta0) i84Var).b);
+        c03 c03Var = (c03) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, ((f90) c03Var).a);
+        f90 f90Var = (f90) c03Var;
+        vs7Var.e(c, f90Var.b);
+        vs7Var.d(d, f90Var.c);
+        vs7Var.e(e, f90Var.d);
+        vs7Var.g(f, f90Var.e);
+        vs7Var.g(g, f90Var.f);
     }
 }

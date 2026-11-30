@@ -1,159 +1,67 @@
 // default package
 
-import android.util.SparseArray;
-import java.math.BigInteger;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class l0a implements RequestDelegate {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class l0a extends Fade {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p0a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ SecretMediaViewer d;
 
-    public /* synthetic */ l0a(p0a p0aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l0a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = p0aVar;
-        this.c = encryptedChat;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                break;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte[] bArr;
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        p0a p0aVar = this.b;
-        byte b2 = 1;
-        switch (b) {
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
             case 0:
-                SparseArray sparseArray = p0aVar.e;
-                if (tL_error != null) {
-                    sparseArray.remove(encryptedChat.id);
-                    break;
-                } else {
-                    TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
-                    if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
-                        byte[] bArr2 = messages_dhconfig.p;
-                        int i = messages_dhconfig.g;
-                        Pattern pattern = Utilities.a;
-                        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
-                            sparseArray.remove(encryptedChat.id);
-                            p0aVar.f(encryptedChat.id, false);
-                            break;
-                        } else {
-                            nh7 messagesStorage = p0aVar.getMessagesStorage();
-                            byte[] bArr3 = messages_dhconfig.p;
-                            messagesStorage.I();
-                            messagesStorage.y = bArr3;
-                            nh7 messagesStorage2 = p0aVar.getMessagesStorage();
-                            int i2 = messages_dhconfig.g;
-                            messagesStorage2.I();
-                            messagesStorage2.E = i2;
-                            nh7 messagesStorage3 = p0aVar.getMessagesStorage();
-                            int i3 = messages_dhconfig.version;
-                            messagesStorage3.I();
-                            messagesStorage3.x = i3;
-                            nh7 messagesStorage4 = p0aVar.getMessagesStorage();
-                            nh7 messagesStorage5 = p0aVar.getMessagesStorage();
-                            messagesStorage5.I();
-                            int i4 = messagesStorage5.x;
-                            nh7 messagesStorage6 = p0aVar.getMessagesStorage();
-                            messagesStorage6.I();
-                            int i5 = messagesStorage6.E;
-                            nh7 messagesStorage7 = p0aVar.getMessagesStorage();
-                            messagesStorage7.I();
-                            messagesStorage4.a.c(new ar1((Object) messagesStorage4, i4, i5, (Object) messagesStorage7.y, (byte) 10));
-                        }
-                    }
-                    byte[] bArr4 = new byte[256];
-                    for (int i6 = 0; i6 < 256; i6++) {
-                        bArr4[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i6]);
-                    }
-                    encryptedChat.a_or_b = bArr4;
-                    encryptedChat.seq_in = -1;
-                    encryptedChat.seq_out = 0;
-                    nh7 messagesStorage8 = p0aVar.getMessagesStorage();
-                    messagesStorage8.I();
-                    BigInteger bigInteger = new BigInteger(1, messagesStorage8.y);
-                    p0aVar.getMessagesStorage().I();
-                    BigInteger modPow = BigInteger.valueOf(r5.E).modPow(new BigInteger(1, bArr4), bigInteger);
-                    BigInteger bigInteger2 = new BigInteger(1, encryptedChat.g_a);
-                    if (!Utilities.w(bigInteger2, bigInteger)) {
-                        sparseArray.remove(encryptedChat.id);
-                        p0aVar.f(encryptedChat.id, false);
-                        break;
-                    } else {
-                        byte[] byteArray = modPow.toByteArray();
-                        if (byteArray.length > 256) {
-                            byte[] bArr5 = new byte[256];
-                            System.arraycopy(byteArray, 1, bArr5, 0, 256);
-                            byteArray = bArr5;
-                        }
-                        byte[] byteArray2 = bigInteger2.modPow(new BigInteger(1, bArr4), bigInteger).toByteArray();
-                        if (byteArray2.length <= 256) {
-                            if (byteArray2.length < 256) {
-                                bArr = new byte[256];
-                                System.arraycopy(byteArray2, 0, bArr, 256 - byteArray2.length, byteArray2.length);
-                                for (int i7 = 0; i7 < 256 - byteArray2.length; i7++) {
-                                    bArr[i7] = 0;
-                                }
-                            }
-                            byte[] n = Utilities.n(byteArray2);
-                            byte[] bArr6 = new byte[8];
-                            System.arraycopy(n, n.length - 8, bArr6, 0, 8);
-                            encryptedChat.auth_key = byteArray2;
-                            encryptedChat.key_create_date = p0aVar.getConnectionsManager().getCurrentTime();
-                            TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption = new TLRPC.TL_messages_acceptEncryption();
-                            tL_messages_acceptEncryption.g_b = byteArray;
-                            TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
-                            tL_messages_acceptEncryption.peer = tL_inputEncryptedChat;
-                            tL_inputEncryptedChat.chat_id = encryptedChat.id;
-                            tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
-                            tL_messages_acceptEncryption.key_fingerprint = Utilities.g(bArr6);
-                            p0aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption, new l0a(p0aVar, encryptedChat, b2), 64);
-                            break;
-                        } else {
-                            bArr = new byte[256];
-                            System.arraycopy(byteArray2, byteArray2.length - 256, bArr, 0, 256);
-                        }
-                        byteArray2 = bArr;
-                        byte[] n2 = Utilities.n(byteArray2);
-                        byte[] bArr62 = new byte[8];
-                        System.arraycopy(n2, n2.length - 8, bArr62, 0, 8);
-                        encryptedChat.auth_key = byteArray2;
-                        encryptedChat.key_create_date = p0aVar.getConnectionsManager().getCurrentTime();
-                        TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption2 = new TLRPC.TL_messages_acceptEncryption();
-                        tL_messages_acceptEncryption2.g_b = byteArray;
-                        TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
-                        tL_messages_acceptEncryption2.peer = tL_inputEncryptedChat2;
-                        tL_inputEncryptedChat2.chat_id = encryptedChat.id;
-                        tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
-                        tL_messages_acceptEncryption2.key_fingerprint = Utilities.g(bArr62);
-                        p0aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption2, new l0a(p0aVar, encryptedChat, b2), 64);
-                    }
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new zq9((Object) this, (byte) 4));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new k69(this, (byte) 13));
                 }
+                return onAppear;
             default:
-                p0aVar.e.remove(encryptedChat.id);
-                if (tL_error == null) {
-                    TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) tLObject;
-                    encryptedChat2.auth_key = encryptedChat.auth_key;
-                    encryptedChat2.user_id = encryptedChat.user_id;
-                    encryptedChat2.seq_in = encryptedChat.seq_in;
-                    encryptedChat2.seq_out = encryptedChat.seq_out;
-                    encryptedChat2.key_create_date = encryptedChat.key_create_date;
-                    encryptedChat2.key_use_count_in = encryptedChat.key_use_count_in;
-                    encryptedChat2.key_use_count_out = encryptedChat.key_use_count_out;
-                    p0aVar.getMessagesStorage().X1(encryptedChat2);
-                    p0aVar.getMessagesController().g4(encryptedChat2, false);
-                    hm.c3(new j0a(p0aVar, encryptedChat2, (byte) 1));
-                    break;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new zq9((Object) this, (byte) 5));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new k69(this, (byte) 14));
                 }
-                break;
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

@@ -1,28 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class luc {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class luc implements Runnable {
-    public final /* synthetic */ muc a;
-
-    public luc(muc mucVar) {
-        this.a = mucVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        muc mucVar = this.a;
-        WeakHashMap weakHashMap = mucVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new hi((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            mucVar.a();
-        } else {
-            mucVar.d.postDelayed(this, 250L);
-        }
+    public luc(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

@@ -1,161 +1,213 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class zub {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
-
-    static {
-        String str = ifc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public class zub extends Path {
+    public final int a = gl.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
     public zub() {
-        ea eaVar = ea.c;
+        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
+        float M = gl.M(2.0f);
     }
 
-    public final long a(int i2, int i3) {
-        ca a = ea.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
         }
-        return -9223372036854775807L;
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((tub) arrayList.get(i2)).e;
+            }
+        }
+        return i;
     }
 
-    public final int b(long j2) {
-        ca a;
-        int i2;
-        ea eaVar = ea.c;
-        long j3 = this.d;
-        int i3 = eaVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                eaVar.a(i4).getClass();
-                eaVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = eaVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
-                }
-                i4++;
-            }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    eaVar.a(i4).getClass();
-                    if (0 <= j3) {
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8 = f;
+        float f9 = f3;
+        if (arrayList == null || arrayList.isEmpty()) {
+            rewind();
+            return;
+        }
+        float f10 = 0.0f;
+        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
+            ArrayList arrayList2 = this.c;
+            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((tub) arrayList.get(i)).b)) {
                     }
                 }
-                return i4;
             }
-        }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        int i2;
-        ea eaVar = ea.c;
-        int i3 = eaVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            eaVar.a(i4).getClass();
-        }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            eaVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+                return;
             }
-            i4--;
-        }
-        if (i4 >= 0) {
-            ca a = eaVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((tub) arrayList.get(i2)).a.e(false, ((tub) arrayList.get(i2)).c))) {
+                    return;
                 }
             }
-            return i4;
         }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ea.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ea.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList4.clear();
         }
-        if (obj == null || !zub.class.equals(obj.getClass())) {
-            return false;
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            i3 = me4.g(arrayList.get(i3) == null ? 0 : ((tub) arrayList.get(i3)).b, i3, 1, this.c);
         }
-        zub zubVar = (zub) obj;
-        if (!Objects.equals(this.a, zubVar.a) || !Objects.equals(this.b, zubVar.b) || this.c != zubVar.c || this.d != zubVar.d || this.e != zubVar.e || this.f != zubVar.f) {
-            return false;
+        ArrayList arrayList5 = this.d;
+        if (arrayList5 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList5.clear();
         }
-        ea eaVar = ea.c;
-        return eaVar.equals(eaVar);
-    }
-
-    public final boolean f(int i2) {
-        ea eaVar = ea.c;
-        int i3 = eaVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((tub) arrayList.get(i4)).a.e(false, ((tub) arrayList.get(i4)).c)));
         }
-        eaVar.a(i2).getClass();
-        return false;
+        this.i = f8;
+        this.j = f2;
+        this.k = f9;
+        this.g = 0.0f;
+        this.f = f5;
+        this.e = f4;
+        this.h = f6;
+        ArrayList arrayList6 = this.d;
+        rewind();
+        float round = Math.round(gl.O(3.3333f));
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+            if (arrayList.get(i6) != null) {
+                i5 = Math.max(i5, ((tub) arrayList.get(i6)).b);
+            }
+        }
+        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
+        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + gl.M(2.0f);
+            float f12 = f10;
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                short s = (arrayList.get(i8) == null || max >= ((tub) arrayList.get(i8)).b) ? (short) 0 : ((tub) arrayList.get(i8)).d[max];
+                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
+                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = 0;
+                }
+                i7 += s;
+            }
+            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
+            if (M < f2 || M > f9) {
+                f13 *= f12;
+                if (f13 <= f12) {
+                    f7 = f12;
+                    max++;
+                    f8 = f;
+                    f9 = f3;
+                    f10 = f7;
+                }
+            }
+            f7 = f12;
+            float max2 = Math.max(f13, gl.S1(gl.O(0.66f), gl.O(1.5f), f7));
+            RectF rectF = gl.P;
+            rectF.set(M, gl.S1(f6 - max2, f6 - ((f4 + max2) / 2.0f), f7), gl.O(1.66f) + M, gl.S1(f6, me4.x(f4, max2, 2.0f, f6), f7));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f3;
+            f10 = f7;
+        }
     }
 
-    public final boolean g(int i2) {
-        ea.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ea eaVar = ea.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (op7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ea.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, tub tubVar) {
+        ArrayList arrayList;
+        float f8 = f;
+        float f9 = f2;
+        float f10 = f3;
+        if (tubVar == null) {
+            rewind();
+            return;
+        }
+        int i = tubVar.b;
+        lm lmVar = tubVar.a;
+        float e = lmVar.e(false, tubVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f8;
+        this.j = f9;
+        this.k = f10;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = lmVar.e(false, tubVar.c);
+        rewind();
+        float round = Math.round(gl.O(3.3333f));
+        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + gl.M(2.0f);
+            float f12 = f6 <= 0.0f ? 0.0f : (tubVar.d[max] / f6) * f5 * 0.6f;
+            if (f11 < e2 && max + 1 > e2) {
+                f12 *= e2 - f11;
+            } else if (f11 > e2) {
+                f12 = 0.0f;
+            }
+            if (M < f9 || M > f10) {
+                f12 *= f4;
+                if (f12 <= 0.0f) {
+                    max++;
+                    f8 = f;
+                    f9 = f2;
+                    f10 = f3;
+                }
+            }
+            float max2 = Math.max(f12, gl.S1(gl.O(0.66f), gl.O(1.5f), f4));
+            RectF rectF = gl.P;
+            rectF.set(M, gl.S1(f7 - max2, f7 - ((f5 + max2) / 2.0f), f4), gl.O(1.66f) + M, gl.S1(f7, me4.x(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f2;
+            f10 = f3;
+        }
     }
 }

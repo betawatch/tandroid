@@ -1,138 +1,114 @@
 // default package
 
-import android.net.Uri;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
+import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h73 implements lh4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final f23 i;
-    public final wu6 j;
-    public final iy8 k;
-    public final List l;
-    public final kq5 m;
+public final class h73 extends oib implements ft4 {
+    public Iterator a;
+    public ama b;
+    public Object c;
+    public byte d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ List f;
+    public final /* synthetic */ ArrayList h;
 
-    public h73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, iy8 iy8Var, f23 f23Var, wu6 wu6Var, ArrayList arrayList, List list) {
-        kq5 q;
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = z;
-        this.e = j4;
-        this.f = j5;
-        this.g = j6;
-        this.h = j7;
-        this.k = iy8Var;
-        this.i = f23Var;
-        this.j = wu6Var;
-        this.l = arrayList;
-        if (list == null) {
-            iq5 iq5Var = kq5.b;
-            q = bc9.e;
-        } else {
-            q = kq5.q(list);
-        }
-        this.m = q;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        Uri uri = ((vd6) nte.b(list)).a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h73(List list, ArrayList arrayList, ix2 ix2Var) {
+        super(2, ix2Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
-    @Override // lh4
-    public final Object a(List list) {
-        int i;
-        long j;
-        LinkedList linkedList = new LinkedList(list);
-        Collections.sort(linkedList);
-        linkedList.add(new sfb(-1, -1, -1));
-        ArrayList arrayList = new ArrayList();
-        long j2 = 0;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.l.size()) {
-                break;
-            }
-            sfb sfbVar = (sfb) linkedList.peek();
-            sfbVar.getClass();
-            if (sfbVar.a != i2) {
-                long c = c(i2);
-                if (c != -9223372036854775807L) {
-                    j2 += c;
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        h73 h73Var = new h73(this.f, this.h, ix2Var);
+        h73Var.e = obj;
+        return h73Var;
+    }
+
+    @Override // ft4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((h73) create(obj, (ix2) obj2)).invokeSuspend(xbc.a);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0095 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0043  */
+    @Override // qf0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Iterator it;
+        List list;
+        ama amaVar;
+        Iterator it2;
+        Object obj2;
+        byte b = this.d;
+        ey2 ey2Var = ey2.a;
+        if (b == 0) {
+            k0f.b(obj);
+            obj = this.e;
+            it = this.f.iterator();
+            list = this.h;
+        } else if (b == 1) {
+            obj2 = this.c;
+            ama amaVar2 = this.b;
+            it2 = this.a;
+            List list2 = (List) this.e;
+            k0f.b(obj);
+            amaVar = amaVar2;
+            list = list2;
+            if (!((Boolean) obj).booleanValue()) {
+                list.add(new g73(amaVar, null, (byte) 0));
+                this.e = list;
+                this.a = it2;
+                this.b = null;
+                this.c = null;
+                this.d = (byte) 2;
+                obj = amaVar.b.a(new ema((SharedPreferences) amaVar.e.getValue(), amaVar.f), obj2, this);
+                if (obj != ey2Var) {
+                    it = it2;
                 }
-            } else {
-                e98 b = b(i2);
-                List list2 = b.c;
-                sfb sfbVar2 = (sfb) linkedList.poll();
-                sfbVar2.getClass();
-                int i3 = sfbVar2.a;
-                ArrayList arrayList2 = new ArrayList();
-                while (true) {
-                    int i4 = sfbVar2.b;
-                    fa faVar = (fa) list2.get(i4);
-                    List list3 = faVar.c;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (true) {
-                        arrayList3.add((oe9) list3.get(sfbVar2.c));
-                        sfbVar2 = (sfb) linkedList.poll();
-                        sfbVar2.getClass();
-                        i = sfbVar2.a;
-                        j = j2;
-                        if (i != i3 || sfbVar2.b != i4) {
-                            break;
-                        }
-                        j2 = j;
-                    }
-                    arrayList2.add(new fa(faVar.a, faVar.b, arrayList3, faVar.d, faVar.e, faVar.f));
-                    if (i != i3) {
-                        break;
-                    }
-                    j2 = j;
-                }
-                linkedList.addFirst(sfbVar2);
-                arrayList.add(new e98(b.a, b.b - j, arrayList2, b.d));
-                j2 = j;
+                return ey2Var;
             }
-            i2++;
-        }
-        long j3 = j2;
-        long j4 = this.b;
-        return new h73(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
-    }
-
-    public final e98 b(int i) {
-        return (e98) this.l.get(i);
-    }
-
-    public final long c(int i) {
-        long j;
-        long j2;
-        List list = this.l;
-        if (i == list.size() - 1) {
-            j = this.b;
-            if (j == -9223372036854775807L) {
-                return -9223372036854775807L;
-            }
-            j2 = ((e98) list.get(i)).b;
+            obj = obj2;
+            it = it2;
         } else {
-            j = ((e98) list.get(i + 1)).b;
-            j2 = ((e98) list.get(i)).b;
+            if (b != 2) {
+                wtb.i("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            it = this.a;
+            list = (List) this.e;
+            k0f.b(obj);
         }
-        return j - j2;
-    }
-
-    public final long d(int i) {
-        return ifc.T(c(i));
+        if (!it.hasNext()) {
+            ama amaVar3 = (ama) it.next();
+            this.e = list;
+            this.a = it;
+            this.b = amaVar3;
+            this.c = obj;
+            this.d = (byte) 1;
+            Object a = amaVar3.a(obj, this);
+            if (a != ey2Var) {
+                Iterator it3 = it;
+                obj2 = obj;
+                obj = a;
+                amaVar = amaVar3;
+                it2 = it3;
+                if (!((Boolean) obj).booleanValue()) {
+                }
+                if (!it.hasNext()) {
+                    return obj;
+                }
+            }
+            return ey2Var;
+        }
     }
 }

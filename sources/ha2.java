@@ -1,42 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ha2 extends tnb {
-    public final /* synthetic */ byte a0 = 0;
+public final /* synthetic */ class ha2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ua2 b;
 
-    public ha2(lu8 lu8Var, Context context, wqb wqbVar) {
-        super(18, wqbVar, context, false, false);
+    public /* synthetic */ ha2(ua2 ua2Var, byte b) {
+        this.a = b;
+        this.b = ua2Var;
     }
 
-    @Override // tnb
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.e7;
-                break;
-        }
-        return i;
-    }
-
-    @Override // tnb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ua2 ua2Var = this.b;
+        switch (b) {
             case 0:
-                canvas.drawLine(nd6.a0 ? 0.0f : hm.L(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (nd6.a0 ? hm.L(20.0f) : 0), getMeasuredHeight() - 1, brb.j0);
+                hd hdVar = ua2Var.r;
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new cs0(ua2Var, (byte) 6));
+                    ua2Var.showDialog(ua2Var.r);
+                    break;
+                }
+                break;
+            case 1:
+                ua2Var.getMessagesController().e3(0, ua2Var.F, true);
                 break;
             default:
-                super.onDraw(canvas);
+                ua2Var.getMessagesController().e3(0, ua2Var.F, true);
                 break;
         }
-    }
-
-    public /* synthetic */ ha2(Context context) {
-        super(context);
     }
 }

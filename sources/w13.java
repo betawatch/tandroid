@@ -1,30 +1,44 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w13 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a23 b;
+    public final /* synthetic */ f13 c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class w13 implements TextWatcher {
-    public final /* synthetic */ hw2 a;
-    public final /* synthetic */ u13 b;
-
-    public w13(hw2 hw2Var, u13 u13Var) {
-        this.a = hw2Var;
-        this.b = u13Var;
+    public /* synthetic */ w13(a23 a23Var, f13 f13Var, byte b) {
+        this.a = b;
+        this.b = a23Var;
+        this.c = f13Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.run();
-        this.b.run();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        a23 a23Var = this.b;
+        switch (b) {
+            case 0:
+                q23 q23Var = a23Var.f;
+                if (q23Var != null) {
+                    q23Var.B(obj);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            default:
+                q23 q23Var2 = a23Var.f;
+                if (q23Var2 == null) {
+                    us5.e("callback");
+                    throw null;
+                }
+                if (obj == null) {
+                    obj = new e13("No provider data returned", (byte) 2);
+                }
+                q23Var2.B(obj);
+                return;
+        }
     }
 }

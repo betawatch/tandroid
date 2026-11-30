@@ -1,32 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jt9 implements fe, st7 {
-    public final /* synthetic */ wt9 a;
+public final class jt9 extends xga {
+    public final /* synthetic */ ot9 U2;
 
-    public /* synthetic */ jt9(wt9 wt9Var) {
-        this.a = wt9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jt9(ot9 ot9Var, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.U2 = ot9Var;
     }
 
-    @Override // st7
-    public final t5d R(View view, t5d t5dVar) {
-        gs5 g = t5dVar.a.g(647);
-        wt9 wt9Var = this.a;
-        wt9Var.R = g;
-        wt9Var.f.requestLayout();
-        return t5d.b;
-    }
-
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
+    @Override // xga
+    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = ej6Var.m();
+            UndoView undoView = this.U2.J;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) ej6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(ej6Var.m()), null, null);
+            }
         }
-        this.a.dismiss();
-        op7.e().k(op7.u2, new Object[0]);
     }
 }

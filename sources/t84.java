@@ -1,182 +1,103 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public class t84 extends m75 {
-    public final boolean Q;
-    public final SparseIntArray R;
-    public final SparseIntArray S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class t84 extends n23 {
+    public final th2 b;
+    public final zid c;
+    public final Object d;
+    public boolean e;
 
-    public t84(int i, boolean z) {
-        super(i);
-        this.R = new SparseIntArray();
-        this.S = new SparseIntArray();
-        this.Q = z;
+    public t84(zid zidVar) {
+        super((byte) 2);
+        this.b = new th2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = zidVar;
     }
 
-    public static kpa A1(kpa kpaVar) {
-        if (kpaVar == null) {
-            return null;
+    @Override // n23
+    public final void d() {
+        super.d();
+        synchronized (this.d) {
+            if (this.e) {
+                this.c.l();
+                this.e = false;
+            }
         }
-        float f = kpaVar.a;
-        float f2 = 100.0f;
-        if (f == 0.0f) {
-            kpaVar.a = 100.0f;
-            f = 100.0f;
+    }
+
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
+                }
+            }
+        } finally {
+            super.finalize();
         }
-        float f3 = kpaVar.b;
-        if (f3 == 0.0f) {
-            kpaVar.b = 100.0f;
+    }
+
+    public final SparseArray h(zm3 zm3Var) {
+        ByteBuffer v;
+        r84[] n;
+        Bitmap bitmap = (Bitmap) zm3Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float i6 = ks2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float i7 = ks2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i8 = i2 + 1;
+                    v.put(i2, (byte) i6);
+                    i2 += 2;
+                    v.put(i8, (byte) i7);
+                }
+            }
         } else {
-            f2 = f3;
+            v = zm3Var.v();
         }
-        float f4 = f / f2;
-        if (f4 <= 4.0f && f4 >= 0.2f) {
-            return kpaVar;
-        }
-        float max = Math.max(f, f2);
-        kpaVar.a = max;
-        kpaVar.b = max;
-        return kpaVar;
-    }
-
-    public kpa B1(int i) {
-        return new kpa(100.0f, 100.0f);
-    }
-
-    public final boolean C1(int i) {
-        z1();
-        return this.S.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE;
-    }
-
-    @Override // m75, ia9
-    public final int H(vi2 vi2Var, ua9 ua9Var) {
-        return ua9Var.b();
-    }
-
-    @Override // m75, ia9
-    public final int u(vi2 vi2Var, ua9 ua9Var) {
-        return 1;
-    }
-
-    @Override // m75, v66, ia9
-    public final boolean x0() {
-        return false;
-    }
-
-    public final void z1() {
-        int i;
-        int min;
-        boolean z;
-        float f;
-        SparseIntArray sparseIntArray = this.R;
-        if (sparseIntArray.size() == z() && this.W == this.m && this.T == this.J) {
-            return;
-        }
-        int i2 = this.m;
-        this.W = i2;
-        float f2 = i2;
-        if (f2 == 0.0f) {
-            f2 = 100.0f;
-        }
-        sparseIntArray.clear();
-        SparseIntArray sparseIntArray2 = this.S;
-        sparseIntArray2.clear();
-        boolean z2 = false;
-        this.V = 0;
-        this.U = 0;
-        int z3 = z();
-        this.T = z3;
-        if (z3 == 0) {
-            return;
-        }
-        int L = hm.L(100.0f);
-        int i3 = this.J;
-        boolean z4 = this.Q;
-        int i4 = z3 + (z4 ? 1 : 0);
-        int i5 = 0;
-        int i6 = 0;
-        int i7 = i3;
-        while (i5 < i4) {
-            kpa A1 = i5 < z3 ? A1(B1(i5)) : null;
-            if (A1 == null) {
-                z = i6 != 0 ? true : z2;
-                i = L;
-                min = i3;
-            } else {
-                i = L;
-                min = Math.min(i3, (int) Math.floor((((A1.a / A1.b) * L) / f2) * i3));
-                boolean z5 = i7 < min || (min > 33 && i7 < min + (-15));
-                if (A1.c) {
-                    sparseIntArray.put(i5, i7);
-                    this.V++;
-                    f = f2;
-                    i7 = i3;
-                    i6 = 0;
-                    i5++;
-                    L = i;
-                    f2 = f;
-                    z2 = false;
-                } else {
-                    z = z5;
-                }
+        synchronized (this.d) {
+            if (!this.e) {
+                throw new IllegalStateException("Cannot use detector after release()");
             }
-            if (z) {
-                if (i7 == 0 || i6 == 0) {
-                    f = f2;
-                } else {
-                    int i8 = i7 / i6;
-                    int i9 = i5 - i6;
-                    f = f2;
-                    int i10 = i9;
-                    while (true) {
-                        int i11 = i9 + i6;
-                        if (i10 >= i11) {
-                            break;
-                        }
-                        if (i10 == i11 - 1) {
-                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i7);
-                        } else {
-                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i8);
-                        }
-                        i7 -= i8;
-                        i10++;
-                    }
-                    sparseIntArray2.put(i5 - 1, this.V);
-                }
-                if (i5 == z3) {
-                    break;
-                }
-                this.V++;
-                i7 = i3;
-                i6 = 0;
-            } else {
-                f = f2;
-                if (i7 < min) {
-                    min = i7;
-                }
-            }
-            if (this.V == 0) {
-                this.U = Math.max(this.U, i5);
-            }
-            if (i5 == z3 - 1 && !z4) {
-                sparseIntArray2.put(i5, this.V);
-            }
-            i6++;
-            i7 -= min;
-            sparseIntArray.put(i5, min);
-            i5++;
-            L = i;
-            f2 = f;
-            z2 = false;
+            zid zidVar = this.c;
+            vye.h(v);
+            n = zidVar.n(v, ikf.b(zm3Var));
         }
-        this.V++;
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i9 = 0;
+        for (r84 r84Var : n) {
+            int i10 = r84Var.a;
+            i9 = Math.max(i9, i10);
+            if (hashSet.contains(Integer.valueOf(i10))) {
+                i10 = i9 + 1;
+                i9 = i10;
+            }
+            hashSet.add(Integer.valueOf(i10));
+            sparseArray.append(this.b.Y(i10), r84Var);
+        }
+        return sparseArray;
     }
 }

@@ -1,41 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class f7c extends ScrollView {
-    public Drawable a;
-    public mn b;
-    public boolean c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f7c implements g06, f06 {
+    public final /* synthetic */ r7c a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ p7c c;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
+    public /* synthetic */ f7c(r7c r7cVar, TL_stories.StoryItem storyItem, p7c p7cVar) {
+        this.a = r7cVar;
+        this.b = storyItem;
+        this.c = p7cVar;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
-        }
+    @Override // g06
+    public final void a(String str) {
+        gl.d3(new uua((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
+    }
+
+    @Override // f06
+    public final void l(Exception exc) {
+        gl.d3(new nvb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 5));
     }
 }

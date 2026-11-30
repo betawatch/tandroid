@@ -2,17 +2,17 @@ package androidx.media3.decoder;
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class SimpleDecoderOutputBuffer extends cb3 {
-    public final ks3 a;
+public final class SimpleDecoderOutputBuffer extends da3 {
+    public final ou3 a;
     public ByteBuffer b;
 
-    public SimpleDecoderOutputBuffer(ks3 ks3Var) {
-        this.a = ks3Var;
+    public SimpleDecoderOutputBuffer(ou3 ou3Var) {
+        this.a = ou3Var;
     }
 
-    @Override // cb3, w11
+    @Override // da3, x01
     public final void clear() {
         super.clear();
         ByteBuffer byteBuffer = this.b;
@@ -21,8 +21,8 @@ public final class SimpleDecoderOutputBuffer extends cb3 {
         }
     }
 
-    @Override // cb3
+    @Override // da3
     public final void release() {
-        this.a.a(this);
+        this.a.b(this);
     }
 }

@@ -1,64 +1,80 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class pda implements mb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class pda extends AbstractSet {
+    public final /* synthetic */ aq5 a;
+    public final /* synthetic */ aq5 b;
 
-    public pda(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public pda(aq5 aq5Var, aq5 aq5Var2) {
+        this.a = aq5Var;
+        this.b = aq5Var2;
     }
 
-    @Override // mb1
-    public final boolean C(String str, fb1 fb1Var) {
-        this.a = null;
-        this.b = null;
-        hm.d3(new cu9((Object) this, (Object) str, (Object) fb1Var, (byte) 12), 750L);
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // mb1
-    public final String e0() {
-        return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // mb1
-    public final void s(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_authorization)) {
-            if (this.b != null) {
-                hm.c3(new oda(this, b));
-                return;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj) && this.b.contains(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.a.containsAll(collection) && this.b.containsAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new nv5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.contains(it.next())) {
+                i++;
             }
-            return;
         }
-        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-        boolean z = tL_authorization.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, tL_authorization);
-            sessionsActivity.V = 4;
-            sessionsActivity.p0(false);
-        } else {
-            sessionsActivity.d.add(0, tL_authorization);
-        }
-        sessionsActivity.r0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
-    }
-
-    @Override // mb1
-    public final void onDismiss() {
-    }
-
-    @Override // mb1
-    public final void L0(jk7 jk7Var) {
+        return i;
     }
 }

@@ -1,61 +1,40 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class hi9 implements mpb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ji9 d;
+public final /* synthetic */ class hi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mi9 b;
 
-    public hi9(ji9 ji9Var, Layout layout, int i, int i2) {
-        this.d = ji9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ hi9(mi9 mi9Var, byte b) {
+        this.a = b;
+        this.b = mi9Var;
     }
 
-    @Override // mpb, xk7
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // mpb
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // mpb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // mpb
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // mpb
-    public final CharSequence getText() {
-        ml0 ml0Var = this.d.f;
-        if (ml0Var == null) {
-            return "";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mi9 mi9Var = this.b;
+        switch (b) {
+            case 0:
+                ll9 ll9Var = mi9Var.M2;
+                if (ll9Var != null && mi9Var.g2 != null) {
+                    mi9Var.N2 = true;
+                    ll9Var.b().a.m(false);
+                    try {
+                        mi9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((wj9) mi9Var.g2).a(mi9Var, mi9Var.M2, true);
+                    break;
+                }
+                break;
+            case 1:
+                mi9Var.K();
+                break;
+            default:
+                mi9Var.P();
+                break;
         }
-        TL_iv.PageBlock pageBlock = ml0Var.b;
-        return pageBlock instanceof TL_iv.pageBlockDetails ? ep9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
-    }
-
-    @Override // mpb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // mpb
-    public final int getY() {
-        return this.c;
     }
 }

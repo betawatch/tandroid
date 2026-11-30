@@ -1,53 +1,98 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lr2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final zr2 f;
-    public final Set g;
+public abstract class lr2 extends rg0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
+
+    @Override // rg0
+    public final void e() {
+        for (kr2 kr2Var : this.i.values()) {
+            kr2Var.a.d(kr2Var.b);
+        }
+    }
+
+    @Override // rg0
+    public final void g() {
+        for (kr2 kr2Var : this.i.values()) {
+            kr2Var.a.f(kr2Var.b);
+        }
+    }
+
+    @Override // rg0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((kr2) it.next()).a.k();
+        }
+    }
+
+    @Override // rg0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (kr2 kr2Var : hashMap.values()) {
+            rg0 rg0Var = kr2Var.a;
+            jr2 jr2Var = kr2Var.c;
+            rg0Var.p(kr2Var.b);
+            rg0Var.s(jr2Var);
+            rg0Var.r(jr2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract z07 u(Integer num, z07 z07Var);
+
+    public abstract void x(Integer num, rg0 rg0Var, qub qubVar);
 
     /* JADX WARN: Multi-variable type inference failed */
-    public lr2(String str, Set set, Set set2, int i, int i2, zr2 zr2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = zr2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static kr2 a(z29 z29Var) {
-        return new kr2(z29Var, new z29[0]);
-    }
-
-    public static kr2 b(Class cls) {
-        return new kr2(cls, new Class[0]);
-    }
-
-    public static lr2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(z29.a(cls));
-        for (Class cls2 : clsArr) {
-            nze.a(cls2, "Null interface");
-            hashSet.add(z29.a(cls2));
+    /* JADX WARN: Type inference failed for: r1v2, types: [a17, ir2] */
+    public final void y(final Integer num, rg0 rg0Var) {
+        HashMap hashMap = this.i;
+        yye.f(!hashMap.containsKey(num));
+        ?? r1 = new a17() { // from class: ir2
+            @Override // a17
+            public final void a(rg0 rg0Var2, qub qubVar) {
+                lr2.this.x(num, rg0Var2, qubVar);
+            }
+        };
+        jr2 jr2Var = new jr2(this, num);
+        hashMap.put(num, new kr2(rg0Var, r1, jr2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        rg0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) rg0Var.c.d;
+        c17 c17Var = new c17();
+        c17Var.a = handler;
+        c17Var.b = jr2Var;
+        copyOnWriteArrayList.add(c17Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = rg0Var.d.c;
+        vr3 vr3Var = new vr3();
+        vr3Var.a = handler2;
+        vr3Var.b = jr2Var;
+        copyOnWriteArrayList2.add(vr3Var);
+        ki8 ki8Var = this.g;
+        ki8Var.getClass();
+        ua3 ua3Var = this.h;
+        ua3Var.getClass();
+        rg0Var.l(r1, ki8Var, ua3Var);
+        if (this.b.isEmpty()) {
+            rg0Var.d(r1);
         }
-        return new lr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new jr2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

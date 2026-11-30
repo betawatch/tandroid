@@ -1,58 +1,53 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qs7 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+public final class qs7 {
+    public final Object a;
+    public int b;
+    public final /* synthetic */ rs7 c;
 
-    public qs7(vi0 vi0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    public qs7(rs7 rs7Var, int i) {
+        this.c = rs7Var;
+        this.a = rs7Var.a[i];
+        this.b = i;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new iv9(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                newThread2.setName("PlayBillingLibrary-" + ((AtomicInteger) serializable).getAndIncrement());
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new iv9(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        rs7 rs7Var = this.c;
+        if (i == -1 || i >= rs7Var.c || !sxe.a(obj, rs7Var.a[i])) {
+            this.b = rs7Var.c(obj);
         }
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return rs7Var.b[i2];
     }
 
-    public qs7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
+    public final boolean equals(Object obj) {
+        if (obj instanceof qs7) {
+            qs7 qs7Var = (qs7) obj;
+            if (a() == qs7Var.a() && sxe.a(this.a, qs7Var.a)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public qs7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    public final int hashCode() {
+        Object obj = this.a;
+        return (obj == null ? 0 : obj.hashCode()) ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
+        }
+        return valueOf + " x " + a;
     }
 }

@@ -1,20 +1,79 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class afd {
-    public static final afd a;
-    public static final /* synthetic */ afd[] b;
+import java.util.Map;
 
-    static {
-        afd afdVar = new afd("DEFAULT", 0);
-        a = afdVar;
-        b = new afd[]{afdVar, new afd("SIGNED", 1), new afd("FIXED", 2)};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class afd extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ up2 d;
+
+    public afd(up2 up2Var, int i) {
+        super((byte) 2, false);
+        this.d = up2Var;
+        Object[] objArr = up2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public static afd[] values() {
-        return (afd[]) b.clone();
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        up2 up2Var = this.d;
+        if (i != -1 && i < up2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = up2Var.d;
+            objArr.getClass();
+            if (c9f.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = up2.w;
+        this.c = up2Var.s(obj);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        up2 up2Var = this.d;
+        Map m = up2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = up2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        up2 up2Var = this.d;
+        Map m = up2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            up2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = up2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

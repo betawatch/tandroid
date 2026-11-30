@@ -1,62 +1,155 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class sk1 extends qn5 implements rk1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final qn5[] g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class sk1 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public final Drawable h;
+    public final int n;
+    public final kqb r;
 
-    public sk1(String str, int i, int i2, long j, long j2, qn5[] qn5VarArr) {
-        super("CHAP");
-        String str2;
-        kze.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = qn5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
-            }
-            qn5 qn5Var = qn5VarArr[i3];
-            if (qn5Var instanceof kob) {
-                kob kobVar = (kob) qn5Var;
-                kq5 kq5Var = kobVar.c;
-                if (kobVar.a.equals("TIT2") && !kq5Var.isEmpty()) {
-                    str2 = (String) kq5Var.get(0);
-                    break;
-                }
-            }
-            i3++;
-        }
-        if (str2 != null) {
-            new u06(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = qn5VarArr;
+    public sk1(Context context, kqb kqbVar) {
+        super(context);
+        this.e = true;
+        new SimpleDateFormat("d MMM yyyy");
+        this.r = kqbVar;
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(14.0f);
+        textPaint.setTypeface(gl.o());
+        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
+        this.n = measureText;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ks2.t(textView, 1, 15.0f);
+        addView(textView, que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(Typeface.DEFAULT_BOLD);
+        textView2.setGravity(8388627);
+        addView(textView2, que.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTypeface(gl.o());
+        textView3.setGravity(8388629);
+        addView(textView3, que.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView4 = new TextView(context);
+        this.c = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTypeface(gl.o());
+        textView4.setGravity(8388629);
+        addView(textView4, que.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView4.setVisibility(8);
+        textView2.setVisibility(8);
+        textView2.setText(sc6.M0(2131742410, null));
+        Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
+        this.h = drawable;
+        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView2.setCompoundDrawablePadding(gl.M(4.0f));
+        textView2.setPadding(gl.M(8.0f), gl.M(4.0f), gl.M(8.0f), gl.M(4.0f));
+        textView2.setBackground(pqb.H0(gl.M(3.0f), pqb.v0(pqb.Ii, kqbVar)));
+        textView4.addOnLayoutChangeListener(new rk1(this, (byte) 0));
+        a();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || sk1.class != obj.getClass()) {
-            return false;
-        }
-        sk1 sk1Var = (sk1) obj;
-        return this.c == sk1Var.c && this.d == sk1Var.d && this.e == sk1Var.e && this.f == sk1Var.f && this.b.equals(sk1Var.b) && Arrays.equals(this.g, sk1Var.g);
+    public final void a() {
+        int i = pqb.j5;
+        TextView textView = this.a;
+        kqb kqbVar = this.r;
+        nrb.X(textView, i, kqbVar);
+        nrb.X(this.b, i, kqbVar);
+        nrb.X(this.c, i, kqbVar);
+        int i2 = pqb.Wj;
+        nrb.X(this.d, i2, kqbVar);
+        nrb.x(this, this.h, i2, kqbVar, PorterDuff.Mode.SRC_IN);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
+    public final void b(long j, long j2) {
+        String format;
+        boolean z = this.e;
+        TextView textView = this.b;
+        if (!z) {
+            textView.setVisibility(8);
+            this.c.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            j2 += 604800000;
+        }
+        if (j2 - j >= 86400000) {
+            format = sc6.D0().B0().format(new Date(j)) + " — " + sc6.D0().B0().format(new Date(j2));
+        } else {
+            format = sc6.D0().B0().format(new Date(j));
+        }
+        textView.setText(format);
+        textView.setVisibility(0);
+    }
+
+    public final void c(boolean z) {
+        this.e = z;
+        TextView textView = this.a;
+        if (z) {
+            textView.setLayoutParams(que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+            return;
+        }
+        this.c.setVisibility(8);
+        this.b.setVisibility(8);
+        textView.setLayoutParams(que.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView.requestLayout();
+    }
+
+    public final void d(long j, boolean z) {
+        b(j, j);
+        TextView textView = this.d;
+        textView.setVisibility(0);
+        TextView textView2 = this.a;
+        if (!z) {
+            textView.setAlpha(1.0f);
+            textView.setTranslationX(0.0f);
+            textView.setTranslationY(0.0f);
+            textView.setScaleX(1.0f);
+            textView.setScaleY(1.0f);
+            textView2.setAlpha(0.0f);
+            return;
+        }
+        textView.setAlpha(0.0f);
+        textView.setScaleX(0.3f);
+        textView.setScaleY(0.3f);
+        textView.setPivotX(0.0f);
+        textView.setPivotY(gl.M(40.0f));
+        textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
+        textView2.setAlpha(1.0f);
+        textView2.setTranslationX(0.0f);
+        textView2.setTranslationY(0.0f);
+        textView2.setScaleX(1.0f);
+        textView2.setScaleY(1.0f);
+        textView2.setPivotX(0.0f);
+        textView2.setPivotY(0.0f);
+        textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
+    }
+
+    public void setTitle(String str) {
+        this.a.setText(str);
+    }
+
+    public void setUseWeekInterval(boolean z) {
+        this.f = z;
     }
 }

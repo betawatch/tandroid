@@ -1,52 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class vfb {
-    public y4c b;
-    public j94 c;
-    public qt7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final ot7 a = new ot7();
-    public ufb j = new ufb((byte) 0, false);
-
-    public void a(long j) {
-        this.g = j;
-    }
-
-    public long b(n08 n08Var) {
-        byte[] bArr = n08Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
+    public static void a(StringBuilder sb, Object obj, rs4 rs4Var) {
+        if (rs4Var != null) {
+            sb.append((CharSequence) rs4Var.invoke(obj));
+            return;
         }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            n08Var.O(4);
-            n08Var.I();
-        }
-        int b = uoe.b(i, n08Var);
-        n08Var.N(0);
-        return b;
-    }
-
-    public abstract boolean c(n08 n08Var, long j, ufb ufbVar);
-
-    public void d(boolean z) {
-        if (z) {
-            this.j = new ufb((byte) 0, false);
-            this.f = 0L;
-            this.h = (byte) 0;
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
         } else {
-            this.h = (byte) 1;
+            sb.append((CharSequence) obj.toString());
         }
-        this.e = -1L;
-        this.g = 0L;
     }
 }

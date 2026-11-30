@@ -1,14 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class p79 extends c3b {
-    public final Throwable b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p79(int i, Throwable th) {
-        super(i);
-        th.getClass();
-        this.b = th;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class p79 extends AnimatorListenerAdapter {
+    public final /* synthetic */ o79 a;
+    public final /* synthetic */ q79 b;
+
+    public p79(q79 q79Var, o79 o79Var) {
+        this.b = q79Var;
+        this.a = o79Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        o79 o79Var = this.a;
+        o79Var.setLayerType(0, null);
+        this.b.d.removeView(o79Var);
     }
 }

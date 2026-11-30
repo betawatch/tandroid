@@ -1,36 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class lwe {
-    public static int a(sk0 sk0Var, boolean z) {
-        int i = sk0Var.b;
-        int i2 = sk0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
-        }
-        byte[][] bArr = (byte[][]) sk0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
-                if (b2 == b) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
+    public static bi8 a(bi8 bi8Var, bi8 bi8Var2) {
+        if (bi8Var != null) {
+            hl4 hl4Var = bi8Var.a;
+            if (bi8Var2 != null) {
+                ai8 ai8Var = new ai8();
+                for (int i = 0; i < hl4Var.a.size(); i++) {
+                    if (bi8Var2.a(hl4Var.a(i))) {
+                        ai8Var.a.b(hl4Var.a(i));
                     }
-                    i5 = 1;
-                    b = b2;
                 }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
+                return ai8Var.b();
             }
         }
-        return i3;
+        return bi8.b;
+    }
+
+    public static void b(fi8 fi8Var, cy6 cy6Var) {
+        int i = cy6Var.b;
+        long j = cy6Var.c;
+        op5 op5Var = cy6Var.a;
+        if (i == -1) {
+            if (fi8Var.m0(20)) {
+                fi8Var.N0(op5Var);
+                return;
+            } else {
+                if (op5Var.isEmpty()) {
+                    return;
+                }
+                fi8Var.D0((ju6) op5Var.get(0));
+                return;
+            }
+        }
+        if (fi8Var.m0(20)) {
+            fi8Var.T(op5Var, cy6Var.b, j);
+        } else {
+            if (op5Var.isEmpty()) {
+                return;
+            }
+            fi8Var.r((ju6) op5Var.get(0), j);
+        }
     }
 }

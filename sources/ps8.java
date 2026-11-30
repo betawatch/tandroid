@@ -1,48 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ps8 extends hd3 {
-    public int F = -1;
-    public final /* synthetic */ ProfileActivity G;
+public final class ps8 extends jl {
+    public final /* synthetic */ ProfileActivity V0;
 
-    public ps8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ps8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.V0 = profileActivity;
     }
 
-    @Override // hd3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.Z6;
+        this.V0.H1();
     }
 
-    @Override // hd3
-    public final void N() {
-        hm.c3(new aj8(this, (byte) 8));
-    }
-
-    @Override // hd3
-    public final void P(xa9 xa9Var) {
-        RectF rectF = ProfileActivity.e7;
-        this.G.M3();
-    }
-
-    @Override // hd3, fa9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new fx7(this, (byte) 17));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    @Override // qoa
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.K5 = i;
+        int f = en2.f(profileActivity.G5, i, pqb.v0(pqb.y6, profileActivity.A0));
+        super.setTextColor(f);
+        mu8 mu8Var = profileActivity.F6;
+        if (mu8Var == null || mu8Var.c == (p1 = pqb.p1(1.4f, pqb.a(-0.02f, 0.15f, f)))) {
+            return;
         }
-        super.m();
+        mu8Var.c = p1;
+        mu8Var.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.k2();
+        xxa xxaVar = profileActivity.T;
+        if (xxaVar != null) {
+            xxaVar.setTranslationX(f - profileActivity.k2());
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        if (profileActivity.T != null) {
+            gl.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
+        }
+        xxa xxaVar = profileActivity.T;
+        if (xxaVar != null) {
+            xxaVar.setTranslationY(f - gl.M(5.0f));
+        }
     }
 }

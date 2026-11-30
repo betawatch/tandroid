@@ -1,19 +1,19 @@
 // default package
 
-import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public interface iw4 {
-    void D();
+public final class iw4 {
+    public final long a;
+    public hw4 b;
+    public ArrayList c;
+    public df2 d;
+    public boolean e;
+    public boolean f;
+    public ArrayList g;
 
-    boolean onDown(MotionEvent motionEvent);
-
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    void onLongPress(MotionEvent motionEvent);
-
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    public iw4(long j) {
+        this.a = j;
+    }
 }

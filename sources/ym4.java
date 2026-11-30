@@ -1,53 +1,76 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class ym4 extends View {
-    public final RectF a;
-    public final qi4 b;
-    public long c;
-    public final /* synthetic */ an4 d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ym4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ gn4 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ym4(an4 an4Var, Activity activity) {
-        super(activity);
-        this.d = an4Var;
-        this.a = new RectF();
-        this.b = new qi4(this, (byte) 5);
+    public /* synthetic */ ym4(gn4 gn4Var, int i, int i2, float f, byte b) {
+        this.a = b;
+        this.e = gn4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        an4 an4Var = this.d;
-        ug8 ug8Var = an4Var.b;
-        long duration = ug8Var.getDuration();
-        if (duration > 0 && brb.k2 != null) {
-            float a = owe.a(ug8Var.k() / duration, 0.0f, 1.0f);
-            float N = hm.N(1.5f);
-            RectF rectF = this.a;
-            rectF.set(N, N, getWidth() - N, getHeight() - N);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, brb.k2);
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        float f2 = this.d;
+        gn4 gn4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = gn4Var.f;
+                gn4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (gn4Var.M) {
+                    gn4Var.f.setY(f2 - r4.getHeight());
+                    gn4Var.g();
+                    break;
+                }
+                break;
+            case 1:
+                RelativeLayout relativeLayout2 = gn4Var.f;
+                gn4.l(relativeLayout2, ((int) (f * (i2 - i))) + i, relativeLayout2.getLayoutParams().height);
+                gn4Var.f.setX(f2 - r5.getWidth());
+                gn4Var.g.setX(r5.getWidth() - i);
+                gn4Var.h.setX(r5.getWidth() - i2);
+                break;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout3 = gn4Var.f;
+                gn4.l(relativeLayout3, relativeLayout3.getLayoutParams().width, i4 + i);
+                if (gn4Var.M) {
+                    gn4Var.f.setY(f2 - (r4.getHeight() - i));
+                    gn4Var.g();
+                    break;
+                }
+                break;
+            default:
+                RelativeLayout relativeLayout4 = gn4Var.f;
+                gn4.l(relativeLayout4, ((int) (f * (i2 - i))) + i, relativeLayout4.getLayoutParams().height);
+                gn4Var.f.setX(f2 - r5.getWidth());
+                gn4Var.g.setX(r5.getWidth() - i2);
+                gn4Var.h.setX(r5.getWidth() - i);
+                break;
         }
-        qi4 qi4Var = this.b;
-        removeCallbacks(qi4Var);
-        if (an4Var.N) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            an4Var.u();
-        }
-        if (ug8Var.i()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(qi4Var, 250L);
-        }
+    }
+
+    public /* synthetic */ ym4(gn4 gn4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = gn4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

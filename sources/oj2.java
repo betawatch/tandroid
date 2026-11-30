@@ -1,32 +1,28 @@
 // default package
 
-import android.content.Context;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class oj2 {
+    public static final oj2 a;
+    public static final /* synthetic */ oj2[] b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class oj2 extends hlc {
-    public nj2 x0;
+    /* JADX INFO: Fake field, exist only in values array */
+    oj2 EF0;
 
-    public oj2(Context context) {
-        super(context);
-        b(new mj2((tv8) this, (byte) 0));
+    static {
+        oj2 oj2Var = new oj2("UNKNOWN", 0);
+        oj2 oj2Var2 = new oj2("ANDROID_FIREBASE", 1);
+        a = oj2Var2;
+        b = new oj2[]{oj2Var, oj2Var2};
     }
 
-    public void setAdapter(nj2 nj2Var) {
-        this.x0 = nj2Var;
-        super.setAdapter((bx7) nj2Var);
-        if (nj2Var != null) {
-            x(nj2Var.j(), false);
-        }
+    public static oj2 valueOf(String str) {
+        return (oj2) Enum.valueOf(oj2.class, str);
     }
 
-    @Override // hlc
-    @Deprecated
-    public void setAdapter(bx7 bx7Var) {
-        if (bx7Var instanceof nj2) {
-            setAdapter((nj2) bx7Var);
-        } else {
-            vr8.c();
-        }
+    public static oj2[] values() {
+        return (oj2[]) b.clone();
     }
 }

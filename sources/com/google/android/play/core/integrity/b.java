@@ -1,6 +1,6 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 final class b extends bq {
     private String a;
@@ -18,7 +18,7 @@ final class b extends bq {
             this.a = str;
             return this;
         }
-        w3d.j("Null token");
+        m6d.h("Null token");
         return null;
     }
 
@@ -36,7 +36,7 @@ final class b extends bq {
         if (this.b == null) {
             sb.append(" integrityDialogWrapper");
         }
-        okb.g("Missing required properties:".concat(sb.toString()));
+        wtb.i("Missing required properties:".concat(sb.toString()));
         return null;
     }
 }

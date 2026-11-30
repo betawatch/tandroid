@@ -1,10 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class tp0 {
-    public TLRPC.User a;
-    public boolean b;
+    public final long a;
+    public final long b;
+    public final y57 c;
+
+    public tp0(long j, long j2, y57 y57Var) {
+        this.a = j;
+        this.b = j2;
+        this.c = y57Var;
+    }
 }

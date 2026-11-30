@@ -1,48 +1,40 @@
 // default package
 
-import java.lang.annotation.Annotation;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vb4 {
-    public final String a;
-    public final Map b;
+public final /* synthetic */ class vb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dc4 b;
+    public final /* synthetic */ int c;
 
-    public vb4(String str, Map map) {
-        this.a = str;
-        this.b = map;
+    public /* synthetic */ vb4(dc4 dc4Var, int i, byte b) {
+        this.a = b;
+        this.b = dc4Var;
+        this.c = i;
     }
 
-    public static nz6 a(String str) {
-        return new nz6(str);
-    }
-
-    public static vb4 c(String str) {
-        return new vb4(str, Collections.EMPTY_MAP);
-    }
-
-    public final Annotation b(Class cls) {
-        return (Annotation) this.b.get(cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        dc4 dc4Var = this.b;
+        switch (b) {
+            case 0:
+                rc4 rc4Var = dc4Var.g0;
+                if (rc4Var != null) {
+                    rc4Var.b(dc4Var, i);
+                }
+                dc4Var.g();
+                break;
+            case 1:
+                dc4Var.F0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                dc4Var.F0.remove(Integer.valueOf(i));
+                break;
+            default:
+                dc4Var.F0.remove(Integer.valueOf(i));
+                break;
         }
-        if (!(obj instanceof vb4)) {
-            return false;
-        }
-        vb4 vb4Var = (vb4) obj;
-        return this.a.equals(vb4Var.a) && this.b.equals(vb4Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

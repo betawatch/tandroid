@@ -1,34 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y2b b;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ i2b(y2b y2bVar, byte b) {
-        this.a = b;
-        this.b = y2bVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class i2b extends ProfileActivity {
+    public final /* synthetic */ boolean b7;
+    public final /* synthetic */ s2b c7;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i2b(s2b s2bVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.c7 = s2bVar;
+        this.b7 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y2b y2bVar = this.b;
-        switch (b) {
-            case 0:
-                y2bVar.N1 = true;
-                y2bVar.F0(null);
-                hm.d3(new i2b(y2bVar, (byte) 1), 240L);
-                break;
-            case 1:
-                y2bVar.dismiss();
-                break;
-            default:
-                n2b n2bVar = y2bVar.s1;
-                n2bVar.G = false;
-                n2bVar.invalidate();
-                break;
+    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.b7) {
+            return;
         }
+        this.c7.show();
     }
 }

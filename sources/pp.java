@@ -1,29 +1,31 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.util.AttributeSet;
+import android.view.View;
+import android.widget.RatingBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class pp {
-    public static final int a = -100;
-    public static final st b = new st(0);
-    public static final Object c = new Object();
+public final class pp extends RatingBar {
+    public final th2 a;
 
-    public static void b(bq bqVar) {
-        synchronized (c) {
-            st stVar = b;
-            stVar.getClass();
-            nt ntVar = new nt(stVar);
-            while (ntVar.hasNext()) {
-                pp ppVar = (pp) ((WeakReference) ntVar.next()).get();
-                if (ppVar == bqVar || ppVar == null) {
-                    ntVar.remove();
-                }
-            }
-        }
+    public pp(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.ratingBarStyle);
+        rtb.a(getContext(), this);
+        th2 th2Var = new th2((Object) this, (byte) 1);
+        this.a = th2Var;
+        th2Var.z(attributeSet, R.attr.ratingBarStyle);
     }
 
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Bitmap bitmap = (Bitmap) this.a.c;
+        if (bitmap != null) {
+            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+        }
+    }
 }

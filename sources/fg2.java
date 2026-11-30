@@ -1,59 +1,59 @@
 // default package
 
-import android.os.SystemClock;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fg2 implements pk6, lpa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gg2 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fg2 implements fo6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+    public /* synthetic */ fg2(gg2 gg2Var, byte b) {
+        this.a = b;
+        this.b = gg2Var;
+    }
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((vjb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
+    @Override // pk6
+    public final boolean a(qk6 qk6Var, boolean z) {
+        kg2 kg2Var = this.b.d;
+        return kg2Var.g0(kg2Var.a.E(((Integer) qk6Var.getTag()).intValue()), !z, qk6Var);
+    }
+
+    @Override // lpa
+    public final void l(int i) {
+        byte b = this.a;
+        boolean z = true;
+        gg2 gg2Var = this.b;
+        switch (b) {
+            case 1:
+                kg2 kg2Var = gg2Var.d;
+                if (kg2Var.r != null) {
+                    int i2 = kg2Var.p1;
+                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
+                        z = false;
+                    }
+                    kg2Var.p1 = i;
+                    if (z) {
+                        eg2 z0 = kg2Var.z0();
+                        kg2Var.E0();
+                        kg2Var.C0(z0);
+                    }
+                    kg2Var.a.g(kg2Var.P0);
+                    break;
+                }
+                break;
+            default:
+                gg2Var.d.s1 = i + 1;
+                break;
         }
     }
 
-    public final void b() {
-        if (this.c) {
-            return;
-        }
-        ((vjb) this.d).getClass();
-        this.b = SystemClock.elapsedRealtime();
-        this.c = true;
+    @Override // lpa
+    public final void n() {
+        byte b = this.a;
     }
 
-    @Override // fo6
-    public final void c(zh8 zh8Var) {
-        if (this.c) {
-            a(g());
-        }
-        this.e = zh8Var;
+    private final void b() {
     }
 
-    @Override // fo6
-    public final zh8 f() {
-        return (zh8) this.e;
-    }
-
-    @Override // fo6
-    public final long g() {
-        long j = this.a;
-        if (!this.c) {
-            return j;
-        }
-        ((vjb) this.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((zh8) this.e).a == 1.0f ? ifc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
-    }
-
-    @Override // fo6
-    public final boolean h() {
-        return false;
+    private final void c() {
     }
 }

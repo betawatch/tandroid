@@ -1,66 +1,59 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class q52 extends na9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t52 b;
+public final class q52 implements CameraView.CameraViewDelegate {
+    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
 
-    public /* synthetic */ q52(t52 t52Var, byte b) {
-        this.a = b;
-        this.b = t52Var;
+    public q52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
     }
 
-    @Override // na9
-    public final void a(RecyclerView recyclerView, int i) {
-        e99 e99Var;
-        byte b = this.a;
-        t52 t52Var = this.b;
-        switch (b) {
-            case 0:
-                fv fvVar = t52Var.M;
-                boolean z = i != 0;
-                t52Var.I = z;
-                if (!z && t52Var.G != null) {
-                    t52Var.G = null;
-                }
-                if (i == 0) {
-                    int L = hm.L(13.0f);
-                    o22 o22Var = t52Var.b;
-                    int i2 = o22Var.t0;
-                    if (((o22Var.Y3[0] - i2) - L) + i2 < a.getCurrentActionBarHeight() && (e99Var = (e99) fvVar.L(0)) != null) {
-                        View view = e99Var.a;
-                        if (view.getTop() > 0) {
-                            fvVar.y0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (i == 1 && t52Var.d0 && t52Var.e0) {
-                    hm.t1(t52Var.b.getCurrentFocus());
-                    break;
-                }
-                break;
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        ImageView imageView = chatAttachAlertPhotoLayout.s0;
+        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.T;
+        String currentFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode();
+        String nextFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getNextFlashMode();
+        if (currentFlashMode == null || nextFlashMode == null) {
+            return;
         }
-    }
-
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                t52 t52Var = this.b;
-                t52Var.h0();
-                if (t52Var.G != null) {
-                    t52Var.H += i2;
-                }
-                t52Var.b.I1(t52Var, i2);
-                break;
+        if (currentFlashMode.equals(nextFlashMode)) {
+            for (int i = 0; i < 2; i++) {
+                imageViewArr[i].setVisibility(4);
+                imageViewArr[i].setAlpha(0.0f);
+                imageViewArr[i].setTranslationY(0.0f);
+            }
+        } else {
+            ChatAttachAlertPhotoLayout.q0(imageViewArr[0], chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode());
+            int i2 = 0;
+            while (i2 < 2) {
+                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
+                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.c0) ? 1.0f : 0.0f);
+                imageViewArr[i2].setTranslationY(0.0f);
+                i2++;
+            }
         }
+        imageView.setImageResource(chatAttachAlertPhotoLayout.Q.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+        imageView.setVisibility(chatAttachAlertPhotoLayout.Q.hasFrontFaceCamera() ? 0 : 4);
+        if (chatAttachAlertPhotoLayout.c0) {
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        chatAttachAlertPhotoLayout.P = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.Q, (Property<x52, Float>) View.ALPHA, 0.0f, 1.0f));
+        chatAttachAlertPhotoLayout.P.setDuration(180L);
+        chatAttachAlertPhotoLayout.P.addListener(new lb1((Object) this, (byte) 17));
+        chatAttachAlertPhotoLayout.P.start();
     }
 }

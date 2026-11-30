@@ -1,92 +1,77 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class g15 implements f15 {
-    public final Paint a;
-    public final Matrix b;
-    public BitmapShader c;
-    public Bitmap d;
-    public final Matrix e;
-    public Bitmap f;
-    public int h;
-    public int n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class g15 {
+    public static final int a;
+    public static final g15 b;
 
-    public g15() {
-        Paint paint = new Paint(3);
-        this.a = paint;
-        this.b = new Matrix();
-        this.e = new Matrix();
-        paint.setFilterBitmap(true);
+    static {
+        int i = z15.e;
+        a = 12451000;
+        b = new g15();
     }
 
-    public final void a(Bitmap bitmap) {
-        if (this.d != bitmap) {
-            this.d = bitmap;
-            Paint paint = this.a;
-            paint.setShader(null);
-            this.c = null;
-            if (bitmap != null) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.c = bitmapShader;
-                paint.setShader(bitmapShader);
-                c();
+    public Intent a(int i, Context context, String str) {
+        if (i != 1 && i != 2) {
+            if (i != 3) {
+                return null;
+            }
+            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(fromParts);
+            return intent;
+        }
+        if (context != null && ale.a(context)) {
+            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
+            intent2.setPackage("com.google.android.wearable.app");
+            return intent2;
+        }
+        StringBuilder sb = new StringBuilder("gcore_");
+        sb.append(a);
+        sb.append("-");
+        if (!TextUtils.isEmpty(str)) {
+            sb.append(str);
+        }
+        sb.append("-");
+        if (context != null) {
+            sb.append(context.getPackageName());
+        }
+        sb.append("-");
+        if (context != null) {
+            try {
+                sb.append(e6d.a(context).a(0, context.getPackageName()).versionCode);
+            } catch (PackageManager.NameNotFoundException unused) {
             }
         }
+        String sb2 = sb.toString();
+        Intent intent3 = new Intent("android.intent.action.VIEW");
+        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
+        if (!TextUtils.isEmpty(sb2)) {
+            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
+        }
+        intent3.setData(appendQueryParameter.build());
+        intent3.setPackage("com.android.vending");
+        intent3.addFlags(TLObject.FLAG_19);
+        return intent3;
     }
 
-    public final void b(int i, int i2) {
-        if (this.h == i && this.n == i2) {
-            return;
-        }
-        this.h = i;
-        this.n = i2;
-        c();
+    public int b(Context context) {
+        return c(context, a);
     }
 
-    public final void c() {
-        Bitmap bitmap = this.d;
-        Matrix matrix = this.b;
-        if (bitmap == null) {
-            matrix.reset();
-            return;
+    public final int c(Context context, int i) {
+        int c = z15.c(context, i);
+        if (c != 18 ? c == 1 ? z15.d(context) : false : true) {
+            return 18;
         }
-        int width = bitmap.getWidth();
-        int height = this.d.getHeight();
-        int i = this.h;
-        int i2 = this.n;
-        matrix.reset();
-        if (width <= 0 || height <= 0 || i <= 0 || i2 <= 0) {
-            return;
-        }
-        float f = i;
-        float f2 = width;
-        float f3 = i2;
-        float f4 = height;
-        float max = Math.max(f / f2, f3 / f4);
-        matrix.setScale(max, max);
-        matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
-    }
-
-    @Override // f15
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        Bitmap bitmap = this.d;
-        if (bitmap == null || bitmap.isRecycled() || this.c == null) {
-            return;
-        }
-        Matrix matrix = this.e;
-        Matrix matrix2 = this.b;
-        matrix.set(matrix2);
-        matrix.postTranslate(f, f2);
-        this.c.setLocalMatrix(matrix2);
-        canvas.drawRect(f, f2, f3, f4, this.a);
+        return c;
     }
 }

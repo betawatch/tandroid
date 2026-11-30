@@ -1,27 +1,55 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class q80 implements et7 {
-    public static final q80 a = new q80();
-    public static final vb4 b = vb4.c("packageName");
-    public static final vb4 c = vb4.c("versionName");
-    public static final vb4 d = vb4.c("appBuildVersion");
-    public static final vb4 e = vb4.c("deviceManufacturer");
-    public static final vb4 f = vb4.c("currentProcessDetails");
-    public static final vb4 g = vb4.c("appProcessDetails");
+public final class q80 {
+    public int a;
+    public String b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
+    public int g;
+    public String h;
+    public String i;
+    public byte j;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        yk ykVar = (yk) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ykVar.a);
-        ft7Var.a(c, ykVar.b);
-        ft7Var.a(d, ykVar.c);
-        ft7Var.a(e, Build.MANUFACTURER);
-        ft7Var.a(f, ykVar.d);
-        ft7Var.a(g, ykVar.e);
+    public final r80 a() {
+        String str;
+        String str2;
+        String str3;
+        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
+            return new r80(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" arch");
+        }
+        if (this.b == null) {
+            sb.append(" model");
+        }
+        if ((this.j & 2) == 0) {
+            sb.append(" cores");
+        }
+        if ((this.j & 4) == 0) {
+            sb.append(" ram");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" diskSpace");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" simulator");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" state");
+        }
+        if (this.h == null) {
+            sb.append(" manufacturer");
+        }
+        if (this.i == null) {
+            sb.append(" modelClass");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
     }
 }

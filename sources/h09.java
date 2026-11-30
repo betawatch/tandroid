@@ -1,39 +1,49 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h09 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+public final class h09 implements Parcelable {
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h09(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
-    }
+    /* JADX INFO: Fake field, exist only in values array */
+    h09 EF5;
+    public static final /* synthetic */ h09[] a = {new h09("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<h09> CREATOR = new zgd((byte) 1);
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
+    public static h09 a(String str) {
+        for (h09 h09Var : values()) {
+            h09Var.getClass();
+            if (str.equals("public-key")) {
+                return h09Var;
+            }
         }
-        return 2048;
+        throw new g09(me4.y("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h09(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public static h09 valueOf(String str) {
+        return (h09) Enum.valueOf(h09.class, str);
+    }
+
+    public static h09[] values() {
+        return (h09[]) a.clone();
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

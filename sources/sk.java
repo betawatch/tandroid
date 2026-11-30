@@ -1,21 +1,21 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sk {
-    public final /* synthetic */ tk a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class sk implements View.OnLayoutChangeListener {
+    public final /* synthetic */ l99 a;
+    public final /* synthetic */ Runnable b;
 
-    public final void a(mv2 mv2Var) {
-        tk tkVar = this.a;
-        synchronized (tkVar) {
-            ((ArrayList) tkVar.b).add(mv2Var);
-            Object obj = tkVar.c;
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
-            }
-        }
+    public sk(l99 l99Var, Runnable runnable) {
+        this.a = l99Var;
+        this.b = runnable;
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

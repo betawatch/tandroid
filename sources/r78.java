@@ -1,35 +1,49 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class r78 extends z37 {
-    public final /* synthetic */ x88 W;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r78 implements p69 {
+    public final /* synthetic */ m88 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r78(x88 x88Var, Context context, long j, e eVar, f73 f73Var) {
-        super(context, j, 0L, eVar, f73Var);
-        this.W = x88Var;
+    public r78(m88 m88Var) {
+        this.a = m88Var;
     }
 
-    @Override // z37
-    public final void f(Canvas canvas, Rect rect, float f) {
-        x88 x88Var = this.W;
-        eq eqVar = x88Var.F1;
-        eqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
-        RectF rectF = hm.P;
-        rectF.set(rect);
-        rectF.offset(0.0f, 0.0f);
-        canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
-        canvas.drawRoundRect(rectF, f, f, x88Var.d2);
-        if (rectF.top < getMeasuredHeight() - 1) {
-            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, x88Var.r0.d("paintDivider"));
+    @Override // p69
+    public final void a(View view, e79 e79Var, boolean z, boolean z2) {
+        oe7 oe7Var = new oe7(this, e79Var, view, (byte) 29);
+        if (z) {
+            oe7Var.run();
+        } else {
+            this.a.d0(oe7Var);
         }
+    }
+
+    @Override // p69
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // p69
+    public final boolean c() {
+        ((teb) this.a.A1).b(false);
+        return false;
+    }
+
+    @Override // p69
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // p69
+    public final void k() {
+    }
+
+    @Override // p69
+    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

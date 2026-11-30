@@ -1,39 +1,24 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class mz5 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ nz5 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mz5 extends ix3 {
+    public final /* synthetic */ yz5 D1;
 
-    public mz5(nz5 nz5Var, boolean z, View view) {
-        this.c = nz5Var;
-        this.a = z;
-        this.b = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mz5(yz5 yz5Var, Context context, zy5 zy5Var) {
+        super(zy5Var, context, false, false);
+        this.D1 = yz5Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        nz5 nz5Var = this.c;
-        if (z) {
-            nz5Var.b = view.getRootView();
+    @Override // ix3
+    public final boolean F0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(nz5Var.j);
-        view2.addOnLayoutChangeListener(nz5Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        nz5 nz5Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(nz5Var.j);
-        view2.removeOnLayoutChangeListener(nz5Var.i);
+        ic1 ic1Var = this.D1.J1;
+        return ic1Var != null && ic1Var.c();
     }
 }

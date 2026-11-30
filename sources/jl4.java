@@ -1,56 +1,52 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class jl4 extends vfb {
-    public kl4 n;
-    public tz0 o;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class jl4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nl4 b;
 
-    @Override // vfb
-    public final boolean c(n08 n08Var, long j, ufb ufbVar) {
-        byte[] bArr = n08Var.a;
-        kl4 kl4Var = this.n;
-        if (kl4Var == null) {
-            kl4 kl4Var2 = new kl4(17, bArr);
-            this.n = kl4Var2;
-            mp4 a = kl4Var2.c(Arrays.copyOfRange(bArr, 9, n08Var.c), null).a();
-            a.r = hi7.n("audio/ogg");
-            ufbVar.b = new np4(a);
-            return true;
-        }
-        byte b = bArr[0];
-        if ((b & Byte.MAX_VALUE) != 3) {
-            if (b != -1) {
-                return true;
-            }
-            tz0 tz0Var = this.o;
-            if (tz0Var != null) {
-                tz0Var.a = j;
-                ufbVar.c = tz0Var;
-            }
-            ((np4) ufbVar.b).getClass();
-            return false;
-        }
-        nz6 b2 = woe.b(n08Var);
-        kl4 kl4Var3 = new kl4(kl4Var.a, kl4Var.b, kl4Var.c, kl4Var.d, kl4Var.e, kl4Var.g, kl4Var.h, kl4Var.j, b2, kl4Var.l);
-        this.n = kl4Var3;
-        tz0 tz0Var2 = new tz0();
-        tz0Var2.c = kl4Var3;
-        tz0Var2.d = b2;
-        tz0Var2.a = -1L;
-        tz0Var2.b = -1L;
-        this.o = tz0Var2;
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jl4(nl4 nl4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = nl4Var;
     }
 
-    @Override // vfb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.o = null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        nl4 nl4Var = this.b;
+        switch (b) {
+            case 0:
+                nl4Var.q.reset();
+                nl4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = nl4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + gl.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                nl4Var.b(canvas, false);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
     }
 }

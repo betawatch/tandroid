@@ -1,52 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cc5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ec5 b;
+public final class cc5 implements ukc {
+    public final /* synthetic */ e95 a;
 
-    public /* synthetic */ cc5(ec5 ec5Var, byte b) {
-        this.a = b;
-        this.b = ec5Var;
+    public cc5(e95 e95Var) {
+        this.a = e95Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ec5 ec5Var = this.b;
-        switch (b) {
-            case 0:
-                ec5Var.F = false;
-                ec5Var.invalidate();
-                break;
-            case 1:
-                dc5 dc5Var = ec5Var.b0;
-                float f = ec5Var.W ? 0.0f : 1.0f;
-                ec5Var.a0 = f;
-                dc5Var.setAlpha(f);
-                dc5Var.setVisibility(ec5Var.W ? 8 : 0);
-                ec5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                ec5Var.H0 = null;
-                ac5 ac5Var = ec5Var.a;
-                ac5Var.setRotationY(0.0f);
-                if (!ec5Var.I0) {
-                    ac5Var.d.a();
-                    break;
-                }
-                break;
-            case 3:
-                ec5Var.F = false;
-                break;
-            default:
-                ec5Var.F = false;
-                break;
-        }
+    @Override // ukc
+    public final void b(float f, int i, int i2) {
+        e95 e95Var = this.a;
+        e95Var.q1 = i;
+        e95Var.p1 = f;
+        e95Var.E0();
+    }
+
+    @Override // ukc
+    public final void a(int i) {
+    }
+
+    @Override // ukc
+    public final void c(int i) {
     }
 }

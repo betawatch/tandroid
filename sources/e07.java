@@ -1,55 +1,55 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e07 implements m07 {
+public final /* synthetic */ class e07 implements q07, r07 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n07 b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ w07 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ e07(n07 n07Var, Object obj, byte b) {
+    public /* synthetic */ e07(w07 w07Var, int i, byte b) {
         this.a = b;
-        this.b = n07Var;
-        this.c = obj;
+        this.b = w07Var;
+        this.c = i;
     }
 
-    @Override // m07
-    public final void a(uy6 uy6Var) {
+    @Override // r07
+    public final void b(qi8 qi8Var, by6 by6Var, List list) {
         byte b = this.a;
-        Object obj = this.c;
-        n07 n07Var = this.b;
+        int i = this.c;
+        w07 w07Var = this.b;
         switch (b) {
-            case 0:
-                vz6 vz6Var = n07Var.j;
-                vz6Var.t();
-                ((io2) obj).e(vz6Var.t);
+            case 1:
+                qi8Var.Z(w07Var.f(by6Var, qi8Var, i), list);
                 break;
-            default:
-                String str = ((lu6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    rid.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+            case 2:
+                if (list.size() != 1) {
+                    qi8Var.r0(list, w07Var.f(by6Var, qi8Var, i), w07Var.f(by6Var, qi8Var, i + 1));
                     break;
                 } else {
-                    vz6 vz6Var2 = n07Var.j;
-                    vz6Var2.t();
-                    zi8 zi8Var = vz6Var2.t;
-                    if (zi8Var.m0(17)) {
-                        cvb y0 = zi8Var.y0();
-                        bvb bvbVar = new bvb();
-                        for (int i = 0; i < y0.o(); i++) {
-                            if (TextUtils.equals(y0.m(i, bvbVar, 0L).b.a, str)) {
-                                zi8Var.O(i);
-                                break;
-                            }
-                        }
-                        break;
-                    } else {
-                        rid.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                        break;
-                    }
+                    qi8Var.A0(w07Var.f(by6Var, qi8Var, i), (ju6) list.get(0));
+                    break;
                 }
+            default:
+                qi8Var.Z(w07Var.f(by6Var, qi8Var, i), list);
+                break;
+        }
+    }
+
+    @Override // q07
+    public final void d(qi8 qi8Var, by6 by6Var) {
+        byte b = this.a;
+        int i = this.c;
+        w07 w07Var = this.b;
+        switch (b) {
+            case 0:
+                qi8Var.W(w07Var.f(by6Var, qi8Var, i));
+                break;
+            default:
+                qi8Var.O(w07Var.f(by6Var, qi8Var, i));
+                break;
         }
     }
 }

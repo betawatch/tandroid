@@ -1,22 +1,59 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ng4 extends lg4 {
-    public final /* synthetic */ og4 F;
+public final /* synthetic */ class ng4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ng4(og4 og4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = og4Var;
+    public /* synthetic */ ng4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
-    @Override // lg4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.r0(tL_exportedChatlistInvite);
+    @Override // java.lang.Runnable
+    public final void run() {
+        n3d n3dVar;
+        s3d s3dVar;
+        switch (this.a) {
+            case 0:
+                og4 og4Var = (og4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    rg4 rg4Var = og4Var.K;
+                    rg4Var.a = true;
+                    rg4Var.b = true;
+                }
+                if (z2) {
+                    og4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(og4Var.b0 - currentTimeMillis) > 30) {
+                    og4Var.b0 = currentTimeMillis;
+                    og4Var.e0.run();
+                    break;
+                }
+                break;
+            default:
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (n3dVar = zVar.R) != null && (s3dVar = n3dVar.g) != null && s3dVar.w && !s3dVar.x) {
+                    s3dVar.l(z4, z5, z6);
+                    break;
+                }
+                break;
+        }
     }
 }

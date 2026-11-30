@@ -1,54 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ub6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wb6 b;
-
-    public /* synthetic */ ub6(wb6 wb6Var, byte b) {
-        this.a = b;
-        this.b = wb6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wb6 wb6Var = this.b;
-        switch (b) {
-            case 0:
-                wb6Var.u();
-                op7.f(wb6Var.e).k(op7.F2, Long.valueOf(wb6Var.s.id));
-                wb6Var.E(true);
-                break;
-            case 1:
-                wb6Var.A();
-                break;
-            case 2:
-                wb6Var.B();
-                break;
-            case 3:
-                op7.f(wb6Var.e).k(op7.F2, Long.valueOf(wb6Var.j()));
-                break;
-            case 4:
-            case 7:
-                wb6Var.G();
-                break;
-            case 5:
-                wb6Var.B();
-                break;
-            case 6:
-                if (!wb6Var.w) {
-                    wb6Var.x();
-                    break;
-                }
-                break;
-            case 8:
-                wb6Var.A();
-                break;
-            default:
-                wb6Var.f();
-                break;
+public final class ub6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ub6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
+        } else {
+            str = "";
         }
+        sb.append(str);
     }
 }

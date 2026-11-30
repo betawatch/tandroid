@@ -1,41 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e33 b;
+    public final /* synthetic */ f13 c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class d33 extends dbc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        dbc.h(new d33());
+    public /* synthetic */ d33(e33 e33Var, f13 f13Var, byte b) {
+        this.a = b;
+        this.b = e33Var;
+        this.c = f13Var;
     }
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        dob dobVar = (dob) view;
-        dobVar.c(ebcVar.m, ebcVar.o, !ebcVar.j);
-        osa osaVar = dobVar.a;
-        if (ebcVar.m instanceof SpannableStringBuilder) {
-            osaVar.setTextSize(1, 13.0f);
-            osaVar.setTranslationY(hm.L(2.0f));
-            osaVar.setTypeface(hm.n1("fonts/rmono.ttf"));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f13 f13Var = this.c;
+        e33 e33Var = this.b;
+        switch (b) {
+            case 0:
+                q23 q23Var = e33Var.f;
+                if (q23Var != null) {
+                    q23Var.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            case 1:
+                q23 q23Var2 = e33Var.f;
+                if (q23Var2 != null) {
+                    q23Var2.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
+            default:
+                q23 q23Var3 = e33Var.f;
+                if (q23Var3 != null) {
+                    q23Var3.B(f13Var);
+                    return;
+                } else {
+                    us5.e("callback");
+                    throw null;
+                }
         }
-    }
-
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        dob dobVar = new dob(wqbVar, context, true);
-        asb.h(brb.d6, wqbVar, dobVar);
-        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
-        asb.x(dobVar, mutate, brb.L6, wqbVar, PorterDuff.Mode.MULTIPLY);
-        dobVar.setImage(mutate);
-        dobVar.setImageClickListener(new tc1(this, context, dobVar));
-        return dobVar;
     }
 }

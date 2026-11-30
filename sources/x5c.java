@@ -1,183 +1,106 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class x5c extends View implements tqb {
-    public int a;
-    public float b;
-    public final Paint c;
-    public final Paint d;
-    public Drawable e;
-    public boolean f;
-    public int h;
-    public final RectF n;
+public final class x5c extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ zec d;
 
-    public x5c(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.f = true;
-        this.h = 0;
-        this.n = new RectF();
-        int w0 = brb.w0(null, brb.P9, false);
-        this.a = w0;
-        paint.setColor(w0);
-        paint2.setStrokeWidth(hm.L(2.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    public x5c(String str, String str2, String str3, zec zecVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = zecVar;
     }
 
-    @Override // android.view.View
-    public final void drawableHotspotChanged(float f, float f2) {
-        super.drawableHotspotChanged(f, f2);
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setHotspot(f, f2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setState(getDrawableState());
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2 = canvas;
-        if (this.f) {
-            float L = hm.L(((this.h == 0 ? this.b : 1.0f) * 26.0f) + 6.0f);
-            float width = getWidth();
-            float height = getHeight();
-            RectF rectF = this.n;
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas2.drawRoundRect(rectF, L, L, this.c);
-        }
-        int i = this.h;
-        Paint paint = this.d;
-        if (i == 0) {
-            float max = (Math.max(0.4f, this.b) - 0.4f) / 0.6f;
-            if (max != 0.0f) {
-                float width2 = ((getWidth() - (hm.L(21.0f) << 1)) * max) + hm.L(21.0f);
-                float height2 = getHeight() / 2.0f;
-                canvas.drawLine(hm.L(21.0f), height2, width2, height2, paint);
-                double L2 = hm.L(9.0f) * max;
-                float f = (float) (width2 - (0.7071067811865476d * L2));
-                float f2 = (float) (L2 * 0.7071067811865475d);
-                canvas2 = canvas;
-                canvas2.drawLine(width2, height2, f, height2 - f2, paint);
-                canvas2.drawLine(width2, height2, f, height2 + f2, paint);
-            } else {
-                canvas2 = canvas;
-            }
-        } else if (i == 1) {
-            float L3 = hm.L(21.0f);
-            float width3 = getWidth() - hm.L(21.0f);
-            float height3 = getHeight() / 2.0f;
-            canvas2.save();
-            canvas2.translate((-hm.L(2.0f)) * this.b, 0.0f);
-            canvas2.rotate(this.b * 90.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.drawLine(L3 + ((width3 - L3) * this.b), height3, width3, height3, paint);
-            int L4 = hm.L((this.b * (-1.0f)) + 9.0f);
-            int L5 = hm.L((this.b * 7.0f) + 9.0f);
-            double d = width3;
-            double d2 = L4;
-            double d3 = height3;
-            canvas.drawLine(width3, height3, (float) (d - (d2 * 0.7071067811865476d)), (float) ((d2 * 0.7071067811865475d) + d3), paint);
-            double d4 = L5;
-            canvas2 = canvas;
-            canvas2.drawLine(width3, height3, (float) (d - (0.7071067811865476d * d4)), (float) (d3 - (d4 * 0.7071067811865475d)), paint);
-            canvas.restore();
-        }
-        Drawable drawable = this.e;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, getWidth(), getHeight());
-            this.e.setHotspotBounds(0, 0, getWidth(), getHeight());
-            this.e.draw(canvas2);
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.c.setColor(i);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.d.setColor(i);
-        invalidate();
-    }
-
-    public void setDrawBackground(boolean z) {
-        this.f = z;
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    public void setRippleDrawable(Drawable drawable) {
-        this.e = drawable;
-        invalidate();
-    }
-
-    public void setTransformType(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        Paint paint = this.c;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        zec zecVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
         try {
-            if (paint.getColor() == this.a) {
-                this.a = brb.w0(null, brb.P9, false);
-                int color = paint.getColor();
-                int i = this.a;
-                if (color != i) {
-                    paint.setColor(i);
-                    invalidate();
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", i6c.R1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), nk1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
                 }
             }
-        } catch (Exception e) {
-            fd4.g(e, true);
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            gl.d3(new w5c(zecVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    gl.d3(new d35(zecVar, (byte) 7));
+                    return;
+                }
+            }
+            gl.d3(new q58((byte) 23, (Object) zecVar, z));
         }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (super.verifyDrawable(drawable)) {
-            return true;
-        }
-        Drawable drawable2 = this.e;
-        return drawable2 != null && drawable == drawable2;
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,225 +1,50 @@
 // default package
 
-import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
-import android.util.Log;
-import android.util.SparseArray;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rd extends Handler {
-    public final /* synthetic */ byte a = 0;
-    public WeakReference b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rd implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ AlertDialog$Builder d;
 
-    public rd(rb9 rb9Var) {
-        this.b = new WeakReference(rb9Var);
+    public /* synthetic */ rd(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+        this.a = b;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        wx6 wx6Var;
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
+        switch (b) {
             case 0:
-                int i = message.what;
-                if (i != -3 && i != -2 && i != -1) {
-                    if (i == 1) {
-                        ((DialogInterface) message.obj).dismiss();
-                        break;
-                    }
-                } else {
-                    ((DialogInterface.OnClickListener) message.obj).onClick((DialogInterface) this.b.get(), message.what);
-                    break;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
                 }
+                alertDialog$Builder.a.M0.run();
                 break;
             default:
-                rb9 rb9Var = (rb9) this.b.get();
-                if (rb9Var != null) {
-                    SparseArray sparseArray = rb9Var.n;
-                    xb9 xb9Var = rb9Var.r;
-                    ArrayList arrayList = xb9Var.w;
-                    int i2 = message.what;
-                    int i3 = message.arg1;
-                    int i4 = message.arg2;
-                    Object obj = message.obj;
-                    Bundle peekData = message.peekData();
-                    int i5 = 0;
-                    sb9 sb9Var = null;
-                    sb9 sb9Var2 = null;
-                    switch (i2) {
-                        case 0:
-                            if (i3 == rb9Var.h) {
-                                rb9Var.h = 0;
-                                if (xb9Var.E == rb9Var) {
-                                    xb9Var.q();
-                                }
-                            }
-                            if (((ub9) sparseArray.get(i3)) != null) {
-                                sparseArray.remove(i3);
-                                ub9.a(null, null);
-                                break;
-                            }
-                            break;
-                        case 2:
-                            if (obj == null || (obj instanceof Bundle)) {
-                                Bundle bundle = (Bundle) obj;
-                                if (rb9Var.f == 0 && i3 == rb9Var.h && i4 >= 1) {
-                                    rb9Var.h = 0;
-                                    rb9Var.f = i4;
-                                    ip4 a = ip4.a(bundle);
-                                    if (xb9Var.E == rb9Var) {
-                                        xb9Var.g(a);
-                                    }
-                                    if (xb9Var.E == rb9Var) {
-                                        xb9Var.F = true;
-                                        int size = arrayList.size();
-                                        while (i5 < size) {
-                                            ((sb9) arrayList.get(i5)).b(xb9Var.E);
-                                            i5++;
-                                        }
-                                        ex6 ex6Var = (ex6) xb9Var.h;
-                                        if (ex6Var != null) {
-                                            rb9 rb9Var2 = xb9Var.E;
-                                            int i6 = rb9Var2.d;
-                                            rb9Var2.d = i6 + 1;
-                                            rb9Var2.b(10, i6, 0, ex6Var.a, null);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        case 3:
-                            if (obj == null || (obj instanceof Bundle)) {
-                                Bundle bundle2 = (Bundle) obj;
-                                ub9 ub9Var = (ub9) sparseArray.get(i3);
-                                if (ub9Var != null) {
-                                    sparseArray.remove(i3);
-                                    ub9Var.b(bundle2);
-                                    break;
-                                }
-                            }
-                            break;
-                        case 4:
-                            if (obj == null || (obj instanceof Bundle)) {
-                                String string = peekData != null ? peekData.getString("error") : null;
-                                Bundle bundle3 = (Bundle) obj;
-                                if (((ub9) sparseArray.get(i3)) != null) {
-                                    sparseArray.remove(i3);
-                                    ub9.a(string, bundle3);
-                                    break;
-                                }
-                            }
-                            break;
-                        case 5:
-                            if (obj == null || (obj instanceof Bundle)) {
-                                Bundle bundle4 = (Bundle) obj;
-                                if (rb9Var.f != 0) {
-                                    ip4 a2 = ip4.a(bundle4);
-                                    if (xb9Var.E == rb9Var) {
-                                        xb9Var.g(a2);
-                                        break;
-                                    }
-                                }
-                            }
-                            break;
-                        case 6:
-                            if (!(obj instanceof Bundle)) {
-                                Log.w("MediaRouteProviderProxy", "No further information on the dynamic group controller");
-                                break;
-                            } else {
-                                Bundle bundle5 = (Bundle) obj;
-                                ub9 ub9Var2 = (ub9) sparseArray.get(i3);
-                                if (!bundle5.containsKey("routeId")) {
-                                    ub9Var2.getClass();
-                                    ub9.a("DynamicGroupRouteController is created without valid route id.", bundle5);
-                                    break;
-                                } else {
-                                    sparseArray.remove(i3);
-                                    ub9Var2.b(bundle5);
-                                    break;
-                                }
-                            }
-                        case 7:
-                            if (obj == null || (obj instanceof Bundle)) {
-                                Bundle bundle6 = (Bundle) obj;
-                                if (rb9Var.f != 0) {
-                                    Bundle bundle7 = (Bundle) bundle6.getParcelable("groupRoute");
-                                    cx6 cx6Var = bundle7 != null ? new cx6(bundle7) : null;
-                                    ArrayList parcelableArrayList = bundle6.getParcelableArrayList("dynamicRoutes");
-                                    ArrayList arrayList2 = new ArrayList();
-                                    int size2 = parcelableArrayList.size();
-                                    int i7 = 0;
-                                    while (i7 < size2) {
-                                        Object obj2 = parcelableArrayList.get(i7);
-                                        i7++;
-                                        Bundle bundle8 = (Bundle) obj2;
-                                        if (bundle8 == null) {
-                                            wx6Var = null;
-                                        } else {
-                                            Bundle bundle9 = bundle8.getBundle("mrDescriptor");
-                                            wx6Var = new wx6(bundle9 != null ? new cx6(bundle9) : null, bundle8.getInt("selectionState", 1), bundle8.getBoolean("isUnselectable", false), bundle8.getBoolean("isGroupable", false), bundle8.getBoolean("isTransferable", false));
-                                        }
-                                        arrayList2.add(wx6Var);
-                                    }
-                                    if (xb9Var.E == rb9Var) {
-                                        int size3 = arrayList.size();
-                                        while (true) {
-                                            if (i5 < size3) {
-                                                Object obj3 = arrayList.get(i5);
-                                                i5++;
-                                                sb9 sb9Var3 = (sb9) obj3;
-                                                if (sb9Var3.a() == i4) {
-                                                    sb9Var2 = sb9Var3;
-                                                }
-                                            }
-                                        }
-                                        if (sb9Var2 instanceof vb9) {
-                                            ((vb9) sb9Var2).l(cx6Var, arrayList2);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        case 8:
-                            if (xb9Var.E == rb9Var) {
-                                int size4 = arrayList.size();
-                                while (true) {
-                                    if (i5 < size4) {
-                                        Object obj4 = arrayList.get(i5);
-                                        i5++;
-                                        sb9 sb9Var4 = (sb9) obj4;
-                                        if (sb9Var4.a() == i4) {
-                                            sb9Var = sb9Var4;
-                                        }
-                                    }
-                                }
-                                y89 y89Var = xb9Var.G;
-                                if (y89Var != null && (sb9Var instanceof yx6)) {
-                                    yx6 yx6Var = (yx6) sb9Var;
-                                    t15 t15Var = (t15) ((gg3) y89Var.b).c;
-                                    if (t15Var.e == yx6Var) {
-                                        t15Var.i(t15Var.c(), 2);
-                                    }
-                                }
-                                arrayList.remove(sb9Var);
-                                sb9Var.c();
-                                xb9Var.r();
-                                break;
-                            }
-                            break;
-                    }
-                    int i8 = xb9.H;
-                    break;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
                 }
+                alertDialog$Builder.a.M0.run();
                 break;
         }
-    }
-
-    public /* synthetic */ rd() {
     }
 }

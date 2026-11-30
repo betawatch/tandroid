@@ -1,62 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oja extends xl4 {
-    public final /* synthetic */ bja V;
-    public final /* synthetic */ zla W;
+public final class oja implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nka b;
+    public final /* synthetic */ sla c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oja(zla zlaVar, Context context, bja bjaVar) {
-        super(context, null);
-        this.W = zlaVar;
-        this.V = bjaVar;
+    public /* synthetic */ oja(sla slaVar, nka nkaVar, byte b) {
+        this.a = b;
+        this.c = slaVar;
+        this.b = nkaVar;
     }
 
-    @Override // xl4
-    public final int getColumnsCount() {
-        return this.W.p1[zla.j0(this.V.F) ? 1 : 0];
-    }
-
-    @Override // xl4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.V.F;
-        if (i == 0 || i == 5) {
-            return 2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nka nkaVar = this.b;
+        sla slaVar = this.c;
+        switch (b) {
+            case 0:
+                slaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nkaVar.h.invalidate();
+                break;
+            default:
+                slaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nkaVar.h.invalidate();
+                break;
         }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.W.L0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (zla.j0(i)) {
-                    return 27;
-                }
-                return 1;
-            }
-        }
-        return 6;
-    }
-
-    @Override // xl4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        zla zlaVar = this.W;
-        Paint paint = zlaVar.W0;
-        paint.setColor(zlaVar.c0(brb.d6));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
     }
 }

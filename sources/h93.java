@@ -1,87 +1,66 @@
 // default package
 
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class h93 implements qn4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class h93 extends View implements hqb {
+    Path a;
+    public Paint b;
+    public boolean c;
 
-    public /* synthetic */ h93(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestLayout();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // qn4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(Object obj, fy2 fy2Var) {
-        g93 g93Var;
-        int i;
-        Object g;
-        byte b = this.a;
-        icc iccVar = icc.a;
-        bz2 bz2Var = bz2.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                if (fy2Var instanceof g93) {
-                    g93Var = (g93) fy2Var;
-                    int i2 = g93Var.b;
-                    if ((i2 & TLObject.FLAG_31) != 0) {
-                        g93Var.b = i2 - TLObject.FLAG_31;
-                        Object obj3 = g93Var.a;
-                        i = g93Var.b;
-                        if (i != 0) {
-                            w0f.b(obj3);
-                            qn4 qn4Var = (qn4) obj2;
-                            c3b c3bVar = (c3b) obj;
-                            if (c3bVar instanceof p79) {
-                                throw ((p79) c3bVar).b;
-                            }
-                            if (c3bVar instanceof s73) {
-                                Object obj4 = ((s73) c3bVar).b;
-                                g93Var.b = 1;
-                                return qn4Var.c(obj4, g93Var) == bz2Var ? bz2Var : iccVar;
-                            }
-                            if (!(c3bVar instanceof yi4 ? true : c3bVar instanceof qbc)) {
-                                throw new fr2();
-                            }
-                            okb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
-                        } else {
-                            if (i == 1) {
-                                w0f.b(obj3);
-                                return iccVar;
-                            }
-                            okb.g("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        return null;
-                    }
-                }
-                g93Var = new g93(this, fy2Var);
-                Object obj32 = g93Var.a;
-                i = g93Var.b;
-                if (i != 0) {
-                }
-                return null;
-            case 1:
-                w93 w93Var = (w93) obj2;
-                return ((w93Var.h.p() instanceof yi4) || (g = w93Var.g(true, fy2Var)) != bz2Var) ? iccVar : g;
-            default:
-                hca hcaVar = (hca) obj;
-                tma tmaVar = (tma) obj2;
-                hcaVar.getClass();
-                tmaVar.h = hcaVar;
-                if (tmaVar.j) {
-                    tmaVar.j = false;
-                    tmaVar.b();
-                }
-                Object e = tmaVar.e(hcaVar.a.a, qma.a, fy2Var);
-                return e == bz2Var ? e : iccVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.drawPath(this.a, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(13.0f), TLObject.FLAG_30));
+        setTop(this.c);
+    }
+
+    public void setTop(boolean z) {
+        this.a.rewind();
+        this.c = z;
+        if (z) {
+            float M = gl.M(14.0f);
+            RectF rectF = gl.P;
+            rectF.set(0.0f, gl.M(4.0f), getMeasuredWidth(), gl.M(4.0f) + (getMeasuredHeight() << 1));
+            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+            return;
         }
+        float M2 = gl.M(8.0f);
+        RectF rectF2 = gl.P;
+        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - gl.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - gl.M(4.0f));
+        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            this.b.setColor(pqb.w0(null, pqb.d6, false));
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

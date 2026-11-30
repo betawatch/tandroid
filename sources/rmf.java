@@ -1,72 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rmf {
-    public static uld k;
-    public static final mmd l;
-    public final String a;
-    public final String b;
-    public final mmf c;
-    public final fma d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public abstract class rmf {
+    public static final Charset a;
+    public static final byte[] b;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new mmd(objArr);
-    }
-
-    public rmf(Context context, fma fmaVar, mmf mmfVar) {
-        this.a = context.getPackageName();
-        this.b = oo2.a(context);
-        this.d = fmaVar;
-        this.c = mmfVar;
-        bnf.R();
-        this.g = "subject-segmentation";
-        rk6.q();
-        this.e = rk6.F(new xi7(this, (byte) 9));
-        rk6.q();
-        fmaVar.getClass();
-        this.f = rk6.F(new i5f(fmaVar, (byte) 4));
-        mmd mmdVar = l;
-        this.h = mmdVar.containsKey("subject-segmentation") ? eu3.d(context, (String) mmdVar.get("subject-segmentation"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(pmf pmfVar, pdf pdfVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(pdfVar, elapsedRealtime)) {
-            this.i.put(pdfVar, Long.valueOf(elapsedRealtime));
-            yqb.c(1, new ee1(this, pmfVar.zza(), pdfVar, c(), (byte) 4));
-        }
-    }
-
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
-        }
-        return s46.c.a(this.g);
-    }
-
-    public final boolean d(pdf pdfVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(pdfVar) == null || j - ((Long) hashMap.get(pdfVar)).longValue() > 30000;
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

@@ -1,58 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class t9e extends nve {
-    private static final t9e zzj;
-    private static volatile d4f zzk;
-    private int zzc;
-    private long zze;
-    private z8e zzf;
-    private m9e zzh;
-    private b9e zzi;
-    private String zzd = "";
-    private String zzg = "";
+public final class t9e implements us7 {
+    public static final t9e a = new t9e();
 
     static {
-        t9e t9eVar = new t9e();
-        zzj = t9eVar;
-        nve.g(t9e.class, t9eVar);
+        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [d4f, java.lang.Object] */
-    @Override // nve
-    public final Object d(int i) {
-        d4f d4fVar;
-        switch (mae.a[i - 1]) {
-            case 1:
-                return new t9e();
-            case 2:
-                return new a9e(zzj);
-            case 3:
-                return new s4f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                d4f d4fVar2 = zzk;
-                if (d4fVar2 != null) {
-                    return d4fVar2;
-                }
-                synchronized (t9e.class) {
-                    d4f d4fVar3 = zzk;
-                    d4fVar = d4fVar3;
-                    if (d4fVar3 == null) {
-                        ?? iveVar = new ive();
-                        zzk = iveVar;
-                        d4fVar = iveVar;
-                    }
-                }
-                return d4fVar;
-            case 6:
-                return (byte) 1;
-            default:
-                w3d.b();
-            case 7:
-                return null;
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

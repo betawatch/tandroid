@@ -1,26 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ol3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tl3 b;
+import android.view.View;
 
-    public /* synthetic */ ol3(tl3 tl3Var, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ol3 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
+
+    public /* synthetic */ ol3(Runnable runnable, byte b) {
         this.a = b;
-        this.b = tl3Var;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        tl3 tl3Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                tl3Var.X(false);
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                runnable.run();
+                break;
+            case 4:
+                runnable.run();
+                break;
+            case 5:
+                runnable.run();
+                break;
+            case 6:
+                runnable.run();
+                break;
+            case 7:
+                runnable.run();
+                break;
+            case 8:
+                runnable.run();
                 break;
             default:
-                tl3Var.O(true);
+                runnable.run();
                 break;
         }
     }

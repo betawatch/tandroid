@@ -1,162 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class srb extends u99 {
-    public final /* synthetic */ byte f3;
+public final class srb {
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ srb(Context context) {
-        super(context);
-        this.f3 = (byte) 12;
+    public srb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // u99
-    public final Integer Y0(int i) {
-        switch (this.f3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.Y0(i);
+    public static boolean a(srb srbVar, srb srbVar2) {
+        if (srbVar == srbVar2) {
+            return true;
         }
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                break;
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                break;
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
+        if (srbVar == null || srbVar2 == null) {
+            return false;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        return srbVar.equals(srbVar2);
     }
 
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.f3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * hm.L(50.0f)) + hm.L(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * hm.L(50.0f)) + hm.L(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    public static srb c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new srb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
         }
-    }
-
-    @Override // u99, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            return new srb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
         }
-        return super.onTouchEvent(motionEvent);
+        return null;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.f3) {
-            case 3:
-                rect.bottom = hm.L(60.0f) + rect.bottom;
-                break;
-            case 10:
-                rect.bottom = hm.L(60.0f) + rect.bottom;
-                break;
+    public static srb d(String str) {
+        return new srb(str, null);
+    }
+
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof srb)) {
+            return false;
         }
-        return super.requestChildRectangleOnScreen(view, rect, z);
+        srb srbVar = (srb) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = srbVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, srbVar.b);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.f3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
-        }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void t0(View view, View view2) {
-        switch (this.f3) {
-            case 3:
-                if (view instanceof lk8) {
-                    super.t0(view, view2);
-                    break;
-                }
-                break;
-            case 10:
-                if (view instanceof lk8) {
-                    super.t0(view, view2);
-                    break;
-                }
-                break;
-            default:
-                super.t0(view, view2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ srb(Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.f3 = b;
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

@@ -1,20 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t2a extends i3a {
-    public final /* synthetic */ g4a n3;
+public final class t2a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ y3a c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t2a(g4a g4aVar, Context context) {
-        super(g4aVar, context);
-        this.n3 = g4aVar;
+    public t2a(y3a y3aVar, Integer num) {
+        this.c = y3aVar;
+        this.b = num;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        this.n3.f();
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        y3a y3aVar = this.c;
+        byte b = y3aVar.e1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + gl.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean m = y3aVar.m();
+        Rect rect = this.a;
+        if (m) {
+            rect.set((int) ((width - (y3aVar.b1 * width)) + view.getPaddingLeft()), (int) me4.A(1.0f, y3aVar.c1, gl.M(b), me4.A(1.0f, y3aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * y3aVar.b1) + view.getPaddingLeft() + width), (int) me4.A(1.0f, y3aVar.c1, gl.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (y3aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * y3aVar.b1) + view.getPaddingLeft() + width), (int) ((height * y3aVar.c1) + view.getPaddingTop()));
+        }
+        outline.setRoundRect(rect, gl.M(12.0f));
     }
 }

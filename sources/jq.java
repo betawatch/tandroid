@@ -1,205 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.RippleDrawable;
-import android.net.Uri;
-import android.util.AttributeSet;
-import android.widget.ImageButton;
-import android.widget.ImageView;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.graphics.Typeface;
+import android.widget.TextView;
+import com.google.android.gms.vision.clearcut.DynamiteClearcutLogger;
+import com.google.android.gms.vision.clearcut.VisionClearcutLogger;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public class jq extends ImageButton {
-    public final sv4 a;
-    public final kq b;
-    public boolean c;
+public final class jq implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jq(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        zvb.a(context);
-        this.c = false;
-        eub.a(getContext(), this);
-        sv4 sv4Var = new sv4(this);
-        this.a = sv4Var;
-        sv4Var.h(attributeSet, i);
-        kq kqVar = new kq(this);
-        this.b = kqVar;
-        kqVar.t(attributeSet, i);
+    public jq(ot6 ot6Var, ArrayList arrayList, int i) {
+        this.a = (byte) 3;
+        this.d = ot6Var;
+        this.c = arrayList;
+        this.b = i;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.b();
-        }
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.d();
-        }
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportImageTintList() {
-        h44 h44Var;
-        kq kqVar = this.b;
-        if (kqVar == null || (h44Var = (h44) kqVar.d) == null) {
-            return null;
-        }
-        return (ColorStateList) h44Var.c;
-    }
-
-    public PorterDuff.Mode getSupportImageTintMode() {
-        h44 h44Var;
-        kq kqVar = this.b;
-        if (kqVar == null || (h44Var = (h44) kqVar.d) == null) {
-            return null;
-        }
-        return (PorterDuff.Mode) h44Var.d;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final boolean hasOverlappingRendering() {
-        return !(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering();
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageBitmap(Bitmap bitmap) {
-        super.setImageBitmap(bitmap);
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.d();
-        }
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageDrawable(Drawable drawable) {
-        kq kqVar = this.b;
-        if (kqVar != null && drawable != null && !this.c) {
-            kqVar.b = drawable.getLevel();
-        }
-        super.setImageDrawable(drawable);
-        if (kqVar != null) {
-            kqVar.d();
-            if (this.c) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        VisionClearcutLogger visionClearcutLogger;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                ((TextView) this.c).setTypeface((Typeface) this.d, this.b);
                 return;
-            }
-            ImageView imageView = (ImageView) kqVar.c;
-            if (imageView.getDrawable() != null) {
-                imageView.getDrawable().setLevel(kqVar.b);
-            }
+            case 1:
+                sq2 sq2Var = (sq2) this.d;
+                int i2 = this.b;
+                Object obj = ((wj6) this.c).b;
+                String str = (String) sq2Var.a.get(Integer.valueOf(i2));
+                if (str != null) {
+                    v9 v9Var = (v9) sq2Var.e.get(str);
+                    if (v9Var == null) {
+                        sq2Var.g.remove(str);
+                        sq2Var.f.put(str, obj);
+                        return;
+                    } else {
+                        r9 r9Var = v9Var.a;
+                        if (sq2Var.d.remove(str)) {
+                            r9Var.k(obj);
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                ((sq2) this.d).a(this.b, 0, new Intent().setAction("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.SEND_INTENT_EXCEPTION", (IntentSender.SendIntentException) this.c));
+                return;
+            case 3:
+                ArrayList arrayList = (ArrayList) this.c;
+                while (i < arrayList.size()) {
+                    ((we2) arrayList.get(i)).a.m(this.b);
+                    i++;
+                }
+                gl.d3(new ro6((Object) this, (Object) arrayList, (byte) 10));
+                return;
+            case 4:
+                ArrayList arrayList2 = (ArrayList) this.c;
+                while (i < arrayList2.size()) {
+                    if (!((String) this.d).equals(((y57) arrayList2.get(i)).S0())) {
+                        arrayList2.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                if (arrayList2.size() > 0) {
+                    tc4.H(this.b).m(arrayList2);
+                    return;
+                }
+                return;
+            case 5:
+                visionClearcutLogger = ((DynamiteClearcutLogger) this.d).zzc;
+                visionClearcutLogger.zza(this.b, (k9e) this.c);
+                return;
+            default:
+                ekd ekdVar = (ekd) this.c;
+                hx6 hx6Var = (hx6) this.d;
+                int i3 = this.b;
+                synchronized (ekdVar.d) {
+                    ekdVar.U(hx6Var, i3);
+                }
+                return;
         }
     }
 
-    @Override // android.widget.ImageView
-    public void setImageLevel(int i) {
-        super.setImageLevel(i);
-        this.c = true;
+    public /* synthetic */ jq(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 
-    @Override // android.widget.ImageView
-    public void setImageResource(int i) {
-        kq kqVar = this.b;
-        ImageView imageView = (ImageView) kqVar.c;
-        if (i != 0) {
-            Drawable a = lud.a(imageView.getContext(), i);
-            if (a != null) {
-                js3.a(a);
-            }
-            imageView.setImageDrawable(a);
-        } else {
-            imageView.setImageDrawable(null);
-        }
-        kqVar.d();
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageURI(Uri uri) {
-        super.setImageURI(uri);
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            kqVar.d();
-        }
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.q(mode);
-        }
-    }
-
-    public void setSupportImageTintList(ColorStateList colorStateList) {
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            h44 h44Var = (h44) kqVar.d;
-            if (h44Var == null) {
-                h44Var = new h44();
-                kqVar.d = h44Var;
-            }
-            h44Var.c = colorStateList;
-            h44Var.b = true;
-            kqVar.d();
-        }
-    }
-
-    public void setSupportImageTintMode(PorterDuff.Mode mode) {
-        kq kqVar = this.b;
-        if (kqVar != null) {
-            h44 h44Var = (h44) kqVar.d;
-            if (h44Var == null) {
-                h44Var = new h44();
-                kqVar.d = h44Var;
-            }
-            h44Var.d = mode;
-            h44Var.a = true;
-            kqVar.d();
-        }
+    public /* synthetic */ jq(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 }

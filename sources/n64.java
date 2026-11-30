@@ -1,21 +1,118 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Bundle;
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum n64 implements ps7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
+public final class n64 extends Exception {
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final ip4 h;
+    public final int n;
+    public final z07 r;
+    public final boolean s;
 
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    n64(int i) {
-        this.a = i;
+    static {
+        String str = xec.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        E = "3";
+        F = "4";
+        G = "5";
     }
 
-    @Override // ps7
-    public final int a() {
-        return this.a ? 1 : 0;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public n64(int i, Throwable th, int i2, String str, int i3, ip4 ip4Var, int i4, z07 z07Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, z07Var, SystemClock.elapsedRealtime(), z);
+        String str2;
+        int i5;
+        ip4 ip4Var2;
+        String str3;
+        String str4;
+        if (i == 0) {
+            str2 = str;
+            i5 = i3;
+            ip4Var2 = ip4Var;
+            str3 = "Source error";
+        } else if (i != 1) {
+            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
+            str2 = str;
+            i5 = i3;
+            ip4Var2 = ip4Var;
+        } else {
+            StringBuilder sb = new StringBuilder();
+            str2 = str;
+            sb.append(str2);
+            sb.append(" error, index=");
+            i5 = i3;
+            sb.append(i5);
+            sb.append(", format=");
+            ip4Var2 = ip4Var;
+            sb.append(ip4Var2);
+            sb.append(", format_supported=");
+            String str5 = xec.a;
+            if (i4 == 0) {
+                str4 = "NO";
+            } else if (i4 == 1) {
+                str4 = "NO_UNSUPPORTED_SUBTYPE";
+            } else if (i4 == 2) {
+                str4 = "NO_UNSUPPORTED_DRM";
+            } else if (i4 == 3) {
+                str4 = "NO_EXCEEDS_CAPABILITIES";
+            } else {
+                if (i4 != 4) {
+                    wtb.g();
+                    throw null;
+                }
+                str4 = "YES";
+            }
+            sb.append(str4);
+            str3 = sb.toString();
+        }
+    }
+
+    public final n64 a(z07 z07Var) {
+        String message = getMessage();
+        String str = xec.a;
+        return new n64(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, z07Var, this.b, this.s);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public n64(String str, Throwable th, int i, int i2, String str2, int i3, ip4 ip4Var, int i4, z07 z07Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        yye.f(!z || i2 == 1);
+        yye.f(th != null || i2 == 3);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = ip4Var;
+        this.n = i4;
+        this.r = z07Var;
+        this.s = z;
+    }
+
+    public n64(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

@@ -1,47 +1,74 @@
 // default package
 
+import android.content.Intent;
 import android.os.Bundle;
-import org.json.JSONObject;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class z23 extends h23 {
-    public final String d;
+public abstract class z23 {
+    public static final u23 a = new u23();
+    public static final Set b;
+    public static final boolean c;
+    public static final /* synthetic */ int d = 0;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public z23(String str) {
-        super(r0, r7, r2);
-        str.getClass();
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
-            String string = jSONObject.getString("name");
-            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
-            string.getClass();
-            f23 f23Var = new f23(string, string2, (byte) 0);
-            Bundle bundle = new Bundle();
-            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
-            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-            this.d = str;
-            if (str.length() != 0) {
-                try {
-                    new JSONObject(str);
-                    return;
-                } catch (Exception unused) {
-                }
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length == 0) {
+            set = j34.a;
+        } else if (length != 1) {
+            set = new LinkedHashSet(zl6.b(numArr.length));
+            for (Integer num : numArr) {
+                set.add(num);
             }
-            no5.i("requestJson must not be empty, and must be a valid JSON");
-            throw null;
-        } catch (Exception unused2) {
-            no5.i("user.name must be defined in requestJson");
-            throw null;
+        } else {
+            set = Collections.singleton(numArr[0]);
+            set.getClass();
         }
+        b = set;
+        c = true;
+    }
+
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, ft4 ft4Var, Executor executor, q23 q23Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        q23Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
+        }
+        Object invoke = ft4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (m33.a(cancellationSignal)) {
+            return true;
+        }
+        executor.execute(new kv2((Object) q23Var, invoke, (byte) 18));
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

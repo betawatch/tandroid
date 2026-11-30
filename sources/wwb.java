@@ -1,28 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wwb extends xwb {
-    @Override // xwb
-    /* renamed from: B */
-    public final xwb s() {
-        super.s();
-        this.m = new fz();
-        return this;
+public enum wwb extends izb {
+    public wwb() {
+        super("RCDATAEndTagName", 12);
     }
 
-    @Override // xwb, ew5
-    public final /* bridge */ /* synthetic */ ew5 s() {
-        s();
-        return this;
+    public static void e(swb swbVar, kk1 kk1Var) {
+        swbVar.h("</".concat(swbVar.h.toString()));
+        kk1Var.q();
+        swbVar.c = izb.c;
     }
 
-    @Override // ew5
-    public final String toString() {
-        fz fzVar = this.m;
-        if (fzVar == null || fzVar.a <= 0) {
-            return "<" + z() + ">";
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            String e = kk1Var.e();
+            swbVar.i.y(e);
+            swbVar.h.append(e);
+            return;
         }
-        return "<" + z() + " " + this.m.toString() + ">";
+        char d = kk1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (swbVar.n()) {
+                swbVar.c = izb.X;
+                return;
+            } else {
+                e(swbVar, kk1Var);
+                return;
+            }
+        }
+        if (d == '/') {
+            if (swbVar.n()) {
+                swbVar.c = izb.f0;
+                return;
+            } else {
+                e(swbVar, kk1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(swbVar, kk1Var);
+        } else if (!swbVar.n()) {
+            e(swbVar, kk1Var);
+        } else {
+            swbVar.k();
+            swbVar.c = izb.a;
+        }
     }
 }

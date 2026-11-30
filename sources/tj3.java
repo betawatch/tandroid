@@ -1,99 +1,101 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tj3 extends g4a {
-    public final /* synthetic */ w3a[] f2;
-    public final /* synthetic */ bl3 g2;
+public final class tj3 extends Drawable {
+    public final /* synthetic */ byte a;
+    public Paint b;
+    public RectF c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tj3(bl3 bl3Var, bl3 bl3Var2, Activity activity, Integer num, wqb wqbVar, w3a[] w3aVarArr) {
-        super(bl3Var2, activity, true, num, 0, wqbVar);
-        this.g2 = bl3Var;
-        this.f2 = w3aVarArr;
+    public tj3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.c = new RectF();
+                this.b = new Paint(1);
+                break;
+        }
     }
 
-    @Override // g4a
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique == null) {
-            return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - gl.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.b);
+                break;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, gl.M(30.0f), gl.M(30.0f));
+                canvas.drawRoundRect(rectF2, gl.O(8.0f), gl.O(8.0f), this.b);
+                break;
+            default:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                break;
         }
-        i = ((e) this.g2).currentAccount;
-        return e0b.v(i, false).k(tL_starGiftUnique.id) == null || ye7.f1().getInt("statusgiftpage", 0) >= 2;
     }
 
-    @Override // g4a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        int i3;
-        wqb wqbVar;
-        TLRPC.EmojiStatus emojiStatus;
-        w3a[] w3aVarArr = this.f2;
-        bl3 bl3Var = this.g2;
-        if (l == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else if (tL_starGiftUnique != null) {
-            i = ((e) bl3Var).currentAccount;
-            TL_stars.SavedStarGift k = e0b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && ye7.f1().getInt("statusgiftpage", 0) < 2) {
-                ye7.f1().edit().putInt("statusgiftpage", ye7.f1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) bl3Var).currentAccount;
-                i3 = ((e) bl3Var).currentAccount;
-                long e = aec.h(i3).e();
-                wqbVar = ((e) bl3Var).resourceProvider;
-                sxa sxaVar = new sxa(context, i2, e, wqbVar, null);
-                sxaVar.o2(k, null);
-                sxaVar.t2();
-                sxaVar.show();
-                w3a w3aVar = w3aVarArr[0];
-                if (w3aVar != null) {
-                    bl3Var.N0 = null;
-                    w3aVar.dismiss();
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            emojiStatus = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                emojiStatus = tL_inputEmojiStatusCollectible;
-            }
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            emojiStatus = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                emojiStatus = tL_emojiStatus;
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
         }
-        bl3Var.getMessagesController().w5(emojiStatus, tL_starGiftUnique);
-        if (l != null) {
-            zn znVar = bl3Var.G3;
-            l79 l79Var = new l79();
-            long longValue = l.longValue();
-            l79Var.g = longValue;
-            l79Var.h = longValue;
-            znVar.a(l79Var);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            case 1:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
         }
-        w3a w3aVar2 = w3aVarArr[0];
-        if (w3aVar2 != null) {
-            bl3Var.N0 = null;
-            w3aVar2.dismiss();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                this.b.setColorFilter(colorFilter);
+                break;
         }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public tj3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

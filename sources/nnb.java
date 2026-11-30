@@ -1,47 +1,80 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nnb implements fe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pnb b;
+public final class nnb extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
 
-    public /* synthetic */ nnb(pnb pnbVar, byte b) {
-        this.a = b;
-        this.b = pnbVar;
+    public nnb(Context context, kqb kqbVar) {
+        super(context);
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nrb.X(textView, pqb.G6, kqbVar);
+        km8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((sc6.a0 ? 5 : 3) | 16);
+        addView(textView, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        byte b = this.a;
-        pnb pnbVar = this.b;
-        switch (b) {
-            case 0:
-                pnbVar.a();
-                break;
-            case 1:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pnbVar.getContext());
-                String M0 = nd6.M0(2131743599, null);
-                ie ieVar2 = alertDialog$Builder.a;
-                ieVar2.U = M0;
-                ieVar2.S = nd6.M0(R.string.AppName, null);
-                alertDialog$Builder.j(nd6.M0(2131751585, null), new nnb(pnbVar, (byte) 2));
-                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
-                alertDialog$Builder.o();
-                break;
-            default:
-                ie ieVar3 = new ie(3, null, pnbVar.getContext());
-                ieVar3.j0 = false;
-                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
-                deleteaccount.reason = "Decline ToS update";
-                ConnectionsManager.getInstance(pnbVar.d).sendRequest(deleteaccount, new dva(pnbVar, ieVar3, (byte) 12));
-                ieVar3.show();
-                break;
+    public final void a(ArrayList arrayList, boolean z) {
+        setEnabled(z);
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            setAlpha(z ? 1.0f : 0.5f);
+        } else {
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(this, (Property<nnb, Float>) property, z ? 1.0f : 0.5f));
         }
+    }
+
+    public final void b(int i, String str, boolean z) {
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        setWillNotDraw(!z && i == 0);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.b) {
+            canvas2 = canvas;
+            canvas2.drawLine(sc6.a0 ? 0.0f : gl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(20.0f) : 0), getMeasuredHeight() - 1, pqb.j0);
+        } else {
+            canvas2 = canvas;
+        }
+        int i = this.c;
+        if (i != 0) {
+            d.setColor(i);
+            canvas2.drawCircle(sc6.a0 ? gl.M(33.0f) : getMeasuredWidth() - gl.M(33.0f), getMeasuredHeight() / 2, gl.M(10.0f), d);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
     }
 }

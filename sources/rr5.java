@@ -1,56 +1,55 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.SystemClock;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class rr5 {
-    public fn6 a;
-    public yk6 b;
-    public String c;
-    public int d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rr5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    public final String a(Pattern pattern) {
-        fn6 fn6Var = this.a;
-        fn6Var.g = this.d;
-        String c = fn6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public /* synthetic */ rr5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public yk6 b() {
-        String a = a(ub0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String n = ht2.n(1, 1, a);
-            yn5 yn5Var = new yn5("mailto:".concat(n), str, b);
-            yn5Var.b(new rnb(n));
-            return yn5Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        sr9 sr9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                sr9 sr9Var2 = rVar.S;
+                if (sr9Var2 != null && sr9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                break;
+            default:
+                int i2 = r.N0;
+                tr9 tr9Var = rVar.Q;
+                if (tr9Var != null && (sr9Var = rVar.S) != null) {
+                    if (sr9Var.a != 3) {
+                        if (sr9Var.e) {
+                            tr9Var.p();
+                            break;
+                        }
+                    } else {
+                        rVar.r();
+                        break;
+                    }
+                }
+                break;
         }
-        String a2 = a(ub0.f);
-        if (a2 == null) {
-            return null;
-        }
-        String n2 = ht2.n(1, 1, a2);
-        yn5 yn5Var2 = new yn5(n2, str, b);
-        yn5Var2.b(new rnb(n2));
-        return yn5Var2;
-    }
-
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        fn6 fn6Var = this.a;
-        fn6Var.g = this.d;
-        fn6Var.c(fn6.k);
-        this.d = this.a.g;
-    }
-
-    public final rnb e(String str) {
-        this.a.getClass();
-        return new rnb(str);
     }
 }

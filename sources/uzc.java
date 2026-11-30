@@ -1,17 +1,44 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uzc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wt b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class uzc implements xo {
-    public static final uzc a = new uzc();
-
-    public final boolean equals(Object obj) {
-        return obj instanceof uzc;
+    public /* synthetic */ uzc(wt wtVar, byte b) {
+        this.a = b;
+        this.b = wtVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{uzc.class});
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wt wtVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = wtVar.a0;
+                xs0 xs0Var = wtVar.c0;
+                if (!z) {
+                    xs0Var.clearFocus();
+                    gl.u1(xs0Var);
+                    break;
+                } else {
+                    xs0Var.requestFocus();
+                    gl.F3(xs0Var);
+                    break;
+                }
+            default:
+                wtVar.B0 = true;
+                if (wtVar.getParent() != null) {
+                    wtVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    wtVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

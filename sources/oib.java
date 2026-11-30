@@ -1,42 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class oib implements mib {
-    public static final l50 d = new l50(7);
-    public final Object a = new Object();
-    public volatile mib b;
-    public Object c;
+public abstract class oib extends jx2 implements pt4 {
+    private final int arity;
 
-    public oib(mib mibVar) {
-        this.b = mibVar;
+    public oib(int i, ix2 ix2Var) {
+        super(ix2Var);
+        this.arity = i;
     }
 
-    @Override // mib
-    public final Object get() {
-        mib mibVar = this.b;
-        l50 l50Var = d;
-        if (mibVar != l50Var) {
-            synchronized (this.a) {
-                if (this.b != l50Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = l50Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
+    @Override // pt4
+    public int getArity() {
+        return this.arity;
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
+    @Override // qf0
+    public String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
         }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+        ab9.a.getClass();
+        return bb9.a(this);
     }
 }

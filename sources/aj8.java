@@ -1,232 +1,97 @@
 // default package
 
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.RLottieNative;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.b0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aj8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class aj8 extends View {
+    public final Drawable a;
+    public final fm0 b;
+    public final byte c;
+    public bj8 d;
 
-    public /* synthetic */ aj8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public aj8(Context context, int i) {
+        super(context);
+        this.b = new fm0(380L, this, t43.h);
+        this.c = i;
+        Drawable e = b00.e(context, R.drawable.outline_poll_attach_24);
+        this.a = e;
+        nrb.x(this, e, pqb.o7, null, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FirebaseMessaging firebaseMessaging;
-        Task task;
-        byte b = this.a;
-        int i = 0;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bj8) obj).f();
-                return;
-            case 1:
-                hm.E3(((jj8) obj).a);
-                return;
-            case 2:
-                t49 t49Var = ((an8) obj).G;
-                t49Var.getAnimatedDrawable().I(0, true, false);
-                t49Var.d();
-                return;
-            case 3:
-                ((jn8) ((gn8) obj).c).E0();
-                return;
-            case 4:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new kh9(premiumPreviewFragment.getParentActivity(), false, premiumPreviewFragment.getResourceProvider(), null));
-                return;
-            case 5:
-                qo8 qo8Var = (qo8) obj;
-                int size = 1073741823 - (1073741823 % qo8Var.f3.size());
-                v66 v66Var = qo8Var.g3;
-                qo8Var.t3 = size;
-                v66Var.g1(size, (qo8Var.getMeasuredHeight() - qo8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                qo8Var.B1(null, false);
-                return;
-            case 6:
-                er8 er8Var = (er8) obj;
-                h56 h56Var = er8Var.f;
-                if (er8Var.b == 0) {
-                    er8Var.c = true;
-                    h56Var.e(v46.ON_PAUSE);
-                }
-                if (er8Var.a == 0 && er8Var.c) {
-                    h56Var.e(v46.ON_STOP);
-                    er8Var.d = true;
-                    return;
-                }
-                return;
-            case 7:
-                RectF rectF = ProfileActivity.e7;
-                ((rr8) obj).a(0);
-                return;
-            case 8:
-                ps8 ps8Var = (ps8) obj;
-                ps8Var.G.getNotificationCenter().j(ps8Var.F);
-                return;
-            case 9:
-                ProfileActivity profileActivity = (ProfileActivity) ((su) obj).c;
-                if (profileActivity.y5 != 1.0f) {
-                    ys8 ys8Var = profileActivity.o0;
-                    while (ys8Var.E0.k(i) != ys8Var.getRealCount() - 1) {
-                        i++;
-                    }
-                    ys8Var.x(i, true);
-                    return;
-                }
-                return;
-            case 10:
-                ProfileActivity profileActivity2 = ((rt8) obj).b;
-                RectF rectF2 = ProfileActivity.e7;
-                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new up2(profileActivity2, true, b2));
-                return;
-            case 11:
-                vt8 vt8Var = (vt8) obj;
-                vt8Var.T0(vt8Var.getTabProgress());
-                return;
-            case 12:
-                ((nu8) obj).c();
-                return;
-            case 13:
-                ((cv8) obj).a();
-                return;
-            case 14:
-                zu8 zu8Var = (zu8) obj;
-                zu8Var.f.add(zu8Var.c);
-                zu8Var.a();
-                return;
-            case 15:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            case 16:
-                ((qx8) obj).invalidate();
-                return;
-            case 17:
-                rx8 rx8Var = (rx8) obj;
-                if (rx8Var.getParent() instanceof u99) {
-                    ((u99) rx8Var.getParent()).getOnItemClickListener().d(RecyclerView.S(rx8Var), rx8Var);
-                    return;
-                } else {
-                    rx8Var.callOnClick();
-                    return;
-                }
-            case 18:
-                ((o8b) obj).e();
-                return;
-            case 19:
-                int i2 = ProfileStoriesView.t0;
-                hm.W3((ProfileStoriesView) obj);
-                return;
-            case 20:
-                try {
-                    qz8 qz8Var = ((pz8) obj).b;
-                    if (qz8Var.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) qz8Var.getParent()).removeView(qz8Var);
-                    }
-                    qz8Var.R.run();
-                    return;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 21:
-                xz8 xz8Var = (xz8) obj;
-                xz8Var.a = true;
-                int i3 = aec.t0;
-                int i4 = 0;
-                boolean z = false;
-                while (true) {
-                    ArrayList arrayList = rha.v1;
-                    if (i4 >= arrayList.size()) {
-                        if (z) {
-                            return;
-                        }
-                        xz8Var.a = false;
-                        xz8Var.a();
-                        return;
-                    }
-                    qha qhaVar = (qha) arrayList.get(i4);
-                    if (!qhaVar.c && SystemClock.elapsedRealtime() - qhaVar.e >= 120000) {
-                        qhaVar.c = true;
-                        ConnectionsManager.getInstance(i3).checkProxy(qhaVar.a, new uz8(qhaVar, b2));
-                        z = true;
-                    }
-                    i4++;
-                }
-                break;
-            case 22:
-                b bVar = (b) obj;
-                try {
-                    rha.h = SystemClock.elapsedRealtime();
-                    oj4.f(a.b);
-                    synchronized (FirebaseMessaging.class) {
-                        firebaseMessaging = FirebaseMessaging.getInstance(oj4.c());
-                    }
-                    byte b3 = 6;
-                    if (firebaseMessaging.d.r()) {
-                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
-                    } else {
-                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                        firebaseMessaging.g.execute(new vf4(firebaseMessaging, taskCompletionSource, b3));
-                        task = taskCompletionSource.getTask();
-                    }
-                    task.addOnCompleteListener(new vr8(bVar, b3));
-                    return;
-                } catch (Throwable th) {
-                    fd4.g(th, true);
-                    return;
-                }
-            case 23:
-                ((kv0) obj).a(Boolean.FALSE);
-                return;
-            case 24:
-                op7.f(((q39) obj).a).k(op7.F1, new Object[0]);
-                return;
-            case 25:
-                ((RLottieNative) obj).d();
-                return;
-            case 26:
-                x69 x69Var = (x69) obj;
-                x69Var.y0 = null;
-                x69Var.g();
-                w69 w69Var = x69Var.h0;
-                if (w69Var != null) {
-                    w69Var.m();
-                    return;
-                }
-                return;
-            case 27:
-                ((u69) obj).I.a.setVisibility(4);
-                return;
-            case 28:
-                ((g89) obj).c.g3.O(true);
-                return;
-            default:
-                ((f89) obj).a();
-                return;
+    public final void a(bj8 bj8Var, boolean z) {
+        bj8 bj8Var2;
+        bj8 bj8Var3;
+        this.b.a(bj8Var != null, z);
+        if (isAttachedToWindow() && (bj8Var3 = this.d) != null) {
+            bj8Var3.b();
         }
+        this.d = bj8Var;
+        if (!isAttachedToWindow() || (bj8Var2 = this.d) == null) {
+            return;
+        }
+        bj8Var2.a(this);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bj8 bj8Var = this.d;
+        if (bj8Var != null) {
+            bj8Var.a(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bj8 bj8Var = this.d;
+        if (bj8Var != null) {
+            bj8Var.b();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = gl.M(f3);
+            int width2 = (getWidth() - M) / 2;
+            int height2 = (getHeight() - M) / 2;
+            canvas.save();
+            canvas.translate(width2, height2);
+            canvas.scale(f, f, gl.M(f3) / 2.0f, gl.M(f3) / 2.0f);
+            bj8 bj8Var = this.d;
+            if (bj8Var != null) {
+                bj8Var.c(canvas, gl.M(f3), gl.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = gl.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

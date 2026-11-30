@@ -1,6 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.net.Uri;
+import java.io.IOException;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface g08 {
+public final class g08 implements sb6 {
+    public final long a;
+    public final w73 b;
+    public final byte c;
+    public final p4b d;
+    public final f08 e;
+    public volatile Object f;
+
+    public g08(i1d i1dVar) {
+        this.d = new p4b((q73) i1dVar.b);
+        this.b = (w73) i1dVar.c;
+        this.c = (byte) 4;
+        this.e = (f08) i1dVar.d;
+        this.a = nb6.h.getAndIncrement();
+    }
+
+    @Override // sb6
+    public final void a() {
+        this.d.b = 0L;
+        u73 u73Var = new u73(this.d, this.b);
+        try {
+            u73Var.a.open(u73Var.b);
+            u73Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.I(uri, u73Var);
+            try {
+                u73Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = xec.a;
+            try {
+                u73Var.close();
+            } catch (IOException unused2) {
+            }
+        }
+    }
+
+    @Override // sb6
+    public final void c() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public g08(q73 q73Var, w73 w73Var, int i, f08 f08Var) {
+        this.d = new p4b(q73Var);
+        this.b = w73Var;
+        this.c = i;
+        this.e = f08Var;
+        this.a = nb6.h.getAndIncrement();
+    }
 }

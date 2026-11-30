@@ -1,16 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class fm3 {
-    public xa9 a;
-    public xa9 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+public final /* synthetic */ class fm3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jm3 b;
+    public final /* synthetic */ int c;
 
-    public final String toString() {
-        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
+    public /* synthetic */ fm3(jm3 jm3Var, int i, byte b) {
+        this.a = b;
+        this.b = jm3Var;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                jm3 jm3Var = this.b;
+                jm3Var.postOnAnimation(new fm3(jm3Var, this.c, b));
+                break;
+            default:
+                jm3 jm3Var2 = this.b;
+                int i = this.c;
+                if (jm3Var2.e && !jm3Var2.r && i == jm3Var2.F) {
+                    jm3Var2.y = true;
+                    jm3Var2.requestRender();
+                    break;
+                }
+                break;
+        }
     }
 }

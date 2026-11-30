@@ -1,60 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class j77 extends fc2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ n77 Y;
+public final /* synthetic */ class j77 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x77 b;
+    public final /* synthetic */ EditText c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j77(n77 n77Var, fv fvVar, wqb wqbVar) {
-        super(null, fvVar, wqbVar);
-        this.Y = n77Var;
-        this.W = -1;
+    public /* synthetic */ j77(x77 x77Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = x77Var;
+        this.c = editText;
     }
 
-    @Override // fc2, hd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hm.r(runnable);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        x77 x77Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = 1;
+                if (!x77Var.t0) {
+                    try {
+                        Window window = x77Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        x77Var.t0 = true;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                    }
+                }
+                gl.e3(new j77(x77Var, editText, b2), 100L);
+                break;
+            default:
+                gl.F3(editText);
+                if (x77Var.W != null) {
+                    x77Var.b(x77Var.r0);
+                    x77Var.X.setScaleX(x77Var.W.getScaleX());
+                    x77Var.X.setScaleY(x77Var.W.getScaleY());
+                    break;
+                }
+                break;
         }
-        i77 i77Var = new i77(this, (byte) 0);
-        this.X = i77Var;
-        hm.c3(i77Var);
-        n77 n77Var = this.Y;
-        if (n77Var.W) {
-            n77Var.W = false;
-            hm.c3(new i77(this, (byte) 1));
-        }
-    }
-
-    @Override // fc2
-    public final void V() {
-        t77 t77Var = this.Y.d0;
-        hm.r(t77Var.E);
-        t77Var.E.run();
-        if (this.W == -1) {
-            this.W = op7.f(t77Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hm.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override // fc2, hd3, fa9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hm.r(runnable);
-        }
-        i77 i77Var = new i77(this, (byte) 2);
-        this.X = i77Var;
-        hm.c3(i77Var);
     }
 }

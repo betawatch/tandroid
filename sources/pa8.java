@@ -1,89 +1,94 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class pa8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public up5 c;
-    public oa8 d;
-    public boolean e;
-    public boolean f;
+public final class pa8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.H(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.I(-1, false);
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(nd6.M0(2131751631, null));
-        this.actionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 20));
-        this.actionBar.u().h(1, R.drawable.ic_ab_done, hm.L(56.0f), nd6.M0(2131751287, null));
-        oa8 oa8Var = new oa8(this, context);
-        this.d = oa8Var;
-        this.fragmentView = oa8Var;
-        oa8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!bq1.t(string)) {
-                return false;
-            }
-            if (hm.O1()) {
-                max = hm.L(520.0f);
-            } else {
-                Point point = hm.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap G = dp5.G(string, uri, f, f, true);
-            this.a = G;
-            if (G == null) {
-                return false;
+    public pa8(r84 r84Var, Bitmap bitmap, cpa cpaVar, boolean z) {
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (d06 d06Var : r84Var.b) {
+            PointF pointF5 = d06Var.a;
+            int i = d06Var.b;
+            if (i == 4) {
+                pointF = b(pointF5, bitmap, cpaVar, z);
+            } else if (i == 5) {
+                pointF3 = b(pointF5, bitmap, cpaVar, z);
+            } else if (i == 10) {
+                pointF2 = b(pointF5, bitmap, cpaVar, z);
+            } else if (i == 11) {
+                pointF4 = b(pointF5, bitmap, cpaVar, z);
             }
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            double radians = (float) Math.toRadians(r0 - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 == null || pointF4 == null) {
+            return;
+        }
+        if (pointF3.x < pointF4.x) {
+            PointF pointF8 = pointF4;
+            pointF4 = pointF3;
+            pointF3 = pointF8;
+        }
+        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+        this.f = pointF9;
+        float f2 = this.e * 0.7f;
+        double radians2 = (float) Math.toRadians(this.b + 90.0f);
+        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
+    public static PointF b(PointF pointF, Bitmap bitmap, cpa cpaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
         }
-        this.b = null;
+        return new PointF((cpaVar.a * pointF.x) / width, (cpaVar.b * pointF.y) / height);
+    }
+
+    public final PointF a(int i) {
+        if (i == 0) {
+            return this.c;
+        }
+        if (i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.f;
+        }
+        if (i != 3) {
+            return null;
+        }
+        return this.g;
     }
 }

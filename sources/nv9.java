@@ -1,238 +1,125 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.view.View;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nv9 {
-    public final oz6 a;
-    public final int b;
-    public final n08 c;
-    public tz0 d;
-    public tz0 e;
-    public tz0 f;
-    public long g;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nv9 implements a99, c99, xj3 {
+    public final /* synthetic */ SaveToGallerySettingsActivity a;
 
-    public nv9(oz6 oz6Var) {
-        this.a = oz6Var;
-        synchronized (oz6Var) {
-            cg0 cg0Var = ((md3) oz6Var.d).c;
-        }
-        this.b = 65536;
-        this.c = new n08(32);
-        tz0 tz0Var = new tz0(0L, 65536);
-        this.d = tz0Var;
-        this.e = tz0Var;
-        this.f = tz0Var;
+    public /* synthetic */ nv9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
-    public static tz0 d(tz0 tz0Var, long j, ByteBuffer byteBuffer, int i) {
-        while (j >= tz0Var.b) {
-            tz0Var = (tz0) tz0Var.d;
-        }
-        while (i > 0) {
-            int min = Math.min(i, (int) (tz0Var.b - j));
-            nk nkVar = (nk) tz0Var.c;
-            byteBuffer.put(nkVar.a, ((int) (j - tz0Var.a)) + nkVar.b, min);
-            i -= min;
-            j += min;
-            if (j == tz0Var.b) {
-                tz0Var = (tz0) tz0Var.d;
-            }
-        }
-        return tz0Var;
+    @Override // a99
+    public final boolean C(View view) {
+        return false;
     }
 
-    public static tz0 e(tz0 tz0Var, long j, byte[] bArr, int i) {
-        while (j >= tz0Var.b) {
-            tz0Var = (tz0) tz0Var.d;
-        }
-        int i2 = i;
-        while (i2 > 0) {
-            int min = Math.min(i2, (int) (tz0Var.b - j));
-            nk nkVar = (nk) tz0Var.c;
-            System.arraycopy(nkVar.a, ((int) (j - tz0Var.a)) + nkVar.b, bArr, i - i2, min);
-            i2 -= min;
-            j += min;
-            if (j == tz0Var.b) {
-                tz0Var = (tz0) tz0Var.d;
-            }
-        }
-        return tz0Var;
+    @Override // xj3
+    public final boolean E() {
+        return false;
     }
 
-    public static tz0 f(tz0 tz0Var, ab3 ab3Var, se1 se1Var, n08 n08Var) {
-        if (ab3Var.getFlag(TLObject.FLAG_30)) {
-            long j = se1Var.b;
-            int i = 1;
-            n08Var.K(1);
-            tz0 e = e(tz0Var, j, n08Var.a, 1);
-            long j2 = j + 1;
-            byte b = n08Var.a[0];
-            boolean z = (b & 128) != 0;
-            int i2 = b & Byte.MAX_VALUE;
-            n53 n53Var = ab3Var.b;
-            byte[] bArr = n53Var.a;
-            if (bArr == null) {
-                n53Var.a = new byte[16];
-            } else {
-                Arrays.fill(bArr, (byte) 0);
-            }
-            tz0Var = e(e, j2, n53Var.a, i2);
-            long j3 = j2 + i2;
-            if (z) {
-                n08Var.K(2);
-                tz0Var = e(tz0Var, j3, n08Var.a, 2);
-                j3 += 2;
-                i = n08Var.H();
-            }
-            int[] iArr = n53Var.d;
-            if (iArr == null || iArr.length < i) {
-                iArr = new int[i];
-            }
-            int[] iArr2 = n53Var.e;
-            if (iArr2 == null || iArr2.length < i) {
-                iArr2 = new int[i];
-            }
-            if (z) {
-                int i3 = i * 6;
-                n08Var.K(i3);
-                tz0Var = e(tz0Var, j3, n08Var.a, i3);
-                j3 += i3;
-                n08Var.N(0);
-                for (int i4 = 0; i4 < i; i4++) {
-                    iArr[i4] = n08Var.H();
-                    iArr2[i4] = n08Var.E();
-                }
-            } else {
-                iArr[0] = 0;
-                iArr2[0] = se1Var.a - ((int) (j3 - se1Var.b));
-            }
-            x4c x4cVar = (x4c) se1Var.c;
-            String str = ifc.a;
-            byte[] bArr2 = x4cVar.b;
-            byte[] bArr3 = n53Var.a;
-            byte b2 = x4cVar.a;
-            int i5 = x4cVar.c;
-            int i6 = x4cVar.d;
-            n53Var.f = i;
-            n53Var.d = iArr;
-            n53Var.e = iArr2;
-            n53Var.b = bArr2;
-            n53Var.a = bArr3;
-            n53Var.c = b2;
-            n53Var.g = i5;
-            n53Var.h = i6;
-            MediaCodec.CryptoInfo cryptoInfo = n53Var.i;
-            cryptoInfo.numSubSamples = i;
-            cryptoInfo.numBytesOfClearData = iArr;
-            cryptoInfo.numBytesOfEncryptedData = iArr2;
-            cryptoInfo.key = bArr2;
-            cryptoInfo.iv = bArr3;
-            cryptoInfo.mode = b2;
-            if (Build.VERSION.SDK_INT >= 24) {
-                m53 m53Var = n53Var.j;
-                m53Var.getClass();
-                m53Var.a(i5, i6);
-            }
-            long j4 = se1Var.b;
-            int i7 = (int) (j3 - j4);
-            se1Var.b = j4 + i7;
-            se1Var.a -= i7;
-        }
-        if (!ab3Var.hasSupplementalData()) {
-            ab3Var.c(se1Var.a);
-            return d(tz0Var, se1Var.b, ab3Var.c, se1Var.a);
-        }
-        n08Var.K(4);
-        tz0 e2 = e(tz0Var, se1Var.b, n08Var.a, 4);
-        int E = n08Var.E();
-        se1Var.b += 4;
-        se1Var.a -= 4;
-        ab3Var.c(E);
-        tz0 d = d(e2, se1Var.b, ab3Var.c, E);
-        se1Var.b += E;
-        int i8 = se1Var.a - E;
-        se1Var.a = i8;
-        ByteBuffer byteBuffer = ab3Var.f;
-        if (byteBuffer == null || byteBuffer.capacity() < i8) {
-            ab3Var.f = ByteBuffer.allocate(i8);
-        } else {
-            ab3Var.f.clear();
-        }
-        return d(d, se1Var.b, ab3Var.f, se1Var.a);
-    }
-
-    public final void a(tz0 tz0Var) {
-        if (((nk) tz0Var.c) == null) {
+    @Override // a99
+    public final void d(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            saveToGallerySettingsActivity.a0().a = !r9.a;
+            saveToGallerySettingsActivity.b0();
+            saveToGallerySettingsActivity.c0();
             return;
         }
-        oz6 oz6Var = this.a;
-        synchronized (oz6Var) {
-            ((md3) oz6Var.d).c.z(tz0Var);
-            tz0 tz0Var2 = tz0Var;
-            while (tz0Var2 != null) {
-                nk nkVar = (nk) tz0Var2.c;
-                nkVar.getClass();
-                oz6Var.d0(nkVar);
-                tz0Var2 = (tz0) tz0Var2.d;
-                if (tz0Var2 == null || ((nk) tz0Var2.c) == null) {
-                    tz0Var2 = null;
-                }
-            }
+        if (i == saveToGallerySettingsActivity.f) {
+            saveToGallerySettingsActivity.a0().b = !r9.b;
+            saveToGallerySettingsActivity.b0();
+            saveToGallerySettingsActivity.c0();
+            return;
         }
-        tz0Var.c = null;
-        tz0Var.d = null;
+        if (((pv9) arrayList.get(i)).a != 1) {
+            if (((pv9) arrayList.get(i)).a == 2) {
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", ((pv9) arrayList.get(i)).c.d);
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
+                return;
+            }
+            if (((pv9) arrayList.get(i)).a == 4) {
+                hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), sc6.M0(2131747632, null), sc6.M0(2131747633, null), sc6.M0(2131751555, null), new d89(saveToGallerySettingsActivity, (byte) 24), null).a;
+                hdVar.show();
+                hdVar.h();
+                return;
+            }
+            return;
+        }
+        Bundle bundle2 = new Bundle();
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("checkCanWrite", false);
+        int i2 = saveToGallerySettingsActivity.a;
+        if (i2 == 2) {
+            bundle2.putInt("dialogsType", 6);
+        } else if (i2 == 4) {
+            bundle2.putInt("dialogsType", 5);
+        } else {
+            bundle2.putInt("dialogsType", 4);
+        }
+        bundle2.putBoolean("allowGlobalSearch", false);
+        dk3 dk3Var = new dk3(bundle2);
+        dk3Var.E2 = new nv9(saveToGallerySettingsActivity);
+        saveToGallerySettingsActivity.presentFragment(dk3Var);
     }
 
-    public final void b(long j) {
-        tz0 tz0Var;
-        if (j != -1) {
-            while (true) {
-                tz0Var = this.d;
-                if (j < tz0Var.b) {
-                    break;
-                }
-                oz6 oz6Var = this.a;
-                nk nkVar = (nk) tz0Var.c;
-                synchronized (oz6Var) {
-                    ((md3) oz6Var.d).c.y(nkVar);
-                    oz6Var.d0(nkVar);
-                }
-                tz0 tz0Var2 = this.d;
-                tz0Var2.c = null;
-                tz0 tz0Var3 = (tz0) tz0Var2.d;
-                tz0Var2.d = null;
-                this.d = tz0Var3;
-            }
-            if (this.e.a < tz0Var.a) {
-                this.e = tz0Var;
-            }
-        }
+    @Override // xj3
+    public final boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((qg7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
     }
 
-    public final int c(int i) {
-        nk a;
-        tz0 tz0Var = this.f;
-        if (((nk) tz0Var.c) == null) {
-            oz6 oz6Var = this.a;
-            synchronized (oz6Var) {
-                a = ((md3) oz6Var.d).c.a();
-                ((HashMap) oz6Var.b).put(a, (ti8) oz6Var.c);
-                ld3 ld3Var = (ld3) ((md3) oz6Var.d).o.get((ti8) oz6Var.c);
-                if (ld3Var != null) {
-                    ld3Var.a();
-                }
-            }
-            tz0 tz0Var2 = new tz0(this.f.b, this.b);
-            tz0Var.c = a;
-            tz0Var.d = tz0Var2;
+    @Override // xj3
+    public final boolean s(dk3 dk3Var) {
+        return false;
+    }
+
+    @Override // c99
+    public final void f() {
+    }
+
+    @Override // c99
+    public final void h(float f) {
+    }
+
+    @Override // a99
+    public final void u(View view, float f, float f2) {
+    }
+
+    @Override // c99
+    public final boolean d(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((pv9) arrayList.get(i)).a != 2) {
+            return false;
         }
-        return Math.min(i, (int) (this.f.b - this.g));
+        rv9 rv9Var = ((pv9) arrayList.get(i)).c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, sc6.M0(2131751237, null), false, null);
+        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, sc6.M0(2131751499, null), false, null);
+        int i2 = pqb.p7;
+        c2.d(pqb.w0(null, i2, false), pqb.w0(null, i2, false));
+        m8 N = ij.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+        c.setOnClickListener(new zd((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
+        c2.setOnClickListener(new ix4(saveToGallerySettingsActivity, N, rv9Var, (byte) 19));
+        return true;
     }
 }

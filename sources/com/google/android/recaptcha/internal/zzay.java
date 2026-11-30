@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-final class zzay extends yib implements kt4 {
+final class zzay extends oib implements ft4 {
     int zza;
     final /* synthetic */ zzba zzb;
     final /* synthetic */ zzxp zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzay(zzba zzbaVar, zzxp zzxpVar, fy2 fy2Var) {
-        super(2, fy2Var);
+    public zzay(zzba zzbaVar, zzxp zzxpVar, ix2 ix2Var) {
+        super(2, ix2Var);
         this.zzb = zzbaVar;
         this.zzc = zzxpVar;
     }
 
-    @Override // qg0
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        zzay zzayVar = new zzay(this.zzb, this.zzc, fy2Var);
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
+        zzay zzayVar = new zzay(this.zzb, this.zzc, ix2Var);
         zzayVar.zzd = obj;
         return zzayVar;
     }
 
-    @Override // kt4
+    @Override // ft4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzay) create((zzhk) obj, (fy2) obj2)).invokeSuspend(icc.a);
+        return ((zzay) create((zzhk) obj, (ix2) obj2)).invokeSuspend(xbc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0069, code lost:
@@ -39,7 +39,7 @@ final class zzay extends yib implements kt4 {
     
         if (r9 != r2) goto L13;
      */
-    @Override // qg0
+    @Override // qf0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -50,9 +50,9 @@ final class zzay extends yib implements kt4 {
         zzbo zzboVar;
         zzbo zzboVar2;
         int i = this.zza;
-        bz2 bz2Var = bz2.a;
+        ey2 ey2Var = ey2.a;
         if (i == 0) {
-            w0f.b(obj);
+            k0f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzba zzbaVar = this.zzb;
             zzdaVar = zzbaVar.zzb;
@@ -73,11 +73,11 @@ final class zzay extends yib implements kt4 {
             throw new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null);
         }
         if (i != 1) {
-            w0f.b(obj);
-            return icc.a;
+            k0f.b(obj);
+            return xbc.a;
         }
         zzhkVar = (zzhk) this.zzd;
-        w0f.b(obj);
+        k0f.b(obj);
         this.zzd = null;
         this.zza = 2;
     }

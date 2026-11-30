@@ -1,98 +1,64 @@
 // default package
 
-import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class b2a extends g2a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y3a b;
 
-    public b2a(c59 c59Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(c59Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public /* synthetic */ b2a(y3a y3aVar, byte b) {
+        this.a = b;
+        this.b = y3aVar;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((e2a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y3a y3aVar = this.b;
+        switch (b) {
+            case 0:
+                y3aVar.getClass();
+                HashSet hashSet = qj5.a;
+                bx2 bx2Var = ho5.z().p;
+                if (((CountDownLatch) bx2Var.c) == null) {
+                    bx2Var.c = new CountDownLatch(1);
                 }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
-            }
+                qj5.b = true;
+                qj5.e = false;
+                qj5.g = false;
+                gl.e3(new b2a(y3aVar, (byte) 2), 0L);
+                break;
+            case 1:
+                ArrayList arrayList = y3aVar.C1;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                ArrayList arrayList2 = y3aVar.D1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = y3aVar.F1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                y3aVar.r0.E(true);
+                break;
+            case 2:
+                y3aVar.W1.start();
+                break;
+            case 3:
+                y3aVar.B(true, true, true);
+                break;
+            default:
+                ep7 e = ep7.e();
+                b2a b2aVar = y3aVar.T1;
+                e.e.remove(b2aVar);
+                ep7.e().d(b2aVar);
+                break;
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((e2a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = ifc.a;
-        return ifc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract c59 i(me9 me9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
     }
 }

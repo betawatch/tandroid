@@ -1,26 +1,30 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class k45 extends PasscodeActivity {
-    public final /* synthetic */ boolean[] X;
-    public final /* synthetic */ rfc Y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class k45 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ m45 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k45(boolean[] zArr, rfc rfcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = rfcVar;
+    public k45(m45 m45Var) {
+        this.a = m45Var;
     }
 
-    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.X[0]) {
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        m45 m45Var = this.a;
+        if (!m45Var.f() || m45Var.f) {
             return;
         }
-        this.Y.a("PASSCODE_FAILED");
+        if (i == 10 || i == 5) {
+            m45Var.c("AUTH_CANCELED");
+        } else {
+            m45Var.a();
+        }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
     }
 }

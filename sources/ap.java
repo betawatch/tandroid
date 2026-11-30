@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Bundle;
+import android.view.View;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class ap {
-    public final mt5 a;
-    public final yo b;
-    public final String c;
-
-    public ap(String str, mt5 mt5Var, yo yoVar) {
-        this.c = str;
-        this.a = mt5Var;
-        this.b = yoVar;
-    }
+    public int a;
+    public int b;
+    public byte c;
+    public int d;
+    public zo e;
+    public View f;
+    public View g;
+    public j37 h;
+    public p86 i;
+    public hx2 j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public Bundle p;
 }

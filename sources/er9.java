@@ -1,62 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class er9 extends FrameLayout {
-    public final Paint a;
-    public final ws8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class er9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tr9 b;
 
-    public er9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        ws8 ws8Var = new ws8(this, (byte) 1);
-        this.b = ws8Var;
-        this.c = new RectF();
-        this.d = (hm.L(3.0f) * 0.5f) + hm.L(5.0f);
-        a(paint, 0.2f);
-        a(ws8Var, 1.0f);
-        setWillNotDraw(false);
+    public /* synthetic */ er9(tr9 tr9Var, byte b) {
+        this.a = b;
+        this.b = tr9Var;
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float width = getWidth();
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, width - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 3;
+        switch (this.a) {
+            case 0:
+                tr9 tr9Var = this.b;
+                lq9 lq9Var = tr9Var.V;
+                File file = tr9Var.W;
+                if (lq9Var != null) {
+                    try {
+                        synchronized (lq9Var) {
+                            lq9Var.x = true;
+                            try {
+                                lq9Var.g();
+                            } finally {
+                                lq9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    u0f.c(lq9Var.a);
+                }
+                if (file != null) {
+                    u0f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                tr9 tr9Var2 = this.b;
+                if (tr9Var2.b0 == 3) {
+                    tr9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                tr9 tr9Var3 = this.b;
+                int i = tr9Var3.b0;
+                if (i == 2 || i == 6) {
+                    tr9Var3.K = SystemClock.elapsedRealtime();
+                    tr9Var3.m.b("recording started: retainedDurationMs=" + tr9Var3.J);
+                    tr9Var3.x(3);
+                    long j = ((long) tr9Var3.r) - tr9Var3.J;
+                    if (j > 0 && !tr9Var3.E) {
+                        tr9Var3.i.postDelayed(tr9Var3.Y, j);
+                        return;
+                    } else {
+                        tr9Var3.E = false;
+                        tr9Var3.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                tr9 tr9Var4 = this.b;
+                tr9Var4.F = false;
+                tr9Var4.m.b("recording segment stopped: state=" + ck9.A(tr9Var4.b0) + ", retainedDurationMs=" + tr9Var4.J);
+                if (tr9Var4.D) {
+                    tr9Var4.D = false;
+                    tr9Var4.i();
+                    return;
+                }
+                if (tr9Var4.B) {
+                    tr9Var4.B = false;
+                    tr9Var4.j.execute(new tc7((Object) tr9Var4, (Object) tr9Var4.V, tr9Var4.C, (Object) tr9Var4.U, (byte) 12));
+                    return;
+                }
+                if (tr9Var4.b0 == 4) {
+                    try {
+                        File d = tr9Var4.d("round_video_preview_");
+                        tr9Var4.W = d;
+                        tr9Var4.O = System.nanoTime();
+                        tr9Var4.m.b("preview snapshot started: file=" + d.getName());
+                        tr9Var4.j.execute(new hp9(tr9Var4, tr9Var4.V, d, b));
+                        return;
+                    } catch (IOException e) {
+                        tr9Var4.h(e);
+                        return;
+                    }
+                }
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

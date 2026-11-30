@@ -1,118 +1,65 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public abstract class vl3 extends ncc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final ke3 f0;
+public final /* synthetic */ class vl3 implements bm3, b99 {
+    public final /* synthetic */ dm3 a;
 
-    public vl3(u99 u99Var, Activity activity, int i, int i2) {
-        super(u99Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        c0a c0aVar = (c0a) this;
-        this.f0 = new ke3(c0aVar, (byte) 12);
-        this.w = new q92(c0aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public /* synthetic */ vl3(dm3 dm3Var) {
+        this.a = dm3Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void W(boolean z) {
-        this.Z = true;
-        int i = this.d0 + 1;
-        this.d0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = true;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
-        }
-        tL_messages_searchGlobal.q = this.e0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
-        if (z) {
-            ArrayList arrayList = this.S;
-            if (!arrayList.isEmpty()) {
-                s67 s67Var = (s67) b10.g(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = s67Var.e1();
-                if (s67Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = ye7.t1(i3).n1(s67Var.k.peer_id);
-                }
-                hm.d3(new pt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-                if (z) {
-                    this.a0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 20;
-                    tL_contacts_search.broadcasts = true;
-                    tL_contacts_search.q = this.e0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new lc((byte) 0), new wf2(this, tL_contacts_search, (byte) 14));
-                    return;
-                }
-                return;
+    @Override // bm3
+    public final void a(ej6 ej6Var, ArrayList arrayList) {
+        dm3 dm3Var = this.a;
+        int i = dm3Var.t0;
+        dm3Var.u0 = arrayList;
+        dm3Var.y0 = ej6Var;
+        for (int i2 = 0; i2 < dm3Var.u0.size(); i2++) {
+            cm3 cm3Var = (cm3) dm3Var.u0.get(i2);
+            TLObject tLObject = cm3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                ce7.s1(i).i4((TLRPC.User) cm3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                ce7.s1(i).a4((TLRPC.Chat) cm3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                ce7.s1(i).f4((TLRPC.EncryptedChat) cm3Var.a, true);
             }
         }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        hm.d3(new pt1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
-        if (z) {
-        }
+        dm3Var.G(null);
+        dm3Var.f();
     }
 
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = ye7.t1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (N0 != null && de2.V(N0) && de2.t0(N0) && !de2.r0(N0)) {
-                arrayList.add(N0);
-                if (arrayList.size() >= 100) {
-                    break;
+    @Override // b99
+    public final boolean e(int i, View view) {
+        TLRPC.User X1;
+        mj3 mj3Var = this.a.V;
+        if (mj3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            dk3 dk3Var = mj3Var.a;
+            if (dk3Var.getParentActivity() != null && (X1 = dk3Var.getMessagesController().X1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dk3Var.getParentActivity());
+                String M0 = sc6.M0(2131752191, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(sc6.a0("ChatHintsDeleteAlert", null, 2131752192, uv2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(sc6.M0(2131744504, null), new l02((Object) mj3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                dk3Var.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    nrb.X(textView, pqb.q7, dk3Var.getResourceProvider());
                 }
             }
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
+        return true;
     }
 }

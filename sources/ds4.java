@@ -1,140 +1,156 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class ds4 {
-    public static void a(Activity activity, int i, String str, TLObject tLObject, TL_fragment.TL_collectibleInfo tL_collectibleInfo, wqb wqbVar) {
-        int i2;
-        int i3;
-        String e;
-        String str2;
-        String str3;
-        my0 my0Var = new my0(1, wqbVar, (Context) activity, false);
-        my0Var.L(brb.h5);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(hm.L(16.0f), 0, hm.L(16.0f), 0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        int L = hm.L(80.0f);
-        int i4 = brb.Fi;
-        ShapeDrawable K = brb.K(L, brb.v0(i4, wqbVar));
-        wrb M = asb.M(i4);
-        frameLayout.setBackground(K);
-        asb.j(frameLayout, K, M, null, wqbVar);
-        linearLayout.addView(frameLayout, dve.t(80, 80, 1, 0, 16, 0, 16));
-        t49 t49Var = new t49(activity);
-        t49Var.setScaleType(ImageView.ScaleType.CENTER);
-        if (i == 0) {
-            i2 = 70;
-            i3 = R.raw.fragment_username;
-        } else {
-            i2 = 78;
-            i3 = R.raw.fragment;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ds4 {
+    public final o4c a;
+    public p4c d;
+    public yc3 e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public ip4 l;
+    public ip4 m;
+    public boolean n;
+    public final j4c b = new j4c();
+    public final b08 c = new b08();
+    public final b08 j = new b08(1);
+    public final b08 k = new b08();
+
+    public ds4(o4c o4cVar, p4c p4cVar, yc3 yc3Var, ip4 ip4Var) {
+        this.a = o4cVar;
+        this.d = p4cVar;
+        this.e = yc3Var;
+        this.m = ip4Var;
+        if (p6d.e(ip4Var.t)) {
+            this.l = ip4Var;
         }
-        t49Var.f(i3, i2, i2, null);
-        t49Var.d();
-        t49Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        if (i == 0) {
-            t49Var.setScaleX(0.86f);
-            t49Var.setScaleY(0.86f);
-        } else {
-            t49Var.setTranslationY(hm.L(2.0f));
+        this.d = p4cVar;
+        this.e = yc3Var;
+        if (this.l == null) {
+            o4cVar.g(this.m);
         }
-        frameLayout.addView(t49Var, dve.r(-1, -1, 17));
-        String r = tLObject instanceof TLRPC.User ? nec.r((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        String e2 = dj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
-        String str4 = r;
-        String e3 = dj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
-        if (i == 0) {
-            String a0 = nd6.a0(null, null, 2131750441, b10.i("@", str));
-            str2 = nd6.a0(null, null, 2131750443, nd6.Q(tL_collectibleInfo.purchase_date), e3, TextUtils.isEmpty(e2) ? "" : te4.y("(", e2, ")"));
-            e = ow6.o(ye7.t1(aec.t0).N2, "/", str, new StringBuilder());
-            str3 = a0;
-        } else {
-            if (i != 1) {
-                return;
+        e();
+    }
+
+    public final int a() {
+        int i = !this.n ? this.d.g[this.f] : this.b.j[this.f] ? 1 : 0;
+        return b() != null ? i | TLObject.FLAG_30 : i;
+    }
+
+    public final i4c b() {
+        if (this.n) {
+            j4c j4cVar = this.b;
+            yc3 yc3Var = j4cVar.a;
+            String str = xec.a;
+            int i = yc3Var.a;
+            i4c i4cVar = j4cVar.m;
+            if (i4cVar == null) {
+                i4c[] i4cVarArr = this.d.a.n;
+                i4cVar = i4cVarArr == null ? null : i4cVarArr[i];
             }
-            String a02 = nd6.a0(null, null, 2131750445, o98.f().e("+" + str));
-            String a03 = nd6.a0(null, null, 2131750446, nd6.Q(tL_collectibleInfo.purchase_date), e3, TextUtils.isEmpty(e2) ? "" : te4.y("(", e2, ")"));
-            e = o98.f().e("+" + str);
-            str2 = a03;
-            str3 = a02;
+            if (i4cVar != null && i4cVar.a) {
+                return i4cVar;
+            }
         }
-        lh lhVar = e != null ? new lh(e, i, my0Var, wqbVar) : null;
-        SpannableStringBuilder N2 = hm.N2(str3, -1, 0, lhVar, null);
-        SpannableString spannableString = new SpannableString("TON");
-        do2 do2Var = new do2(R.drawable.mini_gram_16, 0);
-        do2Var.d = false;
-        do2Var.F = hm.L(13.0f);
-        spannableString.setSpan(do2Var, 0, spannableString.length(), 33);
-        SpannableStringBuilder G2 = hm.G2(hm.S2(str2), spannableString, "TON");
-        n86 n86Var = new n86(activity, null);
-        n86Var.setTypeface(hm.o());
-        n86Var.setGravity(17);
-        int i5 = brb.j5;
-        asb.X(n86Var, i5, wqbVar);
-        asb.G(n86Var, brb.o6, wqbVar);
-        n86Var.setTextSize(1, 16.0f);
-        n86Var.setText(N2);
-        linearLayout.addView(n86Var, dve.t(-1, -2, 1, 42, 0, 42, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int L2 = hm.L(28.0f);
-        int L3 = hm.L(28.0f);
-        int i6 = brb.Ti;
-        ShapeDrawable c0 = brb.c0(L2, L3, brb.v0(i6, wqbVar));
-        wrb M2 = asb.M(i6);
-        frameLayout2.setBackground(c0);
-        asb.j(frameLayout2, c0, M2, null, wqbVar);
-        df0 df0Var = new df0(activity);
-        df0Var.setRoundRadius(hm.L(28.0f));
-        rc0 rc0Var = new rc0((wqb) null);
-        rc0Var.k(tLObject);
-        df0Var.g(tLObject, rc0Var);
-        frameLayout2.addView(df0Var, dve.e(28, 28, 51));
-        TextView textView = new TextView(activity);
-        asb.X(textView, i5, wqbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setText(uw3.m(str4, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        frameLayout2.addView(textView, dve.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-        linearLayout.addView(frameLayout2, dve.t(-2, 28, 1, 42, 10, 42, 18));
-        TextView textView2 = new TextView(activity);
-        textView2.setGravity(17);
-        asb.X(textView2, i5, wqbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setText(G2);
-        linearLayout.addView(textView2, dve.t(-1, -2, 1, 32, 0, 32, 19));
-        c61 c61Var = new c61(wqbVar, activity, true);
-        c61Var.setRoundRadius(24);
-        c61Var.i(nd6.M0(2131750442, null), false, true);
-        c61Var.setOnClickListener(new sf3(activity, tL_collectibleInfo, (byte) 15));
-        linearLayout.addView(c61Var, dve.k(6.0f, 0.0f, 6.0f, 0.0f, -1, 48));
-        if (lhVar != null) {
-            c61 c61Var2 = new c61(wqbVar, activity, true);
-            c61Var2.setRoundRadius(24);
-            c61Var2.e();
-            c61Var2.i(nd6.M0(i == 0 ? 2131750444 : 2131750447, null), false, true);
-            c61Var2.setOnClickListener(new sf3(lhVar, my0Var, (byte) 16));
-            linearLayout.addView(c61Var2, dve.k(6.0f, 6.0f, 6.0f, 0.0f, -1, 48));
+        return null;
+    }
+
+    public final boolean c() {
+        this.f++;
+        if (!this.n) {
+            return false;
         }
-        my0Var.O = linearLayout;
-        my0Var.show();
+        int i = this.g + 1;
+        this.g = i;
+        int[] iArr = this.b.g;
+        int i2 = this.h;
+        if (i != iArr[i2]) {
+            return true;
+        }
+        this.h = i2 + 1;
+        this.g = 0;
+        return false;
+    }
+
+    public final int d(int i, int i2) {
+        b08 b08Var;
+        i4c b = b();
+        if (b == null) {
+            return 0;
+        }
+        int i3 = b.d;
+        j4c j4cVar = this.b;
+        if (i3 != 0) {
+            b08Var = j4cVar.n;
+        } else {
+            byte[] bArr = b.e;
+            String str = xec.a;
+            int length = bArr.length;
+            b08 b08Var2 = this.k;
+            b08Var2.L(length, bArr);
+            i3 = bArr.length;
+            b08Var = b08Var2;
+        }
+        boolean z = j4cVar.k && j4cVar.l[this.f];
+        boolean z2 = z || i2 != 0;
+        b08 b08Var3 = this.j;
+        b08Var3.a[0] = (byte) ((z2 ? 128 : 0) | i3);
+        b08Var3.N(0);
+        o4c o4cVar = this.a;
+        o4cVar.b(b08Var3, 1, 1);
+        o4cVar.b(b08Var, i3, 1);
+        if (!z2) {
+            return i3 + 1;
+        }
+        b08 b08Var4 = this.c;
+        if (!z) {
+            b08Var4.K(8);
+            byte[] bArr2 = b08Var4.a;
+            bArr2[0] = 0;
+            bArr2[1] = 1;
+            bArr2[2] = 0;
+            bArr2[3] = (byte) (i2 & ep7.d4);
+            bArr2[4] = (byte) ((i >> 24) & ep7.d4);
+            bArr2[5] = (byte) ((i >> 16) & ep7.d4);
+            bArr2[6] = (byte) ((i >> 8) & ep7.d4);
+            bArr2[7] = (byte) (i & ep7.d4);
+            o4cVar.b(b08Var4, 8, 1);
+            return i3 + 9;
+        }
+        b08 b08Var5 = j4cVar.n;
+        int H = b08Var5.H();
+        b08Var5.O(-2);
+        int i4 = (H * 6) + 2;
+        if (i2 != 0) {
+            b08Var4.K(i4);
+            byte[] bArr3 = b08Var4.a;
+            b08Var5.k(0, i4, bArr3);
+            int i5 = (((bArr3[2] & 255) << 8) | (bArr3[3] & 255)) + i2;
+            bArr3[2] = (byte) ((i5 >> 8) & ep7.d4);
+            bArr3[3] = (byte) (i5 & ep7.d4);
+        } else {
+            b08Var4 = b08Var5;
+        }
+        o4cVar.b(b08Var4, i4, 1);
+        return i3 + 1 + i4;
+    }
+
+    public final void e() {
+        j4c j4cVar = this.b;
+        j4cVar.d = 0;
+        j4cVar.p = 0L;
+        j4cVar.q = false;
+        j4cVar.k = false;
+        j4cVar.o = false;
+        j4cVar.m = null;
+        this.f = 0;
+        this.h = 0;
+        this.g = 0;
+        this.i = 0;
+        this.n = false;
     }
 }

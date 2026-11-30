@@ -1,33 +1,19 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+import android.animation.TimeInterpolator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cb1 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cb1 implements TimeInterpolator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
 
-    public /* synthetic */ cb1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
-                break;
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
             default:
-                cameraController.lambda$startPreview$7(cameraSession);
-                break;
+                return f;
         }
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import android.media.VolumeProvider;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lrc extends VolumeProvider {
-    public final /* synthetic */ tz3 a;
+public final class lrc implements vn {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lrc(tz3 tz3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = tz3Var;
+    public lrc(d00 d00Var) {
+        this.a = d00Var.a;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        tz3 tz3Var = this.a;
-        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 1));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lrc) || !txe.a(Integer.valueOf(this.a), Integer.valueOf(((lrc) obj).a)) || !txe.a(1, 1) || !txe.a(null, null)) {
+            return false;
+        }
+        Boolean bool = Boolean.TRUE;
+        return txe.a(bool, bool);
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        tz3 tz3Var = this.a;
-        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 0));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

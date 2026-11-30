@@ -1,46 +1,220 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mu implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ kp7 d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mu extends FrameLayout implements pob {
+    public final fu a;
+    public final ju b;
+    public bw c;
+    public bw d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public TL_iv.pageBlockCollage s;
+    public final lu w;
+    public final dx x;
+    public final /* synthetic */ o y;
 
-    public /* synthetic */ mu(ye7 ye7Var, long j, int i) {
-        this.d = ye7Var;
-        this.b = j;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mu(o oVar, Activity activity, dx dxVar) {
+        super(activity);
+        this.y = oVar;
+        this.w = new lu(this);
+        this.x = dxVar;
+        fu fuVar = new fu((byte) 0, (Context) activity, (Object) this);
+        this.a = fuVar;
+        fuVar.i(new gu(this));
+        hu huVar = new hu(this);
+        huVar.O = new iu(this);
+        fuVar.setLayoutManager(huVar);
+        ju juVar = new ju(this);
+        this.b = juVar;
+        fuVar.setAdapter(juVar);
+        addView(fuVar, que.c(-2.0f, -1));
+        setWillNotDraw(false);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        kp7 kp7Var = this.d;
-        switch (b) {
-            case 0:
-                hm.c3(new u97((o) kp7Var, tLObject, this.c, this.b, (byte) 2));
-                break;
-            default:
-                ye7 ye7Var = (ye7) kp7Var;
-                ye7Var.j5.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
+    @Override // pob
+    public final void k(ArrayList arrayList) {
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            arrayList.add(bwVar);
+        }
+        bw bwVar2 = this.d;
+        if (bwVar2 != null) {
+            arrayList.add(bwVar2);
         }
     }
 
-    public /* synthetic */ mu(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            bwVar.i(this);
+        }
+        bw bwVar2 = this.d;
+        if (bwVar2 != null) {
+            bwVar2.i(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bw bwVar = this.c;
+        if (bwVar != null) {
+            bwVar.f(this);
+        }
+        bw bwVar2 = this.d;
+        if (bwVar2 != null) {
+            bwVar2.f(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.s != null) {
+            bw bwVar = this.c;
+            o oVar = this.y;
+            int i = 0;
+            if (bwVar != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h);
+                o.s(oVar, canvas, this, 0);
+                this.c.d(canvas, this);
+                canvas.restore();
+                i = 1;
+            }
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate(this.f, this.h + this.n);
+                o.s(oVar, canvas, this, i);
+                this.d.d(canvas, this);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder(sc6.M0(2131754891, null));
+        if (this.c != null) {
+            sb.append(", ");
+            sb.append(this.c.d.getText());
+        }
+        if (this.d != null) {
+            sb.append(", ");
+            sb.append(this.d.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.e;
+        int M = gl.M(8.0f);
+        int i6 = this.e;
+        fu fuVar = this.a;
+        fuVar.layout(i5, M, fuVar.getMeasuredWidth() + i6, gl.M(8.0f) + fuVar.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        mu muVar;
+        int M;
+        int i3;
+        int i4 = 1;
+        this.r = true;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockCollage pageblockcollage = this.s;
+        if (pageblockcollage != null) {
+            if (pageblockcollage.level > 0) {
+                int M2 = gl.M(18.0f) + gl.M(r15 * 14);
+                this.e = M2;
+                this.f = M2;
+                i3 = km8.B(18.0f, M2, size);
+                M = i3;
+            } else {
+                this.e = 0;
+                this.f = gl.M(18.0f);
+                M = size - gl.M(36.0f);
+                i3 = size;
+            }
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+            fu fuVar = this.a;
+            fuVar.measure(makeMeasureSpec, 0);
+            int measuredHeight = fuVar.getMeasuredHeight();
+            int M3 = gl.M(8.0f) + measuredHeight;
+            this.h = M3;
+            TL_iv.pageBlockCollage pageblockcollage2 = this.s;
+            TL_iv.RichText richText = pageblockcollage2.caption.text;
+            HashSet hashSet = o.d1;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            o oVar = this.y;
+            muVar = this;
+            bw n = o.n(oVar, muVar, null, richText, M, M3, pageblockcollage2, alignment, 0, this.x);
+            muVar.c = n;
+            if (n != null) {
+                int height = muVar.c.d.getHeight() + gl.M(4.0f);
+                muVar.n = height;
+                measuredHeight = ck9.w(4.0f, height, measuredHeight);
+                bw bwVar = muVar.c;
+                bwVar.s = muVar.f;
+                bwVar.w = muVar.h;
+            } else {
+                muVar.n = 0;
+            }
+            TL_iv.pageBlockCollage pageblockcollage3 = muVar.s;
+            TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
+            if (muVar.x.H) {
+                alignment = c3b.a();
+            }
+            bw n2 = o.n(oVar, muVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, muVar.x);
+            muVar.d = n2;
+            if (n2 != null) {
+                measuredHeight += muVar.d.d.getHeight() + gl.M(4.0f);
+                bw bwVar2 = muVar.d;
+                bwVar2.s = muVar.f;
+                bwVar2.w = muVar.h + muVar.n;
+            }
+            int M4 = gl.M(16.0f) + measuredHeight;
+            TL_iv.pageBlockCollage pageblockcollage4 = muVar.s;
+            i4 = (pageblockcollage4.level <= 0 || pageblockcollage4.bottom) ? M4 : gl.M(8.0f) + M4;
+        } else {
+            muVar = this;
+        }
+        muVar.setMeasuredDimension(size, i4);
+        muVar.r = false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        bw bwVar = this.c;
+        int i = this.f;
+        int i2 = this.h;
+        o oVar = this.y;
+        if (o.i(oVar, this.x, motionEvent, this, bwVar, i, i2)) {
+            return true;
+        }
+        return o.i(oVar, this.x, motionEvent, this, this.d, this.f, this.h + this.n) || super.onTouchEvent(motionEvent);
     }
 }

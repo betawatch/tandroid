@@ -1,45 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public enum dz implements Parcelable {
-    b("none"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF19("indirect"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF29("direct");
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class dz extends d6 {
+    public final /* synthetic */ TL_stars.StarGift a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ kqb c;
 
-    public static final Parcelable.Creator<dz> CREATOR = new lhd((byte) 10);
-    public final String a;
-
-    dz(String str) {
-        this.a = str;
+    public dz(kqb kqbVar, Context context, TL_stars.StarGift starGift) {
+        this.a = starGift;
+        this.b = context;
+        this.c = kqbVar;
     }
 
-    public static dz a(String str) {
-        for (dz dzVar : values()) {
-            if (str.equals(dzVar.a)) {
-                return dzVar;
+    @Override // d6
+    public final void b(int i) {
+        Context context = this.b;
+        TL_stars.StarGift starGift = this.a;
+        if (i != 3 && i != 2) {
+            if (i == 4) {
+                ez.c1(this.c, context, starGift);
+                return;
             }
+            return;
         }
-        throw new cz(te4.y("Attestation conveyance preference ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        String str = ce7.s1(pdc.t0).N2 + "/auction/" + starGift.auction_slug;
+        if (i == 3) {
+            gl.g(str);
+        } else {
+            xga.H0(context, null, str, false, str).show();
+        }
     }
 }

@@ -1,38 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class i4d {
-    public final k3d a;
-    public final j4d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final p4d g;
-    public final boolean h;
-    public final boolean i;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
 
-    public i4d(k3d k3dVar, j4d[] j4dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, p4d p4dVar, boolean z, boolean z2) {
-        this.g = p4dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = k3dVar;
-        this.b = j4dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
-    }
-
-    public final boolean a() {
-        if (this.a.e()) {
-            for (j4d j4dVar : this.b) {
-                if (j4dVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class i4d {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

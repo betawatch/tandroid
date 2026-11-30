@@ -1,23 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class w79 extends AnimatorListenerAdapter {
-    public final /* synthetic */ v79 a;
-    public final /* synthetic */ x79 b;
+public final class w79 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public w79(x79 x79Var, v79 v79Var) {
-        this.b = x79Var;
-        this.a = v79Var;
+    static {
+        sac.h(new w79());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        v79 v79Var = this.a;
-        v79Var.setLayerType(0, null);
-        this.b.d.removeView(v79Var);
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        pl4 pl4Var = new pl4(context, null);
+        pl4Var.setViewType(16);
+        pl4Var.setMinimumHeight(gl.M(48.0f));
+        return pl4Var;
     }
 }

@@ -1,20 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class pk9 {
-    public final /* synthetic */ hl9 a;
+public final class pk9 implements nh9 {
+    public final /* synthetic */ xk9 a;
 
-    public pk9(hl9 hl9Var) {
-        this.a = hl9Var;
-    }
-
-    public final void a() {
-        hl9 hl9Var = this.a;
-        uj9 uj9Var = hl9Var.R3;
-        if (uj9Var != null) {
-            uj9Var.g();
-        }
-        hl9Var.p3.onContentChanged();
+    public pk9(xk9 xk9Var) {
+        this.a = xk9Var;
     }
 }

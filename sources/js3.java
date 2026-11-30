@@ -1,50 +1,35 @@
 // default package
 
-import android.R;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class js3 {
-    public static final int[] a = {R.attr.state_checked};
-    public static final int[] b = new int[0];
+public final /* synthetic */ class js3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ks3 b;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            return;
-        }
-        int[] state = drawable.getState();
-        if (state == null || state.length == 0) {
-            drawable.setState(a);
-        } else {
-            drawable.setState(b);
-        }
-        drawable.setState(state);
+    public /* synthetic */ js3(ks3 ks3Var, byte b) {
+        this.a = b;
+        this.b = ks3Var;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i == 3) {
-            return PorterDuff.Mode.SRC_OVER;
-        }
-        if (i == 5) {
-            return PorterDuff.Mode.SRC_IN;
-        }
-        if (i == 9) {
-            return PorterDuff.Mode.SRC_ATOP;
-        }
-        switch (i) {
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ks3 ks3Var = this.b;
+        switch (b) {
+            case 0:
+                if (ks3Var.L > 0) {
+                    ks3Var.dualToggleShape();
+                    try {
+                        ks3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
             default:
-                return mode;
+                ks3Var.focusToPoint((int) ks3Var.J, (int) ks3Var.K);
+                break;
         }
     }
 }

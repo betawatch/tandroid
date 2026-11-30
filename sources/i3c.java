@@ -1,53 +1,45 @@
 // default package
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class i3c extends na9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ o3c c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class i3c extends BroadcastReceiver {
+    public j3c a;
+    public final /* synthetic */ j3c b;
 
-    public i3c(o3c o3cVar, int i, long j) {
-        this.c = o3cVar;
-        this.a = i;
-        this.b = j;
+    public i3c(j3c j3cVar, j3c j3cVar2) {
+        this.b = j3cVar;
+        this.a = j3cVar2;
     }
 
-    @Override // na9
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            hm.t1(editText);
-            editText.clearFocus();
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    @Override // na9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        o3c o3cVar = this.c;
-        o3cVar.o();
-        v66 v66Var = (v66) recyclerView.getLayoutManager();
-        if (v66Var == null || v66Var.M0() < o3cVar.s.c.size() - 3) {
+    @Override // android.content.BroadcastReceiver
+    public final synchronized void onReceive(Context context, Intent intent) {
+        j3c j3cVar = this.a;
+        if (j3cVar == null) {
             return;
         }
-        if (o3cVar.i()) {
-            o3cVar.j();
-            return;
+        if (j3cVar.d()) {
+            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+            }
+            j3c j3cVar2 = this.a;
+            j3cVar2.d.e.schedule(j3cVar2, 0L, TimeUnit.SECONDS);
+            context.unregisterReceiver(this);
+            this.a = null;
         }
-        boolean z = o3cVar.d;
-        int i3 = this.a;
-        if (z) {
-            ye7.t1(i3).G1().g(false);
-            return;
-        }
-        s1c s1cVar = ye7.t1(i3).h4;
-        long j = -this.b;
-        if (s1cVar.e(j)) {
-            return;
-        }
-        s1cVar.o(j);
     }
 }

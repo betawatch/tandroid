@@ -1,86 +1,64 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
+import android.content.Context;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class f41 extends Binder {
-    public final kq5 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class f41 extends ju3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ h41 G;
 
-    public f41(List list) {
-        this.a = kq5.q(list);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f41(h41 h41Var, Context context, String str, int i, kqb kqbVar, byte b) {
+        super(context, str, false, false, i, kqbVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = h41Var;
+                super(context, str, true, false, i, kqbVar);
+                break;
+            default:
+                this.G = h41Var;
+                break;
+        }
     }
 
-    public static kq5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof f41) {
-            return ((f41) iBinder).a;
-        }
-        hq5 p = kq5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        kq5 kq5Var = this.a;
-        int size = kq5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() >= o61.a) {
-                    i3 = 2;
+    @Override // ju3
+    public final void a(boolean z) {
+        va vaVar;
+        va vaVar2;
+        byte b = this.F;
+        h41 h41Var = this.G;
+        switch (b) {
+            case 0:
+                if (z && (vaVar = h41Var.a) != null) {
+                    vaVar.B0(2);
                     break;
                 }
-                parcel2.writeInt(1);
-                parcel2.writeBundle((Bundle) kq5Var.get(readInt));
-                readInt++;
-            } else {
                 break;
-            }
+            default:
+                if (z && (vaVar2 = h41Var.a) != null) {
+                    vaVar2.B0(3);
+                    break;
+                }
+                break;
         }
-        parcel2.writeInt(i3);
-        return true;
+    }
+
+    @Override // ju3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        h41 h41Var = this.G;
+        switch (b) {
+            case 0:
+                h41Var.n.c(h41Var.s.getText().toString(), h41Var.w.getText().toString());
+                h41Var.e0(true);
+                break;
+            default:
+                h41Var.n.c(h41Var.s.getText().toString(), h41Var.w.getText().toString());
+                h41Var.e0(true);
+                break;
+        }
     }
 }

@@ -1,117 +1,21 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bvb {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final Object p = new Object();
-    public static final dv6 q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public Object a = p;
-    public dv6 b = q;
-    public Object c;
-    public long d;
-    public long e;
-    public long f;
-    public boolean g;
-    public boolean h;
-    public xu6 i;
-    public boolean j;
-    public long k;
-    public long l;
-    public int m;
-    public int n;
-    public long o;
+public final class bvb extends vp4 {
+    public final ju6 f;
 
-    static {
-        qu6 qu6Var = new qu6();
-        qu6Var.a = "androidx.media3.common.Timeline";
-        qu6Var.b = Uri.EMPTY;
-        q = qu6Var.a();
-        r = "1";
-        s = "2";
-        t = "3";
-        u = "4";
-        v = "5";
-        w = "6";
-        x = "7";
-        y = "8";
-        z = "9";
-        A = "a";
-        B = "b";
-        C = "c";
-        D = "d";
-        E = "e";
+    public bvb(qub qubVar, ju6 ju6Var) {
+        super(qubVar);
+        this.f = ju6Var;
     }
 
-    public final boolean a() {
-        return this.i != null;
-    }
-
-    public final void b(Object obj, dv6 dv6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, xu6 xu6Var, long j4, long j5, int i, int i2, long j6) {
-        this.a = obj;
-        if (dv6Var == null) {
-            dv6Var = q;
-        }
-        this.b = dv6Var;
-        this.c = obj2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = z2;
-        this.h = z3;
-        this.i = xu6Var;
-        this.k = j4;
-        this.l = j5;
-        this.m = i;
-        this.n = i2;
-        this.o = j6;
-        this.j = false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !bvb.class.equals(obj.getClass())) {
-            return false;
-        }
-        bvb bvbVar = (bvb) obj;
-        return Objects.equals(this.a, bvbVar.a) && Objects.equals(this.b, bvbVar.b) && Objects.equals(this.c, bvbVar.c) && Objects.equals(this.i, bvbVar.i) && this.d == bvbVar.d && this.e == bvbVar.e && this.f == bvbVar.f && this.g == bvbVar.g && this.h == bvbVar.h && this.j == bvbVar.j && this.k == bvbVar.k && this.l == bvbVar.l && this.m == bvbVar.m && this.n == bvbVar.n && this.o == bvbVar.o;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + ((this.a.hashCode() + op7.t3) * 31)) * 31;
-        Object obj = this.c;
-        int hashCode2 = (hashCode + (obj == null ? 0 : obj.hashCode())) * 31;
-        xu6 xu6Var = this.i;
-        int hashCode3 = (hashCode2 + (xu6Var != null ? xu6Var.hashCode() : 0)) * 31;
-        long j = this.d;
-        int i = (hashCode3 + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.e;
-        int i2 = (i + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.f;
-        int i3 = (((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31;
-        long j4 = this.k;
-        int i4 = (i3 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        long j5 = this.l;
-        int i5 = (((((i4 + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31;
-        long j6 = this.o;
-        return i5 + ((int) (j6 ^ (j6 >>> 32)));
+    @Override // vp4, qub
+    public final pub m(int i, pub pubVar, long j) {
+        super.m(i, pubVar, j);
+        ju6 ju6Var = this.f;
+        pubVar.b = ju6Var;
+        eu6 eu6Var = ju6Var.b;
+        return pubVar;
     }
 }

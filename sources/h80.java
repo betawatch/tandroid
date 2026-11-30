@@ -1,43 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h80 implements et7 {
-    public static final h80 a = new h80();
-    public static final vb4 b = new vb4("projectNumber", b10.n(b10.m(cz8.class, new wy(1))));
-    public static final vb4 c = new vb4("messageId", b10.n(b10.m(cz8.class, new wy(2))));
-    public static final vb4 d = new vb4("instanceId", b10.n(b10.m(cz8.class, new wy(3))));
-    public static final vb4 e = new vb4("messageType", b10.n(b10.m(cz8.class, new wy(4))));
-    public static final vb4 f = new vb4("sdkPlatform", b10.n(b10.m(cz8.class, new wy(5))));
-    public static final vb4 g = new vb4("packageName", b10.n(b10.m(cz8.class, new wy(6))));
-    public static final vb4 h = new vb4("collapseKey", b10.n(b10.m(cz8.class, new wy(7))));
-    public static final vb4 i = new vb4("priority", b10.n(b10.m(cz8.class, new wy(8))));
-    public static final vb4 j = new vb4("ttl", b10.n(b10.m(cz8.class, new wy(9))));
-    public static final vb4 k = new vb4("topic", b10.n(b10.m(cz8.class, new wy(10))));
-    public static final vb4 l = new vb4("bulkId", b10.n(b10.m(cz8.class, new wy(11))));
-    public static final vb4 m = new vb4("event", b10.n(b10.m(cz8.class, new wy(12))));
-    public static final vb4 n = new vb4("analyticsLabel", b10.n(b10.m(cz8.class, new wy(13))));
-    public static final vb4 o = new vb4("campaignId", b10.n(b10.m(cz8.class, new wy(14))));
-    public static final vb4 p = new vb4("composerLabel", b10.n(b10.m(cz8.class, new wy(15))));
+public final class h80 extends mz2 {
+    public final String a;
+    public final String b;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        rh7 rh7Var = (rh7) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.g(b, rh7Var.a);
-        ft7Var.a(c, rh7Var.b);
-        ft7Var.a(d, rh7Var.c);
-        ft7Var.a(e, rh7Var.d);
-        ft7Var.a(f, qh7.b);
-        ft7Var.a(g, rh7Var.e);
-        ft7Var.a(h, rh7Var.f);
-        ft7Var.e(i, rh7Var.g);
-        ft7Var.e(j, rh7Var.h);
-        ft7Var.a(k, rh7Var.i);
-        ft7Var.g(l, 0L);
-        ft7Var.a(m, oh7.b);
-        ft7Var.a(n, rh7Var.j);
-        ft7Var.g(o, 0L);
-        ft7Var.a(p, rh7Var.k);
+    public h80(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof mz2)) {
+            return false;
+        }
+        h80 h80Var = (h80) ((mz2) obj);
+        return this.a.equals(h80Var.a) && this.b.equals(h80Var.b);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
+        sb.append(this.a);
+        sb.append(", value=");
+        return b00.k(sb, this.b, "}");
     }
 }

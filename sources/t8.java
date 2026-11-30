@@ -12,37 +12,37 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class t8 extends TextView {
     public final /* synthetic */ byte a = 6;
     public final Object b;
     public final Object c;
 
-    public t8(Activity activity, mmc mmcVar) {
+    public t8(Activity activity, bmc bmcVar) {
         super(activity);
         this.b = new RectF();
-        this.c = mmcVar;
-        mmcVar.a(this);
-        setText(nd6.M0(2131742923, null));
-        setContentDescription(nd6.M0(2131742923, null));
+        this.c = bmcVar;
+        bmcVar.a(this);
+        setText(sc6.M0(2131742947, null));
+        setContentDescription(sc6.M0(2131742947, null));
         setTextColor(-1);
-        setTypeface(hm.o());
-        setPadding(hm.L(14.0f), hm.L(4.0f), hm.L(14.0f), hm.L(4.0f));
+        setTypeface(gl.o());
+        setPadding(gl.M(14.0f), gl.M(4.0f), gl.M(14.0f), gl.M(4.0f));
     }
 
     public final void a() {
-        uc6 uc6Var = (uc6) this.c;
-        d86 d86Var = (d86) this.b;
-        if (d86Var == null || uc6Var == null) {
+        zb6 zb6Var = (zb6) this.c;
+        i76 i76Var = (i76) this.b;
+        if (i76Var == null || zb6Var == null) {
             return;
         }
-        d86Var.rewind();
+        i76Var.rewind();
         if (getLayout() != null && getLayout().getText() != null) {
-            d86Var.e(getLayout(), 0, getPaddingLeft(), getPaddingTop());
-            getLayout().getSelectionPath(0, getLayout().getText().length(), d86Var);
+            i76Var.e(getLayout(), 0, getPaddingLeft(), getPaddingTop());
+            getLayout().getSelectionPath(0, getLayout().getText().length(), i76Var);
         }
-        uc6Var.k();
+        zb6Var.k();
     }
 
     @Override // android.view.View
@@ -53,42 +53,42 @@ public final class t8 extends TextView {
         switch (b) {
             case 1:
                 Paint paint = (Paint) obj2;
-                int L = hm.L(1.0f) + (getHeight() / 2);
-                int max = Math.max(1, hm.L(0.66f));
+                int M = gl.M(1.0f) + (getHeight() / 2);
+                int max = Math.max(1, gl.M(0.66f));
                 Layout layout = getLayout();
                 if (layout != null) {
-                    paint.setColor(brb.p1(0.45f, brb.v0(brb.y6, ((gs0) obj).a0.c)));
-                    float f = L;
+                    paint.setColor(pqb.p1(0.45f, pqb.v0(pqb.y6, ((gr0) obj).a0.c)));
+                    float f = M;
                     float f2 = max / 2.0f;
                     float f3 = f - f2;
                     float f4 = f + f2;
-                    canvas.drawRect(0.0f, f3, (getWidth() - (layout.getLineWidth(0) + hm.L(16.0f))) / 2.0f, f4, paint);
-                    canvas.drawRect(((layout.getLineWidth(0) + getWidth()) + hm.L(16.0f)) / 2.0f, f3, getWidth(), f4, paint);
+                    canvas.drawRect(0.0f, f3, (getWidth() - (layout.getLineWidth(0) + gl.M(16.0f))) / 2.0f, f4, paint);
+                    canvas.drawRect(((layout.getLineWidth(0) + getWidth()) + gl.M(16.0f)) / 2.0f, f3, getWidth(), f4, paint);
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 2:
                 Paint paint2 = (Paint) obj2;
-                int L2 = hm.L(1.0f) + (getHeight() / 2);
-                int max2 = Math.max(1, hm.L(0.66f));
+                int M2 = gl.M(1.0f) + (getHeight() / 2);
+                int max2 = Math.max(1, gl.M(0.66f));
                 Layout layout2 = getLayout();
                 if (layout2 != null) {
-                    paint2.setColor(brb.p1(0.45f, brb.v0(brb.y6, (wqb) obj)));
-                    float f5 = L2;
+                    paint2.setColor(pqb.p1(0.45f, pqb.v0(pqb.y6, (kqb) obj)));
+                    float f5 = M2;
                     float f6 = max2 / 2.0f;
                     float f7 = f5 - f6;
                     float f8 = f5 + f6;
-                    canvas.drawRect(0.0f, f7, (getWidth() - (layout2.getLineWidth(0) + hm.L(16.0f))) / 2.0f, f8, paint2);
-                    canvas.drawRect(((layout2.getLineWidth(0) + getWidth()) + hm.L(16.0f)) / 2.0f, f7, getWidth(), f8, paint2);
+                    canvas.drawRect(0.0f, f7, (getWidth() - (layout2.getLineWidth(0) + gl.M(16.0f))) / 2.0f, f8, paint2);
+                    canvas.drawRect(((layout2.getLineWidth(0) + getWidth()) + gl.M(16.0f)) / 2.0f, f7, getWidth(), f8, paint2);
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 8:
                 Paint paint3 = (Paint) obj2;
-                int i = brb.z6;
-                j66 j66Var = ((h66) obj).e;
-                int i2 = j66.R2;
-                paint3.setColor(brb.p1(0.8f, brb.v0(i, j66Var.J0)));
+                int i = pqb.z6;
+                o56 o56Var = ((m56) obj).e;
+                int i2 = o56.R2;
+                paint3.setColor(pqb.p1(0.8f, pqb.v0(i, o56Var.J0)));
                 paint3.setStyle(Paint.Style.STROKE);
                 paint3.setStrokeWidth(1.0f);
                 float height = getHeight() / 2.0f;
@@ -98,8 +98,8 @@ public final class t8 extends TextView {
                     i3 = Math.max(i3, (int) layout3.getLineWidth(i4));
                 }
                 float f9 = i3 / 2.0f;
-                canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f9) - hm.L(8.0f), height, paint3);
-                canvas.drawLine((getWidth() / 2.0f) + f9 + hm.L(8.0f), height, getWidth(), height, paint3);
+                canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f9) - gl.M(8.0f), height, paint3);
+                canvas.drawLine((getWidth() / 2.0f) + f9 + gl.M(8.0f), height, getWidth(), height, paint3);
                 super.dispatchDraw(canvas);
                 break;
             default:
@@ -118,7 +118,7 @@ public final class t8 extends TextView {
                 super.draw(canvas);
                 break;
             case 7:
-                ((tt5) obj).h.draw(canvas);
+                ((ys5) obj).h.draw(canvas);
                 super.draw(canvas);
                 break;
             default:
@@ -132,7 +132,7 @@ public final class t8 extends TextView {
         switch (this.a) {
             case 11:
                 super.onDetachedFromWindow();
-                ((uc6) this.c).b = -1L;
+                ((zb6) this.c).b = -1L;
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -150,9 +150,9 @@ public final class t8 extends TextView {
             case 0:
                 super.onDraw(canvas);
                 if (((u8) obj).x) {
-                    RectF rectF = hm.P;
+                    RectF rectF = gl.P;
                     rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ((ff1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF, null);
+                    ((he1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF, null);
                     invalidate();
                     break;
                 }
@@ -165,57 +165,57 @@ public final class t8 extends TextView {
                 break;
             case 3:
                 Paint paint = (Paint) obj2;
-                paint.setColor(brb.v0(brb.Fi, ((o22) obj).J0));
-                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - hm.L(14.0f), getWidth(), hm.L(14.0f) + (getHeight() / 2.0f), hm.L(14.0f), hm.L(14.0f), paint);
+                paint.setColor(pqb.v0(pqb.Fi, ((s12) obj).J0));
+                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - gl.M(14.0f), getWidth(), gl.M(14.0f) + (getHeight() / 2.0f), gl.M(14.0f), gl.M(14.0f), paint);
                 super.onDraw(canvas);
                 break;
             case 4:
                 Paint paint2 = (Paint) obj2;
-                paint2.setColor(((dp2) obj).getThemedColor(brb.Fi));
-                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - hm.L(14.0f), getWidth(), hm.L(14.0f) + (getHeight() / 2.0f), hm.L(14.0f), hm.L(14.0f), paint2);
+                paint2.setColor(((go2) obj).getThemedColor(pqb.Fi));
+                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - gl.M(14.0f), getWidth(), gl.M(14.0f) + (getHeight() / 2.0f), gl.M(14.0f), gl.M(14.0f), paint2);
                 super.onDraw(canvas);
                 break;
             case 5:
                 Paint paint3 = (Paint) obj2;
-                paint3.setColor(brb.v0(brb.Fi, ((xz2) obj).J0));
-                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - hm.L(14.0f), getWidth(), (getHeight() / 2.0f) + hm.L(14.0f), hm.L(14.0f), hm.L(14.0f), paint3);
+                paint3.setColor(pqb.v0(pqb.Fi, ((az2) obj).J0));
+                canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - gl.M(14.0f), getWidth(), (getHeight() / 2.0f) + gl.M(14.0f), gl.M(14.0f), gl.M(14.0f), paint3);
                 super.onDraw(canvas);
                 break;
             case 6:
                 RectF rectF2 = (RectF) obj2;
                 rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                mmc mmcVar = (mmc) obj;
-                mmcVar.d(((View) getParent()).getX() + getX(), ((View) getParent()).getY() + getY());
-                canvas.drawRoundRect(rectF2, hm.L(16.0f), hm.L(16.0f), mmcVar.b());
+                bmc bmcVar = (bmc) obj;
+                bmcVar.d(((View) getParent()).getX() + getX(), ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, gl.M(16.0f), gl.M(16.0f), bmcVar.b());
                 super.onDraw(canvas);
                 break;
             case 7:
                 super.onDraw(canvas);
-                RectF rectF3 = hm.P;
+                RectF rectF3 = gl.P;
                 rectF3.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((ff1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF3, null);
+                ((he1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF3, null);
                 invalidate();
                 break;
             case 9:
-                RectF rectF4 = hm.P;
+                RectF rectF4 = gl.P;
                 rectF4.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                 Paint[] paintArr = (Paint[]) obj2;
-                mq8 mq8Var = (mq8) obj;
-                paintArr[mq8Var.y].setAlpha(op7.d4);
-                canvas.drawRoundRect(rectF4, hm.L(6.0f), hm.L(6.0f), paintArr[mq8Var.y]);
-                float f = mq8Var.x;
-                if (f > 0.0f && (i = mq8Var.y + 1) < paintArr.length) {
+                fq8 fq8Var = (fq8) obj;
+                paintArr[fq8Var.y].setAlpha(ep7.d4);
+                canvas.drawRoundRect(rectF4, gl.M(6.0f), gl.M(6.0f), paintArr[fq8Var.y]);
+                float f = fq8Var.x;
+                if (f > 0.0f && (i = fq8Var.y + 1) < paintArr.length) {
                     paintArr[i].setAlpha((int) (f * 255.0f));
-                    canvas.drawRoundRect(rectF4, hm.L(6.0f), hm.L(6.0f), paintArr[mq8Var.y + 1]);
+                    canvas.drawRoundRect(rectF4, gl.M(6.0f), gl.M(6.0f), paintArr[fq8Var.y + 1]);
                 }
                 super.onDraw(canvas);
                 break;
             case 10:
                 Paint paint4 = (Paint) obj2;
-                ml0 ml0Var = ((cp9) obj).y;
-                if (ml0Var != null && ml0Var.c > 0 && ml0Var.d == 0 && !ml0Var.e) {
+                mk0 mk0Var = ((so9) obj).y;
+                if (mk0Var != null && mk0Var.c > 0 && mk0Var.d == 0 && !mk0Var.e) {
                     paint4.setColor(getCurrentTextColor());
-                    canvas.drawCircle(getWidth() / 2.0f, getBaseline() - (getTextSize() * 0.35f), hm.N(4.3f) / 2.0f, paint4);
+                    canvas.drawCircle(getWidth() / 2.0f, getBaseline() - (getTextSize() * 0.35f), gl.O(4.3f) / 2.0f, paint4);
                     break;
                 } else {
                     super.onDraw(canvas);
@@ -229,11 +229,11 @@ public final class t8 extends TextView {
     public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 7:
-                if (View.MeasureSpec.getSize(i) <= hm.L(260.0f)) {
+                if (View.MeasureSpec.getSize(i) <= gl.M(260.0f)) {
                     super.onMeasure(i, i2);
                     break;
                 } else {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(320.0f), TLObject.FLAG_30), i2);
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(320.0f), TLObject.FLAG_30), i2);
                     break;
                 }
             case 11:
@@ -264,17 +264,17 @@ public final class t8 extends TextView {
                 u8 u8Var = (u8) obj2;
                 u8Var.b.setBounds(0, 0, i, i2);
                 u8Var.b.setCornerRadius(Math.min(i, i2) / 2.0f);
-                ((ff1) obj).f = i;
+                ((he1) obj).f = i;
                 break;
             case 7:
                 super.onSizeChanged(i, i2, i3, i4);
-                tt5 tt5Var = (tt5) obj2;
-                tt5Var.h.setBounds(0, 0, i, i2);
-                tt5Var.h.setCornerRadius(Math.min(i, i2) / 2.0f);
-                ((ff1) obj).f = i;
+                ys5 ys5Var = (ys5) obj2;
+                ys5Var.h.setBounds(0, 0, i, i2);
+                ys5Var.h.setCornerRadius(Math.min(i, i2) / 2.0f);
+                ((he1) obj).f = i;
                 break;
             case 9:
-                boolean z = ((mq8) obj2).E;
+                boolean z = ((fq8) obj2).E;
                 Paint[] paintArr = (Paint[]) obj;
                 super.onSizeChanged(i, i2, i3, i4);
                 for (int i7 = 0; i7 < paintArr.length; i7++) {
@@ -320,8 +320,8 @@ public final class t8 extends TextView {
     public final void setTextColor(int i) {
         switch (this.a) {
             case 11:
-                super.setTextColor(brb.p1(0.2f, i));
-                ((uc6) this.c).g(brb.p1(0.03f, i), brb.p1(0.175f, i), brb.p1(0.2f, i), brb.p1(0.45f, i));
+                super.setTextColor(pqb.p1(0.2f, i));
+                ((zb6) this.c).g(pqb.p1(0.03f, i), pqb.p1(0.175f, i), pqb.p1(0.2f, i), pqb.p1(0.45f, i));
                 break;
             default:
                 super.setTextColor(i);
@@ -330,10 +330,10 @@ public final class t8 extends TextView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(mq8 mq8Var, Context context) {
+    public t8(fq8 fq8Var, Context context) {
         super(context);
-        this.c = mq8Var;
-        this.b = new Paint[mq8Var.f.length];
+        this.c = fq8Var;
+        this.b = new Paint[fq8Var.f.length];
         int i = 0;
         while (true) {
             Paint[] paintArr = (Paint[]) this.b;
@@ -346,83 +346,83 @@ public final class t8 extends TextView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(cp9 cp9Var, Context context) {
+    public t8(so9 so9Var, Context context) {
         super(context);
-        this.c = cp9Var;
+        this.c = so9Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(xz2 xz2Var, Context context) {
+    public t8(az2 az2Var, Context context) {
         super(context);
-        this.c = xz2Var;
+        this.c = az2Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(dp2 dp2Var, Context context) {
+    public t8(go2 go2Var, Context context) {
         super(context);
-        this.c = dp2Var;
+        this.c = go2Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(tt5 tt5Var, Context context) {
+    public t8(ys5 ys5Var, Context context) {
         super(context);
-        this.c = tt5Var;
-        ff1 ff1Var = new ff1();
-        this.b = ff1Var;
-        ff1Var.k = false;
-        ff1Var.m = 2.0f;
+        this.c = ys5Var;
+        he1 he1Var = new he1();
+        this.b = he1Var;
+        he1Var.k = false;
+        he1Var.m = 2.0f;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public t8(u8 u8Var, Context context) {
         super(context);
         this.c = u8Var;
-        ff1 ff1Var = new ff1();
-        this.b = ff1Var;
-        ff1Var.k = false;
-        ff1Var.m = 2.0f;
+        he1 he1Var = new he1();
+        this.b = he1Var;
+        he1Var.k = false;
+        he1Var.m = 2.0f;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(gs0 gs0Var, Context context) {
+    public t8(gr0 gr0Var, Context context) {
         super(context);
-        this.c = gs0Var;
+        this.c = gr0Var;
         this.b = new Paint(1);
     }
 
     public t8(Context context) {
         super(context);
-        d86 d86Var = new d86(true);
-        this.b = d86Var;
-        uc6 uc6Var = new uc6();
-        this.c = uc6Var;
-        uc6Var.l(d86Var);
-        uc6Var.u = 0.65f;
-        uc6Var.j(4.0f);
-        setBackground(uc6Var);
+        i76 i76Var = new i76(true);
+        this.b = i76Var;
+        zb6 zb6Var = new zb6();
+        this.c = zb6Var;
+        zb6Var.l(i76Var);
+        zb6Var.u = 0.65f;
+        zb6Var.j(4.0f);
+        setBackground(zb6Var);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(Context context, wqb wqbVar) {
+    public t8(Context context, kqb kqbVar) {
         super(context);
-        this.c = wqbVar;
+        this.c = kqbVar;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(h66 h66Var, Context context) {
+    public t8(m56 m56Var, Context context) {
         super(context);
-        this.c = h66Var;
+        this.c = m56Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t8(o22 o22Var, Context context) {
+    public t8(s12 s12Var, Context context) {
         super(context);
-        this.c = o22Var;
+        this.c = s12Var;
         this.b = new Paint(1);
     }
 }

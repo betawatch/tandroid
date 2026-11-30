@@ -1,25 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class hs5 extends gy2 {
-    public Object a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ bnf c;
+public final class hs5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
     public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hs5(bnf bnfVar, gy2 gy2Var) {
-        super(gy2Var);
-        this.c = bnfVar;
+    public hs5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.A(null, this);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final /* bridge */ /* synthetic */ Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i != this.b) {
+            this.d = this.a + i;
+            return i;
+        }
+        if (this.c) {
+            this.c = false;
+            return i;
+        }
+        kr5.n();
+        return 0;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

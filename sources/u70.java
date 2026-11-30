@@ -1,13 +1,20 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class u70 implements us7 {
+    public static final u70 a = new u70();
+    public static final ob4 b = ob4.c("eventType");
+    public static final ob4 c = ob4.c("sessionData");
+    public static final ob4 d = ob4.c("applicationInfo");
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class u70 implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        hca hcaVar = (hca) obj;
+        vs7 vs7Var = (vs7) obj2;
+        hcaVar.getClass();
+        vs7Var.a(b, s54.b);
+        vs7Var.a(c, hcaVar.a);
+        vs7Var.a(d, hcaVar.b);
     }
 }

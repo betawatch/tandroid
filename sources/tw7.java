@@ -1,90 +1,38 @@
 // default package
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class tw7 implements hu3, igd {
-    public final /* synthetic */ byte a = 0;
-    public String b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class tw7 extends TextView {
+    public final /* synthetic */ uw7 a;
 
-    public tw7(String str) {
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tw7(uw7 uw7Var, Context context, int i) {
+        super(context);
+        this.a = uw7Var;
     }
 
-    @Override // hu3
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // hu3
-    public final int h(int i) {
-        return -1;
-    }
-
-    @Override // hu3
-    public final boolean i(int i) {
-        return false;
-    }
-
-    @Override // hu3
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // hu3
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            default:
-                return super.toString();
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        uw7 uw7Var = this.a;
+        if (uw7Var.e.getAdapter() instanceof r14) {
+            ((r14) uw7Var.e.getAdapter()).getClass();
         }
     }
 
-    @Override // igd
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.b;
-        ContentResolver contentResolver = ied.g.getContentResolver();
-        Uri uri = ppf.a;
-        synchronized (ppf.class) {
-            ppf.c(contentResolver);
-            obj = ppf.k;
+    @Override // android.widget.TextView, android.view.View
+    public final void setSelected(boolean z) {
+        super.setSelected(z);
+        Drawable background = getBackground();
+        uw7 uw7Var = this.a;
+        if (background != null) {
+            pqb.F1(background, uw7Var.b(z ? 0.1f : 0.05f), true);
         }
-        HashMap hashMap = ppf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) ppf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = ppf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (ppf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!ppf.d.matcher(b).matches()) {
-                    Log.w("Gservices", b10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
-                }
-                ppf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            ppf.e(obj, hashMap, str, bool);
-            z = z2;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    public /* synthetic */ tw7() {
+        setTextColor(uw7Var.b(z ? 0.8f : 0.6f));
     }
 }

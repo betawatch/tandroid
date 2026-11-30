@@ -1,161 +1,243 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ff5 extends t99 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public vf4 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ gf5 r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ff5 implements jv3 {
+    public final z1a a;
+    public String b;
+    public o4c c;
+    public ef5 d;
+    public boolean e;
+    public long l;
+    public final boolean[] f = new boolean[3];
+    public final il7 g = new il7(32);
+    public final il7 h = new il7(33);
+    public final il7 i = new il7(34);
+    public final il7 j = new il7(39);
+    public final il7 k = new il7(40);
+    public long m = -9223372036854775807L;
+    public final b08 n = new b08();
 
-    public ff5(gf5 gf5Var, Context context) {
-        this.r = gf5Var;
-        this.c = context;
-        C(true);
+    public ff5(z1a z1aVar) {
+        this.a = z1aVar;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return d(xa9Var.b()) == 0;
-    }
-
-    public final void E(String str) {
-        gf5 gf5Var = this.r;
-        if (gf5Var.O) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            u99 u99Var = gf5Var.d;
-            if (isEmpty) {
-                u99Var.setBackground(null);
-            } else {
-                asb.h(brb.d6, gf5Var.getResourceProvider(), u99Var);
+    public final void a(int i, int i2, long j, long j2) {
+        ko koVar = this.a.d;
+        ef5 ef5Var = this.d;
+        boolean z = this.e;
+        if (ef5Var.j && ef5Var.g) {
+            ef5Var.m = ef5Var.c;
+            ef5Var.j = false;
+        } else if (ef5Var.h || ef5Var.g) {
+            if (z && ef5Var.i) {
+                ef5Var.a(i + ((int) (j - ef5Var.b)));
+            }
+            ef5Var.k = ef5Var.b;
+            ef5Var.l = ef5Var.e;
+            ef5Var.m = ef5Var.c;
+            ef5Var.i = true;
+        }
+        if (!this.e) {
+            il7 il7Var = this.g;
+            il7Var.b(i2);
+            il7 il7Var2 = this.h;
+            il7Var2.b(i2);
+            il7 il7Var3 = this.i;
+            il7Var3.b(i2);
+            if (il7Var.c && il7Var2.c && il7Var3.c) {
+                String str = this.b;
+                int i3 = il7Var.e;
+                byte[] bArr = new byte[il7Var2.e + i3 + il7Var3.e];
+                System.arraycopy(il7Var.d, 0, bArr, 0, i3);
+                System.arraycopy(il7Var2.d, 0, bArr, il7Var.e, il7Var2.e);
+                System.arraycopy(il7Var3.d, 0, bArr, il7Var.e + il7Var2.e, il7Var3.e);
+                String str2 = null;
+                nl7 i4 = oid.i(il7Var2.d, 3, il7Var2.e, null);
+                kl7 kl7Var = i4.b;
+                if (kl7Var != null) {
+                    str2 = al2.a(kl7Var.a, kl7Var.c, kl7Var.d, kl7Var.f, kl7Var.b, kl7Var.e);
+                }
+                hp4 hp4Var = new hp4();
+                hp4Var.a = str;
+                hp4Var.r = lh7.n("video/mp2t");
+                hp4Var.s = lh7.n("video/hevc");
+                hp4Var.k = str2;
+                hp4Var.z = i4.e;
+                hp4Var.A = i4.f;
+                hp4Var.C = i4.g;
+                hp4Var.D = i4.h;
+                hp4Var.K = new km2(i4.k, i4.l, i4.m, null, i4.c + 8, i4.d + 8);
+                hp4Var.H = i4.i;
+                hp4Var.u = i4.j;
+                hp4Var.L = i4.a + 1;
+                hp4Var.v = Collections.singletonList(bArr);
+                ip4 ip4Var = new ip4(hp4Var);
+                this.c.g(ip4Var);
+                int i5 = ip4Var.v;
+                yye.p(i5 != -1);
+                koVar.l(i5);
+                this.e = true;
             }
         }
-        if (this.n != 0) {
-            gf5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
+        il7 il7Var4 = this.j;
+        boolean b = il7Var4.b(i2);
+        b08 b08Var = this.n;
+        if (b) {
+            b08Var.L(oid.m(il7Var4.e, il7Var4.d), il7Var4.d);
+            b08Var.O(5);
+            koVar.a(j2, b08Var);
         }
-        vf4 vf4Var = this.f;
-        if (vf4Var != null) {
-            hm.r(vf4Var);
-            this.f = null;
+        il7 il7Var5 = this.k;
+        if (il7Var5.b(i2)) {
+            b08Var.L(oid.m(il7Var5.e, il7Var5.d), il7Var5.d);
+            b08Var.O(5);
+            koVar.a(j2, b08Var);
         }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        v5b v5bVar = gf5Var.b;
-        if (isEmpty2) {
-            v5bVar.setVisibility(8);
-            gf5Var.b.e(false, true);
-            return;
-        }
-        int visibility = v5bVar.getVisibility();
-        v5b v5bVar2 = gf5Var.b;
-        if (visibility != 0) {
-            v5bVar2.setVisibility(0);
-            gf5Var.b.e(true, false);
-        } else {
-            v5bVar2.e(true, true);
-        }
-        vf4 vf4Var2 = new vf4(this, str, (byte) 29);
-        this.f = vf4Var2;
-        hm.d3(vf4Var2, 300L);
     }
 
-    @Override // aa9
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
+    @Override // jv3
+    public final void b(b08 b08Var) {
+        int i;
+        this.c.getClass();
+        String str = xec.a;
+        while (b08Var.a() > 0) {
+            int i2 = b08Var.b;
+            int i3 = b08Var.c;
+            byte[] bArr = b08Var.a;
+            this.l += b08Var.a();
+            this.c.e(b08Var.a(), b08Var);
+            while (i2 < i3) {
+                int b = oid.b(bArr, i2, i3, this.f);
+                if (b == i3) {
+                    c(i2, i3, bArr);
+                    return;
+                }
+                int i4 = (bArr[b + 3] & 126) >> 1;
+                if (b <= 0 || bArr[b - 1] != 0) {
+                    i = 3;
+                } else {
+                    b--;
+                    i = 4;
+                }
+                int i5 = b;
+                int i6 = i;
+                int i7 = i5 - i2;
+                if (i7 > 0) {
+                    c(i2, i5, bArr);
+                }
+                int i8 = i3 - i5;
+                long j = this.l - i8;
+                a(i8, i7 < 0 ? -i7 : 0, j, this.m);
+                i(i8, i4, j, this.m);
+                i2 = i5 + i6;
+            }
+        }
     }
 
-    @Override // aa9
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
+    public final void c(int i, int i2, byte[] bArr) {
+        ef5 ef5Var = this.d;
+        if (ef5Var.f) {
+            int i3 = ef5Var.d;
+            int i4 = (i + 2) - i3;
+            if (i4 < i2) {
+                ef5Var.g = (bArr[i4] & 128) != 0;
+                ef5Var.f = false;
+            } else {
+                ef5Var.d = (i2 - i) + i3;
+            }
         }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
+        if (!this.e) {
+            this.g.a(i, i2, bArr);
+            this.h.a(i, i2, bArr);
+            this.i.a(i, i2, bArr);
         }
-        return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
+        this.j.a(i, i2, bArr);
+        this.k.a(i, i2, bArr);
     }
 
-    @Override // aa9
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
+    @Override // jv3
+    public final void d() {
+        this.l = 0L;
+        this.m = -9223372036854775807L;
+        oid.a(this.f);
+        this.g.c();
+        this.h.c();
+        this.i.c();
+        this.j.c();
+        this.k.c();
+        this.a.d.d(0);
+        ef5 ef5Var = this.d;
+        if (ef5Var != null) {
+            ef5Var.f = false;
+            ef5Var.g = false;
+            ef5Var.h = false;
+            ef5Var.i = false;
+            ef5Var.j = false;
+        }
     }
 
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z = i > this.d.size();
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        m6b m6bVar = (m6b) xa9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        m6bVar.d(tL_messages_stickerSet, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        gf5 gf5Var = this.r;
-        wqb resourceProvider = gf5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str2 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new kp4(brb.q6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            m6bVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = stickerSet.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + stickerSet.short_name);
-            spannableString2.setSpan(new kp4(brb.q6, resourceProvider), length, lowerCase.length() + length, 0);
-            m6bVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = gf5Var.r;
-        m6bVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : gf5Var.d0(gf5Var.w) != null ? gf5Var.d0(gf5Var.w).id : 0L), false);
+    @Override // jv3
+    public final void f() {
+        this.c.getClass();
+        String str = xec.a;
+        this.a.d.d(0);
+        a(0, 0, this.l, this.m);
+        i(0, 48, this.l, this.m);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        m6b m6bVar;
-        if (i != 0) {
-            int i2 = brb.B6;
-            gf5 gf5Var = this.r;
-            fh5 fh5Var = new fh5(this.c, i2, 21, 0, 0, false, false, gf5Var.getResourceProvider());
-            fh5Var.setText(nd6.M0(gf5Var.O ? 2131752052 : 2131752051, null));
-            m6bVar = fh5Var;
-        } else {
-            m6b m6bVar2 = new m6b(this.c, 3);
-            asb.h(brb.d6, null, m6bVar2);
-            m6bVar = m6bVar2;
+    @Override // jv3
+    public final void g(int i, long j) {
+        this.m = j;
+    }
+
+    @Override // jv3
+    public final void h(p84 p84Var, b9c b9cVar) {
+        b9cVar.a();
+        b9cVar.b();
+        this.b = b9cVar.e;
+        b9cVar.b();
+        o4c e0 = p84Var.e0(b9cVar.d, 2);
+        this.c = e0;
+        this.d = new ef5(e0);
+        this.a.b(p84Var, b9cVar);
+    }
+
+    public final void i(int i, int i2, long j, long j2) {
+        ef5 ef5Var = this.d;
+        boolean z = this.e;
+        ef5Var.g = false;
+        ef5Var.h = false;
+        ef5Var.e = j2;
+        ef5Var.d = 0;
+        ef5Var.b = j;
+        if (i2 >= 32 && i2 != 40) {
+            if (ef5Var.i && !ef5Var.j) {
+                if (z) {
+                    ef5Var.a(i);
+                }
+                ef5Var.i = false;
+            }
+            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
+                ef5Var.h = !ef5Var.j;
+                ef5Var.j = true;
+            }
         }
-        m6bVar.setLayoutParams(new ja9(-1, -2));
-        return new e99(m6bVar);
+        boolean z2 = i2 >= 16 && i2 <= 21;
+        ef5Var.c = z2;
+        ef5Var.f = z2 || i2 <= 9;
+        if (!this.e) {
+            this.g.d(i2);
+            this.h.d(i2);
+            this.i.d(i2);
+        }
+        this.j.d(i2);
+        this.k.d(i2);
+    }
+
+    @Override // jv3
+    public final void e() {
     }
 }

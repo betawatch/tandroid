@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fqa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hqa b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class fqa implements ah7 {
+    public final float a;
+    public final short b;
 
-    public /* synthetic */ fqa(hqa hqaVar, byte b) {
-        this.a = b;
-        this.b = hqaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public fqa(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hqa hqaVar = this.b;
-        switch (b) {
-            case 0:
-                hqaVar.W0 = false;
-                if (!hqaVar.Z0 && hqaVar.X0) {
-                    hqaVar.x(true);
-                    break;
-                }
-                break;
-            case 1:
-                hqaVar.W0 = false;
-                break;
-            case 2:
-                hqaVar.Z0 = false;
-                if (!hqaVar.W0 && hqaVar.X0) {
-                    hqaVar.x(true);
-                    break;
-                }
-                break;
-            default:
-                hqaVar.Z0 = false;
-                break;
+    @Override // ah7
+    public final ip4 a() {
+        return null;
+    }
+
+    @Override // ah7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || fqa.class != obj.getClass()) {
+            return false;
+        }
+        fqa fqaVar = (fqa) obj;
+        return this.a == fqaVar.a && this.b == fqaVar.b;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override // ah7
+    public final void b(pu6 pu6Var) {
     }
 }

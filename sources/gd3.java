@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public class gd3 {
-    public final xa9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.lang.reflect.InvocationTargetException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-    public gd3(xa9 xa9Var, int i, int i2, int i3, int i4) {
-        this.a = xa9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class gd3 extends s2f {
+    public final Object a = new Object();
+    public final ExecutorService b = Executors.newFixedThreadPool(4, new fd3());
+    public volatile Handler c;
+
+    public static Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return fo.c(looper);
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
+            return new Handler(looper);
+        } catch (InvocationTargetException unused2) {
+            return new Handler(looper);
+        }
     }
 }

@@ -1,31 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class d9f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final hnd e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
-
-    public /* synthetic */ d9f(p0f p0fVar) {
-        this.a = p0fVar.a;
-        this.b = p0fVar.b;
-        this.c = p0fVar.c;
-        this.d = p0fVar.d;
-        this.e = (hnd) p0fVar.k;
-        this.f = p0fVar.e;
-        this.g = p0fVar.f;
-        this.h = p0fVar.g;
-        this.i = p0fVar.h;
-        this.j = p0fVar.i;
-        this.k = p0fVar.j;
+public abstract class d9f {
+    public static String a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 }

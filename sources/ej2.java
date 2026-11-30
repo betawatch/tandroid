@@ -1,48 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.app.Activity;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ej2 {
-    public final i4f a;
+public final class ej2 extends LinearLayout {
+    public final /* synthetic */ hj2 a;
 
-    public ej2(i4f i4fVar) {
-        hze.h(i4fVar);
-        this.a = i4fVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ej2(hj2 hj2Var, Activity activity) {
+        super(activity);
+        this.a = hj2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ej2)) {
-            return false;
-        }
-        try {
-            i4f i4fVar = this.a;
-            i4f i4fVar2 = ((ej2) obj).a;
-            oue oueVar = (oue) i4fVar;
-            Parcel R = oueVar.R();
-            sod.c(R, i4fVar2);
-            Parcel Q = oueVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            w3d.k(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            oue oueVar = (oue) this.a;
-            Parcel Q = oueVar.Q(oueVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            w3d.k(e);
-            return 0;
-        }
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.E0();
     }
 }

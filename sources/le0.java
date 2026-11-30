@@ -1,108 +1,213 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class le0 implements Parcelable {
-    public static final Parcelable.Creator<le0> CREATOR = new g41((byte) 4);
-    public final boolean E;
-    public final int[] a;
-    public final ArrayList b;
-    public final int[] c;
-    public final int[] d;
-    public final int e;
-    public final String f;
-    public final int h;
-    public final int n;
-    public final CharSequence r;
-    public final int s;
-    public final CharSequence w;
-    public final ArrayList x;
-    public final ArrayList y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class le0 extends pf0 {
+    @Override // pf0
+    public float getMinDistance() {
+        return 0.1f;
+    }
 
-    public le0(ke0 ke0Var) {
-        int size = ke0Var.a.size();
-        this.a = new int[size * 6];
-        if (!ke0Var.g) {
-            okb.g("Not on back stack");
-            throw null;
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0091  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x01ae A[SYNTHETIC] */
+    @Override // pf0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(Canvas canvas) {
+        float f;
+        float f2;
+        int i;
+        ArrayList arrayList;
+        float f3;
+        int i2;
+        float f4;
+        float f5;
+        float f6;
+        int i3;
+        Canvas canvas2 = canvas;
+        qk1 qk1Var = this.i0;
+        if (qk1Var == null) {
+            return;
         }
-        this.b = new ArrayList(size);
-        this.c = new int[size];
-        this.d = new int[size];
+        float f7 = this.G0;
+        wk1 wk1Var = this.h0;
+        float f8 = wk1Var.l;
+        float f9 = wk1Var.k;
+        float f10 = f7 / (f8 - f9);
+        float f11 = (f9 * f10) - pf0.l1;
+        int i4 = 1;
+        int i5 = this.G - 1;
+        int i6 = 0;
+        int i7 = i5 < 0 ? 0 : i5;
+        int i8 = this.H + 1;
+        if (i8 > ((pk1) qk1Var.d.get(0)).a.length - 1) {
+            i8 = ((pk1) this.i0.d.get(0)).a.length - 1;
+        }
+        int i9 = i8;
+        canvas2.save();
+        float f12 = 0.0f;
+        canvas2.clipRect(this.E0, 0.0f, this.F0, getMeasuredHeight() - this.s);
+        canvas2.save();
+        byte b = this.z0;
+        float f13 = 2.0f;
+        int i10 = 2;
+        float f14 = 1.0f;
+        if (b == 2) {
+            this.g0 = true;
+            this.w0 = 0.0f;
+            q5c q5cVar = this.A0;
+            float f15 = q5cVar.f;
+            f2 = 1.0f - f15;
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, q5cVar.d, q5cVar.e);
+        } else if (b == 1) {
+            q5c q5cVar2 = this.A0;
+            f2 = q5cVar2.f;
+            canvas2.scale(f2, 1.0f, q5cVar2.d, q5cVar2.e);
+        } else {
+            f = 1.0f;
+            i = 0;
+            while (true) {
+                arrayList = this.d;
+                if (i < arrayList.size()) {
+                    canvas.restore();
+                    canvas.restore();
+                    return;
+                }
+                me0 me0Var = (me0) arrayList.get(i);
+                boolean z = me0Var.n;
+                float[] fArr = me0Var.k;
+                float f16 = f14;
+                Paint paint = me0Var.r;
+                int i11 = i4;
+                Paint paint2 = me0Var.c;
+                if (z || me0Var.o != f12) {
+                    float[] fArr2 = this.i0.b;
+                    f3 = f13;
+                    float f17 = fArr2.length < i10 ? f16 : fArr2[i11] * f10;
+                    long[] jArr = me0Var.a.a;
+                    float f18 = me0Var.o;
+                    i2 = i;
+                    int i12 = i6;
+                    float f19 = f12;
+                    float f20 = f19;
+                    int i13 = i12;
+                    int i14 = i7;
+                    while (i14 <= i9) {
+                        float f21 = f19;
+                        float f22 = ((this.i0.b[i14] * f10) + (f17 / f3)) - f11;
+                        float f23 = f10;
+                        float f24 = f11;
+                        float measuredHeight = (getMeasuredHeight() - this.s) - (((jArr[i14] / this.w) * f18) * ((getMeasuredHeight() - this.s) - pf0.o1));
+                        if (i14 == this.t0 && this.v0) {
+                            f20 = measuredHeight;
+                            i12 = i11;
+                            f19 = f22;
+                        } else {
+                            fArr[i13] = f22;
+                            fArr[i13 + 1] = measuredHeight;
+                            int i15 = i13 + 3;
+                            fArr[i13 + 2] = f22;
+                            i13 += 4;
+                            fArr[i15] = getMeasuredHeight() - this.s;
+                            f19 = f21;
+                        }
+                        i14++;
+                        f10 = f23;
+                        f11 = f24;
+                    }
+                    float f25 = f19;
+                    f4 = f10;
+                    f5 = f11;
+                    Paint paint3 = (i12 != 0 || this.g0) ? paint : paint2;
+                    paint3.setStrokeWidth(f17);
+                    if (i12 != 0) {
+                        paint.setColor(en2.f(f16 - this.w0, me0Var.m, me0Var.s));
+                    }
+                    if (this.g0) {
+                        f6 = 0.0f;
+                        paint.setColor(en2.f(0.0f, me0Var.m, me0Var.s));
+                    } else {
+                        f6 = 0.0f;
+                    }
+                    int i16 = (int) (255.0f * f);
+                    paint3.setAlpha(i16);
+                    i3 = 0;
+                    canvas2.drawLines(fArr, 0, i13, paint3);
+                    if (i12 != 0) {
+                        paint2.setStrokeWidth(f17);
+                        paint2.setAlpha(i16);
+                        canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
+                        paint2.setAlpha(ep7.d4);
+                    }
+                } else {
+                    i2 = i;
+                    f4 = f10;
+                    f5 = f11;
+                    i3 = i6;
+                    f6 = f12;
+                    f3 = f13;
+                }
+                i = i2 + 1;
+                canvas2 = canvas;
+                i6 = i3;
+                f12 = f6;
+                f14 = f16;
+                i4 = i11;
+                f13 = f3;
+                f10 = f4;
+                f11 = f5;
+                i10 = 2;
+            }
+        }
+        f = f2;
+        i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i < arrayList.size()) {
+            }
+            i = i2 + 1;
+            canvas2 = canvas;
+            i6 = i3;
+            f12 = f6;
+            f14 = f16;
+            i4 = i11;
+            f13 = f3;
+            f10 = f4;
+            f11 = f5;
+            i10 = 2;
+        }
+    }
+
+    @Override // pf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
         int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            cs4 cs4Var = (cs4) ke0Var.a.get(i2);
-            int i3 = i + 1;
-            this.a[i] = cs4Var.a;
-            ArrayList arrayList = this.b;
-            jq4 jq4Var = cs4Var.b;
-            arrayList.add(jq4Var != null ? jq4Var.e : null);
-            int[] iArr = this.a;
-            iArr[i3] = cs4Var.c ? 1 : 0;
-            iArr[i + 2] = cs4Var.d;
-            iArr[i + 3] = cs4Var.e;
-            int i4 = i + 5;
-            iArr[i + 4] = cs4Var.f;
-            i += 6;
-            iArr[i4] = cs4Var.g;
-            this.c[i2] = cs4Var.h.ordinal();
-            this.d[i2] = cs4Var.i.ordinal();
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 >= this.n0) {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            } else {
+                l(canvas, (tk1) arrayList.get(i2));
+                p(canvas, (tk1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            }
         }
-        this.e = ke0Var.f;
-        this.f = ke0Var.h;
-        this.h = ke0Var.s;
-        this.n = ke0Var.i;
-        this.r = ke0Var.j;
-        this.s = ke0Var.k;
-        this.w = ke0Var.l;
-        this.x = ke0Var.m;
-        this.y = ke0Var.n;
-        this.E = ke0Var.o;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeIntArray(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeIntArray(this.c);
-        parcel.writeIntArray(this.d);
-        parcel.writeInt(this.e);
-        parcel.writeString(this.f);
-        parcel.writeInt(this.h);
-        parcel.writeInt(this.n);
-        TextUtils.writeToParcel(this.r, parcel, 0);
-        parcel.writeInt(this.s);
-        TextUtils.writeToParcel(this.w, parcel, 0);
-        parcel.writeStringList(this.x);
-        parcel.writeStringList(this.y);
-        parcel.writeInt(this.E ? 1 : 0);
-    }
-
-    public le0(Parcel parcel) {
-        this.a = parcel.createIntArray();
-        this.b = parcel.createStringArrayList();
-        this.c = parcel.createIntArray();
-        this.d = parcel.createIntArray();
-        this.e = parcel.readInt();
-        this.f = parcel.readString();
-        this.h = parcel.readInt();
-        this.n = parcel.readInt();
-        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
-        this.r = (CharSequence) creator.createFromParcel(parcel);
-        this.s = parcel.readInt();
-        this.w = (CharSequence) creator.createFromParcel(parcel);
-        this.x = parcel.createStringArrayList();
-        this.y = parcel.createStringArrayList();
-        this.E = parcel.readInt() != 0;
+    @Override // pf0
+    public final void o(Canvas canvas) {
     }
 }

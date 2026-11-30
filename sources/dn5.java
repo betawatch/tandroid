@@ -1,36 +1,40 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class dn5 extends dk6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public interface dn5 extends IInterface {
-    void A(long j, boolean z);
+    public /* synthetic */ dn5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
-    void D(long j, float f);
+    @Override // dk6
+    public final void a(wsd wsdVar) {
+        switch (this.g) {
+            case 0:
+                wsdVar.i(this);
+                break;
+            default:
+                wsdVar.s(this);
+                break;
+        }
+    }
 
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, fn5 fn5Var);
-
-    void H(long j);
-
-    void K(long j, int i, float f, float f2, int i2);
-
-    void L();
-
-    void M(long j, byte[] bArr);
-
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    @Override // dk6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
+    }
 }

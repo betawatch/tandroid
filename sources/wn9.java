@@ -1,125 +1,48 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class wn9 extends MetricAffectingSpan {
-    public final zn9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
-    public int e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class wn9 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public wn9(zn9 zn9Var, int i, boolean z) {
-        this.a = zn9Var;
-        this.b = i;
-        this.c = z;
+    static {
+        sac.h(new wn9());
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface n1;
-        int L;
-        int v0;
-        int i = this.b;
-        int i2 = i & 15;
-        if (i2 == 8) {
-            n1 = Typeface.MONOSPACE;
-        } else if (i2 == 11) {
-            n1 = hm.o();
-        } else if (i2 >= 1 && i2 <= 6) {
-            n1 = TLObject.hasFlag(i, 32) ? hm.n1("fonts/rmediumitalic.ttf") : hm.o();
-        } else if (TLObject.hasFlag(i, 256)) {
-            n1 = Typeface.MONOSPACE;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        TL_iv.RichText richText;
+        xn9 xn9Var = (xn9) view;
+        mk0 mk0Var = (mk0) tacVar.H;
+        vn9 vn9Var = (vn9) tacVar.I;
+        mi9 mi9Var = xn9Var.r;
+        xn9Var.a = mk0Var;
+        xn9Var.s = vn9Var;
+        xn9Var.f(gl.M(16.0f), gl.M(1.0f), gl.M(16.0f), gl.M(8.0f));
+        xn9Var.c(mk0Var);
+        if (vn9Var != null) {
+            richText = (TL_iv.RichText) ((ek9) vn9Var).a.u3.get(Long.valueOf(mk0Var.t));
         } else {
-            boolean hasFlag = TLObject.hasFlag(i, 16);
-            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
-            n1 = hasFlag ? z ? hm.n1("fonts/rmediumitalic.ttf") : hm.o() : z ? hm.n1("fonts/ritalic.ttf") : null;
+            richText = null;
         }
-        if (n1 != null) {
-            textPaint.setTypeface(n1);
+        if (String.valueOf(mi9Var.getText()).equals(uo9.l(richText))) {
+            return;
         }
-        int i3 = rha.S0;
-        if (i2 != 14 || !this.d) {
-            switch (i2) {
-                case 1:
-                    L = hm.L(i3 + 4);
-                    break;
-                case 2:
-                    L = hm.L(i3 + 2);
-                    break;
-                case 3:
-                    L = hm.L(i3 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    L = hm.L(i3);
-                    break;
-                case 7:
-                case 13:
-                    L = hm.L(i3 - 2);
-                    break;
-                case 8:
-                    int i4 = i3 - 2;
-                    L = hm.L(Math.max(Math.min(10, i4), i4 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    L = hm.L(i3 - 2);
-                    break;
-                case 10:
-                    L = hm.L(i3 - 2);
-                    break;
-                case 14:
-                    L = hm.L(Math.max(8, i3 - 2));
-                    break;
-                case 15:
-                    L = hm.L(i3 - 2);
-                    break;
-                default:
-                    L = hm.L(i3);
-                    break;
-            }
-        } else {
-            L = hm.L(i3);
-        }
-        if (TLObject.hasFlag(i, 6144)) {
-            L -= hm.L(4.0f);
-        }
-        textPaint.setTextSize(L);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
-            if (i2 != 8) {
-                zn9 zn9Var = this.a;
-                if (i2 == 11) {
-                    v0 = brb.v0(zn9Var.D() ? brb.Tb : brb.Nd, zn9Var.D);
-                } else if (i2 == 10) {
-                    v0 = brb.p1(0.5f, brb.v0(zn9Var.D() ? brb.Wc : brb.Vc, zn9Var.D));
-                } else {
-                    v0 = brb.v0(zn9Var.D() ? brb.Wc : brb.Vc, zn9Var.D);
-                }
-                textPaint.setColor(v0);
-            }
-        }
-        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
-            textPaint.baselineShift -= hm.L(6.0f);
-        } else if (TLObject.hasFlag(i, 2048)) {
-            textPaint.baselineShift = hm.L(2.0f) + textPaint.baselineShift;
-        }
+        mi9Var.setTextSilently(yv3.m(uo9.r(richText, null, true), mi9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        mi9Var.f();
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new xn9(context, kqbVar);
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    @Override // sac
+    public final boolean f() {
+        return false;
     }
 }

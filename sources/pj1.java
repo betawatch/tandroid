@@ -1,36 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class pj1 extends qj1 {
+    public final Throwable a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pj1 implements cac {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jk1 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-
-    public /* synthetic */ pj1(jk1 jk1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = jk1Var;
-        this.c = twoStepVerificationActivity;
+    public pj1(Throwable th) {
+        this.a = th;
     }
 
-    @Override // cac
-    public final void i(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        jk1 jk1Var = this.b;
-        switch (b) {
-            case 0:
-                jk1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
-                break;
-            case 1:
-                jk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
-                break;
-            default:
-                jk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof pj1) {
+            return us5.a(this.a, ((pj1) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        Throwable th = this.a;
+        if (th != null) {
+            return th.hashCode();
+        }
+        return 0;
+    }
+
+    @Override // qj1
+    public final String toString() {
+        return "Closed(" + this.a + ')';
     }
 }

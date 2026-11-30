@@ -2,96 +2,131 @@
 
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.os.Handler;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Trace;
+import java.util.List;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class yo4 implements ly3 {
-    public final Context a;
-    public final xo4 b;
-    public final Object c = new Object();
-    public Handler d;
-    public ThreadPoolExecutor e;
-    public ThreadPoolExecutor f;
-    public ene h;
+public abstract class yo4 {
+    public static final oj6 a = new oj6(16);
+    public static final ThreadPoolExecutor b;
+    public static final Object c;
+    public static final goa d;
 
-    public yo4(Context context, xo4 xo4Var) {
-        oze.a(context, "Context cannot be null");
-        this.a = context.getApplicationContext();
-        this.b = xo4Var;
+    static {
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new ge9());
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        b = threadPoolExecutor;
+        c = new Object();
+        d = new goa(0);
     }
 
-    public final void a() {
-        synchronized (this.c) {
-            this.h = null;
-            Handler handler = this.d;
-            if (handler != null) {
-                handler.removeCallbacks(null);
+    public static String a(int i, List list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            sb.append(((so4) list.get(i2)).e);
+            sb.append("-");
+            sb.append(i);
+            if (i2 < list.size() - 1) {
+                sb.append(";");
             }
-            this.d = null;
-            ThreadPoolExecutor threadPoolExecutor = this.f;
-            if (threadPoolExecutor != null) {
-                threadPoolExecutor.shutdown();
-            }
-            this.e = null;
-            this.f = null;
         }
+        return sb.toString();
     }
 
-    @Override // ly3
-    public final void b(ene eneVar) {
-        synchronized (this.c) {
-            this.h = eneVar;
-        }
-        c();
-    }
-
-    public final void c() {
-        synchronized (this.c) {
-            if (this.h == null) {
-                return;
-            }
-            ThreadPoolExecutor threadPoolExecutor = this.e;
-            if (threadPoolExecutor == null) {
-                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new rs2("emojiCompat", (byte) 0));
-                threadPoolExecutor2.allowCoreThreadTimeOut(true);
-                this.f = threadPoolExecutor2;
-                this.e = threadPoolExecutor2;
-                threadPoolExecutor = threadPoolExecutor2;
-            }
-            threadPoolExecutor.execute(new qi4(this, (byte) 9));
-        }
-    }
-
-    public final jp4 d() {
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0050 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x008a A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0093 A[Catch: all -> 0x00a8, TryCatch #0 {all -> 0x00a8, blocks: (B:3:0x0007, B:5:0x000f, B:10:0x0016, B:11:0x001a, B:16:0x004a, B:17:0x0050, B:19:0x0056, B:21:0x005c, B:24:0x0069, B:26:0x008a, B:27:0x0093, B:30:0x006e, B:31:0x0071, B:32:0x0072, B:35:0x0085, B:38:0x009a, B:39:0x009d, B:41:0x0027, B:43:0x002f, B:45:0x0032, B:47:0x0036, B:49:0x0042, B:57:0x009e, B:34:0x007f, B:23:0x0063), top: B:2:0x0007, inners: #1, #2, #3 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static xo4 b(String str, Context context, List list, int i) {
+        xo4 xo4Var;
+        int i2;
+        Typeface b2;
+        oj6 oj6Var = a;
+        o3f.a("getFontSync");
         try {
-            Context context = this.a;
-            Object[] objArr = {this.b};
-            ArrayList arrayList = new ArrayList(1);
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-            ip4 a = wo4.a(context, DesugarCollections.unmodifiableList(arrayList));
-            boolean z = a.c;
-            if (z) {
-                qj4.k(te4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
-                return null;
+            Typeface typeface = (Typeface) oj6Var.a(str);
+            if (typeface != null) {
+                xo4Var = new xo4(typeface);
+            } else {
+                try {
+                    dp4 a2 = ro4.a(context, list);
+                    List list2 = a2.b;
+                    boolean z = a2.c;
+                    if (z) {
+                        if (z) {
+                            i2 = -2;
+                            if (i2 != 0) {
+                                xo4Var = new xo4(i2);
+                            } else if (list2.size() <= 1 || Build.VERSION.SDK_INT < 29) {
+                                ep4[] ep4VarArr = (ep4[]) list2.get(0);
+                                o4f o4fVar = jac.a;
+                                o3f.a("TypefaceCompat.createFromFontInfo");
+                                try {
+                                    b2 = jac.a.b(context, ep4VarArr, i);
+                                    Trace.endSection();
+                                    if (b2 == null) {
+                                        oj6Var.b(str, b2);
+                                        xo4Var = new xo4(b2);
+                                    } else {
+                                        xo4Var = new xo4(-3);
+                                    }
+                                } finally {
+                                }
+                            } else {
+                                o4f o4fVar2 = jac.a;
+                                o3f.a("TypefaceCompat.createFromFontInfoWithFallback");
+                                try {
+                                    b2 = jac.a.c(context, list2, i);
+                                    Trace.endSection();
+                                    if (b2 == null) {
+                                    }
+                                } finally {
+                                }
+                            }
+                        }
+                        i2 = -3;
+                        if (i2 != 0) {
+                        }
+                    } else {
+                        ep4[] ep4VarArr2 = (ep4[]) list2.get(0);
+                        if (ep4VarArr2 == null || ep4VarArr2.length == 0) {
+                            i2 = 1;
+                        } else {
+                            int length = ep4VarArr2.length;
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= length) {
+                                    i2 = 0;
+                                    break;
+                                }
+                                int i4 = ep4VarArr2[i3].e;
+                                if (i4 == 0) {
+                                    i3++;
+                                } else if (i4 >= 0) {
+                                    i2 = i4;
+                                }
+                            }
+                            i2 = -3;
+                        }
+                        if (i2 != 0) {
+                        }
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    xo4Var = new xo4(-1);
+                }
             }
-            jp4[] jp4VarArr = (jp4[]) a.b.get(0);
-            if (jp4VarArr != null && jp4VarArr.length != 0) {
-                return jp4VarArr[0];
-            }
-            qj4.k("fetchFonts failed (empty result)");
-            return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            okb.h("provider not found", e);
-            return null;
+            return xo4Var;
+        } catch (Throwable th) {
+            throw th;
         }
     }
 }

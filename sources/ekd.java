@@ -1,80 +1,286 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ekd extends xcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final pkd d;
+public final class ekd extends r6d implements IInterface {
+    public static final mf6 i = new mf6("MediaRouterProxy", null);
+    public final px6 b;
+    public final nd1 c;
+    public final HashMap d;
+    public final mld e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ekd(pkd pkdVar, int i) {
-        super((byte) 8);
-        int size = pkdVar.size();
-        if (i < 0 || i > size) {
-            et3.g(mcf.c(i, size, "index"));
-            throw null;
+    public ekd(Context context, px6 px6Var, nd1 nd1Var, mb4 mb4Var) {
+        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
+        this.d = new HashMap();
+        this.b = px6Var;
+        this.c = nd1Var;
+        int i2 = Build.VERSION.SDK_INT;
+        boolean z = false;
+        mf6 mf6Var = i;
+        if (i2 <= 32) {
+            Log.i(mf6Var.a, mf6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
+            return;
         }
-        this.b = size;
-        this.c = i;
-        this.d = pkdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            no5.n();
-            return null;
+        mf6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
+        this.e = new mld(nd1Var);
+        Intent intent = new Intent(context, (Class<?>) r17.class);
+        intent.setPackage(context.getPackageName());
+        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
+        this.f = !isEmpty;
+        if (!isEmpty) {
+            wcf.a(y8f.b0);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        mb4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new qkc(this, nd1Var, z, (byte) 11));
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            no5.n();
-            return null;
+    public final void T(vy6 vy6Var) {
+        this.b.getClass();
+        px6.b();
+        x05 c = px6.c();
+        c.D = vy6Var;
+        zm3 zm3Var = vy6Var != null ? new zm3((Object) c, (Object) vy6Var, (byte) 5) : null;
+        zm3 zm3Var2 = c.C;
+        if (zm3Var2 != null) {
+            zm3Var2.o();
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        c.C = zm3Var;
+        if (zm3Var != null) {
+            c.l();
+        }
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    public final void U(hx6 hx6Var, int i2) {
+        Set set = (Set) this.d.get(hx6Var);
+        if (set != null) {
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                this.b.a(hx6Var, (ix6) it.next(), i2);
+            }
+        }
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void V(hx6 hx6Var) {
+        Set set = (Set) this.d.get(hx6Var);
+        if (set != null) {
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                this.b.h((ix6) it.next());
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // r6d
+    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
+        agd agdVar = null;
+        Bundle bundle = null;
+        HashMap hashMap = this.d;
+        int i3 = 0;
+        px6 px6Var = this.b;
+        switch (i2) {
+            case 1:
+                Bundle bundle2 = (Bundle) xnd.a(parcel, Bundle.CREATOR);
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
+                    agdVar = queryLocalInterface instanceof agd ? (agd) queryLocalInterface : new agd(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+                }
+                xnd.b(parcel);
+                hx6 b = hx6.b(bundle2);
+                if (b != null) {
+                    if (!hashMap.containsKey(b)) {
+                        hashMap.put(b, new HashSet());
+                    }
+                    ((Set) hashMap.get(b)).add(new fhd(agdVar));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                Bundle bundle3 = (Bundle) xnd.a(parcel, Bundle.CREATOR);
+                int readInt = parcel.readInt();
+                xnd.b(parcel);
+                hx6 b2 = hx6.b(bundle3);
+                if (b2 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        U(b2, readInt);
+                    } else {
+                        new jb9(Looper.getMainLooper(), (byte) 3).post(new jq((Object) this, (Object) b2, readInt, (byte) 6));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                Bundle bundle4 = (Bundle) xnd.a(parcel, Bundle.CREATOR);
+                xnd.b(parcel);
+                hx6 b3 = hx6.b(bundle4);
+                if (b3 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        V(b3);
+                    } else {
+                        new jb9(Looper.getMainLooper(), (byte) 3).post(new ut4((Object) this, (Object) b3, (byte) 19));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                Bundle bundle5 = (Bundle) xnd.a(parcel, Bundle.CREATOR);
+                int readInt2 = parcel.readInt();
+                xnd.b(parcel);
+                hx6 b4 = hx6.b(bundle5);
+                if (b4 != null) {
+                    px6Var.getClass();
+                    px6.b();
+                    x05 c = px6.c();
+                    ArrayList arrayList = c.j;
+                    if (!b4.d()) {
+                        if ((readInt2 & 2) != 0 || !c.p) {
+                            rx6 rx6Var = c.u;
+                            Object[] objArr = rx6Var != null && rx6Var.c && c.f();
+                            int size = arrayList.size();
+                            for (int i4 = 0; i4 < size; i4++) {
+                                nx6 nx6Var = (nx6) arrayList.get(i4);
+                                if (((readInt2 & 1) != 0 && nx6Var.d()) || ((objArr != false && !nx6Var.d() && nx6Var.c() != c.r) || !nx6Var.h(b4))) {
+                                }
+                            }
+                        }
+                        i3 = 1;
+                    }
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(i3);
+                return true;
+            case 5:
+                String readString = parcel.readString();
+                xnd.b(parcel);
+                mf6 mf6Var = i;
+                mf6Var.b("select route with routeId = %s", readString);
+                px6Var.getClass();
+                px6.b();
+                ArrayList arrayList2 = px6.c().j;
+                int size2 = arrayList2.size();
+                int i5 = 0;
+                while (true) {
+                    if (i5 < size2) {
+                        Object obj = arrayList2.get(i5);
+                        i5++;
+                        nx6 nx6Var2 = (nx6) obj;
+                        if (nx6Var2.c.equals(readString)) {
+                            mf6Var.b("media route is found and selected", new Object[0]);
+                            px6.b();
+                            px6.c().i(nx6Var2, 3);
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                px6Var.getClass();
+                px6.b();
+                nx6 nx6Var3 = px6.c().v;
+                if (nx6Var3 == null) {
+                    wtb.i("There is no default route.  The media router has not yet been fully initialized.");
+                    return false;
+                }
+                px6.b();
+                px6.c().i(nx6Var3, 3);
+                parcel2.writeNoException();
+                return true;
+            case 7:
+                px6Var.getClass();
+                px6.b();
+                nx6 nx6Var4 = px6.c().v;
+                if (nx6Var4 == null) {
+                    wtb.i("There is no default route.  The media router has not yet been fully initialized.");
+                    return false;
+                }
+                boolean equals = px6.f().c.equals(nx6Var4.c);
+                parcel2.writeNoException();
+                int i6 = xnd.a;
+                parcel2.writeInt(equals ? 1 : 0);
+                return true;
+            case 8:
+                String readString2 = parcel.readString();
+                xnd.b(parcel);
+                px6Var.getClass();
+                px6.b();
+                ArrayList arrayList3 = px6.c().j;
+                int size3 = arrayList3.size();
+                int i7 = 0;
+                while (true) {
+                    if (i7 < size3) {
+                        Object obj2 = arrayList3.get(i7);
+                        i7++;
+                        nx6 nx6Var5 = (nx6) obj2;
+                        if (nx6Var5.c.equals(readString2)) {
+                            bundle = nx6Var5.s;
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                if (bundle == null) {
+                    parcel2.writeInt(0);
+                    return true;
+                }
+                parcel2.writeInt(1);
+                bundle.writeToParcel(parcel2, 1);
+                return true;
+            case 9:
+                px6Var.getClass();
+                String str = px6.f().c;
+                parcel2.writeNoException();
+                parcel2.writeString(str);
+                return true;
+            case 10:
+                parcel2.writeNoException();
+                parcel2.writeInt(12451000);
+                return true;
+            case 11:
+                Iterator it = hashMap.values().iterator();
+                while (it.hasNext()) {
+                    Iterator it2 = ((Set) it.next()).iterator();
+                    while (it2.hasNext()) {
+                        px6Var.h((ix6) it2.next());
+                    }
+                }
+                hashMap.clear();
+                parcel2.writeNoException();
+                return true;
+            case 12:
+                px6Var.getClass();
+                px6.b();
+                nx6 nx6Var6 = px6.c().w;
+                if (nx6Var6 != null && px6.f().c.equals(nx6Var6.c)) {
+                    i3 = 1;
+                }
+                parcel2.writeNoException();
+                int i8 = xnd.a;
+                parcel2.writeInt(i3);
+                return true;
+            case 13:
+                int readInt3 = parcel.readInt();
+                xnd.b(parcel);
+                px6Var.getClass();
+                px6.j(readInt3);
+                parcel2.writeNoException();
+                return true;
+            default:
+                return false;
+        }
     }
 }

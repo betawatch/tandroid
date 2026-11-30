@@ -1,56 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ph3 implements Runnable {
+public final /* synthetic */ class ph3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pj3 b;
+    public final /* synthetic */ dk3 b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ ph3(pj3 pj3Var, byte b) {
+    public /* synthetic */ ph3(dk3 dk3Var, float f, byte b) {
         this.a = b;
-        this.b = pj3Var;
+        this.b = dk3Var;
+        this.c = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        pj3 pj3Var = this.b;
+        float f = this.c;
+        dk3 dk3Var = this.b;
         switch (b) {
             case 0:
-                bl3 bl3Var = pj3Var.P0;
-                if (!bl3Var.M || !bl3Var.v3().H()) {
-                    bl3Var.R4(true, true);
-                    break;
-                } else {
-                    bl3Var.F0.h();
-                    break;
-                }
-                break;
-            case 1:
-                pj3Var.P0.F0.j(0L);
-                break;
-            case 2:
-                Bundle bundle = new Bundle();
-                bl3 bl3Var2 = pj3Var.P0;
-                i = ((e) bl3Var2).currentAccount;
-                bundle.putLong("dialog_id", aec.h(i).e());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                bundle.putInt("start_from", 9);
-                bl3Var2.presentFragment(new co6(bundle, null));
+                dk3Var.e4(f, valueAnimator);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                bl3 bl3Var3 = pj3Var.P0;
-                i2 = ((e) bl3Var3).currentAccount;
-                bundle2.putLong("dialog_id", aec.h(i2).e());
-                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                bl3Var3.presentFragment(new co6(bundle2, null));
+                dk3Var.S3(f, valueAnimator);
                 break;
         }
     }

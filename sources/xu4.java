@@ -1,46 +1,84 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class xu4 extends LruCache {
-    public final /* synthetic */ byte a;
+public final class xu4 extends nx0 {
+    public final wu4 l1;
+    public ValueAnimator m1;
+    public hsa n1;
+    public Boolean o1;
+    public gfc p1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xu4(int i, byte b) {
-        super(i);
-        this.a = b;
+    public xu4(Context context, kqb kqbVar, String str, float f) {
+        super(1, kqbVar, context, false);
+        K(-14737633);
+        wu4 wu4Var = new wu4(pdc.t0, context, new g63(), f, str);
+        this.l1 = wu4Var;
+        wu4Var.H.setVisibility(8);
+        wu4Var.setMultipleOnClick(false);
+        wu4Var.setOnBackClickListener(new uu4(this, (byte) 0));
+        wu4Var.setOnSelectListener(new vu4((Object) this, (byte) 0));
+        jpa jpaVar = new jpa(context, null);
+        this.b = jpaVar;
+        int i = this.u0;
+        jpaVar.setPadding(i, 0, i, 0);
+        this.b.addView(wu4Var);
     }
 
-    @Override // android.util.LruCache
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                if (!bitmap.isRecycled() && !yu4.f0.containsKey(str)) {
-                    bitmap.recycle();
-                    break;
-                }
-                break;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                break;
-        }
+    @Override // nx0
+    public final boolean D() {
+        return !this.l1.x;
     }
 
-    @Override // android.util.LruCache
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                return ((b15) obj2).d;
-            case 2:
-                bh8 bh8Var = (bh8) obj2;
-                return Math.max(1, gh8.a(bh8Var.q) + gh8.a(bh8Var.o) + gh8.a(bh8Var.n) + gh8.a(bh8Var.m) + gh8.a(bh8Var.l) + gh8.a(bh8Var.k) + gh8.a(bh8Var.j));
-            default:
-                return super.sizeOf(obj, obj2);
+    public final void E0(boolean z, uu4 uu4Var) {
+        wu4 wu4Var = this.l1;
+        float translationY = wu4Var.getTranslationY();
+        float height = z ? 0.0f : (this.b.getHeight() - wu4Var.g()) + (gl.n * 2.5f);
+        this.o1 = Boolean.valueOf(z);
+        if (z) {
+            hsa hsaVar = new hsa(wu4Var, hsa.p, height);
+            this.n1 = hsaVar;
+            hsaVar.m.a(0.75f);
+            this.n1.m.b(350.0f);
+            this.n1.a(new jk(this, height, uu4Var));
+            this.n1.h();
+            return;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.m1 = ofFloat;
+        ofFloat.addUpdateListener(new zh4((Object) this, (byte) 4));
+        this.m1.addListener(new v5(this, uu4Var, (byte) 25));
+        this.m1.setDuration(450L);
+        this.m1.setInterpolator(t43.h);
+        this.m1.start();
+    }
+
+    public final /* synthetic */ void F0() {
+        super.dismiss();
+    }
+
+    @Override // nx0, android.app.Dialog, android.content.DialogInterface, ag0
+    public final void dismiss() {
+        E0(false, new uu4(this, (byte) 1));
+        super.dismiss();
+    }
+
+    @Override // nx0, android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.l1.g()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        dismiss();
+        return true;
+    }
+
+    @Override // nx0, android.app.Dialog
+    public final void show() {
+        super.show();
+        E0(true, null);
     }
 }

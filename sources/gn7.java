@@ -1,17 +1,30 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface gn7 {
-    void k(int i, View view);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gn7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn7 b;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public /* synthetic */ gn7(zn7 zn7Var, byte b) {
+        this.a = b;
+        this.b = zn7Var;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
-
-    void q(View view, View view2, int i, int i2);
-
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zn7 zn7Var = this.b;
+        switch (b) {
+            case 0:
+                zn7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zn7Var.T0();
+                break;
+            default:
+                zn7Var.z0();
+                break;
+        }
+    }
 }

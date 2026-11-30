@@ -1,190 +1,160 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class u05 extends d05 {
-    public v05 E;
-    public v05 F;
-    public v05 G;
-    public h15 H;
-    public int I;
-    public short J;
-    public int K;
-    public short L;
-    public final RectF M;
-    public final f15 f;
-    public final p05 h;
-    public final bre n;
-    public final bre r;
-    public bre s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class u05 extends Handler {
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final /* synthetic */ x05 c;
 
-    public u05(f15 f15Var) {
-        v05 v05Var = v05.b;
-        this.E = v05Var;
-        this.F = v05Var;
-        this.G = v05Var;
-        this.J = (short) 255;
-        this.L = (short) 255;
-        this.M = new RectF();
-        this.f = f15Var;
-        this.h = f15Var instanceof p05 ? (p05) f15Var : null;
-        char c = f15Var instanceof j15 ? (char) 2 : (char) 1;
-        int i = Build.VERSION.SDK_INT;
-        if (c == 2) {
-            bre r05Var = i >= 29 ? new r05(this) : new q05(this, false);
-            this.n = r05Var;
-            this.r = r05Var;
-        } else if (i >= 33) {
-            this.n = new t05(this);
-            this.r = new r05(this);
-        } else if (i >= 31) {
-            this.n = new s05(this);
-            this.r = new r05(this);
-        } else {
-            this.n = new q05(this, true);
-            this.r = new q05(this, false);
-        }
-        g(this.b);
+    public u05(x05 x05Var) {
+        this.c = x05Var;
     }
 
-    public static float k(float f, int i, int i2) {
-        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
-    }
-
-    @Override // d05
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
-            return;
-        }
-        RectF rectF = this.M;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
-    
-        if ((r0 instanceof q05) != false) goto L10;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.c <= 0) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.translate(bounds.left, bounds.top);
-        if (!canvas.isHardwareAccelerated()) {
-            bre breVar = this.s;
-            breVar.getClass();
-        }
-        this.s.c(canvas);
-        canvas.restore();
-    }
-
-    @Override // d05
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override // d05
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override // d05
-    public final void g(e15 e15Var) {
-        boolean z = e15Var.a;
-        bre breVar = this.r;
-        bre breVar2 = z ? this.n : breVar;
-        bre breVar3 = this.s;
-        if (breVar3 != breVar2) {
-            if (breVar3 != null) {
-                breVar3.b();
+    public static void a(jx6 jx6Var, int i, Object obj, int i2) {
+        px6 px6Var = jx6Var.a;
+        ix6 ix6Var = jx6Var.b;
+        int i3 = 65280 & i;
+        if (i3 != 256) {
+            if (i3 != 512) {
+                if (i3 == 768 && i == 769) {
+                    ix6Var.l((rx6) obj);
+                }
+                return;
             }
-            this.s = breVar2;
-            breVar2.e(this.c / 255.0f);
-            if (this.s == breVar) {
-                this.x = true;
-            } else {
-                this.w = true;
+            switch (i) {
+                case 513:
+                    ix6Var.a();
+                    break;
+                case 514:
+                    ix6Var.c();
+                    break;
+                case 515:
+                    ix6Var.b();
+                    break;
             }
-            invalidateSelf();
+        }
+        nx6 nx6Var = (i == 264 || i == 262) ? (nx6) ((pz7) obj).b : (nx6) obj;
+        nx6 nx6Var2 = (i == 264 || i == 262) ? (nx6) ((pz7) obj).a : null;
+        if (nx6Var != null) {
+            boolean z = true;
+            if ((jx6Var.d & 2) == 0 && !nx6Var.h(jx6Var.c)) {
+                rx6 rx6Var = px6.c().u;
+                z = ((rx6Var == null ? false : rx6Var.d) && nx6Var.d() && i == 262 && i2 == 3 && nx6Var2 != null) ? true ^ nx6Var2.d() : false;
+            }
+            if (z) {
+                switch (i) {
+                    case ep7.f4 /* 257 */:
+                        ix6Var.d(nx6Var);
+                        break;
+                    case ep7.g4 /* 258 */:
+                        ix6Var.f(nx6Var);
+                        break;
+                    case ep7.h4 /* 259 */:
+                        ix6Var.e(nx6Var);
+                        break;
+                    case ep7.i4 /* 260 */:
+                        ix6Var.k(nx6Var);
+                        break;
+                    case ep7.j4 /* 261 */:
+                        ix6Var.getClass();
+                        break;
+                    case ep7.k4 /* 262 */:
+                        ix6Var.h(px6Var, nx6Var, i2);
+                        break;
+                    case ep7.l4 /* 263 */:
+                        ix6Var.j(px6Var, nx6Var, i2);
+                        break;
+                    case ep7.m4 /* 264 */:
+                        ix6Var.h(px6Var, nx6Var, i2);
+                        break;
+                }
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final void b(int i, Object obj) {
+        obtainMessage(i, obj).sendToTarget();
     }
 
-    @Override // d05
-    public final boolean j() {
-        this.s.getClass();
-        return !(r0 instanceof q05);
-    }
-
-    public final LinearGradient l(v05 v05Var, float f, float f2, int i, int i2) {
-        int i3 = v05Var == null ? -1 : v05Var.a;
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int q;
+        ArrayList arrayList = this.a;
+        x05 x05Var = this.c;
+        ArrayList arrayList2 = x05Var.i;
+        mh8 mh8Var = x05Var.s;
+        int i = message.what;
+        Object obj = message.obj;
+        int i2 = message.arg1;
+        if (i == 259 && x05Var.e().c.equals(((nx6) obj).c)) {
+            x05Var.o(true);
         }
-        float f5 = 1.0f / i2;
-        int i4 = this.y;
-        boolean z = i4 == 1 || i4 == 2;
-        if (z) {
-            f3 = -0.0f;
+        int i3 = 0;
+        ArrayList arrayList3 = this.b;
+        if (i == 262) {
+            nx6 nx6Var = (nx6) ((pz7) obj).b;
+            mh8Var.x(nx6Var);
+            if (x05Var.v != null && nx6Var.d()) {
+                int size = arrayList3.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj2 = arrayList3.get(i4);
+                    i4++;
+                    mh8Var.w((nx6) obj2);
+                }
+                arrayList3.clear();
+            }
+        } else if (i != 264) {
+            switch (i) {
+                case ep7.f4 /* 257 */:
+                    mh8Var.v((nx6) obj);
+                    break;
+                case ep7.g4 /* 258 */:
+                    mh8Var.w((nx6) obj);
+                    break;
+                case ep7.h4 /* 259 */:
+                    nx6 nx6Var2 = (nx6) obj;
+                    mh8Var.getClass();
+                    if (nx6Var2.c() != mh8Var && (q = mh8Var.q(nx6Var2)) >= 0) {
+                        mh8Var.C((lh8) mh8Var.I.get(q));
+                        break;
+                    }
+                    break;
+            }
         } else {
-            f4 = 0.0f;
+            nx6 nx6Var3 = (nx6) ((pz7) obj).b;
+            arrayList3.add(nx6Var3);
+            mh8Var.v(nx6Var3);
+            mh8Var.x(nx6Var3);
         }
-        float f6 = (f4 + f3) * f5;
-        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
-        int[] iArr = new int[8];
-        f35.a(f35.i, i, iArr);
-        int i5 = this.y;
-        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // d05, tqb
-    public final void updateColors() {
-        h15 h15Var = this.H;
-        if (h15Var != null) {
-            this.I = brb.p1(this.J / 255.0f, h15Var.b);
-            this.K = brb.p1(this.L / 255.0f, this.H.b);
+        try {
+            int size2 = arrayList2.size();
+            while (true) {
+                size2--;
+                if (size2 < 0) {
+                    int size3 = arrayList.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList.get(i3);
+                        i3++;
+                        a((jx6) obj3, i, obj, i2);
+                    }
+                    return;
+                }
+                px6 px6Var = (px6) ((WeakReference) arrayList2.get(size2)).get();
+                if (px6Var == null) {
+                    arrayList2.remove(size2);
+                } else {
+                    arrayList.addAll(px6Var.b);
+                }
+            }
+        } finally {
+            arrayList.clear();
         }
-        this.w = true;
-        this.x = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

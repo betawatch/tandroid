@@ -1,240 +1,307 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.net.Uri;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.Layout;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eu implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public final class eu extends FrameLayout implements pob, hqb {
+    public AnimatorSet E;
+    public final boolean F;
+    public TL_iv.pageBlockChannel G;
+    public int a;
+    public final wj5 b;
+    public final dx c;
+    public final fx2 d;
+    public final TextView e;
+    public final ImageView f;
+    public byte h;
+    public bw n;
+    public int r;
+    public final int s;
+    public final int w;
+    public int x;
+    public final Paint y;
 
-    public /* synthetic */ eu(l11 l11Var, ie[] ieVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = l11Var;
-        this.f = ieVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public eu(Context context, wj5 wj5Var, dx dxVar, int i) {
+        super(context);
+        this.s = gl.M(18.0f);
+        this.w = gl.M(11.0f);
+        this.b = wj5Var;
+        this.c = dxVar;
+        setWillNotDraw(false);
+        this.y = new Paint();
+        this.F = i;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        textView.setText(sc6.M0(2131752361, null));
+        textView.setGravity(19);
+        addView(textView, que.e(-2, 39, 53));
+        textView.setOnClickListener(new t(this, wj5Var, (byte) 18));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setImageResource(R.drawable.list_check);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, que.e(39, 39, 53));
+        fx2 fx2Var = new fx2(context, 0);
+        this.d = fx2Var;
+        addView(fx2Var, que.e(39, 39, 53));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00fa  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0106  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        xa9 L;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                o oVar = (o) this.e;
-                TLObject tLObject = (TLObject) this.b;
-                int i2 = this.c;
-                TLRPC.WebPage webPage = (TLRPC.WebPage) this.f;
-                s67 s67Var = (s67) this.h;
-                boolean z3 = this.d;
-                String str = (String) this.n;
-                boolean z4 = tLObject instanceof TLRPC.TL_messages_webPage;
-                TLObject tLObject2 = tLObject;
-                if (z4) {
-                    TLRPC.TL_messages_webPage tL_messages_webPage = (TLRPC.TL_messages_webPage) tLObject;
-                    ye7.t1(i2).k4(tL_messages_webPage.users, false);
-                    ye7.t1(i2).d4(tL_messages_webPage.chats, false);
-                    tLObject2 = tL_messages_webPage.webpage;
-                }
-                if (!(tLObject2 instanceof TLRPC.TL_webPage)) {
-                    if (tLObject2 instanceof TLRPC.TL_webPageNotModified) {
-                        TLRPC.TL_webPageNotModified tL_webPageNotModified = (TLRPC.TL_webPageNotModified) tLObject2;
-                        TL_iv.Page page = webPage.cached_page;
-                        if (page != null) {
-                            int i3 = page.views;
-                            int i4 = tL_webPageNotModified.cached_page_views;
-                            if (i3 != i4) {
-                                page.views = i4;
-                                page.flags |= 8;
-                                while (true) {
-                                    m[] mVarArr = oVar.v0;
-                                    if (i >= mVarArr.length) {
-                                        if (s67Var != null) {
-                                            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-                                            tL_messages_messages.messages.add(s67Var.k);
-                                            nh7.a0(i2).i1(-2, 0, s67Var.r1 ? 1 : 0, s67.B0(s67Var.k), 0L, tL_messages_messages, false);
-                                            break;
-                                        }
-                                    } else {
-                                        ey eyVar = mVarArr[i].c;
-                                        if (eyVar.F == webPage && (L = oVar.v0[i].b.L(eyVar.b() - 1)) != null) {
-                                            oVar.v0[i].c.y(L);
-                                        }
-                                        i++;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) tLObject2;
-                    if (tL_webPage.cached_page != null) {
-                        if (!oVar.e0.isEmpty() && oVar.e0.get(0) == webPage) {
-                            if (s67Var != null) {
-                                s67Var.k.media.webpage = tL_webPage;
-                                TLRPC.TL_messages_messages tL_messages_messages2 = new TLRPC.TL_messages_messages();
-                                tL_messages_messages2.messages.add(s67Var.k);
-                                nh7.a0(i2).i1(-2, 0, s67Var.r1 ? 1 : 0, s67.B0(s67Var.k), 0L, tL_messages_messages2, false);
-                            }
-                            ArrayList arrayList = oVar.e0;
-                            if (z3) {
-                                arrayList.add(tL_webPage);
-                            } else {
-                                arrayList.set(0, tL_webPage);
-                            }
-                            if (oVar.e0.size() == 1) {
-                                a.b.getSharedPreferences("articles", 0).edit().remove("article" + tL_webPage.id).commit();
-                                oVar.c0(z3 ? 1 : 0, tL_webPage, false);
-                                if (str != null) {
-                                    oVar.T(str, false);
-                                }
-                            }
-                        }
-                        zj6 zj6Var = new zj6(1);
-                        zj6Var.k(tL_webPage.id, tL_webPage);
-                        nh7 a0 = nh7.a0(i2);
-                        if (!nh7.s0(zj6Var)) {
-                            a0.a.c(new gf7(a0, zj6Var, z2 ? 1 : 0));
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                l11 l11Var = (l11) this.e;
-                ie[] ieVarArr = (ie[]) this.f;
-                TLObject tLObject3 = (TLObject) this.b;
-                int i5 = this.c;
-                Uri uri = (Uri) this.h;
-                Context context = (Context) this.n;
-                boolean z5 = this.d;
-                if (l11Var != null) {
-                    l11Var.b();
-                } else {
-                    try {
-                        ieVarArr[0].dismiss();
-                    } catch (Throwable unused) {
-                    }
-                    ieVarArr[0] = null;
-                }
-                if (tLObject3 instanceof TL_account.webPagePreview) {
-                    TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject3;
-                    ye7.t1(i5).k4(webpagepreview.users, false);
-                    ye7.t1(i5).d4(webpagepreview.chats, false);
-                    TLRPC.MessageMedia messageMedia = webpagepreview.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                        TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
-                        TLRPC.WebPage webPage2 = tL_messageMediaWebPage.webpage;
-                        if ((webPage2 instanceof TLRPC.TL_webPage) && webPage2.cached_page != null) {
-                            op7.f(i5).k(92, tL_messageMediaWebPage.webpage, uri.toString());
-                            String uri2 = uri.toString();
-                            if (hb4.h != null && uri2.equals(hb4.i)) {
-                                hb4.i = null;
-                                if (!z) {
-                                    kb4 kb4Var = hb4.h;
-                                    kb4Var.g = "open_link";
-                                    kb4Var.h = "external";
-                                }
-                            }
-                            if (z) {
-                                m11.r(context, uri, z5, false);
-                                break;
-                            }
-                        }
-                    }
-                }
-                z = false;
-                String uri22 = uri.toString();
-                if (hb4.h != null) {
-                    hb4.i = null;
-                    if (!z) {
-                    }
-                }
-                if (z) {
-                }
-                break;
-            default:
-                xn3 xn3Var = (xn3) this.e;
-                int[] iArr = (int[]) this.b;
-                String str2 = (String) this.n;
-                String str3 = (String) this.f;
-                boolean z6 = this.d;
-                int i6 = this.c;
-                Runnable runnable = (Runnable) this.h;
-                if (!xn3Var.l) {
-                    xn3Var.g = iArr;
-                    cg cgVar = xn3Var.d;
-                    jp3 jp3Var = (jp3) cgVar.c;
-                    int i7 = cgVar.b;
-                    wn3 wn3Var = (wn3) cgVar.d;
-                    if (!jp3Var.h && i7 == jp3Var.p) {
-                        String p = DictationAsr.p(str2, str3, z6);
-                        jp3Var.o = p;
-                        if (!p.trim().isEmpty()) {
-                            xn3 xn3Var2 = jp3Var.n;
-                            String str4 = xn3Var2 != null ? xn3Var2.n : null;
-                            if (str4 == null) {
-                                str4 = wn3Var.t();
-                            }
-                            jp3Var.k(str4);
-                        }
-                        int length = i6 <= 0 ? str2.length() : DictationAsr.p(str2, str3.substring(0, i6), z6).length();
-                        if (!jp3Var.g) {
-                            jp3Var.c.g(length, jp3Var.o);
-                        }
-                    }
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i, boolean z) {
+        AnimatorSet animatorSet = this.E;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.h = i;
+        ImageView imageView = this.f;
+        fx2 fx2Var = this.d;
+        TextView textView = this.e;
+        if (!z) {
+            textView.setAlpha(i == 0 ? 1.0f : 0.0f);
+            textView.setScaleX(i == 0 ? 1.0f : 0.1f);
+            textView.setScaleY(i == 0 ? 1.0f : 0.1f);
+            fx2Var.setAlpha(i == 1 ? 1.0f : 0.0f);
+            fx2Var.setScaleX(i == 1 ? 1.0f : 0.1f);
+            fx2Var.setScaleY(i == 1 ? 1.0f : 0.1f);
+            imageView.setAlpha(i == 2 ? 1.0f : 0.0f);
+            imageView.setScaleX(i == 2 ? 1.0f : 0.1f);
+            imageView.setScaleY(i == 2 ? 1.0f : 0.1f);
+            return;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.E = animatorSet2;
+        float[] fArr = {i == 0 ? 1.0f : 0.0f};
+        Property property = View.ALPHA;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr);
+        float[] fArr2 = {i == 0 ? 1.0f : 0.1f};
+        Property property2 = View.SCALE_X;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr2);
+        float f = i == 0 ? 1.0f : 0.1f;
+        Property property3 = View.SCALE_Y;
+        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(fx2Var, (Property<fx2, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(fx2Var, (Property<fx2, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(fx2Var, (Property<fx2, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
+        this.E.setDuration(150L);
+        this.E.start();
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.M6));
+        hashSet.add(Integer.valueOf(pqb.J6));
+        hashSet.add(Integer.valueOf(pqb.y6));
+    }
+
+    @Override // pob
+    public final void k(ArrayList arrayList) {
+        bw bwVar = this.n;
+        if (bwVar != null) {
+            arrayList.add(bwVar);
         }
     }
 
-    public /* synthetic */ eu(xn3 xn3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
-        this.e = xn3Var;
-        this.b = iArr;
-        this.n = str;
-        this.f = str2;
-        this.d = z;
-        this.c = i;
-        this.h = runnable;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bw bwVar = this.n;
+        if (bwVar != null) {
+            bwVar.i(this);
+        }
     }
 
-    public /* synthetic */ eu(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, s67 s67Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = s67Var;
-        this.d = z;
-        this.n = str;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bw bwVar = this.n;
+        if (bwVar != null) {
+            bwVar.f(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.G != null) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(39.0f), this.y);
+            bw bwVar = this.n;
+            if (bwVar == null || bwVar.d.getLineCount() <= 0) {
+                return;
+            }
+            canvas.save();
+            int i = this.w;
+            int i2 = this.s;
+            dx dxVar = this.c;
+            if (dxVar == null || !dxVar.H) {
+                canvas.translate(i2, i);
+            } else {
+                canvas.translate((getMeasuredWidth() - this.n.d.getLineWidth(0)) - i2, i);
+            }
+            if (!this.F) {
+                o.s(this.b, canvas, this, 0);
+            }
+            this.n.d(canvas, this);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        bw bwVar = this.n;
+        if (bwVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754900, o.g(this.b, this.c, bwVar)));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.f.layout(((this.r / 2) + this.x) - gl.M(19.0f), 0, gl.M(20.0f) + (this.r / 2) + this.x, gl.M(39.0f));
+        this.d.layout(((this.r / 2) + this.x) - gl.M(19.0f), 0, gl.M(20.0f) + (this.r / 2) + this.x, gl.M(39.0f));
+        int i5 = this.x;
+        TextView textView = this.e;
+        textView.layout(i5, 0, textView.getMeasuredWidth() + i5, textView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, gl.M(48.0f));
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), TLObject.FLAG_30);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.r = textView.getMeasuredWidth();
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), TLObject.FLAG_30));
+        this.f.measure(View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), TLObject.FLAG_30));
+        TL_iv.pageBlockChannel pageblockchannel = this.G;
+        if (pageblockchannel != null) {
+            String str = pageblockchannel.channel.title;
+            int M = (size - gl.M(52.0f)) - this.r;
+            TL_iv.pageBlockChannel pageblockchannel2 = this.G;
+            Layout.Alignment[] alignmentArr = c3b.a;
+            this.n = o.n(this.b, this, str, null, M, this.w, pageblockchannel2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
+            int i3 = this.s;
+            dx dxVar = this.c;
+            if (dxVar == null || !dxVar.H) {
+                this.x = (getMeasuredWidth() - i3) - this.r;
+            } else {
+                this.x = i3;
+            }
+            bw bwVar = this.n;
+            if (bwVar != null) {
+                bwVar.s = i3;
+                bwVar.w = this.w;
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.F) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return o.i(this.b, this.c, motionEvent, this, this.n, this.s, this.w) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockChannel pageblockchannel) {
+        eu euVar;
+        this.G = pageblockchannel;
+        boolean z = this.F;
+        ImageView imageView = this.f;
+        Paint paint = this.y;
+        TextView textView = this.e;
+        wj5 wj5Var = this.b;
+        if (z) {
+            textView.setTextColor(-1);
+            paint.setColor(2130706432);
+            imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        } else {
+            int i = pqb.M6;
+            o oVar = (o) wj5Var;
+            oVar.getClass();
+            int w0 = pqb.w0(null, i, false);
+            int red = Color.red(w0);
+            int green = Color.green(w0);
+            int blue = Color.blue(w0);
+            oVar.getClass();
+            textView.setTextColor(pqb.w0(null, pqb.J6, false));
+            paint.setColor(Color.argb(34, red, green, blue));
+            oVar.getClass();
+            this.a = pqb.w0(null, pqb.y6, false);
+            imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
+        }
+        TLRPC.Chat M0 = ce7.s1(((o) wj5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
+        if (M0 == null || M0.min) {
+            TLRPC.Chat chat = pageblockchannel.channel;
+            if (wj5Var.r || !fd2.t0(chat)) {
+                euVar = this;
+            } else {
+                wj5Var.r = true;
+                int i2 = ((o) wj5Var).Y;
+                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+                tL_contacts_resolveUsername.username = chat.username;
+                euVar = this;
+                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new kh((Object) wj5Var, (Object) this.c, i2, (Object) euVar, (byte) 1));
+            }
+            euVar.a(1, false);
+        } else {
+            wj5Var.n = M0;
+            if (!M0.left || M0.kicked) {
+                a(4, false);
+            } else {
+                a(0, false);
+            }
+            euVar = this;
+        }
+        euVar.requestLayout();
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        TextView textView;
+        ImageView imageView;
+        Paint paint;
+        try {
+            if (this.F || this.G == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
+                return;
+            }
+            int w0 = pqb.w0(null, pqb.M6, false);
+            textView.setTextColor(pqb.w0(null, pqb.J6, false));
+            paint.setColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
+            int w02 = pqb.w0(null, pqb.y6, false);
+            if (w02 != this.a) {
+                this.a = w02;
+                imageView.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
+            }
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 }

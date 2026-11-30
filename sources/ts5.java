@@ -1,18 +1,25 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public interface ts5 {
-    void G(lq6 lq6Var, qhc qhcVar, boolean z, int i, boolean z2, long j);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ts5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final x8c a;
 
-    int getClassGuid();
+    public ts5(x8c x8cVar) {
+        this.a = x8cVar;
+    }
 
-    View getFragmentView();
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
+    }
 
-    Activity getParentActivity();
+    public final String toString() {
+        return this.a.toString();
+    }
 
-    boolean x();
+    @Override // java.lang.Runnable
+    public final void run() {
+    }
 }

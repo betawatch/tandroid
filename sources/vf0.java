@@ -1,22 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vf0 extends c4 {
-    public static final Parcelable.Creator<vf0> CREATOR = new rpe((byte) 21);
-    public int a;
-    public String b;
+public final class vf0 extends xf0 {
+    public final char[] e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        m1f.l(parcel, 3, this.b);
-        m1f.s(parcel, r);
+    public vf0(uf0 uf0Var) {
+        super(uf0Var, (Character) null);
+        this.e = new char[512];
+        char[] cArr = uf0Var.b;
+        yye.f(cArr.length == 16);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
+        }
+    }
+
+    @Override // xf0
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        yye.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
     }
 }

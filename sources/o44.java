@@ -1,45 +1,33 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface o44 {
+    void A(q44 q44Var);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class o44 {
-    public final s44 a;
-    public final byte[] b;
+    void B(boolean z);
 
-    public o44(s44 s44Var, byte[] bArr) {
-        if (s44Var == null) {
-            w3d.j("encoding is null");
-            throw null;
-        }
-        if (bArr == null) {
-            w3d.j("bytes is null");
-            throw null;
-        }
-        this.a = s44Var;
-        this.b = bArr;
-    }
+    void C();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof o44)) {
-            return false;
-        }
-        o44 o44Var = (o44) obj;
-        if (this.a.equals(o44Var.a)) {
-            return Arrays.equals(this.b, o44Var.b);
-        }
-        return false;
-    }
+    void d(boolean z);
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
+    void e(boolean z);
 
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
-    }
+    void f();
+
+    void g();
+
+    boolean i(q44 q44Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(q44 q44Var);
+
+    void x();
 }

@@ -1,103 +1,20 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ExternalActionActivity;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class w91 extends b4 {
+    public final /* synthetic */ x91 n;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w91 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-
-    public /* synthetic */ w91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, n86 n86Var, my0 my0Var, wqb wqbVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = inputGroupCall;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = n86Var;
-        this.g = my0Var;
-        this.h = wqbVar;
+    public w91(x91 x91Var) {
+        this.n = x91Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                n86 n86Var = (n86) obj3;
-                my0 my0Var = (my0) obj2;
-                wqb wqbVar = (wqb) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                int i = this.b;
-                if (z) {
-                    ye7.t1(i).Z3((TLRPC.Updates) tLObject, false);
-                }
-                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
-                exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new io0((Object) strArr, (Object) frameLayout, (Object) n86Var, (Object) my0Var, (Object) wqbVar, (byte) 2));
-                break;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                ie ieVar = (ie) obj4;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                if (authorizationform == null) {
-                    hm.c3(new iw2(externalActionActivity, ieVar, tL_error, (byte) 23));
-                    break;
-                } else {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new w91(externalActionActivity, ieVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
-                    break;
-                }
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                hm.c3(new d94((ExternalActionActivity) obj6, (ie) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
-                break;
-            default:
-                hm.c3(new az1((bj6) obj6, tLObject, tL_error, (hr8) obj5, this.b, (kr8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
-                break;
+    @Override // b4
+    public final String i() {
+        v91 v91Var = (v91) this.n.a.get();
+        if (v91Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
-    }
-
-    public /* synthetic */ w91(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
+        return "tag=[" + v91Var.a + "]";
     }
 }

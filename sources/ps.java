@@ -1,34 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ps implements wh7 {
-    public final int a;
-    public final String b;
+public final class ps extends goa implements Map, j$.util.Map {
+    public ls d;
+    public ns e;
+    public js f;
 
-    public ps(int i, String str) {
-        this.a = i;
-        this.b = str;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // wh7
-    public final np4 a() {
-        return null;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    @Override // wh7
-    public final byte[] c() {
-        return null;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Ait(controlCode=");
-        sb.append(this.a);
-        sb.append(",url=");
-        return b10.k(sb, this.b, ")");
+    @Override // java.util.Map
+    public final Set entrySet() {
+        ls lsVar = this.d;
+        if (lsVar != null) {
+            return lsVar;
+        }
+        ls lsVar2 = new ls(this, (byte) 0);
+        this.d = lsVar2;
+        return lsVar2;
     }
 
-    @Override // wh7
-    public final void b(jv6 jv6Var) {
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!super.containsKey(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            super.remove(it.next());
+        }
+        return i != this.c;
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        ns nsVar = this.e;
+        if (nsVar != null) {
+            return nsVar;
+        }
+        ns nsVar2 = new ns(this);
+        this.e = nsVar2;
+        return nsVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c != i) {
+            ag.b();
+            return;
+        }
+        for (Map.Entry entry : map.entrySet()) {
+            put(entry.getKey(), entry.getValue());
+        }
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        js jsVar = this.f;
+        if (jsVar != null) {
+            return jsVar;
+        }
+        js jsVar2 = new js(this);
+        this.f = jsVar2;
+        return jsVar2;
     }
 }

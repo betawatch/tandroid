@@ -1,108 +1,102 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class fn3 extends GestureDetector.SimpleOnGestureListener {
+public final /* synthetic */ class fn3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ ln3 b;
 
-    public /* synthetic */ fn3(View view, byte b) {
+    public /* synthetic */ fn3(ln3 ln3Var, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = ln3Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 2:
-                utb utbVar = (utb) this.b;
-                int i = utbVar.a6;
-                boolean z = false;
-                if (utbVar.Pd == 2 && iu6.d0(i).S() != null) {
-                    boolean G5 = utbVar.getMessageObject().G5(l79.b(iu6.d0(i).S()), false);
-                    utbVar.z3(utbVar.getMessageObject(), null, false, false, false, false);
-                    utbVar.requestLayout();
-                    h79.b(false);
-                    z = true;
-                    if (G5) {
-                        vtb vtbVar = utbVar.Qd;
-                        h79.d(vtbVar.x, null, vtbVar.n[1], null, motionEvent.getX(), motionEvent.getY(), l79.b(iu6.d0(i).S()), utbVar.a6, 0);
-                        h79.f();
-                    }
-                    utbVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 11));
-                }
-                return z;
-            default:
-                return super.onDoubleTap(motionEvent);
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                gn3 gn3Var = (gn3) this.b;
-                gn3Var.n = true;
-                gn3Var.a();
-                return true;
-            case 1:
-                return true;
-            default:
-                return super.onDown(motionEvent);
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        switch (this.a) {
-            case 0:
-                au4 au4Var = ((gn3) this.b).a;
-                au4Var.d -= f * 0.5f;
-                au4Var.i -= f2 * 0.05f;
-                return true;
-            default:
-                return super.onScroll(motionEvent, motionEvent2, f, f2);
-        }
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        on3 on3Var;
+        on3 on3Var2;
+        on3 on3Var3;
         byte b = this.a;
-        View view = this.b;
+        ln3 ln3Var = this.b;
         switch (b) {
             case 0:
-                gn3 gn3Var = (gn3) view;
-                au4 au4Var = gn3Var.a;
-                if (Math.abs(au4Var.d) <= 10.0f) {
-                    float max = Math.max(1.0f, gn3Var.getWidth() / 2.0f);
-                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
-                    gn3Var.a();
-                    float f = au4Var.d;
-                    float f2 = au4Var.i;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    gn3Var.d = ofFloat;
-                    ofFloat.setDuration(220L);
-                    gn3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
-                    gn3Var.d.addUpdateListener(new an(this, f, x, f2, y, (byte) 3));
-                    gn3Var.d.addListener(new wh2(this, (byte) 13));
-                    gn3Var.d.start();
+                byte b2 = ln3Var.r;
+                if ((b2 == 3 || b2 == 4) && !fg3.B(ln3Var.f.a.F3)) {
+                    ln3Var.w.setIsland(true);
                     break;
                 }
                 break;
             case 1:
-                b37 b37Var = ((a37) view).e;
-                if (!b37Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (b37Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= b37Var.f.getRight() || b37Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= b37Var.f.getBottom())) {
-                    b37Var.e(false);
+                wx1 wx1Var = ln3Var.f.a.F0;
+                if (wx1Var != null) {
+                    wx1Var.requestFocus();
+                    break;
+                }
+                break;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = ln3Var.f.a;
+                chatActivityEnterView.F1 = 0L;
+                chatActivityEnterView.G1 = null;
+                break;
+            case 3:
+                d dVar = ln3Var.f;
+                String B = ln3Var.B();
+                ik3 ik3Var = new ik3(ln3Var, (byte) 3);
+                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
+                int i = ChatActivityEnterView.X7;
+                chatActivityEnterView2.n1(B, ik3Var);
+                break;
+            case 4:
+                wx1 wx1Var2 = ln3Var.f.a.F0;
+                if (wx1Var2 != null) {
+                    wx1Var2.requestFocus();
+                    break;
+                }
+                break;
+            case 5:
+                if (ln3Var.r == 3 && (on3Var = ln3Var.s) != null) {
+                    on3Var.e();
+                    break;
+                }
+                break;
+            case 6:
+                if (ln3Var.r == 1) {
+                    ln3Var.Q(true);
+                    break;
+                }
+                break;
+            case 7:
+                if (ln3Var.r == 1) {
+                    ln3Var.Q(false);
+                    break;
+                }
+                break;
+            case 8:
+                ln3Var.b(0.0f, 320L, t43.h);
+                gl.e3(new fn3(ln3Var, (byte) 11), 360L);
+                break;
+            case 9:
+                if (!ln3Var.s()) {
+                    ln3Var.f.d(null);
+                    ln3Var.b(0.0f, 240L, t43.g);
+                    break;
+                }
+                break;
+            case 10:
+                if (!ln3Var.s() && (on3Var2 = ln3Var.s) != null) {
+                    on3Var2.setShown(false);
+                    break;
+                }
+                break;
+            default:
+                if (!ln3Var.s() && (on3Var3 = ln3Var.s) != null) {
+                    on3Var3.e();
+                    break;
                 }
                 break;
         }
-        return super.onSingleTapUp(motionEvent);
     }
 }

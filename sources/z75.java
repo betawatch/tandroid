@@ -1,38 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z75 implements kfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ db5 b;
+public final class z75 extends l99 {
+    public final /* synthetic */ ha5 f3;
 
-    public /* synthetic */ z75(db5 db5Var, byte b) {
-        this.a = b;
-        this.b = db5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z75(ha5 ha5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.f3 = ha5Var;
     }
 
-    @Override // kfc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        db5 db5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        switch (b) {
-            case 0:
-                if (updates != null) {
-                    ye7.t1(db5Var.n1.a).Z3(updates, false);
-                } else {
-                    db5Var.getClass();
-                }
-                hm.c3(new r75(db5Var, (byte) 8));
-                break;
-            default:
-                if (updates != null) {
-                    ye7.t1(db5Var.n1.a).Z3(updates, false);
-                    break;
-                }
-                break;
+    @Override // l99, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ma5 ma5Var = (ma5) view;
+        ha5 ha5Var = this.f3;
+        q95 q95Var = ha5Var.J1;
+        d85 d85Var = ha5Var.T3;
+        if (d85Var.r == null && !ha5Var.D4.k()) {
+            ma5Var.setAlpha(1.0f);
+            ma5Var.setTranslationX(0.0f);
+            ma5Var.setTranslationY(0.0f);
         }
+        z75 z75Var = ha5Var.e4;
+        ma5Var.getClass();
+        z75Var.getClass();
+        if (RecyclerView.S(ma5Var) == -1 && ma5Var.getRenderer() != null) {
+            return true;
+        }
+        if (ma5Var.getTranslationY() == 0.0f || ma5Var.getRenderer() == null || ma5Var.getRenderer().c == null) {
+            return super.drawChild(canvas, view, j);
+        }
+        float top = q95Var.getTop() - getTop();
+        float measuredHeight = q95Var.getMeasuredHeight() + top;
+        float f = d85Var.c;
+        canvas.save();
+        float f2 = 1.0f - f;
+        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

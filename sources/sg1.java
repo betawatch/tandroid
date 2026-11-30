@@ -1,58 +1,45 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class sg1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ xa9 b;
-    public final /* synthetic */ tg1 c;
+public final /* synthetic */ class sg1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg1 b;
 
-    public sg1(tg1 tg1Var, View view, xa9 xa9Var) {
-        this.c = tg1Var;
-        this.a = view;
-        this.b = xa9Var;
+    public /* synthetic */ sg1(vg1 vg1Var, byte b) {
+        this.a = b;
+        this.b = vg1Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        View view = this.a;
-        view.getViewTreeObserver().removeOnPreDrawListener(this);
-        wg1 wg1Var = this.c.n;
-        int measuredHeight = wg1Var.w.getMeasuredHeight();
-        int top = view.getTop();
-        view.getBottom();
-        int i = top >= 0 ? 0 : -top;
-        int measuredHeight2 = view.getMeasuredHeight();
-        if (measuredHeight2 > measuredHeight) {
-            measuredHeight2 = i + measuredHeight;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vg1 vg1Var = this.b;
+        switch (b) {
+            case 0:
+                CountDownLatch countDownLatch = new CountDownLatch(2);
+                vg1Var.a(countDownLatch, null);
+                vg1Var.b(countDownLatch, null);
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                }
+                gl.d3(new sg1(vg1Var, (byte) 3));
+                break;
+            case 1:
+                vg1Var.H = false;
+                vg1Var.d(true);
+                break;
+            case 2:
+                vg1Var.H = false;
+                vg1Var.d(true);
+                break;
+            default:
+                vg1Var.H = false;
+                vg1Var.d(true);
+                break;
         }
-        View view2 = this.b.a;
-        if (view2 instanceof bd2) {
-            int heightWithKeyboard = (wg1Var.Y.getHeightWithKeyboard() - hm.L(48.0f)) - wg1Var.w.getTop();
-            float y = view.getY();
-            aVar3 = ((e) wg1Var).actionBar;
-            ((bd2) view).D3(i, measuredHeight2 - i, heightWithKeyboard, 0.0f, (y + aVar3.getMeasuredHeight()) - wg1Var.Y.getBackgroundTranslationY(), wg1Var.Y.getMeasuredWidth(), wg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
-            return true;
-        }
-        if (!(view2 instanceof dm1)) {
-            return true;
-        }
-        aVar = ((e) wg1Var).actionBar;
-        if (aVar == null || wg1Var.Y == null) {
-            return true;
-        }
-        dm1 dm1Var = (dm1) view;
-        float y2 = view.getY();
-        aVar2 = ((e) wg1Var).actionBar;
-        dm1Var.k0((y2 + aVar2.getMeasuredHeight()) - wg1Var.Y.getBackgroundTranslationY(), wg1Var.Y.getBackgroundSizeY());
-        return true;
     }
 }

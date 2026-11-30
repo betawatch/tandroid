@@ -1,61 +1,55 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class bja extends uka {
-    public final /* synthetic */ zla Q;
+public final class bja extends x99 {
+    public final /* synthetic */ uia a;
+    public final /* synthetic */ sla b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bja(zla zlaVar, Context context) {
-        super(context);
-        this.Q = zlaVar;
+    public bja(sla slaVar, uia uiaVar) {
+        this.b = slaVar;
+        this.a = uiaVar;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        uka ukaVar;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        zla zlaVar = this.Q;
-        uka[] ukaVarArr = zlaVar.n0;
-        if (ukaVarArr[0] == this) {
-            float f2 = translationX - f;
-            o05 o05Var = zlaVar.h2;
-            if (o05Var != null) {
-                float f3 = zlaVar.i2 + f2;
-                zlaVar.i2 = f3;
-                int i = (int) f3;
-                if (i != 0) {
-                    zlaVar.i2 = f3 - i;
-                    o05Var.h(i, 0);
-                }
-            }
-        }
-        if (zlaVar.j1 && (ukaVar = ukaVarArr[0]) == this) {
-            float abs = Math.abs(ukaVar.getTranslationX()) / ukaVarArr[0].getMeasuredWidth();
-            zlaVar.g1(abs, ukaVarArr[1].F);
-            if (zlaVar.q()) {
-                byte b = zlaVar.A0;
-                if (b == 2) {
-                    zlaVar.r0 = 1.0f - abs;
-                } else if (b == 1) {
-                    zlaVar.r0 = abs;
-                }
-                zlaVar.K1(abs);
-                float U = zlaVar.U(abs);
-                zlaVar.s0 = U;
-                zlaVar.u0.setVisibility((U == 0.0f || !zlaVar.q() || zlaVar.k0()) ? 4 : 0);
+    @Override // x99
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ka9 ka9Var) {
+        uia uiaVar = this.a;
+        if (uiaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            via viaVar = uiaVar.x;
+            viaVar.z1();
+            if (S <= viaVar.U) {
+                rect.top = 0;
             } else {
-                zlaVar.r0 = 0.0f;
+                rect.top = gl.M(2.0f);
             }
-            zlaVar.G1(false);
+            rect.right = uiaVar.x.C1(S) ? 0 : gl.M(2.0f);
+            return;
         }
-        zlaVar.C();
-        el3 el3Var = zlaVar.S0;
-        if (el3Var != null) {
-            el3Var.setTranslationY(zlaVar.O1);
+        if (!(view instanceof vla)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
+        vla vlaVar = (vla) view;
+        uiaVar.h.getClass();
+        int S2 = RecyclerView.S(vlaVar);
+        int i = uiaVar.x.J;
+        vlaVar.b0 = S2 < i;
+        int i2 = S2 % i;
+        vlaVar.W = i2 == 0;
+        vlaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

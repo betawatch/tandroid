@@ -1,87 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vl1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ cv1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ y57 d;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class vl1 {
-    public static void a(rhb rhbVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            rhbVar.a(view.getUniqueDrawingId());
-        } else {
-            rhbVar.b = true;
+    public /* synthetic */ vl1(cv1 cv1Var, int i, y57 y57Var) {
+        this.b = cv1Var;
+        this.c = i;
+        this.d = y57Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y57 y57Var = this.d;
+        int i = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                cv1Var.D4 = null;
+                y57Var.k.replies.read_max_id = i;
+                break;
+            default:
+                e31.b0(cv1Var).c(sc6.M0(2131754481, null)).j();
+                ce7.s1(i).n0(false);
+                cv1Var.Za(y57Var);
+                cv1Var.bb(y57Var);
+                break;
         }
     }
 
-    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
-    }
-
-    public static /* synthetic */ RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
-    }
-
-    public static /* synthetic */ RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static /* synthetic */ MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static /* synthetic */ WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static /* synthetic */ void j() {
-    }
-
-    public static /* synthetic */ RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static /* synthetic */ void l() {
-    }
-
-    public static /* synthetic */ RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static /* synthetic */ void n() {
-    }
-
-    public static /* synthetic */ RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static /* synthetic */ void p() {
-    }
-
-    public static /* synthetic */ RenderNode q() {
-        return new RenderNode("glass-fade-content");
-    }
-
-    public static /* synthetic */ void r() {
+    public /* synthetic */ vl1(cv1 cv1Var, y57 y57Var, int i) {
+        this.b = cv1Var;
+        this.d = y57Var;
+        this.c = i;
     }
 }

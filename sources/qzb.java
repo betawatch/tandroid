@@ -1,34 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public enum qzb extends szb {
-    public qzb() {
-        super("TagOpen", 7);
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qzb extends k99 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public pzb e;
+    public int f;
+    public final /* synthetic */ rzb h;
+
+    public qzb(rzb rzbVar) {
+        this.h = rzbVar;
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char i = il1Var.i();
-        if (i == '!') {
-            cxbVar.a(szb.h0);
-            return;
-        }
-        if (i == '/') {
-            cxbVar.a(szb.n);
-            return;
-        }
-        if (i == '?') {
-            cxbVar.a(szb.g0);
-            return;
-        }
-        if (il1Var.o()) {
-            cxbVar.d(true);
-            cxbVar.c = szb.r;
-        } else {
-            cxbVar.m(this);
-            cxbVar.f('<');
-            cxbVar.c = szb.a;
-        }
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return true;
+    }
+
+    @Override // r99
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        zd5 zd5Var = (zd5) na9Var.a;
+        zd5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        zd5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        return new v89(new zd5(viewGroup.getContext(), 1, 0, false));
     }
 }

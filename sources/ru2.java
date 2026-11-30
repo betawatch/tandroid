@@ -1,34 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ru2 {
-    public String a;
+import android.content.Context;
+import org.telegram.ui.ContactsActivity;
 
-    public static ru2 a(n08 n08Var) {
-        String str;
-        n08Var.O(2);
-        int A = n08Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((n08Var.A() >> 3) & 31);
-        if (i == 4 || i == 5 || i == 7 || i == 8) {
-            str = "dvhe";
-        } else if (i == 9) {
-            str = "dvav";
-        } else {
-            if (i != 10) {
-                return null;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class ru2 extends wu2 {
+    public final /* synthetic */ ContactsActivity P;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ru2(ContactsActivity contactsActivity, Context context, int i, boolean z, ej6 ej6Var, int i2) {
+        super(context, i, z, ej6Var, i2);
+        this.P = contactsActivity;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005a  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
+    @Override // g99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int R() {
+        int size;
+        boolean z;
+        boolean z2;
+        doa doaVar;
+        boolean z3 = false;
+        this.J = false;
+        byte b = this.G;
+        int i = this.r;
+        int i2 = this.w;
+        int i3 = 2;
+        if (b != 2) {
+            size = (i2 == 2 ? uv2.r(i).k0 : uv2.r(i).i0).size();
+            if (size == 0) {
+                this.J = true;
             }
-            str = "dav1";
+            if (i2 == 0) {
+                size++;
+            }
+            z = this.F;
+            if (z) {
+                size++;
+            }
+            boolean isEmpty = uv2.r(i).b0.isEmpty();
+            this.K = !isEmpty;
+            z2 = !this.J && this.x && !z && i2 == 0;
+            this.L = z2;
+            if (z2) {
+                i3 = size;
+            } else if (isEmpty) {
+                i3 = 1;
+            }
+            ContactsActivity contactsActivity = this.P;
+            contactsActivity.d0();
+            doaVar = contactsActivity.n;
+            if (doaVar != null) {
+                ru2 ru2Var = contactsActivity.b;
+                if (ru2Var != null && !ru2Var.J) {
+                    z3 = true;
+                }
+                doaVar.Y(z3, true);
+            }
+            contactsActivity.e0();
+            return i3;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i < 10 ? ".0" : ".");
-        sb.append(i);
-        sb.append(A2 < 10 ? ".0" : ".");
-        sb.append(A2);
-        String sb2 = sb.toString();
-        ru2 ru2Var = new ru2();
-        ru2Var.a = sb2;
-        return ru2Var;
+        this.J = this.E.isEmpty();
+        size = 1;
+        if (i2 == 0) {
+        }
+        z = this.F;
+        if (z) {
+        }
+        boolean isEmpty2 = uv2.r(i).b0.isEmpty();
+        this.K = !isEmpty2;
+        if (this.J) {
+        }
+        this.L = z2;
+        if (z2) {
+        }
+        ContactsActivity contactsActivity2 = this.P;
+        contactsActivity2.d0();
+        doaVar = contactsActivity2.n;
+        if (doaVar != null) {
+        }
+        contactsActivity2.e0();
+        return i3;
+    }
+
+    @Override // g99, r99
+    public final void f() {
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        l99 l99Var = contactsActivity.d;
+        if (l99Var == null || l99Var.getAdapter() != this) {
+            return;
+        }
+        int b = b();
+        boolean z = contactsActivity.G;
+        l99 l99Var2 = contactsActivity.d;
+        if (z) {
+            l99Var2.setFastScrollVisible(b != 2);
+        } else {
+            l99Var2.setFastScrollVisible(b != 0);
+        }
     }
 }

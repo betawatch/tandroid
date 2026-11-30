@@ -1,43 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pf6 implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vi6 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pf6 extends c4 {
-    public static final Parcelable.Creator<pf6> CREATOR = new vcd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-
-    public pf6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public /* synthetic */ pf6(vi6 vi6Var, byte b) {
+        this.a = b;
+        this.b = vi6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        m1f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        m1f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        m1f.s(parcel, r);
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        byte b = this.a;
+        vi6 vi6Var = this.b;
+        switch (b) {
+            case 0:
+                vi6Var.b[vi6Var.a].d();
+                vi6Var.x1(true, true);
+                break;
+            default:
+                vi6Var.m0 = true;
+                if (vi6Var.a != 0) {
+                    vi6Var.I1(0, true, null, true);
+                    break;
+                }
+                break;
+        }
     }
 }

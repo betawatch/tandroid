@@ -1,27 +1,164 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yva extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ sxa b;
+public final /* synthetic */ class yva implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jwa b;
 
-    public yva(sxa sxaVar, long j) {
-        this.b = sxaVar;
-        this.a = j;
+    public /* synthetic */ yva(jwa jwaVar, byte b) {
+        this.a = b;
+        this.b = jwaVar;
     }
 
-    @Override // android.text.style.ClickableSpan
+    @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        this.b.Z1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+        hwa hwaVar;
+        byte b = this.a;
+        boolean z = true;
+        jwa jwaVar = this.b;
+        switch (b) {
+            case 0:
+                if (jwaVar.Q.getAlpha() >= 1.0f) {
+                    jwaVar.h0.run();
+                    break;
+                }
+                break;
+            case 1:
+                if (jwaVar.Q.getAlpha() >= 1.0f) {
+                    jwaVar.h0.run();
+                    break;
+                }
+                break;
+            case 2:
+                jwaVar.b((zva) view);
+                break;
+            case 3:
+                jwaVar.b((zva) view);
+                break;
+            case 4:
+                jwa jwaVar2 = this.b;
+                LinearLayout linearLayout = jwaVar2.H;
+                hwa[] hwaVarArr = jwaVar2.n;
+                if (jwaVar2.getAlpha() >= 1.0f && !jwaVar2.i0) {
+                    if (jwaVar2.k0) {
+                        jwaVar2.a(jwaVar2.a0, jwaVar2.b0, jwaVar2.c0, jwaVar2.d0);
+                        break;
+                    } else {
+                        ArrayList arrayList = new ArrayList();
+                        for (hwa hwaVar2 : hwaVarArr) {
+                            if (hwaVar2 != null) {
+                                TL_stars.StarGift starGift = hwaVar2.h;
+                                if ((starGift != null ? starGift : null) != null) {
+                                    if (starGift == null) {
+                                        starGift = null;
+                                    }
+                                    arrayList.add(starGift);
+                                }
+                            }
+                        }
+                        if (!arrayList.isEmpty() && jwaVar2.f0 != null) {
+                            TextView textView = jwaVar2.L;
+                            jwaVar2.i0 = true;
+                            jwaVar2.k0 = false;
+                            jh5 jh5Var = jwaVar2.U;
+                            if (jh5Var != null) {
+                                jh5Var.f(true);
+                                jwaVar2.U = null;
+                            }
+                            textView.setText("");
+                            jwaVar2.M.setText(sc6.a0(null, null, 2131749714, bc.I0(jwaVar2.getGiftsSuccessChance())));
+                            for (int i = 0; i < hwaVarArr.length; i++) {
+                                hwa hwaVar3 = hwaVarArr[i];
+                                if (hwaVar3 != null) {
+                                    hwaVar3.setClickable(false);
+                                    hwa hwaVar4 = hwaVarArr[i];
+                                    TL_stars.StarGift starGift2 = hwaVar4.h;
+                                    if (starGift2 == null) {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 == null) {
+                                        hwaVar4.animate().alpha(0.0f).start();
+                                    }
+                                }
+                            }
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 < hwaVarArr.length) {
+                                    hwa hwaVar5 = hwaVarArr[i2];
+                                    if (hwaVar5 != null) {
+                                        TL_stars.StarGift starGift3 = hwaVar5.h;
+                                        if ((starGift3 != null ? starGift3 : null) != null) {
+                                            if (starGift3 == null) {
+                                                starGift3 = null;
+                                            }
+                                            textView.setText(starGift3.title + " #" + sc6.E(starGift3.num, ','));
+                                        }
+                                    }
+                                    i2++;
+                                }
+                            }
+                            jwaVar2.R.animate().alpha(0.0f).start();
+                            linearLayout.animate().alpha(0.0f).start();
+                            jwaVar2.S.animate().alpha(1.0f).start();
+                            jwaVar2.Q.animate().alpha(0.25f).start();
+                            jwaVar2.K.d();
+                            ArrayList arrayList2 = new ArrayList();
+                            for (hwa hwaVar6 : hwaVarArr) {
+                                TL_stars.StarGift starGift4 = hwaVar6.h;
+                                if ((starGift4 != null ? starGift4 : null) != null) {
+                                    if (starGift4 == null) {
+                                        starGift4 = null;
+                                    }
+                                    arrayList2.add(starGift4);
+                                }
+                            }
+                            jwaVar2.f0.a(arrayList2, new qb7(jwaVar2, arrayList2, (byte) 11), new epa(jwaVar2, (byte) 5));
+                            break;
+                        } else {
+                            gl.C3(linearLayout);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                hwa hwaVar7 = (hwa) view;
+                TL_stars.StarGift starGift5 = hwaVar7.h;
+                if (starGift5 == null) {
+                    starGift5 = null;
+                }
+                if (starGift5 != null && !hwaVar7.n) {
+                    hwaVar7.a(null, true);
+                    jwaVar.d(true);
+                    break;
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        hwa[] hwaVarArr2 = jwaVar.n;
+                        if (i3 < hwaVarArr2.length && (hwaVar = hwaVarArr2[i3]) != view) {
+                            if (hwaVar != null) {
+                                TL_stars.StarGift starGift6 = hwaVar.h;
+                                if (starGift6 == null) {
+                                    starGift6 = null;
+                                }
+                                if (starGift6 != null) {
+                                    z = false;
+                                }
+                            }
+                            i3++;
+                        }
+                    }
+                    jwaVar.g0.a(new tw9(jwaVar, hwaVar7, (byte) 10), Boolean.valueOf(z));
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,33 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class y8f {
-    public mrd a(twd twdVar) {
-        return (mrd) rrd.d.getAndSet(twdVar, mrd.d);
+public enum y8f {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13),
+    G(14),
+    H(15),
+    I(16),
+    J(17),
+    K(18),
+    L(19),
+    M(20),
+    N(21),
+    O(22),
+    P(23),
+    Q(24),
+    R(25),
+    S(26),
+    T(27),
+    U(28),
+    V(29),
+    W(30),
+    X(31),
+    Y(32),
+    Z(33),
+    a0(34),
+    b0(35),
+    c0(36),
+    d0(37),
+    e0(38),
+    f0(39),
+    g0(40),
+    h0(41),
+    i0(42),
+    j0(43),
+    k0(44),
+    l0(45),
+    m0(46),
+    n0(47),
+    o0(48),
+    p0(49),
+    q0(50),
+    r0(51),
+    s0(52),
+    t0(53),
+    u0(54),
+    v0(55);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    y8f(int i) {
+        this.a = i;
     }
 
-    public urd b(twd twdVar) {
-        return (urd) rrd.c.getAndSet(twdVar, urd.c);
-    }
-
-    public void c(urd urdVar, urd urdVar2) {
-        rrd.b.lazySet(urdVar, urdVar2);
-    }
-
-    public void d(urd urdVar, Thread thread) {
-        rrd.a.lazySet(urdVar, thread);
-    }
-
-    public boolean e(twd twdVar, mrd mrdVar, mrd mrdVar2) {
-        return a9f.a(rrd.d, twdVar, mrdVar, mrdVar2);
-    }
-
-    public boolean f(asd asdVar, Object obj, Object obj2) {
-        return a9f.a(rrd.e, asdVar, obj, obj2);
-    }
-
-    public boolean g(asd asdVar, urd urdVar, urd urdVar2) {
-        return a9f.a(rrd.c, asdVar, urdVar, urdVar2);
+    @Override // java.lang.Enum
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

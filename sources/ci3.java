@@ -1,39 +1,72 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ci3 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ci3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bl3 b;
+    public final /* synthetic */ ck3 b;
 
-    public /* synthetic */ ci3(bl3 bl3Var, byte b) {
+    public /* synthetic */ ci3(ck3 ck3Var, byte b) {
         this.a = b;
-        this.b = bl3Var;
+        this.b = ck3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bl3 bl3Var = this.b;
+        int i = 1;
+        ck3 ck3Var = this.b;
         switch (b) {
             case 0:
-                bl3Var.X3();
+                ck3Var.d.f();
                 break;
             case 1:
-                if (bl3Var.Y3 != null) {
-                    bl3Var.getMessagesController().w4(0L, bl3Var.Y3);
-                    bl3Var.Y3 = null;
-                    bl3Var.g5();
-                    break;
+                dk3 dk3Var = ck3Var.L;
+                zj3 zj3Var = ck3Var.a;
+                if (zj3Var != null && zj3Var.getScrollState() == 0 && ck3Var.a.getChildCount() > 0 && ck3Var.a.getLayoutManager() != null) {
+                    boolean z = ck3Var.s == 0 && dk3Var.x3() && ck3Var.w == 2;
+                    float f = dk3Var.O;
+                    a66 a66Var = (a66) ck3Var.a.getLayoutManager();
+                    View view = null;
+                    int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    int i3 = -1;
+                    for (int i4 = 0; i4 < ck3Var.a.getChildCount(); i4++) {
+                        int S = RecyclerView.S(ck3Var.a.getChildAt(i4));
+                        View childAt = ck3Var.a.getChildAt(i4);
+                        if (S != -1 && childAt != null && childAt.getTop() < i2) {
+                            i2 = childAt.getTop();
+                            i3 = S;
+                            view = childAt;
+                        }
+                    }
+                    if (view != null) {
+                        float top = view.getTop() - ck3Var.a.getPaddingTop();
+                        if (dk3Var.L) {
+                            f = 0.0f;
+                        }
+                        if (ck3Var.a.getScrollState() != 1) {
+                            if (z && i3 == 0 && ((ck3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
+                                top = f;
+                            } else {
+                                i = i3;
+                            }
+                            a66Var.g1(i, (int) top);
+                            break;
+                        }
+                    }
                 }
                 break;
-            case 2:
-                bl3Var.A3(true);
-                break;
             default:
-                bl3Var.A3(true);
+                ck3Var.d.S(ck3Var.J);
+                ck3Var.L.R = true;
+                zj3 zj3Var2 = ck3Var.a;
+                zj3Var2.k3 = true;
+                ck3Var.I = false;
+                zj3Var2.invalidate();
                 break;
         }
     }

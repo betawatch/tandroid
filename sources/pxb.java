@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum pxb extends szb {
+public enum pxb extends izb {
     public pxb() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (!il1Var.m('-')) {
-            cxbVar.c = szb.f;
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        nxb nxbVar = izb.S;
+        if (d == 0) {
+            swbVar.m(this);
+            swbVar.f((char) 65533);
+            swbVar.c = nxbVar;
+        } else if (d == '-') {
+            swbVar.f(d);
+            swbVar.c = izb.U;
+        } else if (d == '<') {
+            swbVar.f(d);
+            swbVar.c = izb.V;
+        } else if (d != 65535) {
+            swbVar.f(d);
+            swbVar.c = nxbVar;
         } else {
-            cxbVar.f('-');
-            cxbVar.a(szb.N);
+            swbVar.l(this);
+            swbVar.c = izb.a;
         }
     }
 }

@@ -1,66 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.Arrays;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class iw0 extends WebViewClient {
-    public final /* synthetic */ WebView a;
-    public final /* synthetic */ jw0 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iw0 implements zs3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public iw0(jw0 jw0Var, WebView webView) {
-        this.b = jw0Var;
-        this.a = webView;
+    public /* synthetic */ iw0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        int i = Build.VERSION.SDK_INT;
-        mw0 mw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
-            sb.append(" didCrash=");
-            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
-            mw0Var.b(sb.toString());
-        } else {
-            mw0Var.b("newWebView.onRenderProcessGone");
+    @Override // zs3
+    public final void a(hsa hsaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((on) obj).e();
+                break;
+            case 1:
+                w21 w21Var = (w21) obj;
+                if (w21Var.d == hsaVar) {
+                    w21Var.d = null;
+                    break;
+                }
+                break;
+            case 2:
+                l11 l11Var = (l11) obj;
+                if (!z) {
+                    l11Var.run();
+                    break;
+                }
+                break;
+            case 3:
+                na1 na1Var = (na1) obj;
+                hsa hsaVar2 = na1Var.F;
+                if (hsaVar2 != null) {
+                    hsaVar2.d();
+                    na1Var.F = null;
+                    break;
+                }
+                break;
+            case 4:
+                m42 m42Var = (m42) obj;
+                m42Var.m0 = null;
+                m42Var.n0 = 1.0f;
+                m42Var.l0();
+                break;
+            case 5:
+                xn7 xn7Var = (xn7) obj;
+                if (xn7Var.e) {
+                    f = xn7Var.b;
+                }
+                xn7Var.a = f;
+                xn7Var.e = false;
+                zn7 zn7Var = xn7Var.f;
+                xn7 xn7Var2 = zn7Var.U;
+                if (!zn7Var.h) {
+                    zn7Var.D0();
+                    if (!xn7Var2.b()) {
+                        Iterator it = zn7Var.V.values().iterator();
+                        boolean z2 = false;
+                        while (it.hasNext()) {
+                            xn7 xn7Var3 = (xn7) it.next();
+                            if (xn7Var3.b()) {
+                                z2 = true;
+                            } else if (xn7Var3.b == xn7Var2.b) {
+                                it.remove();
+                            }
+                        }
+                        Iterator it2 = zn7Var.W.values().iterator();
+                        while (it2.hasNext()) {
+                            z2 |= ((xn7) it2.next()).b();
+                        }
+                        if (!z2) {
+                            Arrays.fill(zn7Var.X, (Object) null);
+                            for (wn7 wn7Var : zn7Var.b) {
+                                vn7 vn7Var = wn7Var.f;
+                                if (km8.A(vn7Var)) {
+                                    int i = vn7.u3;
+                                    vn7Var.O1();
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 6:
+                v48 v48Var = (v48) obj;
+                if (hsaVar == v48Var.c) {
+                    v48Var.c = null;
+                    break;
+                }
+                break;
+            case 7:
+                ((te8) obj).E();
+                break;
+            case 8:
+                oaa oaaVar = (oaa) obj;
+                oaaVar.q = false;
+                oaaVar.dismiss();
+                break;
+            case 9:
+                paa paaVar = (paa) obj;
+                paaVar.s = false;
+                paaVar.r = false;
+                if (!z) {
+                    hsaVar.d();
+                }
+                if (hsaVar == paaVar.f) {
+                    paaVar.f = null;
+                    break;
+                }
+                break;
+            case 10:
+                xga xgaVar = (xga) obj;
+                xgaVar.z1.setVisibility(8);
+                xgaVar.u2.setVisibility(8);
+                vga vgaVar = xgaVar.G1;
+                vgaVar.f = null;
+                vgaVar.f();
+                xgaVar.w2 = null;
+                xgaVar.H2 = false;
+                break;
+            case 11:
+                xga xgaVar2 = ((fga) obj).d;
+                xgaVar2.A1.setVisibility(8);
+                xgaVar2.B1.setVisibility(8);
+                xgaVar2.t2.setVisibility(8);
+                xgaVar2.w2 = null;
+                break;
+            case 12:
+                ((aha) obj).c.setTag(R.id.spring_tag, null);
+                break;
+            case 13:
+                ((uuc) obj).f(z, f);
+                break;
+            default:
+                zwc zwcVar = (zwc) obj;
+                zwcVar.b0 = null;
+                zwcVar.c0 = 1.0f;
+                zwcVar.F0();
+                break;
         }
-        try {
-            if (!hm.K1(mw0Var.getContext())) {
-                return true;
-            }
-            Context context = mw0Var.getContext();
-            qw0 qw0Var = mw0Var.R;
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, qw0Var == null ? null : qw0Var.e, context);
-            ie ieVar = alertDialog$Builder.a;
-            ieVar.S = nd6.M0(2131752037, null);
-            ieVar.U = hm.N2(nd6.M0(2131752038, null), -1, 0, new vs0(this, (byte) 3), null);
-            alertDialog$Builder.j(nd6.M0(2131747526, null), null);
-            ieVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            fd4.g(e, true);
-            return false;
-        }
-    }
-
-    @Override // android.webkit.WebViewClient
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        qw0 qw0Var = this.b.e.R;
-        if (qw0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = qw0.R0;
-            qw0Var.E(parse, null, !qw0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
     }
 }

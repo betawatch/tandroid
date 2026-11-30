@@ -1,19 +1,25 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
 /* loaded from: classes.dex */
 public abstract class hud {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection == null || editorInfo.hintText != null) {
+    public static final jvd a = new jvd();
+    public static final kvd b = new kvd();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) h7e.l(j, obj);
+        if (list instanceof cud) {
+            unmodifiableList = ((cud) list).g();
+        } else if (jvd.c.isAssignableFrom(list.getClass())) {
             return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-        }
+        h7e.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(jqd jqdVar, jqd jqdVar2, long j);
 }

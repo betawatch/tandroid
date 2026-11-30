@@ -1,147 +1,80 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xg1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ gfc d;
 
-    public /* synthetic */ xg1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public /* synthetic */ xg1(wza wzaVar, TLObject tLObject, TLRPC.TL_error tL_error, gfc gfcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = gfcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        Context context = this.b;
+        gfc gfcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                m11.u(context, nd6.M0(2131752449, null));
-                break;
-            case 1:
-                brb.J(context, false);
-                break;
-            case 2:
-                new qf5(context).show();
-                break;
-            case 3:
-                mc5.k(context);
-                break;
-            case 4:
-                m11.u(context, nd6.M0(2131744591, null));
-                break;
-            case 5:
-                Activity W = hm.W(context);
-                if (W == null) {
-                    W = LaunchActivity.H1;
-                }
-                if (W != null && !W.isFinishing()) {
-                    W.moveTaskToBack(true);
+                if (tLObject == null) {
+                    e Q = LaunchActivity.Q();
+                    if (tL_error == null || Q == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
+                        e31.Y().g0(tL_error, false);
+                    } else {
+                        LaunchActivity launchActivity = LaunchActivity.H1;
+                        if (launchActivity == null || !launchActivity.isFinishing()) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                            String M0 = sc6.M0(R.string.AppName, null);
+                            hd hdVar = alertDialog$Builder.a;
+                            hdVar.S = M0;
+                            HashMap hashMap = new HashMap();
+                            int i = pqb.L5;
+                            hashMap.put("info1", Integer.valueOf(pqb.w0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(pqb.w0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, pqb.w0(null, i, false), hashMap);
+                            hdVar.X = true;
+                            hdVar.S = sc6.M0(2131752291, null);
+                            hdVar.U = sc6.M0(2131752407, null);
+                            b00.u(null, 2131751998, alertDialog$Builder, null);
+                        }
+                    }
+                    gfcVar.a(null);
+                    break;
+                } else {
+                    gfcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     break;
                 }
-                break;
-            case 6:
-                (Build.VERSION.SDK_INT >= 28 ? ex8.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new xg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                break;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new xg1(context, (byte) 8));
-                break;
-            case 8:
-                dkd.b(context, new lc(b2), dkd.a, false);
-                break;
-            case 9:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 10:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 11:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 12:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 13:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 14:
-                m11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 15:
-                new qf5(context).show();
-                break;
-            case 16:
-                m11.u(context, nd6.M0(2131744591, null));
-                break;
-            case 17:
-                m11.u(context, nd6.M0(2131744591, null));
-                break;
-            case 18:
-                m11.u(context, nd6.M0(2131747429, null));
-                break;
-            case 19:
-                m11.u(context, nd6.M0(2131744644, null));
-                break;
-            case 20:
-                m11.u(context, nd6.M0(2131744591, null));
-                break;
-            case 21:
-                m11.u(context, nd6.M0(2131744669, null));
-                break;
-            case 22:
-                Activity W2 = hm.W(context);
-                if (W2 instanceof LaunchActivity) {
-                    ((LaunchActivity) W2).t0(new PremiumPreviewFragment(0, j66.m1(10)));
-                    break;
-                }
-                break;
-            case 23:
-                Activity W3 = hm.W(context);
-                if (W3 instanceof LaunchActivity) {
-                    ((LaunchActivity) W3).t0(new PremiumPreviewFragment(0, j66.m1(9)));
-                    break;
-                }
-                break;
-            case 24:
-                new qf5(context).show();
-                break;
-            case 25:
-                m11.w(context, nd6.M0(2131743817, null), false);
-                break;
-            case 26:
-                m11.w(context, nd6.M0(2131743817, null), false);
-                break;
-            case 27:
-                new auc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new kd((byte) 10));
-                break;
-            case 28:
-                m11.u(context, nd6.M0(2131742542, null));
                 break;
             default:
-                z.d(context);
-                break;
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    wza.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    gfcVar.a(null);
+                    break;
+                } else {
+                    gfcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    break;
+                }
         }
     }
 
-    public /* synthetic */ xg1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public /* synthetic */ xg1(TLObject tLObject, gfc gfcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = gfcVar;
+        this.c = tL_error;
     }
 }

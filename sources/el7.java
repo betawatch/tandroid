@@ -1,30 +1,102 @@
 // default package
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class el7 extends gy2 {
-    public cm7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ fl7 f;
-    public int h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class el7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final lm d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public el7(fl7 fl7Var, fy2 fy2Var) {
-        super(fy2Var);
-        this.f = fl7Var;
+    public el7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new lm(new vi7(this, (byte) 3), 200L, t43.g, 0);
+        this.a = b00.e(context, R.drawable.filled_sound_on);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.O(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(gl.O(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.e(null, this);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ep7.d4, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float O = gl.O(0.783f);
+            float centerX = (bounds.centerX() - gl.M(9.0f)) + O;
+            float centerY = (bounds.centerY() - gl.M(9.0f)) + O;
+            float M = (gl.M(9.0f) + bounds.centerX()) - O;
+            float M2 = (gl.M(9.0f) + bounds.centerY()) - O;
+            if (this.e) {
+                centerX = gl.S1(M, centerX, d);
+                centerY = gl.S1(M2, centerY, d);
+            } else {
+                M = gl.S1(centerX, M, d);
+                M2 = gl.S1(centerY, M2, d);
+            }
+            float f = M2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = M;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            int min = (int) (Math.min(1.0f, d * 10.0f) * 255.0f);
+            Paint paint = this.b;
+            paint.setAlpha(min);
+            canvas.drawLine(f2, f3, f4, f, paint);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

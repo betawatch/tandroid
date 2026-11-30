@@ -1,99 +1,27 @@
 // default package
 
-import android.os.SystemClock;
-import java.io.File;
-import java.io.IOException;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mr9 {
+    public static final mr9 a;
+    public static final mr9 b;
+    public static final /* synthetic */ mr9[] c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mr9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bs9 b;
-
-    public /* synthetic */ mr9(bs9 bs9Var, byte b) {
-        this.a = b;
-        this.b = bs9Var;
+    static {
+        mr9 mr9Var = new mr9("FRONT", 0);
+        a = mr9Var;
+        mr9 mr9Var2 = new mr9("BACK", 1);
+        b = mr9Var2;
+        c = new mr9[]{mr9Var, mr9Var2};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                bs9 bs9Var = this.b;
-                vq9 vq9Var = bs9Var.V;
-                File file = bs9Var.W;
-                if (vq9Var != null) {
-                    try {
-                        synchronized (vq9Var) {
-                            vq9Var.x = true;
-                            try {
-                                vq9Var.g();
-                            } finally {
-                                vq9Var.x = false;
-                            }
-                        }
-                    } catch (IOException unused) {
-                    }
-                    g1f.c(vq9Var.a);
-                }
-                if (file != null) {
-                    g1f.c(file);
-                    return;
-                }
-                return;
-            case 1:
-                bs9 bs9Var2 = this.b;
-                if (bs9Var2.b0 == 3) {
-                    bs9Var2.q();
-                    return;
-                }
-                return;
-            case 2:
-                bs9 bs9Var3 = this.b;
-                int i = bs9Var3.b0;
-                if (i == 2 || i == 6) {
-                    bs9Var3.K = SystemClock.elapsedRealtime();
-                    bs9Var3.m.b("recording started: retainedDurationMs=" + bs9Var3.J);
-                    bs9Var3.x(3);
-                    long j = ((long) bs9Var3.r) - bs9Var3.J;
-                    if (j > 0 && !bs9Var3.E) {
-                        bs9Var3.i.postDelayed(bs9Var3.Y, j);
-                        return;
-                    } else {
-                        bs9Var3.E = false;
-                        bs9Var3.q();
-                        return;
-                    }
-                }
-                return;
-            default:
-                bs9 bs9Var4 = this.b;
-                bs9Var4.F = false;
-                bs9Var4.m.b("recording segment stopped: state=" + mk9.A(bs9Var4.b0) + ", retainedDurationMs=" + bs9Var4.J);
-                if (bs9Var4.D) {
-                    bs9Var4.D = false;
-                    bs9Var4.i();
-                    return;
-                }
-                if (bs9Var4.B) {
-                    bs9Var4.B = false;
-                    bs9Var4.j.execute(new pd7((Object) bs9Var4, (Object) bs9Var4.V, bs9Var4.C, (Object) bs9Var4.U, (byte) 11));
-                    return;
-                }
-                if (bs9Var4.b0 == 4) {
-                    try {
-                        File d = bs9Var4.d("round_video_preview_");
-                        bs9Var4.W = d;
-                        bs9Var4.O = System.nanoTime();
-                        bs9Var4.m.b("preview snapshot started: file=" + d.getName());
-                        bs9Var4.j.execute(new bd8(bs9Var4, bs9Var4.V, d, (byte) 27));
-                        return;
-                    } catch (IOException e) {
-                        bs9Var4.h(e);
-                        return;
-                    }
-                }
-                return;
-        }
+    public static mr9 valueOf(String str) {
+        return (mr9) Enum.valueOf(mr9.class, str);
+    }
+
+    public static mr9[] values() {
+        return (mr9[]) c.clone();
     }
 }

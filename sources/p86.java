@@ -1,92 +1,127 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class p86 extends l54 {
-    public final Paint n;
-    private Path r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class p86 implements d47, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public j37 c;
+    public ExpandedMenuView d;
+    public c47 e;
+    public o86 f;
 
-    public p86(q86 q86Var, Context context) {
-        super(q86Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public p86(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    @Override // d47
+    public final boolean b(qgb qgbVar) {
+        boolean hasVisibleItems = qgbVar.hasVisibleItems();
+        Context context = qgbVar.a;
+        if (!hasVisibleItems) {
+            return false;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        k37 k37Var = new k37();
+        k37Var.a = qgbVar;
+        dd ddVar = new dd(context, (byte) 0);
+        pc pcVar = (pc) ddVar.c;
+        p86 p86Var = new p86(pcVar.a);
+        k37Var.c = p86Var;
+        p86Var.e = k37Var;
+        qgbVar.b(p86Var, context);
+        p86 p86Var2 = k37Var.c;
+        o86 o86Var = p86Var2.f;
+        if (o86Var == null) {
+            o86Var = new o86(p86Var2);
+            p86Var2.f = o86Var;
+        }
+        pcVar.i = o86Var;
+        pcVar.j = k37Var;
+        View view = qgbVar.o;
+        if (view != null) {
+            pcVar.e = view;
         } else {
-            canvas2 = canvas;
+            pcVar.c = qgbVar.n;
+            pcVar.d = qgbVar.m;
         }
-        float L = hm.L(2.0f);
-        float N = hm.N(5.66f);
-        float L2 = L + N + hm.L(15.0f);
-        float f = L2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = hm.P;
-        float f2 = L2 + measuredWidth;
-        float f3 = L2 + measuredHeight;
-        rectF.set(L2, L2, f2, f3);
-        float L3 = hm.L(12.0f);
-        float min = Math.min(L3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(L3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = L2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = L2 + f7;
-        rectF.set(L2, L2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, L2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(L2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = L2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(L2, f11, N, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(L2, f11, (N - hm.L(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, N, paint2);
-        canvas2.drawCircle(f2, f11, (N - hm.L(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
-        float f12 = L2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(L2, f12, L2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (hm.L(1.0f) + N) - 1.0f, paint4);
-        canvas.drawCircle(L2, f11, (N + hm.L(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        pcVar.h = k37Var;
+        id a0 = ddVar.a0();
+        k37Var.b = a0;
+        a0.setOnDismissListener(k37Var);
+        WindowManager.LayoutParams attributes = k37Var.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        k37Var.b.show();
+        c47 c47Var = this.e;
+        if (c47Var == null) {
+            return true;
+        }
+        c47Var.z0(qgbVar);
+        return true;
+    }
+
+    @Override // d47
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // d47
+    public final boolean e(n37 n37Var) {
+        return false;
+    }
+
+    @Override // d47
+    public final void f(j37 j37Var, boolean z) {
+        c47 c47Var = this.e;
+        if (c47Var != null) {
+            c47Var.f(j37Var, z);
+        }
+    }
+
+    @Override // d47
+    public final void h(c47 c47Var) {
+        throw null;
+    }
+
+    @Override // d47
+    public final boolean i(n37 n37Var) {
+        return false;
+    }
+
+    @Override // d47
+    public final void j() {
+        o86 o86Var = this.f;
+        if (o86Var != null) {
+            o86Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // d47
+    public final void k(Context context, j37 j37Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
+            }
+        }
+        this.c = j37Var;
+        o86 o86Var = this.f;
+        if (o86Var != null) {
+            o86Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

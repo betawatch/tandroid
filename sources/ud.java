@@ -1,73 +1,55 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.app.Activity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ud implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ie b;
+    public final /* synthetic */ hd b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ ud(ie ieVar, byte b) {
-        this.a = b;
-        this.b = ieVar;
+    public /* synthetic */ ud(hd hdVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = hdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ie ieVar = this.b;
+        hd hdVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                ieVar.dismiss();
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u(context, sc6.M0(2131752868, null));
                 break;
             case 1:
-                if (!ieVar.isShowing()) {
+                if (hdVar != null) {
+                    hdVar.dismiss();
+                }
+                n01.u(context, sc6.M0(2131752868, null));
+                break;
+            default:
+                if (!((Activity) context).isFinishing()) {
                     try {
-                        ieVar.show();
+                        hdVar.dismiss();
                         break;
-                    } catch (Exception unused) {
-                        return;
+                    } catch (Exception e) {
+                        yc4.g(e, true);
                     }
                 }
                 break;
-            case 2:
-                try {
-                    ieVar.dismiss();
-                    break;
-                } catch (Exception e) {
-                    fd4.g(e, true);
-                    return;
-                }
-            case 3:
-                ieVar.dismiss();
-                break;
-            case 4:
-                ieVar.dismiss();
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    ieVar.dismiss();
-                    break;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
-                }
-            default:
-                ieVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    v31 Q = d41.b0(S).Q(R.raw.error, 36, nd6.M0(2131748274, null));
-                    Q.u = true;
-                    Q.j();
-                    break;
-                }
-                break;
         }
+    }
+
+    public /* synthetic */ ud(hd hdVar, Context context, byte b) {
+        this.a = b;
+        this.b = hdVar;
+        this.c = context;
     }
 }

@@ -1,16 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fu9 extends bq4 {
-    @Override // bq4, y4c
-    public final void g(np4 np4Var) {
-        mp4 a = np4Var.a();
-        a.Q = 0;
-        a.R = 0;
-        a.t = TLObject.FLAG_13;
-        super.g(new np4(a));
+public final class fu9 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
+
+    static {
+        String str = xec.a;
+        c = "0";
+        d = "1";
+    }
+
+    public fu9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

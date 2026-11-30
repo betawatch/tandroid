@@ -1,40 +1,38 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ic6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final v83 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+public final /* synthetic */ class ic6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc6 b;
+    public final /* synthetic */ int c;
 
-    public ic6(hc6 hc6Var) {
-        this.a = hc6Var.a;
-        this.b = hc6Var.b;
-        this.c = hc6Var.d;
-        this.d = hc6Var.e;
-        this.e = hc6Var.c;
-        this.f = hc6Var.f;
-        this.g = hc6Var.g;
+    public /* synthetic */ ic6(sc6 sc6Var, int i, byte b) {
+        this.a = b;
+        this.b = sc6Var;
+        this.c = i;
     }
 
-    public final hc6 a() {
-        hc6 hc6Var = new hc6();
-        hc6Var.a = this.a;
-        hc6Var.b = this.b;
-        hc6Var.d = this.c;
-        hc6Var.e = this.d;
-        hc6Var.c = this.e;
-        hc6Var.f = this.f;
-        hc6Var.g = this.g;
-        return hc6Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                sc6Var.P = false;
+                sc6Var.j(i);
+                break;
+            case 1:
+                sc6Var.P = false;
+                sc6Var.j(i);
+                break;
+            case 2:
+                sc6Var.Z0(i, null, true, null);
+                break;
+            default:
+                sc6Var.Z0(i, null, true, null);
+                break;
+        }
     }
 }

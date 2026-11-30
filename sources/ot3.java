@@ -1,22 +1,11 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.widget.EdgeEffect;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum ot3 {
-    b(TimeUnit.NANOSECONDS),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(TimeUnit.MICROSECONDS),
-    c(TimeUnit.MILLISECONDS),
-    d(TimeUnit.SECONDS),
-    e(TimeUnit.MINUTES),
-    f(TimeUnit.HOURS),
-    h(TimeUnit.DAYS);
-
-    public final TimeUnit a;
-
-    ot3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+public abstract class ot3 {
+    public static void a(EdgeEffect edgeEffect, float f, float f2) {
+        edgeEffect.onPull(f, f2);
     }
 }

@@ -1,34 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ee9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ge9 b;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 
-    public /* synthetic */ ee9(ge9 ge9Var, byte b) {
-        this.a = b;
-        this.b = ge9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class ee9 {
+    public final ip4 a;
+    public final op5 b;
+    public final long c;
+    public final List d;
+    public final v49 e;
+
+    public ee9(ip4 ip4Var, op5 op5Var, y1a y1aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        yye.f(!op5Var.isEmpty());
+        this.a = ip4Var;
+        this.b = op5.q(op5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = y1aVar.b(this);
+        long j = y1aVar.c;
+        long j2 = y1aVar.b;
+        String str = xec.a;
+        this.c = xec.b0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ge9 ge9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = ge9Var.a;
-                he9 he9Var = ge9Var.w;
-                if (i != 0) {
-                    he9Var.onBackPressed();
-                    break;
-                } else {
-                    he9Var.dismiss();
-                    break;
-                }
-            default:
-                hm.E3(ge9Var.n.d);
-                break;
-        }
+    public String a() {
+        return null;
+    }
+
+    public abstract s63 b();
+
+    public v49 c() {
+        return null;
     }
 }

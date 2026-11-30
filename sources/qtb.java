@@ -1,96 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qtb extends t99 {
-    public final Context c;
-    public final /* synthetic */ stb d;
+public final class qtb extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
 
-    public qtb(stb stbVar, Context context) {
-        this.d = stbVar;
-        this.c = context;
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setVisibility(z ? 0 : 4);
+        this.c = z2;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return false;
-    }
-
-    @Override // aa9
-    public final int b() {
-        ArrayList arrayList = this.d.W0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return 0;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        BlendMode blendMode;
-        z38 z38Var = (z38) xa9Var.a;
-        stb stbVar = this.d;
-        z38Var.setPattern((TLRPC.TL_wallPaper) stbVar.W0.get(i));
-        z38Var.getImageReceiver().p1 = new PorterDuffColorFilter(stbVar.l1, stbVar.u1);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = 0;
-            if (stbVar.b == 1) {
-                int C0 = brb.C0(brb.Ge);
-                long j = stbVar.w.l;
-                int i3 = (int) j;
-                if (i3 != 0) {
-                    i2 = i3;
-                } else if (j == 0) {
-                    i2 = C0;
-                }
-            } else if (stbVar.D1 instanceof ezc) {
-                i2 = stbVar.e1;
-            }
-            if (i2 == 0 || stbVar.n1 < 0.0f) {
-                z38Var.getImageReceiver().P(null);
-                return;
-            }
-            ImageReceiver imageReceiver = stbVar.z0.getImageReceiver();
-            blendMode = BlendMode.SOFT_LIGHT;
-            imageReceiver.P(blendMode);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(sc6.a0 ? 0.0f : gl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (sc6.a0 ? gl.M(20.0f) : 0), getMeasuredHeight() - 1, pqb.j0);
         }
     }
 
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        int i2 = this.d.J1;
-        ptb ptbVar = new ptb(this);
-        z38 z38Var = new z38(this.c);
-        z38Var.H = new RectF();
-        int i3 = aec.t0;
-        z38Var.K = i3;
-        z38Var.setRoundRadius(hm.L(6.0f));
-        z38Var.V = i2;
-        z38Var.U = ptbVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(z38Var, null);
-        z38Var.I = radialProgress2;
-        radialProgress2.p(hm.L(30.0f), hm.L(30.0f), hm.L(70.0f), hm.L(70.0f));
-        z38Var.R = new Paint(3);
-        z38Var.T = sr3.q(i3).k();
-        z38Var.setOutlineProvider(new yj((byte) 7));
-        z38Var.setClipToOutline(true);
-        return new e99(z38Var);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setTypeChecked(boolean z) {
+        this.b.setVisibility(z ? 0 : 4);
     }
 }

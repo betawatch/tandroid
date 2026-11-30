@@ -1,21 +1,241 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rqa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final /* synthetic */ sqa k;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rqa implements qqa {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
+
+    public rqa(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
+    }
+
+    @Override // qqa
+    public final void a(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.e;
+        sqa sqaVar = (sqa) this.h;
+        asShortBuffer.get(sArr, sqaVar.j * sqaVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
+
+    @Override // qqa
+    public final void b(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.f;
+        int i2 = ((sqa) this.h).b;
+        asShortBuffer.put(sArr, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override // qqa
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < ((sqa) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
+        }
+    }
+
+    @Override // qqa
+    public final void d(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        sqa sqaVar = (sqa) this.h;
+        int i3 = sqaVar.h / i2;
+        int i4 = sqaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
+    }
+
+    @Override // qqa
+    public final int e(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override // qqa
+    public final void f() {
+        this.c = this.a;
+    }
+
+    @Override // qqa
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override // qqa
+    public final Object g() {
+        return (short[]) this.e;
+    }
+
+    @Override // qqa
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override // qqa
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((sqa) this.h).k, i);
+    }
+
+    @Override // qqa
+    public final boolean j() {
+        int i = this.a;
+        return i != 0 && ((sqa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
+    }
+
+    @Override // qqa
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            sqa sqaVar = (sqa) this.h;
+            int i3 = sqaVar.b;
+            if (i2 >= i3) {
+                return;
+            }
+            short[] sArr = (short[]) this.f;
+            int i4 = (sqaVar.k * i3) + i2;
+            short[] sArr2 = (short[]) this.g;
+            int i5 = (i * i3) + i2;
+            short s = sArr2[i5];
+            short s2 = sArr2[i5 + i3];
+            long j3 = sqaVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            long j6 = j4 - (sqaVar.m * j2);
+            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
+            i2++;
+        }
+    }
+
+    @Override // qqa
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override // qqa
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
+
+    @Override // qqa
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((sqa) this.h).l, i);
+    }
+
+    @Override // qqa
+    public final int o() {
+        return 2;
+    }
+
+    @Override // qqa
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((sqa) this.h).j, i);
+    }
+
+    @Override // qqa
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((sqa) this.h).b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((sqa) this.h).b;
+        int i5 = ep7.d4;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        Matrix matrix = (Matrix) this.f;
+        ArrayList arrayList = (ArrayList) this.g;
+        matrix.set((Matrix) me4.l(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        BitSet bitSet = (BitSet) this.e;
+        ArrayList arrayList = (ArrayList) this.g;
+        bitSet.set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
 
     public rqa(sqa sqaVar) {
-        this.k = sqaVar;
+        this.h = sqaVar;
+        int i = sqaVar.h;
+        this.d = new short[i];
+        int i2 = i * sqaVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

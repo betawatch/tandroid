@@ -2,204 +2,224 @@
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.Parcelable;
+import android.text.InputFilter;
 import android.util.AttributeSet;
-import android.widget.CompoundButton;
-import android.widget.TextView;
-import java.util.Iterator;
-import java.util.Map;
+import android.widget.RadioButton;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class op {
-    public Parcelable a;
-    public Object b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public final Object f;
+public final class op extends RadioButton implements rvb {
+    public final oo a;
+    public final ko b;
+    public final pq c;
+    public ip d;
 
-    public /* synthetic */ op(TextView textView) {
-        this.a = null;
-        this.b = null;
-        this.c = false;
-        this.d = false;
-        this.f = textView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public op(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.radioButtonStyle);
+        pvb.a(context);
+        rtb.a(getContext(), this);
+        oo ooVar = new oo(this);
+        this.a = ooVar;
+        ooVar.e(attributeSet, R.attr.radioButtonStyle);
+        ko koVar = new ko(this);
+        this.b = koVar;
+        koVar.g(attributeSet, R.attr.radioButtonStyle);
+        pq pqVar = new pq(this);
+        this.c = pqVar;
+        pqVar.f(attributeSet, R.attr.radioButtonStyle);
+        getEmojiTextViewHelper().a(attributeSet, R.attr.radioButtonStyle);
     }
 
-    public final void a() {
-        CompoundButton compoundButton = (CompoundButton) this.f;
-        Drawable buttonDrawable = compoundButton.getButtonDrawable();
-        if (buttonDrawable != null) {
-            if (this.c || this.d) {
-                Drawable mutate = buttonDrawable.mutate();
-                if (this.c) {
-                    mutate.setTintList((ColorStateList) this.a);
-                }
-                if (this.d) {
-                    mutate.setTintMode((PorterDuff.Mode) this.b);
-                }
-                if (mutate.isStateful()) {
-                    mutate.setState(compoundButton.getDrawableState());
-                }
-                compoundButton.setButtonDrawable(mutate);
-            }
+    private ip getEmojiTextViewHelper() {
+        ip ipVar = this.d;
+        if (ipVar != null) {
+            return ipVar;
         }
+        ip ipVar2 = new ip(this);
+        this.d = ipVar2;
+        return ipVar2;
     }
 
-    public final void b() {
-        np npVar = (np) this.f;
-        Drawable checkMarkDrawable = npVar.getCheckMarkDrawable();
-        if (checkMarkDrawable != null) {
-            if (this.c || this.d) {
-                Drawable mutate = checkMarkDrawable.mutate();
-                if (this.c) {
-                    mutate.setTintList((ColorStateList) this.a);
-                }
-                if (this.d) {
-                    mutate.setTintMode((PorterDuff.Mode) this.b);
-                }
-                if (mutate.isStateful()) {
-                    mutate.setState(npVar.getDrawableState());
-                }
-                npVar.setCheckMarkDrawable(mutate);
-            }
+    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        ko koVar = this.b;
+        if (koVar != null) {
+            koVar.b();
+        }
+        pq pqVar = this.c;
+        if (pqVar != null) {
+            pqVar.b();
         }
     }
 
-    public final Bundle c(String str) {
-        if (!this.d) {
-            okb.g("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
-            return null;
+    @Override // android.widget.CompoundButton, android.widget.TextView
+    public int getCompoundPaddingLeft() {
+        int compoundPaddingLeft = super.getCompoundPaddingLeft();
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            ooVar.getClass();
         }
-        Bundle bundle = (Bundle) this.a;
-        if (bundle == null) {
-            return null;
-        }
-        Bundle bundle2 = bundle.getBundle(str);
-        Bundle bundle3 = (Bundle) this.a;
-        if (bundle3 != null) {
-            bundle3.remove(str);
-        }
-        Bundle bundle4 = (Bundle) this.a;
-        if (bundle4 != null && !bundle4.isEmpty()) {
-            return bundle2;
-        }
-        this.a = null;
-        return bundle2;
+        return compoundPaddingLeft;
     }
 
-    public final nw9 d() {
-        String str;
-        nw9 nw9Var;
-        Iterator it = ((hv9) this.f).iterator();
-        do {
-            dv9 dv9Var = (dv9) it;
-            if (!dv9Var.hasNext()) {
-                return null;
-            }
-            Map.Entry entry = (Map.Entry) dv9Var.next();
-            entry.getClass();
-            str = (String) entry.getKey();
-            nw9Var = (nw9) entry.getValue();
-        } while (!pt5.a(str, "androidx.lifecycle.internal.SavedStateHandlesProvider"));
-        return nw9Var;
+    public ColorStateList getSupportBackgroundTintList() {
+        ko koVar = this.b;
+        if (koVar != null) {
+            return koVar.e();
+        }
+        return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x005a A[Catch: all -> 0x0079, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0068 A[Catch: all -> 0x0079, TRY_LEAVE, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(AttributeSet attributeSet, int i) {
-        int resourceId;
-        int resourceId2;
-        CompoundButton compoundButton = (CompoundButton) this.f;
-        Context context = compoundButton.getContext();
-        int[] iArr = l49.m;
-        gq9 v = gq9.v(context, attributeSet, iArr, i);
-        TypedArray typedArray = (TypedArray) v.c;
-        lkc.k(compoundButton, compoundButton.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
-        try {
-            if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
-                try {
-                    compoundButton.setButtonDrawable(lud.a(compoundButton.getContext(), resourceId2));
-                } catch (Resources.NotFoundException unused) {
-                }
-                if (typedArray.hasValue(2)) {
-                    compoundButton.setButtonTintList(v.n(2));
-                }
-                if (typedArray.hasValue(3)) {
-                    compoundButton.setButtonTintMode(js3.b(typedArray.getInt(3, -1), null));
-                }
-            }
-            if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
-                compoundButton.setButtonDrawable(lud.a(compoundButton.getContext(), resourceId));
-            }
-            if (typedArray.hasValue(2)) {
-            }
-            if (typedArray.hasValue(3)) {
-            }
-        } finally {
-            v.y();
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        ko koVar = this.b;
+        if (koVar != null) {
+            return koVar.f();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportButtonTintList() {
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            return (ColorStateList) ooVar.a;
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportButtonTintMode() {
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            return (PorterDuff.Mode) ooVar.b;
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.c.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.c.e();
+    }
+
+    @Override // android.widget.TextView
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        ko koVar = this.b;
+        if (koVar != null) {
+            koVar.h();
         }
     }
 
-    public final void f(String str, nw9 nw9Var) {
-        Object obj;
-        nw9Var.getClass();
-        hv9 hv9Var = (hv9) this.f;
-        ev9 h = hv9Var.h(str);
-        if (h != null) {
-            obj = h.b;
-        } else {
-            ev9 ev9Var = new ev9(str, nw9Var);
-            hv9Var.d++;
-            ev9 ev9Var2 = hv9Var.b;
-            if (ev9Var2 == null) {
-                hv9Var.a = ev9Var;
-                hv9Var.b = ev9Var;
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        ko koVar = this.b;
+        if (koVar != null) {
+            koVar.i(i);
+        }
+    }
+
+    @Override // android.widget.CompoundButton
+    public void setButtonDrawable(Drawable drawable) {
+        super.setButtonDrawable(drawable);
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            if (ooVar.e) {
+                ooVar.e = false;
             } else {
-                ev9Var2.c = ev9Var;
-                ev9Var.d = ev9Var2;
-                hv9Var.b = ev9Var;
+                ooVar.e = true;
+                ooVar.a();
             }
-            obj = null;
-        }
-        if (((nw9) obj) == null) {
-            return;
-        }
-        no5.i("SavedStateProvider with the given key is already registered");
-    }
-
-    public final void g() {
-        if (!this.e) {
-            okb.g("Can not perform this action after onSaveInstanceState");
-            return;
-        }
-        n89 n89Var = (n89) this.b;
-        if (n89Var == null) {
-            n89Var = new n89(this);
-        }
-        this.b = n89Var;
-        try {
-            l46.class.getDeclaredConstructor(null);
-            n89 n89Var2 = (n89) this.b;
-            if (n89Var2 != null) {
-                n89Var2.a.add(l46.class.getName());
-            }
-        } catch (NoSuchMethodException e) {
-            throw new IllegalArgumentException("Class " + l46.class.getSimpleName() + " must have default constructor in order to be automatically recreated", e);
         }
     }
 
-    public op() {
-        this.f = new hv9();
-        this.e = true;
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        pq pqVar = this.c;
+        if (pqVar != null) {
+            pqVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        pq pqVar = this.c;
+        if (pqVar != null) {
+            pqVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((sme) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        ko koVar = this.b;
+        if (koVar != null) {
+            koVar.m(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        ko koVar = this.b;
+        if (koVar != null) {
+            koVar.n(mode);
+        }
+    }
+
+    public void setSupportButtonTintList(ColorStateList colorStateList) {
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            ooVar.a = colorStateList;
+            ooVar.c = true;
+            ooVar.a();
+        }
+    }
+
+    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
+        oo ooVar = this.a;
+        if (ooVar != null) {
+            ooVar.b = mode;
+            ooVar.d = true;
+            ooVar.a();
+        }
+    }
+
+    @Override // rvb
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        pq pqVar = this.c;
+        pqVar.l(colorStateList);
+        pqVar.b();
+    }
+
+    @Override // rvb
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        pq pqVar = this.c;
+        pqVar.m(mode);
+        pqVar.b();
+    }
+
+    @Override // android.widget.CompoundButton
+    public void setButtonDrawable(int i) {
+        setButtonDrawable(vtd.a(getContext(), i));
     }
 }

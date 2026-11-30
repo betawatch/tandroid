@@ -1,55 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class pu2 extends ou2 implements x1a {
-    public final long i;
-    public final long j;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ContactsActivity;
 
-    public pu2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pu2 implements b99, it7, ed {
+    public final /* synthetic */ ContactsActivity a;
+
+    public /* synthetic */ pu2(ContactsActivity contactsActivity) {
+        this.a = contactsActivity;
     }
 
-    @Override // x1a
-    public final long a() {
-        return this.j;
+    @Override // it7
+    public final i5d S(View view, i5d i5dVar) {
+        lr5 I0 = gl.I0(i5dVar, false);
+        int i = I0.d;
+        ContactsActivity contactsActivity = this.a;
+        contactsActivity.l0 = i;
+        eg0.g(contactsActivity.d, I0.b, i, a.getCurrentActionBarHeight(), contactsActivity.i0);
+        contactsActivity.c0();
+        contactsActivity.b0();
+        return i5d.b;
     }
 
-    @Override // x1a
-    public final long b() {
-        return this.b;
-    }
-
-    @Override // ou2, s1a
-    public final r1a e(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                u1a u1aVar = new u1a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new r1a(u1aVar, u1aVar);
+    @Override // b99
+    public final boolean e(int i, View view) {
+        ContactsActivity contactsActivity = this.a;
+        r99 adapter = contactsActivity.d.getAdapter();
+        ru2 ru2Var = contactsActivity.b;
+        if (adapter == ru2Var) {
+            int S = ru2Var.S(i);
+            int Q = contactsActivity.b.Q(i);
+            w21 w21Var = w21.x;
+            if (w21Var != null) {
+                w21Var.b();
+            }
+            if (Q < 0 || S < 0) {
+                return false;
             }
         }
-        return super.e(j);
+        boolean z = contactsActivity.J;
+        if (!z && !contactsActivity.K && (view instanceof mdc)) {
+            contactsActivity.l0((mdc) view);
+            return true;
+        }
+        if (z || contactsActivity.K || !(view instanceof hx8)) {
+            return false;
+        }
+        hx8 hx8Var = (hx8) view;
+        if (hx8Var.getUser() != null && hx8Var.getUser().contact) {
+            contactsActivity.l0(hx8Var);
+        }
+        return true;
     }
 
-    @Override // x1a
-    public final long f(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override // x1a
-    public final int g() {
-        return this.e;
-    }
-
-    @Override // ou2, s1a
-    public final long h() {
-        long j = this.i;
-        return j != -9223372036854775807L ? j : this.f;
+    @Override // ed
+    public final void w(hd hdVar, int i) {
+        ContactsActivity contactsActivity = this.a;
+        ej6 ej6Var = contactsActivity.a0;
+        ArrayList arrayList = new ArrayList(ej6Var.m());
+        for (int i2 = 0; i2 < ej6Var.m(); i2++) {
+            arrayList.add((TLRPC.User) ej6Var.f(ej6Var.j(i2)));
+        }
+        uv2 contactsController = contactsActivity.getContactsController();
+        Activity parentActivity = contactsActivity.getParentActivity();
+        contactsController.getClass();
+        if (!arrayList.isEmpty()) {
+            HashMap hashMap = new HashMap();
+            int size = arrayList.size();
+            for (int i3 = 0; i3 < size; i3++) {
+                TLRPC.User user = (TLRPC.User) arrayList.get(i3);
+                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) contactsController.g0.get(Long.valueOf(user.id));
+                user.contact = false;
+                contactsController.f0.remove(tL_contact);
+                contactsController.g0.remove(Long.valueOf(user.id));
+                hashMap.put(user, tL_contact);
+            }
+            contactsController.d(false);
+            ep7 notificationCenter = contactsController.getNotificationCenter();
+            int i4 = ce7.s5;
+            notificationCenter.k(2, 1);
+            contactsController.getNotificationCenter().k(ep7.N, new Object[0]);
+            o21 o21Var = new o21(parentActivity, contactsActivity.getResourceProvider());
+            o21Var.setTimer();
+            o21Var.b.setText(sc6.G(hashMap.size(), "ContactsDeletedUndo", new Object[0]));
+            u21 u21Var = new u21(contactsActivity.getResourceProvider(), parentActivity, true, true);
+            u21Var.b = new la2(contactsController, hashMap, (byte) 28);
+            u21Var.c = new iv2(contactsController, arrayList, (byte) 2);
+            o21Var.setButton(u21Var);
+            w21.g(contactsActivity, o21Var, 5000).j();
+        }
+        contactsActivity.g0();
     }
 }

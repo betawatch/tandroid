@@ -1,25 +1,17 @@
 // default package
 
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rw5 extends rt4 implements ht4 {
+    public static final rw5 a = new rw5(3, tw5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rw5 extends rr5 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
-
-    @Override // rr5
-    public final yk6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
+    @Override // ht4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        int i = tw5.c;
+        ((tw5) obj).getClass();
+        if (obj3 instanceof hq2) {
+            throw ((hq2) obj3).a;
         }
-        sw5 sw5Var = new sw5();
-        sw5Var.g = ht2.n(2, 2, a);
-        return sw5Var;
-    }
-
-    @Override // rr5
-    public final char c() {
-        return '$';
+        return obj3;
     }
 }

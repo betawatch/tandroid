@@ -1,145 +1,139 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class u62 extends ga9 implements sk5 {
-    public Drawable a;
-    private final Path b = new Path();
-    public final Drawable c;
-    public final j62 d;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout e;
+public final class u62 implements y14 {
+    public final /* synthetic */ gfc a;
+    public final /* synthetic */ g41 b;
 
-    public u62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, j62 j62Var) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.d = j62Var;
-        this.c = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(R.drawable.camera).mutate();
+    public u62(gfc gfcVar, g41 g41Var) {
+        this.a = gfcVar;
+        this.b = g41Var;
     }
 
-    @Override // sk5
-    public final void a(rhb rhbVar, RectF rectF) {
-        h(null, this.d, rhbVar, rectF);
+    @Override // y14
+    public final boolean A() {
+        return false;
     }
 
-    @Override // ga9
-    public final void e(Canvas canvas, RecyclerView recyclerView) {
-        h(canvas, recyclerView, null, null);
+    @Override // y14
+    public final long a() {
+        return 0L;
     }
 
-    @Override // sk5
-    public final void g(Canvas canvas, RectF rectF) {
-        h(canvas, this.d, null, rectF);
+    @Override // y14
+    public final boolean b() {
+        return false;
     }
 
-    public final void h(Canvas canvas, RecyclerView recyclerView, rhb rhbVar, RectF rectF) {
-        int top;
-        t62 t62Var;
-        t62 t62Var2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        if (chatAttachAlertPhotoLayout.e0 || chatAttachAlertPhotoLayout.c0 || !chatAttachAlertPhotoLayout.H.e || chatAttachAlertPhotoLayout.P0 || chatAttachAlertPhotoLayout.Q0) {
-            if (rhbVar != null) {
-                rhbVar.b = true;
-                return;
-            }
-            return;
-        }
-        xa9 L = recyclerView.L(0);
-        if (L != null) {
-            top = L.a.getTop();
-        } else {
-            L = recyclerView.L(chatAttachAlertPhotoLayout.N0);
-            if (L == null) {
-                if (rhbVar != null) {
-                    rhbVar.b = true;
-                    return;
-                }
-                return;
-            }
-            top = (L.a.getTop() - hm.L(2.0f)) - chatAttachAlertPhotoLayout.L0;
-        }
-        int left = L.a.getLeft();
-        int i = chatAttachAlertPhotoLayout.L0;
-        int i2 = left + i;
-        int L2 = hm.L(2.0f) + (i << 1) + top;
-        if (rhbVar != null) {
-            rhbVar.a(left);
-            rhbVar.a(top);
-            rhbVar.a(i2);
-            rhbVar.a(L2);
-        }
-        if (rectF == null || rectF.intersects(left, top, i2, L2)) {
-            Drawable drawable = this.c;
-            if (rhbVar != null) {
-                rhbVar.b(this.a != null && ((t62Var2 = chatAttachAlertPhotoLayout.Q) == null || !t62Var2.isInited() || chatAttachAlertPhotoLayout.O));
-                rhbVar.b(chatAttachAlertPhotoLayout.Q != null);
-                rhbVar.b(drawable != null);
-            }
-            if (canvas != null) {
-                float L3 = hm.L(16.0f);
-                this.b.rewind();
-                float f = left;
-                float f2 = top;
-                this.b.addRoundRect(f, f2, i2 + L3, L2 + L3, L3, L3, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.b);
-                if (this.a != null && ((t62Var = chatAttachAlertPhotoLayout.Q) == null || !t62Var.isInited() || chatAttachAlertPhotoLayout.O)) {
-                    this.a.setBounds(left, top, i2, L2);
-                    this.a.draw(canvas);
-                }
-                t62 t62Var3 = chatAttachAlertPhotoLayout.Q;
-                if (t62Var3 != null) {
-                    t62Var3.b = true;
-                    canvas.save();
-                    canvas.clipRect(left, top, i2, L2);
-                    canvas.translate(f, f2);
-                    chatAttachAlertPhotoLayout.Q.draw(canvas);
-                    canvas.restore();
-                    chatAttachAlertPhotoLayout.Q.b = false;
-                }
-                if (drawable != null) {
-                    int L4 = hm.L(24.0f);
-                    int x = ow6.x(7.0f, i2, L4);
-                    int L5 = hm.L(7.0f) + top;
-                    drawable.setBounds(x, L5, x + L4, L4 + L5);
-                    drawable.draw(canvas);
-                }
-                canvas.restore();
-                if (Build.VERSION.SDK_INT < 26) {
-                    chatAttachAlertPhotoLayout.F.invalidate();
-                }
-            }
-        }
+    @Override // y14
+    public final boolean c() {
+        return false;
     }
 
-    public final void i() {
-        Bitmap bitmap;
-        try {
-            bitmap = BitmapFactory.decodeFile(new File(a.h(), "cthumb.jpg").getAbsolutePath());
-        } catch (Throwable unused) {
-            bitmap = null;
-        }
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        if (bitmap != null) {
-            this.a = new BitmapDrawable(chatAttachAlertPhotoLayout.getContext().getResources(), bitmap);
-        } else {
-            this.a = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(R.drawable.icplaceholder).mutate();
-        }
-        j62 j62Var = chatAttachAlertPhotoLayout.F;
-        if (j62Var != null) {
-            j62Var.invalidate();
-        }
+    @Override // y14
+    public final int f() {
+        return 0;
+    }
+
+    @Override // y14
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // y14
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // y14
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // y14
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // y14
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new lj8(null, document));
+        this.b.a(true);
+    }
+
+    @Override // y14
+    public final void x(View view, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, int i) {
+        this.a.a(new lj8(obj, document));
+        this.b.a(true);
+    }
+
+    @Override // y14
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // y14
+    public final void n() {
+    }
+
+    @Override // y14
+    public final void p() {
+    }
+
+    @Override // y14
+    public final void t() {
+    }
+
+    @Override // y14
+    public final void v() {
+    }
+
+    @Override // y14
+    public final void g(t8c t8cVar) {
+    }
+
+    @Override // y14
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // y14
+    public final void j(int i) {
+    }
+
+    @Override // y14
+    public final void m(String str) {
+    }
+
+    @Override // y14
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // y14
+    public final void r(int i) {
+    }
+
+    @Override // y14
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // y14
+    public final void y(long j) {
+    }
+
+    @Override // y14
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // y14
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // y14
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

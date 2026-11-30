@@ -1,64 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sb4 extends y1 {
-    public final rb4 a;
-    public String b;
-    public final StringBuilder c;
+public final class sb4 extends sf0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public sb4(char c, int i, int i2) {
-        rb4 rb4Var = new rb4();
-        this.a = rb4Var;
-        this.c = new StringBuilder();
-        rb4Var.g = c;
-        rb4Var.h = i;
-        rb4Var.i = i2;
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        if (this.b == null) {
-            this.b = charSequence.toString();
-            return;
-        }
-        StringBuilder sb = this.c;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override // y1
-    public final void d() {
-        String a = z54.a(this.b.trim());
-        rb4 rb4Var = this.a;
-        rb4Var.j = a;
-        rb4Var.k = this.c.toString();
-    }
-
-    @Override // y1
-    public final hl0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final xl2 h(tq3 tq3Var) {
-        int i = tq3Var.e;
-        int i2 = tq3Var.b;
-        String str = tq3Var.a;
-        int i3 = tq3Var.g;
-        rb4 rb4Var = this.a;
-        if (i3 < 4) {
-            char c = rb4Var.g;
-            int i4 = rb4Var.h;
-            int b = qye.b(c, str, i, str.length()) - i;
-            if (b >= i4 && qye.c(i + b, str.length(), str) == str.length()) {
-                return new xl2(-1, -1, true);
+    @Override // q73
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new rb4(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
             }
         }
-        int length = str.length();
-        for (int i5 = rb4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
-            i2++;
+    }
+
+    @Override // q73
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // q73
+    public final long open(w73 w73Var) {
+        Uri uri = w73Var.a;
+        long j = w73Var.e;
+        this.b = uri;
+        transferInitializing(w73Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = w73Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
+                }
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new rb4(null, null, 2008);
+                }
+                this.d = true;
+                transferStarted(w73Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new rb4(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new rb4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = mqb.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new rb4(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new rb4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new rb4(e4, 2000);
         }
-        return xl2.a(i2);
+    }
+
+    @Override // i73
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = xec.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new rb4(e, 2000);
+        }
     }
 }

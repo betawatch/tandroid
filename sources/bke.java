@@ -1,44 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
+import java.util.Date;
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bke extends kh0 {
-    public final m1e q;
-
-    public bke(m1e m1eVar, x9d x9dVar) {
-        super(ik2.j, x9dVar);
-        this.q = m1eVar;
+public abstract class bke {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override // kh0
-    public final void n(w15 w15Var) {
-        m1e m1eVar = this.q;
-        zue zueVar = (zue) w15Var;
-        upe upeVar = new upe(this);
-        try {
-            tke tkeVar = m1eVar.r;
-            int c = tkeVar.c();
-            byte[] bArr = new byte[c];
-            mce.b(tkeVar, bArr, c);
-            m1eVar.b = bArr;
-            jdf jdfVar = (jdf) zueVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = kod.a;
-            obtain.writeStrongBinder(upeVar);
-            obtain.writeInt(1);
-            m1eVar.writeToParcel(obtain, 0);
-            try {
-                jdfVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

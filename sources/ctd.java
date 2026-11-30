@@ -1,54 +1,53 @@
 // default package
 
-import java.io.Serializable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ctd extends ktd implements Serializable {
-    public static final ctd b = new ctd(0);
-    public static final ctd c = new ctd(1);
-    public final /* synthetic */ byte a;
+public final class ctd extends lpd {
+    public static final ctd w = new ctd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public /* synthetic */ ctd(byte b2) {
-        this.a = b2;
+    public ctd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // ktd
-    public final ktd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        a8f.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
+    @Override // lpd, y6d
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    @Override // y6d
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // y6d
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // y6d
+    public final Object[] v() {
+        return this.r;
     }
 }

@@ -1,21 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
+import java.io.File;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class yo6 {
-    public final Context a;
-    public boolean b;
-    public vk0 c;
-    public short d;
-    public Handler e;
-    public q74 f;
-    public byte g;
-
-    public yo6(Context context) {
-        this.a = context;
-        this.c = new vk0(context, 0);
+public final class yo6 extends File {
+    @Override // java.io.File
+    public final boolean delete() {
+        if (g11.a) {
+            yc4.d("delete voice file");
+        }
+        return super.delete();
     }
 }

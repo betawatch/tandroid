@@ -1,131 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class mj9 extends ImageView implements tqb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final wqb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final /* synthetic */ class mj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xk9 b;
+    public final /* synthetic */ int c;
 
-    public mj9(int i, wqb wqbVar, Context context) {
-        super(context);
-        this.e = (byte) 20;
-        this.f = brb.d6;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = wqbVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        s1f.a(this);
-        updateColors();
+    public /* synthetic */ mj9(xk9 xk9Var, int i, byte b) {
+        this.a = b;
+        this.b = xk9Var;
+        this.c = i;
     }
 
-    public final void a() {
-        e(this.a);
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.Fi));
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.i6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (this.s) {
-            this.s = false;
-            updateColors();
-        }
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        oj9 oj9Var = new oj9(getContext(), this.b);
-        oj9Var.d = this.f;
-        oj9Var.a(this.d);
-        setImageDrawable(oj9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (!this.c) {
-            hm.L3(this, i);
-            return;
-        }
-        oj9 oj9Var = new oj9(getContext(), i);
-        oj9Var.d = this.f;
-        oj9Var.a(this.d);
-        hm.M3(this, oj9Var);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(r53.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof oj9) {
-            ((oj9) getDrawable()).a(z);
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        boolean z = this.r;
-        wqb wqbVar = this.h;
-        if (!z) {
-            setBackground(brb.Z(brb.v0(this.f, wqbVar), brb.v0(brb.i6, wqbVar), hm.L(this.e), hm.L(this.e)));
-            setColorFilter(new PorterDuffColorFilter(brb.v0(brb.G6, wqbVar), PorterDuff.Mode.SRC_IN));
-        } else {
-            int w0 = brb.w0(null, this.s ? brb.Fi : brb.G6, false);
-            setBackground(brb.Z(brb.v(brb.v0(this.f, wqbVar), brb.p1(0.1f, w0)), brb.p1(0.1f, w0), hm.L(this.e), hm.L(this.e)));
-            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        xk9 xk9Var = this.b;
+        switch (b) {
+            case 0:
+                xk9Var.h4(i);
+                break;
+            case 1:
+                xk9Var.g4(i);
+                break;
+            case 2:
+                xk9Var.i4(i);
+                break;
+            default:
+                xk9Var.scrollBy(0, i);
+                break;
         }
     }
 }

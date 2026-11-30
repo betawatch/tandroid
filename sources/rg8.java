@@ -1,46 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class rg8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sg8 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class rg8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ rg8(sg8 sg8Var, byte b) {
-        this.a = b;
-        this.b = sg8Var;
+    public rg8() {
+        this.b = DesugarCollections.synchronizedMap(new ps(0));
+        this.a = (byte) 0;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sg8 sg8Var = this.b;
-        switch (b) {
-            case 0:
-                sg8Var.h = false;
-                sg8Var.a = sg8Var.c;
-                sg8Var.invalidate();
-                int i = sg8Var.K;
-                if (i >= 0) {
-                    sg8Var.b(i);
-                    sg8Var.K = -1;
-                    break;
-                }
-                break;
-            default:
-                sg8Var.n = false;
-                sg8Var.h = false;
-                sg8Var.invalidate();
-                int i2 = sg8Var.K;
-                if (i2 >= 0) {
-                    sg8Var.b(i2);
-                    sg8Var.K = -1;
-                }
-                sg8Var.a();
-                break;
+    public final void a(String str, e46 e46Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            kr5.i(uv6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
         }
+        map.put(str, e46Var);
+        if (this.a > 0) {
+            new jb9(Looper.getMainLooper(), (byte) 4).post(new xy1((Object) this, (Object) e46Var, (Object) str, (byte) 5));
+        }
+    }
+
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((e46) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((e46) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public rg8(int i) {
+        this.a = i;
     }
 }

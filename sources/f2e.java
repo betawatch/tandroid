@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f2e {
-    public final vqd a;
-    public final g2e b;
+public final class f2e implements us7 {
+    public static final f2e a = new f2e();
 
-    public f2e(vqd vqdVar, String str, Object[] objArr) {
-        this.a = vqdVar;
-        this.b = new g2e(vqdVar.getClass(), str, objArr);
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

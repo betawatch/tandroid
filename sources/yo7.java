@@ -1,17 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class yo7 extends q79 {
-    public static final yo7 c;
+import android.os.SystemClock;
 
-    static {
-        yo7 yo7Var = new yo7();
-        c = yo7Var;
-        yo7Var.setStackTrace(q79.b);
-    }
-
-    public static yo7 a() {
-        return q79.a ? new yo7() : c;
-    }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yo7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

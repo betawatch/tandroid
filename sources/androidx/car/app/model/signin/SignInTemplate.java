@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements lnb {
+public final class SignInTemplate implements zmb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final wna mSignInMethod;
+    private final nna mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements lnb {
         return this.mInstructions;
     }
 
-    public wna getSignInMethod() {
-        wna wnaVar = this.mSignInMethod;
-        Objects.requireNonNull(wnaVar);
-        return wnaVar;
+    public nna getSignInMethod() {
+        nna nnaVar = this.mSignInMethod;
+        Objects.requireNonNull(nnaVar);
+        return nnaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements lnb {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(vna vnaVar) {
+    public SignInTemplate(mna mnaVar) {
         throw null;
     }
 }

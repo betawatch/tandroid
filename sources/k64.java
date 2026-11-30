@@ -1,39 +1,13 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class k64 {
-    public final String a;
-    public final long b;
-    public final Map c;
+    public final byte[] a;
+    public final String b;
 
-    public k64(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof k64)) {
-            return false;
-        }
-        k64 k64Var = (k64) obj;
-        return this.a.equals(k64Var.a) && this.b == k64Var.b && pt5.a(this.c, k64Var.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        long j = this.b;
-        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    public k64(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
     }
 }

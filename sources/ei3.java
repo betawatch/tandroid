@@ -1,36 +1,59 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Point;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ei3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bl3 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ LaunchActivity d;
+public final class ei3 implements ud5, c99 {
+    public final /* synthetic */ dk3 a;
 
-    public /* synthetic */ ei3(bl3 bl3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = bl3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+    public /* synthetic */ ei3(dk3 dk3Var) {
+        this.a = dk3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        bl3 bl3Var = this.b;
-        switch (b) {
-            case 0:
-                bl3Var.d4(tL_attachMenuBot, launchActivity);
-                break;
-            default:
-                bl3Var.b4(tL_attachMenuBot, launchActivity);
-                break;
+    @Override // ud5
+    public final void a(vd5 vd5Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(qg7.a(-j, 0L));
+        dk3 dk3Var = this.a;
+        xj3 xj3Var = dk3Var.E2;
+        if (dk3Var.D2) {
+            dk3Var.removeSelfFromStack();
+        }
+        xj3Var.q(dk3Var, arrayList, null, true, dk3Var.L2, dk3Var.M2, dk3Var.N2, null);
+    }
+
+    @Override // c99
+    public final boolean d(float f, float f2, int i, View view) {
+        boolean z = view instanceof hx8;
+        dk3 dk3Var = this.a;
+        if (z) {
+            hx8 hx8Var = (hx8) view;
+            if (hx8Var.p0) {
+                dk3Var.h5(hx8Var.getDialogId(), view);
+                return true;
+            }
+        }
+        kj3 kj3Var = dk3Var.D0;
+        ry9 ry9Var = kj3Var.b0;
+        return dk3Var.C4(view, i, f, kj3Var.e0);
+    }
+
+    @Override // c99
+    public final void f() {
+        Point point = gl.q;
+        if (point.x > point.y) {
+            this.a.finishPreviewFragment();
+        }
+    }
+
+    @Override // c99
+    public final void h(float f) {
+        Point point = gl.q;
+        if (point.x > point.y) {
+            this.a.movePreviewFragment(f);
         }
     }
 }

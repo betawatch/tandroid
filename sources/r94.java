@@ -1,60 +1,94 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class r94 implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ p94 c;
-    public final /* synthetic */ TextView[] d;
-    public final /* synthetic */ TLRPC.TL_factCheck e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class r94 extends fu4 {
+    public final /* synthetic */ byte j0;
 
-    public r94(int i, p94 p94Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
-        this.b = i;
-        this.c = p94Var;
-        this.d = textViewArr;
-        this.e = tL_factCheck;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r94(wn8 wn8Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.j0 = (byte) 4;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        if (this.a) {
-            return;
-        }
-        int length = editable.length();
-        boolean z = true;
-        int i = this.b;
-        if (length > i) {
-            this.a = true;
-            editable.delete(i, editable.length());
-            p94 p94Var = this.c;
-            hm.z3(p94Var);
-            try {
-                p94Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            this.a = false;
-        }
-        TextView[] textViewArr = this.d;
-        if (textViewArr[0] != null) {
-            if (editable.length() <= 0 && this.e != null) {
-                z = false;
-            }
-            textViewArr[0].setText(nd6.M0(z ? 2131751287 : 2131746016, null));
-            textViewArr[0].setTextColor(brb.w0(null, z ? brb.H5 : brb.q7, false));
+    @Override // fu4
+    public final void g() {
+        switch (this.j0) {
+            case 4:
+                boolean z = g11.a;
+                break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // fu4
+    public final void n() {
+        switch (this.j0) {
+            case 5:
+                break;
+            default:
+                super.n();
+                break;
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // fu4, android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // fu4, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r94(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.j0 = b;
+    }
+
+    private final void p() {
     }
 }

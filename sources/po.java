@@ -1,14 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class po {
-    public static final ThreadLocal f = new ThreadLocal();
-    public oz6 d;
-    public final poa a = new poa(0);
-    public final ArrayList b = new ArrayList();
-    public final p15 c = new p15(this);
-    public boolean e = false;
+public abstract class po {
+    public static final int a = -100;
+    public static final rs b = new rs(0);
+    public static final Object c = new Object();
+
+    public static void b(bp bpVar) {
+        synchronized (c) {
+            rs rsVar = b;
+            rsVar.getClass();
+            ms msVar = new ms(rsVar);
+            while (msVar.hasNext()) {
+                po poVar = (po) ((WeakReference) msVar.next()).get();
+                if (poVar == bpVar || poVar == null) {
+                    msVar.remove();
+                }
+            }
+        }
+    }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

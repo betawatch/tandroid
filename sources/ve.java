@@ -1,55 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.DialogInterface;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ve implements Runnable {
+public final /* synthetic */ class ve implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ie b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ EditText b;
 
-    public /* synthetic */ ve(ie ieVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = ieVar;
+    public /* synthetic */ ve(EditText editText, byte b) {
+        this.a = b;
+        this.b = editText;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ie ieVar = this.b;
-        Context context = this.c;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                }
-                m11.u(context, nd6.M0(2131752844, null));
-                break;
-            case 1:
-                if (ieVar != null) {
-                    ieVar.dismiss();
-                }
-                m11.u(context, nd6.M0(2131752844, null));
+                gl.u1(editText);
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        ieVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                    }
-                }
+                gl.u1(editText);
                 break;
         }
-    }
-
-    public /* synthetic */ ve(ie ieVar, Context context, byte b) {
-        this.a = b;
-        this.b = ieVar;
-        this.c = context;
     }
 }

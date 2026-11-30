@@ -1,26 +1,17 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f70 implements et7 {
+public final class f70 implements us7 {
     public static final f70 a = new f70();
-    public static final vb4 b = vb4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final vb4 c = vb4.c("reason");
-    public static final vb4 d = vb4.c("frames");
-    public static final vb4 e = vb4.c("causedBy");
-    public static final vb4 f = vb4.c("overflowCount");
+    public static final ob4 b = new ob4("eventsDroppedCount", b00.n(b00.m(ty8.class, new vx(1))));
+    public static final ob4 c = new ob4("reason", b00.n(b00.m(ty8.class, new vx(3))));
 
-    @Override // q44
+    @Override // u34
     public final void a(Object obj, Object obj2) {
-        r03 r03Var = (r03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((y90) r03Var).a);
-        y90 y90Var = (y90) r03Var;
-        ft7Var.a(c, y90Var.b);
-        ft7Var.a(d, y90Var.c);
-        ft7Var.a(e, y90Var.d);
-        ft7Var.e(f, y90Var.e);
+        hf6 hf6Var = (hf6) obj;
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.g(b, hf6Var.a);
+        vs7Var.a(c, hf6Var.b);
     }
 }

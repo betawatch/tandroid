@@ -1,325 +1,278 @@
 // default package
 
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.Collections;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class sf5 implements fw3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public y4c b;
-    public final h2a c;
-    public final String d;
-    public final n08 e;
-    public final dm7 f;
-    public final boolean[] g = new boolean[4];
-    public final rf5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class sf5 extends e implements ap7 {
+    public boolean E;
+    public float F;
+    public ValueAnimator G;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final g8b d;
+    public b6 e;
+    public lr1 f;
+    public FrameLayout h;
+    public pf5 n;
+    public fe7 r;
+    public FrameLayout s;
+    public TextView w;
+    public float x;
+    public ValueAnimator y;
 
-    public sf5(h2a h2aVar, String str) {
-        this.c = h2aVar;
-        this.d = str;
-        rf5 rf5Var = new rf5();
-        rf5Var.a = new byte[128];
-        this.h = rf5Var;
-        if (h2aVar != null) {
-            this.f = new dm7(op7.H2);
-            this.e = new n08();
+    public sf5(String str, kqb kqbVar) {
+        super(null);
+        setResourceProvider(kqbVar);
+        String str2 = "";
+        String trim = (str == null ? "" : str).trim();
+        if (!trim.startsWith("#") && !trim.startsWith("$")) {
+            trim = "#".concat(trim);
+        }
+        int indexOf = trim.indexOf("@");
+        if (indexOf > 0) {
+            String substring = trim.substring(0, indexOf);
+            this.b = substring;
+            this.c = trim.substring(indexOf + 1);
+            trim = substring;
         } else {
-            this.f = null;
-            this.e = null;
+            this.b = trim;
+            this.c = null;
         }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+        if (!TextUtils.isEmpty(this.c)) {
+            str2 = "@" + this.c;
+        }
+        this.a = trim.concat(str2);
+        this.d = new g8b(this.currentAccount, this.c, trim);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01b1  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x01cb  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01f8  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x01fa  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01de  */
-    @Override // fw3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(n08 n08Var) {
-        rf5 rf5Var;
-        dm7 dm7Var;
-        int i;
-        boolean z;
-        long j;
-        long j2;
-        boolean z2;
-        boolean z3;
-        long j3;
-        int i2;
-        float f;
-        int i3;
-        float f2;
-        int i4;
-        long j4;
-        this.b.getClass();
-        int i5 = n08Var.b;
-        int i6 = n08Var.c;
-        byte[] bArr = n08Var.a;
-        this.i += n08Var.a();
-        this.b.e(n08Var.a(), n08Var);
-        while (true) {
-            int b = bjd.b(bArr, i5, i6, this.g);
-            rf5Var = this.h;
-            dm7Var = this.f;
-            if (b == i6) {
-                break;
-            }
-            int i7 = b + 3;
-            int i8 = n08Var.a[i7] & 255;
-            int i9 = b - i5;
-            if (this.k) {
-                i = i6;
-            } else {
-                if (i9 > 0) {
-                    rf5Var.a(i5, b, bArr);
-                }
-                int i10 = i9 < 0 ? -i9 : 0;
-                if (rf5Var.d) {
-                    int i11 = rf5Var.b - i10;
-                    rf5Var.b = i11;
-                    if (rf5Var.c == 0 && i8 == 181) {
-                        rf5Var.c = i11;
-                        i = i6;
-                    } else {
-                        rf5Var.d = false;
-                        String str = this.a;
-                        str.getClass();
-                        byte[] copyOf = Arrays.copyOf(rf5Var.a, rf5Var.b);
-                        int i12 = copyOf[4] & 255;
-                        byte b2 = copyOf[5];
-                        i = i6;
-                        int i13 = (i12 << 4) | ((b2 & 255) >> 4);
-                        int i14 = ((b2 & 15) << 8) | (copyOf[6] & 255);
-                        int i15 = (copyOf[7] & 240) >> 4;
-                        if (i15 == 2) {
-                            f = i14 << 2;
-                            i3 = i13 * 3;
-                        } else if (i15 == 3) {
-                            f = i14 << 4;
-                            i3 = i13 * 9;
-                        } else if (i15 != 4) {
-                            f2 = 1.0f;
-                            mp4 mp4Var = new mp4();
-                            mp4Var.a = str;
-                            mp4Var.r = hi7.n(this.d);
-                            mp4Var.s = hi7.n("video/mpeg2");
-                            mp4Var.z = i13;
-                            mp4Var.A = i14;
-                            mp4Var.H = f2;
-                            mp4Var.v = Collections.singletonList(copyOf);
-                            np4 np4Var = new np4(mp4Var);
-                            i4 = (copyOf[7] & 15) - 1;
-                            if (i4 >= 0 || i4 >= 8) {
-                                j4 = 0;
-                            } else {
-                                double d = r[i4];
-                                byte b3 = copyOf[rf5Var.c + 9];
-                                int i16 = (b3 & 96) >> 5;
-                                if (i16 != (b3 & 31)) {
-                                    d = ((i16 + 1.0d) / (r6 + 1)) * d;
-                                }
-                                j4 = (long) (1000000.0d / d);
-                            }
-                            Pair create = Pair.create(np4Var, Long.valueOf(j4));
-                            this.b.g((np4) create.first);
-                            this.l = ((Long) create.second).longValue();
-                            this.k = true;
-                        } else {
-                            f = i14 * 121;
-                            i3 = i13 * 100;
-                        }
-                        f2 = f / i3;
-                        mp4 mp4Var2 = new mp4();
-                        mp4Var2.a = str;
-                        mp4Var2.r = hi7.n(this.d);
-                        mp4Var2.s = hi7.n("video/mpeg2");
-                        mp4Var2.z = i13;
-                        mp4Var2.A = i14;
-                        mp4Var2.H = f2;
-                        mp4Var2.v = Collections.singletonList(copyOf);
-                        np4 np4Var2 = new np4(mp4Var2);
-                        i4 = (copyOf[7] & 15) - 1;
-                        if (i4 >= 0) {
-                        }
-                        j4 = 0;
-                        Pair create2 = Pair.create(np4Var2, Long.valueOf(j4));
-                        this.b.g((np4) create2.first);
-                        this.l = ((Long) create2.second).longValue();
-                        this.k = true;
-                    }
-                } else {
-                    i = i6;
-                    if (i8 == 179) {
-                        rf5Var.d = true;
-                    }
-                }
-                rf5Var.a(0, 3, rf5.e);
-            }
-            if (dm7Var != null) {
-                if (i9 > 0) {
-                    dm7Var.a(i5, b, bArr);
-                    i2 = 0;
-                } else {
-                    i2 = -i9;
-                }
-                if (dm7Var.b(i2)) {
-                    int m = bjd.m(dm7Var.e, dm7Var.d);
-                    String str2 = ifc.a;
-                    byte[] bArr2 = dm7Var.d;
-                    n08 n08Var2 = this.e;
-                    n08Var2.L(m, bArr2);
-                    this.c.a(this.o, n08Var2);
-                }
-                if (i8 == 178) {
-                    z = true;
-                    if (n08Var.a[b + 2] == 1) {
-                        dm7Var.d(i8);
-                    }
-                    if (i8 != 0 || i8 == 179) {
-                        int i17 = i - b;
-                        if (this.q && this.k) {
-                            j3 = this.o;
-                            if (j3 != -9223372036854775807L) {
-                                j = -9223372036854775807L;
-                                this.b.a(j3, this.p ? 1 : 0, ((int) (this.i - this.n)) - i17, i17, null);
-                                if (this.j || this.q) {
-                                    this.n = this.i - i17;
-                                    j2 = this.m;
-                                    if (j2 == j) {
-                                        long j5 = this.o;
-                                        j2 = j5 != j ? j5 + this.l : j;
-                                    }
-                                    this.o = j2;
-                                    z2 = false;
-                                    this.p = false;
-                                    this.m = j;
-                                    z3 = true;
-                                    this.j = true;
-                                } else {
-                                    z3 = true;
-                                    z2 = false;
-                                }
-                                this.q = i8 == 0 ? z3 : z2;
-                            }
-                        }
-                        j = -9223372036854775807L;
-                        if (this.j) {
-                        }
-                        this.n = this.i - i17;
-                        j2 = this.m;
-                        if (j2 == j) {
-                        }
-                        this.o = j2;
-                        z2 = false;
-                        this.p = false;
-                        this.m = j;
-                        z3 = true;
-                        this.j = true;
-                        this.q = i8 == 0 ? z3 : z2;
-                    } else if (i8 == 184) {
-                        this.p = z;
-                    }
-                    i5 = i7;
-                    i6 = i;
-                }
-            }
-            z = true;
-            if (i8 != 0) {
-            }
-            int i172 = i - b;
-            if (this.q) {
-                j3 = this.o;
-                if (j3 != -9223372036854775807L) {
-                }
-            }
-            j = -9223372036854775807L;
-            if (this.j) {
-            }
-            this.n = this.i - i172;
-            j2 = this.m;
-            if (j2 == j) {
-            }
-            this.o = j2;
-            z2 = false;
-            this.p = false;
-            this.m = j;
-            z3 = true;
-            this.j = true;
-            this.q = i8 == 0 ? z3 : z2;
-            i5 = i7;
-            i6 = i;
+    public final int X() {
+        return a.getCurrentActionBarHeight() + (this.simpleActionBar.getOccupyStatusBar() ? gl.m : 0);
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        jv1 jv1Var;
+        fu fuVar;
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        if (!this.k) {
-            rf5Var.a(i5, i6, bArr);
+        if (z2) {
+            if (this.E == z) {
+                return;
+            }
+            this.E = z;
+            this.h.setVisibility(0);
+            byte b = 1;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z ? 1.0f : 0.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new qf5(this, b));
+            this.G.addListener(new rf5(this, z, b));
+            this.G.setDuration(320L);
+            this.G.setInterpolator(t43.h);
+            this.G.start();
+            return;
         }
-        if (dm7Var != null) {
-            dm7Var.a(i5, i6, bArr);
+        this.E = z;
+        this.F = z ? 1.0f : 0.0f;
+        this.n.setScaleX(z ? 1.0f : 0.95f);
+        this.n.setScaleY(z ? 1.0f : 0.95f);
+        this.h.setAlpha(z ? 1.0f : 0.0f);
+        this.h.setVisibility(z ? 0 : 8);
+        lr1 lr1Var = this.f;
+        if (lr1Var == null || (jv1Var = lr1Var.a) == null || (fuVar = jv1Var.a4) == null) {
+            return;
+        }
+        fuVar.setScaleX(gl.S1(1.0f, 0.95f, this.F));
+        this.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, this.F));
+    }
+
+    public final void Z(boolean z, boolean z2) {
+        this.r.animate().cancel();
+        ValueAnimator valueAnimator = this.y;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        fe7 fe7Var = this.r;
+        byte b = 0;
+        if (!z2) {
+            fe7Var.setVisibility(z ? 0 : 8);
+            this.r.setTranslationY(z ? 0.0f : -gl.M(48.0f));
+            this.e.setTranslationY(z ? gl.M(48.0f) : 0.0f);
+            this.e.setPadding(0, 0, 0, z ? gl.M(48.0f) : 0);
+            return;
+        }
+        fe7Var.setVisibility(0);
+        ViewPropertyAnimator duration = this.r.animate().translationY(z ? 0.0f : -gl.M(48.0f)).withEndAction(new odc((byte) 22, this, z)).setDuration(320L);
+        t43 t43Var = t43.h;
+        duration.setInterpolator(t43Var).start();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
+        this.y = ofFloat;
+        ofFloat.addUpdateListener(new qf5(this, b));
+        this.y.addListener(new rf5(this, z, b));
+        this.y.setDuration(320L);
+        this.y.setInterpolator(t43Var);
+        this.y.start();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        vna vnaVar = this.simpleActionBar;
+        String str = this.a;
+        vnaVar.setTitle(str);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new tg2(this, (byte) 28));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        int i = pqb.d6;
+        nrb.h(i, getResourceProvider(), frameLayout);
+        frameLayout.setClipChildren(false);
+        b6 b6Var = new b6(context, (byte) 17);
+        this.e = b6Var;
+        b6Var.setClipChildren(false);
+        frameLayout.addView(this.e, que.e(-1, -1, ep7.D1));
+        gl.w3(this.e, 0, X(), 0, 0);
+        bg5.a(this.currentAccount).b(3).a();
+        Bundle bundle = new Bundle();
+        bundle.putInt("chatMode", 7);
+        bundle.putInt("searchType", 3);
+        bundle.putString("searchHashtag", str);
+        lr1 lr1Var = new lr1(context, getParentLayout(), bundle, (byte) 1);
+        lr1Var.h = false;
+        this.f = lr1Var;
+        this.e.addView(lr1Var, que.e(-1, -1, ep7.D1));
+        pf5 pf5Var = new pf5(this, context, new kla(null), this, new of5(), this.resourceProvider);
+        this.n = pf5Var;
+        if (pf5Var.getSearchOptionsItem() != null) {
+            nrb.s(this.n.getSearchOptionsItem(), pqb.G6, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        }
+        this.n.setPinnedToTop(true);
+        this.n.u0.setTranslationY(0.0f);
+        if (this.n.getSearchOptionsItem() != null) {
+            this.n.getSearchOptionsItem().setTranslationY(0.0f);
+        }
+        pf5 pf5Var2 = this.n;
+        g8b g8bVar = this.d;
+        pf5Var2.X1 = g8bVar;
+        cka ckaVar = pf5Var2.f0;
+        ckaVar.s = g8bVar;
+        ckaVar.f();
+        pla plaVar = pf5Var2.g0;
+        plaVar.s = g8bVar;
+        plaVar.f();
+        this.n.i1(0, eg0.e(gl.m) + gl.M(48.0f) + X(), gl.M(8.0f), 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.h = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        this.h.addView(this.n, que.d(-1, -1.0f, ep7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.s = frameLayout3;
+        nrb.h(i, getResourceProvider(), frameLayout3);
+        TextView textView = new TextView(context);
+        this.w = textView;
+        textView.setTypeface(gl.o());
+        this.w.setTextSize(1, 15.0f);
+        nrb.X(this.w, pqb.qf, getResourceProvider());
+        this.w.setText(sc6.G(g8bVar.J, "FoundStories", new Object[0]));
+        this.s.addView(this.w, que.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
+        View view = new View(context);
+        nrb.h(pqb.d7, this.resourceProvider, view);
+        this.s.addView(view, que.a(-1.0f, 1.0f / gl.p, 55));
+        this.h.addView(this.s, que.e(-1, 49, 87));
+        this.e.addView(this.h, que.e(-1, -1, ep7.D1));
+        fe7 fe7Var = new fe7(context, this.resourceProvider);
+        this.r = fe7Var;
+        int themedColor = getThemedColor(i);
+        int i2 = pqb.i6;
+        hf0 g0 = pqb.g0(themedColor, getThemedColor(i2));
+        jrb M = nrb.M(i);
+        jrb M2 = nrb.M(i2);
+        kqb resourceProvider = getResourceProvider();
+        fe7Var.setBackground(g0);
+        nrb.j(fe7Var, g0, M, M2, resourceProvider);
+        this.r.setOnClickListener(new qb5(this, (byte) 8));
+        Z(this.r.a(g8bVar), false);
+        this.r.b(bg5.a(this.currentAccount).d.m, this.b, this.c);
+        frameLayout.addView(this.r, que.e(-1, 48, 55));
+        gl.w3(this.r, 0, X(), 0, 0);
+        eg0 baseSimpleGlass = getBaseSimpleGlass();
+        baseSimpleGlass.i(frameLayout, this.simpleActionBar, getResourceProvider());
+        baseSimpleGlass.o = new dg0(this, frameLayout, (byte) 5);
+        this.n.setPagesGlassEngine(this.glassEngine);
+        vna vnaVar2 = this.simpleActionBar;
+        vnaVar2.setBackground(baseSimpleGlass.a(vnaVar2));
+        Y(false, false);
+        return this.fragmentView;
+    }
+
+    @Override // ap7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        lr1 lr1Var;
+        if (i != ep7.A5) {
+            if (i != ep7.I0 || (lr1Var = this.f) == null || lr1Var.a == null || ((Integer) objArr[0]).intValue() != this.f.a.getClassGuid()) {
+                return;
+            }
+            int intValue = ((Integer) objArr[1]).intValue();
+            fe7 fe7Var = this.r;
+            if (fe7Var != null) {
+                fe7Var.b(intValue, this.b, this.c);
+                return;
+            }
+            return;
+        }
+        Object obj = objArr[0];
+        g8b g8bVar = this.d;
+        if (obj == g8bVar) {
+            fe7 fe7Var2 = this.r;
+            if (fe7Var2 != null) {
+                Z(fe7Var2.a(g8bVar), true);
+            }
+            TextView textView = this.w;
+            if (textView != null) {
+                textView.setText(sc6.G(g8bVar.J, "FoundStories", new Object[0]));
+            }
         }
     }
 
-    @Override // fw3
-    public final void d() {
-        bjd.a(this.g);
-        rf5 rf5Var = this.h;
-        rf5Var.d = false;
-        rf5Var.b = 0;
-        rf5Var.c = 0;
-        dm7 dm7Var = this.f;
-        if (dm7Var != null) {
-            dm7Var.c();
-        }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return en2.h(pqb.w0(null, pqb.d6, true)) > 0.699999988079071d;
     }
 
-    @Override // fw3
-    public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        ArrayList arrayList = getMessagesController().O1().I;
+        g8b g8bVar = this.d;
+        arrayList.add(g8bVar);
+        ep7.f(this.currentAccount).b(this, ep7.A5);
+        ep7.f(this.currentAccount).b(this, ep7.I0);
+        g8bVar.p(18, true);
+        return super.onFragmentCreate();
     }
 
-    @Override // fw3
-    public final void g(int i, long j) {
-        this.m = j;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getMessagesController().O1().I.remove(this.d);
+        ep7.f(this.currentAccount).n(this, ep7.A5);
+        ep7.f(this.currentAccount).n(this, ep7.I0);
+        super.onFragmentDestroy();
     }
 
-    @Override // fw3
-    public final void h(j94 j94Var, m9c m9cVar) {
-        m9cVar.a();
-        m9cVar.b();
-        this.a = m9cVar.e;
-        m9cVar.b();
-        this.b = j94Var.e0(m9cVar.d, 2);
-        h2a h2aVar = this.c;
-        if (h2aVar != null) {
-            h2aVar.b(j94Var, m9cVar);
-        }
-    }
-
-    @Override // fw3
-    public final void e() {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

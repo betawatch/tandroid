@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,43 +21,43 @@ public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateLis
         a aVar = this.b;
         switch (b) {
             case 0:
-                j89 j89Var = aVar.f1;
-                if (j89Var != null) {
-                    j89Var.run();
+                d89 d89Var = aVar.f1;
+                if (d89Var != null) {
+                    d89Var.run();
                     break;
                 }
                 break;
             case 1:
-                j89 j89Var2 = aVar.f1;
-                if (j89Var2 != null) {
-                    j89Var2.run();
+                d89 d89Var2 = aVar.f1;
+                if (d89Var2 != null) {
+                    d89Var2.run();
                     break;
                 }
                 break;
             case 2:
                 aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (aVar.a != null && aVar.S0) {
-                    float L = hm.L(23.0f);
-                    float U1 = hm.U1(aVar.p0, hm.L(18.33f), hm.L(23.0f));
-                    aVar.a.t(U1, L, L, U1);
+                    float M = gl.M(23.0f);
+                    float V1 = gl.V1(aVar.p0, gl.M(18.33f), gl.M(23.0f));
+                    aVar.a.t(V1, M, M, V1);
                     aVar.invalidate();
                 }
                 if (aVar.Q0 && (r6Var = aVar.F) != null) {
-                    r6Var.setTranslationX(-hm.R1(hm.L(10.0f), hm.L(5.0f), aVar.p0));
+                    r6Var.setTranslationX(-gl.S1(gl.M(10.0f), gl.M(5.0f), aVar.p0));
                 }
-                j89 j89Var3 = aVar.f1;
-                if (j89Var3 != null) {
-                    j89Var3.run();
+                d89 d89Var3 = aVar.f1;
+                if (d89Var3 != null) {
+                    d89Var3.run();
                     break;
                 }
                 break;
             case 3:
                 aVar.F1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aVar.k();
+                aVar.j();
                 break;
             default:
                 aVar.F1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aVar.k();
+                aVar.j();
                 break;
         }
     }

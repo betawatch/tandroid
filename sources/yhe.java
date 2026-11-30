@@ -1,23 +1,9 @@
 // default package
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class yhe {
-    public static hfe a(int i) {
-        if (i == 0) {
-            return hfe.b;
-        }
-        if (i == 1) {
-            return hfe.c;
-        }
-        if (i == 2) {
-            return hfe.d;
-        }
-        if (i == 3) {
-            return hfe.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return hfe.f;
+    public static String a(int i) {
+        return me4.n(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum oxb extends szb {
+public enum oxb extends izb {
     public oxb() {
-        super("ScriptDataEscapeStart", 19);
+        super("CharacterReferenceInData", 1);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        if (!il1Var.m('-')) {
-            cxbVar.c = szb.f;
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        int[] c = swbVar.c(null, false);
+        if (c == null) {
+            swbVar.f('&');
         } else {
-            cxbVar.f('-');
-            cxbVar.a(szb.K);
+            swbVar.h(new String(c, 0, c.length));
         }
+        swbVar.c = izb.a;
     }
 }

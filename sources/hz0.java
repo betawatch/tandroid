@@ -1,58 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class hz0 extends jn7 {
-    public final /* synthetic */ boolean s0;
-    public final /* synthetic */ nz0 t0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hz0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yz0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hz0(nz0 nz0Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.t0 = nz0Var;
-        this.s0 = z;
+    public /* synthetic */ hz0(yz0 yz0Var, byte b) {
+        this.a = b;
+        this.b = yz0Var;
     }
 
-    @Override // rpa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        nz0 nz0Var = this.t0;
-        nz0Var.S0(canvas, this);
-        super.dispatchDraw(canvas);
-        nz0Var.R0(canvas, this);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            nz0 nz0Var = this.t0;
-            if (y < nz0Var.s0.getBounds().top) {
-                nz0Var.dismiss();
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        yz0 yz0Var = this.b;
+        switch (b) {
+            case 0:
+                yz0Var.m = null;
+                if (yz0Var.c == 1) {
+                    yz0Var.y();
+                    break;
+                }
+                break;
+            case 1:
+                yz0Var.O = null;
+                yz0Var.u();
+                break;
+            case 2:
+                yz0Var.O = null;
+                yz0Var.u();
+                break;
+            case 3:
+                yz0Var.O = null;
+                yz0Var.u();
+                break;
+            case 4:
+                yz0 yz0Var2 = this.b;
+                u54[] u54VarArr = yz0Var2.z;
+                yz0Var2.n = null;
+                byte b2 = yz0Var2.c;
+                if (b2 != 4) {
+                    TreeMap treeMap = yz0Var2.d;
+                    if (b2 == 2 && yz0Var2.t) {
+                        u54 u54Var = u54VarArr[yz0Var2.y ? 1 : 0];
+                        if (yz0Var2.o(u54Var)) {
+                            long h = yz0Var2.a.h();
+                            if (yz0Var2.F) {
+                                ArrayList arrayList = new ArrayList(treeMap.values());
+                                int size = arrayList.size();
+                                int i2 = 0;
+                                while (i2 < size) {
+                                    Object obj = arrayList.get(i2);
+                                    i2++;
+                                    oz0 oz0Var = (oz0) obj;
+                                    ArrayList arrayList2 = new ArrayList();
+                                    for (wz0 wz0Var : oz0Var.k.values()) {
+                                        vz0 l = yz0Var2.l(wz0Var.a);
+                                        if (wz0Var.d != null && l != null && wz0Var.c > 0) {
+                                            arrayList2.add(wz0Var);
+                                        }
+                                    }
+                                    int size2 = arrayList2.size();
+                                    int i3 = i;
+                                    while (i3 < size2) {
+                                        int i4 = i3 + 1;
+                                        wz0 wz0Var2 = (wz0) arrayList2.get(i3);
+                                        vz0 l2 = yz0Var2.l(wz0Var2.a);
+                                        u54 u54Var2 = u54VarArr[yz0Var2.y ? 1 : 0];
+                                        long j = wz0Var2.g;
+                                        int i5 = size2;
+                                        int i6 = wz0Var2.c;
+                                        l2.getClass();
+                                        int a = yz0Var2.a(u54Var2, h, j, i6, 0, oz0Var.a);
+                                        if (a >= 0) {
+                                            yz0Var2.g(wz0Var2);
+                                            wz0Var2.c = a;
+                                            yz0Var2.r(oz0Var, wz0Var2);
+                                        }
+                                        i3 = i4;
+                                        size2 = i5;
+                                        i = 0;
+                                    }
+                                }
+                            } else {
+                                ArrayList arrayList3 = new ArrayList();
+                                for (oz0 oz0Var2 : treeMap.values()) {
+                                    if (oz0Var2.c != null && oz0Var2.b > 1) {
+                                        arrayList3.add(oz0Var2);
+                                    }
+                                }
+                                int size3 = arrayList3.size();
+                                while (i < size3) {
+                                    Object obj2 = arrayList3.get(i);
+                                    i++;
+                                    oz0 oz0Var3 = (oz0) obj2;
+                                    int a2 = yz0Var2.a(u54Var, h, oz0Var3.f, oz0Var3.b, 1, oz0Var3.a);
+                                    if (a2 >= 0) {
+                                        oz0Var3.c.cancel();
+                                        oz0Var3.c = null;
+                                        yz0Var2.v--;
+                                        oz0Var3.b = a2;
+                                        yz0Var2.p(oz0Var3);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    yz0Var2.B();
+                    break;
+                }
+                break;
+            case 5:
+                yz0Var.l = null;
+                yz0Var.w();
+                break;
+            case 6:
+                if (yz0Var.c == 0) {
+                    yz0Var.a.c("start");
+                    yz0Var.y();
+                    break;
+                }
+                break;
+            default:
+                nz0 nz0Var = yz0Var.a;
+                if (yz0Var.c == 3) {
+                    long h2 = nz0Var.h() - yz0Var.o;
+                    nz0Var.c("rejoined after " + h2 + " ms");
+                    if (h2 > 30000) {
+                        yz0Var.e(false);
+                        yz0.d(yz0Var.l);
+                        yz0Var.l = null;
+                        yz0Var.y();
+                        break;
+                    } else {
+                        yz0Var.c = (byte) 2;
+                        yz0Var.e = yz0Var.b();
+                        yz0Var.w();
+                        break;
+                    }
+                }
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // jn7, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        nz0 nz0Var = this.t0;
-        nz0Var.q1 = size;
-        nz0Var.O0(i, i2);
-        if (this.s0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(nz0Var.q1, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
     }
 }

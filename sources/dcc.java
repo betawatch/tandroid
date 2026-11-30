@@ -1,38 +1,20 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dcc {
-    public ccc a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
+public final /* synthetic */ class dcc implements efc, ffc {
+    public final /* synthetic */ ecc a;
 
-    public final boolean a() {
-        return !this.c.isEmpty();
+    @Override // ffc
+    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.a0(tacVar, view));
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        hm.c3(new l0c(this, (byte) 10));
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        Runnable runnable = (Runnable) hashMap.get(uuid);
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        runnable.run();
-        hm.c3(new l0c(this, (byte) 10));
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.Z((tac) obj, (View) obj2);
     }
 }

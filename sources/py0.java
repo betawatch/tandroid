@@ -1,35 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class py0 extends nz0 {
-    public final LinearLayout S1;
-    public FrameLayout T1;
-    public c61 U1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class py0 implements InvocationHandler {
+    public final FeatureFlagHolderBoundaryInterface a;
 
-    public py0(Context context, wqb wqbVar) {
-        super(context, null, false, false, wqbVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.S1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public py0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
+        this.a = featureFlagHolderBoundaryInterface;
     }
 
-    @Override // nz0
-    public final t99 H0(u99 u99Var) {
-        return new ny0(this, (byte) 0);
-    }
-
-    @Override // nz0
-    public final CharSequence K0() {
-        return null;
-    }
-
-    @Override // my0, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.o1.setTitle(charSequence);
+    @Override // java.lang.reflect.InvocationHandler
+    public final Object invoke(Object obj, Method method, Object[] objArr) {
+        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
+        try {
+            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
+        } catch (InvocationTargetException e) {
+            throw e.getTargetException();
+        } catch (ReflectiveOperationException e2) {
+            eu9.k("Reflection failed for method ", method, e2);
+            return null;
+        }
     }
 }

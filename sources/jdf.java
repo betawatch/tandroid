@@ -2,17 +2,27 @@
 
 import android.os.IBinder;
 import android.os.IInterface;
+import android.os.Parcel;
 
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jdf implements IInterface {
-    public final IBinder a;
-
-    public jdf(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+public final class jdf extends s6d implements odf {
+    public final hdf Z(ws7 ws7Var, wdf wdfVar) {
+        hdf hdfVar;
+        Parcel R = R();
+        int i = jod.a;
+        R.writeStrongBinder(ws7Var);
+        R.writeInt(1);
+        wdfVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            hdfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
+            hdfVar = queryLocalInterface instanceof hdf ? (hdf) queryLocalInterface : new hdf(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
+        }
+        T.recycle();
+        return hdfVar;
     }
 }

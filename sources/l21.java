@@ -1,114 +1,128 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class l21 extends FrameLayout {
-    public final /* synthetic */ v31 E;
-    public final z21 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public final class l21 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ a21 a;
+    public final /* synthetic */ m11 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l21(v31 v31Var, z21 z21Var, FrameLayout frameLayout) {
-        super(z21Var.getContext());
-        this.E = v31Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = z21Var;
-        GestureDetector gestureDetector = new GestureDetector(z21Var.getContext(), new k31(this, z21Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(z21Var);
+    public l21(m11 m11Var, a21 a21Var) {
+        this.b = m11Var;
+        this.a = a21Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        z21 z21Var = this.a;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        m11 m11Var = this.b;
+        if (m11Var.s) {
+            return false;
+        }
+        rl4 rl4Var = a21.IN_OUT_OFFSET_Y;
+        a21 a21Var = this.a;
+        m11Var.w = a21Var.c(true);
+        m11Var.x = a21Var.c(false);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        final byte b = 0;
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
+        }
+        final byte b2 = 1;
+        m11 m11Var = this.b;
+        boolean z = (f < 0.0f && m11Var.w) || (f > 0.0f && m11Var.x);
+        float signum = Math.signum(f);
+        a21 a21Var = this.a;
+        hsa hsaVar = new hsa(a21Var, hsa.o, signum * a21Var.getWidth() * 2.0f);
         if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            z21Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
-            }
-        }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        v31 v31Var = this.E;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                z21Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = z21Var.getTranslationX();
-                System.currentTimeMillis();
-                v31 v31Var2 = z21Var.bulletin;
-                this.d = v31Var2 == null || v31Var2.n;
-                this.e = true;
-                v31Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+            hsaVar.a(new zs3(this) { // from class: j21
+                public final /* synthetic */ l21 b;
+
+                {
+                    this.b = this;
                 }
-                if (z21Var.onClickListener != null) {
-                    z21Var.setPressed(true);
-                    return true;
-                }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > z21Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * z21Var.getWidth();
-                    float f = this.f;
-                    z21Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(hm.G).withEndAction(new iu(this, signum, b)).start();
-                    this.e = false;
-                    v31Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
+
+                @Override // zs3
+                public final void a(hsa hsaVar2, boolean z2, float f3, float f4) {
+                    byte b3 = b;
+                    l21 l21Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            l21Var.b.E.b();
+                            break;
+                        default:
+                            l21Var.b.E.b();
+                            break;
                     }
-                    if (z21Var.onClickListener != null) {
-                        z21Var.setPressed(false);
-                    }
-                } else {
-                    z21Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
                 }
-            }
-            if (actionMasked == 1 && z21Var.isPressed() && (onClickListener = z21Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(z21Var);
-            }
-            this.e = false;
-            v31Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (z21Var.onClickListener != null) {
-            }
+            });
+            hsaVar.b(new h10(a21Var, (byte) 2));
         }
+        hsaVar.m.a(1.0f);
+        hsaVar.m.b(100.0f);
+        hsaVar.a = f;
+        hsaVar.h();
+        if (z) {
+            hsa hsaVar2 = new hsa((Object) a21Var, (rl4) hsa.v, 0.0f);
+            hsaVar2.a(new zs3(this) { // from class: j21
+                public final /* synthetic */ l21 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // zs3
+                public final void a(hsa hsaVar22, boolean z2, float f3, float f4) {
+                    byte b3 = b2;
+                    l21 l21Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            l21Var.b.E.b();
+                            break;
+                        default:
+                            l21Var.b.E.b();
+                            break;
+                    }
+                }
+            });
+            hsaVar2.b(new k21());
+            hsaVar.m.a(1.0f);
+            hsaVar.m.b(10.0f);
+            hsaVar.a = f;
+            hsaVar2.h();
+        }
+        m11Var.s = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        m11 m11Var = this.b;
+        float f3 = m11Var.h + f;
+        m11Var.h = f3;
+        float f4 = m11Var.n + f2;
+        m11Var.n = f4;
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > gl.e) {
+            m11Var.r = true;
+        }
+        if (!m11Var.d) {
+            return false;
+        }
+        float f5 = m11Var.f - f;
+        m11Var.f = f5;
+        a21 a21Var = this.a;
+        a21Var.setTranslationX(f5);
+        float f6 = m11Var.f;
+        if (f6 != 0.0f && ((f6 >= 0.0f || !m11Var.w) && (f6 <= 0.0f || !m11Var.x))) {
+            return true;
+        }
+        a21Var.setAlpha(1.0f - (Math.abs(f6) / a21Var.getWidth()));
         return true;
     }
 }

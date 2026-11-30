@@ -1,32 +1,52 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class b86 extends zv1 {
-    public boolean Md;
-    public final /* synthetic */ TLRPC.User Nd;
-    public final /* synthetic */ TLRPC.User[] Od;
-    public final /* synthetic */ long Pd;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class b86 implements Comparable {
+    public final Object a;
+    public int b;
+    public final rfc c;
+    public final rfc d;
+    public final sfc e;
+    public final rfc f;
+    public boolean h = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b86(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
-        super(bundle);
-        this.Nd = user;
-        this.Od = userArr;
-        this.Pd = j;
+    public b86(int i, Object obj, boolean z) {
+        this.a = obj;
+        this.b = i;
+        this.d = new rfc(z ? 1.0f : 0.0f);
+        this.c = new rfc(i);
+        this.e = new sfc();
+        this.f = new rfc(0.0f);
+        a(false);
     }
 
-    @Override // zv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Md) {
-            return;
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof sfc) {
+            ((sfc) obj).c(z);
         }
-        this.Md = true;
-        d41.b0(this).I(R.raw.contact_check, nd6.a0(null, null, 2131751672, nec.r(this.Nd)), hm.N2(nd6.a0(null, null, 2131751673, nec.r(this.Od[0])), -1, 0, new ju((Object) this, this.Pd, (byte) 18), null)).j();
+    }
+
+    public final RectF b() {
+        sfc sfcVar = this.e;
+        RectF rectF = sfcVar.e;
+        rectF.set(sfcVar.a.a, sfcVar.b.a, sfcVar.c.a, sfcVar.d.a);
+        return rectF;
+    }
+
+    public final float c() {
+        return bwe.a(this.d.a, 0.0f, 1.0f);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((b86) obj).b);
     }
 }

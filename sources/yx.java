@@ -1,14 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yx extends TL_iv.PageBlock {
-    public final ArrayList a = new ArrayList();
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public interface yx {
+    void a(m49 m49Var);
+
+    void b(ImageReceiver imageReceiver);
+
+    void c(ImageReceiver imageReceiver);
 }

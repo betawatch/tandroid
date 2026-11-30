@@ -1,115 +1,138 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
-import java.io.File;
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class f83 extends yib implements ws4 {
+public final class f83 extends oib implements ft4 {
     public final /* synthetic */ byte a;
-    public boolean b;
+    public /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f83(Object obj, fy2 fy2Var, byte b) {
-        super(1, fy2Var);
+    public /* synthetic */ f83(Object obj, ix2 ix2Var, byte b) {
+        super(2, ix2Var);
         this.a = b;
         this.c = obj;
     }
 
-    @Override // qg0
-    public final fy2 create(fy2 fy2Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return new f83((ima) obj, fy2Var, (byte) 0);
-            default:
-                return new f83((s93) obj, fy2Var, (byte) 1);
-        }
-    }
-
-    @Override // ws4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        icc iccVar = icc.a;
-        fy2 fy2Var = (fy2) obj;
-        switch (b) {
-        }
-        return ((f83) create(fy2Var)).invokeSuspend(iccVar);
-    }
-
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
+    @Override // qf0
+    public final ix2 create(Object obj, ix2 ix2Var) {
         byte b = this.a;
         Object obj2 = this.c;
-        bz2 bz2Var = bz2.a;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                icc iccVar = icc.a;
-                if (z) {
-                    if (z) {
-                        w0f.b(obj);
-                        return iccVar;
-                    }
-                    okb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                w0f.b(obj);
-                ima imaVar = (ima) obj2;
-                this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) imaVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = imaVar.f;
-                if (linkedHashSet == null) {
-                    edit.clear();
-                } else {
-                    Iterator it = linkedHashSet.iterator();
-                    while (it.hasNext()) {
-                        edit.remove((String) it.next());
-                    }
-                }
-                if (!edit.commit()) {
-                    et3.d("Unable to delete migrated keys from SharedPreferences.");
-                    return null;
-                }
-                if (((SharedPreferences) imaVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = imaVar.c;
-                    String str = imaVar.d;
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        gma.a(context, str);
-                    } else {
-                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
-                        File file2 = new File(file.getPath() + ".bak");
-                        file.delete();
-                        file2.delete();
-                    }
-                }
-                if (linkedHashSet != null) {
-                    linkedHashSet.clear();
-                }
-                if (iccVar == bz2Var) {
-                    return bz2Var;
-                }
-                return iccVar;
+                f83 f83Var = new f83((w2b) obj2, ix2Var, (byte) 0);
+                f83Var.b = obj;
+                return f83Var;
+            case 1:
+                f83 f83Var2 = new f83((pq2) obj2, ix2Var, (byte) 1);
+                f83Var2.b = obj;
+                return f83Var2;
+            case 2:
+                f83 f83Var3 = new f83((rs4) obj2, ix2Var, (byte) 2);
+                f83Var3.b = obj;
+                return f83Var3;
             default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    w0f.b(obj);
-                    this.b = true;
-                    Object invoke = ((s93) obj2).invoke(this);
-                    return invoke == bz2Var ? bz2Var : invoke;
+                f83 f83Var4 = new f83((Set) obj2, ix2Var, (byte) 3);
+                f83Var4.b = obj;
+                return f83Var4;
+        }
+    }
+
+    @Override // ft4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        switch (b) {
+            case 0:
+                return ((f83) create((w2b) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+            case 1:
+                ((f83) create((dy2) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+                return xbcVar;
+            case 2:
+                ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+                return xbcVar;
+            default:
+                return ((f83) create((bl7) obj, (ix2) obj2)).invokeSuspend(xbcVar);
+        }
+    }
+
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        Unsafe unsafe;
+        long j;
+        int intVolatile;
+        byte b = this.a;
+        xbc xbcVar = xbc.a;
+        boolean z = false;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                k0f.b(obj);
+                w2b w2bVar = (w2b) this.b;
+                if ((w2bVar instanceof t63) && w2bVar.a <= ((w2b) obj2).a) {
+                    z = true;
                 }
-                if (z2) {
-                    w0f.b(obj);
-                    return obj;
+                return Boolean.valueOf(z);
+            case 1:
+                k0f.b(obj);
+                vx2 c = ((dy2) this.b).c();
+                pq2 pq2Var = (pq2) obj2;
+                try {
+                    vtb vtbVar = new vtb();
+                    vtbVar.f = dte.c(dte.b(c), true, vtbVar);
+                    try {
+                        do {
+                            unsafe = ex.a;
+                            j = vtb.h;
+                            intVolatile = unsafe.getIntVolatile(vtbVar, j);
+                            if (intVolatile != 0) {
+                                if (intVolatile != 2 && intVolatile != 3) {
+                                    vtb.n(intVolatile);
+                                    throw null;
+                                }
+                            }
+                            pq2Var.invoke();
+                            return xbcVar;
+                        } while (!unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 0));
+                        pq2Var.invoke();
+                        return xbcVar;
+                    } finally {
+                        vtbVar.m();
+                    }
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
-                okb.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
+            case 2:
+                k0f.b(obj);
+                ((rs4) obj2).invoke((bl7) this.b);
+                return xbcVar;
+            default:
+                k0f.b(obj);
+                Set keySet = ((bl7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(dm2.c(keySet, 10));
+                Iterator it = keySet.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((bm8) it.next()).a);
+                }
+                Set set = (Set) obj2;
+                if (set != cma.a) {
+                    if (!set.isEmpty()) {
+                        Iterator it2 = set.iterator();
+                        while (it2.hasNext()) {
+                            if (!arrayList.contains((String) it2.next())) {
+                            }
+                        }
+                    }
+                    return Boolean.valueOf(z);
+                }
+                z = true;
+                return Boolean.valueOf(z);
         }
     }
 }

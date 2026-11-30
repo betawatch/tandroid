@@ -2,154 +2,64 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class tm4 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an4 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class tm4 extends ViewGroup {
+    public final /* synthetic */ um4 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tm4(an4 an4Var, Activity activity, byte b) {
+    public tm4(um4 um4Var, Activity activity) {
         super(activity);
-        this.a = b;
-        this.b = an4Var;
+        this.a = um4Var;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.dispatchDraw(canvas);
-                an4 an4Var = this.b;
-                v1a v1aVar = an4Var.J;
-                if (v1aVar != null && v1aVar.a()) {
-                    an4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    an4Var.J.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+        um4 um4Var = this.a;
+        boolean z = um4Var.d;
+        if (z && pqb.k3 != null) {
+            int M = z ? gl.M(3.0f) : 0;
+            pqb.k3.setAlpha(ep7.d4);
+            pqb.k3.setBounds(M - gl.M(2.0f), M - gl.M(1.0f), gl.M(2.0f) + (um4Var.A - M), gl.M(2.0f) + (um4Var.B - M));
+            pqb.k3.draw(canvas);
+            Paint paint = pqb.S1;
+            if (paint != null) {
+                paint.setColor(pqb.w0(null, pqb.ra, false));
+                canvas.drawCircle(um4Var.A / 2.0f, um4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - gl.M(0.5f), pqb.S1);
+            }
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x009b, code lost:
-    
-        if (r3 == false) goto L39;
-     */
-    @Override // android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        switch (this.a) {
-            case 1:
-                an4 an4Var = this.b;
-                float[] fArr = an4Var.S;
-                rm4 rm4Var = an4Var.T;
-                boolean z2 = an4Var.d;
-                ug8 ug8Var = an4Var.b;
-                if (an4Var.N || an4Var.O || an4Var.P) {
-                    return false;
-                }
-                int actionMasked = motionEvent.getActionMasked();
-                if (!z2 && (actionMasked == 0 || actionMasked == 5)) {
-                    if (motionEvent.getPointerCount() == 1) {
-                        an4Var.R = true;
-                        fArr[0] = motionEvent.getX();
-                        fArr[1] = motionEvent.getY();
-                        hm.d3(rm4Var, 500L);
-                    } else {
-                        an4Var.R = false;
-                        ug8Var.S();
-                        hm.r(rm4Var);
-                    }
-                }
-                if (actionMasked == 1 || actionMasked == 3 || actionMasked == 6) {
-                    an4Var.R = false;
-                    ug8Var.S();
-                    hm.r(rm4Var);
-                } else if (actionMasked == 2 && ug8Var.G()) {
-                    ug8Var.U(motionEvent.getX());
-                }
-                if (an4Var.w != null) {
-                    MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                    obtain.offsetLocation(-an4Var.w.getX(), -an4Var.w.getY());
-                    boolean dispatchTouchEvent = an4Var.w.dispatchTouchEvent(obtain);
-                    obtain.recycle();
-                    if (actionMasked == 1 || actionMasked == 3 || actionMasked == 6) {
-                        an4Var.w = null;
-                        break;
-                    }
-                }
-                if (z2) {
-                    z = false;
-                } else {
-                    MotionEvent obtain2 = MotionEvent.obtain(motionEvent);
-                    obtain2.offsetLocation(motionEvent.getRawX() - motionEvent.getX(), motionEvent.getRawY() - motionEvent.getY());
-                    z = an4Var.s.onTouchEvent(obtain2);
-                    obtain2.recycle();
-                }
-                boolean z3 = !an4Var.s.isInProgress() && an4Var.t.F(motionEvent);
-                if (!an4Var.O) {
-                    if (actionMasked == 1 || actionMasked == 3 || actionMasked == 6) {
-                        an4Var.u = false;
-                        an4Var.v = false;
-                        if (z2) {
-                            if (an4Var.h() > an4Var.A / 4.0f) {
-                                an4Var.o();
-                            } else if (an4Var.j.getAlpha() != 1.0f) {
-                                an4Var.j.animate().alpha(1.0f).setDuration(150L).start();
-                            }
-                        }
-                        qsa qsaVar = an4Var.G;
-                        if (!qsaVar.f) {
-                            qsaVar.b = an4Var.E;
-                            qsaVar.c = true;
-                            qsaVar.m.i = an4.p(r1, an4Var.A);
-                            an4Var.G.h();
-                        }
-                        qsa qsaVar2 = an4Var.H;
-                        if (!qsaVar2.f) {
-                            qsaVar2.b = an4Var.F;
-                            qsaVar2.c = true;
-                            qsaVar2.m.i = an4.e(r1, an4Var.B);
-                            an4Var.H.h();
-                        }
-                    }
-                    if (!z && !z3) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+        super.dispatchDraw(canvas);
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                an4 an4Var = this.b;
-                thc thcVar = an4Var.I;
-                if (thcVar.j) {
-                    thcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    thcVar.draw(canvas);
-                }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                an4Var.b.v0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    public final void draw(Canvas canvas) {
+        if (this.a.d) {
+            super.draw(canvas);
+            return;
         }
+        canvas.save();
+        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        um4 um4Var = this.a;
+        int M = um4Var.d ? gl.M(3.0f) : 0;
+        um4Var.k.layout(M, M, um4Var.A - M, um4Var.B - M);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        um4 um4Var = this.a;
+        int M = (um4Var.d ? gl.M(3.0f) : 0) << 1;
+        um4Var.k.measure(View.MeasureSpec.makeMeasureSpec(um4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(um4Var.B - M, TLObject.FLAG_30));
     }
 }

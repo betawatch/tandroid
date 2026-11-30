@@ -1,57 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class xy8 extends ua1 implements cz5 {
-    public final boolean a;
+public final class xy8 implements v34 {
+    public final /* synthetic */ byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    public xy8(Object obj, Class cls, String str, String str2, int i) {
-        super(obj, cls, str, str2, (i & 1) == 1);
-        this.a = false;
+    public xy8(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            case 3:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
+        }
     }
 
-    @Override // ua1
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final cz5 getReflected() {
-        if (this.a) {
-            xjc.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-            return null;
+    @Override // v34
+    public final /* bridge */ /* synthetic */ v34 a(Class cls, us7 us7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 1:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                break;
+            case 2:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                break;
+            default:
+                hashMap2.put(cls, us7Var);
+                hashMap.remove(cls);
+                break;
         }
-        zy5 compute = compute();
-        if (compute != this) {
-            return (cz5) compute;
-        }
-        throw new ez2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+        return this;
     }
 
-    @Override // ua1
-    public final zy5 compute() {
-        return this.a ? this : super.compute();
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        wy8 wy8Var = new wy8(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        us7 us7Var = (us7) hashMap2.get(obj.getClass());
+        if (us7Var != null) {
+            us7Var.a(obj, wy8Var);
+            return;
+        }
+        throw new x34("No encoder for " + obj.getClass());
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof xy8) {
-            xy8 xy8Var = (xy8) obj;
-            return getOwner().equals(xy8Var.getOwner()) && getName().equals(xy8Var.getName()) && getSignature().equals(xy8Var.getSignature()) && pt5.a(getBoundReceiver(), xy8Var.getBoundReceiver());
-        }
-        if (obj instanceof cz5) {
-            return obj.equals(compute());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        zy5 compute = compute();
-        if (compute != this) {
-            return compute.toString();
-        }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+    public xy8(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

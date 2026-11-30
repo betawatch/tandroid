@@ -1,254 +1,79 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class e6b {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final /* synthetic */ h6b t;
-    public final mn a = new mn(0.0f, (View) null, 0, 320, r53.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path l = new Path();
-    private final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
+public final class e6b extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public e6b(h6b h6bVar) {
-        this.t = h6bVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
+    static {
+        sac.h(new e6b());
     }
 
-    public final void b(Canvas canvas, float f, float f2, View view) {
-        int width;
-        int height;
-        float f3;
-        this.a.a = view;
-        if (this.t.J == null || f2 <= 0.0f) {
+    @Override // sac
+    public final void a(l99 l99Var, View view, tac tacVar) {
+        f6b f6bVar = (f6b) view;
+        boolean z = false;
+        f6bVar.b(tacVar != null && tacVar.e, true);
+        if ((l99Var instanceof hcc) && ((hcc) l99Var).k3) {
+            z = true;
+        }
+        f6bVar.c(z);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
+    @Override // sac
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        int i = cccVar.f;
+        f6b f6bVar = (f6b) view;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tacVar.H;
+        boolean z2 = false;
+        f6bVar.d(tL_messages_stickerSet, z, false);
+        f6bVar.b(tacVar.e, false);
+        f6bVar.c(hccVar.k3);
+        f6bVar.setOnOptionsClick(tacVar.E);
+        f6bVar.E.setOnClickListener(tacVar.F);
+        f6bVar.F.setOnClickListener(tacVar.F);
+        f6bVar.G.setOnClickListener(tacVar.F);
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        if (stickerSet == null || !stickerSet.emojis) {
             return;
         }
-        float R1 = hm.R1(1.0f, 1.05f, this.a.d(this.b)) * hm.R1(1.0f, 1.065f, f2);
-        int i = (this.c / 90) % 2;
-        Bitmap bitmap = this.t.J;
-        if (i != 0) {
-            width = bitmap.getHeight();
-            height = this.t.J.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = this.t.J.getHeight();
-        }
-        canvas.save();
-        float f4 = width;
-        float centerX = this.i.centerX() / f4;
-        float f5 = this.j;
-        float f6 = (centerX * f5) - (f5 / 2.0f);
-        float f7 = height;
-        float centerY = this.i.centerY() / f7;
-        float f8 = this.k;
-        canvas.scale(R1, R1, f6, (centerY * f8) - (f8 / 2.0f));
-        float f9 = 0.6f;
-        if (this.o != null) {
-            float f10 = this.n;
-            int i2 = (int) (f * f10);
-            int min = Math.min(500, (int) (f10 * 0.6f)) + i2;
-            if (this.n > 0) {
-                while (i2 <= min) {
-                    float f11 = 1.0f - ((min - i2) / this.n);
-                    if (f11 > 0.0f) {
-                        this.s.setAlpha((int) (f11 * 10.2f * f2));
-                        f3 = f9;
-                        canvas.drawPoints(this.o, (i2 % this.n) << 1, 2, this.s);
-                    } else {
-                        f3 = f9;
-                    }
-                    i2++;
-                    f9 = f3;
+        int i2 = 1;
+        boolean D0 = ot6.d0(i).D0(tL_messages_stickerSet.set.id, true);
+        boolean p = pdc.h(i).p();
+        boolean z3 = !p;
+        if (!p) {
+            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                if (y57.m3(tL_messages_stickerSet.documents.get(i3))) {
                 }
             }
-        }
-        float f12 = f9;
-        if (e() != null) {
-            canvas.save();
-            canvas.rotate(this.c);
-            canvas.scale((1.0f / f4) * this.j, (1.0f / f7) * this.k);
-            canvas.drawBitmap(e(), (-this.t.J.getWidth()) / 2.0f, (-this.t.J.getHeight()) / 2.0f, (Paint) null);
-            canvas.restore();
-        }
-        if (this.o != null) {
-            float f13 = this.n;
-            int i3 = (int) (f * f13);
-            int min2 = Math.min(500, (int) (f13 * f12)) + i3;
-            if (this.n > 0) {
-                for (int i4 = i3; i4 <= min2; i4++) {
-                    float f14 = (i4 - i3) / (min2 - i3);
-                    this.r.setAlpha((int) (Math.min(1.0f, Math.min(f14, 1.0f - f14) * 4.0f) * 255.0f * f2));
-                    canvas.drawPoints(this.o, (i4 % this.n) << 1, 2, this.r);
-                }
+            if (z2) {
+                i2 = D0 ? 4 : 3;
+            } else if (D0 && !tL_messages_stickerSet.set.official) {
+                i2 = 2;
             }
-        } else {
-            this.t.n.setPath(this.l, false);
-            this.m.reset();
-            float length = this.t.n.getLength();
-            if (length == 0.0f) {
-                return;
-            }
-            this.t.h.setAlpha((int) (255.0f * f2));
-            this.t.f.setAlpha((int) (f2 * 64.0f));
-            canvas.drawPath(this.m, this.t.f);
-            float f15 = f + 0.2f;
-            this.t.n.getSegment(length * f, length * f15, this.m, true);
-            canvas.drawPath(this.m, this.t.h);
-            canvas.drawPath(this.m, this.t.h);
-            if (f15 > 1.0f) {
-                this.m.reset();
-                this.t.n.setPath(this.l, false);
-                this.t.n.getSegment(0.0f, (f15 - 1.0f) * length, this.m, true);
-                canvas.drawPath(this.m, this.t.h);
-                canvas.drawPath(this.m, this.t.h);
-            }
+            f6bVar.e(i2);
         }
-        canvas.restore();
+        z2 = z3;
+        if (z2) {
+        }
+        f6bVar.e(i2);
     }
 
-    public final void c(float f, float f2, Canvas canvas, boolean z) {
-        if (this.t.l0 == null) {
-            return;
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        f6b f6bVar = new f6b(context, 1);
+        if (l99Var instanceof hcc) {
+            f6bVar.setOnReorderButtonTouchListener(new f8((hcc) l99Var, f6bVar, (byte) 7));
         }
-        canvas.save();
-        canvas.clipPath(this.t.l0);
-        if (this.t.J != null) {
-            Paint paint = z ? this.q : this.p;
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(hm.L(f));
-            canvas.drawPath(this.l, paint);
-            if (this.t.l0 != null && z) {
-                canvas.clipPath(this.l);
-                paint.setStrokeWidth(hm.L(f * 2.0f));
-                canvas.drawPath(this.t.l0, paint);
-            }
-        }
-        canvas.restore();
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap = this.g;
-        return bitmap != null ? bitmap : this.f;
-    }
-
-    public final Bitmap e() {
-        Bitmap bitmap = this.e;
-        return bitmap != null ? bitmap : this.d;
-    }
-
-    public final void f() {
-        PathMeasure pathMeasure = new PathMeasure();
-        pathMeasure.setPath(this.l, true);
-        float length = pathMeasure.getLength();
-        int ceil = (int) Math.ceil(length / hm.L(2.0f));
-        this.n = ceil;
-        this.o = new float[ceil << 1];
-        float[] fArr = new float[2];
-        int i = 0;
-        while (true) {
-            int i2 = this.n;
-            if (i >= i2) {
-                Paint.Style style = Paint.Style.FILL;
-                Paint paint = this.p;
-                paint.setStyle(style);
-                paint.setColor(-1);
-                Paint.Join join = Paint.Join.ROUND;
-                paint.setStrokeJoin(join);
-                Paint.Cap cap = Paint.Cap.ROUND;
-                paint.setStrokeCap(cap);
-                paint.setPathEffect(new CornerPathEffect(hm.L(10.0f)));
-                Paint.Style style2 = Paint.Style.STROKE;
-                Paint paint2 = this.q;
-                paint2.setStyle(style2);
-                paint2.setColor(-1);
-                paint2.setStrokeJoin(join);
-                paint2.setStrokeCap(cap);
-                paint2.setPathEffect(new CornerPathEffect(hm.L(10.0f)));
-                Paint paint3 = this.r;
-                paint3.setStyle(style2);
-                paint3.setStrokeWidth(hm.L(4.0f));
-                paint3.setColor(-1);
-                paint3.setStrokeCap(cap);
-                float L = hm.L(0.33f);
-                BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-                paint3.setMaskFilter(new BlurMaskFilter(L, blur));
-                Paint paint4 = this.s;
-                paint4.setStyle(style2);
-                paint4.setColor(brb.p1(0.04f, -1));
-                paint4.setStrokeCap(cap);
-                paint4.setStrokeWidth(hm.L(20.0f));
-                paint4.setColor(brb.p1(0.04f, -1));
-                paint4.setMaskFilter(new BlurMaskFilter(hm.L(60.0f), blur));
-                return;
-            }
-            pathMeasure.getPosTan(((i / i2) * length) % length, fArr, null);
-            float[] fArr2 = this.o;
-            int i3 = i << 1;
-            fArr2[i3] = fArr[0];
-            fArr2[i3 + 1] = fArr[1];
-            i++;
-        }
-    }
-
-    public final Bitmap g() {
-        Bitmap createBitmap = Bitmap.createBitmap(e().getWidth(), e().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(e(), 0.0f, 0.0f, paint);
-        return createBitmap;
-    }
-
-    public final void h() {
-        this.l.reset();
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.e = null;
-        }
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 != null) {
-            bitmap2.recycle();
-            this.d = null;
-        }
-        Bitmap bitmap3 = this.g;
-        if (bitmap3 != null) {
-            bitmap3.recycle();
-            this.g = null;
-        }
-        Bitmap bitmap4 = this.f;
-        if (bitmap4 != null) {
-            bitmap4.recycle();
-            this.f = null;
-        }
+        return f6bVar;
     }
 }

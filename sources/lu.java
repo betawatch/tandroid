@@ -1,38 +1,25 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lu implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bx b;
-    public final /* synthetic */ View c;
+public final class lu {
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public final /* synthetic */ mu c;
 
-    public /* synthetic */ lu(bx bxVar, View view) {
-        this.b = bxVar;
-        this.c = view;
+    public lu(mu muVar) {
+        this.c = muVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.c;
-        bx bxVar = this.b;
-        switch (b) {
-            case 0:
-                view.post(new lu(bxVar, view));
-                break;
-            default:
-                bxVar.J.clear();
-                bxVar.L.set(null);
-                view.invalidate();
-                break;
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-    }
-
-    public /* synthetic */ lu(View view, bx bxVar) {
-        this.c = view;
-        this.b = bxVar;
+        return 1000.0f / f;
     }
 }

@@ -1,35 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt3 b;
+public interface it3 {
+    int a(int i);
 
-    public /* synthetic */ it3(jt3 jt3Var, byte b) {
-        this.a = b;
-        this.b = jt3Var;
-    }
+    boolean b(int i);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jt3 jt3Var = this.b;
-        switch (b) {
-            case 0:
-                if (jt3Var.L > 0) {
-                    jt3Var.dualToggleShape();
-                    try {
-                        jt3Var.performHapticFeedback(0, 1);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            default:
-                jt3Var.focusToPoint((int) jt3Var.J, (int) jt3Var.K);
-                break;
-        }
-    }
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

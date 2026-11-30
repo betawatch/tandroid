@@ -1,49 +1,77 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.PopupWindow;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ro extends so {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ro extends ulc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ro(String str, byte b) {
-        super(str, (byte) 1);
-        this.b = b;
+    public /* synthetic */ ro(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // so
-    public final void b(int i, Object obj) {
-        switch (this.b) {
+    @Override // ulc, tlc
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                ((Paint) obj).setAlpha(i);
+                ((qo) obj).b.E.setVisibility(0);
                 break;
             case 1:
-                ((Paint) obj).setColor(i);
-                break;
-            case 2:
-                ((Drawable) obj).setAlpha(i);
-                break;
-            default:
-                ((ShapeDrawable) obj).getPaint().setAlpha(i);
+                bp bpVar = (bp) obj;
+                bpVar.E.setVisibility(0);
+                if (bpVar.E.getParent() instanceof View) {
+                    View view = (View) bpVar.E.getParent();
+                    WeakHashMap weakHashMap = zjc.a;
+                    pjc.c(view);
+                    break;
+                }
                 break;
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
+    @Override // tlc
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return Integer.valueOf(((Paint) obj).getAlpha());
+                bp bpVar = ((qo) obj).b;
+                bpVar.E.setAlpha(1.0f);
+                bpVar.H.d(null);
+                bpVar.H = null;
+                break;
             case 1:
-                return Integer.valueOf(((Paint) obj).getColor());
-            case 2:
-                return Integer.valueOf(((Drawable) obj).getAlpha());
+                bp bpVar2 = (bp) obj;
+                bpVar2.E.setAlpha(1.0f);
+                bpVar2.H.d(null);
+                bpVar2.H = null;
+                break;
             default:
-                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
+                bp bpVar3 = (bp) ((th2) obj).c;
+                bpVar3.E.setVisibility(8);
+                PopupWindow popupWindow = bpVar3.F;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (bpVar3.E.getParent() instanceof View) {
+                    View view = (View) bpVar3.E.getParent();
+                    WeakHashMap weakHashMap = zjc.a;
+                    pjc.c(view);
+                }
+                bpVar3.E.e();
+                bpVar3.H.d(null);
+                bpVar3.H = null;
+                ViewGroup viewGroup = bpVar3.K;
+                WeakHashMap weakHashMap2 = zjc.a;
+                pjc.c(viewGroup);
+                break;
         }
     }
 }

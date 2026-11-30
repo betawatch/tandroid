@@ -1,21 +1,27 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class fc0 extends nc0 {
-    public final /* synthetic */ ec0 H;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc0(oc0 oc0Var, Activity activity, ec0 ec0Var) {
-        super(oc0Var, activity);
-        this.H = ec0Var;
+public final class fc0 extends ac0 {
+    @Override // ac0
+    public final void a() {
+        ce7.s1(pdc.t0).o3(this.d, (TLRPC.User) this.c, false);
     }
 
-    @Override // nc0, android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.H.invalidate();
+    @Override // ac0
+    public final void b(Object... objArr) {
+        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
+            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+            boolean z = this.g;
+            if (z) {
+                if (z) {
+                    this.g = false;
+                    this.b.n(this.a, this.e);
+                }
+                this.f.accept(userFull);
+            }
+        }
     }
 }

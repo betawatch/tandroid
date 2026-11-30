@@ -1,28 +1,86 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dz2 {
-    public static final dz2 a;
-    public static final dz2 b;
-    public static final /* synthetic */ dz2[] c;
+public final /* synthetic */ class dz2 implements NativeLifecycleLock.NativeDisposer, p5c, e96 {
+    public final /* synthetic */ byte a;
 
-    static {
-        dz2 dz2Var = new dz2("DEFAULT", 0);
-        a = dz2Var;
-        dz2 dz2Var2 = new dz2("LAZY", 1);
-        dz2 dz2Var3 = new dz2("ATOMIC", 2);
-        b = dz2Var3;
-        c = new dz2[]{dz2Var, dz2Var2, dz2Var3, new dz2("UNDISPATCHED", 3)};
+    @Override // p5c
+    public final Object apply(Object obj) {
+        y83.b.getClass();
+        return n03.a.O((l03) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    public static dz2 valueOf(String str) {
-        return (dz2) Enum.valueOf(dz2.class, str);
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
     }
 
-    public static dz2[] values() {
-        return (dz2[]) c.clone();
+    @Override // e96
+    public final void invoke(Object obj) {
+        uj ujVar = (uj) obj;
+        switch (this.a) {
+            case 15:
+                ujVar.getClass();
+                break;
+            case 16:
+                ujVar.getClass();
+                break;
+            case 17:
+                ujVar.getClass();
+                break;
+            case 18:
+                ujVar.getClass();
+                break;
+            case 19:
+                ujVar.getClass();
+                break;
+            case 20:
+                ujVar.getClass();
+                break;
+            case 21:
+                ujVar.getClass();
+                break;
+            case 22:
+                ujVar.getClass();
+                break;
+            case 23:
+                ujVar.getClass();
+                break;
+            case 24:
+                ujVar.getClass();
+                break;
+            case 25:
+                ujVar.getClass();
+                break;
+            case 26:
+                ujVar.getClass();
+                break;
+            case 27:
+                ujVar.getClass();
+                break;
+            case 28:
+                ujVar.getClass();
+                break;
+            default:
+                ujVar.getClass();
+                break;
+        }
+    }
+
+    public /* synthetic */ dz2(tj tjVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ dz2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ dz2(tj tjVar, String str, long j, long j2) {
+        this.a = (byte) 21;
     }
 }

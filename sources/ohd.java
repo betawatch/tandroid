@@ -1,47 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ohd extends c4 {
-    public static final Parcelable.Creator<ohd> CREATOR = new lhd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public final class ohd extends qhd {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ qhd r;
 
-    public ohd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ohd(qhd qhdVar, int i, int i2) {
+        super((byte) 0);
+        this.r = qhdVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ohd)) {
-            return false;
-        }
-        ohd ohdVar = (ohd) obj;
-        return this.a == ohdVar.a && this.b == ohdVar.b && this.c == ohdVar.c;
+    @Override // java.util.List
+    public final Object get(int i) {
+        caf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    @Override // ngd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        m1f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        m1f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        m1f.s(parcel, r);
+    @Override // ngd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // ngd
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // qhd, java.util.List
+    /* renamed from: l */
+    public final qhd subList(int i, int i2) {
+        caf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

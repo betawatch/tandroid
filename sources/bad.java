@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bad {
-    public final fi7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import com.google.android.gms.common.api.Scope;
 
-    public bad(fi7 fi7Var, int i, long j, int i2) {
-        this.a = fi7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class bad {
+    public static final rs5 a;
+    public static final yn b;
+
+    static {
+        wn wnVar = new wn();
+        rs5 rs5Var = new rs5((byte) 2);
+        a = rs5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new yn("SignIn.API", rs5Var, wnVar);
     }
 }

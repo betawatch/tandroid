@@ -1,34 +1,29 @@
 // default package
 
-import android.text.style.URLSpan;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ep1 implements sfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class ep1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ cv1 d;
 
-    public /* synthetic */ ep1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public ep1(cv1 cv1Var, boolean z, boolean z2, boolean z3) {
+        this.d = cv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
-    @Override // sfc
-    public final Object a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                zv1 zv1Var = (zv1) obj3;
-                View view = (View) obj2;
-                zv1Var.m6((URLSpan) obj, false, zv1Var.v5, view instanceof bd2 ? (bd2) view : null);
-                return Boolean.TRUE;
-            default:
-                return oj8.d((View) obj, (String) obj3, (String) obj2, null, null);
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cv1 cv1Var = this.d;
+        cv1Var.b3 = null;
+        cv1Var.Y2.setVisibility(this.a ? 0 : 4);
+        cv1Var.a3.setVisibility(this.b ? 0 : 4);
+        cv1Var.Z2.setVisibility(this.c ? 0 : 4);
     }
 }

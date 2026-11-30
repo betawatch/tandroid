@@ -1,94 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class jy8 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class jy8 implements y07 {
+    public final o73 a;
+    public final t08 b;
+    public final vy6 c;
+    public final w9f d;
+    public final int e;
 
-    public jy8(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(hm.o());
-        setOutlineProvider(null);
-        w5f.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int L = hm.L(60.0f);
-        setMinWidth(L);
-        setMinimumWidth(L);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hm.L(2.0f));
+    public jy8(o73 o73Var, mb3 mb3Var) {
+        t08 t08Var = new t08(mb3Var, (byte) 22);
+        vy6 vy6Var = new vy6();
+        w9f w9fVar = new w9f((byte) 17);
+        this.a = o73Var;
+        this.b = t08Var;
+        this.c = vy6Var;
+        this.d = w9fVar;
+        this.e = TLObject.FLAG_20;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
+    @Override // y07
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final ky8 d(ju6 ju6Var) {
+        ju6Var.b.getClass();
+        return new ky8(ju6Var, this.a, this.b, this.c.G(ju6Var), this.d, this.e, null);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - hm.L(11.0f);
-            float f = measuredWidth;
-            float L = hm.L(3.0f);
-            float L2 = hm.L(8.0f) + measuredWidth;
-            float L3 = hm.L(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, L, L2, L3);
-            int min = Math.min(op7.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
-                    }
-                }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
-        }
+    @Override // y07
+    public final y07 a() {
+        return this;
     }
 
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+    @Override // y07
+    public final y07 b() {
+        return this;
+    }
+
+    @Override // y07
+    public final y07 c(rlf rlfVar) {
+        return this;
     }
 }

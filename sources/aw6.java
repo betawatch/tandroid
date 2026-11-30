@@ -1,89 +1,107 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
+import android.util.Log;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class aw6 extends c4 {
-    public static final Parcelable.Creator<aw6> CREATOR = new iod((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
+public final class aw6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fw6 b;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i == 0) {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            } else if (i == 1) {
-                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((kv6) obj).d());
+    public /* synthetic */ aw6(fw6 fw6Var, byte b) {
+        this.a = b;
+        this.b = fw6Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        byte b = this.a;
+        int i = 0;
+        fw6 fw6Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = fw6Var.s;
+                AccessibilityManager accessibilityManager = fw6Var.E0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id != R.id.mr_control_playback_ctrl) {
+                        if (id == R.id.mr_close) {
+                            fw6Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        rn4 rn4Var = fw6Var.j0;
+                        if (rn4Var != null && (playbackStateCompat = fw6Var.l0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    rn4Var.Y().a.pause();
+                                    i = R.string.mr_controller_pause;
+                                } else if ((j & 1) != 0) {
+                                    rn4Var.Y().a.stop();
+                                    i = R.string.mr_controller_stop;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                rn4Var.Y().a.play();
+                                i = R.string.mr_controller_play;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(aw6.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (fw6Var.r.g()) {
+                        px6 px6Var = fw6Var.h;
+                        int i2 = id == 16908313 ? 2 : 1;
+                        px6Var.getClass();
+                        px6.j(i2);
+                    }
+                    fw6Var.dismiss();
+                    break;
                 }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", ddd.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
+                break;
+            case 1:
+                fw6Var.dismiss();
+                break;
+            case 2:
+                rn4 rn4Var2 = fw6Var.j0;
+                if (rn4Var2 != null && (sessionActivity = ((a) rn4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        fw6Var.dismiss();
+                        break;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                break;
+            default:
+                boolean z = fw6Var.v0;
+                fw6Var.v0 = !z;
+                if (!z) {
+                    fw6Var.V.setVisibility(0);
+                }
+                fw6Var.B0 = fw6Var.v0 ? fw6Var.C0 : fw6Var.D0;
+                fw6Var.t(true);
+                break;
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof aw6)) {
-            return false;
-        }
-        aw6 aw6Var = (aw6) obj;
-        return this.a == aw6Var.a && TextUtils.equals(this.b, aw6Var.b) && fye.a(this.c, aw6Var.c) && fye.a(this.d, aw6Var.d) && this.e == aw6Var.e;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        int i2 = this.a;
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        m1f.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        m1f.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
-        ArrayList arrayList2 = this.d;
-        m1f.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
-        double d = this.e;
-        m1f.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        m1f.s(parcel, r);
     }
 }

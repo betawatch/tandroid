@@ -1,129 +1,219 @@
 // default package
 
-import java.util.List;
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class ks2 implements bba {
-    public final bc9 a;
-    public long b;
-
-    public ks2(List list, List list2) {
-        hq5 p = kq5.p();
-        kze.f(list.size() == list2.size());
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new js2((bba) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.f();
-        this.b = -9223372036854775807L;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract /* synthetic */ class ks2 {
+    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
     }
 
-    @Override // bba
-    public final boolean e() {
-        int i = 0;
-        while (true) {
-            bc9 bc9Var = this.a;
-            if (i >= bc9Var.d) {
-                return false;
+    public static void B(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+    }
+
+    public static void C(tr3 tr3Var, tr3 tr3Var2) {
+        if (tr3Var != tr3Var2) {
+            if (tr3Var2 != null) {
+                tr3Var2.d(null);
             }
-            if (((js2) bc9Var.get(i)).a.e()) {
-                return true;
+            if (tr3Var != null) {
+                tr3Var.c(null);
             }
-            i++;
         }
     }
 
-    @Override // bba
-    public final long f() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            bc9 bc9Var = this.a;
-            if (i >= bc9Var.d) {
-                break;
-            }
-            long f = ((js2) bc9Var.get(i)).a.f();
-            if (f != Long.MIN_VALUE) {
-                j = Math.min(j, f);
-            }
-            i++;
-        }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
-    }
-
-    @Override // bba
-    public final boolean s(wc6 wc6Var) {
-        boolean z;
-        boolean z2 = false;
-        do {
-            long f = f();
-            if (f == Long.MIN_VALUE) {
-                return z2;
-            }
-            int i = 0;
-            z = false;
-            while (true) {
-                bc9 bc9Var = this.a;
-                if (i >= bc9Var.d) {
-                    break;
+    public static boolean a(int i, int i2, int i3) {
+        switch (i) {
+            case 1:
+                if (((i2 + i3) & 1) != 0) {
                 }
-                long f2 = ((js2) bc9Var.get(i)).a.f();
-                boolean z3 = f2 != Long.MIN_VALUE && f2 <= wc6Var.a;
-                if (f2 == f || z3) {
-                    z |= ((js2) bc9Var.get(i)).a.s(wc6Var);
-                }
-                i++;
-            }
-            z2 |= z;
-        } while (z);
-        return z2;
-    }
-
-    @Override // bba
-    public final long t() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            bc9 bc9Var = this.a;
-            if (i >= bc9Var.d) {
                 break;
-            }
-            js2 js2Var = (js2) bc9Var.get(i);
-            long t = js2Var.a.t();
-            kq5 kq5Var = js2Var.b;
-            if ((kq5Var.contains(1) || kq5Var.contains(2) || kq5Var.contains(4)) && t != Long.MIN_VALUE) {
-                j = Math.min(j, t);
-            }
-            if (t != Long.MIN_VALUE) {
-                j2 = Math.min(j2, t);
-            }
-            i++;
+            case 2:
+                if ((i2 & 1) != 0) {
+                }
+                break;
+            case 3:
+                if (i3 % 3 == 0) {
+                }
+                break;
+            case 4:
+                if ((i2 + i3) % 3 == 0) {
+                }
+                break;
+            case 5:
+                if ((((i3 / 3) + (i2 / 2)) & 1) != 0) {
+                }
+                break;
+            case 6:
+                if ((i2 * i3) % 6 == 0) {
+                }
+                break;
+            case 7:
+                if ((i2 * i3) % 6 < 3) {
+                }
+                break;
+            default:
+                if (((((i2 * i3) % 3) + i2 + i3) & 1) != 0) {
+                }
+                break;
         }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        }
-        if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        long j3 = this.b;
-        return j3 != -9223372036854775807L ? j3 : j2;
+        return true;
     }
 
-    @Override // bba
-    public final void u(long j) {
-        int i = 0;
-        while (true) {
-            bc9 bc9Var = this.a;
-            if (i >= bc9Var.d) {
-                return;
+    public static ls2 b() {
+        ls2 ls2Var = new ls2();
+        ls2Var.f = TLObject.FLAG_31;
+        ls2Var.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        return ls2Var;
+    }
+
+    public static os2 c() {
+        os2 os2Var = new os2();
+        os2Var.e = Long.MIN_VALUE;
+        os2Var.f = Long.MAX_VALUE;
+        return os2Var;
+    }
+
+    public static qs2 d() {
+        qs2 qs2Var = new qs2();
+        qs2Var.d = Collections.EMPTY_SET;
+        return qs2Var;
+    }
+
+    public static ws2 e() {
+        return new ws2();
+    }
+
+    public static qs2 f() {
+        return new qs2();
+    }
+
+    public static qs2 g() {
+        qs2 qs2Var = new qs2();
+        qs2Var.d = Collections.EMPTY_SET;
+        return qs2Var;
+    }
+
+    public static /* synthetic */ byte h(int i) {
+        byte b = 1;
+        if (i != 1) {
+            b = 2;
+            if (i != 2) {
+                b = 3;
+                if (i != 3) {
+                    if (i == 4) {
+                        return (byte) 4;
+                    }
+                    throw null;
+                }
             }
-            ((js2) bc9Var.get(i)).u(j);
-            i++;
         }
+        return b;
+    }
+
+    public static float i(float f, float f2, float f3, float f4) {
+        return (f * f2) + f3 + f4;
+    }
+
+    public static int j(int i, int i2, String str) {
+        return (str.hashCode() + i) * i2;
+    }
+
+    public static int k(int i, int i2, ArrayList arrayList) {
+        return i2 - (arrayList.size() + i);
+    }
+
+    public static Bundle l(String str, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        return bundle;
+    }
+
+    public static LinearLayout m(Activity activity, int i) {
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static String n(int i, int i2, String str) {
+        return str.substring(i2, str.length() - i);
+    }
+
+    public static String o(String str, StringBuilder sb) {
+        return str + ((Object) sb);
+    }
+
+    public static StringBuilder p(String str, int i, String str2, int i2, String str3) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        sb.append(i2);
+        sb.append(str3);
+        return sb;
+    }
+
+    public static /* synthetic */ void q() {
+    }
+
+    public static void r(float f, int i, int i2, TextView textView, String str) {
+        textView.setTextSize(i, f);
+        textView.setText(sc6.M0(i2, str));
+    }
+
+    public static void s(pk3 pk3Var, int i, ArrayList arrayList) {
+        arrayList.add(new nk3(pk3Var, i));
+    }
+
+    public static void t(TextView textView, int i, float f) {
+        textView.setTextSize(i, f);
+        textView.setTypeface(gl.o());
+    }
+
+    public static /* synthetic */ void u(Object obj) {
+        if (obj == null) {
+            return;
+        }
+        wtb.o();
+    }
+
+    public static void v(String str, int i, e31 e31Var, int i2, int i3) {
+        e31Var.Q(i2, i3, sc6.M0(i, str)).j();
+    }
+
+    public static void w(StringBuilder sb, int i, String str, int i2, String str2) {
+        sb.append(i);
+        sb.append(str);
+        sb.append(i2);
+        sb.append(str2);
+    }
+
+    public static void x(StringBuilder sb, String str, String str2) {
+        sb.append(str);
+        Log.d(str2, sb.toString());
+    }
+
+    public static void y(SQLiteDatabase sQLiteDatabase, String str) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+    }
+
+    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
     }
 }

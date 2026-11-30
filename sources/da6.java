@@ -1,60 +1,59 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ListIterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class da6 extends y5c implements ListIterator {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ AbstractList c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class da6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a78 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ da6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public /* synthetic */ da6(a78 a78Var, byte b) {
+        this.a = b;
+        this.b = a78Var;
     }
 
-    @Override // y5c
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a78 a78Var = this.b;
         switch (b) {
             case 0:
-                return ((ea6) abstractList).b.apply(obj);
+                a78Var.a();
+                break;
+            case 1:
+                if (a78Var.P != null && !a78Var.V) {
+                    gl.r(a78Var.W);
+                    a78Var.V = true;
+                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
+                    getgroupcallstars.call = a78Var.P;
+                    ConnectionsManager.getInstance(a78Var.O).sendRequestTyped(getgroupcallstars, new hc((byte) 0), new ze2(a78Var, getgroupcallstars, (byte) 27));
+                    break;
+                }
+                break;
+            case 2:
+                gl.r(a78Var.e0);
+                w21 w21Var = a78Var.a0;
+                if (w21Var != null) {
+                    w21Var.b();
+                    a78Var.a0 = null;
+                }
+                long j = a78Var.S;
+                if (j <= 0) {
+                    a78Var.i();
+                    break;
+                } else {
+                    a78Var.S = 0L;
+                    a78Var.T = true;
+                    a78Var.n(new TLRPC.TL_textWithEntities(), j);
+                    break;
+                }
             default:
-                return ((fa6) abstractList).b.apply(obj);
+                a78Var.e.O(true);
+                a78Var.n.O(true);
+                break;
         }
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

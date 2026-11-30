@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class a7e implements et7 {
+public final class a7e implements us7 {
     public static final a7e a = new a7e();
-    public static final vb4 b = new vb4("confidence", b10.n(yqb.o(kgd.class, new dfd(1))));
-    public static final vb4 c = new vb4("languageCode", b10.n(yqb.o(kgd.class, new dfd(2))));
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        eue eueVar = (eue) obj;
-        ft7 ft7Var = (ft7) obj2;
-        eueVar.getClass();
-        ft7Var.a(b, null);
-        ft7Var.a(c, eueVar.a);
+    static {
+        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

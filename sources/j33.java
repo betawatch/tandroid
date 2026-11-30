@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface j33 {
+public final class j33 extends z23 {
+    public final Context e;
+    public q23 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final z13 i;
+
+    public j33(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new z13(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    }
 }

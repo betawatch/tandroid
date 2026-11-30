@@ -1,25 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public interface vk {
-    void i(hv6 hv6Var);
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    void j(xa3 xa3Var);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class vk extends ClickableSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    void k(uk ukVar, int i, long j);
+    public /* synthetic */ vk(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
 
-    void n(ijc ijcVar);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            case 3:
+                runnable.run();
+                break;
+            case 4:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
+        }
+    }
 
-    void onRenderedFirstFrame(uk ukVar);
-
-    void onSeekStarted(uk ukVar);
-
-    void s(i74 i74Var);
-
-    void u(uk ukVar, hv6 hv6Var);
-
-    void w(uk ukVar, int i);
-
-    void y(v74 v74Var, si2 si2Var);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                break;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 3:
+                textPaint.setUnderlineText(false);
+                break;
+            case 4:
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setUnderlineText(false);
+                break;
+        }
+    }
 }

@@ -1,22 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class e76 extends jd0 {
-    public final /* synthetic */ d91 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e76(d91 d91Var, Context context) {
-        super(context, false);
-        this.e = d91Var;
+public final class e76 extends pd5 {
+    public e76(h76 h76Var, Bundle bundle) {
+        super(bundle);
     }
 
-    @Override // jd0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(Math.min(3, ((g76) this.e.d).x) == 0 ? 0 : bq1.h(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
+    @Override // pd5
+    public final void p0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new vw3(this, X1, (byte) 17));
+                return;
+            }
+            pnc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new vw3(this, hashSet, (byte) 18));
+        }
+        finishFragment();
+    }
+
+    public final void y0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            if (!(tLObject instanceof TL_phone.groupCall)) {
+                if (tL_error != null) {
+                    h76.d().g0(tL_error, false);
+                    return;
+                }
+                return;
+            }
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            ce7.s1(this.currentAccount).j4(groupcall.users, false);
+            ce7.s1(this.currentAccount).c4(groupcall.chats, false);
+            if (LaunchActivity.H1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall = groupcall.call;
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                pnc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+                return;
+            }
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        ce7.s1(this.currentAccount).j4(updates.users, false);
+        ce7.s1(this.currentAccount).c4(updates.chats, false);
+        ArrayList z0 = ce7.z0(updates, TL_update.TL_updateGroupCall.class);
+        int size = z0.size();
+        TLRPC.GroupCall groupCall2 = null;
+        while (i < size) {
+            Object obj = z0.get(i);
+            i++;
+            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
+        }
+        if (LaunchActivity.H1 == null || groupCall2 == null) {
+            return;
+        }
+        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+        tL_inputGroupCall2.id = groupCall2.id;
+        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+        pnc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
     }
 }

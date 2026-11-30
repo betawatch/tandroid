@@ -1,69 +1,49 @@
 // default package
 
-import android.view.View;
-import j$.util.function.Predicate$-CC;
-import java.util.Map;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hi implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+public final class hi extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ cs7 b;
+    public final /* synthetic */ cs7 c;
+    public final /* synthetic */ cs7 d;
 
-    public /* synthetic */ hi(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hi(Context context, cs7 cs7Var, cs7 cs7Var2, cs7 cs7Var3) {
+        super(context);
+        this.b = cs7Var;
+        this.c = cs7Var2;
+        this.d = cs7Var3;
+        this.a = false;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        Point point = gl.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        cs7 cs7Var = this.b;
+        cs7Var.setItemCount(i3);
+        cs7 cs7Var2 = this.c;
+        cs7Var2.setItemCount(i3);
+        cs7 cs7Var3 = this.d;
+        cs7Var3.setItemCount(i3);
+        cs7Var.getLayoutParams().height = gl.M(42.0f) * i3;
+        cs7Var2.getLayoutParams().height = gl.M(42.0f) * i3;
+        cs7Var3.getLayoutParams().height = gl.M(42.0f) * i3;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                TLObject tLObject = (TLObject) obj;
-                if (!(tLObject instanceof TLRPC.User)) {
-                    if (tLObject instanceof TLRPC.Chat) {
-                        break;
-                    }
-                } else if (((TLRPC.User) tLObject).id != j) {
-                }
-                break;
-            case 1:
-                if (((TLRPC.User) obj).id != j) {
-                    break;
-                }
-                break;
-            case 2:
-                if (((TLRPC.User) obj).id != j) {
-                    break;
-                }
-                break;
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                if (((View) entry.getKey()).isAttachedToWindow() && ((View) entry.getKey()).isShown() && ((View) entry.getKey()).getWindowVisibility() == 0 && j - ((Long) entry.getValue()).longValue() <= 300) {
-                    break;
-                }
-                break;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
-        return false;
+        super.requestLayout();
     }
 }

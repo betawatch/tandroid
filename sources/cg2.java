@@ -1,32 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Bitmap c;
+public final class cg2 extends yy4 {
+    public final /* synthetic */ kg2 m1;
 
-    public /* synthetic */ cg2(long j, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = bitmap;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cg2(kg2 kg2Var, Activity activity, kg2 kg2Var2) {
+        super(activity, kg2Var2);
+        this.m1 = kg2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                g6f.d(g6f.c(j), bitmap);
-                break;
-            default:
-                g6f.d("thumb_" + j, bitmap);
-                break;
-        }
+    @Override // yy4
+    public final void F0() {
+        kg2 kg2Var = this.m1;
+        kg2Var.getMessagesController().Q(kg2Var.getParentActivity(), kg2Var.n, kg2Var, new td1(this, (byte) 27));
     }
 }

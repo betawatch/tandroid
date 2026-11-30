@@ -1,32 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class hb0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-    public final ib0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new ib0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class hb0 extends y3a {
+    public boolean f2;
+    public final /* synthetic */ ob0 g2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb0(ob0 ob0Var, ob0 ob0Var2, Activity activity, int i) {
+        super(ob0Var2, activity, false, null, 4, true, null, 16, i);
+        this.g2 = ob0Var;
+        this.f2 = true;
+    }
+
+    @Override // y3a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        TLRPC.TL_emojiList tL_emojiList;
+        boolean z;
+        int i2;
+        boolean z2 = this.S;
+        ob0 ob0Var = this.g2;
+        if (z2) {
+            i2 = ((e) ob0Var).currentAccount;
+            tL_emojiList = ot6.d0(i2).M1;
+        } else {
+            i = ((e) ob0Var).currentAccount;
+            tL_emojiList = ot6.d0(i).N1;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        if (tL_emojiList != null) {
+            z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
+        } else {
+            z = false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
+        ob0Var.k0(z, l != null ? l.longValue() : 0L, document);
+    }
+
+    @Override // y3a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.b.r(null);
         }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        okb.g(ht2.o("Missing required properties:", sb));
-        return null;
     }
 }

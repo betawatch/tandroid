@@ -1,32 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class v04 extends FrameLayout {
-    public final /* synthetic */ t34 a;
+public final class v04 extends b66 {
+    public final /* synthetic */ int r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v04(t34 t34Var, Context context) {
+    public v04(Context context, int i) {
         super(context);
-        this.a = t34Var;
+        this.r = i;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        t34 t34Var = this.a;
-        y04 y04Var = t34Var.p0;
-        if (view != t34Var.i0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0.0f, y04Var.getY() + y04Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    @Override // b66
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override // b66
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override // b66
+    public final int p() {
+        return -1;
     }
 }

@@ -1,45 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class h92 extends AnimatorListenerAdapter {
+public final /* synthetic */ class h92 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i92 b;
+    public final /* synthetic */ m92 b;
 
-    public /* synthetic */ h92(i92 i92Var, byte b) {
+    public /* synthetic */ h92(m92 m92Var, byte b) {
         this.a = b;
-        this.b = i92Var;
+        this.b = m92Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.R = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        i92 i92Var = this.b;
+        m92 m92Var = this.b;
         switch (b) {
             case 0:
-                if (i92Var.R == animator) {
-                    i92Var.getSubtitleTextView().setVisibility(4);
-                    i92Var.R = null;
-                    break;
-                }
+                m92Var.j0();
+                break;
+            case 1:
+                m92Var.i0();
+                break;
+            case 2:
+                m92Var.b.dismiss();
+                m92Var.finishFragment();
+                break;
+            case 3:
+                m92Var.N.setChecked(m92Var.x0.autotranslation);
                 break;
             default:
-                i92Var.R = null;
+                m92Var.e.setImageDrawable(m92Var.r);
+                m92Var.c0.o(R.drawable.msg_addphoto, sc6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
+                TLRPC.User user = m92Var.D0;
+                if (user != null) {
+                    user.photo = null;
+                    m92Var.getMessagesController().i4(m92Var.D0, true, false);
+                }
+                m92Var.P0 = true;
+                if (m92Var.S0 == null) {
+                    m92Var.S0 = new j49(R.raw.camera_outline, gl.M(50.0f), gl.M(50.0f), false, null);
+                }
+                m92Var.c0.e.setTranslationX(-gl.M(8.0f));
+                m92Var.c0.e.setAnimation(m92Var.S0);
                 break;
         }
     }

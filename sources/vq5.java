@@ -1,37 +1,56 @@
 // default package
 
-import j$.util.Objects;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class vq5 extends cq5 {
-    @Override // dq5
-    public final /* bridge */ /* synthetic */ dq5 a(Object obj) {
-        f(obj);
-        return this;
+public abstract class vq5 {
+    public lm6 a;
+    public dk6 b;
+    public String c;
+    public int d;
+
+    public final String a(Pattern pattern) {
+        lm6 lm6Var = this.a;
+        lm6Var.g = this.d;
+        String c = lm6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
+    public dk6 b() {
+        String a = a(ua0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String n = ks2.n(1, 1, a);
+            dn5 dn5Var = new dn5("mailto:".concat(n), str, b);
+            dn5Var.b(new fnb(n));
+            return dn5Var;
+        }
+        String a2 = a(ua0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String n2 = ks2.n(1, 1, a2);
+        dn5 dn5Var2 = new dn5(n2, str, b);
+        dn5Var2.b(new fnb(n2));
+        return dn5Var2;
     }
 
-    public final wq5 g() {
-        int i = this.b;
-        if (i == 0) {
-            int i2 = wq5.c;
-            return ic9.s;
-        }
-        Object[] objArr = this.a;
-        if (i != 1) {
-            wq5 p = wq5.p(i, objArr);
-            this.b = p.size();
-            this.c = true;
-            return p;
-        }
-        Object obj = objArr[0];
-        Objects.requireNonNull(obj);
-        int i3 = wq5.c;
-        return new ipa(obj);
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        lm6 lm6Var = this.a;
+        lm6Var.g = this.d;
+        lm6Var.c(lm6.k);
+        this.d = this.a.g;
+    }
+
+    public final fnb e(String str) {
+        this.a.getClass();
+        return new fnb(str);
     }
 }

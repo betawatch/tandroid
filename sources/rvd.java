@@ -1,69 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rvd extends w15 {
-    public final poa F;
-    public final poa G;
-    public final poa H;
+public abstract class rvd {
+    public static dpe a;
 
-    public rvd(c25 c25Var, d25 d25Var, q0c q0cVar, Context context, Looper looper) {
-        super(23, c25Var, d25Var, q0cVar, context, looper);
-        this.F = new poa(0);
-        this.G = new poa(0);
-        this.H = new poa(0);
-    }
-
-    @Override // ih0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public static kp9 a(Bitmap bitmap) {
+        try {
+            dpe dpeVar = a;
+            vye.i(dpeVar, "IBitmapDescriptorFactory is not initialized");
+            kde kdeVar = (kde) dpeVar;
+            Parcel R = kdeVar.R();
+            god.b(R, bitmap);
+            Parcel Q = kdeVar.Q(R, 6);
+            zl5 T = ws7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new kp9(T);
+        } catch (RemoteException e) {
+            m6d.i(e);
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof zaf ? (zaf) queryLocalInterface : new zaf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    @Override // ih0
-    public final da4[] f() {
-        return qsd.a;
-    }
-
-    @Override // ih0
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override // ih0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override // ih0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override // ih0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
+    public static kp9 b(int i) {
+        try {
+            dpe dpeVar = a;
+            vye.i(dpeVar, "IBitmapDescriptorFactory is not initialized");
+            kde kdeVar = (kde) dpeVar;
+            Parcel R = kdeVar.R();
+            R.writeInt(i);
+            Parcel Q = kdeVar.Q(R, 1);
+            zl5 T = ws7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new kp9(T);
+        } catch (RemoteException e) {
+            m6d.i(e);
+            return null;
         }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override // ih0
-    public final boolean x() {
-        return true;
     }
 }

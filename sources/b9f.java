@@ -1,458 +1,278 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class b9f {
-    public final /* synthetic */ byte a;
-
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 == 0) {
-            b9f b9fVar = q8f.a;
-            if (i > -12) {
-                return -1;
-            }
-            return i;
+public abstract class b9f {
+    public static int a(byte[] bArr, int i, um6 um6Var) {
+        int f = f(bArr, i, um6Var);
+        int i2 = um6Var.b;
+        if (i2 < 0) {
+            m6d.l("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            return 0;
         }
-        if (i2 == 1) {
-            byte a = j8f.a(j, bArr);
-            b9f b9fVar2 = q8f.a;
-            if (i > -12 || a > -65) {
-                return -1;
+        if (i2 > bArr.length - f) {
+            m6d.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        if (i2 == 0) {
+            um6Var.d = m2e.c;
+            return f;
+        }
+        um6Var.d = m2e.l(f, i2, bArr);
+        return f + i2;
+    }
+
+    public static int b(byte[] bArr, int i) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int c(oie oieVar, int i, byte[] bArr, int i2, int i3, nae naeVar, um6 um6Var) {
+        p9e zze = oieVar.zze();
+        oie oieVar2 = oieVar;
+        byte[] bArr2 = bArr;
+        int i4 = i3;
+        um6 um6Var2 = um6Var;
+        int k = k(zze, oieVar2, bArr2, i2, i4, um6Var2);
+        oieVar2.zzf(zze);
+        um6Var2.d = zze;
+        naeVar.add(zze);
+        while (k < i4) {
+            um6 um6Var3 = um6Var2;
+            int i5 = i4;
+            int f = f(bArr2, k, um6Var3);
+            if (i != um6Var3.b) {
+                break;
             }
-            i3 = a << 8;
-        } else {
-            if (i2 != 2) {
-                no5.f();
+            byte[] bArr3 = bArr2;
+            oie oieVar3 = oieVar2;
+            p9e zze2 = oieVar3.zze();
+            k = k(zze2, oieVar3, bArr3, f, i5, um6Var3);
+            oieVar2 = oieVar3;
+            bArr2 = bArr3;
+            i4 = i5;
+            um6Var2 = um6Var3;
+            oieVar2.zzf(zze2);
+            um6Var2.d = zze2;
+            naeVar.add(zze2);
+        }
+        return k;
+    }
+
+    public static int d(byte[] bArr, int i, nae naeVar, um6 um6Var) {
+        u9e u9eVar = (u9e) naeVar;
+        int f = f(bArr, i, um6Var);
+        int i2 = um6Var.b + f;
+        while (f < i2) {
+            f = f(bArr, f, um6Var);
+            u9eVar.j(um6Var.b);
+        }
+        if (f == i2) {
+            return f;
+        }
+        m6d.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+        return 0;
+    }
+
+    public static int e(int i, byte[] bArr, int i2, int i3, wle wleVar, um6 um6Var) {
+        if ((i >>> 3) == 0) {
+            m6d.l("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int i5 = i(bArr, i2, um6Var);
+            wleVar.c(i, Long.valueOf(um6Var.a));
+            return i5;
+        }
+        if (i4 == 1) {
+            wleVar.c(i, Long.valueOf(l(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int f = f(bArr, i2, um6Var);
+            int i6 = um6Var.b;
+            if (i6 < 0) {
+                m6d.l("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                 return 0;
             }
-            byte a2 = j8f.a(j, bArr);
-            byte a3 = j8f.a(j + 1, bArr);
-            b9f b9fVar3 = q8f.a;
-            if (i > -12 || a2 > -65 || a3 > -65) {
-                return -1;
+            if (i6 > bArr.length - f) {
+                m6d.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                return 0;
             }
-            i ^= a2 << 8;
-            i3 = a3 << 16;
+            if (i6 == 0) {
+                wleVar.c(i, m2e.c);
+            } else {
+                wleVar.c(i, m2e.l(f, i6, bArr));
+            }
+            return f + i6;
         }
-        return i ^ i3;
+        if (i4 != 3) {
+            if (i4 == 5) {
+                wleVar.c(i, Integer.valueOf(b(bArr, i2)));
+                return i2 + 4;
+            }
+            m6d.l("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i7 = (i & (-8)) | 4;
+        wle b = wle.b();
+        int i8 = um6Var.c + 1;
+        um6Var.c = i8;
+        if (i8 >= 100) {
+            m6d.l("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i9 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int f2 = f(bArr, i2, um6Var);
+            int i10 = um6Var.b;
+            if (i10 == i7) {
+                i9 = i10;
+                i2 = f2;
+                break;
+            }
+            i2 = e(i10, bArr, f2, i3, b, um6Var);
+            i9 = i10;
+        }
+        um6Var.c--;
+        if (i2 > i3 || i9 != i7) {
+            m6d.l("Failed to parse the message.");
+            return 0;
+        }
+        wleVar.c(i, b);
+        return i2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x018b  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x018f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        long j;
-        long j2;
-        long j3;
-        int i4;
-        char charAt2;
-        char c = 2048;
-        char c2 = 55296;
-        switch (this.a) {
-            case 0:
-                int length = str.length();
-                int i5 = i2 + i;
-                int i6 = 0;
-                while (i6 < length) {
-                    int i7 = i6 + i;
-                    if (i7 < i5 && (charAt = str.charAt(i6)) < 128) {
-                        bArr[i7] = (byte) charAt;
-                        i6++;
-                    }
-                    if (i6 != length) {
-                        return i + length;
-                    }
-                    int i8 = i + i6;
-                    while (i6 < length) {
-                        char charAt3 = str.charAt(i6);
-                        if (charAt3 < 128 && i8 < i5) {
-                            bArr[i8] = (byte) charAt3;
-                            i8++;
-                        } else if (charAt3 < 2048 && i8 <= i5 - 2) {
-                            int i9 = i8 + 1;
-                            bArr[i8] = (byte) ((charAt3 >>> 6) | 960);
-                            i8 += 2;
-                            bArr[i9] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i8 > i5 - 3) {
-                                if (i8 > i5 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new z8f(i6, length);
-                                    }
-                                    StringBuilder sb = new StringBuilder(37);
-                                    sb.append("Failed writing ");
-                                    sb.append(charAt3);
-                                    sb.append(" at index ");
-                                    sb.append(i8);
-                                    throw new ArrayIndexOutOfBoundsException(sb.toString());
-                                }
-                                int i10 = i6 + 1;
-                                if (i10 != str.length()) {
-                                    char charAt4 = str.charAt(i10);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i8] = (byte) ((codePoint >>> 18) | op7.O3);
-                                        bArr[i8 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i11 = i8 + 3;
-                                        bArr[i8 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i8 += 4;
-                                        bArr[i11] = (byte) ((codePoint & 63) | 128);
-                                        i6 = i10;
-                                    } else {
-                                        i6 = i10;
-                                    }
-                                }
-                                throw new z8f(i6 - 1, length);
-                            }
-                            bArr[i8] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i12 = i8 + 2;
-                            bArr[i8 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i8 += 3;
-                            bArr[i12] = (byte) ((charAt3 & '?') | 128);
-                        }
-                        i6++;
-                    }
-                    return i8;
-                }
-                if (i6 != length) {
-                }
-                break;
-            default:
-                long j4 = i;
-                long j5 = i2 + j4;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    char charAt5 = str.charAt(length2 - 1);
-                    StringBuilder sb2 = new StringBuilder(37);
-                    sb2.append("Failed writing ");
-                    sb2.append(charAt5);
-                    sb2.append(" at index ");
-                    sb2.append(i + i2);
-                    throw new ArrayIndexOutOfBoundsException(sb2.toString());
-                }
-                int i13 = 0;
-                while (true) {
-                    j = 1;
-                    if (i13 < length2 && (charAt2 = str.charAt(i13)) < 128) {
-                        j8f.e(bArr, j4, (byte) charAt2);
-                        i13++;
-                        j4 = 1 + j4;
-                    }
-                }
-                if (i13 != length2) {
-                    while (i13 < length2) {
-                        char charAt6 = str.charAt(i13);
-                        if (charAt6 < 128 && j4 < j5) {
-                            j8f.e(bArr, j4, (byte) charAt6);
-                            j2 = j;
-                            j3 = j5;
-                            j4 += j;
-                        } else if (charAt6 >= c || j4 > j5 - 2) {
-                            j2 = j;
-                            if ((charAt6 >= c2 && 57343 >= charAt6) || j4 > j5 - 3) {
-                                j3 = j5;
-                                if (j4 > j3 - 4) {
-                                    if (55296 <= charAt6 && charAt6 <= 57343 && ((i4 = i13 + 1) == length2 || !Character.isSurrogatePair(charAt6, str.charAt(i4)))) {
-                                        throw new z8f(i13, length2);
-                                    }
-                                    StringBuilder sb3 = new StringBuilder(46);
-                                    sb3.append("Failed writing ");
-                                    sb3.append(charAt6);
-                                    sb3.append(" at index ");
-                                    sb3.append(j4);
-                                    throw new ArrayIndexOutOfBoundsException(sb3.toString());
-                                }
-                                int i14 = i13 + 1;
-                                if (i14 != length2) {
-                                    char charAt7 = str.charAt(i14);
-                                    if (Character.isSurrogatePair(charAt6, charAt7)) {
-                                        int codePoint2 = Character.toCodePoint(charAt6, charAt7);
-                                        j8f.e(bArr, j4, (byte) ((codePoint2 >>> 18) | op7.O3));
-                                        j8f.e(bArr, j4 + j2, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                        long j6 = j4 + 3;
-                                        j8f.e(bArr, j4 + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                        j4 += 4;
-                                        j8f.e(bArr, j6, (byte) ((codePoint2 & 63) | 128));
-                                        i13 = i14;
-                                    } else {
-                                        i13 = i14;
-                                    }
-                                }
-                                throw new z8f(i13 - 1, length2);
-                            }
-                            j8f.e(bArr, j4, (byte) ((charAt6 >>> '\f') | 480));
-                            j3 = j5;
-                            long j7 = j4 + 2;
-                            j8f.e(bArr, j4 + j2, (byte) (((charAt6 >>> 6) & 63) | 128));
-                            j4 += 3;
-                            j8f.e(bArr, j7, (byte) ((charAt6 & '?') | 128));
-                        } else {
-                            j2 = j;
-                            long j8 = j4 + j2;
-                            j8f.e(bArr, j4, (byte) ((charAt6 >>> 6) | 960));
-                            j4 += 2;
-                            j8f.e(bArr, j8, (byte) ((charAt6 & '?') | 128));
-                            j3 = j5;
-                        }
-                        i13++;
-                        j = j2;
-                        j5 = j3;
-                        c = 2048;
-                        c2 = 55296;
-                    }
-                }
-                return (int) j4;
+    public static int f(byte[] bArr, int i, um6 um6Var) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return g(b, bArr, i2, um6Var);
+        }
+        um6Var.b = b;
+        return i2;
+    }
+
+    public static int g(int i, byte[] bArr, int i2, um6 um6Var) {
+        byte b = bArr[i2];
+        int i3 = i2 + 1;
+        int i4 = i & ep7.K1;
+        if (b >= 0) {
+            um6Var.b = i4 | (b << 7);
+            return i3;
+        }
+        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
+        int i6 = i2 + 2;
+        byte b2 = bArr[i3];
+        if (b2 >= 0) {
+            um6Var.b = i5 | (b2 << 14);
+            return i6;
+        }
+        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
+        int i8 = i2 + 3;
+        byte b3 = bArr[i6];
+        if (b3 >= 0) {
+            um6Var.b = i7 | (b3 << 21);
+            return i8;
+        }
+        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
+        int i10 = i2 + 4;
+        byte b4 = bArr[i8];
+        if (b4 >= 0) {
+            um6Var.b = i9 | (b4 << 28);
+            return i10;
+        }
+        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
+        while (true) {
+            int i12 = i10 + 1;
+            if (bArr[i10] >= 0) {
+                um6Var.b = i11;
+                return i12;
+            }
+            i10 = i12;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x00a8, code lost:
-    
-        r21 = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x017a, code lost:
-    
-        return r22;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r21v0 */
-    /* JADX WARN: Type inference failed for: r21v1, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r21v10 */
-    /* JADX WARN: Type inference failed for: r21v11 */
-    /* JADX WARN: Type inference failed for: r21v12 */
-    /* JADX WARN: Type inference failed for: r21v13 */
-    /* JADX WARN: Type inference failed for: r21v14 */
-    /* JADX WARN: Type inference failed for: r21v15 */
-    /* JADX WARN: Type inference failed for: r21v16 */
-    /* JADX WARN: Type inference failed for: r21v17 */
-    /* JADX WARN: Type inference failed for: r21v18 */
-    /* JADX WARN: Type inference failed for: r21v19 */
-    /* JADX WARN: Type inference failed for: r21v20 */
-    /* JADX WARN: Type inference failed for: r21v21 */
-    /* JADX WARN: Type inference failed for: r21v3 */
-    /* JADX WARN: Type inference failed for: r21v4 */
-    /* JADX WARN: Type inference failed for: r21v5 */
-    /* JADX WARN: Type inference failed for: r21v6 */
-    /* JADX WARN: Type inference failed for: r21v7 */
-    /* JADX WARN: Type inference failed for: r21v8 */
-    /* JADX WARN: Type inference failed for: r21v9 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean c(int i, int i2, byte[] bArr) {
-        boolean z;
-        ?? r21;
-        int i3;
-        long j;
-        int i4 = i;
-        byte b = -16;
-        byte b2 = -62;
-        int i5 = -1;
-        switch (this.a) {
-            case 0:
-                z = true;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                r21 = 0;
-                while (true) {
-                    if (i4 < i2) {
-                        if (bArr[i4] >= 0) {
-                            i4++;
-                        } else {
-                            while (i4 < i2) {
-                                int i6 = i4 + 1;
-                                byte b3 = bArr[i4];
-                                if (b3 >= 0) {
-                                    i4 = i6;
-                                } else if (b3 >= -32) {
-                                    if (b3 >= -16) {
-                                        if (i6 < i2 - 2) {
-                                            int i7 = i4 + 2;
-                                            byte b4 = bArr[i6];
-                                            if (b4 <= -65 && (((b4 + 112) + (b3 << 28)) >> 30) == 0) {
-                                                int i8 = i4 + 3;
-                                                if (bArr[i7] > -65) {
-                                                    break;
-                                                } else {
-                                                    i4 += 4;
-                                                    if (bArr[i8] > -65) {
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            i5 = q8f.b(i6, i2, bArr);
-                                            break;
-                                        }
-                                    } else if (i6 >= i2 - 1) {
-                                        i5 = q8f.b(i6, i2, bArr);
-                                        break;
-                                    } else {
-                                        int i9 = i4 + 2;
-                                        byte b5 = bArr[i6];
-                                        if (b5 <= -65 && ((b3 != -32 || b5 >= -96) && (b3 != -19 || b5 < -96))) {
-                                            i4 += 3;
-                                            if (bArr[i9] > -65) {
-                                                break;
-                                            }
-                                        }
-                                    }
-                                } else if (i6 < i2) {
-                                    if (b3 < -62) {
-                                        break;
-                                    } else {
-                                        i4 += 2;
-                                        if (bArr[i6] > -65) {
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    i5 = b3;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                i5 = 0;
+    public static int h(int i, byte[] bArr, int i2, int i3, nae naeVar, um6 um6Var) {
+        u9e u9eVar = (u9e) naeVar;
+        int f = f(bArr, i2, um6Var);
+        u9eVar.j(um6Var.b);
+        while (f < i3) {
+            int f2 = f(bArr, f, um6Var);
+            if (i != um6Var.b) {
                 break;
-            default:
-                z = true;
-                if ((i4 | i2 | (bArr.length - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("Array length=%d, index=%d, limit=%d", Integer.valueOf(bArr.length), Integer.valueOf(i4), Integer.valueOf(i2)));
-                }
-                byte b6 = 0;
-                long j2 = i4;
-                int i10 = (int) (i2 - j2);
-                if (i10 < 16) {
-                    i3 = 0;
-                    j = j2;
-                } else {
-                    i3 = 0;
-                    j = j2;
-                    long j3 = j;
-                    while (true) {
-                        if (i3 < i10) {
-                            long j4 = j3 + 1;
-                            if (j8f.a(j3, bArr) >= 0) {
-                                i3++;
-                                j3 = j4;
-                            }
-                        } else {
-                            i3 = i10;
-                        }
-                    }
-                }
-                int i11 = i10 - i3;
-                long j5 = j + i3;
-                while (true) {
-                    byte b7 = b6;
-                    while (true) {
-                        if (i11 > 0) {
-                            long j6 = j5 + 1;
-                            b7 = j8f.a(j5, bArr);
-                            if (b7 >= 0) {
-                                i11--;
-                                j5 = j6;
-                            } else {
-                                j5 = j6;
-                            }
-                        }
-                    }
-                    if (i11 != 0) {
-                        int i12 = i11 - 1;
-                        if (b7 >= -32) {
-                            if (b7 >= b) {
-                                r21 = b6;
-                                if (i12 >= 3) {
-                                    i11 -= 4;
-                                    long j7 = j5 + 1;
-                                    byte a = j8f.a(j5, bArr);
-                                    if (a <= -65 && (((a + 112) + (b7 << 28)) >> 30) == 0) {
-                                        long j8 = j5 + 2;
-                                        if (j8f.a(j7, bArr) > -65) {
-                                            break;
-                                        } else {
-                                            j5 += 3;
-                                            if (j8f.a(j8, bArr) > -65) {
-                                                break;
-                                            } else {
-                                                b6 = r21;
-                                                b = -16;
-                                                b2 = -62;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    i5 = a(j5, bArr, b7, i12);
-                                    break;
-                                }
-                            } else if (i12 >= 2) {
-                                i11 -= 3;
-                                long j9 = j5 + 1;
-                                byte a2 = j8f.a(j5, bArr);
-                                if (a2 > -65) {
-                                    break;
-                                } else {
-                                    r21 = b6;
-                                    if ((b7 != -32 || a2 >= -96) && (b7 != -19 || a2 < -96)) {
-                                        j5 += 2;
-                                        if (j8f.a(j9, bArr) > -65) {
-                                            break;
-                                        } else {
-                                            b6 = r21;
-                                            b = -16;
-                                            b2 = -62;
-                                        }
-                                    }
-                                }
-                            } else {
-                                i5 = a(j5, bArr, b7, i12);
-                                break;
-                            }
-                        } else if (i12 != 0) {
-                            i11 -= 2;
-                            if (b7 < b2) {
-                                break;
-                            } else {
-                                long j10 = j5 + 1;
-                                if (j8f.a(j5, bArr) > -65) {
-                                    break;
-                                } else {
-                                    r21 = b6;
-                                    j5 = j10;
-                                    b6 = r21;
-                                    b = -16;
-                                    b2 = -62;
-                                }
-                            }
-                        } else {
-                            i5 = b7;
-                            break;
-                        }
-                    } else {
-                        i5 = b6;
-                        r21 = i5;
-                        break;
-                    }
-                }
-                break;
+            }
+            f = f(bArr, f2, um6Var);
+            u9eVar.j(um6Var.b);
         }
-        return r21;
+        return f;
+    }
+
+    public static int i(byte[] bArr, int i, um6 um6Var) {
+        long j = bArr[i];
+        int i2 = i + 1;
+        if (j >= 0) {
+            um6Var.a = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        um6Var.a = j2;
+        return i3;
+    }
+
+    public static int j(Object obj, oie oieVar, byte[] bArr, int i, int i2, int i3, um6 um6Var) {
+        yge ygeVar = (yge) oieVar;
+        int i4 = um6Var.c + 1;
+        um6Var.c = i4;
+        if (i4 >= 100) {
+            m6d.l("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int o = ygeVar.o(obj, bArr, i, i2, i3, um6Var);
+        um6Var.c--;
+        um6Var.d = obj;
+        return o;
+    }
+
+    public static int k(Object obj, oie oieVar, byte[] bArr, int i, int i2, um6 um6Var) {
+        int i3 = i + 1;
+        int i4 = bArr[i];
+        if (i4 < 0) {
+            i3 = g(i4, bArr, i3, um6Var);
+            i4 = um6Var.b;
+        }
+        int i5 = i3;
+        if (i4 < 0 || i4 > i2 - i5) {
+            m6d.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        int i6 = um6Var.c + 1;
+        um6Var.c = i6;
+        if (i6 >= 100) {
+            m6d.l("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i7 = i5 + i4;
+        oieVar.a(obj, bArr, i5, i7, um6Var);
+        um6Var.c--;
+        um6Var.d = obj;
+        return i7;
+    }
+
+    public static long l(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 }

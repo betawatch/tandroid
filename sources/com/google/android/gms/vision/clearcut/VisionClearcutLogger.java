@@ -4,32 +4,32 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
-    private final ik2 zza;
+    private final jj2 zza;
     private boolean zzb = true;
 
     public VisionClearcutLogger(Context context) {
-        this.zza = new ik2(context);
+        this.zza = new jj2(context);
     }
 
-    public final void zza(int i, y9e y9eVar) {
-        rse rseVar;
-        y9eVar.getClass();
+    public final void zza(int i, k9e k9eVar) {
+        fse fseVar;
+        k9eVar.getClass();
         try {
-            int h = y9eVar.h();
+            int h = k9eVar.h();
             byte[] bArr = new byte[h];
-            lre lreVar = new lre(h, bArr);
-            f4f f4fVar = f4f.c;
-            f4fVar.getClass();
-            x4f a = f4fVar.a(y9eVar.getClass());
-            ptd ptdVar = lreVar.a;
-            if (ptdVar == null) {
-                ptdVar = new ptd(lreVar);
+            zqe zqeVar = new zqe(h, bArr);
+            t3f t3fVar = t3f.c;
+            t3fVar.getClass();
+            l4f a = t3fVar.a(k9eVar.getClass());
+            dcd dcdVar = zqeVar.a;
+            if (dcdVar == null) {
+                dcdVar = new dcd(zqeVar);
             }
-            a.d(y9eVar, ptdVar);
-            if (lreVar.e() != 0) {
+            a.e(k9eVar, dcdVar);
+            if (zqeVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -42,40 +42,40 @@ public class VisionClearcutLogger {
             }
             try {
                 if (this.zzb) {
-                    ik2 ik2Var = this.zza;
-                    ik2Var.getClass();
-                    gf0 gf0Var = new gf0(ik2Var, bArr);
-                    ((tke) gf0Var.e).c = i;
-                    gf0Var.a();
+                    jj2 jj2Var = this.zza;
+                    jj2Var.getClass();
+                    ge0 ge0Var = new ge0(jj2Var, bArr);
+                    ((hke) ge0Var.e).c = i;
+                    ge0Var.a();
                     return;
                 }
-                x9e k = y9e.k();
+                j9e k = k9e.k();
                 try {
-                    rse rseVar2 = rse.b;
-                    if (rseVar2 == null) {
-                        synchronized (rse.class) {
-                            rseVar = rse.b;
-                            if (rseVar == null) {
-                                rseVar = mue.a();
-                                rse.b = rseVar;
+                    fse fseVar2 = fse.b;
+                    if (fseVar2 == null) {
+                        synchronized (fse.class) {
+                            fseVar = fse.b;
+                            if (fseVar == null) {
+                                fseVar = aue.a();
+                                fse.b = fseVar;
                             }
                         }
-                        rseVar2 = rseVar;
+                        fseVar2 = fseVar;
                     }
-                    k.c(bArr, h, rseVar2);
+                    k.c(bArr, h, fseVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    gue.a(e, "Parsing error", new Object[0]);
+                    qte.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                g8e.a.a(e2);
-                gue.a(e2, "Failed to log", new Object[0]);
+                s7e.a.a(e2);
+                qte.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = y9e.class.getName();
+            String name = k9e.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

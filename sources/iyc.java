@@ -1,268 +1,362 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.graphics.Point;
+import android.graphics.RectF;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.CheckBox;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+import javax.xml.parsers.SAXParserFactory;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.xml.sax.InputSource;
+import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class iyc extends FrameLayout implements tqb {
-    public final mc0 a;
-    public final ImageView b;
-    public final CheckBox c;
-    public final View d;
-    public boolean e;
-    public AnimatorSet f;
-    public Object h;
-    public int n;
-    public int r;
-    public final /* synthetic */ jyc s;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class iyc {
+    public static final ConcurrentHashMap a = new ConcurrentHashMap();
+    public static volatile File b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iyc(jyc jycVar, Context context) {
-        super(context);
-        this.s = jycVar;
-        setWillNotDraw(false);
-        mc0 mc0Var = new mc0((byte) 11, context, this);
-        this.a = mc0Var;
-        addView(mc0Var, dve.e(-1, -1, 51));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setImageResource(R.drawable.ic_gallery_background);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, dve.e(-1, -1, 51));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(brb.L0(false));
-        addView(view, dve.c(-1.0f, -1));
-        CheckBox checkBox = new CheckBox(context, R.drawable.round_check2);
-        this.c = checkBox;
-        checkBox.setVisibility(4);
-        checkBox.c(brb.w0(null, brb.i7, false), brb.w0(null, brb.k7, false));
-        addView(checkBox, dve.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
+    public static ArrayList a(String str) {
+        byte[] v = Utilities.v(str);
+        int length = v.length / 52;
+        SerializedData serializedData = new SerializedData(v);
+        ArrayList arrayList = new ArrayList(length);
+        for (int i = 0; i < length; i++) {
+            float readFloat = serializedData.readFloat(true);
+            float readFloat2 = serializedData.readFloat(true);
+            float readFloat3 = serializedData.readFloat(true);
+            float readFloat4 = serializedData.readFloat(true);
+            float[] fArr = {serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)};
+            RectF rectF = new RectF(readFloat, readFloat2, readFloat3 + readFloat, readFloat4 + readFloat2);
+            Matrix matrix = new Matrix();
+            matrix.setValues(fArr);
+            arrayList.add(new dyc(rectF, matrix));
+        }
+        serializedData.cleanup();
+        return arrayList;
     }
 
-    public final void a(Object obj, Object obj2) {
-        TLRPC.PhotoSize photoSize;
-        int U0;
-        int U02;
-        mc0 mc0Var;
-        this.h = obj;
-        mc0 mc0Var2 = this.a;
-        mc0Var2.setVisibility(0);
-        this.b.setVisibility(4);
-        mc0Var2.setBackgroundDrawable(null);
-        mc0Var2.getImageReceiver().p1 = null;
-        mc0Var2.getImageReceiver().setAlpha(1.0f);
-        mc0Var2.getImageReceiver().P(null);
-        mc0Var2.getImageReceiver().W(null);
-        this.e = obj == obj2;
-        if (obj instanceof TLRPC.TL_wallPaper) {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            TLRPC.PhotoSize w = ad4.w(tL_wallPaper.document.thumbs, hm.L(100.0f), false, null, false);
-            TLRPC.PhotoSize w2 = ad4.w(tL_wallPaper.document.thumbs, hm.L(180.0f), false, null, false);
-            photoSize = w2 != w ? w2 : null;
-            long j = photoSize != null ? photoSize.size : tL_wallPaper.document.size;
-            if (!tL_wallPaper.pattern) {
-                TLRPC.Document document = tL_wallPaper.document;
-                if (photoSize != null) {
-                    mc0Var2.i(1, j, ep5.c(photoSize, document), ep5.c(w, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
-                    return;
-                } else {
-                    mc0Var2.i(1, j, ep5.b(document), ep5.c(w, tL_wallPaper.document), tL_wallPaper, "180_180", "100_100_b", "jpg");
-                    return;
-                }
-            }
-            TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-            if (wallPaperSettings.third_background_color != 0) {
-                TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
-                lj7 lj7Var = new lj7(wallPaperSettings2.background_color, wallPaperSettings2.second_background_color, wallPaperSettings2.third_background_color, wallPaperSettings2.fourth_background_color, true, false);
-                if (tL_wallPaper.settings.intensity >= 0 || !brb.I.o()) {
-                    mc0Var2.setBackground(lj7Var);
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        mc0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
-                    }
-                } else {
-                    mc0Var2.getImageReceiver().W(lj7Var.k);
-                }
-                TLRPC.WallPaperSettings wallPaperSettings3 = tL_wallPaper.settings;
-                U02 = lj7.g(wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
-            } else {
-                mc0Var2.setBackgroundColor(brb.Y0(wallPaperSettings.background_color));
-                U02 = hm.U0(tL_wallPaper.settings.background_color, false);
-            }
-            if (Build.VERSION.SDK_INT < 29 || tL_wallPaper.settings.third_background_color == 0) {
-                mc0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(hm.U0(U02, false), PorterDuff.Mode.SRC_IN);
-            }
-            TLRPC.Document document2 = tL_wallPaper.document;
-            long j2 = j;
-            if (photoSize != null) {
-                ep5 c = ep5.c(photoSize, document2);
-                ep5 c2 = ep5.c(w, tL_wallPaper.document);
-                mc0Var = mc0Var2;
-                mc0Var.i(1, j2, c, c2, tL_wallPaper, "180_180", null, "jpg");
-            } else {
-                ep5 c3 = ep5.c(w, document2);
-                mc0Var = mc0Var2;
-                mc0Var.i(1, j2, c3, null, tL_wallPaper, "180_180", null, "jpg");
-            }
-            mc0Var.getImageReceiver().setAlpha(Math.abs(tL_wallPaper.settings.intensity) / 100.0f);
-            return;
-        }
-        if (!(obj instanceof ezc)) {
-            if (!(obj instanceof fzc)) {
-                if (!(obj instanceof pq6)) {
-                    this.e = false;
-                    return;
-                }
-                pq6 pq6Var = (pq6) obj;
-                TLRPC.Photo photo = pq6Var.K;
-                if (photo == null) {
-                    mc0Var2.p(pq6Var.D, "180_180", null);
-                    return;
-                }
-                TLRPC.PhotoSize w3 = ad4.w(photo.sizes, hm.L(100.0f), false, null, false);
-                TLRPC.PhotoSize w4 = ad4.w(pq6Var.K.sizes, hm.L(180.0f), false, null, false);
-                photoSize = w4 != w3 ? w4 : null;
-                mc0Var2.i(1, photoSize != null ? photoSize.size : 0, ep5.i(photoSize, pq6Var.K), ep5.i(w3, pq6Var.K), pq6Var, "180_180", "100_100_b", "jpg");
-                return;
-            }
-            fzc fzcVar = (fzc) obj;
-            File file = fzcVar.e;
-            if (file != null) {
-                mc0Var2.p(file.getAbsolutePath(), "180_180", null);
-                return;
-            }
-            File file2 = fzcVar.d;
-            if (file2 != null) {
-                mc0Var2.p(file2.getAbsolutePath(), "180_180", null);
-                return;
-            } else if ("t".equals(fzcVar.a)) {
-                mc0Var2.setImageDrawable(brb.X0(true));
-                return;
-            } else {
-                mc0Var2.setImageResource(fzcVar.c);
-                return;
+    public static File b(oj5 oj5Var) {
+        File file = b;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/mask");
+            b = file;
+            Pattern pattern = byc.a;
+            SharedPreferences e1 = ce7.e1();
+            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
+                Utilities.e.c(new snc(e1, (byte) 17));
             }
         }
-        ezc ezcVar = (ezc) obj;
-        int i = ezcVar.d;
-        int i2 = ezcVar.c;
-        int i3 = ezcVar.b;
-        if (ezcVar.g == null && !"d".equals(ezcVar.a)) {
-            mc0Var2.setImageBitmap(null);
-            if (ezcVar.j) {
-                mc0Var2.setBackground(new lj7(ezcVar.b, ezcVar.c, ezcVar.d, ezcVar.e, true, false));
-                return;
-            } else if (i2 != 0) {
-                mc0Var2.setBackground(new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{i3 | (-16777216), i2 | (-16777216)}));
-                return;
-            } else {
-                mc0Var2.setBackgroundColor(i3 | (-16777216));
-                return;
-            }
+        if (!file.exists()) {
+            file.mkdirs();
         }
-        if (i != 0) {
-            lj7 lj7Var2 = new lj7(ezcVar.b, ezcVar.c, ezcVar.d, ezcVar.e, true, false);
-            if (ezcVar.h >= 0.0f) {
-                mc0Var2.setBackground(new lj7(ezcVar.b, ezcVar.c, ezcVar.d, ezcVar.e, true, false));
-                if (Build.VERSION.SDK_INT >= 29) {
-                    mc0Var2.getImageReceiver().P(BlendMode.SOFT_LIGHT);
-                }
-            } else {
-                mc0Var2.getImageReceiver().W(lj7Var2.k);
-            }
-            U0 = lj7.g(i3, i2, i, ezcVar.e);
-        } else {
-            mc0Var2.setBackground(new lj7(ezcVar.b, ezcVar.c, 0, 0, true, false));
-            U0 = hm.U0(i3, false);
+        return new File(file, oj5Var.a());
+    }
+
+    public static vxc c() {
+        Point point = gl.q;
+        return e(new oj5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new wtb((byte) 28));
+    }
+
+    public static vxc d(String str) {
+        vxc g;
+        Object putIfAbsent;
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return c();
         }
-        int i4 = U0;
-        if ("d".equals(ezcVar.a)) {
-            Bitmap bitmap = ezcVar.l;
-            if (bitmap == null) {
-                bitmap = hjb.d(R.raw.default_pattern, 100, op7.J2, -16777216);
-                ezcVar.l = bitmap;
-            }
-            mc0Var2.setImageBitmap(bitmap);
-            mc0Var2.getImageReceiver().setAlpha(Math.abs(ezcVar.h));
-            return;
+        oj5 c = oj5.c(str);
+        String a2 = c.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
         }
-        TLRPC.PhotoSize w5 = ad4.w(ezcVar.g.document.thumbs, 100, false, null, false);
-        mc0Var2.i(1, w5 != null ? w5.size : ezcVar.g.document.size, ep5.c(w5, ezcVar.g.document), null, ezcVar.g, "180_180", null, "jpg");
-        mc0Var2.getImageReceiver().setAlpha(Math.abs(ezcVar.h));
-        if (Build.VERSION.SDK_INT < 29 || i == 0) {
-            mc0Var2.getImageReceiver().p1 = new PorterDuffColorFilter(hm.U0(i4, false), PorterDuff.Mode.SRC_IN);
+        synchronized (obj) {
+            g = g(b(c));
+        }
+        return g;
+    }
+
+    public static vxc e(oj5 oj5Var, hyc hycVar) {
+        Object putIfAbsent;
+        String a2 = oj5Var.a();
+        ConcurrentHashMap concurrentHashMap = a;
+        Object obj = concurrentHashMap.get(a2);
+        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
+            obj = putIfAbsent;
+        }
+        synchronized (obj) {
+            File b2 = b(oj5Var);
+            vxc g = g(b2);
+            if (g != null) {
+                return g;
+            }
+            vxc f = f(oj5Var, hycVar);
+            if (f != null) {
+                i(b2, f);
+            }
+            return f;
         }
     }
 
-    @Override // android.view.View
-    public final void clearAnimation() {
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.f = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        jyc jycVar = this.s;
-        if (!jycVar.b || !this.c.y) {
-            mc0 mc0Var = this.a;
-            if (mc0Var.getImageReceiver().B() && mc0Var.getImageReceiver().i1 == 1.0f) {
-                return;
-            }
-        }
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), jycVar.s);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // tqb
-    public final void updateColors() {
+    public static vxc f(oj5 oj5Var, hyc hycVar) {
+        uib uibVar;
+        Bitmap extractAlpha;
         try {
-            int w0 = brb.w0(null, brb.i7, false);
-            int w02 = brb.w0(null, brb.k7, false);
-            CheckBox checkBox = this.c;
-            if (checkBox != null && (w0 != this.n || w02 != this.r)) {
-                this.n = w0;
-                this.r = w02;
-                checkBox.c(w0, w02);
+            InputStream b2 = hycVar.b();
+            if (b2 != null) {
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(b2, 65536);
+                    byte[] bArr = new byte[4];
+                    bufferedInputStream.mark(4);
+                    int read = bufferedInputStream.read(bArr);
+                    bufferedInputStream.reset();
+                    if (read >= 4) {
+                        boolean z = false;
+                        byte b3 = bArr[0];
+                        boolean z2 = b3 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71;
+                        if (b3 == -1 && bArr[1] == -40) {
+                            z = true;
+                        }
+                        if (z2 || z) {
+                            int i = oj5Var.b;
+                            Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
+                            if (decodeStream == null) {
+                                extractAlpha = null;
+                            } else {
+                                if (decodeStream.getWidth() != i) {
+                                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
+                                    if (createScaledBitmap != decodeStream) {
+                                        decodeStream.recycle();
+                                        decodeStream = createScaledBitmap;
+                                    }
+                                }
+                                extractAlpha = decodeStream.extractAlpha();
+                                decodeStream.recycle();
+                            }
+                            vxc vxcVar = extractAlpha != null ? new vxc(extractAlpha, 1, null) : null;
+                            b2.close();
+                            return vxcVar;
+                        }
+                    }
+                    int i2 = oj5Var.b;
+                    double[] dArr = xib.a;
+                    try {
+                        XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
+                        uibVar = new uib(i2, i2, null, false, 1.0f, 2);
+                        uibVar.F = true;
+                        xMLReader.setContentHandler(uibVar);
+                        xMLReader.parse(new InputSource(bufferedInputStream));
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        uibVar = null;
+                    }
+                    Bitmap bitmap = uibVar != null ? uibVar.b : null;
+                    if (bitmap != null) {
+                        vxc vxcVar2 = new vxc(bitmap, 1, uibVar.K);
+                        b2.close();
+                        return vxcVar2;
+                    }
+                    b2.close();
+                } finally {
+                }
+            } else if (b2 != null) {
+                b2.close();
+                return null;
             }
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
+            return null;
+        } catch (Throwable th) {
+            yc4.g(th, true);
+            return null;
         }
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0077  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static vxc g(File file) {
+        Bitmap bitmap;
+        ArrayList arrayList;
+        if (file.exists()) {
+            try {
+                try {
+                    FileInputStream fileInputStream = new FileInputStream(file);
+                    try {
+                        try {
+                            GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
+                            try {
+                                ArrayList arrayList2 = new ArrayList(1);
+                                bitmap = aye.d(gZIPInputStream, arrayList2);
+                                do {
+                                    try {
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        arrayList = null;
+                                    }
+                                } while (gZIPInputStream.read() != -1);
+                                int size = arrayList2.size();
+                                arrayList = null;
+                                for (int i = 0; i < size; i++) {
+                                    try {
+                                        String str = (String) arrayList2.get(i);
+                                        if (str.startsWith("patterns = ")) {
+                                            arrayList = a(str.substring(11));
+                                        }
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        try {
+                                            gZIPInputStream.close();
+                                        } catch (Throwable th3) {
+                                            th.addSuppressed(th3);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                gZIPInputStream.close();
+                                fileInputStream.close();
+                            } catch (Throwable th4) {
+                                th = th4;
+                                bitmap = null;
+                                arrayList = null;
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            bitmap = null;
+                            arrayList = null;
+                            try {
+                                fileInputStream.close();
+                            } catch (Throwable th6) {
+                                th.addSuppressed(th6);
+                            }
+                            throw th;
+                        }
+                    } catch (Throwable th7) {
+                        th = th7;
+                        fileInputStream.close();
+                        throw th;
+                    }
+                } catch (Throwable th8) {
+                    th = th8;
+                    yc4.g(th, true);
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        bitmap = null;
+                    }
+                    file.delete();
+                    if (bitmap != null) {
+                    }
+                    return null;
+                }
+            } catch (Throwable th9) {
+                th = th9;
+                bitmap = null;
+                arrayList = null;
+                yc4.g(th, true);
+                if (bitmap != null) {
+                }
+                file.delete();
+                if (bitmap != null) {
+                }
+                return null;
+            }
+            if (bitmap != null) {
+                return new vxc(bitmap, 1, arrayList);
+            }
+        }
+        return null;
+    }
+
+    public static String h(List list) {
+        SerializedData serializedData = new SerializedData(list.size() * 52);
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            dyc dycVar = (dyc) list.get(i);
+            RectF rectF = dycVar.a;
+            serializedData.writeFloat(rectF.left);
+            serializedData.writeFloat(rectF.top);
+            serializedData.writeFloat(rectF.width());
+            serializedData.writeFloat(rectF.height());
+            float[] fArr = new float[9];
+            dycVar.b.getValues(fArr);
+            for (int i2 = 0; i2 < 9; i2++) {
+                serializedData.writeFloat(fArr[i2]);
+            }
+        }
+        String f = Utilities.f(serializedData.toByteArray());
+        serializedData.cleanup();
+        return f;
+    }
+
+    public static void i(File file, vxc vxcVar) {
+        Bitmap bitmap;
+        FileOutputStream fileOutputStream;
+        Bitmap bitmap2 = vxcVar.a;
+        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+        Bitmap bitmap3 = null;
+        r3 = null;
+        List singletonList = null;
+        try {
+            List list = vxcVar.b;
+            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
+                bitmap = null;
+            } else {
+                bitmap2 = bitmap2.extractAlpha();
+                bitmap = bitmap2;
+            }
+            if (list != null) {
+                try {
+                    if (!list.isEmpty()) {
+                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    bitmap3 = bitmap;
+                    try {
+                        yc4.g(th, true);
+                    } finally {
+                        if (bitmap3 != null) {
+                            bitmap3.recycle();
+                        }
+                        file2.delete();
+                    }
+                }
+            }
+            fileOutputStream = new FileOutputStream(file2);
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        try {
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
+            aye.e(bitmap2, gZIPOutputStream, singletonList);
+            gZIPOutputStream.finish();
+            gZIPOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+            if (renameTo) {
+            }
+        } finally {
+        }
     }
 }

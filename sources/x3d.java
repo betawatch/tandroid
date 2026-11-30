@@ -1,37 +1,38 @@
 // default package
 
-import org.telegram.utils.twidget.z;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class x3d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y3d b;
+public final class x3d {
+    public final a3d a;
+    public final y3d[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final e4d g;
+    public final boolean h;
+    public final boolean i;
 
-    public /* synthetic */ x3d(y3d y3dVar, byte b) {
-        this.a = b;
-        this.b = y3dVar;
+    public x3d(a3d a3dVar, y3d[] y3dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, e4d e4dVar, boolean z, boolean z2) {
+        this.g = e4dVar;
+        this.h = z;
+        this.i = z2;
+        this.a = a3dVar;
+        this.b = y3dVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y3d y3dVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = y3dVar.e;
-                if (zVar != null) {
-                    zVar.f(y3dVar.w);
-                    break;
+    public final boolean a() {
+        if (this.a.e()) {
+            for (y3d y3dVar : this.b) {
+                if (y3dVar.a.e()) {
                 }
-                break;
-            default:
-                z zVar2 = y3dVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(y3dVar.w);
-                    break;
-                }
-                break;
+            }
+            return true;
         }
+        return false;
     }
 }

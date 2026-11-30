@@ -1,145 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.Choreographer;
-import android.view.MotionEvent;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class xuc extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
-    public static final uuc[] y = new uuc[3];
-    public final uuc a;
-    public final Rect b;
-    public final Runnable c;
-    public final short d;
-    public wuc e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
-    public boolean x;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xuc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ w55 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ zec f;
 
-    public xuc(Context context, Runnable runnable, int i) {
-        super(context);
-        this.b = new Rect();
-        this.h = true;
-        this.c = runnable;
-        uuc[] uucVarArr = y;
-        if (uucVarArr[i] == null) {
-            uucVarArr[i] = new uuc(context.getApplicationContext(), i);
-        }
-        uuc uucVar = uucVarArr[i];
-        this.a = uucVar;
-        uucVar.getClass();
-        this.d = (short) 378;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public /* synthetic */ xuc(WalletEngine2 walletEngine2, byte[] bArr, w55 w55Var, String str, zec zecVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = w55Var;
+        this.e = str;
+        this.f = zecVar;
     }
 
-    public abstract void a();
-
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        if (!this.f || this.h) {
-            return;
-        }
-        this.c.run();
-        if (this.e != null) {
-            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
-            this.e.e = z ? new vuc(this.r, this.s, this.w, this.x) : null;
-            this.a.c();
-        }
-        Choreographer.getInstance().postFrameCallback(this);
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f = true;
-        setPaused(this.h);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        this.n = false;
-        this.f = false;
-        Choreographer.getInstance().removeFrameCallback(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.n = false;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        wuc wucVar = new wuc(this, new Surface(surfaceTexture), this.d);
-        this.e = wucVar;
-        uuc uucVar = this.a;
-        uucVar.e.add(wucVar);
-        uucVar.f = (wuc[]) uucVar.e.toArray(new wuc[0]);
-        uucVar.c();
-        setPaused(this.h);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        this.n = false;
-        wuc wucVar = this.e;
-        this.e = null;
-        if (wucVar == null) {
-            return true;
-        }
-        uuc uucVar = this.a;
-        uucVar.getClass();
-        wucVar.c = false;
-        uucVar.e.remove(wucVar);
-        uucVar.f = (wuc[]) uucVar.e.toArray(new wuc[0]);
-        uucVar.b.post(new xmc((Object) uucVar, (Object) wucVar, (byte) 20));
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-    }
-
-    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        wuc wucVar;
-        short s = this.d;
-        surfaceTexture.setDefaultBufferSize(s, s);
-        if (this.n || (wucVar = this.e) == null || !wucVar.d) {
-            return;
-        }
-        this.n = true;
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public void setPaused(boolean z) {
-        this.h = z;
-        Choreographer.getInstance().removeFrameCallback(this);
-        if (this.f && !z) {
-            Choreographer.getInstance().postFrameCallback(this);
-            return;
-        }
-        wuc wucVar = this.e;
-        if (wucVar != null) {
-            wucVar.e = null;
-            this.a.c();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zec zecVar = this.f;
+        String str = this.e;
+        w55 w55Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$signMessage$14(bArr, w55Var, str, zecVar);
+                break;
+            default:
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, w55Var, str, zecVar);
+                break;
         }
     }
 }

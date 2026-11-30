@@ -1,123 +1,74 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r0c extends LinearLayout implements tqb {
-    public final wqb a;
-    public final df0 b;
-    public final n86 c;
-    public final n86 d;
-    public int e;
-    public int f;
+public abstract class r0c extends View {
+    public final s0c a;
+    public gfc b;
+    public final kqb c;
+    public int d;
 
-    public r0c(Context context, wqb wqbVar) {
+    public r0c(int i, kqb kqbVar, Context context) {
         super(context);
-        this.e = 90;
-        this.a = wqbVar;
-        setOrientation(1);
-        df0 df0Var = new df0(context);
-        this.b = df0Var;
-        df0Var.getImageReceiver().N(1);
-        df0Var.getImageReceiver().M(1);
-        df0Var.setOnClickListener(new ama(this, (byte) 24));
-        addView(df0Var, dve.t(90, 90, 17, 0, 9, 0, 9));
-        n86 n86Var = new n86(context, null);
-        this.c = n86Var;
-        n86Var.setTextSize(1, 20.0f);
-        n86Var.setGravity(17);
-        n86Var.setTypeface(hm.o());
-        n86Var.setTextAlignment(4);
-        addView(n86Var, dve.t(-1, -2, 17, 48, 0, 48, 10));
-        n86 n86Var2 = new n86(context, null);
-        this.d = n86Var2;
-        n86Var2.setTextSize(1, 14.0f);
-        n86Var2.setGravity(17);
-        n86Var2.setTextAlignment(4);
-        addView(n86Var2, dve.t(-1, -2, 17, 48, 0, 48, 17));
-        updateColors();
+        this.c = kqbVar;
+        s0c s0cVar = new s0c(i, this, kqbVar, false);
+        this.a = s0cVar;
+        s0cVar.s = new ibb(this, (byte) 29);
     }
 
-    public final void a(CharSequence charSequence, CharSequence charSequence2) {
-        n86 n86Var = this.c;
-        n86Var.setText(charSequence);
-        n86Var.setVisibility(0);
-        n86 n86Var2 = this.d;
-        n86Var2.setText(charSequence2);
-        n86Var2.setMaxWidth(ei5.a(charSequence2, n86Var2.getPaint()));
-        n86Var2.requestLayout();
-        updateColors();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        kqb kqbVar = this.c;
+        if (kqbVar != null) {
+            kqbVar.b(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            pqb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.Xc));
-        hashSet.add(Integer.valueOf(brb.B6));
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(33.0f), TLObject.FLAG_30));
     }
 
-    public void setEmoji(int i) {
-        if (this.f != i) {
-            this.f = i;
-            q49 q49Var = new q49(i, hm.L(90.0f), hm.L(90.0f));
-            df0 df0Var = this.b;
-            df0Var.setImageDrawable(q49Var);
-            df0Var.getImageReceiver().M(2);
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
+    }
+
+    public void set(y57 y57Var) {
+        s0c s0cVar = this.a;
+        s0cVar.e(y57Var);
+        if (isAttachedToWindow()) {
+            s0cVar.a();
         }
     }
 
-    public void setEmojiSize(int i) {
-        if (this.e != i) {
-            this.e = i;
-            updateColors();
-        }
+    public void setBackgroundHeight(int i) {
+        this.d = i;
     }
 
-    public void setEmojiStatic(int i) {
-        if (this.f != i) {
-            df0 df0Var = this.b;
-            df0Var.b();
-            this.f = i;
-            df0Var.setImageResource(i);
-        }
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c.setVisibility(8);
-        n86 n86Var = this.d;
-        n86Var.setText(charSequence);
-        n86Var.setMaxWidth(ei5.a(charSequence, n86Var.getPaint()));
-        n86Var.requestLayout();
-        updateColors();
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        int v0 = brb.v0(i, wqbVar);
-        n86 n86Var = this.c;
-        n86Var.setTextColor(v0);
-        int i2 = brb.Xc;
-        n86Var.setLinkTextColor(brb.v0(i2, wqbVar));
-        if (n86Var.getVisibility() != 0) {
-            i = brb.B6;
-        }
-        int v02 = brb.v0(i, wqbVar);
-        n86 n86Var2 = this.d;
-        n86Var2.setTextColor(v02);
-        n86Var2.setLinkTextColor(brb.v0(i2, wqbVar));
-        int i3 = this.e;
-        this.b.setLayoutParams(dve.t(i3, i3, 17, 0, n86Var.getVisibility() == 0 ? 0 : 9, 0, 9));
+    public void setOnTopicClickListener(gfc gfcVar) {
+        this.b = gfcVar;
     }
 }

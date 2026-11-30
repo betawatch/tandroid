@@ -1,65 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q17 implements Runnable {
+public final /* synthetic */ class q17 implements NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public /* synthetic */ q17(byte b, long j) {
+    public /* synthetic */ q17(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
         this.a = b;
-        this.b = j;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
         byte b = this.a;
-        long j = this.b;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
         switch (b) {
             case 0:
-                JniCommon.nativeReleaseRef(j);
-                break;
-            case 1:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(zv1.ha(j));
-                    break;
-                }
-                break;
-            case 2:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(zv1.ha(j));
-                    break;
-                }
-                break;
-            case 3:
-                gh8.d.remove(Long.valueOf(j));
-                break;
-            case 4:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    S3.presentFragment(new ProfileActivity(bundle, null));
-                    break;
-                }
-                break;
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
             default:
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(zv1.ha(j));
-                    break;
-                }
-                break;
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
         }
     }
 }

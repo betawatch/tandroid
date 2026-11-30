@@ -1,348 +1,202 @@
 // default package
 
-import android.net.Uri;
-import android.os.Handler;
-import android.os.SystemClock;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class uc3 implements kc6 {
-    public static final lb3 N = new lb3((byte) 14);
-    public kq5 E;
-    public kq5 F;
-    public kq5 G;
-    public kq5 H;
-    public Uri I;
-    public zi5 J;
-    public Uri K;
-    public boolean L;
-    public final jcd a;
-    public final hj5 b;
-    public final iaf c;
-    public kq f;
-    public oz6 h;
-    public Handler n;
-    public aj5 r;
-    public tb3 s;
-    public dj5 w;
-    public q08 x;
-    public oi5 y;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap d = new HashMap();
-    public long M = -9223372036854775807L;
+public final class uc3 implements gt7 {
+    public final ft7 a;
+    public final long b;
+    public final long c;
+    public final lfb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    public uc3(jcd jcdVar, iaf iafVar, hj5 hj5Var) {
-        this.a = jcdVar;
-        this.b = hj5Var;
-        this.c = iafVar;
-    }
-
-    @Override // kc6
-    public final void R0(nc6 nc6Var, long j, long j2, int i) {
-        s08 s08Var = (s08) nc6Var;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        if (i != 0) {
-            v4b v4bVar = s08Var.d;
-            hc6Var.d = v4bVar.c;
-            hc6Var.e = v4bVar.d;
-            hc6Var.f = j2;
-            hc6Var.g = v4bVar.b;
-        }
-        this.f.v(new ic6(hc6Var), s08Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-    }
-
-    public final void a(List list, boolean z) {
-        for (int i = 0; i < list.size(); i++) {
-            kj5 kj5Var = (kj5) list.get(i);
-            tc3 tc3Var = new tc3(this, kj5Var, z);
-            xcc it = wq5.q(kj5Var.b.values()).iterator();
-            while (it.hasNext()) {
-                this.d.put((Uri) it.next(), tc3Var);
-            }
-        }
-    }
-
-    public final zi5 b(Uri uri, boolean z) {
-        HashMap hashMap = this.d;
-        tc3 tc3Var = (tc3) hashMap.get(uri);
-        if (tc3Var == null) {
-            return null;
-        }
-        zi5 b = tc3Var.b(uri);
-        if (b != null && z) {
-            h(uri, false);
-            tc3 tc3Var2 = (tc3) hashMap.get(uri);
-            tc3Var2.getClass();
-            HashMap hashMap2 = tc3Var2.b;
-            kze.p(hashMap2.containsKey(uri));
-            sc3 sc3Var = (sc3) hashMap2.get(uri);
-            sc3Var.getClass();
-            if (!sc3Var.x) {
-                kze.p(hashMap2.containsKey(uri));
-                sc3 sc3Var2 = (sc3) hashMap2.get(uri);
-                sc3Var2.getClass();
-                sc3Var2.x = true;
-                zi5 b2 = tc3Var2.b(uri);
-                if (b2 != null && !b2.o) {
-                    tc3Var2.e(uri, true);
-                }
-            }
-        }
-        return b;
-    }
-
-    public final kq5 c(int i) {
-        if (i == 0) {
-            return this.E;
-        }
-        if (i == 1) {
-            return this.F;
-        }
-        if (i == 2) {
-            return this.G;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.H;
-    }
-
-    @Override // kc6
-    public final lc6 c2(nc6 nc6Var, long j, long j2, IOException iOException, int i) {
-        long min;
-        s08 s08Var = (s08) nc6Var;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        v4b v4bVar = s08Var.d;
-        hc6Var.d = v4bVar.c;
-        hc6Var.e = v4bVar.d;
-        hc6Var.f = j2;
-        hc6Var.g = v4bVar.b;
-        ic6 ic6Var = new ic6(hc6Var);
-        byte b = s08Var.c;
-        this.c.getClass();
-        Throwable th = iOException;
-        while (true) {
-            if (th == null) {
-                min = Math.min((i - 1) * 1000, 5000);
-                break;
-            }
-            if ((th instanceof q08) || (th instanceof FileNotFoundException) || (th instanceof ek5) || (th instanceof pc6) || ((th instanceof s83) && ((s83) th).a == 2008)) {
-                break;
-            }
-            th = th.getCause();
-        }
-        min = -9223372036854775807L;
-        boolean z = min == -9223372036854775807L;
-        this.f.s(ic6Var, b, iOException, z);
-        return z ? oz6.E : new lc6(0, min);
-    }
-
-    public final Uri d(Uri uri) {
-        vi5 vi5Var;
-        zi5 zi5Var = this.J;
-        if (zi5Var == null || !zi5Var.v.e || (vi5Var = (vi5) zi5Var.t.get(uri)) == null) {
-            return uri;
-        }
-        Uri.Builder buildUpon = uri.buildUpon();
-        buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(vi5Var.b));
-        int i = vi5Var.c;
-        if (i != -1) {
-            buildUpon.appendQueryParameter("_HLS_part", String.valueOf(i));
-        }
-        return buildUpon.build();
-    }
-
-    public final boolean e(long j, Uri uri) {
-        tc3 tc3Var = (tc3) this.d.get(uri);
-        if (tc3Var != null) {
-            return tc3Var.c(j, uri);
-        }
-        return false;
-    }
-
-    public final boolean f(kj5 kj5Var, long j) {
-        tc3 tc3Var = (tc3) this.d.get(kj5Var.b());
-        if (tc3Var == null) {
-            return false;
-        }
-        Iterator it = tc3Var.b.values().iterator();
-        boolean z = true;
-        while (it.hasNext()) {
-            z &= j <= ((sc3) it.next()).r;
-        }
-        return z;
-    }
-
-    @Override // kc6
-    public final void f0(nc6 nc6Var, long j, long j2) {
-        dj5 dj5Var;
-        s08 s08Var = (s08) nc6Var;
-        ej5 ej5Var = (ej5) s08Var.f;
-        boolean z = ej5Var instanceof zi5;
-        if (z) {
-            String str = ej5Var.a;
-            dj5 dj5Var2 = dj5.o;
-            Uri parse = Uri.parse(str);
-            mp4 mp4Var = new mp4();
-            mp4Var.a = "0";
-            mp4Var.r = hi7.n("application/x-mpegURL");
-            List singletonList = Collections.singletonList(new cj5(parse, new np4(mp4Var), null, null, null, null, null, null));
-            List list = Collections.EMPTY_LIST;
-            dj5Var = new dj5("", list, singletonList, list, list, list, list, null, null, false, Collections.EMPTY_MAP, list, null);
+    public uc3(lfb lfbVar, long j, long j2, long j3, long j4, boolean z) {
+        yye.f(j >= 0 && j2 > j);
+        this.d = lfbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 == j2 - j || z) {
+            this.f = j4;
+            this.e = (byte) 4;
         } else {
-            dj5Var = (dj5) ej5Var;
+            this.e = (byte) 0;
         }
-        this.w = dj5Var;
-        o98 o98Var = new o98(dj5Var);
-        try {
-            o98Var.d();
-            this.E = (kq5) o98Var.f;
-            this.F = o98Var.c(1);
-            this.G = o98Var.c(2);
-            this.H = o98Var.c(3);
-            pk4 pk4Var = this.w.n;
-            if (pk4Var != null) {
-                jcd jcdVar = this.a;
-                tp9 tp9Var = new tp9((Object) this, (byte) 26);
-                tb3 tb3Var = this.s;
-                tb3Var.getClass();
-                oi5 oi5Var = new oi5(jcdVar, this, tp9Var, tb3Var);
-                this.y = oi5Var;
-                Uri uri = (Uri) pk4Var.b;
-                String str2 = (String) pk4Var.c;
-                kq kqVar = this.f;
-                if (str2 != null) {
-                    kze.p(oi5Var.h.contains(str2));
-                    oi5Var.l = str2;
-                }
-                oi5Var.k = true;
-                oi5Var.c(-9223372036854775807L);
-                g5b g5bVar = oi5Var.a;
-                ci4 ci4Var = new ci4((Object) oi5Var, (byte) 8);
-                g5bVar.d = uri;
-                g5bVar.e = ci4Var;
-                g5bVar.f = kqVar;
-                g5bVar.h = new xjb(new Handler(ifc.z(), null));
-                g5bVar.i = new oz6("SteeringManifestTracker");
-                g5bVar.j = true;
-                g5bVar.b();
-            }
-            this.I = ((kj5) this.E.get(0)).b();
-            this.e.add(new rc3(this));
-            a(this.E, true);
-            a(this.F, false);
-            a(this.G, false);
-            a(this.H, false);
-            hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-            v4b v4bVar = s08Var.d;
-            hc6Var.d = v4bVar.c;
-            hc6Var.e = v4bVar.d;
-            hc6Var.f = j2;
-            hc6Var.g = v4bVar.b;
-            ic6 ic6Var = new ic6(hc6Var);
-            tc3 tc3Var = (tc3) this.d.get(this.I);
-            tc3Var.getClass();
-            if (z) {
-                Uri uri2 = s08Var.d.c;
-                HashMap hashMap = tc3Var.b;
-                kze.p(hashMap.containsKey(uri2));
-                sc3 sc3Var = (sc3) hashMap.get(uri2);
-                sc3Var.getClass();
-                sc3Var.d((zi5) ej5Var, ic6Var);
-            } else {
-                tc3Var.e(this.I, false);
-            }
-            this.c.getClass();
-            this.f.p(ic6Var, 4);
-        } catch (q08 e) {
-            this.x = e;
-        }
+        this.a = new ft7();
     }
 
-    public final boolean g(Uri uri) {
-        byte b;
-        tc3 tc3Var = (tc3) this.d.get(uri);
-        if (tc3Var == null) {
-            return false;
+    @Override // gt7
+    public final k1a C() {
+        if (this.f != 0) {
+            return new tc3(this);
         }
-        HashMap hashMap = tc3Var.b;
-        kze.p(hashMap.containsKey(uri));
-        sc3 sc3Var = (sc3) hashMap.get(uri);
-        sc3Var.getClass();
-        if (sc3Var.e == null) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long max = Math.max(30000L, ifc.i0(sc3Var.e.u));
-        zi5 zi5Var = sc3Var.e;
-        return zi5Var.o || (b = zi5Var.d) == 2 || b == 1 || sc3Var.f + max > elapsedRealtime;
+        return null;
     }
 
-    public final void h(Uri uri, boolean z) {
-        if (uri.equals(this.I)) {
-            return;
-        }
-        HashMap hashMap = this.d;
-        tc3 tc3Var = (tc3) hashMap.get(uri);
-        boolean z2 = false;
-        if (tc3Var != null ? tc3Var.c : false) {
-            zi5 zi5Var = this.J;
-            if (zi5Var == null || !zi5Var.o) {
-                tc3 tc3Var2 = (tc3) hashMap.get(uri);
-                tc3Var2.getClass();
-                zi5 b = tc3Var2.b(uri);
-                if (b != null && b.o) {
-                    z2 = true;
-                }
-                if (!z2 && z) {
-                    tc3Var2.d(uri, d(uri));
-                    this.K = uri;
-                    return;
-                }
-                this.I = uri;
-                if (!z2) {
-                    tc3Var2.d(uri, d(uri));
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    @Override // gt7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long p(lb3 lb3Var) {
+        long j;
+        ft7 ft7Var;
+        ?? r14;
+        long j2;
+        long j3;
+        ft7 ft7Var2;
+        long j4;
+        long j5;
+        byte b = this.e;
+        long j6 = this.c;
+        ft7 ft7Var3 = this.a;
+        if (b == 0) {
+            j = 0;
+            ft7Var = ft7Var3;
+            long j7 = lb3Var.d;
+            this.h = j7;
+            this.e = (byte) 1;
+            long j8 = j6 - 65307;
+            if (j8 > j7) {
+                return j8;
+            }
+            r14 = 0;
+        } else if (b != 1) {
+            if (b == 2) {
+                long j9 = this.r;
+                long j10 = this.s;
+                if (j9 == j10) {
+                    ft7Var2 = ft7Var3;
+                    j5 = -1;
+                    j4 = -1;
                 } else {
-                    this.J = b;
-                    this.r.v(b);
+                    long j11 = lb3Var.d;
+                    if (ft7Var3.b(lb3Var, j10)) {
+                        ft7Var3.a(lb3Var, false);
+                        lb3Var.f = 0;
+                        long j12 = this.n;
+                        long j13 = ft7Var3.b;
+                        long j14 = j12 - j13;
+                        j3 = 2;
+                        int i = ft7Var3.d + ft7Var3.e;
+                        if (0 > j14 || j14 >= 72000) {
+                            if (j14 < 0) {
+                                this.s = j11;
+                                this.x = j13;
+                            } else {
+                                this.r = lb3Var.d + i;
+                                this.w = j13;
+                            }
+                            long j15 = this.s;
+                            long j16 = this.r;
+                            if (j15 - j16 < 100000) {
+                                this.s = j16;
+                                ft7Var2 = ft7Var3;
+                                j4 = -1;
+                                j5 = j16;
+                            } else {
+                                ft7Var2 = ft7Var3;
+                                j4 = -1;
+                                j5 = xec.j((((j15 - j16) * j14) / (this.x - this.w)) + (lb3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
+                            }
+                        } else {
+                            ft7Var2 = ft7Var3;
+                            j5 = -1;
+                            j4 = -1;
+                        }
+                        if (j5 == j4) {
+                            return j5;
+                        }
+                        this.e = (byte) 3;
+                    } else {
+                        j5 = this.r;
+                        if (j5 == j11) {
+                            bv3.e("No ogg page can be found.");
+                            return 0L;
+                        }
+                        ft7Var2 = ft7Var3;
+                        j4 = -1;
+                    }
                 }
+                j3 = 2;
+                if (j5 == j4) {
+                }
+            } else {
+                if (b != 3) {
+                    if (b == 4) {
+                        return -1L;
+                    }
+                    wtb.g();
+                    return 0L;
+                }
+                ft7Var2 = ft7Var3;
+                j4 = -1;
+                j3 = 2;
+            }
+            ft7 ft7Var4 = ft7Var2;
+            long j17 = j4;
+            while (true) {
+                ft7Var4.b(lb3Var, j17);
+                ft7Var4.a(lb3Var, false);
+                if (ft7Var4.b > this.n) {
+                    lb3Var.f = 0;
+                    this.e = (byte) 4;
+                    return -(this.w + j3);
+                }
+                lb3Var.m(ft7Var4.d + ft7Var4.e, false);
+                this.r = lb3Var.d;
+                this.w = ft7Var4.b;
+                j17 = -1;
+            }
+        } else {
+            j = 0;
+            ft7Var = ft7Var3;
+            r14 = 0;
+        }
+        ft7Var.a = r14;
+        ft7Var.b = j;
+        ft7Var.c = r14;
+        ft7Var.d = r14;
+        ft7Var.e = r14;
+        if (!ft7Var.b(lb3Var, -1L)) {
+            throw new EOFException();
+        }
+        ft7Var.a(lb3Var, r14);
+        lb3Var.m(ft7Var.d + ft7Var.e, r14);
+        while (true) {
+            j2 = ft7Var.b;
+            if ((ft7Var.a & 4) == 4 || !ft7Var.b(lb3Var, -1L) || lb3Var.d >= j6 || !ft7Var.a(lb3Var, true)) {
+                break;
+            }
+            try {
+                lb3Var.m(ft7Var.d + ft7Var.e, false);
+            } catch (EOFException unused) {
             }
         }
+        this.f = j2;
+        this.e = (byte) 4;
+        return this.h;
     }
 
-    public final void i(Uri uri) {
-        tc3 tc3Var = (tc3) this.d.get(uri);
-        if (tc3Var != null) {
-            HashMap hashMap = tc3Var.b;
-            kze.p(hashMap.containsKey(uri));
-            sc3 sc3Var = (sc3) hashMap.get(uri);
-            sc3Var.getClass();
-            sc3Var.c.g();
-            IOException iOException = sc3Var.w;
-            if (iOException != null) {
-                throw iOException;
-            }
-        }
-    }
-
-    @Override // kc6
-    public final void w(nc6 nc6Var, long j, long j2, boolean z) {
-        s08 s08Var = (s08) nc6Var;
-        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
-        v4b v4bVar = s08Var.d;
-        hc6Var.d = v4bVar.c;
-        hc6Var.e = v4bVar.d;
-        hc6Var.f = j2;
-        hc6Var.g = v4bVar.b;
-        ic6 ic6Var = new ic6(hc6Var);
-        this.c.getClass();
-        this.f.o(ic6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    @Override // gt7
+    public final void p0(long j) {
+        this.n = xec.j(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 }

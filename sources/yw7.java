@@ -1,160 +1,165 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class yw7 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public ar1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class yw7 extends View {
+    public long E;
+    public float F;
+    public final int[] G;
+    public final float H;
+    public final xw7 a;
+    public final RectF b;
+    private final Path c;
+    public final m2b d;
+    public final lm e;
+    public final lm f;
+    public final gn h;
+    public final Paint n;
+    public final Paint r;
+    public final Drawable s;
+    public final jgb w;
+    public int x;
+    public boolean y;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
-    
-        if (r27.k != r27.l) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Canvas canvas, int i) {
-        float f;
-        Paint paint = this.b;
-        View view = this.c;
-        RectF rectF = this.f;
-        Paint paint2 = this.a;
-        int L = hm.L(110.0f);
-        int L2 = hm.L(rha.l1 ? 78.0f : 72.0f);
-        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - mk9.y(62.0f, 3, L);
-        int i2 = L / 2;
-        paint2.setColor(brb.w0(null, brb.d6, false));
-        int i3 = L2 / 2;
-        float f2 = measuredWidth + i2;
-        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
-        paint2.setColor(-69120);
-        float f3 = L + measuredWidth;
-        rectF.set(measuredWidth, i - i2, f3, r14 + L);
-        float f4 = this.g;
-        int e = (int) (f4 < 0.5f ? mk9.e(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
-        float f5 = e;
-        float f6 = 360 - (e << 1);
-        canvas.drawArc(rectF, f5, f6, true, paint);
-        canvas.drawArc(rectF, f5, f6, true, paint2);
-        int i4 = -16777216;
-        paint2.setColor(-16777216);
-        float f7 = 8.0f;
-        canvas.drawCircle(f2 - hm.L(8.0f), (L / 4) + r14, hm.L(8.0f), paint2);
+    public yw7(Context context, xw7 xw7Var, cl0 cl0Var) {
+        super(context);
+        this.b = new RectF();
+        this.c = new Path();
+        t43 t43Var = t43.h;
+        this.e = new lm(320L, this, t43Var);
+        this.f = new lm(320L, this, t43Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        this.G = new int[2];
+        this.H = 1.0f;
+        this.a = xw7Var;
+        g1f.a(this);
+        this.s = context.getResources().getDrawable(R.drawable.star).mutate();
+        jgb jgbVar = new jgb();
+        this.w = jgbVar;
+        jgbVar.a = cl0Var;
+        jgbVar.a();
+        gn gnVar = new gn(false, true, true);
+        this.h = gnVar;
+        gnVar.u(-9866632);
+        gnVar.w(gl.M(9.0f));
+        gnVar.setCallback(this);
+        gnVar.x(gl.o1("fonts/num.otf"));
+        gnVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        fn2 fn2Var = new fn2(R.drawable.star, 0);
+        fn2Var.I = 1.8f;
+        fn2Var.J = 1.8f;
+        setCount(0);
+        this.d = new m2b(1, 50);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = gl.M(38.0f);
+        float d = this.e.d(this.y);
+        float d2 = this.f.d(this.x > 0);
+        float width = (getWidth() - M) / 2.0f;
+        float height = (getHeight() - M) / 2.0f;
+        float width2 = (getWidth() + M) / 2.0f;
+        float height2 = (getHeight() + M) / 2.0f;
+        RectF rectF = this.b;
+        rectF.set(width, height, width2, height2);
+        int f = en2.f(d, -14670806, -548067);
+        Paint paint = this.n;
+        paint.setColor(f);
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        jgb jgbVar = this.w;
+        jgbVar.setBounds(i, i2, i3, i4);
+        jgbVar.g.setColor(f);
+        jgbVar.invalidateSelf();
+        jgbVar.draw(canvas);
+        int M2 = gl.M(20.0f);
+        int width3 = (getWidth() - M2) / 2;
+        int height3 = (getHeight() - M2) / 2;
+        int width4 = (getWidth() + M2) / 2;
+        int height4 = (getHeight() + M2) / 2;
+        Drawable drawable = this.s;
+        drawable.setBounds(width3, height3, width4, height4);
+        drawable.draw(canvas);
         canvas.save();
-        float f8 = 20.0f;
-        canvas.translate(f3 + hm.L(20.0f), i - hm.L(25.0f));
-        int i5 = 0;
-        for (int i6 = 3; i5 < i6; i6 = 3) {
-            Path path = this.j;
-            float f9 = f7;
-            if (path != null) {
-                f = f8;
-            } else {
-                f = f8;
-                path = new Path();
-                this.j = path;
-            }
-            path.reset();
-            boolean z = this.k;
-            this.l = z;
-            Path path2 = this.j;
-            if (z) {
-                path2.moveTo(0.0f, hm.L(50.0f));
-                this.j.lineTo(0.0f, hm.L(24.0f));
-                rectF.set(0.0f, 0.0f, hm.L(42.0f), hm.L(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(hm.L(42.0f), hm.L(50.0f));
-                this.j.lineTo(hm.L(35.0f), hm.L(43.0f));
-                this.j.lineTo(hm.L(28.0f), hm.L(50.0f));
-                this.j.lineTo(hm.L(21.0f), hm.L(43.0f));
-                this.j.lineTo(hm.L(14.0f), hm.L(50.0f));
-                this.j.lineTo(hm.L(7.0f), hm.L(43.0f));
-            } else {
-                path2.moveTo(0.0f, hm.L(43.0f));
-                this.j.lineTo(0.0f, hm.L(24.0f));
-                rectF.set(0.0f, 0.0f, hm.L(42.0f), hm.L(24.0f));
-                this.j.arcTo(rectF, 180.0f, 180.0f, false);
-                this.j.lineTo(hm.L(42.0f), hm.L(43.0f));
-                this.j.lineTo(hm.L(35.0f), hm.L(50.0f));
-                this.j.lineTo(hm.L(28.0f), hm.L(43.0f));
-                this.j.lineTo(hm.L(21.0f), hm.L(50.0f));
-                this.j.lineTo(hm.L(14.0f), hm.L(43.0f));
-                this.j.lineTo(hm.L(7.0f), hm.L(50.0f));
-            }
-            this.j.close();
-            canvas.drawPath(this.j, paint);
-            if (i5 == 0) {
-                paint2.setColor(-90112);
-            } else if (i5 == 1) {
-                paint2.setColor(-85326);
-            } else {
-                paint2.setColor(-16720161);
-            }
-            canvas.drawPath(this.j, paint2);
-            paint2.setColor(-1);
-            rectF.set(hm.L(f9), hm.L(14.0f), hm.L(f), hm.L(28.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(hm.L(24.0f), hm.L(14.0f), hm.L(36.0f), hm.L(28.0f));
-            canvas.drawOval(rectF, paint2);
-            paint2.setColor(i4);
-            rectF.set(hm.L(14.0f), hm.L(18.0f), hm.L(19.0f), hm.L(24.0f));
-            canvas.drawOval(rectF, paint2);
-            rectF.set(hm.L(30.0f), hm.L(18.0f), hm.L(35.0f), hm.L(24.0f));
-            canvas.drawOval(rectF, paint2);
-            canvas.translate(hm.L(62.0f), 0.0f);
-            i5++;
-            f7 = f9;
-            f8 = f;
-            i4 = -16777216;
-        }
+        this.c.rewind();
+        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        float S1 = gl.S1(5.0f, 15.0f, d);
+        m2b m2bVar = this.d;
+        m2bVar.h = S1;
+        m2bVar.g(rectF);
+        m2bVar.d();
+        m2bVar.b(canvas, -1, gl.S1(0.5f, 1.0f, d));
+        invalidate();
         canvas.restore();
-        if (this.h >= 1.0f) {
-            this.d.run();
+        if (d2 > 0.0f) {
+            float M3 = gl.M(12.0f);
+            float M4 = gl.M(6.0f);
+            gn gnVar = this.h;
+            float max = Math.max(M3, gnVar.c() + M4);
+            float i5 = gnVar.i() * this.H * d2;
+            canvas.save();
+            RectF rectF2 = gl.P;
+            rectF2.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+            canvas.scale(i5, i5, rectF2.centerX(), rectF2.centerY());
+            rectF2.inset(-gl.M(2.0f), -gl.M(2.0f));
+            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
+            rectF2.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
+            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
+            canvas.translate(((max - gnVar.c()) / 2.0f) + rectF2.left, gl.M(6.33f));
+            gnVar.u(en2.f(d, -9866632, -1));
+            gnVar.draw(canvas);
+            canvas.restore();
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        if (j > 17) {
-            j = 17;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.c(this);
+    }
+
+    public void setCount(int i) {
+        this.x = i;
+        gn gnVar = this.h;
+        if (i > 50000) {
+            gnVar.t(gl.p0(i, 0), true, true);
+        } else {
+            gnVar.t(sc6.E(i, ','), true, true);
         }
-        float f10 = this.g;
-        if (f10 >= 1.0f) {
-            this.g = 0.0f;
-            f10 = 0.0f;
+        invalidate();
+        requestLayout();
+    }
+
+    public void setFilled(boolean z) {
+        if (this.y == z) {
+            return;
         }
-        float f11 = j;
-        float f12 = (f11 / 400.0f) + f10;
-        this.g = f12;
-        if (f12 > 1.0f) {
-            this.g = 1.0f;
-        }
-        float f13 = (f11 / 2000.0f) + this.h;
-        this.h = f13;
-        if (f13 > 1.0f) {
-            this.h = 1.0f;
-        }
-        float f14 = (f11 / 200.0f) + this.i;
-        this.i = f14;
-        if (f14 >= 1.0f) {
-            this.k = !this.k;
-            this.i = 0.0f;
-        }
-        view.invalidate();
+        this.y = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.h == drawable || super.verifyDrawable(drawable);
     }
 }

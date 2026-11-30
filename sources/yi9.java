@@ -1,63 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yi9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qj9 b;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ yi9(qj9 qj9Var, byte b) {
-        this.a = b;
-        this.b = qj9Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class yi9 implements p32 {
+    public final /* synthetic */ s12 a;
+    public final /* synthetic */ gj9 b;
+
+    public yi9(gj9 gj9Var, s12 s12Var) {
+        this.b = gj9Var;
+        this.a = s12Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qj9 qj9Var = this.b;
-        switch (b) {
-            case 0:
-                qj9Var.G0();
-                break;
-            case 1:
-                if (qj9Var.L0 != 0) {
-                    qj9Var.b0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (qj9Var.L0 != 1) {
-                    qj9Var.i0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 3:
-                if (qj9Var.L0 != 2) {
-                    qj9Var.w0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                qj9Var.n0();
-                break;
-            case 5:
-                qj9Var.w0(2147483646, 0, true);
-                r87 r87Var = qj9Var.P0;
-                if (r87Var != null) {
-                    r87Var.f(false);
-                    qj9Var.P0 = null;
-                    break;
-                }
-                break;
-            default:
-                qj9Var.w0(0, 0, false);
-                r87 r87Var2 = qj9Var.P0;
-                if (r87Var2 != null) {
-                    r87Var2.f(true);
-                    qj9Var.P0 = null;
-                    break;
-                }
-                break;
+    @Override // p32
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        boolean isEmpty = arrayList.isEmpty();
+        gj9 gj9Var = this.b;
+        if (!isEmpty) {
+            gj9Var.Q.a2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            xk9 xk9Var = gj9Var.Q;
+            y57 y57Var = (y57) arrayList3.get(0);
+            xk9Var.getClass();
+            if (y57Var != null && y57Var.F0() != null) {
+                TLRPC.Document F0 = y57Var.F0();
+                TLRPC.Message message = y57Var.k;
+                xk9Var.b2(F0, message != null ? message.attachPath : null);
+            }
         }
+        this.a.a(true);
+    }
+
+    @Override // p32
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // p32
+    public final void R() {
+    }
+
+    @Override // p32
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

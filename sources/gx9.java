@@ -1,24 +1,27 @@
 // default package
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class gx9 {
+    public static final gx9 a;
+    public static final gx9 b;
+    public static final /* synthetic */ gx9[] c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class gx9 implements hx9 {
-    public final ScrollFeedbackProvider a;
-
-    public gx9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    static {
+        gx9 gx9Var = new gx9("LINE", 0);
+        a = gx9Var;
+        gx9 gx9Var2 = new gx9("TAB", 1);
+        b = gx9Var2;
+        c = new gx9[]{gx9Var, gx9Var2};
     }
 
-    @Override // hx9
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public static gx9 valueOf(String str) {
+        return (gx9) Enum.valueOf(gx9.class, str);
     }
 
-    @Override // hx9
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public static gx9[] values() {
+        return (gx9[]) c.clone();
     }
 }

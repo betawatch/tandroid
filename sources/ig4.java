@@ -1,90 +1,93 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ig4 extends ka {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public class ig4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public kqb s;
+    public String w;
 
-    public static ig4 b(int i, String str, boolean z) {
-        ig4 ig4Var = new ig4(4, false);
-        ig4Var.k = i;
-        ig4Var.d = str;
-        ig4Var.l = z;
-        return ig4Var;
+    public ig4(int i) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(gl.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(gl.M(i < 0 ? 12.0f : i));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ig4 c(int i, String str, String str2, boolean z) {
-        ig4 ig4Var = new ig4(1, false);
-        ig4Var.g = z;
-        ig4Var.d = str;
-        ig4Var.i = str2;
-        ig4Var.j = i;
-        return ig4Var;
-    }
-
-    public static ig4 d(String str) {
-        ig4 ig4Var = new ig4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        ig4Var.d = str;
-        return ig4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || ig4.class != obj.getClass()) {
-                return false;
-            }
-            ig4 ig4Var = (ig4) obj;
-            int i = this.a;
-            if (i != ig4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, ig4Var.d) || !TextUtils.equals(this.e, ig4Var.e)) {
-                    return false;
-                }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, ig4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != ig4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != ig4Var.h || !TextUtils.equals(this.i, ig4Var.i) || this.j != ig4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = ig4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = ig4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != ig4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
-            }
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
-        return true;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        if (this.n) {
+            this.f = pqb.v0(this.r, this.s);
+        }
+        int i6 = this.f;
+        if (i6 == 0) {
+            i6 = paint.getColor();
+        }
+        Paint paint2 = this.b;
+        paint2.setColor(i6);
+        int i7 = gl.B(i6) > 0.721f ? -16777216 : -1;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i7);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + gl.M(2.0f);
+        float M2 = (i4 - this.e) + gl.M(1.0f);
+        RectF rectF = gl.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = gl.M(4.4f);
+        rectF.inset(gl.M(-4.0f), gl.M(this.h == 8 ? -3.66f : -2.33f));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (gl.M(10.0f) + this.d);
+    }
+
+    public ig4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(gl.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(gl.M(10.0f));
     }
 }

@@ -1,60 +1,49 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.EditText;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r82 implements ViewTreeObserver.OnGlobalFocusChangeListener {
+public final /* synthetic */ class r82 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ z82 b;
 
-    public /* synthetic */ r82(Object obj, byte b) {
+    public /* synthetic */ r82(z82 z82Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = z82Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalFocusChangeListener
-    public final void onGlobalFocusChanged(View view, View view2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = false;
-        z = false;
-        Object obj = this.b;
+        z82 z82Var = this.b;
         switch (b) {
             case 0:
-                ((y82) obj).e0();
+                z82Var.h.requestFocus();
                 break;
             case 1:
-                r87 r87Var = (r87) obj;
-                if (!r87Var.t0 && (view2 instanceof EditText)) {
-                    hm.t1(r87Var.S);
-                    hm.d3(new d87(r87Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
-                    break;
-                }
+                z82Var.h.setFocusableInTouchMode(true);
                 break;
             case 2:
-                ((qj9) obj).B0();
+                z82Var.finishFragment();
                 break;
             case 3:
-                hl9 hl9Var = (hl9) obj;
-                if (view2 != null && hl9Var.G(view2) != null) {
-                    z = true;
-                }
-                hl9Var.i3 = z;
-                if (view2 instanceof vi9) {
-                    hl9Var.T3 = (vi9) view2;
+                if (z82Var.Q && !z82Var.P) {
+                    z82Var.P = true;
+                    ep7.e().k(99, 512);
+                    z82Var.c.setVisibility(0);
+                    z82Var.c.setLayerType(2, null);
+                    z82Var.h0(z82Var.R.e);
+                    z82Var.R.a(true, true);
                     break;
                 }
                 break;
+            case 4:
+                n01.u(z82Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                n01.u(z82Var.getParentActivity(), sc6.M0(2131752373, null));
+                break;
             default:
-                po9 po9Var = (po9) obj;
-                po9Var.z();
-                ro9 ro9Var = po9Var.w;
-                if (ro9Var != null) {
-                    ro9Var.invalidate();
-                    break;
-                }
+                z82Var.c0(false);
                 break;
         }
     }

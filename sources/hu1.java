@@ -1,73 +1,27 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hu1 extends so {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ gu1 c;
+public final class hu1 implements rd7 {
+    public final /* synthetic */ fq1 a;
+    public final /* synthetic */ cv1 b;
+    public final /* synthetic */ mu1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hu1(gu1 gu1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = gu1Var;
-                super("progress", (byte) 0);
-                break;
-            case 2:
-                this.c = gu1Var;
-                super("alpha", (byte) 0);
-                break;
-            default:
-                this.c = gu1Var;
-                break;
-        }
+    public hu1(mu1 mu1Var, fq1 fq1Var, cv1 cv1Var) {
+        this.c = mu1Var;
+        this.a = fq1Var;
+        this.b = cv1Var;
     }
 
-    @Override // so
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        gu1 gu1Var = this.c;
-        switch (b) {
-            case 0:
-                ((o67) obj).e = f;
-                View view = gu1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ((o67) obj).g = f;
-                View view2 = gu1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((o67) obj).f = f;
-                View view3 = gu1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // rd7
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((o67) obj).e);
-            case 1:
-                return Float.valueOf(((o67) obj).g);
-            default:
-                return Float.valueOf(((o67) obj).f);
-        }
+    @Override // rd7
+    public final void l(boolean z) {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }

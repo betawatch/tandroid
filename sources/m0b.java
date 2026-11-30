@@ -1,87 +1,61 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m0b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ my0[] b;
-    public final /* synthetic */ long c;
+public final /* synthetic */ class m0b implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ zec c;
+    public final /* synthetic */ d51 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ nx0[] f;
 
-    public /* synthetic */ m0b(my0[] my0VarArr, long j, byte b) {
-        this.a = b;
-        this.b = my0VarArr;
-        this.c = j;
+    public /* synthetic */ m0b(boolean[] zArr, zec zecVar, d51 d51Var, EditTextBoldCursor editTextBoldCursor, nx0[] nx0VarArr) {
+        this.b = zArr;
+        this.c = zecVar;
+        this.d = d51Var;
+        this.e = editTextBoldCursor;
+        this.f = nx0VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        long j = this.c;
-        my0[] my0VarArr = this.b;
+        nx0[] nx0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        d51 d51Var = this.d;
+        zec zecVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                my0VarArr[0].dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(zv1.ha(j));
-                    break;
-                }
-                break;
-            case 1:
-                my0VarArr[0].dismiss();
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(new cc(j));
-                    break;
-                }
-                break;
-            case 2:
-                my0VarArr[0].dismiss();
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    S3.presentFragment(ProfileActivity.S2(j));
-                    break;
-                }
-                break;
-            case 3:
-                my0VarArr[0].dismiss();
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(ProfileActivity.S2(j));
-                    break;
-                }
-                break;
-            case 4:
-                my0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    S5.presentFragment(ProfileActivity.S2(j));
-                    break;
-                }
-                break;
-            case 5:
-                my0VarArr[0].dismiss();
-                e S6 = LaunchActivity.S();
-                if (S6 != null) {
-                    S6.presentFragment(zv1.ha(j));
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    d51Var.setLoading(true);
+                    zecVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new o0b(editTextBoldCursor, nx0VarArr, (byte) 2));
                     break;
                 }
                 break;
             default:
-                my0 my0Var = my0VarArr[0];
-                if (my0Var != null) {
-                    my0Var.dismiss();
-                }
-                e S7 = LaunchActivity.S();
-                if (S7 != null) {
-                    S7.presentFragment(zv1.ha(j));
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    d51Var.setLoading(true);
+                    zecVar.a(0L, new dva(zArr, editTextBoldCursor, nx0VarArr, (byte) 7));
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ m0b(boolean[] zArr, zec zecVar, EditTextBoldCursor editTextBoldCursor, d51 d51Var, nx0[] nx0VarArr) {
+        this.b = zArr;
+        this.c = zecVar;
+        this.e = editTextBoldCursor;
+        this.d = d51Var;
+        this.f = nx0VarArr;
     }
 }

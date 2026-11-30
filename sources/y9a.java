@@ -4,19 +4,19 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class y9a implements RequestDelegate {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ aaa b;
+    public final /* synthetic */ TLRPC.TL_stickers_createStickerSet a;
+    public final /* synthetic */ z9a b;
 
-    public y9a(aaa aaaVar, String str) {
-        this.b = aaaVar;
-        this.a = str;
+    public y9a(z9a z9aVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = z9aVar;
+        this.a = tL_stickers_createStickerSet;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hm.c3(new op9(this, this.a, (byte) 27));
+        gl.d3(new rr8(this, tL_error, this.a, tLObject));
     }
 }

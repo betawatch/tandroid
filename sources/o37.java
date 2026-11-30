@@ -1,15 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.ActionProvider;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class o37 {
-    public final TLRPC.Document a;
-    public final Object b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class o37 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public ui4 b;
 
-    public o37(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    public o37(r37 r37Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
+    }
+
+    @Override // android.view.ActionProvider.VisibilityListener
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        ui4 ui4Var = this.b;
+        if (ui4Var != null) {
+            j37 j37Var = ((n37) ui4Var.b).n;
+            j37Var.h = true;
+            j37Var.p(true);
+        }
     }
 }

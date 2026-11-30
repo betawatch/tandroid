@@ -1,171 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class yp4 implements mi8 {
-    public final mi8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-    public yp4(zi8 zi8Var, mi8 mi8Var) {
-        this.a = mi8Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class yp4 extends FrameLayout implements b94, hqb {
+    public ShapeDrawable a;
+    public final kqb b;
+    public final m5b c;
+    public final TextView d;
+    public final fm0 e;
+
+    public yp4(Context context, kqb kqbVar) {
+        super(context);
+        this.e = new fm0(0, this, t43.h, 380L, false);
+        this.b = kqbVar;
+        m5b m5bVar = new m5b(kqbVar, context, false);
+        this.c = m5bVar;
+        addView(m5bVar, que.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 10.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setSingleLine();
+        addView(textView, que.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
+        updateColors();
     }
 
-    @Override // mi8
-    public final void A(int i, ni8 ni8Var, ni8 ni8Var2) {
-        this.a.A(i, ni8Var, ni8Var2);
+    public final void a(boolean z, boolean z2) {
+        if (z && this.a == null) {
+            this.a = pqb.b0(gl.M(10.0f), en2.o(pqb.v0(pqb.Nl, this.b), 25));
+        }
+        fm0 fm0Var = this.e;
+        if (fm0Var.f != z || z2) {
+            fm0Var.a(z, z2);
+        }
     }
 
-    @Override // mi8
-    public final void B(lv6 lv6Var) {
-        this.a.B(lv6Var);
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.Nl));
     }
 
-    @Override // mi8
-    public final void C(lv6 lv6Var) {
-        this.a.C(lv6Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            fm0 fm0Var = this.e;
+            if (fm0Var.e > 0.0f) {
+                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
+                lr3.b(canvas, this.a, gl.S1(0.9f, 1.0f, fm0Var.e));
+            }
+        }
+        super.dispatchDraw(canvas);
     }
 
-    @Override // mi8
-    public final void D(cvb cvbVar, int i) {
-        this.a.D(cvbVar, i);
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.e.f;
     }
 
-    @Override // mi8
-    public final void E(i74 i74Var) {
-        this.a.E(i74Var);
+    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.d.setText(tL_messages_stickerSet.set.short_name);
+        this.c.d(!tL_messages_stickerSet.documents.isEmpty() ? tL_messages_stickerSet.documents.get(0) : null, null, null, null, false, false);
     }
 
-    @Override // mi8
-    public final void F(i74 i74Var) {
-        this.a.F(i74Var);
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            shapeDrawable.setAlpha((int) (f * 255.0f));
+        }
+        invalidate();
     }
 
-    @Override // mi8
-    public final void G(bc9 bc9Var) {
-        this.a.G(bc9Var);
+    @Override // hqb
+    public final void updateColors() {
+        ShapeDrawable shapeDrawable = this.a;
+        kqb kqbVar = this.b;
+        if (shapeDrawable != null) {
+            pqb.A1(en2.o(pqb.v0(pqb.Nl, kqbVar), 25), shapeDrawable);
+            this.a.setAlpha((int) (this.e.e * 255.0f));
+            invalidate();
+        }
+        this.d.setTextColor(en2.o(pqb.v0(pqb.Nl, kqbVar), ep7.F3));
     }
 
-    @Override // mi8
-    public final void H(int i, boolean z) {
-        this.a.H(i, z);
-    }
-
-    @Override // mi8
-    public final void J(zh8 zh8Var) {
-        this.a.J(zh8Var);
-    }
-
-    @Override // mi8
-    public final void K(ki8 ki8Var) {
-        this.a.K(ki8Var);
-    }
-
-    @Override // mi8
-    public final void L(yh7 yh7Var) {
-        this.a.L(yh7Var);
-    }
-
-    @Override // mi8
-    public final void M(int i, int i2) {
-        this.a.M(i, i2);
-    }
-
-    @Override // mi8
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override // mi8
-    public final void a(ijc ijcVar) {
-        this.a.a(ijcVar);
-    }
-
-    @Override // mi8
-    public final void b(int i) {
-        this.a.b(i);
-    }
-
-    @Override // mi8
-    public final void c(li8 li8Var) {
-        this.a.c(li8Var);
-    }
-
-    @Override // mi8
-    public final void d(int i) {
-        this.a.d(i);
-    }
-
-    @Override // mi8
-    public final void e(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // mi8
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override // mi8
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override // mi8
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    @Override // mi8
-    public final void l(o00 o00Var) {
-        this.a.l(o00Var);
-    }
-
-    @Override // mi8
-    public final void m(d5c d5cVar) {
-        this.a.m(d5cVar);
-    }
-
-    @Override // mi8
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // mi8
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override // mi8
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override // mi8
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // mi8
-    public final void r(int i, dv6 dv6Var) {
-        this.a.r(i, dv6Var);
-    }
-
-    @Override // mi8
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override // mi8
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override // mi8
-    public final void x(u53 u53Var) {
-        this.a.x(u53Var);
-    }
-
-    @Override // mi8
-    public final void z(g5c g5cVar) {
-        this.a.z(g5cVar);
+    @Override // b94
+    public final void v0(float f, int i) {
     }
 }

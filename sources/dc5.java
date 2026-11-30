@@ -4,224 +4,82 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class dc5 extends View implements tqb {
-    public cb5 E;
-    public cb5 F;
-    public int G;
-    public float H;
-    public final /* synthetic */ ec5 I;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public final rc0 c;
-    public final gl0 d;
-    public final gl0 e;
-    public final Paint f;
-    public final Paint h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public final cb5[] y;
+public final class dc5 extends TextView {
+    public final Paint[] a;
+    public final /* synthetic */ e95 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc5(ec5 ec5Var, Context context) {
+    public dc5(e95 e95Var, Context context) {
         super(context);
-        this.I = ec5Var;
-        this.a = new ImageReceiver(null);
-        this.b = new ImageReceiver(null);
-        this.c = new rc0((wqb) null);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        this.y = new cb5[3];
-        this.G = -1;
-        this.H = 1.0f;
-        gl0 gl0Var = new gl0(9);
-        this.d = gl0Var;
-        gl0 gl0Var2 = new gl0(12);
-        this.e = gl0Var2;
-        gl0Var.a = hm.L(76.0f);
-        gl0Var.b = hm.L(92.0f);
-        gl0Var.b();
-        gl0Var2.a = hm.L(80.0f);
-        gl0Var2.b = hm.L(95.0f);
-        gl0Var2.b();
-        paint.setColor(co2.f(0.0f, brb.w0(null, brb.gh, false), brb.w0(null, brb.hh, false)));
-        paint.setAlpha(op7.m1);
-        paint2.setColor(co2.p(-16777216, op7.K1));
-    }
-
-    public final void a(boolean z) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        ld5 ld5Var = this.I.n0;
-        int i = (ld5Var.k || !((groupCallParticipant = ld5Var.h) == null || !groupCallParticipant.muted || groupCallParticipant.can_self_unmute)) ? 2 : ld5Var.e ? 1 : 0;
-        if (i == this.G) {
-            return;
-        }
-        this.G = i;
-        cb5[] cb5VarArr = this.y;
-        if (cb5VarArr[i] == null) {
-            cb5VarArr[i] = new cb5(i);
-            int i2 = this.G;
-            if (i2 == 2) {
-                cb5VarArr[i2].g = new LinearGradient(0.0f, 400.0f, 400.0f, 0.0f, new int[]{brb.w0(null, brb.Zh, false), brb.w0(null, brb.bi, false), brb.w0(null, brb.ai, false)}, (float[]) null, Shader.TileMode.CLAMP);
-            } else if (i2 == 1) {
-                cb5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{brb.w0(null, brb.wh, false), brb.w0(null, brb.yh, false)}, (float[]) null, Shader.TileMode.CLAMP);
-            } else {
-                cb5VarArr[i2].g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{brb.w0(null, brb.Ah, false), brb.w0(null, brb.zh, false)}, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = e95Var;
+        this.a = new Paint[e95Var.o1.length];
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i >= paintArr.length) {
+                return;
             }
+            paintArr[i] = new Paint(1);
+            i++;
         }
-        cb5 cb5Var = cb5VarArr[this.G];
-        cb5 cb5Var2 = this.E;
-        if (cb5Var != cb5Var2) {
-            this.F = cb5Var2;
-            this.E = cb5Var;
-            if (cb5Var2 == null || !z) {
-                this.H = 1.0f;
-                this.F = null;
-            } else {
-                this.H = 0.0f;
-            }
-        }
-        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override // android.view.View
+    @Override // android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
-        cb5 cb5Var;
-        float f;
-        cb5 cb5Var2;
+        int i;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        e95 e95Var = this.b;
+        int i2 = e95Var.q1;
+        Paint[] paintArr = this.a;
+        paintArr[i2].setAlpha(ep7.d4);
+        canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1]);
+        float f = e95Var.p1;
+        if (f > 0.0f && (i = e95Var.q1 + 1) < paintArr.length) {
+            paintArr[i].setAlpha((int) (f * 255.0f));
+            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1 + 1]);
+        }
         super.onDraw(canvas);
-        RectF rectF = hm.P;
-        ac5 ac5Var = this.I.a;
-        rectF.set(ac5Var.getX() + ac5Var.P, ac5Var.getY() + ac5Var.O, (ac5Var.getX() + ac5Var.getMeasuredWidth()) - ac5Var.P, ac5Var.getY() + ac5Var.getMeasuredHeight() + ac5Var.O);
-        float f2 = rectF.left;
-        float f3 = rectF.top;
-        float width = rectF.width();
-        float height = rectF.height();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(f2, f3, width, height);
-        imageReceiver.q0((int) ac5Var.b);
-        imageReceiver.h(canvas, null);
-        float f4 = ac5Var.b;
-        canvas.drawRoundRect(rectF, f4, f4, this.h);
-        float f5 = this.r;
-        float f6 = this.n;
-        if (f5 != f6) {
-            float f7 = this.s;
-            float f8 = (16.0f * f7) + f6;
-            this.n = f8;
-            if (f7 > 0.0f) {
-                if (f8 > f5) {
-                    this.n = f5;
-                }
-                f5 = f8;
-            } else {
-                if (f8 < f5) {
-                    this.n = f5;
-                }
-                f5 = f8;
-            }
-        } else {
-            f5 = f6;
-        }
-        float f9 = this.H;
-        if (f9 != 1.0f) {
-            if (this.F != null) {
-                f9 += 0.07272727f;
-                this.H = f9;
-            }
-            if (f9 >= 1.0f) {
-                this.H = 1.0f;
-                this.F = null;
-            }
-        }
-        float f10 = (f5 * 0.8f) + 1.0f;
-        canvas.save();
-        canvas.scale(f10, f10, this.w, this.x);
-        cb5 cb5Var3 = this.E;
-        if (cb5Var3 != null) {
-            cb5Var3.b((int) (this.x - hm.L(100.0f)), (int) (this.w - hm.L(100.0f)), hm.L(200.0f), 16L, this.n);
-        }
-        float f11 = this.n;
-        gl0 gl0Var = this.e;
-        gl0Var.e(f11, 1.0f);
-        float f12 = this.n;
-        gl0 gl0Var2 = this.d;
-        gl0Var2.e(f12, 1.0f);
-        for (int i = 0; i < 2; i++) {
-            Paint paint = this.f;
-            if (i != 0 || (cb5Var2 = this.F) == null) {
-                if (i == 1 && (cb5Var = this.E) != null) {
-                    paint.setShader(cb5Var.g);
-                    f = this.H;
-                }
-            } else {
-                paint.setShader(cb5Var2.g);
-                f = 1.0f - this.H;
-            }
-            paint.setAlpha((int) (f * 76.0f));
-            gl0Var.a(this.w, this.x, canvas, paint);
-            gl0Var2.a(this.w, this.x, canvas, paint);
-        }
-        canvas.restore();
-        float f13 = (this.n * 0.2f) + 1.0f;
-        canvas.save();
-        canvas.scale(f13, f13, this.w, this.x);
-        this.a.h(canvas, null);
-        canvas.restore();
-        invalidate();
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
     @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float L = hm.L(157.0f);
-        this.w = getMeasuredWidth() >> 1;
-        this.x = (getMeasuredHeight() >> 1) + (db5.u5 ? 0.0f : (-getMeasuredHeight()) * 0.12f);
-        float f = L / 2.0f;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.q0((int) f);
-        imageReceiver.i0(this.w - f, this.x - f, L, L);
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        try {
-            this.f.setColor(co2.f(0.0f, brb.w0(null, brb.gh, false), brb.w0(null, brb.hh, false)));
-            invalidate();
-        } catch (Exception e) {
-            fd4.g(e, true);
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        super.onSizeChanged(i, i2, i3, i4);
+        int i7 = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i7 >= paintArr.length) {
+                return;
+            }
+            int i8 = -9015575;
+            if (i7 == 0) {
+                i5 = -9015575;
+                i8 = -11033346;
+            } else if (i7 == 1) {
+                i8 = -8919716;
+                i5 = -11089922;
+            } else {
+                i5 = -1026983;
+                i6 = -1792170;
+                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
+                i7++;
+            }
+            i6 = 0;
+            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
+            i7++;
         }
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

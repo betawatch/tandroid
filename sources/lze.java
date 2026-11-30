@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lze {
-    public final Long a;
-    public final y0f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class lze extends nye {
+    @Override // nye
+    public final void a(bve bveVar, bve bveVar2, long j) {
+        ywe yweVar = (ywe) x7f.l(bveVar, j);
+        ywe yweVar2 = (ywe) x7f.l(bveVar2, j);
+        int size = yweVar.size();
+        int size2 = yweVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!yweVar.zza()) {
+                yweVar = yweVar.zza(size2 + size);
+            }
+            yweVar.addAll(yweVar2);
+        }
+        if (size > 0) {
+            yweVar2 = yweVar;
+        }
+        x7f.d(j, bveVar, yweVar2);
+    }
 
-    public /* synthetic */ lze(hn2 hn2Var) {
-        this.a = (Long) hn2Var.b;
-        this.b = (y0f) hn2Var.c;
-        this.c = (Boolean) hn2Var.d;
-        this.d = (Boolean) hn2Var.e;
-        this.e = (Boolean) hn2Var.f;
+    @Override // nye
+    public final void b(long j, Object obj) {
+        ((ywe) x7f.l(obj, j)).zzb();
     }
 }

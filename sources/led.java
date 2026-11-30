@@ -1,51 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class led extends ted {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ ted w;
+public final class led {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public led(ted tedVar, int i, int i2) {
-        super((byte) 2);
-        this.w = tedVar;
-        this.r = i;
-        this.s = i2;
+    public led(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ocf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // k7d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // k7d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // k7d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // ted, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final ted subList(int i, int i2) {
-        ocf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(uv6.o(String.valueOf(obj), "=", String.valueOf(this.c), mqb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

@@ -1,166 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.KeyEvent;
 import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ui1 extends FrameLayout implements tqb {
-    public final int a;
-    public final wqb b;
-    public final ArrayList c;
-    public final srb d;
-    public final xl4 e;
-    public boolean f;
-    public final si1 h;
-    public boolean n;
-    public rfc r;
-    public String s;
-    public TLRPC.WallPaper w;
-    public final HashMap x;
-    public final HashMap y;
+public final /* synthetic */ class ui1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public ui1(int i, wqb wqbVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = wqbVar;
-        xl4 xl4Var = new xl4(getContext(), wqbVar);
-        this.e = xl4Var;
-        xl4Var.setViewType(14);
-        xl4Var.setVisibility(0);
-        addView(xl4Var, dve.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        srb srbVar = new srb(activity, wqbVar, (byte) 2);
-        this.d = srbVar;
-        srbVar.setClipToPadding(false);
-        srbVar.setPadding(hm.L(16.0f), hm.L(13.0f), hm.L(16.0f), hm.L(6.0f));
-        getContext();
-        v66 v66Var = new v66();
-        v66Var.i1(0);
-        srbVar.setLayoutManager(v66Var);
-        srbVar.setAlpha(0.0f);
-        si1 si1Var = new si1(this, i, wqbVar);
-        this.h = si1Var;
-        srbVar.setAdapter(si1Var);
-        addView(srbVar, dve.c(130.0f, -1));
-        srbVar.setOnItemClickListener(new u(this, (byte) 9));
-        gg2 e = gg2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new ti1(this, i), true);
-        if (this.n) {
-            hm.T3(xl4Var, false, 1.0f, true, false);
-        } else {
-            hm.T3(xl4Var, true, 1.0f, true, false);
-        }
+    public /* synthetic */ ui1(ow3 ow3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+        this.a = (byte) 4;
+        this.c = ow3Var;
+        this.b = z;
+        this.d = tL_messages_getInlineBotResults;
+        this.e = str;
     }
 
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int S;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                gl.d3(new k9a((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
-            }
-            tf2 tf2Var = (tf2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, tf2Var.a()) && (!TextUtils.isEmpty(str) || !tf2Var.a.a)) {
-                z2 = false;
-            }
-            tf2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        srb srbVar = this.d;
-        if (i >= 0 && !z && (srbVar.getLayoutManager() instanceof v66)) {
-            ((v66) srbVar.getLayoutManager()).g1(i, (hm.q.x - hm.L(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < srbVar.getChildCount(); i3++) {
-            View childAt = srbVar.getChildAt(i3);
-            if ((childAt instanceof cub) && (S = RecyclerView.S(childAt)) >= 0 && S < arrayList.size()) {
-                ((cub) childAt).h(((tf2) arrayList.get(S)).d, true);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
-        this.w = wallPaper;
-        hm.d0(this.d, new qi1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((tf2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new tf2(j04.a(this.a)));
-                this.h.f();
-            }
-        }
-    }
-
-    public void setOnEmoticonSelected(rfc rfcVar) {
-        this.r = rfcVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // tqb
-    public final void updateColors() {
-        si1 si1Var;
-        wqb wqbVar = this.b;
-        ?? a = wqbVar != null ? wqbVar.a() : brb.I.o();
-        byte b = 0;
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
+            case 1:
+                gl.d3(new dc7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
                 break;
-            }
-            tf2 tf2Var = (tf2) arrayList.get(i);
-            if (tf2Var.c != a) {
-                tf2Var.c = a;
-                z = true;
-            }
-            i++;
-        }
-        srb srbVar = this.d;
-        if (srbVar != null) {
-            hm.d0(srbVar, new qi1(this, b));
-            if (!z || (si1Var = this.h) == null) {
-                return;
-            }
-            si1Var.f();
+            case 2:
+                gl.d3(new k9a((y92) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                break;
+            case 3:
+                gl.d3(new k9a((s13) obj3, tLObject, (d51) obj, this.b, (HashSet) obj2, tL_error));
+                break;
+            case 4:
+                gl.d3(new dc7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
+                break;
+            case 5:
+                gl.d3(new dc7(obj3, obj, this.b, obj2, (Object) tLObject, (byte) 12));
+                break;
+            case 6:
+                gl.d3(new dc7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
+                break;
+            default:
+                gl.d3(new k9a((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
+                break;
         }
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ ui1(kxa kxaVar, p55 p55Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = kxaVar;
+        this.e = p55Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+    }
+
+    public /* synthetic */ ui1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public /* synthetic */ ui1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

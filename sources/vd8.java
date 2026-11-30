@@ -1,51 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class vd8 extends ojc {
-    private final Path h0;
-    public final xm0 i0;
-    public final /* synthetic */ PhotoViewer j0;
+public final class vd8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ PhotoViewer c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vd8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.j0 = photoViewer;
-        this.h0 = new Path();
-        this.i0 = new xm0(photoViewer.c0, this, 0, false);
+    public /* synthetic */ vd8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
-    @Override // ojc
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        float f = -getX();
-        PhotoViewer photoViewer = this.j0;
-        canvas.translate(f - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
-        photoViewer.P(canvas, this.i0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        byte b;
-        if (rha.Z && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.j0.f0.invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                photoViewer.B3 = false;
+                photoViewer.i4.run();
+                gl.e3(new b48(this, view, (byte) 12), 100L);
+                break;
+            default:
+                photoViewer.B3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                ze8 ze8Var = photoViewer.F2;
+                if (ze8Var != null) {
+                    ze8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.D2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    break;
+                }
+                break;
         }
     }
 }

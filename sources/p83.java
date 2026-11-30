@@ -1,18 +1,27 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface p83 extends h83 {
-    void addTransferListener(w5c w5cVar);
+public final class p83 extends jx2 {
+    public x83 a;
+    public w2b b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ x83 e;
+    public int f;
 
-    void close();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p83(x83 x83Var, ix2 ix2Var) {
+        super(ix2Var);
+        this.e = x83Var;
+    }
 
-    Map getResponseHeaders();
-
-    Uri getUri();
-
-    long open(v83 v83Var);
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.g(false, this);
+    }
 }

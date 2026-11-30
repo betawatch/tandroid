@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class t2f implements et7 {
+public final class t2f implements us7 {
     public static final t2f a = new t2f();
-    public static final vb4 b = new vb4("errorCode", b10.n(yqb.p(gqd.class, new bod(1))));
-    public static final vb4 c = new vb4("subjectSegmenterOptions", b10.n(yqb.p(gqd.class, new bod(2))));
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        xif xifVar = (xif) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, xifVar.a);
-        ft7Var.a(c, xifVar.b);
+    static {
+        mqb.y(mqb.p(upd.class, new pnd(1)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

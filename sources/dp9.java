@@ -1,14 +1,27 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dp9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gp9 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class dp9 {
-    public int a;
-    public long b;
-    public Object c;
-    public Serializable d;
-    public Object e;
-    public Object f;
+    public /* synthetic */ dp9(gp9 gp9Var, byte b) {
+        this.a = b;
+        this.b = gp9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gp9 gp9Var = this.b;
+        switch (b) {
+            case 0:
+                gp9Var.g(false);
+                break;
+            default:
+                ep7.f(gp9Var.c).k(ep7.h5, new Object[0]);
+                break;
+        }
+    }
 }

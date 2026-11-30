@@ -1,48 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public enum iyb extends szb {
+public enum iyb extends izb {
     public iyb() {
-        super("AttributeValue_singleQuoted", 38);
+        super("CommentEndDash", 47);
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        String g = il1Var.g(szb.F0);
-        int length = g.length();
-        xwb xwbVar = cxbVar.i;
-        if (length > 0) {
-            xwbVar.w(g);
-        } else {
-            xwbVar.j = true;
-        }
-        char d = il1Var.d();
+    @Override // izb
+    public final void c(swb swbVar, kk1 kk1Var) {
+        iwb iwbVar = swbVar.n;
+        char d = kk1Var.d();
+        hyb hybVar = izb.k0;
         if (d == 0) {
-            cxbVar.m(this);
-            cxbVar.i.v((char) 65533);
+            swbVar.m(this);
+            StringBuilder sb = iwbVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            swbVar.c = hybVar;
+            return;
+        }
+        if (d == '-') {
+            swbVar.c = izb.m0;
             return;
         }
         if (d == 65535) {
-            cxbVar.l(this);
-            cxbVar.c = szb.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                cxbVar.i.v(d);
-                return;
-            } else {
-                cxbVar.c = szb.e0;
-                return;
-            }
-        }
-        int[] c = cxbVar.c('\'', true);
-        xwb xwbVar2 = cxbVar.i;
-        if (c != null) {
-            xwbVar2.x(c);
+            swbVar.l(this);
+            swbVar.i();
+            swbVar.c = izb.a;
         } else {
-            xwbVar2.v('&');
+            StringBuilder sb2 = iwbVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            swbVar.c = hybVar;
         }
     }
 }

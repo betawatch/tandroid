@@ -1,72 +1,83 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class y72 extends lk8 {
-    public final /* synthetic */ int G;
-    public final /* synthetic */ s30 H;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class y72 implements q12 {
+    public final /* synthetic */ s12 a;
+    public final /* synthetic */ b82 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y72(s30 s30Var, Context context, int i, wqb wqbVar, int i2) {
-        super(context, i, null, wqbVar);
-        this.H = s30Var;
-        this.G = i2;
+    public y72(b82 b82Var, s12 s12Var) {
+        this.b = b82Var;
+        this.a = s12Var;
     }
 
-    @Override // lk8
-    public final void h(pz pzVar, ActionMode actionMode) {
-        d82 d82Var = (d82) this.H.e;
-        if (!d82Var.n && this.G == 11 && pzVar.isFocused() && pzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                zv1.E6(menu, ((zv1) d82Var.b.Z1).h, false, true, true, true);
+    @Override // q12
+    public final boolean E0() {
+        return false;
+    }
+
+    @Override // q12
+    public final void O0(vq0 vq0Var) {
+        ep7.f(this.b.n).d(vq0Var);
+    }
+
+    @Override // q12
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // q12
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        xk9 xk9Var = this.b.r;
+        s12 s12Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            mk0 mk0Var = xk9Var.j4;
+            xk9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (!(obj instanceof rp6)) {
+                    i4++;
+                } else if (mk0Var != null) {
+                    xk9Var.S1(mk0Var, (rp6) obj);
+                } else {
+                    xk9Var.d2((rp6) obj);
+                }
             }
         }
+        xk9Var.j4 = null;
+        s12Var.a(true);
     }
 
-    @Override // lk8
-    public final void j(boolean z) {
-        ((d82) this.H.e).b0(this, z);
+    @Override // q12
+    public final void R() {
     }
 
-    @Override // lk8
-    public final void k(lk8 lk8Var) {
-        ((d82) this.H.e).c0(lk8Var);
+    @Override // q12
+    public final void V() {
     }
 
-    @Override // lk8
-    public final void l(pz pzVar) {
-        ((d82) this.H.e).b.d1(pzVar, true);
+    @Override // q12
+    public final void e0(Object obj) {
     }
 
-    @Override // lk8
-    public final boolean m(ArrayList arrayList) {
-        d82 d82Var = (d82) this.H.e;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        pz pzVar = this.d;
-        pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < d82Var.K) {
-            for (int length = d82Var.L.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = d82Var.L;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            d82Var.L[i] = (CharSequence) arrayList.remove(0);
-            d82Var.N++;
-            i++;
-        }
-        d82Var.n0();
-        d82Var.l0 = (d82Var.u0 + i) - 1;
-        d82Var.s.setItemAnimator(d82Var.w);
-        d82Var.r.f();
-        return true;
+    @Override // q12
+    public final void i0(TLRPC.User user) {
+    }
+
+    @Override // q12
+    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

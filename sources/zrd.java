@@ -1,14 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class zrd {
-    public static final da4 a;
-    public static final da4[] b;
-
-    static {
-        da4 da4Var = new da4("register", -1, 1L, true);
-        a = da4Var;
-        b = new da4[]{da4Var, new da4("unregister", -1, 1L, true)};
-    }
+    public static final j94[] a = {new j94("name_ulr_private", 1), new j94("name_sleep_segment_request", 1), new j94("get_last_activity_feature_id", 1), new j94("support_context_feature_id", 1), new j94("get_current_location", 2), new j94("get_last_location_with_request", 1), new j94("set_mock_mode_with_callback", 1), new j94("set_mock_location_with_callback", 1), new j94("inject_location_with_callback", 1), new j94("location_updates_with_callback", 1), new j94("use_safe_parcelable_in_intents", 1)};
 }

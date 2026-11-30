@@ -1,36 +1,45 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class h86 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+public final class h86 extends y1 {
+    public final f86 a;
+    public boolean b;
+    public int c;
 
-    public final void a() {
-        if (this.i) {
-            String a = z54.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? z54.a(sb.toString()) : null;
-            String str = this.e;
-            g86 g86Var = new g86();
-            g86Var.g = str;
-            g86Var.h = a;
-            g86Var.i = a2;
-            this.c.add(g86Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
+    public h86(f86 f86Var) {
+        this.a = f86Var;
+    }
+
+    @Override // y1
+    public final boolean b(hk0 hk0Var) {
+        if (!(hk0Var instanceof m86)) {
+            return false;
         }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override // y1
+    public final hk0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // y1
+    public final zk2 h(wp3 wp3Var) {
+        if (wp3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return zk2.a(wp3Var.b);
     }
 }

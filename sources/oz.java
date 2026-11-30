@@ -1,289 +1,198 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Collections;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class oz implements r21 {
+public final /* synthetic */ class oz implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ oz(byte b) {
+    public /* synthetic */ oz(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
-    @Override // r21
-    public final boolean a() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
         byte b = this.a;
-        return true;
-    }
-
-    @Override // r21
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override // r21
-    public final void c(v31 v31Var) {
-        byte b = this.a;
-    }
-
-    @Override // r21
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // r21
-    public final int e(int i) {
-        int i2;
-        int L;
-        switch (this.a) {
+        int i2 = -1;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return hm.L(64.0f);
+                pz pzVar = (pz) obj;
+                if (pzVar.c.a) {
+                    pzVar.a.a.v1(3, false);
+                    break;
+                }
+                break;
             case 1:
+                ((uz) obj).l();
+                break;
             case 2:
+                ((h20) obj).n.r1.setVisibility(8);
+                break;
             case 3:
-            case 7:
-            case 13:
-            case 14:
-            case 15:
-                return 0;
+                h96 h96Var = (h96) obj;
+                h96Var.getClass();
+                if (Thread.currentThread() == h96Var.a) {
+                    h96Var.e(-1, new wz((byte) 3));
+                    break;
+                }
+                break;
             case 4:
-                return hm.L(51.0f);
+                ((z60) ((a70) obj).d).N();
+                break;
             case 5:
-                i2 = hm.n;
-                L = hm.L(64.0f);
+                dc0 dc0Var = (dc0) obj;
+                if (!dc0Var.x) {
+                    dc0Var.x = true;
+                    ww9.d(new c(dc0Var, (byte) 13));
+                    break;
+                }
                 break;
             case 6:
-                i2 = hm.n;
-                L = hm.L(60.0f);
+                dd0 dd0Var = (dd0) obj;
+                dd0Var.b.g3.O(true);
+                dd0Var.X(true);
+                break;
+            case 7:
+                ie0 ie0Var = (ie0) obj;
+                new s1b(ie0Var.getContext(), ie0Var.b).show();
                 break;
             case 8:
-                i2 = hm.n;
-                L = hm.L(16.0f);
+                try {
+                    ((Bitmap) obj).recycle();
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 9:
+                wk0 wk0Var = (wk0) obj;
+                wk0Var.o = true;
+                wk0Var.d.invalidate();
                 break;
-            case 9:
-                return hm.L(62.0f);
             case 10:
-                return hm.L(74.0f);
+                vk0 vk0Var = (vk0) obj;
+                if (!vk0Var.a) {
+                    wk0 wk0Var2 = vk0Var.d;
+                    Bitmap[] bitmapArr = wk0Var2.g;
+                    Canvas[] canvasArr = wk0Var2.h;
+                    wk0Var2.g = wk0Var2.f;
+                    wk0Var2.h = wk0Var2.i;
+                    wk0Var2.f = bitmapArr;
+                    wk0Var2.i = canvasArr;
+                    wk0Var2.k = false;
+                    b81 b81Var = wk0Var2.d;
+                    if (b81Var != null) {
+                        b81Var.invalidate();
+                        break;
+                    }
+                }
+                break;
             case 11:
-                return hm.L(68.0f);
+                tl0 tl0Var = ((yl0) obj).t;
+                if (tl0Var != null) {
+                    tl0Var.d();
+                    break;
+                }
+                break;
             case 12:
-                return hm.L(64.0f);
-            default:
-                return hm.L(80.0f);
-        }
-        return L + i2;
-    }
-
-    @Override // r21
-    public final boolean f(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 10:
-            case 11:
-            case 12:
+                tl0 tl0Var2 = (tl0) obj;
+                tl0Var2.o = (Bitmap) tl0Var2.n.c;
+                tl0Var2.d();
+                break;
             case 13:
-            default:
-                return false;
-            case 9:
+                dm0 dm0Var = (dm0) obj;
+                int i3 = 0;
+                while (true) {
+                    if (i3 < dm0Var.a.getChildCount()) {
+                        View childAt = dm0Var.a.getChildAt(i3);
+                        dm0Var.a.getClass();
+                        i2 = RecyclerView.S(childAt);
+                        if (i2 < 0) {
+                            i3++;
+                        } else {
+                            i = childAt.getTop();
+                        }
+                    } else {
+                        i = 0;
+                    }
+                }
+                dm0Var.a.g3.O(true);
+                va vaVar = dm0Var.a;
+                if (i2 < 0) {
+                    vaVar.f3.g1(0, 0);
+                    break;
+                } else {
+                    vaVar.f3.g1(i2, i);
+                    break;
+                }
             case 14:
+                cb cbVar = ((dm0) ((cm0) obj).c).f;
+                if (cbVar != null) {
+                    cbVar.d();
+                    break;
+                }
+                break;
             case 15:
-                return true;
-        }
-    }
-
-    @Override // r21
-    public final void g(v31 v31Var) {
-        byte b = this.a;
-    }
-
-    @Override // r21
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 14:
+                ((tn0) obj).a(null);
+                break;
+            case 16:
+                ((wn0) obj).a(null);
+                break;
+            case 17:
+                ((s45) obj).a(Collections.EMPTY_LIST);
+                break;
+            case 18:
+                ((ip0) obj).invalidateSelf();
+                break;
+            case 19:
+                ((jp0) obj).invalidateSelf();
+                break;
+            case 20:
+                ((lp0) obj).d();
+                break;
+            case 21:
+                yp0 yp0Var = (yp0) obj;
+                gl.r(yp0Var.b0);
+                yp0Var.N = false;
+                yp0Var.invalidate();
+                break;
+            case 22:
+                ((xp0) obj).invalidateSelf();
+                break;
+            case 23:
+                gr0 gr0Var = (gr0) obj;
+                oia oiaVar = gr0Var.a0;
+                f8b f8bVar = gr0Var.a;
+                oiaVar.a(f8bVar == null ? "" : f8bVar.E);
+                break;
+            case 24:
+                ((sr0) obj).e();
+                break;
+            case 25:
+            case 26:
+                ((tr0) obj).c();
+                break;
+            case 27:
+                ((ur0) obj).a();
+                break;
+            case 28:
+                ((vr0) obj).a();
+                break;
             default:
-                return 0;
-            case 1:
-                return hm.m;
-            case 2:
-                return hm.m;
-            case 3:
-                return hm.m;
-            case 7:
-                return hm.m;
-            case 13:
-                return hm.m;
-            case 15:
-                return hm.L(56.0f);
+                zs0 zs0Var = (zs0) obj;
+                if (zs0Var.isAttachedToWindow() && !zs0Var.c.canScrollVertically(1)) {
+                    zs0Var.a();
+                    break;
+                }
+                break;
         }
-    }
-
-    private final void A(v31 v31Var) {
-    }
-
-    private final void B(v31 v31Var) {
-    }
-
-    private final void C(v31 v31Var) {
-    }
-
-    private final void D(v31 v31Var) {
-    }
-
-    private final void E(v31 v31Var) {
-    }
-
-    private final void F(v31 v31Var) {
-    }
-
-    private final void G(v31 v31Var) {
-    }
-
-    private final void H(v31 v31Var) {
-    }
-
-    private final void I(v31 v31Var) {
-    }
-
-    private final void J(v31 v31Var) {
-    }
-
-    private final void K(v31 v31Var) {
-    }
-
-    private final void L(v31 v31Var) {
-    }
-
-    private final void M(v31 v31Var) {
-    }
-
-    private final void N(v31 v31Var) {
-    }
-
-    private final void O(v31 v31Var) {
-    }
-
-    private final void P(v31 v31Var) {
-    }
-
-    private final void Q(v31 v31Var) {
-    }
-
-    private final void R(v31 v31Var) {
-    }
-
-    private final void S(v31 v31Var) {
-    }
-
-    private final void T(v31 v31Var) {
-    }
-
-    private final void U(v31 v31Var) {
-    }
-
-    private final void V(v31 v31Var) {
-    }
-
-    private final void W(v31 v31Var) {
-    }
-
-    private final void X(v31 v31Var) {
-    }
-
-    private final void Y(v31 v31Var) {
-    }
-
-    private final void Z(v31 v31Var) {
-    }
-
-    private final void a0(v31 v31Var) {
-    }
-
-    private final void b0(v31 v31Var) {
-    }
-
-    private final void c0(v31 v31Var) {
-    }
-
-    private final void d0(v31 v31Var) {
-    }
-
-    private final void e0(v31 v31Var) {
-    }
-
-    private final void f0(v31 v31Var) {
-    }
-
-    private final void g0(v31 v31Var) {
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(v31 v31Var) {
     }
 }

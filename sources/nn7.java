@@ -1,19 +1,29 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nn7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final ex2 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nn7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn7 b;
 
-    public nn7(ex2 ex2Var) {
-        this.a = ex2Var;
+    public /* synthetic */ nn7(zn7 zn7Var, byte b) {
+        this.a = b;
+        this.b = zn7Var;
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        zn7 zn7Var = this.b;
+        switch (b) {
+            case 0:
+                zn7Var.finishPreviewFragment();
+                break;
+            default:
+                zn7Var.J0();
+                break;
+        }
     }
 }

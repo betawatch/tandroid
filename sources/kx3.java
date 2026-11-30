@@ -1,203 +1,98 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class kx3 implements vx2 {
-    @Override // vx2
-    public final boolean B() {
-        return false;
+public final class kx3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new e8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final jx3 c;
+    public boolean d;
+    public final int e;
+
+    public kx3(jx3 jx3Var) {
+        super(jx3Var);
+        this.e = gl.M(gl.P1() ? 40.0f : 32.0f);
+        this.c = jx3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        jx3Var.setFocusableInTouchMode(true);
+        jx3Var.setOnKeyListener(new w6(this, (byte) 3));
     }
 
-    @Override // vx2
-    public final boolean D(TLRPC.Document document) {
-        return false;
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
+        }
     }
 
-    @Override // vx2
-    public final String F(boolean z) {
-        return null;
+    @Override // android.widget.PopupWindow
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
     }
 
-    @Override // vx2
-    public final boolean I() {
-        return false;
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
     }
 
-    @Override // vx2
-    public final bw5 J(ViewGroup viewGroup) {
-        return null;
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
     }
 
-    @Override // vx2
-    public final boolean M() {
-        return false;
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
     }
 
-    @Override // vx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // vx2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // vx2
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // vx2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // vx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // vx2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // vx2
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // vx2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // vx2
-    public final s67 y() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // vx2
-    public final void N() {
-    }
-
-    @Override // vx2
-    public final void P() {
-    }
-
-    @Override // vx2
-    public final void q() {
-    }
-
-    @Override // vx2
-    public final void r() {
-    }
-
-    @Override // vx2
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void H(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void K(caa caaVar) {
-    }
-
-    @Override // vx2
-    public final void S(String str) {
-    }
-
-    @Override // vx2
-    public final void l(String str) {
-    }
-
-    @Override // vx2
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void t(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void x(String str) {
-    }
-
-    @Override // vx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // vx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // vx2
-    public final void u(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // vx2
-    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
-    }
-
-    @Override // vx2
-    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // vx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

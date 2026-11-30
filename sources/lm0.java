@@ -1,98 +1,94 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.util.Pair;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public class lm0 {
-    public final f15 a;
-    public final f15 b;
-    public final f15 c;
-    public int d;
-    public int e;
-    public jb9 f;
-    public jb9 g;
-    public amc h;
-    public ViewGroup i;
-    public o05 j;
-    public boolean k;
+public final class lm0 extends ReplacementSpan {
+    public final Drawable a;
+    public final Drawable b;
+    public boolean c;
+    public boolean d;
+    public final gn e;
+    public final TextPaint f;
+    public final int h;
 
-    public lm0(f15 f15Var, f15 f15Var2, f15 f15Var3) {
-        this.a = f15Var;
-        this.b = f15Var2;
-        this.c = f15Var3;
+    public lm0(ec2 ec2Var, TextPaint textPaint, int i) {
+        this.f = textPaint;
+        gn gnVar = new gn(false, false, true);
+        this.e = gnVar;
+        gnVar.n(0.3f, 250L, t43.h);
+        gnVar.setCallback(ec2Var);
+        gnVar.w(gl.M(11.5f));
+        gnVar.x(gl.o());
+        gnVar.t("", true, true);
+        gnVar.b = 17;
+        Drawable mutate = ec2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
+        this.a = mutate;
+        Drawable mutate2 = ec2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
+        this.b = mutate2;
+        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+        this.h = i;
+        gnVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    public final jm0 a(View view) {
-        return c(view, null, false);
+    public static Pair a(ec2 ec2Var, TextPaint textPaint, int i) {
+        SpannableString spannableString = new SpannableString("d");
+        lm0 lm0Var = new lm0(ec2Var, textPaint, i);
+        spannableString.setSpan(lm0Var, 0, 1, 33);
+        return new Pair(spannableString, lm0Var);
     }
 
-    public final jm0 b(View view, bm0 bm0Var) {
-        return c(view, bm0Var, false);
+    public final int b() {
+        return (int) (this.e.e() + gl.M((this.d ? 8 : 0) + 16));
     }
 
-    public jm0 c(View view, bm0 bm0Var, boolean z) {
-        jm0 jm0Var;
-        f15 f15Var = this.c;
-        f15 f15Var2 = this.a;
-        f15 f15Var3 = this.b;
-        if (f15Var2 == f15Var3 && f15Var3 == f15Var) {
-            jm0Var = f15Var2 instanceof km0 ? ((km0) f15Var2).b() : new jm0(f15Var2, f15Var2, f15Var2);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.f;
+        int color = textPaint.getColor();
+        gn gnVar = this.e;
+        TextPaint textPaint2 = gnVar.a;
+        TextPaint textPaint3 = gnVar.a;
+        int color2 = textPaint2.getColor();
+        Drawable drawable = this.b;
+        Drawable drawable2 = this.a;
+        if (color != color2) {
+            gnVar.u(textPaint.getColor());
+            int color3 = textPaint3.getColor();
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+        }
+        canvas.save();
+        canvas.translate(f + ((!this.d || this.c) ? 0 : gl.M(8.0f)), -gl.M(0.2f));
+        if (this.h == 1) {
+            canvas.translate(gl.M(1.5f), 0.0f);
+            drawable2.draw(canvas);
         } else {
-            jm0 jm0Var2 = new jm0(f15Var2, f15Var3, f15Var);
-            if (f15Var2 instanceof km0) {
-                ((km0) f15Var2).c(jm0Var2);
-            }
-            if (f15Var3 != f15Var2 && (f15Var3 instanceof km0)) {
-                ((km0) f15Var3).c(jm0Var2);
-            }
-            if (f15Var != f15Var2 && f15Var != f15Var3 && (f15Var instanceof km0)) {
-                ((km0) f15Var).c(jm0Var2);
-            }
-            jm0Var = jm0Var2;
+            drawable.draw(canvas);
         }
-        if (this.k && !jm0Var.Y) {
-            jm0Var.Y = true;
-            jm0Var.b0 = true;
-        }
-        jm0Var.q(bm0Var);
-        int i = this.d;
-        int i2 = this.e;
-        jm0Var.L = i;
-        jm0Var.M = i2;
-        jb9 jb9Var = this.g;
-        if (jb9Var != null && view != null) {
-            jb9Var.add(view);
-        }
-        o05 o05Var = this.j;
-        if (o05Var != null && view != null) {
-            o05Var.c.add(new n05(view, jm0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new o(jm0Var, new WeakReference(view), (byte) 17), z);
-        }
-        jb9 jb9Var2 = this.f;
-        if (jb9Var2 != null) {
-            jb9Var2.add(jm0Var);
-        }
-        return jm0Var;
+        canvas.translate(gl.M(16.0f), 0.0f);
+        Rect rect = gl.Q;
+        rect.set(0, 0, (int) gnVar.c(), (int) gnVar.e);
+        gnVar.setBounds(rect);
+        gnVar.draw(canvas);
+        canvas.restore();
     }
 
-    public final void d() {
-        jb9 jb9Var = this.g;
-        if (jb9Var != null) {
-            Iterator it = jb9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
-    }
-
-    public final void e(amc amcVar, ViewGroup viewGroup) {
-        this.h = amcVar;
-        this.i = viewGroup;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b();
     }
 }

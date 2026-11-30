@@ -1,47 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class oqa implements wh7 {
-    public final float a;
-    public final short b;
+public final class oqa extends us8 {
+    public View c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oqa(float f, int i) {
-        this.a = f;
-        this.b = i;
-    }
-
-    @Override // wh7
-    public final np4 a() {
-        return null;
-    }
-
-    @Override // wh7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // us8
+    public final void q() {
+        View view = this.c;
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController == null) {
+            super.q();
+            return;
         }
-        if (obj == null || oqa.class != obj.getClass()) {
-            return false;
+        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: nqa
+            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                atomicBoolean.set((i & 8) != 0);
+            }
+        };
+        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        if (!atomicBoolean.get() && view != null) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
-        oqa oqaVar = (oqa) obj;
-        return this.a == oqaVar.a && this.b == oqaVar.b;
+        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        windowInsetsController.hide(WindowInsets.Type.ime());
     }
 
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // wh7
-    public final void b(jv6 jv6Var) {
+    @Override // us8
+    public final void t() {
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+        }
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.t();
     }
 }

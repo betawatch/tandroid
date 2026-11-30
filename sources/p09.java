@@ -1,49 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.messenger.PushListenerController;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class p09 implements Parcelable {
+public final /* synthetic */ class p09 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    p09 EF5;
-    public static final /* synthetic */ p09[] a = {new p09("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<p09> CREATOR = new lhd((byte) 1);
+    public /* synthetic */ p09(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
+    }
 
-    public static p09 a(String str) {
-        for (p09 p09Var : values()) {
-            p09Var.getClass();
-            if (str.equals("public-key")) {
-                return p09Var;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.lambda$processRemoteMessage$6(str2, str, j);
+                break;
+            default:
+                PushListenerController.lambda$processRemoteMessage$7(str2, str, j);
+                break;
         }
-        throw new o09(te4.y("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static p09 valueOf(String str) {
-        return (p09) Enum.valueOf(p09.class, str);
-    }
-
-    public static p09[] values() {
-        return (p09[]) a.clone();
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
     }
 }

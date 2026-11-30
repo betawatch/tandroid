@@ -1,59 +1,66 @@
 // default package
 
-import android.graphics.Point;
+import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cj3 implements qe5, l99 {
-    public final /* synthetic */ bl3 a;
+public final class cj3 extends ScrollView {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ cj3(bl3 bl3Var) {
-        this.a = bl3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cj3(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // qe5
-    public final void a(re5 re5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(mh7.a(-j, 0L));
-        bl3 bl3Var = this.a;
-        vk3 vk3Var = bl3Var.E2;
-        if (bl3Var.D2) {
-            bl3Var.removeSelfFromStack();
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(gl.q.y * 0.35f, gl.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(320.0f)), TLObject.FLAG_31));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), gl.M(360.0f)), TLObject.FLAG_31));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 5:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
         }
-        vk3Var.q(bl3Var, arrayList, null, true, bl3Var.L2, bl3Var.M2, bl3Var.N2, null);
     }
 
-    @Override // l99
-    public final void g() {
-        Point point = hm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 4:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
         }
     }
 
-    @Override // l99
-    public final boolean h(float f, float f2, int i, View view) {
-        boolean z = view instanceof rx8;
-        bl3 bl3Var = this.a;
-        if (z) {
-            rx8 rx8Var = (rx8) view;
-            if (rx8Var.p0) {
-                bl3Var.i5(rx8Var.getDialogId(), view);
-                return true;
-            }
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 4:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = gl.M(20.0f) + rect.top;
+                rect.bottom = gl.M(50.0f) + rect.bottom;
+                break;
         }
-        hk3 hk3Var = bl3Var.D0;
-        az9 az9Var = hk3Var.b0;
-        return bl3Var.D4(view, i, f, hk3Var.e0);
-    }
-
-    @Override // l99
-    public final void i(float f) {
-        Point point = hm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
-        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

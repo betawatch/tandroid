@@ -1,30 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fh7 b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ vf(fh7 fh7Var, byte b) {
-        this.a = b;
-        this.b = fh7Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vf implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ vf(Runnable runnable, boolean[] zArr) {
+        this.c = runnable;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        fh7 fh7Var = this.b;
+        Runnable runnable = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                fh7Var.A(false);
-                break;
-            case 1:
-                fh7Var.A(false);
+                if (runnable != null && zArr[0]) {
+                    runnable.run();
+                    break;
+                }
                 break;
             default:
-                fh7Var.A(true);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ vf(boolean[] zArr, Runnable runnable) {
+        this.b = zArr;
+        this.c = runnable;
     }
 }

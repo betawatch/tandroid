@@ -1,66 +1,92 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.Arrays;
+import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class iqc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class iqc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mqc b;
 
-    public static int a(int[] iArr, int i) {
-        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
+    public /* synthetic */ iqc(mqc mqcVar, byte b) {
+        this.a = b;
+        this.b = mqcVar;
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
-    }
-
-    public final void b(ze1 ze1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (ze1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mqc mqcVar = this.b;
+        switch (b) {
+            case 0:
+                if (mqcVar.c == 3) {
+                    if (mqcVar.b.c()) {
+                        gl.e3(this, 300L);
+                        break;
+                    } else {
+                        mqcVar.k("draft gone", true);
                         break;
                     }
-                    i6 = (i6 << 4) | ze1Var.f(4);
                 }
-                i = i6 & 3;
-                i2 = i6 < 4 ? width : i6 >> 2;
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
+                break;
+            case 1:
+                float[] fArr = mqcVar.W;
+                if (mqcVar.c == 4) {
+                    if (mqcVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - mqcVar.Q) > 5.0E-4f || Math.abs(f2 - mqcVar.R) > 5.0E-4f || z != mqcVar.U) {
+                            if (z && !mqcVar.U) {
+                                mqcVar.S = mqcVar.Q;
+                                mqcVar.T = mqcVar.R;
+                            }
+                            if (z != mqcVar.U) {
+                                StringBuilder sb = new StringBuilder("field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(mqcVar.P);
+                                sb.append(" frozen=");
+                                sb.append(mqcVar.g0 != null);
+                                Log.d("VoiceLive", sb.toString());
+                            }
+                            mqcVar.Q = f;
+                            mqcVar.R = f2;
+                            mqcVar.U = z;
+                            mqcVar.q();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : mqcVar.j(mqcVar.b(), mqcVar.Q, mqcVar.R)) {
+                                    if (z2) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = ck9.m(i, "field: trim applied, ", " of ");
+                                m.append(mqcVar.b().size());
+                                m.append(" words cut, text ");
+                                m.append(mqcVar.n.length());
+                                m.append(" chars");
+                                Log.d("VoiceLive", m.toString());
+                            }
+                        }
+                    }
+                    gl.e3(this, 50L);
+                    break;
                 }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
-            }
-            i4 = i3 * width;
-            ze1Var.c();
+                break;
+            default:
+                if (mqcVar.c != 0) {
+                    mqcVar.u();
+                    if (mqcVar.c != 0) {
+                        gl.e3(this, 250L);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

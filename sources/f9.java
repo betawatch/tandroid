@@ -5,18 +5,18 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public abstract class f9 {
     public boolean a;
     public Object b;
 
-    public f9(Context context, f73 f73Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, f73Var, context);
+    public f9(Context context, g63 g63Var, boolean z) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, g63Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         byte b = 4;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new a7(this, b));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new uh2(this, (byte) 14));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new qt2(this, (byte) 12));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
         j(actionBarPopupWindow$ActionBarPopupWindowLayout);
         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -28,7 +28,7 @@ public abstract class f9 {
         m8Var.setInputMethodMode(2);
         m8Var.setSoftInputMode(0);
         m8Var.getContentView().setFocusableInTouchMode(true);
-        if (hm.A1()) {
+        if (gl.B1()) {
             m8Var.setFocusable(true);
         }
         m8Var.setOnDismissListener(new x6(this, b));
@@ -37,7 +37,7 @@ public abstract class f9 {
     public final void a() {
         m8 m8Var = (m8) this.b;
         if (m8Var != null) {
-            m8Var.d(true);
+            m8Var.dismiss();
         }
     }
 
@@ -45,9 +45,9 @@ public abstract class f9 {
 
     public abstract View c();
 
-    public abstract d47 d();
+    public abstract j37 d();
 
-    public abstract tib e();
+    public abstract jib e();
 
     public abstract CharSequence f();
 

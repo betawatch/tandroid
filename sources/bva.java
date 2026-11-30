@@ -1,158 +1,149 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.Iterator;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bva implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ sxa b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ Object n;
-
-    public /* synthetic */ bva(sxa sxaVar, ie ieVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
-        this.b = sxaVar;
-        this.n = ieVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.h = j3;
-        this.f = tL_error;
-    }
+    public final /* synthetic */ byte a;
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 1;
+        e a0;
         switch (this.a) {
             case 0:
-                sxa sxaVar = this.b;
-                ie ieVar = (ie) this.n;
-                TLObject tLObject = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                long j3 = this.h;
-                TLRPC.TL_error tL_error = this.f;
-                sxaVar.getClass();
-                ieVar.b(400L);
                 e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
-                        if (tL_error == null) {
-                            sxaVar.j().t(nd6.M0(2131743502, null), null).k(false);
-                            break;
-                        } else {
-                            sxaVar.j().t(d41.W(tL_error.text), null).k(false);
-                            break;
-                        }
-                    } else {
-                        sxaVar.dismiss();
-                        e0b.v(sxaVar.a, false).M(j);
-                        if (j < 0) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", -j);
-                            bundle.putBoolean("start_from_monetization", true);
-                            q4b q4bVar = new q4b(bundle);
-                            ku0.g(sxaVar.a).h(j, true);
-                            ku0.g(sxaVar.a).l(j);
-                            q4bVar.whenFullyVisible(new kta(q4bVar, j3, (byte) 2));
-                            S.presentFragment(q4bVar);
-                            break;
-                        } else {
-                            TLRPC.UserFull Z1 = ye7.t1(sxaVar.a).Z1(j2);
-                            if (Z1 != null) {
-                                int max = Math.max(0, Z1.stargifts_count - 1);
-                                Z1.stargifts_count = max;
-                                if (max <= 0) {
-                                    Z1.flags2 &= -257;
-                                }
-                            }
-                            e0b.v(sxaVar.a, false).L();
-                            e0b.v(sxaVar.a, false).Q(true);
-                            if (!(S instanceof h2b)) {
-                                h2b h2bVar = new h2b();
-                                h2bVar.whenFullyVisible(new kta(h2bVar, j3, (byte) 1));
-                                S.presentFragment(h2bVar);
-                                break;
-                            } else {
-                                d41.b0(S).I(R.raw.stars_topup, nd6.M0(2131750148, null), nd6.H(',', "Gift2Converted", (int) j3)).k(true);
-                                break;
-                            }
-                        }
-                    }
+                if ((S instanceof zkc) && (a0 = ((zkc) S).a0()) != null) {
+                    S = a0;
                 }
+                w21 Q = (S != null ? e31.b0(S) : e31.Y()).Q(R.raw.ic_delete, 36, sc6.M0(2131750167, null));
+                Q.u = true;
+                Q.j();
+                return;
+            case 1:
+                yw0.E.a();
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new b2b());
+                    return;
+                }
+                return;
+            case 3:
+                ep7.f(pdc.t0).m(ep7.u3, new Object[0]);
+                return;
+            case 4:
+                ce7.e1().edit().putInt("storydualhint", ce7.e1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 5:
+                wib.y = null;
+                return;
+            case 6:
+                SharedPreferences.Editor edit = ce7.e1().edit();
+                xpb.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 7:
+                SharedPreferences.Editor edit2 = ce7.e1().edit();
+                xpb.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                pqb.N = false;
+                pqb.E(false);
+                return;
+            case 9:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 10:
+                wnc.b();
+                return;
+            case 11:
+                xnc.c();
+                return;
+            case 12:
+                VoIPPreNotificationService.lambda$dismiss$5();
+                return;
+            case 13:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 14:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 15:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 16:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 17:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 18:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 19:
+                PhotoViewer.q0().A(false, false);
+                return;
+            case 20:
+                return;
+            case 21:
                 break;
+            case 22:
+                h3d.i();
+                return;
             default:
-                sxa sxaVar2 = this.b;
-                TLObject tLObject2 = this.c;
-                long j4 = this.d;
-                long j5 = this.e;
-                rfc rfcVar = (rfc) this.n;
-                TLRPC.TL_error tL_error2 = this.f;
-                long j6 = this.h;
-                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
-                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                        if (!ye7.t1(sxaVar2.a).j5()) {
-                            sxaVar2.f2.setLoading(false);
-                            e0b.d0(sxaVar2.getContext(), sxaVar2.J0);
-                            break;
-                        } else {
-                            e0b v = e0b.v(sxaVar2.a, false);
-                            n40 n40Var = new n40(sxaVar2, j6, j4, rfcVar, (byte) 15);
-                            v.e = false;
-                            v.n(n40Var, false, true);
-                            v.e = true;
-                            break;
-                        }
-                    } else {
-                        rfcVar.a(tL_error2);
-                        sxaVar2.j().g0(tL_error2, false);
-                        break;
-                    }
-                } else {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    ye7.t1(sxaVar2.a).k4(tL_payments_paymentResult.updates.users, false);
-                    ye7.t1(sxaVar2.a).d4(tL_payments_paymentResult.updates.chats, false);
-                    e0b.v(sxaVar2.a, false).Q(false);
-                    e0b.v(sxaVar2.a, false).M(j4);
-                    e0b.v(sxaVar2.a, false).M(j5);
-                    e0b.v(sxaVar2.a, false).L();
-                    rfcVar.a(null);
-                    e S2 = LaunchActivity.S();
-                    if (S2 != null) {
-                        if (j4 < 0 || j5 < 0) {
-                            v31 I = d41.b0(S2).I(R.raw.forward, nd6.M0(2131749811, null), hm.S2(nd6.a0(null, null, 2131749812, sxaVar2.t1(), fh3.s(j4))));
-                            I.u = true;
-                            I.j();
-                        } else {
-                            zv1 ha = zv1.ha(j4);
-                            ha.whenFullyVisible(new gva(sxaVar2, ha, j4, (byte) 1));
-                            S2.presentFragment(ha);
+                if (z.a()) {
+                    h3d.f.clear();
+                    Iterator it = h3d.a.values().iterator();
+                    while (it.hasNext()) {
+                        n3d n3dVar = ((e3d) it.next()).v;
+                        if (n3dVar != null && n3dVar.e != null) {
+                            n3dVar.n();
                         }
                     }
-                    Utilities.d.c(new kva(sxaVar2, tL_payments_paymentResult, b));
-                    break;
+                    return;
                 }
-                break;
+                return;
+        }
+        while (true) {
+            try {
+                synchronized (dld.a) {
+                    while (dld.b == 0) {
+                        dld.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
+                return;
+            }
         }
     }
 
-    public /* synthetic */ bva(sxa sxaVar, TLObject tLObject, long j, long j2, rfc rfcVar, TLRPC.TL_error tL_error, long j3) {
-        this.b = sxaVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.n = rfcVar;
-        this.f = tL_error;
-        this.h = j3;
+    public /* synthetic */ bva(byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
     }
 }

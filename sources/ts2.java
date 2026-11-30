@@ -1,81 +1,58 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class ts2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ts2 extends hs2 {
+    public final String d;
+    public final int e;
+    public volatile String f;
 
-    static {
-        Unsafe unsafe = fy.a;
-        a = unsafe.objectFieldOffset(ts2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(ts2.class.getDeclaredField("_prev$volatile"));
+    public ts2(int i, String str, String str2) {
+        super(str);
+        this.d = str2;
+        this.e = i;
+        this.f = str2;
     }
 
-    public ts2(a2a a2aVar) {
-        this._prev$volatile = a2aVar;
-    }
-
-    public final void b() {
-        fy.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final ts2 c() {
-        Object objectVolatile = fy.a.getObjectVolatile(this, a);
-        if (objectVolatile == df3.a) {
-            return null;
+    @Override // hs2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
+            return false;
         }
-        return (ts2) objectVolatile;
+        String str = ((TLRPC.TL_jsonString) jSONValue).value;
+        if (TextUtils.equals(str, this.f)) {
+            return false;
+        }
+        this.f = str;
+        editor.putString(e(), str);
+        return true;
     }
 
-    public abstract boolean d();
+    @Override // hs2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || TextUtils.equals(this.f, this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
 
-    public final void e() {
-        ts2 ts2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
+    @Override // hs2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getString(e(), this.d);
+        } catch (ClassCastException e) {
+            yc4.g(e, true);
+            this.f = this.d;
         }
-        while (true) {
-            Unsafe unsafe2 = fy.a;
-            long j = b;
-            ts2 ts2Var2 = (ts2) unsafe2.getObjectVolatile(this, j);
-            while (ts2Var2 != null && ts2Var2.d()) {
-                ts2Var2 = (ts2) fy.a.getObjectVolatile(ts2Var2, j);
-            }
-            ts2 c2 = c();
-            c2.getClass();
-            do {
-                ts2Var = c2;
-                if (!ts2Var.d()) {
-                    break;
-                } else {
-                    c2 = ts2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = fy.a.getObjectVolatile(ts2Var, j);
-                ts2 ts2Var3 = ((ts2) objectVolatile) == null ? null : ts2Var2;
-                do {
-                    unsafe = fy.a;
-                    if (unsafe.compareAndSwapObject(ts2Var, b, objectVolatile, ts2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(ts2Var, j) == objectVolatile);
-            }
-            if (ts2Var2 != null) {
-                unsafe.putObjectVolatile(ts2Var2, a, ts2Var);
-            }
-            if (!ts2Var.d() || ts2Var.c() == null) {
-                if (ts2Var2 == null || !ts2Var2.d()) {
-                    return;
-                }
-            }
-        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

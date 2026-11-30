@@ -1,30 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class zq3 extends ol1 {
-    public float[] l;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-    @Override // ol1
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((nl1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
-            }
-        }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((nl1) this.d.get(i2)).e;
-            float[] fArr = this.l;
-            if (j == j3) {
-                fArr[i2] = 1.0f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class zq3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
+
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
             } else {
-                fArr[i2] = j / j3;
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
             }
         }
+        return ~i4;
+    }
+
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
+    }
+
+    public static synchronized long c() {
+        synchronized (zq3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return ua3.d(a.b).b();
+            }
+            return (long) a;
+        }
+    }
+
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

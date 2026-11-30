@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public interface bi9 {
-    boolean a(int i, int i2);
+public final class bi9 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    void b();
+    static {
+        sac.h(new bi9());
+    }
 
-    vi9 getCaptionEditText();
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((ci9) view).c = (mk0) tacVar.H;
+    }
 
-    ml0 getRow();
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new ci9(context, kqbVar);
+    }
+
+    @Override // sac
+    public final boolean f() {
+        return false;
+    }
 }

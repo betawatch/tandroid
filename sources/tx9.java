@@ -1,15 +1,41 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public interface tx9 {
-    boolean V0(int i, View view);
+public final class tx9 implements by9 {
+    public final /* synthetic */ qu2 a;
 
-    void a(float f);
+    public tx9(qu2 qu2Var) {
+        this.a = qu2Var;
+    }
 
-    void c(int i, boolean z);
+    @Override // by9
+    public final boolean C1(int i) {
+        return true;
+    }
 
-    void e();
+    @Override // by9
+    public final ej6 D0() {
+        return null;
+    }
+
+    @Override // by9
+    public final ej6 Z0() {
+        return null;
+    }
+
+    @Override // by9
+    public final void p(int i) {
+        qu2 qu2Var = this.a;
+        qu2Var.f();
+        if (i != 0) {
+            qu2Var.F();
+        }
+    }
+
+    @Override // by9
+    public final void X1(ArrayList arrayList) {
+    }
 }

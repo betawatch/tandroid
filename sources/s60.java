@@ -1,17 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class s60 implements et7 {
-    public static final s60 a = new s60();
-    public static final vb4 b = vb4.c("key");
-    public static final vb4 c = vb4.c("value");
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        i03 i03Var = (i03) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, ((h90) i03Var).a);
-        ft7Var.a(c, ((h90) i03Var).b);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class s60 extends w51 {
+    public final long e;
+
+    public s60(File file) {
+        super(file);
+        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
     }
 }

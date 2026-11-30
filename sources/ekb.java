@@ -1,26 +1,49 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ekb implements ena, b94 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ikb b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class ekb {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto == null) {
-            return null;
-        }
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (cls.isInstance(type)) {
-            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-        }
-        return null;
+    public /* synthetic */ ekb(ikb ikbVar, byte b) {
+        this.a = b;
+        this.b = ikbVar;
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    @Override // ena
+    public final int b() {
+        return this.b.b0;
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        return a(keyboardButtonProto, cls) != null;
+    @Override // b94
+    public final void t(int i, float f, float f2, c94 c94Var) {
+        byte b = this.a;
+        ikb ikbVar = this.b;
+        switch (b) {
+            case 1:
+                ikbVar.G0();
+                break;
+            case 2:
+                ikbVar.G0();
+                break;
+            default:
+                ikbVar.X.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // b94
+    public final void v0(float f, int i) {
+        byte b = this.a;
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

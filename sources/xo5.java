@@ -1,38 +1,23 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xo5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yo5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public interface xo5 {
+    void G(float f);
 
-    public /* synthetic */ xo5(yo5 yo5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = yo5Var;
-        this.c = j;
-        this.d = j2;
-    }
+    void N(boolean z, boolean z2);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yo5 yo5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = yo5Var.h.u;
-                String str = yo5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                hm.c3(new xo5(yo5Var, j, j2, (byte) 1));
-                break;
-            default:
-                ro5 ro5Var = this.b.a;
-                op7.f(ro5Var.o).k(op7.X1, ro5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
-        }
-    }
+    void S();
+
+    void T(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean f();
+
+    ff8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean x();
 }

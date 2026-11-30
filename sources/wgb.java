@@ -1,62 +1,6 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wgb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final /* synthetic */ qa0 h;
-
-    public wgb(qa0 qa0Var, int i) {
-        this.h = qa0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        qa0 qa0Var = this.h;
-        xjb xjbVar = (xjb) qa0Var.f;
-        v74 v74Var = (v74) qa0Var.a;
-        if (!v74Var.i()) {
-            if (this.f) {
-                xjbVar.g(2);
-            }
-            this.f = false;
-            return;
-        }
-        cvb y0 = v74Var.y0();
-        Object l = y0.p() ? null : y0.l(v74Var.A());
-        int k0 = v74Var.k0();
-        int L = v74Var.L();
-        long k = v74Var.k();
-        if (l != null && k0 == -1) {
-            k -= ifc.i0(y0.g(l, (zub) qa0Var.e).e);
-        }
-        ((vjb) qa0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((q74) qa0Var.c).a.t1(new i74(2, new zgb(2, i), 1003));
-                return;
-            }
-            return;
-        }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        xjbVar.g(2);
-        xjbVar.a.sendEmptyMessageDelayed(2, i);
-    }
+public interface wgb {
 }

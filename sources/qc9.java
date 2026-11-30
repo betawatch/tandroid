@@ -1,55 +1,28 @@
 // default package
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
+import org.webrtc.RenderSynchronizer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qc9 {
-    public final HashMap a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qc9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    public qc9(Set set) {
-        this.a = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            pc9 pc9Var = (pc9) it.next();
-            HashMap hashMap = this.a;
-            pc9Var.getClass();
-            hashMap.put(u63.class, pc9Var.a);
-        }
+    public /* synthetic */ qc9(RenderSynchronizer renderSynchronizer, byte b) {
+        this.a = b;
+        this.b = renderSynchronizer;
     }
 
-    public final void a(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new gqe();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() != null) {
-                    throw new ClassCastException();
-                }
-                try {
-                    throw null;
-                } catch (RemoteException unused) {
-                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
-                }
-            }
-        }
-    }
-
-    public qc9(byte b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RenderSynchronizer renderSynchronizer = this.b;
         switch (b) {
-            case 2:
-                this.a = new HashMap();
+            case 0:
+                renderSynchronizer.lambda$registerListener$1();
                 break;
             default:
-                this.a = new HashMap();
+                renderSynchronizer.lambda$new$0();
                 break;
         }
     }

@@ -1,34 +1,38 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public interface er {
-    boolean a();
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class er implements IntSupplier {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    int b();
+    public /* synthetic */ er(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    void c(int i);
-
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable f();
-
-    void h(CharSequence charSequence);
-
-    void i(Drawable drawable);
-
-    void j(int i);
-
-    void k(int i);
-
-    void l(int i, int i2);
-
-    int m();
-
-    void n(ListAdapter listAdapter);
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((gr) obj).t3.f() << 1;
+            case 1:
+                return ((gr) obj).v3.f() << 1;
+            case 2:
+                return ConnectionsManager.getInstance(((gr) obj).b).isTestBackend() ? 5 : 20;
+            case 3:
+                return ConnectionsManager.getInstance(((gr) obj).b).isTestBackend() ? 5 : 20;
+            case 4:
+                return !ConnectionsManager.getInstance(((gr) obj).b).isTestBackend() ? 100 : 5;
+            case 5:
+                return ConnectionsManager.getInstance(((gr) obj).b).isTestBackend() ? 10 : 30;
+            default:
+                return en2.f(((ot9) obj).U, -1290001879, 1375731712);
+        }
+    }
 }

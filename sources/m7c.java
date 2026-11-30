@@ -1,27 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m7c implements b16, a16 {
-    public final /* synthetic */ b8c a;
-    public final /* synthetic */ s67 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ m7c(b8c b8cVar, s67 s67Var, long j, int i) {
-        this.a = b8cVar;
-        this.b = s67Var;
-        this.c = j;
-        this.d = i;
-    }
-
-    @Override // b16
-    public final void a(String str) {
-        hm.c3(new i7c(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override // a16
-    public final void n(Exception exc) {
-        hm.c3(new u97((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
-    }
+public final class m7c {
+    public z7b a;
+    public String d;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int e = 80;
+    public int f = -1;
 }

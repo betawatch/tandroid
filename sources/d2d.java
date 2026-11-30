@@ -1,41 +1,85 @@
 // default package
 
-import java.io.BufferedOutputStream;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class d2d extends BufferedOutputStream {
-    public final void a(c2d c2dVar) {
-        byte[] bArr;
-        write((c2dVar.a ? 128 : 0) | (c2dVar.b ? 64 : 0) | (c2dVar.c ? 32 : 0) | (c2dVar.d ? 16 : 0) | (c2dVar.e & 15));
-        byte[] bArr2 = c2dVar.g;
-        int length = bArr2 == null ? 0 : bArr2.length;
-        write(length <= 125 ? length | 128 : length <= 65535 ? op7.c4 : 255);
-        byte[] bArr3 = c2dVar.g;
-        int length2 = bArr3 == null ? 0 : bArr3.length;
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & op7.d4), (byte) (length2 & op7.d4)};
-            } else {
-                bArr = new byte[8];
-                for (int i = 7; i >= 0; i--) {
-                    bArr[i] = (byte) (length2 & op7.d4);
-                    length2 >>>= 8;
-                }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class d2d {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public TLRPC.BotApp j;
+    public boolean k;
+    public String l;
+    public TLRPC.User m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static d2d b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
+        d2d d2dVar = new d2d();
+        d2dVar.a = i;
+        d2dVar.b = j;
+        d2dVar.c = j2;
+        d2dVar.e = str;
+        d2dVar.f = str2;
+        d2dVar.g = i2;
+        d2dVar.h = i3;
+        d2dVar.i = j3;
+        d2dVar.j = botApp;
+        d2dVar.k = z;
+        d2dVar.l = str3;
+        d2dVar.m = user;
+        d2dVar.n = i4;
+        d2dVar.o = z2;
+        d2dVar.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                d2dVar.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                d2dVar.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return d2dVar;
+            } catch (Exception e) {
+                yc4.g(e, true);
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        li7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = c2dVar.g;
-        if (bArr5 == null) {
-            return;
+        return d2dVar;
+    }
+
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof d2d)) {
+            return false;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i2 = 0; i2 < bArr5.length; i2++) {
-            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & op7.d4);
+        d2d d2dVar = (d2d) obj;
+        if (this.a != d2dVar.a || this.b != d2dVar.b || this.c != d2dVar.c || !TextUtils.equals(this.f, d2dVar.f) || this.g != d2dVar.g || this.h != d2dVar.h) {
+            return false;
         }
-        write(bArr6);
+        TLRPC.BotApp botApp = this.j;
+        long j = botApp == null ? 0L : botApp.id;
+        TLRPC.BotApp botApp2 = d2dVar.j;
+        if (j != (botApp2 == null ? 0L : botApp2.id) || this.k != d2dVar.k || !TextUtils.equals(this.l, d2dVar.l)) {
+            return false;
+        }
+        TLRPC.User user = this.m;
+        long j2 = user == null ? 0L : user.id;
+        TLRPC.User user2 = d2dVar.m;
+        return j2 == (user2 != null ? user2.id : 0L) && this.n == d2dVar.n;
     }
 }

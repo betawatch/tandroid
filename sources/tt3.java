@@ -1,31 +1,30 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
 public final class tt3 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final SparseArray j;
+    public static final tt3 a;
+    public static final tt3 b;
+    public static final tt3 c;
+    public static final /* synthetic */ tt3[] d;
 
-    public tt3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = sparseArray;
+    static {
+        tt3 tt3Var = new tt3("NONE", 0);
+        a = tt3Var;
+        tt3 tt3Var2 = new tt3("VERTICAL", 1);
+        b = tt3Var2;
+        tt3 tt3Var3 = new tt3("FULL", 2);
+        c = tt3Var3;
+        d = new tt3[]{tt3Var, tt3Var2, tt3Var3};
+    }
+
+    public static tt3 valueOf(String str) {
+        return (tt3) Enum.valueOf(tt3.class, str);
+    }
+
+    public static tt3[] values() {
+        return (tt3[]) d.clone();
     }
 }

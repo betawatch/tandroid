@@ -1,48 +1,51 @@
 // default package
 
-import java.io.InputStream;
+import android.media.Rating;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class b59 extends i61 {
-    public final long d;
-
-    public b59(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+public abstract class b59 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public final long e() {
-        return this.d - this.b;
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
     }
 
-    @Override // i61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
-        }
-        return -1;
+    public static float c(Rating rating) {
+        return rating.getStarRating();
     }
 
-    @Override // i61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
-        }
-        return super.skip(j);
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
     }
 
-    @Override // i61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

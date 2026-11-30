@@ -1,224 +1,162 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.lang.reflect.Field;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class gs1 implements vx2 {
-    public final /* synthetic */ zv1 a;
+public final /* synthetic */ class gs1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public gs1(zv1 zv1Var) {
-        this.a = zv1Var;
+    public /* synthetic */ gs1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // vx2
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean D(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // vx2
-    public final String F(boolean z) {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // vx2
-    public final bw5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // vx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet != null) {
-            zv1 zv1Var = this.a;
-            if (zv1Var.getParentActivity() != null) {
-                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-                tL_inputStickerSetID.id = inputStickerSet.id;
-                p7b p7bVar = new p7b(zv1Var.getParentActivity(), zv1Var, tL_inputStickerSetID, null, zv1Var.a0, zv1Var.Ca);
-                boolean Y7 = zv1Var.Y7();
-                p7bVar.i0 = Y7;
-                p7bVar.n = Y7;
-                p7bVar.c2 = z;
-                zv1Var.showDialog(p7bVar);
-            }
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        l99 l99Var;
+        va vaVar;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                aVar = ((e) ((hs1) obj).d).actionBar;
+                aVar.invalidate();
+                break;
+            case 1:
+                x42 x42Var = (x42) obj;
+                x10 x10Var = x42Var.b.U2;
+                r3 = x10Var != null ? x10Var.getAlpha() : 0.0f;
+                if (r3 != x42Var.A0) {
+                    x42Var.A0 = r3;
+                    x42Var.g0();
+                    break;
+                }
+                break;
+            case 2:
+                Field field = EditTextBoldCursor.F1;
+                yl4 yl4Var = ((EditTextBoldCursor) obj).Z0;
+                if (yl4Var != null) {
+                    yl4Var.c();
+                    break;
+                }
+                break;
+            case 3:
+                ((cv5) obj).invalidate();
+                break;
+            case 4:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.T3();
+                profileActivity.U3();
+                break;
+            case 5:
+                ina inaVar = (ina) obj;
+                if (inaVar.a && inaVar.b > 0) {
+                    inaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
+                }
+                inaVar.s();
+                if (inaVar.h0 && (l99Var = inaVar.F) != null && !l99Var.e0()) {
+                    float p = inaVar.p();
+                    if (!Float.isInfinite(p)) {
+                        inaVar.h0 = false;
+                        inaVar.u(inaVar.F, Math.round(p - inaVar.V));
+                        inaVar.C();
+                    }
+                }
+                if (inaVar.a && inaVar.b > 0) {
+                    inaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
+                    inaVar.b--;
+                    inaVar.c++;
+                    break;
+                }
+                break;
+            case 6:
+                ((k4b) obj).r0();
+                break;
+            case 7:
+                otc otcVar = (otc) ((isb) obj).b;
+                if (otcVar.G) {
+                    otcVar.V0();
+                    break;
+                }
+                break;
+            case 8:
+                dtc dtcVar = (dtc) obj;
+                otc otcVar2 = dtcVar.e;
+                if (otcVar2.a0 != null && (vaVar = otcVar2.a) != null) {
+                    boolean z = otcVar2.r0 && !vaVar.canScrollVertically(1);
+                    if (otcVar2.c0 != z) {
+                        otcVar2.c0 = z;
+                        otcVar2.a0.animate().cancel();
+                        s76 s76Var = otcVar2.a0;
+                        if (z) {
+                            s76Var.setVisibility(0);
+                            otcVar2.a0.animate().alpha(1.0f).setDuration(180L).setInterpolator(t43.g).start();
+                        } else {
+                            s76Var.setAlpha(0.0f);
+                            otcVar2.a0.setVisibility(4);
+                        }
+                    }
+                }
+                otcVar2.d1();
+                View m = otcVar2.a.f3.m(otcVar2.h);
+                if (m != null) {
+                    r3 = m.getY();
+                    i = m.getHeight();
+                }
+                if (m != dtcVar.a || r3 != dtcVar.b || i != dtcVar.c) {
+                    dtcVar.a = m;
+                    dtcVar.b = r3;
+                    dtcVar.c = i;
+                    otcVar2.W0();
+                    break;
+                }
+                break;
+            case 9:
+                tvc tvcVar = (tvc) obj;
+                auc aucVar = tvcVar.c;
+                float cardRotationX = aucVar.getCardRotationX();
+                float cardRotationY = aucVar.getCardRotationY();
+                if (cardRotationX != tvcVar.b0 || cardRotationY != tvcVar.c0) {
+                    tvcVar.b0 = cardRotationX;
+                    tvcVar.c0 = cardRotationY;
+                    tvcVar.M.invalidate();
+                    break;
+                }
+                break;
+            default:
+                zwc zwcVar = (zwc) ((f7) obj).c;
+                f7 f7Var = zwcVar.x;
+                if (f7Var != null && zwcVar.a0 != null && f7Var.getHeight() > 0 && zwcVar.a0.getHeight() > 0) {
+                    float paddingTop = zwcVar.fragmentView.getPaddingTop();
+                    if (zwcVar.w.getVisibility() == 0) {
+                        paddingTop = Math.max(paddingTop, (zwcVar.w.getScaleY() * (zwcVar.w.getContentBottom() - zwcVar.w.getPivotY())) + zwcVar.w.getPivotY() + zwcVar.w.getY());
+                    }
+                    float max = Math.max(0.0f, Math.min(zwcVar.fragmentView.getHeight() - zwcVar.fragmentView.getPaddingBottom(), zwcVar.a0.getY()) - paddingTop);
+                    float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(gl.M(12.0f), max / 4.0f) * 2.0f)) / zwcVar.x.getHeight());
+                    zwcVar.x.setPivotX(r5.getWidth() / 2.0f);
+                    zwcVar.x.setPivotY(r5.getHeight() / 2.0f);
+                    zwcVar.x.setScaleX(min);
+                    zwcVar.x.setScaleY(min);
+                    zwcVar.x.setTranslationY((((max / 2.0f) + paddingTop) - r3.getTop()) - (zwcVar.x.getHeight() / 2.0f));
+                }
+                if (zwcVar.b0 != null || zwcVar.c0 < 1.0f) {
+                    zwcVar.F0();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // vx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // vx2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean U() {
         return true;
-    }
-
-    @Override // vx2
-    public final long a() {
-        return this.a.l6;
-    }
-
-    @Override // vx2
-    public final boolean b() {
-        return this.a.M4();
-    }
-
-    @Override // vx2
-    public final boolean c() {
-        return this.a.g4 == 1;
-    }
-
-    @Override // vx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // vx2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // vx2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean j(int i) {
-        return true;
-    }
-
-    @Override // vx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.a0.e(document, str, obj, null, true, z, i, i2);
-    }
-
-    @Override // vx2
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // vx2
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // vx2
-    public final s67 y() {
-        return null;
-    }
-
-    @Override // vx2
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // vx2
-    public final void N() {
-    }
-
-    @Override // vx2
-    public final void P() {
-    }
-
-    @Override // vx2
-    public final void q() {
-    }
-
-    @Override // vx2
-    public final void r() {
-    }
-
-    @Override // vx2
-    public final void A(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void H(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void K(caa caaVar) {
-    }
-
-    @Override // vx2
-    public final void S(String str) {
-    }
-
-    @Override // vx2
-    public final void l(String str) {
-    }
-
-    @Override // vx2
-    public final void n(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void p(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void t(TLRPC.Document document) {
-    }
-
-    @Override // vx2
-    public final void x(String str) {
-    }
-
-    @Override // vx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // vx2
-    public final void u(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // vx2
-    public final void m(CharSequence charSequence, String str, ox1 ox1Var) {
-    }
-
-    @Override // vx2
-    public final void w(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

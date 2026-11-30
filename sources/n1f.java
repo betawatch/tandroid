@@ -1,18 +1,25 @@
 // default package
 
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class n1f {
-    public static jv9 a(byte[] bArr, Parcelable.Creator creator) {
-        hze.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        jv9 jv9Var = (jv9) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return jv9Var;
+    public static void a(fl5 fl5Var) {
+        if (fl5Var != null) {
+            try {
+                el5 el5Var = (el5) fl5Var;
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                    obtain.writeInt(0);
+                    el5Var.a.transact(3006, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            } catch (RemoteException unused) {
+            }
+        }
     }
 }

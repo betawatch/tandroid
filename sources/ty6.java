@@ -1,23 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface ty6 {
-    void a(int i, aca acaVar);
+public final class ty6 implements Parcelable {
+    public static final Parcelable.Creator<ty6> CREATOR = new qy6(2);
+    public final MediaSession.Token b;
+    public ml5 c;
+    public final Object a = new Object();
+    public rgc d = null;
 
-    void b(int i);
+    public ty6(MediaSession.Token token, jy6 jy6Var) {
+        this.b = token;
+        this.c = jy6Var;
+    }
 
-    void c(int i, int i2, int i3);
+    public final ml5 a() {
+        ml5 ml5Var;
+        synchronized (this.a) {
+            ml5Var = this.c;
+        }
+        return ml5Var;
+    }
 
-    void d(int i, r46 r46Var);
+    public final void b(ml5 ml5Var) {
+        synchronized (this.a) {
+            this.c = ml5Var;
+        }
+    }
 
-    void e();
+    public final void c(rgc rgcVar) {
+        synchronized (this.a) {
+            this.d = rgcVar;
+        }
+    }
 
-    void f(int i, ki8 ki8Var);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
 
-    void g(int i, zca zcaVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ty6) {
+            return this.b.equals(((ty6) obj).b);
+        }
+        return false;
+    }
 
-    void h(int i, vi8 vi8Var, ki8 ki8Var, boolean z, boolean z2);
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
 
-    void i(int i, wca wcaVar, boolean z, boolean z2, int i2);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeParcelable(this.b, i);
+    }
 }

@@ -1,99 +1,112 @@
 // default package
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class x94 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static /* synthetic */ Class d;
-    public final ClassLoader a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class x94 extends sac {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
+        sac.h(new x94());
     }
 
-    public x94(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
-    public static Class a(ClassLoader classLoader, String str) {
-        if (str.equals("*")) {
-            return null;
-        }
-        Class cls = (Class) b.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        try {
-            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
-        } catch (ClassNotFoundException unused) {
-            Class<ClassNotFoundException> cls2 = d;
-            if (cls2 == null) {
-                cls2 = ClassNotFoundException.class;
-                d = cls2;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        Drawable drawable;
+        aa4 aa4Var = (aa4) view;
+        y94 y94Var = (y94) tacVar.H;
+        int i = aa4.e;
+        ArrayList arrayList = aa4Var.d;
+        int i2 = 0;
+        if (arrayList != null) {
+            ArrayList arrayList2 = y94Var.a;
+            if (arrayList.equals(arrayList2)) {
+                while (i2 < arrayList2.size()) {
+                    int i3 = i2 + 1;
+                    z94 z94Var = (z94) aa4Var.getChildAt(i3);
+                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
+                    z94Var.a(y94Var.b.contains(Integer.valueOf(i4)), true);
+                    z94Var.setOnClickListener(new w0(y94Var, i4, (byte) 7));
+                    i2 = i3;
+                }
+                return;
             }
-            return cls2;
+        }
+        aa4Var.d = new ArrayList(y94Var.a);
+        while (aa4Var.getChildCount() > 1) {
+            aa4Var.removeViewAt(aa4Var.getChildCount() - 1);
+        }
+        ArrayList arrayList3 = y94Var.a;
+        int size = arrayList3.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = arrayList3.get(i5);
+            i5++;
+            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+            z94 z94Var2 = new z94(aa4Var, aa4Var.getContext());
+            z94Var2.setTextSize(13.0f);
+            z94Var2.setTypeface(gl.o());
+            z94Var2.setIncludeFontPadding(false);
+            z94Var2.setGravity(17);
+            z94Var2.setText(interestCategory.title);
+            z94Var2.setPadding(gl.M(8.0f), 0, gl.M(11.0f), 0);
+            if (interestCategory.emoji_document_id != 0) {
+                tl tlVar = new tl(gl.M(19.0f), z94Var2);
+                z94Var2.a = tlVar;
+                tlVar.y = Integer.valueOf(aa4Var.c);
+                z94Var2.a.j(interestCategory.emoji_document_id, false);
+                drawable = z94Var2.a;
+            } else {
+                String str = interestCategory.emoji;
+                if (str != null) {
+                    drawable = yv3.g(str);
+                    if (drawable == null) {
+                        drawable = yv3.g(interestCategory.emoji.replace("️", ""));
+                    }
+                    if (drawable == null) {
+                        z94Var2.setText(interestCategory.emoji + " " + interestCategory.title);
+                    }
+                } else {
+                    drawable = null;
+                }
+            }
+            if (drawable != null) {
+                drawable.setBounds(0, 0, gl.M(19.0f), gl.M(19.0f));
+                z94Var2.setCompoundDrawablesRelative(drawable, null, null, null);
+                z94Var2.setCompoundDrawablePadding(gl.M(5.0f));
+            }
+            z94Var2.a(y94Var.b.contains(Integer.valueOf(interestCategory.id)), false);
+            g1f.a(z94Var2);
+            z94Var2.setContentDescription(interestCategory.title);
+            z94Var2.setOnClickListener(new se3(y94Var, interestCategory, (byte) 11));
+            aa4Var.addView(z94Var2);
         }
     }
 
-    public static t1d b(tk3 tk3Var, Object obj, Object obj2) {
-        boolean z = false;
-        return new t1d(tk3Var, obj, obj2, c, z, (byte) 6);
+    @Override // sac
+    public final boolean c(tac tacVar, tac tacVar2) {
+        y94 y94Var = (y94) tacVar.H;
+        y94 y94Var2 = (y94) tacVar2.H;
+        return y94Var.a.equals(y94Var2.a) && y94Var.b.equals(y94Var2.b);
     }
 
-    public static t1d c(tk3 tk3Var, Object obj, Object obj2, Object obj3) {
-        return new t1d(tk3Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new aa4(i, kqbVar, context);
     }
 
-    public final ia d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
-        }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
-        }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
-        }
-        Class a2 = a(classLoader, str5);
-        ia iaVar = new ia((byte) 2);
-        iaVar.b = 1;
-        iaVar.c = str;
-        iaVar.e = a;
-        iaVar.g = clsArr;
-        iaVar.h = a2;
-        return iaVar;
+    @Override // sac
+    public final boolean e(tac tacVar, tac tacVar2) {
+        return true;
     }
 
-    public final tk3 e(ia iaVar) {
-        tk3 tk3Var = new tk3((byte) 12, false);
-        tk3Var.b = iaVar;
-        return tk3Var;
+    @Override // sac
+    public final boolean f() {
+        return false;
     }
 }

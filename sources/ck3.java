@@ -1,75 +1,99 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ck3 extends UndoView {
-    public final /* synthetic */ bl3 k0;
+public final class ck3 extends FrameLayout {
+    public static final /* synthetic */ int M = 0;
+    public q89 E;
+    public boolean F;
+    public si3 G;
+    public pk3 H;
+    public boolean I;
+    public final ci3 J;
+    public final ci3 K;
+    public final /* synthetic */ dk3 L;
+    public zj3 a;
+    public kp b;
+    public di3 c;
+    public hi3 d;
+    public mv5 e;
+    public bk3 f;
+    public int h;
+    public gi3 n;
+    public lx6 r;
+    public int s;
+    public byte w;
+    public pl4 x;
+    public bi3 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ck3(bl3 bl3Var, Activity activity) {
-        super(activity);
-        this.k0 = bl3Var;
+    public ck3(dk3 dk3Var, Context context) {
+        super(context);
+        this.L = dk3Var;
+        this.J = new ci3(this, (byte) 1);
+        this.K = new ci3(this, (byte) 2);
     }
 
-    @Override // org.telegram.ui.Components.UndoView
     public final boolean a() {
-        int i = 0;
-        while (true) {
-            al3[] al3VarArr = this.k0.f0;
-            if (i >= al3VarArr.length) {
-                return true;
+        int i = this.s;
+        return i == 0 || i == 7 || i == 8;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        z2 = ((e) this.L).isPaused;
+        if (z2) {
+            return;
+        }
+        ci3 ci3Var = this.K;
+        if (z) {
+            gl.r(ci3Var);
+            this.a.setItemAnimator(this.y);
+            ci3Var.run();
+        } else {
+            if (this.I) {
+                return;
             }
-            if (al3VarArr[i].y.k()) {
-                return false;
+            this.I = true;
+            if (!this.y.k()) {
+                this.a.setItemAnimator(null);
             }
-            i++;
+            gl.e3(ci3Var, 36L);
         }
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void g(int i, long j) {
-        if (i == 1 || i == 27) {
-            bl3 bl3Var = this.k0;
-            bl3Var.U4(true, true);
-            if (bl3Var.T1 != null) {
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= bl3Var.T1.size()) {
-                        i2 = -1;
-                        break;
-                    } else if (((TLRPC.Dialog) bl3Var.T1.get(i2)).id == j) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (i2 >= 0) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) bl3Var.T1.remove(i2);
-                    bl3Var.f0[0].d.f();
-                    hm.c3(new eh7(this, i2, dialog, (byte) 18));
-                } else {
-                    bl3Var.U4(false, true);
-                }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        sz4 sz4Var;
+        ck3 ck3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            dk3 dk3Var = this.L;
+            if (dk3Var.j3 && (ck3Var = dk3Var.f0[0]) == this) {
+                dk3Var.A0.j(Math.abs(ck3Var.getTranslationX()) / dk3Var.f0[0].getMeasuredWidth(), dk3Var.f0[1].h);
             }
-            bl3Var.I2();
+            sz4Var = ((e) dk3Var).glassEngine;
+            sz4Var.g();
         }
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        bl3 bl3Var = this.k0;
-        UndoView[] undoViewArr = bl3Var.z0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                bl3Var.w1 = Math.max(0.0f, (hm.L(8.0f) + getMeasuredHeight()) - f);
-                bl3Var.u5();
-            }
+    public void setTranslationY(float f) {
+        sz4 sz4Var;
+        if (getTranslationY() != f) {
+            sz4Var = ((e) this.L).glassEngine;
+            sz4Var.g();
         }
+        super.setTranslationY(f);
     }
 }

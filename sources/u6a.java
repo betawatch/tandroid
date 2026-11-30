@@ -1,15 +1,13 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u6a extends rt4 implements ft4 {
+    public static final u6a a = new u6a(2, w6a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class u6a extends r6a {
-    public final /* synthetic */ v6a d0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u6a(v6a v6aVar, lfb lfbVar, Context context, f6a f6aVar, kk9 kk9Var) {
-        super(lfbVar, context, f6aVar, kk9Var);
-        this.d0 = v6aVar;
+    @Override // ft4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = w6a.a;
+        return new x6a(((Number) obj).longValue(), (x6a) obj2, 0);
     }
 }

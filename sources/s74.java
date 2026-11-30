@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class s74 implements x17 {
-    public final Object a;
-    public final ln6 b;
-    public cvb c;
+import android.content.Context;
+import android.view.View;
 
-    public s74(Object obj, ln6 ln6Var) {
-        this.a = obj;
-        this.b = ln6Var;
-        this.c = ln6Var.o;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class s74 extends sac {
+    static {
+        sac.h(new s74());
     }
 
-    @Override // x17
-    public final Object a() {
-        return this.a;
+    public static tac i(String str, CharSequence charSequence, int i) {
+        tac K = tac.K(s74.class);
+        K.b = false;
+        K.A = i;
+        K.m = str;
+        K.n = charSequence;
+        return K;
     }
 
-    @Override // x17
-    public final cvb b() {
-        return this.c;
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        ((t74) view).a(tacVar.A, tacVar.m, tacVar.n);
+    }
+
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new t74(0, kqbVar, context);
     }
 }

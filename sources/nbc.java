@@ -1,120 +1,74 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.MulticastSocket;
-import java.net.SocketTimeoutException;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nbc extends sg0 {
-    public final byte[] a;
-    public final DatagramPacket b;
-    public Uri c;
-    public DatagramSocket d;
-    public MulticastSocket e;
-    public InetAddress f;
-    public boolean h;
-    public int n;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class nbc extends TextView {
+    public boolean a;
+    public final lm b;
+    public li2 c;
 
-    public nbc() {
-        super(true);
-        byte[] bArr = new byte[2000];
-        this.a = bArr;
-        this.b = new DatagramPacket(bArr, 0, 2000);
+    public nbc(Activity activity) {
+        super(activity);
+        this.b = new lm(this, 0L, 350L, t43.h);
     }
 
-    @Override // p83
-    public final void close() {
-        this.c = null;
-        MulticastSocket multicastSocket = this.e;
-        if (multicastSocket != null) {
-            try {
-                InetAddress inetAddress = this.f;
-                inetAddress.getClass();
-                multicastSocket.leaveGroup(inetAddress);
-            } catch (IOException unused) {
-            }
-            this.e = null;
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
         }
-        DatagramSocket datagramSocket = this.d;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.d = null;
+        if (!isPressed() && !z) {
+            z3 = false;
         }
-        this.f = null;
-        this.n = 0;
-        if (this.h) {
-            this.h = false;
-            transferEnded();
-        }
+        super.setPressed(z3);
+        invalidate();
     }
 
-    @Override // p83
-    public final Uri getUri() {
-        return this.c;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d <= 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (d < 1.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            float f = 1.0f - (0.2f * d);
+            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.translate(0.0f, gl.M(-12.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (this.c == null) {
+            li2 li2Var = new li2(gl.M(16.0f), gl.M(2.0f), getCurrentTextColor());
+            this.c = li2Var;
+            li2Var.setCallback(this);
+        }
+        this.c.b(getCurrentTextColor());
+        float f2 = 1.0f - d;
+        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (gl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * gl.M(12.0f))));
+        this.c.setAlpha((int) (d * 255.0f));
+        this.c.draw(canvas2);
+        invalidate();
     }
 
-    @Override // p83
-    public final long open(v83 v83Var) {
-        Uri uri = v83Var.a;
-        this.c = uri;
-        String host = uri.getHost();
-        host.getClass();
-        int port = this.c.getPort();
-        transferInitializing(v83Var);
-        try {
-            this.f = InetAddress.getByName(host);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
-            if (this.f.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.e = multicastSocket;
-                multicastSocket.joinGroup(this.f);
-                this.d = this.e;
-            } else {
-                this.d = new DatagramSocket(inetSocketAddress);
-            }
-            this.d.setSoTimeout(8000);
-            this.h = true;
-            transferStarted(v83Var);
-            return -1L;
-        } catch (IOException e) {
-            throw new mbc(e, 2001);
-        } catch (SecurityException e2) {
-            throw new mbc(e2, 2006);
-        }
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z || this.a);
     }
 
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.n;
-        DatagramPacket datagramPacket = this.b;
-        if (i3 == 0) {
-            try {
-                DatagramSocket datagramSocket = this.d;
-                datagramSocket.getClass();
-                datagramSocket.receive(datagramPacket);
-                int length = datagramPacket.getLength();
-                this.n = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e) {
-                throw new mbc(e, 2002);
-            } catch (IOException e2) {
-                throw new mbc(e2, 2001);
-            }
-        }
-        int length2 = datagramPacket.getLength();
-        int i4 = this.n;
-        int min = Math.min(i4, i2);
-        System.arraycopy(this.a, length2 - i4, bArr, i, min);
-        this.n -= min;
-        return min;
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

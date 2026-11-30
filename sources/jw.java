@@ -1,147 +1,153 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jw extends View implements bpb, dx {
-    public final rk5 a;
-    public final ey b;
-    public bx c;
-    public final int d;
-    public int e;
-    public TL_iv.pageBlockRelatedArticles f;
+public final class jw implements uu0 {
+    public final /* synthetic */ m a;
 
-    public jw(Activity activity, rk5 rk5Var, ey eyVar) {
-        super(activity);
-        this.d = hm.L(18.0f);
-        this.a = rk5Var;
-        this.b = eyVar;
+    public jw(m mVar) {
+        this.a = mVar;
     }
 
-    @Override // dx
-    public int getBoundLeft() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.h(this.a, 18.0f, bxVar.k() + bxVar.s);
+    @Override // uu0
+    public final wr0 A() {
+        return null;
     }
 
-    @Override // dx
-    public int getBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.C(this.a, 18.0f, bxVar.l() + bxVar.s);
-    }
-
-    @Override // dx
-    public int getLastLineBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.C(this.a, 18.0f, bxVar.m() + bxVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return um8.a(this);
-    }
-
-    @Override // bpb
-    public final void k(ArrayList arrayList) {
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            arrayList.add(bxVar);
+    @Override // uu0
+    public final void b() {
+        sw swVar = this.a.M.L;
+        if (swVar != null) {
+            swVar.a(true);
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.i(this);
-        }
+    @Override // uu0
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.f(this);
-        }
+    @Override // uu0
+    public final boolean h() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, bxVar)));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        jw jwVar;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
-        if (pageblockrelatedarticles != null) {
-            jwVar = this;
-            bx n = o.n(this.a, jwVar, null, pageblockrelatedarticles.title, size - hm.L(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
-            jwVar.c = n;
-            if (n != null) {
-                jwVar.e = ((hm.L(32.0f) - jwVar.c.d.getHeight()) / 2) + hm.L(6.0f);
+    @Override // uu0
+    public final void j() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        sw swVar = oVar.L;
+        if (swVar == null) {
+            if (oVar.v0[0] == mVar) {
+                oVar.D();
             }
         } else {
-            jwVar = this;
+            if (swVar.h) {
+                return;
+            }
+            swVar.h = true;
+            swVar.release();
+            swVar.L.p();
         }
-        if (jwVar.c == null) {
-            jwVar.setMeasuredDimension(size, 1);
-            return;
-        }
-        jwVar.setMeasuredDimension(size, hm.L(38.0f));
-        bx bxVar = jwVar.c;
-        bxVar.s = jwVar.d;
-        bxVar.w = jwVar.e;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    @Override // uu0
+    public final void o(int i, boolean z) {
+        this.a.g(i, z);
     }
 
-    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
-        this.f = pageblockrelatedarticles;
-        requestLayout();
+    @Override // uu0
+    public final void z() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        if (oVar.v0[0] == mVar) {
+            oVar.D();
+        }
+    }
+
+    @Override // uu0
+    public final void a() {
+    }
+
+    @Override // uu0
+    public final void c() {
+    }
+
+    @Override // uu0
+    public final void s() {
+    }
+
+    @Override // uu0
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // uu0
+    public final void e(String str) {
+    }
+
+    @Override // uu0
+    public final void f(ArrayList arrayList) {
+    }
+
+    @Override // uu0
+    public final void i(boolean z) {
+    }
+
+    @Override // uu0
+    public final void k(boolean z) {
+    }
+
+    @Override // uu0
+    public final void m(int i) {
+    }
+
+    @Override // uu0
+    public final void p(boolean z) {
+    }
+
+    @Override // uu0
+    public final void r(int i) {
+    }
+
+    @Override // uu0
+    public final void t(boolean z) {
+    }
+
+    @Override // uu0
+    public final void w(boolean z) {
+    }
+
+    @Override // uu0
+    public final void x(int i) {
+    }
+
+    @Override // uu0
+    public final void y(boolean z) {
+    }
+
+    @Override // uu0
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+    }
+
+    @Override // uu0
+    public final void u(int i, int i2, boolean z) {
+    }
+
+    @Override // uu0
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+    }
+
+    @Override // uu0
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+    }
+
+    @Override // uu0
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

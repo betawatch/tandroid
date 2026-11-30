@@ -1,38 +1,18 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z26 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+public final class z26 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public /* synthetic */ z26(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                if (tLObject != null) {
-                    hm.c3(new hi5(launchActivity, (TL_account.Password) tLObject, (byte) 22));
-                    break;
-                }
-                break;
-            default:
-                String str2 = LaunchActivity.C1;
-                hm.c3(new hi5(launchActivity, tLObject, (byte) 28));
-                break;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z = i4 - i2 > i3 - i;
+        if (z != this.a) {
+            gl.d3(new tm3(this, (byte) 22));
+            this.a = z;
         }
     }
 }

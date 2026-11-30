@@ -1,147 +1,350 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rga extends FrameLayout {
-    public final View a;
-    public final yoa b;
-    public final yoa c;
-    public final fi9 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final /* synthetic */ dha r;
+public final /* synthetic */ class rga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uga b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rga(dha dhaVar, Context context) {
-        super(context);
-        this.r = dhaVar;
-        final byte b = 1;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int L = hm.L(18.0f);
-        int i = brb.O5;
-        int i2 = dha.T2;
-        Drawable b0 = brb.b0(L, brb.v0(i, dhaVar.J0));
-        wrb M = asb.M(i);
-        wqb wqbVar = dhaVar.J0;
-        view.setBackground(b0);
-        asb.j(view, b0, M, null, wqbVar);
-        addView(view, dve.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        fi9 fi9Var = new fi9((byte) 6, context, this);
-        this.d = fi9Var;
-        addView(fi9Var, dve.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        yoa yoaVar = new yoa(context);
-        this.c = yoaVar;
-        int i3 = brb.eh;
-        asb.W(yoaVar, i3, dhaVar.J0);
-        yoaVar.setTextSize(13);
-        yoaVar.setLeftDrawable(R.drawable.msg_tabs_mic1);
-        final byte b2 = 0;
-        yoaVar.l(nd6.M0(2131742995, null), false);
-        yoaVar.setGravity(17);
-        addView(yoaVar, dve.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        yoaVar.setOnClickListener(new View.OnClickListener(this) { // from class: cha
-            public final /* synthetic */ rga b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b2;
-                rga rgaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        rgaVar.a(0);
-                        break;
-                    default:
-                        rgaVar.a(1);
-                        break;
-                }
-            }
-        });
-        yoa yoaVar2 = new yoa(context);
-        this.b = yoaVar2;
-        asb.W(yoaVar2, i3, dhaVar.J0);
-        yoaVar2.setTextSize(13);
-        yoaVar2.setLeftDrawable(R.drawable.msg_tabs_mic2);
-        yoaVar2.l(nd6.M0(2131742994, null), false);
-        yoaVar2.setGravity(17);
-        addView(yoaVar2, dve.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        yoaVar2.setOnClickListener(new View.OnClickListener(this) { // from class: cha
-            public final /* synthetic */ rga b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b3 = b;
-                rga rgaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        rgaVar.a(0);
-                        break;
-                    default:
-                        rgaVar.a(1);
-                        break;
-                }
-            }
-        });
+    public /* synthetic */ rga(uga ugaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = ugaVar;
+        this.c = i;
+        this.d = str;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:201:0x03b3, code lost:
+    
+        if (r6.contains(" " + r9) == false) goto L164;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x0172, code lost:
+    
+        if (r5.contains(" " + r12) == false) goto L63;
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        if (this.e == i) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:207:0x0428 A[Catch: Exception -> 0x044f, LOOP:7: B:192:0x0379->B:207:0x0428, LOOP_END, TryCatch #1 {Exception -> 0x044f, blocks: (B:5:0x0010, B:12:0x0036, B:19:0x0052, B:22:0x005a, B:23:0x0079, B:47:0x00c5, B:50:0x00d8, B:51:0x0102, B:53:0x0108, B:56:0x0122, B:58:0x0129, B:61:0x0136, B:63:0x0140, B:66:0x0159, B:68:0x015f, B:71:0x0176, B:77:0x0186, B:79:0x018d, B:85:0x01ba, B:86:0x01ee, B:89:0x01c5, B:75:0x01fe, B:105:0x0215, B:106:0x022d, B:108:0x0233, B:109:0x025c, B:111:0x0262, B:116:0x027a, B:118:0x0282, B:121:0x0299, B:123:0x029f, B:157:0x02b4, B:126:0x02b7, B:129:0x02be, B:132:0x02cb, B:135:0x02d1, B:137:0x02d7, B:139:0x02db, B:141:0x02df, B:147:0x02e3, B:144:0x02e7, B:164:0x0306, B:165:0x0309, B:166:0x0311, B:168:0x0317, B:170:0x0321, B:172:0x0325, B:174:0x0328, B:178:0x032b, B:179:0x033c, B:181:0x0342, B:184:0x034d, B:188:0x0368, B:190:0x036f, B:193:0x037b, B:195:0x0383, B:198:0x039a, B:200:0x03a0, B:203:0x03b7, B:209:0x03c2, B:211:0x03c9, B:213:0x03dd, B:214:0x03e4, B:216:0x03f0, B:217:0x0424, B:221:0x03fb, B:207:0x0428, B:229:0x0432), top: B:4:0x0010 }] */
+    /* JADX WARN: Removed duplicated region for block: B:208:0x03c2 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x01fe A[Catch: Exception -> 0x044f, LOOP:2: B:60:0x0134->B:75:0x01fe, LOOP_END, TryCatch #1 {Exception -> 0x044f, blocks: (B:5:0x0010, B:12:0x0036, B:19:0x0052, B:22:0x005a, B:23:0x0079, B:47:0x00c5, B:50:0x00d8, B:51:0x0102, B:53:0x0108, B:56:0x0122, B:58:0x0129, B:61:0x0136, B:63:0x0140, B:66:0x0159, B:68:0x015f, B:71:0x0176, B:77:0x0186, B:79:0x018d, B:85:0x01ba, B:86:0x01ee, B:89:0x01c5, B:75:0x01fe, B:105:0x0215, B:106:0x022d, B:108:0x0233, B:109:0x025c, B:111:0x0262, B:116:0x027a, B:118:0x0282, B:121:0x0299, B:123:0x029f, B:157:0x02b4, B:126:0x02b7, B:129:0x02be, B:132:0x02cb, B:135:0x02d1, B:137:0x02d7, B:139:0x02db, B:141:0x02df, B:147:0x02e3, B:144:0x02e7, B:164:0x0306, B:165:0x0309, B:166:0x0311, B:168:0x0317, B:170:0x0321, B:172:0x0325, B:174:0x0328, B:178:0x032b, B:179:0x033c, B:181:0x0342, B:184:0x034d, B:188:0x0368, B:190:0x036f, B:193:0x037b, B:195:0x0383, B:198:0x039a, B:200:0x03a0, B:203:0x03b7, B:209:0x03c2, B:211:0x03c9, B:213:0x03dd, B:214:0x03e4, B:216:0x03f0, B:217:0x0424, B:221:0x03fb, B:207:0x0428, B:229:0x0432), top: B:4:0x0010 }] */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0186 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r3v23 */
+    /* JADX WARN: Type inference failed for: r3v24 */
+    /* JADX WARN: Type inference failed for: r3v35 */
+    /* JADX WARN: Type inference failed for: r3v37 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        boolean z;
+        int i;
+        uga ugaVar;
+        String str;
+        String[] strArr;
+        int i2;
+        int i3;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        int i4;
+        uga ugaVar2;
+        String str2;
+        ?? r3;
+        byte b = this.a;
+        int i5 = this.c;
+        String str3 = this.d;
+        uga ugaVar3 = this.b;
+        switch (b) {
+            case 0:
+                ugaVar3.f = null;
+                rg7.a0(ugaVar3.L.a).a.c(new rga(ugaVar3, str3, i5, (byte) 2));
+                rga rgaVar = new rga(ugaVar3, i5, str3);
+                ugaVar3.h = rgaVar;
+                gl.d3(rgaVar);
+                break;
+            case 1:
+                ugaVar3.h = null;
+                int i6 = ugaVar3.r;
+                int i7 = this.c;
+                if (i7 == i6) {
+                    ugaVar3.e.g(this.d, true, true, true, true, 0L, false, 0, i7);
+                    break;
+                }
+                break;
+            default:
+                xga xgaVar = ugaVar3.L;
+                try {
+                    String lowerCase = str3.trim().toLowerCase();
+                    byte b2 = 5;
+                    try {
+                        if (lowerCase.length() == 0) {
+                            ugaVar3.r = -1;
+                            gl.d3(new i59(ugaVar3, ugaVar3.r, new ArrayList(), b2));
+                            break;
+                        } else {
+                            String S0 = sc6.D0().S0(lowerCase, true, false);
+                            if (lowerCase.equals(S0) || S0.length() == 0) {
+                                S0 = null;
+                            }
+                            int i8 = (S0 != null ? 1 : 0) + 1;
+                            String[] strArr2 = new String[i8];
+                            strArr2[0] = lowerCase;
+                            if (S0 != null) {
+                                strArr2[1] = S0;
+                            }
+                            ArrayList arrayList = new ArrayList();
+                            ArrayList arrayList2 = new ArrayList();
+                            ej6 ej6Var = new ej6();
+                            SQLiteCursor queryFinalized = rg7.a0(xgaVar.a).b.queryFinalized("SELECT did, date FROM dialogs ORDER BY date DESC LIMIT 400", new Object[0]);
+                            while (queryFinalized.next()) {
+                                long longValue = queryFinalized.longValue(0);
+                                mga mgaVar = new mga();
+                                mgaVar.c = queryFinalized.intValue(1);
+                                ej6Var.k(longValue, mgaVar);
+                                if (fg3.D(longValue)) {
+                                    if (!arrayList.contains(Long.valueOf(longValue))) {
+                                        arrayList.add(Long.valueOf(longValue));
+                                    }
+                                } else if (fg3.y(longValue)) {
+                                    long j = -longValue;
+                                    if (!arrayList2.contains(Long.valueOf(j))) {
+                                        arrayList2.add(Long.valueOf(j));
+                                    }
+                                }
+                            }
+                            queryFinalized.dispose();
+                            String str4 = ";;;";
+                            if (arrayList.isEmpty()) {
+                                i = i5;
+                                ugaVar = ugaVar3;
+                                str = ";;;";
+                                strArr = strArr2;
+                                i2 = 0;
+                            } else {
+                                SQLiteDatabase sQLiteDatabase = rg7.a0(xgaVar.a).b;
+                                Locale locale = Locale.US;
+                                SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT data, status, name FROM users WHERE uid IN(" + TextUtils.join(",", arrayList) + ")", new Object[0]);
+                                int i9 = 0;
+                                while (queryFinalized2.next()) {
+                                    String stringValue = queryFinalized2.stringValue(2);
+                                    int i10 = i9;
+                                    String[] strArr3 = strArr2;
+                                    String S02 = sc6.D0().S0(stringValue, true, false);
+                                    if (stringValue.equals(S02)) {
+                                        S02 = null;
+                                    }
+                                    int lastIndexOf = stringValue.lastIndexOf(str4);
+                                    String substring = lastIndexOf != -1 ? stringValue.substring(lastIndexOf + 3) : null;
+                                    int i11 = 0;
+                                    boolean z2 = false;
+                                    while (true) {
+                                        if (i11 < i8) {
+                                            int i12 = i11;
+                                            String str5 = strArr3[i12];
+                                            if (stringValue.startsWith(str5)) {
+                                                i4 = i5;
+                                            } else {
+                                                i4 = i5;
+                                                if (!stringValue.contains(" " + str5)) {
+                                                    if (S02 != null) {
+                                                        if (!S02.startsWith(str5)) {
+                                                            break;
+                                                        }
+                                                    }
+                                                    r3 = (substring == null || !substring.startsWith(str5)) ? z2 : 2;
+                                                    if (r3 == 0) {
+                                                        NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
+                                                        if (byteBufferValue != null) {
+                                                            TLRPC.User TLdeserialize = TLRPC.User.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                                            byteBufferValue.reuse();
+                                                            mga mgaVar2 = (mga) ej6Var.f(TLdeserialize.id);
+                                                            TLRPC.UserStatus userStatus = TLdeserialize.status;
+                                                            if (userStatus != null) {
+                                                                ugaVar2 = ugaVar3;
+                                                                str2 = str4;
+                                                                z = true;
+                                                                try {
+                                                                    userStatus.expires = queryFinalized2.intValue(1);
+                                                                } catch (Exception e) {
+                                                                    e = e;
+                                                                    yc4.g(e, z);
+                                                                }
+                                                            } else {
+                                                                ugaVar2 = ugaVar3;
+                                                                str2 = str4;
+                                                                z = true;
+                                                            }
+                                                            if (r3 == z) {
+                                                                mgaVar2.d = gl.s0(TLdeserialize.first_name, TLdeserialize.last_name, str5);
+                                                            } else {
+                                                                mgaVar2.d = gl.s0("@" + cec.p(TLdeserialize), null, "@" + str5);
+                                                            }
+                                                            mgaVar2.b = TLdeserialize;
+                                                            mgaVar2.a.id = TLdeserialize.id;
+                                                            i9 = i10 + 1;
+                                                        }
+                                                    } else {
+                                                        i11 = i12 + 1;
+                                                        z2 = r3;
+                                                        i5 = i4;
+                                                    }
+                                                }
+                                            }
+                                            r3 = 1;
+                                            if (r3 == 0) {
+                                            }
+                                        } else {
+                                            i4 = i5;
+                                        }
+                                    }
+                                    ugaVar2 = ugaVar3;
+                                    str2 = str4;
+                                    i9 = i10;
+                                    strArr2 = strArr3;
+                                    i5 = i4;
+                                    ugaVar3 = ugaVar2;
+                                    str4 = str2;
+                                }
+                                i = i5;
+                                i2 = i9;
+                                ugaVar = ugaVar3;
+                                str = str4;
+                                strArr = strArr2;
+                                queryFinalized2.dispose();
+                            }
+                            if (!arrayList2.isEmpty()) {
+                                SQLiteDatabase sQLiteDatabase2 = rg7.a0(xgaVar.a).b;
+                                Locale locale2 = Locale.US;
+                                SQLiteCursor queryFinalized3 = sQLiteDatabase2.queryFinalized("SELECT data, name FROM chats WHERE uid IN(" + TextUtils.join(",", arrayList2) + ")", new Object[0]);
+                                while (queryFinalized3.next()) {
+                                    String stringValue2 = queryFinalized3.stringValue(1);
+                                    String S03 = sc6.D0().S0(stringValue2, true, false);
+                                    if (stringValue2.equals(S03)) {
+                                        S03 = null;
+                                    }
+                                    for (int i13 = 0; i13 < i8; i13++) {
+                                        String str6 = strArr[i13];
+                                        if (!stringValue2.startsWith(str6)) {
+                                            if (!stringValue2.contains(" " + str6)) {
+                                                if (S03 != null) {
+                                                    if (!S03.startsWith(str6)) {
+                                                        if (!S03.contains(" " + str6)) {
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
+                                        if (byteBufferValue2 != null) {
+                                            TLRPC.Chat TLdeserialize2 = TLRPC.Chat.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                            byteBufferValue2.reuse();
+                                            if (TLdeserialize2 != null && !fd2.r0(TLdeserialize2) && (!fd2.T(TLdeserialize2) || TLdeserialize2.creator || (((tL_chatAdminRights = TLdeserialize2.admin_rights) != null && tL_chatAdminRights.post_messages) || TLdeserialize2.megagroup))) {
+                                                mga mgaVar3 = (mga) ej6Var.f(-TLdeserialize2.id);
+                                                mgaVar3.d = gl.s0(TLdeserialize2.title, null, str6);
+                                                mgaVar3.b = TLdeserialize2;
+                                                mgaVar3.a.id = -TLdeserialize2.id;
+                                                i2++;
+                                            }
+                                        }
+                                    }
+                                }
+                                queryFinalized3.dispose();
+                            }
+                            ArrayList arrayList3 = new ArrayList(i2);
+                            for (int i14 = 0; i14 < ej6Var.m(); i14++) {
+                                mga mgaVar4 = (mga) ej6Var.n(i14);
+                                if (mgaVar4.b != null && mgaVar4.d != null) {
+                                    arrayList3.add(mgaVar4);
+                                }
+                            }
+                            SQLiteCursor queryFinalized4 = rg7.a0(xgaVar.a).b.queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid", new Object[0]);
+                            while (queryFinalized4.next()) {
+                                if (ej6Var.h(queryFinalized4.longValue(3)) < 0) {
+                                    String stringValue3 = queryFinalized4.stringValue(2);
+                                    String S04 = sc6.D0().S0(stringValue3, true, false);
+                                    String str7 = stringValue3.equals(S04) ? null : S04;
+                                    String str8 = str;
+                                    int lastIndexOf2 = stringValue3.lastIndexOf(str8);
+                                    String substring2 = lastIndexOf2 != -1 ? stringValue3.substring(lastIndexOf2 + 3) : null;
+                                    int i15 = 0;
+                                    char c = 0;
+                                    while (true) {
+                                        if (i15 < i8) {
+                                            String str9 = strArr[i15];
+                                            if (!stringValue3.startsWith(str9)) {
+                                                if (!stringValue3.contains(" " + str9)) {
+                                                    if (str7 != null) {
+                                                        if (!str7.startsWith(str9)) {
+                                                            break;
+                                                        }
+                                                    }
+                                                    if (substring2 != null && substring2.startsWith(str9)) {
+                                                        c = 2;
+                                                    }
+                                                    if (c == 0) {
+                                                        NativeByteBuffer byteBufferValue3 = queryFinalized4.byteBufferValue(0);
+                                                        if (byteBufferValue3 != null) {
+                                                            TLRPC.User TLdeserialize3 = TLRPC.User.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
+                                                            byteBufferValue3.reuse();
+                                                            mga mgaVar5 = new mga();
+                                                            TLRPC.UserStatus userStatus2 = TLdeserialize3.status;
+                                                            if (userStatus2 != null) {
+                                                                userStatus2.expires = queryFinalized4.intValue(1);
+                                                            }
+                                                            i3 = i8;
+                                                            mgaVar5.a.id = TLdeserialize3.id;
+                                                            mgaVar5.b = TLdeserialize3;
+                                                            if (c == 1) {
+                                                                mgaVar5.d = gl.s0(TLdeserialize3.first_name, TLdeserialize3.last_name, str9);
+                                                            } else {
+                                                                mgaVar5.d = gl.s0("@" + cec.p(TLdeserialize3), null, "@" + str9);
+                                                            }
+                                                            arrayList3.add(mgaVar5);
+                                                        }
+                                                    } else {
+                                                        i15++;
+                                                    }
+                                                }
+                                            }
+                                            c = 1;
+                                            if (c == 0) {
+                                            }
+                                        }
+                                    }
+                                    i3 = i8;
+                                    str = str8;
+                                    i8 = i3;
+                                }
+                            }
+                            queryFinalized4.dispose();
+                            Collections.sort(arrayList3, new sn7((byte) 27));
+                            gl.d3(new i59((Object) ugaVar, i, (Object) arrayList3, (byte) 5));
+                            break;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        z = true;
+                    }
+                } catch (Exception e3) {
+                    e = e3;
+                    z = true;
+                }
+                break;
         }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this.d, (Property<fi9, Float>) View.TRANSLATION_X, !z ? 0.0f : r1.getMeasuredWidth()));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(r53.g);
-        this.f.addListener(new z89(this, (byte) 13));
-        this.f.start();
-        this.r.W0();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - hm.L(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = hm.L(14.0f) + size;
-        fi9 fi9Var = this.d;
-        ((FrameLayout.LayoutParams) fi9Var.getLayoutParams()).width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        fi9Var.setTranslationX(!this.e ? 0.0f : r2.width);
-        super.onMeasure(i, i2);
+    public /* synthetic */ rga(uga ugaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = ugaVar;
+        this.d = str;
+        this.c = i;
     }
 }

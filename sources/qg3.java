@@ -1,46 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qg3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xg3 b;
+public final class qg3 extends in2 {
+    public int E;
+    public final /* synthetic */ Drawable F;
+    public final /* synthetic */ Drawable G;
+    public final /* synthetic */ ri3 H;
 
-    public /* synthetic */ qg3(xg3 xg3Var, byte b) {
-        this.a = b;
-        this.b = xg3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qg3(ri3 ri3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = ri3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xg3 xg3Var = this.b;
-        switch (b) {
-            case 0:
-                xg3Var.W3 = 1.0f;
-                xg3Var.Z3 = null;
-                xg3Var.a4 = null;
-                xg3Var.b4 = null;
-                xg3Var.invalidate();
-                break;
-            case 1:
-                xg3Var.X3 = 1.0f;
-                xg3Var.invalidate();
-                break;
-            default:
-                int i = (xg3Var.T2 ? 1 : 0) + (xg3Var.R2 ? 2 : 0) + (xg3Var.S2 ? 4 : 0);
-                int i2 = xg3Var.w4;
-                if (i2 != i) {
-                    xg3Var.I(i2, i);
-                } else {
-                    xg3Var.A4 = false;
-                    xg3Var.y4 = i2;
-                }
-                xg3Var.invalidate();
-                break;
+    @Override // in2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        ri3 ri3Var = this.H;
+        int i = ri3Var.b;
+        int f = ri3Var.f(i == 0 ? pqb.s8 : pqb.M8);
+        if (this.E != f) {
+            this.E = f;
+            int f2 = en2.f(0.1f, ri3Var.f(i == 0 ? pqb.A8 : pqb.P8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
+        super.draw(canvas);
     }
 }

@@ -1,49 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class fed implements ifd {
-    public final byte a;
+public final class fed extends r6d {
+    public static final mf6 d = new mf6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fed(int i) {
-        this.a = i;
+    public fed() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return ifd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override // r6d
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            ws7 ws7Var = new ws7(this);
+            parcel2.writeNoException();
+            xnd.d(parcel2, ws7Var);
             return true;
         }
-        if (!(obj instanceof ifd)) {
-            return false;
+        Set set = this.b;
+        mf6 mf6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(mf6Var.a, mf6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((eid) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
         }
-        ifd ifdVar = (ifd) obj;
-        return this.a == ifdVar.zza() && afd.a.equals(ifdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (afd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + afd.a + ')';
-    }
-
-    @Override // ifd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // ifd
-    public final afd zzb() {
-        return afd.a;
+        if (i != 3) {
+            if (i != 4) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
+        }
+        Log.i(mf6Var.a, mf6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            hid hidVar = ((eid) it2.next()).a;
+            hid.f.b("Stopping RouteDiscovery.", new Object[0]);
+            hidVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                z9b z9bVar = hidVar.e;
+                px6 px6Var = (px6) z9bVar.c;
+                if (px6Var == null) {
+                    px6Var = px6.d((Context) z9bVar.b);
+                    z9bVar.c = px6Var;
+                }
+                px6Var.h(hidVar);
+            } else {
+                new jb9(Looper.getMainLooper(), (byte) 3).post(new lhd(hidVar, b));
+            }
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

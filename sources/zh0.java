@@ -1,105 +1,26 @@
 // default package
 
-import java.io.Closeable;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class zh0 implements ww2, Iterator, Closeable {
-    public static final yh0 c = new yh0("eof ");
-    public qz0 a;
-    public ArrayList b;
+public final /* synthetic */ class zh0 implements ci0, n09 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ di0 b;
 
-    static {
-        gg6.a(zh0.class);
+    public /* synthetic */ zh0(di0 di0Var, byte b) {
+        this.a = b;
+        this.b = di0Var;
     }
 
-    public final void a(qz0 qz0Var) {
-        if (qz0Var != null) {
-            this.b = new ArrayList(this.b);
-            qz0Var.setParent(this);
-            this.b.add(qz0Var);
-        }
+    @Override // n09
+    public final void a(gi0 gi0Var, List list) {
+        this.b.m(gi0Var, list, null);
     }
 
-    public final long b() {
-        long j = 0;
-        for (int i = 0; i < this.b.size(); i++) {
-            j += ((qz0) this.b.get(i)).getSize();
-        }
-        return j;
-    }
-
-    public final void c(WritableByteChannel writableByteChannel) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((qz0) obj).getBox(writableByteChannel);
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        qz0 qz0Var = this.a;
-        yh0 yh0Var = c;
-        if (qz0Var == yh0Var) {
-            return false;
-        }
-        if (qz0Var != null) {
-            return true;
-        }
-        try {
-            if (qz0Var == null || qz0Var == yh0Var) {
-                this.a = yh0Var;
-                throw new NoSuchElementException();
-            }
-            this.a = qz0Var;
-            return true;
-        } catch (NoSuchElementException unused) {
-            this.a = yh0Var;
-            return false;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        qz0 qz0Var = this.a;
-        yh0 yh0Var = c;
-        if (qz0Var != null && qz0Var != yh0Var) {
-            this.a = null;
-            return qz0Var;
-        }
-        this.a = yh0Var;
-        no5.n();
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException();
-    }
-
-    public String toString() {
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[");
-        for (int i = 0; i < this.b.size(); i++) {
-            if (i > 0) {
-                sb.append(";");
-            }
-            sb.append(((qz0) this.b.get(i)).toString());
-        }
-        sb.append("]");
-        return sb.toString();
+    @Override // ci0
+    public final void b(gi0 gi0Var, List list) {
+        byte b = this.a;
+        this.b.n(gi0Var, list);
     }
 }

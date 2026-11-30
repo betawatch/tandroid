@@ -1,28 +1,228 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class x8c implements m7b {
-    public final /* synthetic */ e9c a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class x8c extends AtomicReference implements Runnable {
+    public static final sv d;
+    public static final sv e;
+    public static final sv f;
+    public static final sv h;
+    public final /* synthetic */ byte a = 1;
+    public final Callable b;
+    public final /* synthetic */ Object c;
 
-    public x8c(e9c e9cVar) {
-        this.a = e9cVar;
+    static {
+        byte b = 8;
+        d = new sv(b);
+        e = new sv(b);
+        byte b2 = 16;
+        f = new sv(b2);
+        h = new sv(b2);
     }
 
-    @Override // m7b
-    public final boolean b() {
-        return this.a.b.a();
+    public x8c(rkf rkfVar, Callable callable) {
+        this.c = rkfVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    @Override // m7b
-    public final boolean c() {
-        return this.a.b.c();
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        ts5 ts5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof ts5;
+            sv svVar = e;
+            if (!z2) {
+                if (runnable != svVar) {
+                    break;
+                }
+            } else {
+                ts5Var = (ts5) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == svVar || compareAndSet(runnable, svVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(ts5Var);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
     }
 
-    @Override // m7b
-    public final void e(TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        wjf wjfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof wjf;
+            sv svVar = h;
+            if (!z2) {
+                if (runnable != svVar) {
+                    break;
+                }
+            } else {
+                wjfVar = (wjf) runnable;
+            }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == svVar || compareAndSet(runnable, svVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(wjfVar);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                y8c y8cVar = (y8c) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = y8cVar.isDone();
+                    sv svVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, svVar)) {
+                                    a(currentThread);
+                                }
+                                if (isDone) {
+                                    return;
+                                }
+                                y8cVar.m(th);
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, svVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    y8cVar.l(null);
+                                }
+                            }
+                        }
+                    }
+                    if (isDone) {
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                rkf rkfVar = (rkf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = rkfVar.isDone();
+                    sv svVar2 = f;
+                    if (isDone2) {
+                        call = null;
+                    } else {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, svVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (ijf.f.f(rkfVar, null, new bjf(th2))) {
+                                    ijf.g(rkfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, svVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (ijf.f.f(rkfVar, null, ijf.h)) {
+                                    ijf.g(rkfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    }
+                    if (!compareAndSet(currentThread2, svVar2)) {
+                        b(currentThread2);
+                    }
+                    if (isDone2) {
+                        return;
+                    }
+                    if (call == null) {
+                        call = ijf.h;
+                    }
+                    if (ijf.f.f(rkfVar, null, call)) {
+                        ijf.g(rkfVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override // java.util.concurrent.atomic.AtomicReference
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof ts5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+                }
+                StringBuilder l = b00.l(str, ", ");
+                l.append(callable.toString());
+                return l.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof wjf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = me4.y("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return me4.y(str, ", ", callable.toString());
+        }
+    }
+
+    public x8c(y8c y8cVar, Callable callable) {
+        this.c = y8cVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

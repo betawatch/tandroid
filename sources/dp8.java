@@ -1,30 +1,36 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class dp8 {
-    public static final dp8 a;
-    public static final dp8 b;
-    public static final dp8 c;
-    public static final /* synthetic */ dp8[] d;
+public final class dp8 extends vm5 {
+    public final String b;
+    public final byte[] c;
 
-    static {
-        dp8 dp8Var = new dp8("DEFAULT", 0);
-        a = dp8Var;
-        dp8 dp8Var2 = new dp8("VERY_LOW", 1);
-        b = dp8Var2;
-        dp8 dp8Var3 = new dp8("HIGHEST", 2);
-        c = dp8Var3;
-        d = new dp8[]{dp8Var, dp8Var2, dp8Var3};
+    public dp8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
     }
 
-    public static dp8 valueOf(String str) {
-        return (dp8) Enum.valueOf(dp8.class, str);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dp8.class != obj.getClass()) {
+            return false;
+        }
+        dp8 dp8Var = (dp8) obj;
+        return this.b.equals(dp8Var.b) && Arrays.equals(this.c, dp8Var.c);
     }
 
-    public static dp8[] values() {
-        return (dp8[]) d.clone();
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + ks2.j(527, 31, this.b);
+    }
+
+    @Override // vm5
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

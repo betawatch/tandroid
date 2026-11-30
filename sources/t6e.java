@@ -1,23 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class t6e extends c4 {
-    public static final Parcelable.Creator<t6e> CREATOR = new q6e((byte) 11);
-    public final int a;
+public final class t6e implements us7 {
+    public static final t6e a = new t6e();
+    public static final ob4 b = new ob4("identifiedLanguage", b00.n(mqb.o(yfd.class, new red(1))));
 
-    public t6e(int i) {
-        this.a = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        m1f.s(parcel, r);
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        ((vs7) obj2).a(b, ((vue) obj).a);
     }
 }

@@ -1,48 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class du9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ku9 b;
-    public final /* synthetic */ Runnable c;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtcError;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-    public /* synthetic */ du9(ku9 ku9Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ku9Var;
-        this.c = runnable;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class du9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ List a;
+
+    public /* synthetic */ du9(List list) {
+        this.a = list;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ku9 ku9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!ku9Var.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!ku9Var.h) {
-                    ku9Var.h = true;
-                    ku9Var.e.C();
-                    ku9Var.b.removeCallbacks(ku9Var.n);
-                    v74 v74Var = ku9Var.f;
-                    if (v74Var != null) {
-                        v74Var.g1();
-                        ku9Var.f = null;
-                    }
-                    ku9Var.g = null;
-                    ku9Var.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtcError lambda$setCodecPreferences$7;
+        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
+        return lambda$setCodecPreferences$7;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        RtpSender.lambda$setStreams$2(this.a, j);
     }
 }

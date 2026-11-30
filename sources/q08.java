@@ -1,43 +1,23 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public class q08 extends IOException {
-    public final boolean a;
-    public final byte b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class q08 extends FrameLayout {
+    public final m49 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q08(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static q08 a(String str, Exception exc) {
-        return new q08(str, exc, true, 1);
-    }
-
-    public static q08 b(String str, Exception exc) {
-        return new q08(str, exc, true, 4);
-    }
-
-    public static q08 c(String str) {
-        return new q08(str, null, true, 8);
-    }
-
-    public static q08 d(String str) {
-        return new q08(str, null, false, 1);
-    }
-
-    @Override // java.lang.Throwable
-    public String getMessage() {
-        String message = super.getMessage();
-        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return mk9.l(sb, this.b, "}");
+    public q08(Context context) {
+        super(context);
+        m49 m49Var = new m49(context);
+        this.a = m49Var;
+        m49Var.setOnClickListener(new ls7(this, (byte) 5));
+        int M = gl.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(m49Var, layoutParams);
+        setPadding(0, gl.M(32.0f), 0, 0);
+        setLayoutParams(new z99(-1, -2));
     }
 }

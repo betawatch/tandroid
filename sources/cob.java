@@ -1,35 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class cob extends n86 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ dob N;
+public final class cob extends MetricAffectingSpan {
+    public TextPaint a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cob(dob dobVar, Context context, wqb wqbVar, byte b) {
-        super(context, wqbVar);
-        this.M = b;
-        this.N = dobVar;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 
-    @Override // n86
-    public final int c() {
-        byte b = this.M;
-        dob dobVar = this.N;
-        switch (b) {
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
-        return dobVar.a(super.c());
-    }
-
-    @Override // n86
-    public final int d(int i) {
-        byte b = this.M;
-        dob dobVar = this.N;
-        switch (b) {
-        }
-        return dobVar.a(i);
     }
 }

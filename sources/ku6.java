@@ -1,16 +1,26 @@
 // default package
 
-import android.media.MediaDescription;
-import android.net.Uri;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class ku6 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
+
+    public static synchronized void a(String str) {
+        synchronized (ku6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
     }
 
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
+    public static synchronized String b() {
+        String str;
+        synchronized (ku6.class) {
+            str = b;
+        }
+        return str;
     }
 }

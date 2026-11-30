@@ -1,45 +1,30 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bh3 extends oqe {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ jq4 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bh3 implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk3 b;
 
-    public bh3(ch3 ch3Var, bh3 bh3Var) {
-        this.b = ch3Var;
+    public /* synthetic */ bh3(dk3 dk3Var, byte b) {
+        this.a = b;
+        this.b = dk3Var;
     }
 
-    @Override // oqe
-    public final View b(int i) {
+    @Override // gfc
+    public final void a(Object obj) {
         byte b = this.a;
-        jq4 jq4Var = this.b;
+        dk3 dk3Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((ch3) jq4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
+                dk3Var.Q1 = (Long) obj;
+                dk3Var.p5();
+                break;
             default:
-                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
+                dk3Var.p4((TL_account.TL_birthday) obj);
+                break;
         }
-    }
-
-    @Override // oqe
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((ch3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public bh3(jq4 jq4Var) {
-        this.b = jq4Var;
     }
 }

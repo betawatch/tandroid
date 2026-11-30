@@ -1,36 +1,47 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class nkf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class nkf extends akf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public /* synthetic */ nkf(hn2 hn2Var) {
-        this.a = (Boolean) hn2Var.b;
-        this.b = (Boolean) hn2Var.c;
-        this.c = (Boolean) hn2Var.d;
-        this.d = (Boolean) hn2Var.e;
-        this.e = (Boolean) hn2Var.f;
+    public nkf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof nkf)) {
-            return false;
-        }
-        nkf nkfVar = (nkf) obj;
-        return fye.a(this.a, nkfVar.a) && fye.a(this.b, nkfVar.b) && fye.a(this.c, nkfVar.c) && fye.a(this.d, nkfVar.d) && fye.a(this.e, nkfVar.e);
+    @Override // akf, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        rkf rkfVar = new rkf(Executors.callable(runnable, null));
+        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mkf mkfVar = new mkf(runnable);
+        return new ckf(mkfVar, this.b.scheduleAtFixedRate(mkfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        mkf mkfVar = new mkf(runnable);
+        return new ckf(mkfVar, this.b.scheduleWithFixedDelay(mkfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        rkf rkfVar = new rkf(callable);
+        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
     }
 }

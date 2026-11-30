@@ -1,23 +1,9 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jwd {
-    public static final sqd b = new sqd((byte) 1);
-    public final xwd a;
-
-    public jwd() {
-        pyd pydVar;
-        try {
-            pydVar = (pyd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            pydVar = b;
-        }
-        pyd[] pydVarArr = {sqd.b, pydVar};
-        xwd xwdVar = new xwd();
-        xwdVar.a = pydVarArr;
-        Charset charset = erd.a;
-        this.a = xwdVar;
+public abstract class jwd {
+    public static final void a(int i) {
+        new Integer(i);
     }
 }

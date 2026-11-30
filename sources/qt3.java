@@ -1,100 +1,51 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class qt3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qt3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ qt3(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    public /* synthetic */ qt3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static qt3 a(String str) {
-        char c;
-        kze.f(str.startsWith("Format:"));
-        String[] split = TextUtils.split(str.substring(7), ",");
-        int i = -1;
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = wud.c(split[i6].trim());
-            c2.getClass();
-            switch (c2.hashCode()) {
-                case 100571:
-                    if (c2.equals("end")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
+    public final void a(int i, boolean z) {
+        va vaVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((st3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((qt3) obj2).a(i, z);
+                }
+                break;
+            case 1:
+                sz4 sz4Var = (sz4) obj;
+                sz4Var.h++;
+                sz4Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            default:
+                otc otcVar = (otc) obj;
+                pxa pxaVar = otcVar.w;
+                if ((i == 1 || i == 3) && (vaVar = otcVar.a) != null) {
+                    otcVar.s = z;
+                    vaVar.removeCallbacks(pxaVar);
+                    pxaVar.run();
                     break;
-                case 3556653:
-                    if (c2.equals("text")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 102749521:
-                    if (c2.equals("layer")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109757538:
-                    if (c2.equals("start")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109780401:
-                    if (c2.equals("style")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    i3 = i6;
-                    break;
-                case 1:
-                    i5 = i6;
-                    break;
-                case 2:
-                    i = i6;
-                    break;
-                case 3:
-                    i2 = i6;
-                    break;
-                case 4:
-                    i4 = i6;
-                    break;
-            }
+                }
+                break;
         }
-        if (i2 == -1 || i3 == -1 || i5 == -1) {
-            return null;
-        }
-        return new qt3(i, i2, i3, i4, i5, split.length);
     }
 }

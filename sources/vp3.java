@@ -1,36 +1,110 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class vp3 implements Executor {
-    public static final vp3 a;
-    public static final /* synthetic */ vp3[] b;
-
-    static {
-        vp3 vp3Var = new vp3("INSTANCE", 0);
-        a = vp3Var;
-        b = new vp3[]{vp3Var};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class vp3 {
+    public static wib a(int i) {
+        try {
+            wib wibVar = new wib();
+            pib pibVar = new pib(256.0f, 256.0f, 204.8f);
+            wibVar.a.add(pibVar);
+            wibVar.b.put(pibVar, new Paint(1));
+            wibVar.e = 512;
+            wibVar.f = 512;
+            wibVar.e(i, null, 0.65f, false);
+            return wibVar;
+        } catch (Exception e) {
+            yc4.g(e, true);
+            return null;
+        }
     }
 
-    public static vp3 valueOf(String str) {
-        return (vp3) Enum.valueOf(vp3.class, str);
+    public static wib b(int i) {
+        Path path = new Path();
+        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
+        path.close();
+        wib wibVar = new wib();
+        wibVar.a.add(path);
+        wibVar.b.put(path, new Paint(1));
+        wibVar.e = 512;
+        wibVar.f = 512;
+        wibVar.e(i, null, 1.0f, false);
+        return wibVar;
     }
 
-    public static vp3[] values() {
-        return (vp3[]) b.clone();
+    public static wib c(float f, int i) {
+        wib g = xib.g(R.raw.map_placeholder, -65536);
+        if (g != null) {
+            g.e(i, null, f, false);
+        }
+        return g;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    public static wib d(ArrayList arrayList, int i, float f, boolean z) {
+        int size = arrayList.size();
+        int i2 = 512;
+        int i3 = 512;
+        TLRPC.TL_photoPathSize tL_photoPathSize = null;
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
+            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
+                i2 = photoSize.w;
+                i3 = photoSize.h;
+            }
+        }
+        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
+            return null;
+        }
+        wib i5 = xib.i(i2, i3, tL_photoPathSize.svgPath);
+        if (i5 != null) {
+            i5.e(i, null, f, false);
+        }
+        return i5;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+    public static wib e(TLRPC.Document document, int i, float f) {
+        return f(document, i, f, null);
+    }
+
+    public static wib f(TLRPC.Document document, int i, float f, kqb kqbVar) {
+        int i2;
+        int i3;
+        if (document == null) {
+            return null;
+        }
+        int size = document.thumbs.size();
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                int size2 = document.attributes.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2 = documentAttribute.w;
+                        i3 = documentAttribute.h;
+                        break;
+                    }
+                }
+                i2 = 512;
+                i3 = 512;
+                if (i2 == 0 || i3 == 0) {
+                    return null;
+                }
+                wib i6 = xib.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                if (i6 != null) {
+                    i6.e(i, kqbVar, f, false);
+                }
+                return i6;
+            }
+        }
+        return null;
     }
 }

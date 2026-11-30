@@ -1,31 +1,32 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z71 b;
-    public final /* synthetic */ p c;
-    public final /* synthetic */ p71 d;
+public final class h71 implements z89 {
+    public final /* synthetic */ l99 a;
+    public final /* synthetic */ i71 b;
 
-    public /* synthetic */ h71(z71 z71Var, p pVar, p71 p71Var, byte b) {
-        this.a = b;
-        this.b = z71Var;
-        this.c = pVar;
-        this.d = p71Var;
+    public h71(i71 i71Var, l99 l99Var) {
+        this.b = i71Var;
+        this.a = l99Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.c(new h71(this.b, this.c, this.d, (byte) 1));
-                break;
-            default:
-                this.b.g0(this.c, this.d);
-                break;
+    @Override // z89
+    public final void e(int i, View view) {
+        x71 x71Var = this.b.f;
+        l99 l99Var = this.a;
+        j71 j71Var = (j71) l99Var.getAdapter();
+        q71 q71Var = (q71) j71Var.e.get(i);
+        if (view instanceof vla) {
+            int i2 = x71.H;
+            x71Var.c(q71Var, (s71) j71Var, l99Var);
+        } else {
+            m71 m71Var = x71Var.G;
+            if (m71Var != null) {
+                m71Var.g(q71Var.c, q71Var.d, false);
+            }
         }
     }
 }

@@ -1,271 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class yl9 extends rh9 implements tqb, bpb, bi9 {
-    public static final /* synthetic */ int N = 0;
-    public final ImageReceiver E;
-    public final Drawable F;
-    public final View G;
-    public wl9 H;
-    public int I;
-    public String J;
-    public Drawable K;
-    public int L;
-    public final ai9 M;
-    public final int n;
-    public final wqb r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final TextPaint y;
+public final /* synthetic */ class yl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ am9 b;
 
-    public yl9(int i, wqb wqbVar, Context context) {
-        super(context);
-        this.s = new Paint(1);
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.y = textPaint;
-        this.n = i;
-        this.r = wqbVar;
-        setWillNotDraw(false);
-        textPaint.setTextSize(hm.L(15.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.E = new ImageReceiver(this);
-        this.F = getContext().getResources().getDrawable(R.drawable.msg_map).mutate();
-        f(hm.L(16.0f), hm.L(6.0f), hm.L(16.0f), hm.L(4.0f));
-        View view = new View(context);
-        this.G = view;
-        view.setOnClickListener(new uo8(this, (byte) 13));
-        addView(view, dve.e(-1, -2, 51));
-        ai9 ai9Var = new ai9(context, wqbVar, new dr8(this, (byte) 9));
-        this.M = ai9Var;
-        addView(ai9Var.a, dve.e(-2, -2, 51));
-        updateColors();
+    public /* synthetic */ yl9(am9 am9Var, byte b) {
+        this.a = b;
+        this.b = am9Var;
     }
 
-    private TL_iv.pageBlockMap getMap() {
-        ml0 ml0Var = this.a;
-        if (ml0Var == null) {
-            return null;
-        }
-        TL_iv.PageBlock pageBlock = ml0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockMap) {
-            return (TL_iv.pageBlockMap) pageBlock;
-        }
-        return null;
-    }
-
-    @Override // bi9
-    public final boolean a(int i, int i2) {
-        return this.M.f(i, i2);
-    }
-
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.gf));
-        hashSet.add(Integer.valueOf(brb.xe));
-        hashSet.add(Integer.valueOf(brb.lg));
-        hashSet.add(Integer.valueOf(brb.G6));
-    }
-
-    @Override // bi9
-    public final void b() {
-        this.M.i();
-    }
-
-    @Override // rh9
-    public final int d() {
-        return 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.M.c(canvas);
-    }
-
-    public final void g(ml0 ml0Var, wl9 wl9Var) {
-        this.a = ml0Var;
-        this.H = wl9Var;
-        c(ml0Var);
-        this.J = null;
-        this.M.b();
-        i();
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // bi9
-    public vi9 getCaptionEditText() {
-        return this.M.a;
-    }
-
-    @Override // bi9
-    public ml0 getRow() {
-        return this.a;
-    }
-
-    public final void i() {
-        TL_iv.pageBlockMap map = getMap();
-        ImageReceiver imageReceiver = this.E;
-        if (map == null || !(map.geo instanceof TLRPC.TL_geoPoint)) {
-            imageReceiver.g0(null);
-            this.J = null;
-            return;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int i = this.L;
-        if (measuredWidth <= 0 || i <= 0) {
-            return;
-        }
-        float f = hm.p;
-        int i2 = (int) (measuredWidth / f);
-        int i3 = (int) (i / f);
-        String str = map.geo.lat + "_" + map.geo._long + "_" + i2 + "x" + i3;
-        if (str.equals(this.J)) {
-            return;
-        }
-        this.J = str;
-        int i4 = ye7.t1(this.n).f3;
-        this.I = i4;
-        if (i4 == 2) {
-            imageReceiver.d0(ep5.p(r0d.b(map.geo, i2, i3, 15, Math.min(2, (int) Math.ceil(hm.p)))), null, null, null, null, 0);
-            return;
-        }
-        TLRPC.GeoPoint geoPoint = map.geo;
-        imageReceiver.e0(hm.e0(this.n, geoPoint.lat, geoPoint._long, i2, i3, true, 15, -1), null, null, null, 0L);
-    }
-
-    @Override // bpb
-    public final void k(ArrayList arrayList) {
-        this.M.e(arrayList);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.E.I();
-        this.J = null;
-        i();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.E.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        cpb textSelectionHelper;
-        if (getMap() != null) {
-            ImageReceiver imageReceiver = this.E;
-            canvas2 = canvas;
-            canvas2.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), this.s);
-            int r = (int) imageReceiver.r();
-            int s = (int) imageReceiver.s();
-            Drawable drawable = this.F;
-            if (drawable != null) {
-                int A = bq1.A(2, r, drawable);
-                int y = bq1.y(2, s, drawable);
-                drawable.setBounds(A, y, drawable.getIntrinsicWidth() + A, drawable.getIntrinsicHeight() + y);
-                drawable.draw(canvas2);
-            }
-            TL_iv.pageBlockMap map = getMap();
-            if (map != null && (map.geo instanceof TLRPC.TL_geoPoint)) {
-                imageReceiver.h(canvas2, null);
-                if (this.I == 2 && imageReceiver.E()) {
-                    Drawable drawable2 = this.K;
-                    if (drawable2 == null) {
-                        drawable2 = getContext().getResources().getDrawable(R.drawable.map_pin).mutate();
-                        this.K = drawable2;
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a7, code lost:
+    
+        if (r1.length() >= r2) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x0104, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0177, code lost:
+    
+        r0.recycle();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x0140, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x016b, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0175, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Bitmap bitmap;
+        byte b = this.a;
+        String str = null;
+        am9 am9Var = this.b;
+        switch (b) {
+            case 0:
+                String str2 = am9Var.b;
+                TLRPC.Document document = am9Var.r;
+                if (document != null && !TextUtils.isEmpty(str2)) {
+                    try {
+                        String str3 = document.mime_type;
+                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
+                        bitmap = lowerCase.startsWith("image/") ? ho5.G(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? eaa.q(1, str2) : null;
+                        if (bitmap != null) {
+                            try {
+                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (true) {
+                                    if (i < size) {
+                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                                        i++;
+                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
+                                        }
+                                    } else {
+                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
+                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
+                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
+                                        document.attributes.add(tL_documentAttributeImageSize);
+                                    }
+                                }
+                                TLRPC.PhotoSize U = ho5.U(bitmap, 320.0f, 320.0f, 80, false);
+                                if (U != null) {
+                                    document.thumbs.clear();
+                                    document.thumbs.add(U);
+                                    document.flags |= 1;
+                                    tc4.H(am9Var.a);
+                                    File K = tc4.K(U, null, true, true);
+                                    if (K != null && K.exists()) {
+                                        str = K.getAbsolutePath();
+                                    }
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            } catch (Throwable unused) {
+                                if (bitmap != null) {
+                                    break;
+                                }
+                                am9Var.G = str;
+                                gl.d3(new yl9(am9Var, (byte) 2));
+                                return;
+                            }
+                        } else if (bitmap != null) {
+                            break;
+                        }
+                    } catch (Throwable unused2) {
+                        bitmap = null;
                     }
-                    int intrinsicWidth = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-                    int intrinsicHeight = (int) (this.K.getIntrinsicHeight() * 0.8f);
-                    int r2 = (int) (imageReceiver.r() - (intrinsicWidth / 2.0f));
-                    int s2 = (int) (imageReceiver.s() - intrinsicHeight);
-                    this.K.setAlpha((int) (imageReceiver.i1 * 255.0f));
-                    this.K.setBounds(r2, s2, intrinsicWidth + r2, intrinsicHeight + s2);
-                    this.K.draw(canvas2);
                 }
-            }
-        } else {
-            canvas2 = canvas;
-        }
-        wl9 wl9Var = this.H;
-        if (wl9Var == null || (textSelectionHelper = ((dl9) wl9Var).a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
-            return;
-        }
-        ((RecyclerView) getParent()).getClass();
-        int S = RecyclerView.S(this);
-        if (S < 0 || S <= textSelectionHelper.p0 || S > textSelectionHelper.s0) {
-            return;
-        }
-        canvas2.drawRect(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop() + this.L, this.x);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int i5 = i3 - i;
-        int max = Math.max(0, (i5 - paddingLeft) - paddingRight);
-        this.E.i0(paddingLeft, getPaddingTop(), max, this.L);
-        this.G.layout(paddingLeft, getPaddingTop(), max + paddingLeft, getPaddingTop() + this.L);
-        this.M.g(paddingLeft, paddingRight, i5, getPaddingTop() + this.L);
-        i();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int max = Math.max(0, (size - paddingLeft) - paddingRight);
-        TL_iv.pageBlockMap map = getMap();
-        if (map == null || map.w <= 0 || map.h <= 0) {
-            this.L = (hm.L(200.0f) - getPaddingTop()) - getPaddingBottom();
-        } else {
-            this.L = Math.max(Math.min((int) (((max - hm.L(32.0f)) * map.h) / map.w), hm.L(420.0f)), hm.L(120.0f));
-        }
-        int h = this.M.h(paddingLeft, paddingRight, size);
-        this.G.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.L, TLObject.FLAG_30));
-        setMeasuredDimension(size, getPaddingBottom() + getPaddingTop() + this.L + h);
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        int i = brb.gf;
-        wqb wqbVar = this.r;
-        this.s.setColor(brb.v0(i, wqbVar));
-        this.w.setColor(brb.v0(brb.xe, wqbVar));
-        this.x.setColor(brb.v0(brb.lg, wqbVar));
-        int i2 = brb.G6;
-        this.y.setColor(brb.p1(0.5f, brb.v0(i2, wqbVar)));
-        this.F.setColorFilter(new PorterDuffColorFilter(brb.p1(0.5f, brb.v0(i2, wqbVar)), PorterDuff.Mode.SRC_IN));
-        ai9 ai9Var = this.M;
-        if (ai9Var != null) {
-            ai9Var.a();
+                am9Var.G = str;
+                gl.d3(new yl9(am9Var, (byte) 2));
+                return;
+            case 1:
+                String str4 = am9Var.b;
+                try {
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(str4, options);
+                    String str5 = options.outMimeType;
+                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
+                    float Z0 = gl.Z0(false);
+                    Bitmap G = ho5.G(str4, null, Z0, Z0, true);
+                    if (G == null) {
+                        G = ho5.G(str4, null, 800.0f, 800.0f, true);
+                    }
+                    if (G != null) {
+                        File file = new File(tc4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
+                        try {
+                            FileOutputStream fileOutputStream = new FileOutputStream(file);
+                            try {
+                                boolean compress = G.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
+                                fileOutputStream.close();
+                                if (compress && file.length() > 0) {
+                                    if (z) {
+                                        long length = new File(str4).length();
+                                        if (length > 0) {
+                                            break;
+                                        }
+                                    }
+                                    str4 = file.getAbsolutePath();
+                                }
+                            } finally {
+                            }
+                        } finally {
+                            G.recycle();
+                        }
+                    }
+                } catch (Throwable unused3) {
+                }
+                gl.d3(new v19(am9Var, str4, (byte) 28));
+                return;
+            default:
+                if (am9Var.x || am9Var.y) {
+                    return;
+                }
+                am9Var.a(am9Var.b);
+                return;
         }
     }
 }

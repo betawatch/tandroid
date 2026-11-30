@@ -1,33 +1,57 @@
 // default package
 
-import androidx.appcompat.widget.SearchView;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class mz9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SearchView b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class mz9 extends o5b {
+    public final /* synthetic */ byte L;
+    public final /* synthetic */ kj3 M;
 
-    public /* synthetic */ mz9(SearchView searchView, byte b) {
-        this.a = b;
-        this.b = searchView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mz9(kj3 kj3Var, Activity activity, pl4 pl4Var, byte b) {
+        super(activity, pl4Var, 1, null);
+        this.L = b;
+        this.M = kj3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SearchView searchView = this.b;
+    @Override // o5b, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        kj3 kj3Var = this.M;
         switch (b) {
             case 0:
-                searchView.r();
-                break;
-            default:
-                c63 c63Var = searchView.i0;
-                if (c63Var instanceof gib) {
-                    c63Var.b(null);
+                if (kj3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
                     break;
                 }
-                break;
+            case 1:
+                if (kj3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (kj3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            default:
+                if (kj3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
         }
     }
 }

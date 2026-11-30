@@ -1,20 +1,66 @@
 // default package
 
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class ys1 extends yw3 {
-    public final /* synthetic */ zv1 O;
+public final class ys1 extends ye8 {
+    public final /* synthetic */ y57 a;
+    public final /* synthetic */ rp6 b;
+    public final /* synthetic */ cv1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ys1(zv1 zv1Var, zv1 zv1Var2, FrameLayout frameLayout, wr1 wr1Var, int i, long j, long j2) {
-        super(zv1Var2, frameLayout, wr1Var, i, j, j2);
-        this.O = zv1Var;
+    public ys1(cv1 cv1Var, y57 y57Var, rp6 rp6Var) {
+        this.c = cv1Var;
+        this.a = y57Var;
+        this.b = rp6Var;
     }
 
-    @Override // yw3
-    public final void h() {
-        this.O.dd();
+    @Override // ye8, ef8
+    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+        cv1 cv1Var = this.c;
+        if (cv1Var.H5 != this.a) {
+            return;
+        }
+        rp6 rp6Var = this.b;
+        if (rp6Var.w || rp6Var.v || rp6Var.u || fhcVar != null) {
+            cv1Var.F(rp6Var, fhcVar, z, i2, z2, 0L);
+        } else {
+            cv1Var.a0.w0();
+        }
+    }
+
+    @Override // ye8, ef8
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.c7(this.a, null, i, z, true);
+    }
+
+    @Override // ye8, ef8
+    public final boolean P() {
+        cv1 cv1Var = this.c;
+        if (cv1Var.a0 == null || !cv1Var.X7()) {
+            return false;
+        }
+        cv1Var.a0.U();
+        return true;
+    }
+
+    @Override // ye8, ef8
+    public final y57 V() {
+        y57 y57Var = this.c.H5;
+        y57 y57Var2 = this.a;
+        if (y57Var == y57Var2) {
+            return y57Var2;
+        }
+        return null;
+    }
+
+    @Override // ye8, ef8
+    public final void f(CharSequence charSequence) {
+        this.c.a0.Q1(charSequence, false);
+    }
+
+    @Override // ye8, ef8
+    public final boolean h() {
+        return false;
     }
 }

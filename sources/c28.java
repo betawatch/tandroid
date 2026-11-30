@@ -1,72 +1,83 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import java.io.Serializable;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c28 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j38 b;
+public final class c28 implements TextWatcher {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ Serializable c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ap7 e;
 
-    public /* synthetic */ c28(j38 j38Var, byte b) {
-        this.a = b;
-        this.b = j38Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c28(i7b i7bVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
+        this.e = i7bVar;
+        this.c = iArr;
+        this.d = textView;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        j38 j38Var = this.b;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
             case 0:
-                if (j38Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        qz2 qz2Var = new qz2(null, false);
-                        qz2Var.r = new qo6(j38Var, view, (byte) 14);
-                        j38Var.presentFragment(qz2Var);
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                if (j38Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(j38Var.getParentActivity());
-                        String M0 = nd6.M0(2131747161, null);
-                        ie ieVar = alertDialog$Builder.a;
-                        ieVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{nd6.M0(2131747203, null), nd6.M0(2131747264, null)}, new r30(j38Var, b3));
-                        alertDialog$Builder.j(nd6.M0(2131752538, null), null);
-                        j38Var.showDialog(ieVar);
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (j38Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        qz2 qz2Var2 = new qz2(null, false);
-                        qz2Var2.r = new d28(j38Var, b2);
-                        j38Var.presentFragment(qz2Var2);
-                    }
-                    break;
-                }
-                break;
-            default:
-                if (j38Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        qz2 qz2Var3 = new qz2(null, false);
-                        qz2Var3.r = new d28(j38Var, b3);
-                        j38Var.presentFragment(qz2Var3);
-                    }
+                z28 z28Var = (z28) this.e;
+                String str = (String) this.c;
+                boolean z = ((HashMap) this.d) == z28Var.u1;
+                EditTextBoldCursor editTextBoldCursor = this.b;
+                z28Var.O0(editTextBoldCursor, str, editable, z);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                EditTextBoldCursor editTextBoldCursor2 = z28Var.Z[intValue];
+                if (intValue == 6) {
+                    z28Var.Q0(true);
                     break;
                 }
                 break;
         }
-        return true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((int[]) this.c)[0] == 2) {
+                    ((i7b) this.e).F0((TextView) this.d, this.b.getText().toString(), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public c28(z28 z28Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
+        this.e = z28Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+        this.d = hashMap;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

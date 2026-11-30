@@ -1,15 +1,25 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
 public abstract class vo {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
+    }
 
-    static {
-        new DecelerateInterpolator(1.78f);
-        new OvershootInterpolator(3.2f);
+    public static OnBackInvokedCallback b(Object obj, bp bpVar) {
+        Objects.requireNonNull(bpVar);
+        uo uoVar = new uo(bpVar, (byte) 0);
+        ag.a(obj).registerOnBackInvokedCallback(1000000, uoVar);
+        return uoVar;
+    }
+
+    public static void c(Object obj, Object obj2) {
+        ag.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

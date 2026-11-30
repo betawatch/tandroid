@@ -1,73 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class s4c {
-    public final boolean a;
-    public final String b;
-    public final x4c c;
-    public final short d;
-    public final byte[] e;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s4c(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        kze.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    rid.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public class s4c {
+    public boolean A;
+    public rb9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public rb9 m;
+    public rb9 n;
+    public rb9 o;
+    public int p;
+    public rb9 q;
+    public rb9 r;
+    public int s;
+    public int t;
+    public int u;
+    public rb9 v;
+    public r4c w;
+    public boolean x;
+    public rb9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
+
+    public s4c() {
+        mp5 mp5Var = op5.b;
+        rb9 rb9Var = rb9.e;
+        this.m = rb9Var;
+        this.n = rb9Var;
+        this.o = rb9Var;
+        this.p = 0;
+        this.q = rb9Var;
+        this.r = rb9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = rb9Var;
+        this.w = r4c.d;
+        this.x = false;
+        this.y = rb9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = rb9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
+    }
+
+    public static rb9 e(String[] strArr) {
+        lp5 p = op5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(xec.U(str));
         }
-        this.c = new x4c(i4, i2, i3, bArr);
+        return p.f();
+    }
+
+    public void a(q4c q4cVar) {
+        this.H.put(q4cVar.a, q4cVar);
+    }
+
+    public t4c b() {
+        return new t4c(this);
+    }
+
+    public s4c c() {
+        this.H.clear();
+        return this;
+    }
+
+    public final void d(t4c t4cVar) {
+        this.a = t4cVar.a;
+        this.b = t4cVar.b;
+        this.c = t4cVar.c;
+        this.d = t4cVar.d;
+        this.e = t4cVar.e;
+        this.f = t4cVar.f;
+        this.g = t4cVar.g;
+        this.h = t4cVar.h;
+        this.i = t4cVar.i;
+        this.j = t4cVar.j;
+        this.k = t4cVar.k;
+        this.l = t4cVar.l;
+        this.n = t4cVar.n;
+        this.m = t4cVar.m;
+        this.o = t4cVar.o;
+        this.p = t4cVar.p;
+        this.q = t4cVar.q;
+        this.s = t4cVar.s;
+        this.r = t4cVar.r;
+        this.t = t4cVar.t;
+        this.u = t4cVar.u;
+        this.v = t4cVar.v;
+        this.w = t4cVar.w;
+        this.x = t4cVar.x;
+        this.y = t4cVar.y;
+        this.z = t4cVar.A;
+        this.A = t4cVar.B;
+        this.B = t4cVar.z;
+        this.C = t4cVar.C;
+        this.D = t4cVar.D;
+        this.E = t4cVar.E;
+        this.F = t4cVar.F;
+        this.G = t4cVar.G;
+        this.I = new HashSet(t4cVar.I);
+        this.H = new HashMap(t4cVar.H);
     }
 }

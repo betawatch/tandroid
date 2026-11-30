@@ -1,30 +1,82 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jka extends wla {
-    public final /* synthetic */ zla H;
+public final /* synthetic */ class jka implements by9, pk6 {
+    public final /* synthetic */ lka a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jka(zla zlaVar, Context context) {
-        super(zlaVar, context, 0, false);
-        this.H = zlaVar;
+    public /* synthetic */ jka(lka lkaVar) {
+        this.a = lkaVar;
     }
 
-    @Override // wla, aa9
-    public final void f() {
-        super.f();
-        zla zlaVar = this.H;
-        uka P = zlaVar.P(8);
-        if (P != null && P.n.getVisibility() == 0) {
-            zlaVar.g0.f();
+    @Override // by9
+    public final boolean C1(int i) {
+        return true;
+    }
+
+    @Override // by9
+    public final ej6 D0() {
+        return null;
+    }
+
+    @Override // by9
+    public final ej6 Z0() {
+        return null;
+    }
+
+    @Override // pk6
+    public final boolean a(qk6 qk6Var, boolean z) {
+        int intValue = ((Integer) qk6Var.getTag()).intValue();
+        lka lkaVar = this.a;
+        TLObject E = lkaVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
-        if (P != null) {
-            qja qjaVar = P.w;
-            s8b s8bVar = this.s;
-            qjaVar.e(s8bVar != null && (s8bVar.k() || (zlaVar.d0() && this.s.g() > 0)), true);
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = y57.B1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return lkaVar.s.G1.g(tL_chatChannelParticipant, true, !z, qk6Var);
+    }
+
+    @Override // by9
+    public final void p(int i) {
+        lka lkaVar = this.a;
+        lkaVar.f();
+        if (i != 1) {
+            return;
         }
+        int i2 = lkaVar.r - 1;
+        lkaVar.r = i2;
+        if (i2 != 0) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            sla slaVar = lkaVar.s;
+            nka[] nkaVarArr = slaVar.n0;
+            if (i3 >= nkaVarArr.length) {
+                return;
+            }
+            nka nkaVar = nkaVarArr[i3];
+            if (nkaVar.F == 7) {
+                if (lkaVar.h == 0) {
+                    nkaVar.w.e(false, true);
+                } else {
+                    slaVar.i(nkaVar.h, 0, null);
+                }
+            }
+            i3++;
+        }
+    }
+
+    @Override // by9
+    public final void X1(ArrayList arrayList) {
     }
 }

@@ -1,126 +1,123 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class km3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a0a b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ String e;
+public final /* synthetic */ class km3 implements zec {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ km3(a0a a0aVar, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = a0aVar;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+    public /* synthetic */ km3(nm3 nm3Var, boolean[] zArr, long j, lm3 lm3Var) {
+        this.c = nm3Var;
+        this.d = zArr;
+        this.b = j;
+        this.e = lm3Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:56:0x014f  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0155  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        String str;
-        int i2;
+    @Override // zec
+    public final void a(Object obj, Object obj2) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
         byte b = this.a;
-        String str2 = this.e;
+        long j = this.b;
+        Object obj3 = this.e;
+        Object obj4 = this.c;
+        Object obj5 = this.d;
         switch (b) {
             case 0:
-                a0a a0aVar = this.b;
-                a0aVar.f = null;
-                byte b2 = a0aVar.W;
-                String str3 = this.d;
-                int i3 = this.c;
-                if (b2 != 2) {
-                    String lowerCase = str3.trim().toLowerCase();
-                    if (lowerCase.length() != 0) {
-                        i = i3;
-                        str = str3;
-                        nh7.a0(a0aVar.t0).a.c(new km3(a0aVar, lowerCase, i, str, (byte) 2));
-                        if (a0aVar.i0 == 15) {
-                            km3 km3Var = new km3(a0aVar, i, str, str2);
-                            a0aVar.h = km3Var;
-                            hm.c3(km3Var);
-                            break;
-                        } else {
-                            a0aVar.E0 -= 2;
-                            break;
-                        }
-                    } else {
-                        a0aVar.e0 = 0;
-                        hm.c3(new o97((Object) a0aVar, a0aVar.e0, (Object) new ArrayList(), (Object) new ArrayList(), (Object) new ArrayList(), (byte) 12));
-                    }
-                }
-                i = i3;
-                str = str3;
-                if (a0aVar.i0 == 15) {
-                }
-            case 1:
-                a0a a0aVar2 = this.b;
-                byte b3 = a0aVar2.W;
-                int i4 = a0aVar2.i0;
-                a0aVar2.h = null;
-                int i5 = a0aVar2.e0;
-                int i6 = this.c;
-                if (i6 == i5) {
-                    if (b3 == 2 || i4 == 6 || i4 == 5 || a0aVar2.V.a() != 0) {
-                        i2 = i6;
-                        a0aVar2.E0 -= 2;
-                    } else {
-                        tm3 tm3Var = a0aVar2.k0;
-                        boolean z = i4 != 4;
-                        boolean z2 = (i4 == 4 || i4 == 11) ? false : true;
-                        boolean z3 = i4 == 2 || i4 == 1;
-                        boolean z4 = i4 == 0;
-                        jk3 jk3Var = a0aVar2.V;
-                        tm3Var.h(this.d, true, z, true, z2, z3, 0L, z4, 0, i6, jk3Var != null ? jk3Var.a() : 0L, null);
-                        i2 = i6;
-                    }
-                    if (b3 != 0 && i4 != 15) {
-                        a0aVar2.W(str2);
-                        a0aVar2.V(i2, str2);
-                        a0aVar2.U(i2, str2);
+                boolean[] zArr = (boolean[]) obj5;
+                lm3 lm3Var = (lm3) obj3;
+                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                ((nm3) obj4).b = -1;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                        gl.e3(new fe3(lm3Var, tL_composedMessageWithAI, (byte) 13), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
                         break;
                     } else {
-                        a0aVar2.E0--;
+                        lm3Var.c(tL_error, null);
                         break;
                     }
                 }
                 break;
-            default:
-                a0a a0aVar3 = this.b;
-                a0aVar3.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                nh7 a0 = nh7.a0(a0aVar3.t0);
-                int i7 = a0aVar3.i0;
-                ArrayList arrayList4 = a0aVar3.r0;
-                String str4 = this.d;
-                a0.M0(i7, str4, arrayList, arrayList2, arrayList3, arrayList4, -1);
-                hm.c3(new o97((Object) a0aVar3, this.c, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 12));
-                xi4.D1(str4, a0aVar3.z0);
-                a0aVar3.A0 = false;
-                if (str4.length() >= 3 && (nd6.M0(2131754111, null).toLowerCase().startsWith(str4) || "archive".startsWith(str2))) {
-                    a0aVar3.A0 = true;
+            case 1:
+                ot6 ot6Var = (ot6) obj4;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    yc4.d("aicompose.setChatStyle failed: " + tL_error2.text);
+                    ot6Var.k();
+                    if (ot6.j((TL_aicompose.inputAiComposeStyle) ot6Var.r1.f(j), inputaicomposestyle)) {
+                        ot6Var.G1(j, inputaicomposestyle2);
+                        break;
+                    }
                 }
-                hm.c3(new ke3(a0aVar3, (byte) 13));
+                break;
+            case 2:
+                kxa kxaVar = (kxa) obj4;
+                hd hdVar = (hd) obj5;
+                yx4 yx4Var = (yx4) obj3;
+                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (stargiftdepositpayload != null) {
+                    kt5 kt5Var = new kt5(kxaVar, new boolean[1], hdVar, yx4Var, this.b, stargiftdepositpayload);
+                    x9a x9aVar = new x9a((Object) new Runnable[]{c.C(kxaVar.a).j(stargiftdepositpayload, new qb7(x9aVar, kt5Var, (byte) 9))}, (Object) kt5Var, (byte) 15);
+                    gl.e3(x9aVar, 5000L);
+                    break;
+                } else {
+                    hdVar.dismiss();
+                    new e31(yx4Var.c, kxaVar.J0).g0(tL_error3, false);
+                    break;
+                }
+            default:
+                boolean[] zArr2 = (boolean[]) obj5;
+                lb7 lb7Var = (lb7) obj4;
+                n3d n3dVar = (n3d) obj3;
+                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    gl.r(lb7Var);
+                    if (tL_messages_botWidgetQueryAnswer == null) {
+                        String str = tL_error4 != null ? tL_error4.text : "";
+                        n3dVar.b("WIDGET_RESPONSE_TIMEOUT".equals(str) ? 1 : (str == null || !str.startsWith("FLOOD_WAIT")) ? 3 : 2, null, j);
+                        break;
+                    } else {
+                        n3dVar.b(0, h3d.D(tL_messages_botWidgetQueryAnswer.result), j);
+                        break;
+                    }
+                }
                 break;
         }
     }
 
-    public /* synthetic */ km3(a0a a0aVar, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = a0aVar;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+    public /* synthetic */ km3(ot6 ot6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
+        this.c = ot6Var;
+        this.b = j;
+        this.d = inputaicomposestyle;
+        this.e = inputaicomposestyle2;
+    }
+
+    public /* synthetic */ km3(kxa kxaVar, hd hdVar, yx4 yx4Var, long j) {
+        this.c = kxaVar;
+        this.d = hdVar;
+        this.e = yx4Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ km3(boolean[] zArr, lb7 lb7Var, n3d n3dVar, long j) {
+        this.d = zArr;
+        this.c = lb7Var;
+        this.e = n3dVar;
+        this.b = j;
     }
 }

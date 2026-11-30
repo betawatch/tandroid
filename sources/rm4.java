@@ -1,63 +1,53 @@
 // default package
 
-import android.widget.ImageView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rm4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ an4 b;
+public final class rm4 extends View {
+    public final RectF a;
+    public final lm4 b;
+    public long c;
+    public final /* synthetic */ um4 d;
 
-    public /* synthetic */ rm4(an4 an4Var, byte b) {
-        this.a = b;
-        this.b = an4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rm4(um4 um4Var, Activity activity) {
+        super(activity);
+        this.d = um4Var;
+        this.a = new RectF();
+        this.b = new lm4(this, (byte) 2);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        an4 an4Var = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = an4Var.n;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    an4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 1:
-                ImageView imageView2 = an4Var.n;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    an4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 2:
-                if (an4Var.b() && an4Var.c()) {
-                    float f = an4Var.S[0];
-                    if (an4Var.b.F(f >= ((float) an4Var.A) * 0.5f, f, an4Var.J) && !an4Var.x) {
-                        an4Var.x = true;
-                        an4Var.q(true);
-                        if (!an4Var.z) {
-                            an4Var.z = true;
-                            hm.d3(an4Var.V, 1500L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                hm.c3(new rm4(an4Var, objArr == true ? 1 : 0));
-                break;
-            default:
-                an4Var.getClass();
-                hm.c3(new rm4(an4Var, b2));
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        um4 um4Var = this.d;
+        lg8 lg8Var = um4Var.b;
+        long duration = lg8Var.getDuration();
+        if (duration > 0 && pqb.k2 != null) {
+            float a = bwe.a(lg8Var.k() / duration, 0.0f, 1.0f);
+            float O = gl.O(1.5f);
+            RectF rectF = this.a;
+            rectF.set(O, O, getWidth() - O, getHeight() - O);
+            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, pqb.k2);
+        }
+        lm4 lm4Var = this.b;
+        removeCallbacks(lm4Var);
+        if (um4Var.N) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.c > 500) {
+            this.c = elapsedRealtime;
+            um4Var.u();
+        }
+        if (lg8Var.i()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(lm4Var, 250L);
         }
     }
 }

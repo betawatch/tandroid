@@ -1,48 +1,16 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class b34 {
-    public final ArrayList a = new ArrayList();
-    public final /* synthetic */ t34 b;
-
-    public b34(t34 t34Var) {
-        this.b = t34Var;
-    }
-
-    public final void a(String str, boolean z) {
-        t34 t34Var = this.b;
-        int i = t34Var.d1;
-        String y = te4.y("gif_search_", str, "_");
-        if (z && t34Var.m0.containsKey(y)) {
-            return;
-        }
-        String str2 = str;
-        sj1 sj1Var = new sj1((Object) this, (Object) str2, z, (Object) y, (byte) 5);
-        ArrayList arrayList = this.a;
-        if (z) {
-            arrayList.add(y);
-            nh7.a0(i).N(y, sj1Var);
-            return;
-        }
-        ye7 t1 = ye7.t1(i);
-        TLObject d2 = t1.d2(t1.p3);
-        if (d2 instanceof TLRPC.User) {
-            arrayList.add(y);
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            if (str2 == null) {
-                str2 = "";
-            }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.bot = t1.r1((TLRPC.User) d2);
-            tL_messages_getInlineBotResults.offset = "";
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, sj1Var, 2);
-        }
+public abstract class b34 extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        jpa jpaVar = new jpa(context, null);
+        this.fragmentView = jpaVar;
+        return jpaVar;
     }
 }

@@ -1,30 +1,63 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class rt9 extends dha {
-    public final /* synthetic */ wt9 U2;
+public final class rt9 extends FrameLayout {
+    public final apc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final uj7 e;
+    public final /* synthetic */ st9 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rt9(wt9 wt9Var, Context context, String str, String str2) {
-        super(context, null, str, null, false, str2, null, true);
-        this.U2 = wt9Var;
+    public rt9(st9 st9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = st9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new uj7(this, (byte) 23);
+        setBackgroundColor(-16777216);
+        n91 n91Var = new n91(launchActivity);
+        addView(n91Var, que.c(-1.0f, -1));
+        apc apcVar = new apc(launchActivity, false, false, false, false);
+        this.a = apcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        zoc zocVar = apcVar.d;
+        zocVar.setScalingType(scalingType);
+        apcVar.b0 = (byte) 0;
+        zocVar.setRotateTextureWithScreen(true);
+        zocVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = apcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(apcVar, que.c(-1.0f, -1));
+        dd2 c = st9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
+            return;
+        }
+        sharedInstance.getAccount();
+        n91Var.a(sharedInstance.getChat());
     }
 
-    @Override // dha
-    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = zj6Var.m();
-            UndoView undoView = this.U2.J;
-            if (m == 1) {
-                undoView.m(((TLRPC.Dialog) zj6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(zj6Var.m()), null, null);
-            }
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
+        this.c = a;
+        apc apcVar = this.a;
+        apcVar.animate().cancel();
+        km8.s(apcVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

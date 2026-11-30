@@ -1,55 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class nj9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final mn b = new mn(new j89(this, 9), 420, r53.h, 0);
-    public int d = op7.d4;
+public final /* synthetic */ class nj9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ so9 b;
 
-    public nj9(int i) {
-        a(i);
+    public /* synthetic */ nj9(so9 so9Var, byte b) {
+        this.a = b;
+        this.b = so9Var;
     }
 
-    public final void a(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float d = this.b.d(this.c);
-        if (d <= 0.0f) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.w();
+                break;
+            default:
+                so9 so9Var = this.b;
+                so9Var.H = null;
+                mk0 mk0Var = so9Var.y;
+                if (mk0Var != null) {
+                    TL_iv.PageBlock pageBlock = mk0Var.b;
+                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                        String obj = so9Var.f.getText().toString();
+                        if (!obj.equals(so9Var.I)) {
+                            mk0 mk0Var2 = so9Var.y;
+                            String str = ((TL_iv.pageBlockPreformatted) mk0Var2.b).language;
+                            int i = so9Var.J + 1;
+                            so9Var.J = i;
+                            ip2 ip2Var = new ip2(so9Var, i, mk0Var2, obj, (byte) 6);
+                            bp8 bp8Var = vk2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = bp8.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                vk2.a.d(spannableString.toString(), b, new w72((Object) spannableString, (Object) ip2Var, (byte) 8));
+                                break;
+                            } else {
+                                gl.d3(new la2(ip2Var, spannableString, (byte) 20));
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * d));
-        paint.setShadowLayer(hm.L(12.0f) * d, 0.0f, hm.L(3.0f), brb.p1(d, 805306368));
-        Rect bounds = getBounds();
-        float L = hm.L(8.0f) * d;
-        float L2 = hm.L(0.0f) * d;
-        float L3 = hm.L(12.0f) * d;
-        canvas.drawRoundRect(bounds.left + L, bounds.top + L2, bounds.right - L, (hm.L(6.0f) * d) + (bounds.bottom - L2), L3, L3, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,16 +1,51 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class icf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, ujf ujfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(ujfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(ujfVar) != obj && atomicReferenceFieldUpdater.get(ujfVar) != obj) {
-                return false;
-            }
+public final class icf extends imf {
+    private static final icf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        icf icfVar = new icf();
+        zzb = icfVar;
+        imf.e(icf.class, icfVar);
+    }
+
+    public static gcf l() {
+        return (gcf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(icf icfVar, int i) {
+        icfVar.zzd |= 2;
+        icfVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(icf icfVar, int i) {
+        icfVar.zze = i - 1;
+        icfVar.zzd |= 1;
+    }
+
+    @Override // imf
+    public final Object h(int i, imf imfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return true;
+        if (i2 == 2) {
+            return new fof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", cdf.y, "zzf"});
+        }
+        if (i2 == 3) {
+            return new icf();
+        }
+        if (i2 == 4) {
+            return new gcf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

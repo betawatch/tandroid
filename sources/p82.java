@@ -1,154 +1,107 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p82 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hl9 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class p82 extends if0 implements hqb {
+    public int E;
+    public final ImageView s;
+    public o82 w;
+    public TLRPC.Chat x;
+    public boolean y;
 
-    public /* synthetic */ p82(hl9 hl9Var, byte b) {
-        this.a = b;
-        this.b = hl9Var;
+    public p82(Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.d.setTypeface(gl.o());
+        ImageView imageView = new ImageView(context);
+        this.s = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int w0 = pqb.w0(null, pqb.Mi, false);
+        this.E = w0;
+        imageView.setBackground(pqb.f0(w0, 1, -1));
+        imageView.setImageResource(R.drawable.poll_remove);
+        nrb.s(imageView, pqb.m6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(sc6.M0(2131751555, null));
+        boolean z = sc6.a0;
+        addView(imageView, que.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
+        this.d.setPadding(gl.M(sc6.a0 ? 24.0f : 0.0f), 0, gl.M(sc6.a0 ? 0.0f : 24.0f), 0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x016c, code lost:
-    
-        if (r3 <= (r1.getHeight() + r1.getTop())) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x013b, code lost:
-    
-        if (cp9.j(r1, r1.getLeft(), r1.getTop(), r0, r3) == false) goto L81;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b = this.a;
-        hl9 hl9Var = this.b;
-        switch (b) {
-            case 0:
-                hl9Var.A2();
-                break;
-            case 1:
-                hl9Var.r3();
-                break;
-            case 2:
-                if (hl9Var.F3 != null && !hl9Var.v3.w()) {
-                    if (hl9Var.Y4(hl9Var.F3, hl9Var.D3, hl9Var.E3)) {
-                        hl9Var.I3 = true;
-                        break;
-                    } else {
-                        int left = (int) ((hl9Var.D3 - hl9Var.F3.getLeft()) - hl9Var.getLeft());
-                        int top = (int) ((hl9Var.E3 - hl9Var.F3.getTop()) - hl9Var.getTop());
-                        View view = hl9Var.F3;
-                        if (view instanceof xh9) {
-                            xh9 xh9Var = (xh9) view;
-                            xh9Var.getLocationOnScreen(new int[2]);
-                            float f = r7[0] + left;
-                            float f2 = r7[1] + top;
-                            if (!xh9.g(xh9Var.x, f, f2) && !xh9.g(xh9Var.y, f, f2)) {
-                                ArrayList arrayList = xh9Var.E;
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (i < size) {
-                                    Object obj = arrayList.get(i);
-                                    i++;
-                                    if (xh9.g((uh9) obj, f, f2)) {
-                                    }
-                                }
-                            }
-                            hl9Var.I3 = true;
-                            break;
-                        }
-                        View view2 = hl9Var.F3;
-                        if (view2 instanceof po9) {
-                            po9 po9Var = (po9) view2;
-                            if (hl9Var.h3(po9Var, left, top)) {
-                                try {
-                                    po9Var.performHapticFeedback(0);
-                                } catch (Exception unused) {
-                                }
-                                hl9Var.I3 = true;
-                                break;
-                            } else {
-                                TL_iv.pageTableCell o = po9Var.o(left, top);
-                                if (o != null) {
-                                    bw5 bw5Var = hl9Var.r4;
-                                    if (bw5Var != null) {
-                                        hl9Var.r4 = null;
-                                        bw5Var.u();
-                                    }
-                                    hl9Var.d2(po9Var);
-                                    hl9Var.E0();
-                                    hl9Var.requestDisallowInterceptTouchEvent(true);
-                                    hl9Var.J3 = true;
-                                    hl9Var.L3 = o;
-                                    hl9Var.M3 = o;
-                                    po9Var.y(o, o);
-                                    try {
-                                        po9Var.performHapticFeedback(0);
-                                    } catch (Exception unused2) {
-                                    }
-                                    hl9Var.I3 = true;
-                                    break;
-                                } else {
-                                    hl9Var.O4(hl9Var.F3);
-                                    break;
-                                }
-                            }
-                        } else if (view2 instanceof cp9) {
-                            cp9 cp9Var = (cp9) view2;
-                            vi9 vi9Var = cp9Var.h;
-                            vi9 vi9Var2 = cp9Var.f;
-                            LinearLayout linearLayout = cp9Var.b;
-                            if (!cp9.j(vi9Var2, vi9Var2.getLeft() + linearLayout.getLeft(), vi9Var2.getTop() + linearLayout.getTop(), left, top)) {
-                                if (vi9Var.getVisibility() == 0) {
-                                    break;
-                                }
-                                hl9Var.O4(hl9Var.F3);
-                                break;
-                            }
-                            hl9Var.I3 = true;
-                            break;
-                        } else {
-                            if (view2 instanceof ji9) {
-                                vi9 vi9Var3 = ((ji9) view2).d;
-                                if (vi9Var3.length() == 0 && left >= vi9Var3.getLeft()) {
-                                    if (left <= vi9Var3.getWidth() + vi9Var3.getLeft() && top >= vi9Var3.getTop()) {
-                                        break;
-                                    }
-                                }
-                            }
-                            hl9Var.O4(hl9Var.F3);
-                        }
-                    }
-                }
-                break;
-            case 3:
-                vk9 vk9Var = hl9Var.v3;
-                if (vk9Var != null && vk9Var.w()) {
-                    for (int i2 = 0; i2 < hl9Var.getChildCount(); i2++) {
-                        View childAt = hl9Var.getChildAt(i2);
-                        if ((childAt instanceof cp9) || (childAt instanceof po9) || (childAt instanceof bi9) || (childAt instanceof ji9)) {
-                            childAt.invalidate();
-                        }
-                    }
-                    vk9Var.v();
-                    break;
-                }
-                break;
-            case 4:
-                hl9Var.m3(true);
-                break;
-            default:
-                hl9Var.Y2();
-                break;
+    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
+        String M0;
+        this.y = z;
+        this.x = chat;
+        rb0 rb0Var = this.b;
+        rb0Var.p(chat);
+        int M = gl.M(20.0f);
+        de0 de0Var = this.c;
+        de0Var.setRoundRadius(M);
+        de0Var.g(chat, rb0Var);
+        String str = chat.title;
+        ff0 ff0Var = this.d;
+        ff0Var.k(yv3.m(str, ff0Var.getPaint().getFontMetricsInt(), false, null, 0));
+        boolean V = fd2.V(chat);
+        if (z) {
+            if (i2 >= 1) {
+                M0 = sc6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
+            } else {
+                M0 = sc6.M0(V ? 2131751347 : 2131754872, null);
+            }
+            setSubtitle(M0);
+        } else {
+            setSubtitle(sc6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
         }
+        nrb.W(this.e, pqb.r5, this.a);
+        setDivider(true);
+        ImageView imageView = this.s;
+        if (z) {
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(4);
+        }
+        imageView.setOnClickListener(new ub1((Object) this, (Object) chat, (byte) 14));
+    }
+
+    public TLRPC.Chat getChat() {
+        return this.x;
+    }
+
+    @Override // if0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.s.measure(View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setChatDeleteListener(o82 o82Var) {
+        this.w = o82Var;
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            int w0 = pqb.w0(null, pqb.Mi, false);
+            ImageView imageView = this.s;
+            if (imageView == null || w0 == this.E) {
+                return;
+            }
+            this.E = w0;
+            pqb.F1(imageView.getBackground(), w0, true);
+            imageView.invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
+        }
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

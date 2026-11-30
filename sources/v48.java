@@ -1,60 +1,67 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class v48 extends d6 {
-    public final /* synthetic */ p a;
+public final class v48 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public hsa c;
+    public final /* synthetic */ p d;
 
-    public v48(p pVar) {
-        this.a = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v48(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        p pVar = this.a;
-        if (i == -1) {
-            if (pVar.Q0) {
-                return;
+    public final void a(boolean z, boolean z2) {
+        hsa hsaVar = this.c;
+        if (hsaVar != null) {
+            hsaVar.d();
+        }
+        float f = z ? 1.0f : 0.0f;
+        if (!z2) {
+            this.b = f;
+            TextView textView = this.d.V;
+            if (textView != null) {
+                textView.setAlpha((f * 0.2f) + 0.8f);
             }
-            pVar.finishFragment();
+            invalidate();
             return;
         }
-        if (i != 1 || pVar.Q0) {
+        float f2 = this.b;
+        if (f2 == f) {
             return;
         }
-        if (pVar.v0 != 3) {
-            hm.t1(pVar.getParentActivity().getCurrentFocus());
-        }
-        byte b = pVar.v0;
-        if (b == 0) {
-            pVar.J0(true);
-            pVar.F0();
-            return;
-        }
-        int i2 = 0;
-        if (b == 1) {
-            while (true) {
-                x49[] x49VarArr = pVar.h;
-                if (i2 >= x49VarArr.length) {
-                    break;
-                }
-                if (x49VarArr[i2].b.f) {
-                    pVar.H0 = pVar.F0.shipping_options.get(i2);
-                    break;
-                }
-                i2++;
-            }
-            pVar.i0();
-            return;
-        }
-        if (b == 2) {
-            pVar.D0();
-        } else if (b == 3) {
-            pVar.a0();
-        } else if (b == 6) {
-            pVar.G0(false);
-        }
+        hsa hsaVar2 = new hsa(new tl4(f2 * 100.0f));
+        isa isaVar = new isa(f * 100.0f);
+        isaVar.b(z ? 500.0f : 650.0f);
+        isaVar.a(1.0f);
+        hsaVar2.m = isaVar;
+        this.c = hsaVar2;
+        hsaVar2.b(new h10(this, (byte) 11));
+        this.c.a(new iw0(this, (byte) 6));
+        this.c.h();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = pqb.O6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(pqb.Vi);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        canvas.drawCircle(sc6.a0 ? getWidth() - gl.M(28.0f) : gl.M(28.0f), -gl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

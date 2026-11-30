@@ -1,56 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class kea extends dbc {
-    static {
-        dbc.h(new kea());
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class kea {
+    public final iub a;
+    public final x73 b;
+    public final AtomicReference c;
+
+    public kea(vx2 vx2Var, iub iubVar, x73 x73Var) {
+        vx2Var.getClass();
+        iubVar.getClass();
+        x73Var.getClass();
+        this.a = iubVar;
+        this.b = x73Var;
+        this.c = new AtomicReference();
+        cxd.b(uge.a(vx2Var), new iea(this, null, (byte) 0));
     }
 
-    public static ebc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        ebc K = ebc.K(kea.class);
-        K.m = str;
-        K.n = charSequence;
-        K.o = str2;
-        K.E = onClickListener;
-        K.p = charSequence2;
-        K.F = onClickListener2;
-        return K;
+    public final yba a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = vwd.a(new iea(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
+            }
+        }
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (yba) obj;
     }
 
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        lea leaVar = (lea) view;
-        CharSequence charSequence = ebcVar.m;
-        CharSequence charSequence2 = ebcVar.n;
-        CharSequence charSequence3 = ebcVar.o;
-        View.OnClickListener onClickListener = ebcVar.E;
-        CharSequence charSequence4 = ebcVar.p;
-        View.OnClickListener onClickListener2 = ebcVar.F;
-        c61 c61Var = leaVar.e;
-        n86 n86Var = leaVar.b;
-        n86Var.setText(uw3.m(charSequence, n86Var.getPaint().getFontMetricsInt(), false, null, 0));
-        n86 n86Var2 = leaVar.c;
-        n86Var2.setText(uw3.m(charSequence2, n86Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        c61 c61Var2 = leaVar.d;
-        c61Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        c61Var2.setText(charSequence3);
-        c61Var2.setOnClickListener(onClickListener);
-        c61Var.setText(charSequence4);
-        c61Var.setOnClickListener(onClickListener2);
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l == null || num == null) {
+            return true;
+        }
+        this.a.getClass();
+        return iub.a().c - l.longValue() >= ((long) num.intValue());
     }
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new lea(context, wqbVar);
-    }
-
-    @Override // dbc
-    public final boolean f() {
-        return false;
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
+    
+        r4 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
+    
+        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(yba ybaVar, jx2 jx2Var) {
+        jea jeaVar;
+        int i;
+        if (jx2Var instanceof jea) {
+            jeaVar = (jea) jx2Var;
+            int i2 = jeaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                jeaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = jeaVar.a;
+                i = jeaVar.c;
+                if (i != 0) {
+                    k0f.b(obj);
+                    x73 x73Var = this.b;
+                    e83 e83Var = new e83(ybaVar, null);
+                    jeaVar.c = 1;
+                    Object a = x73Var.a(e83Var, jeaVar);
+                    ey2 ey2Var = ey2.a;
+                    if (a == ey2Var) {
+                        return ey2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    k0f.b(obj);
+                }
+                return xbc.a;
+            }
+        }
+        jeaVar = new jea(this, jx2Var);
+        Object obj2 = jeaVar.a;
+        i = jeaVar.c;
+        if (i != 0) {
+        }
+        return xbc.a;
     }
 }

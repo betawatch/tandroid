@@ -1,17 +1,24 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d5a implements rfc {
-    public final /* synthetic */ boolean a;
+public final class d5a extends m5a {
+    public final /* synthetic */ e5a L;
 
-    @Override // rfc
-    public final void a(Object obj) {
-        View view = (View) obj;
-        if (view instanceof w5a) {
-            ((w5a) view).g(this.a, true);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d5a(e5a e5aVar, Context context, kqb kqbVar) {
+        super(context, kqbVar);
+        this.L = e5aVar;
+    }
+
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = gl.M(78.0f) + getMeasuredHeight();
+        e5a e5aVar = this.L;
+        e5aVar.k2 = M;
+        e5aVar.j2.G();
     }
 }

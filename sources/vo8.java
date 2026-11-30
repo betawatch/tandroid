@@ -1,153 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class vo8 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final StaticLayout c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final mn r;
-    public boolean s;
-    public float w;
-    public ValueAnimator x;
-    public final /* synthetic */ wo8 y;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class vo8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vo8(wo8 wo8Var, Context context, String str, boolean z) {
-        super(context);
-        CharSequence upperCase;
-        this.y = wo8Var;
-        TextPaint textPaint = new TextPaint(1);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.r = new mn(this, 0L, 220L, r53.h);
-        this.s = true;
-        this.n = z;
-        paint.setColor(-15098625);
-        paint2.setColor(1610612736);
-        textPaint.setTextSize(hm.L(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(hm.o());
-        byte b = 0;
-        if (z) {
-            SpannableString spannableString = new SpannableString(">");
-            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
-            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            mutate.setBounds(0, 0, hm.L(12.0f), hm.L(12.0f));
-            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
-            upperCase = nd6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
-        } else {
-            upperCase = str.toUpperCase();
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(uo8.a, 0);
+        hashMap.put(uo8.b, 1);
+        hashMap.put(uo8.c, 2);
+        for (uo8 uo8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(uo8Var)).intValue(), uo8Var);
         }
-        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, hm.L(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.c = staticLayout;
-        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
-        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
-        this.e = lineWidth;
-        int L = hm.L(48.0f) + ((int) lineWidth);
-        this.f = L;
-        if (!z) {
-            this.f = Math.max(hm.L(80.0f), L);
-        }
-        this.h = hm.L(40.0f);
-        setOnClickListener(new uo8(this, b));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / hm.r) / 80.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public static int a(uo8 uo8Var) {
+        Integer num = (Integer) b.get(uo8Var);
+        if (num != null) {
+            return num.intValue();
         }
-        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
-        int saveCount = canvas.getSaveCount();
-        if (e < 1.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-        }
-        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
-        canvas.save();
-        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
-        canvas.drawRect(hm.L(25.0f), hm.L(4.0f), getWidth() - hm.L(25.0f), getHeight() - hm.L(4.0f), this.b);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), op7.d4, 31);
-        RectF rectF = hm.P;
-        rectF.set(hm.L(10.0f), hm.L(4.0f), getWidth() - hm.L(10.0f), getHeight() - hm.L(4.0f));
-        canvas.drawRoundRect(rectF, hm.L(20.0f), hm.L(20.0f), this.a);
-        canvas.save();
-        float L = (((this.f - this.e) / 2.0f) + hm.L(this.n ? 3.0f : 0.0f)) - this.d;
-        int height = getHeight();
-        StaticLayout staticLayout = this.c;
-        canvas.translate(L, (height - staticLayout.getHeight()) / 2.0f);
-        staticLayout.draw(canvas);
-        canvas.restore();
-        canvas.restoreToCount(saveCount);
+        uj4.k(uo8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.w;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new fx7(this, (byte) 15));
-                this.x.addListener(new t88(this, (byte) 19));
-                b10.o(1.5f, this.x);
-                this.x.setDuration(350L);
-                this.x.start();
-            }
+    public static uo8 b(int i) {
+        uo8 uo8Var = (uo8) a.get(i);
+        if (uo8Var != null) {
+            return uo8Var;
         }
+        kr5.i(ck9.k(i, "Unknown Priority for value "));
+        return null;
     }
 }

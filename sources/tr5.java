@@ -1,32 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tr5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wr5 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
 
-    public /* synthetic */ tr5(wr5 wr5Var, byte b) {
-        this.a = b;
-        this.b = wr5Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class tr5 extends de0 {
+    public final he1 H;
+    public final /* synthetic */ Paint I;
+    public final /* synthetic */ r J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tr5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new he1();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wr5 wr5Var = this.b;
-        switch (b) {
-            case 0:
-                v11 v11Var = wr5Var.A;
-                if (v11Var != null) {
-                    wr5Var.a.g(v11Var);
-                    wr5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                wr5Var.a(null, true, null);
-                break;
+    @Override // de0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.J.o0) {
+            float min = Math.min(getWidth(), getHeight()) * 0.5f;
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, min, min, this.I);
+            rectF.inset(gl.M(1.0f), gl.M(1.0f));
+            int width = getWidth();
+            he1 he1Var = this.H;
+            he1Var.f = width;
+            he1Var.a(min, canvas, rectF, null);
+            invalidate();
         }
     }
 }

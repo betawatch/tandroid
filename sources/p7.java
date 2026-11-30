@@ -3,20 +3,20 @@
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class p7 {
     public final byte a;
     public byte b;
     public int c;
-    public q49 d;
+    public j49 d;
     public CharSequence e;
     public boolean f;
     public View g;
-    public vp1 h;
+    public xo1 h;
     public byte i;
     public View j;
-    public pp1 k;
+    public ro1 k;
     public byte l = 0;
     public byte m = 0;
     public Integer n;
@@ -49,11 +49,11 @@ public final class p7 {
         }
     }
 
-    public final void c(pp1 pp1Var) {
-        this.k = pp1Var;
+    public final void c(ro1 ro1Var) {
+        this.k = ro1Var;
         View view = this.j;
         if (view != null) {
-            view.setOnClickListener(pp1Var);
+            view.setOnClickListener(ro1Var);
         }
     }
 

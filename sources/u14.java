@@ -1,26 +1,38 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class u14 extends m75 {
-    public final /* synthetic */ t34 Q;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class u14 implements View.OnClickListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ wbd b;
+    public final /* synthetic */ g6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u14(t34 t34Var) {
-        super(8);
-        this.Q = t34Var;
+    public u14(g6 g6Var, boolean[] zArr, wbd wbdVar) {
+        this.c = g6Var;
+        this.a = zArr;
+        this.b = wbdVar;
     }
 
-    @Override // ia9
-    public final void u0(RecyclerView recyclerView, ua9 ua9Var, int i) {
-        try {
-            gx3 gx3Var = new gx3((byte) 2, recyclerView.getContext(), this);
-            gx3Var.a = i;
-            v0(gx3Var);
-        } catch (Exception e) {
-            fd4.g(e, true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        x14 x14Var = (x14) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        hd[] hdVarArr = {new hd(3, null, x14Var.G.getContext())};
+        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
+        x24 x24Var = x14Var.G;
+        String str = x14Var.x;
+        if (str == null) {
+            str = x24Var.X0[0];
+        }
+        tL_messages_getEmojiURL.lang_code = str;
+        gl.e3(new ig7((Object) this, (Object) hdVarArr, ConnectionsManager.getInstance(x24Var.d1).sendRequest(tL_messages_getEmojiURL, new fn0((Object) this, (Object) hdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

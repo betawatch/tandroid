@@ -1,36 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class nf9 extends a8 {
-    public final int W;
-    public long a0;
-    public lf9 b0;
+public final class nf9 {
+    public static final nf9 a;
+    public static final nf9 b;
+    public static final nf9 c;
+    public static final /* synthetic */ nf9[] d;
 
-    public nf9(int i, wqb wqbVar, Context context) {
-        super(0, wqbVar, context, false, false);
-        this.W = i;
-        setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
-        c(brb.E8, brb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(hm.L(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new xd(this, (byte) 14));
+    static {
+        nf9 nf9Var = new nf9("BY_PRICE", 0);
+        a = nf9Var;
+        nf9 nf9Var2 = new nf9("BY_DATE", 1);
+        b = nf9Var2;
+        nf9 nf9Var3 = new nf9("BY_NUMBER", 2);
+        c = nf9Var3;
+        d = new nf9[]{nf9Var, nf9Var2, nf9Var3};
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hm.L(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public static nf9 valueOf(String str) {
+        return (nf9) Enum.valueOf(nf9.class, str);
+    }
+
+    public static nf9[] values() {
+        return (nf9[]) d.clone();
     }
 }

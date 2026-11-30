@@ -1,57 +1,55 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.content.ClipData;
+import android.os.Build;
+import android.text.Selection;
+import android.text.Spannable;
+import android.view.DragEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class qp implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq b;
-
-    public /* synthetic */ qp(bq bqVar, byte b) {
-        this.a = b;
-        this.b = bqVar;
+public abstract class qp {
+    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
+        gw2 gw2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
+        textView.beginBatchEdit();
+        try {
+            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
+            ClipData clipData = dragEvent.getClipData();
+            if (Build.VERSION.SDK_INT >= 31) {
+                gw2Var = new fw2(clipData, 3);
+            } else {
+                hw2 hw2Var = new hw2();
+                hw2Var.b = clipData;
+                hw2Var.c = (byte) 3;
+                gw2Var = hw2Var;
+            }
+            zjc.j(textView, gw2Var.build());
+            textView.endBatchEdit();
+            return true;
+        } catch (Throwable th) {
+            textView.endBatchEdit();
+            throw th;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        bq bqVar = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                if ((bqVar.j0 & 1) != 0) {
-                    bqVar.j(0);
-                }
-                if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
-                    bqVar.j(op7.s1);
-                }
-                bqVar.i0 = false;
-                bqVar.j0 = 0;
-                break;
-            default:
-                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
-                bmc bmcVar = bqVar.H;
-                if (bmcVar != null) {
-                    bmcVar.b();
-                }
-                if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                    WeakHashMap weakHashMap = lkc.a;
-                    if (viewGroup.isLaidOut()) {
-                        bqVar.E.setAlpha(0.0f);
-                        bmc a = lkc.a(bqVar.E);
-                        a.a(1.0f);
-                        bqVar.H = a;
-                        a.d(new rp(this, b2));
-                        break;
-                    }
-                }
-                bqVar.E.setAlpha(1.0f);
-                bqVar.E.setVisibility(0);
-                break;
+    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
+        gw2 gw2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        ClipData clipData = dragEvent.getClipData();
+        if (Build.VERSION.SDK_INT >= 31) {
+            gw2Var = new fw2(clipData, 3);
+        } else {
+            hw2 hw2Var = new hw2();
+            hw2Var.b = clipData;
+            hw2Var.c = (byte) 3;
+            gw2Var = hw2Var;
         }
+        zjc.j(view, gw2Var.build());
+        return true;
     }
 }

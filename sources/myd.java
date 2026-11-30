@@ -1,16 +1,26 @@
 // default package
 
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public abstract class myd {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return ufb.s(new ufb(str, list));
-        }
-        no5.i("applicationId cannot be null");
-        return null;
+public final class myd extends c4 {
+    public static final Parcelable.Creator<myd> CREATOR = new exd((byte) 3);
+    public final int a;
+    public final fgd b;
+
+    public myd(int i, fgd fgdVar) {
+        this.a = i;
+        this.b = fgdVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        a1f.k(parcel, 3, this.b, i);
+        a1f.s(parcel, r);
     }
 }

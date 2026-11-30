@@ -1,61 +1,57 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cea implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mea b;
-
-    public /* synthetic */ cea(mea meaVar, byte b) {
-        this.a = b;
-        this.b = meaVar;
+public final class cea extends sac {
+    static {
+        sac.h(new cea());
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        mea meaVar = this.b;
-        switch (b) {
-            case 0:
-                m11.u(meaVar.getParentActivity(), meaVar.getMessagesController().m4.w2.f);
-                meaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
-                break;
-            case 1:
-                meaVar.getClass();
-                meaVar.presentFragment(new u8(3));
-                break;
-            case 2:
-                meaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                meaVar.getClass();
-                meaVar.presentFragment(new rac(8, null));
-                break;
-            case 4:
-                meaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                meaVar.d0();
-                break;
-            default:
-                int i = meaVar.R + 1;
-                meaVar.R = i;
-                if (i >= 2) {
-                    meaVar.presentFragment(new sa3());
-                    break;
-                } else {
-                    boolean z = f21.a;
-                    try {
-                        Toast.makeText(meaVar.getParentActivity(), nd6.M0(2131751558, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                        return;
-                    }
-                }
-        }
+    public static tac i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        tac K = tac.K(cea.class);
+        K.d = i;
+        K.k = i4;
+        K.m = charSequence;
+        K.n = charSequence2;
+        K.o = charSequence3;
+        K.C = (i3 << 32) | (i2 & 4294967295L);
+        return K;
+    }
+
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        long j = tacVar.C;
+        int i = (int) j;
+        int i2 = (int) (j >>> 32);
+        dea deaVar = (dea) view;
+        int i3 = tacVar.k;
+        CharSequence charSequence = tacVar.m;
+        CharSequence charSequence2 = tacVar.n;
+        CharSequence charSequence3 = tacVar.o;
+        TextView textView = deaVar.e;
+        TextView textView2 = deaVar.f;
+        deaVar.n = (i == 0 && i2 == 0) ? false : true;
+        deaVar.c.setVisibility(i3 != 0 ? 0 : 8);
+        textView.setTranslationX(i3 == 0 ? gl.M(2.0f) : 0.0f);
+        textView2.setTranslationX(i3 == 0 ? gl.M(2.0f) : 0.0f);
+        deaVar.b.b(i, i2);
+        deaVar.d.setImageResource(i3);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        deaVar.r = !isEmpty;
+        textView2.setVisibility(isEmpty ? 8 : 0);
+        textView2.setText(charSequence2);
+        deaVar.setValue(charSequence3);
+        deaVar.updateColors();
+    }
+
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new dea(context, kqbVar);
     }
 }

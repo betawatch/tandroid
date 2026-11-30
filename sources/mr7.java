@@ -1,33 +1,39 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class mr7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mr7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nr7 b;
+    public final /* synthetic */ String c;
 
-    public mr7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public /* synthetic */ mr7(nr7 nr7Var, String str, byte b) {
+        this.a = b;
+        this.b = nr7Var;
+        this.c = str;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                nr7 nr7Var = this.b;
+                String str = this.c;
+                nr7Var.getClass();
+                gl.d3(new mr7(nr7Var, str, r1));
+                break;
+            default:
+                nr7 nr7Var2 = this.b;
+                String str2 = this.c;
+                cy9 cy9Var = nr7Var2.h;
+                int i = nr7Var2.n.s;
+                cy9Var.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
+                Utilities.g.c(new oe7((Object) nr7Var2, (Object) str2, new ArrayList(nr7Var2.n.x), (byte) 17));
+                break;
         }
-        return j;
     }
 }

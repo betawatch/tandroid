@@ -1,38 +1,23 @@
 // default package
 
-import java.math.BigInteger;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sd3 implements s1a {
-    public final /* synthetic */ td3 a;
+public abstract class sd3 {
+    public final int a;
+    public final k4c b;
+    public final int c;
+    public final ip4 d;
 
-    public sd3(td3 td3Var) {
-        this.a = td3Var;
+    public sd3(int i, k4c k4cVar, int i2) {
+        this.a = i;
+        this.b = k4cVar;
+        this.c = i2;
+        this.d = k4cVar.d[i2];
     }
 
-    @Override // s1a
-    public final boolean c() {
-        return true;
-    }
+    public abstract int a();
 
-    @Override // s1a
-    public final boolean d() {
+    public boolean b(sd3 sd3Var) {
         return false;
-    }
-
-    @Override // s1a
-    public final r1a e(long j) {
-        td3 td3Var = this.a;
-        long j2 = td3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((td3Var.d.i * j) / 1000000);
-        long j3 = td3Var.c;
-        u1a u1aVar = new u1a(j, ifc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(td3Var.f)).longValue() + j2) - 30000, td3Var.b, j3 - 1));
-        return new r1a(u1aVar, u1aVar);
-    }
-
-    @Override // s1a
-    public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
     }
 }

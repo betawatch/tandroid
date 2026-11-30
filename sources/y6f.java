@@ -1,24 +1,14 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class y6f {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            z7d z7dVar = (z7d) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", z7dVar.a);
-            bundle.putLong("event_timestamp", z7dVar.b);
-            arrayList2.add(bundle);
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                m6d.h(ck9.k(i2, "at index "));
+                return;
+            }
         }
-        return arrayList2;
     }
 }

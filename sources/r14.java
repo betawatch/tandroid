@@ -1,30 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class r14 extends w66 {
-    public final /* synthetic */ int r;
+public final class r14 extends rw7 {
+    public final /* synthetic */ x24 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r14(Context context, int i) {
-        super(context);
-        this.r = i;
+    public r14(x24 x24Var) {
+        this.c = x24Var;
     }
 
-    @Override // w66
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
+    @Override // rw7
+    public final void a(wkc wkcVar, Object obj) {
+        wkcVar.removeView((View) obj);
     }
 
-    @Override // w66
-    public final int m(int i) {
-        return super.m(i) << 4;
+    @Override // rw7
+    public final int b() {
+        return this.c.e.size();
     }
 
-    @Override // w66
-    public final int p() {
-        return -1;
+    @Override // rw7
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return sc6.M0(2131751153, null);
+        }
+        if (i == 1) {
+            return sc6.M0(2131754875, null);
+        }
+        if (i != 2) {
+            return null;
+        }
+        return sc6.M0(2131754751, null);
+    }
+
+    @Override // rw7
+    public final Object e(wkc wkcVar, int i) {
+        FrameLayout frameLayout = ((t24) this.c.e.get(i)).b;
+        wkcVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // rw7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

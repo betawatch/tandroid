@@ -1,48 +1,18 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class n1e implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ ih0 b;
+public final class n1e implements us7 {
+    public static final n1e a = new n1e();
+    public static final ob4 b = new ob4("identifyLanguageConfidenceThreshold", b00.n(mqb.o(yfd.class, new red(1))));
+    public static final ob4 c = new ob4("identifyAllLanguagesConfidenceThreshold", b00.n(mqb.o(yfd.class, new red(2))));
+    public static final ob4 d = new ob4("confidenceThreshold", b00.n(mqb.o(yfd.class, new red(3))));
 
-    public n1e(ih0 ih0Var, int i) {
-        this.b = ih0Var;
-        this.a = i;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        ih0 ih0Var = this.b;
-        if (iBinder == null) {
-            ih0Var.z();
-            return;
-        }
-        synchronized (ih0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            ih0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof hdd)) ? new hdd(iBinder) : (hdd) queryLocalInterface;
-        }
-        ih0 ih0Var2 = this.b;
-        int i = this.a;
-        fee feeVar = new fee(ih0Var2, 0, null);
-        rjd rjdVar = ih0Var2.k;
-        rjdVar.sendMessage(rjdVar.obtainMessage(7, i, -1, feeVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        ih0 ih0Var = this.b;
-        synchronized (ih0Var.m) {
-            ih0Var.n = null;
-        }
-        ih0 ih0Var2 = this.b;
-        int i = this.a;
-        rjd rjdVar = ih0Var2.k;
-        rjdVar.sendMessage(rjdVar.obtainMessage(6, i, 1));
+    @Override // u34
+    public final void a(Object obj, Object obj2) {
+        vs7 vs7Var = (vs7) obj2;
+        vs7Var.a(b, null);
+        vs7Var.a(c, null);
+        vs7Var.a(d, ((aoe) obj).a);
     }
 }

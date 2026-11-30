@@ -1,40 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final class dn {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+    public final cm a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ gn i;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((cn) arrayList.get(i)).d.spanDrawn = false;
+    public dn(gn gnVar, StaticLayout staticLayout, float f, int i) {
+        this.i = gnVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        this.e = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineLeft(0);
+        this.f = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineWidth(0);
+        this.g = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineBaseline(0);
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (gnVar.getCallback() instanceof View) {
+            this.a = gm.update(gnVar.p, (View) gnVar.getCallback(), this.a, staticLayout);
         }
     }
 
-    public final void b(int i) {
-        cn cnVar = (cn) this.a.remove(i);
-        HashMap hashMap = this.b;
-        fn fnVar = (fn) hashMap.get(cnVar.c);
-        if (fnVar == null) {
-            qj4.k("!!!");
-            return;
-        }
-        ArrayList arrayList = fnVar.b;
-        arrayList.remove(cnVar);
-        fnVar.a();
-        if (arrayList.isEmpty()) {
-            hashMap.remove(cnVar.c);
-            this.c.remove(fnVar);
-        }
-        wm wmVar = cnVar.f;
-        if (wmVar != null) {
-            wmVar.n(cnVar);
+    public final void a(Canvas canvas, float f) {
+        gn gnVar = this.i;
+        int i = gnVar.C;
+        TextPaint textPaint = gnVar.a;
+        int max = Math.max(0, Math.min(ep7.d4, (int) (i * f)));
+        if (max != 0) {
+            textPaint.setAlpha(ep7.d4);
+            if (gnVar.V) {
+                textPaint.setShadowLayer(gnVar.W, 0.0f, gnVar.X, gnVar.Y);
+            }
+            int saveLayerAlpha = max < 255 ? canvas.saveLayerAlpha(null, max, 31) : -1;
+            this.b.draw(canvas);
+            gm.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, gnVar.b0);
+            if (saveLayerAlpha != -1) {
+                canvas.restoreToCount(saveLayerAlpha);
+            }
         }
     }
 }

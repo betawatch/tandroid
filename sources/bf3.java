@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public interface bf3 extends ax5 {
-    Object await(fy2 fy2Var);
+public @interface bf3 {
+    int objectTypeIndication() default -1;
 
-    Object getCompleted();
-
-    Throwable getCompletionExceptionOrNull();
+    int[] tags();
 }

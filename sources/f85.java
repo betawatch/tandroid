@@ -1,31 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class f85 extends yp {
-    public final /* synthetic */ db5 c;
+import org.telegram.ui.LaunchActivity;
 
-    public f85(db5 db5Var) {
-        this.c = db5Var;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class f85 extends kv8 {
+    public final /* synthetic */ ha5 t1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f85(ha5 ha5Var, LaunchActivity launchActivity, b95 b95Var, q95 q95Var, e85 e85Var) {
+        super(launchActivity, b95Var, q95Var, e85Var);
+        this.t1 = ha5Var;
     }
 
-    @Override // yp
-    public final int i(int i) {
-        ya5 ya5Var;
-        int i2;
-        int i3;
-        int i4 = db5.u5 ? 6 : 2;
-        if (db5.v5 || i < (i2 = (ya5Var = this.c.I1).H) || i >= (i3 = ya5Var.I)) {
-            return i4;
-        }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!db5.u5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!db5.u5) {
-            return i6;
-        }
-        if (i5 == 1) {
-            return 6;
-        }
-        return i5 == 2 ? 3 : 2;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

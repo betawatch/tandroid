@@ -1,91 +1,116 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class aq6 implements kic {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ s67 b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ MediaController e;
+public final class aq6 extends Binder implements jl5 {
+    public final WeakReference a;
 
-    public aq6(MediaController mediaController, int i, s67 s67Var, int[] iArr, boolean z) {
-        this.e = mediaController;
-        this.a = i;
-        this.b = s67Var;
-        this.c = iArr;
-        this.d = z;
+    public aq6(cw6 cw6Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(cw6Var);
     }
 
-    @Override // kic
-    public final void onError(mic micVar, Exception exc) {
-        fd4.g(exc, true);
-    }
-
-    @Override // kic
-    public final void onRenderedFirstFrame() {
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        MediaController mediaController = this.e;
-        mediaController.E();
-        jy jyVar = mediaController.M0;
-        if (jyVar != null && !jyVar.d) {
-            mediaController.N0 = true;
-            jyVar.setDrawingReady(true);
-            mediaController.O0.setTag(1);
-        }
-        if (mediaController.F0 == null || !gp.w()) {
-            return;
-        }
-        mediaController.F0.s0(true);
-    }
-
-    @Override // kic
-    public final void onStateChanged(boolean z, int i) {
-        MediaController mediaController = this.e;
-        if (this.a != mediaController.n0) {
-            return;
-        }
-        mediaController.L0(this.b, this.c, this.d, z, i);
-    }
-
-    @Override // kic
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-            return false;
-        }
-        PhotoViewer.r0().T2 = surfaceTexture;
-        return true;
-    }
-
-    @Override // kic
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-        MediaController mediaController = this.e;
-        mediaController.P0 = f2;
-        jy jyVar = mediaController.M0;
-        if (jyVar != null) {
-            jyVar.a(f2, 0);
+    @Override // jl5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        cw6 cw6Var = (cw6) this.a.get();
+        if (cw6Var != null) {
+            cw6Var.e(2, playbackStateCompat, null);
         }
     }
 
-    @Override // kic
-    public final void onSeekFinished(uk ukVar) {
+    @Override // jl5
+    public final void g(int i) {
+        cw6 cw6Var = (cw6) this.a.get();
+        if (cw6Var != null) {
+            cw6Var.e(9, Integer.valueOf(i), null);
+        }
     }
 
-    @Override // kic
-    public final void onSeekStarted(uk ukVar) {
+    @Override // jl5
+    public final void i(int i) {
+        cw6 cw6Var = (cw6) this.a.get();
+        if (cw6Var != null) {
+            cw6Var.e(12, Integer.valueOf(i), null);
+        }
     }
 
-    @Override // kic
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) ore.a(parcel, Bundle.CREATOR);
+                cw6 cw6Var = (cw6) this.a.get();
+                if (cw6Var != null) {
+                    cw6Var.e(1, readString, bundle);
+                }
+                return true;
+            case 2:
+                kr5.f();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) ore.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                kr5.f();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                kr5.f();
+                return false;
+            case 6:
+                kr5.f();
+                return false;
+            case 7:
+                kr5.f();
+                return false;
+            case 8:
+                kr5.f();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                cw6 cw6Var2 = (cw6) this.a.get();
+                if (cw6Var2 != null) {
+                    cw6Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                cw6 cw6Var3 = (cw6) this.a.get();
+                if (cw6Var3 != null) {
+                    cw6Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
     }
 
-    @Override // kic
-    public final void onRenderedFirstFrame(uk ukVar) {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

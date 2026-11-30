@@ -1,53 +1,35 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d36 implements fe {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public final class d36 implements OnBackInvokedCallback {
+    public final /* synthetic */ LaunchActivity a;
 
-    public /* synthetic */ d36(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = hashMap;
-        this.d = z;
-        this.e = z2;
+    public d36(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // fe
-    public final void v(ie ieVar, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = this.b;
-                HashMap hashMap = this.c;
-                boolean z = this.d;
-                boolean z2 = this.e;
-                String str = LaunchActivity.C1;
-                Utilities.e.c(new bw2(rw2.r(i2), hashMap, z, z2, false, (byte) 0));
-                break;
-            case 1:
-                int i3 = this.b;
-                HashMap hashMap2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                String str2 = LaunchActivity.C1;
-                Utilities.e.c(new bw2(rw2.r(i3), hashMap2, z3, z4, true, (byte) 0));
-                break;
-            default:
-                int i4 = this.b;
-                HashMap hashMap3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                String str3 = LaunchActivity.C1;
-                Utilities.e.c(new bw2(rw2.r(i4), hashMap3, z5, z6, true, (byte) 0));
-                break;
+    public final void onBackInvoked() {
+        boolean P1 = gl.P1();
+        LaunchActivity launchActivity = this.a;
+        if (P1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.j1) {
+                actionBarLayout.G();
+            } else {
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+            }
         }
     }
 }

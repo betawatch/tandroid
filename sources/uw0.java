@@ -1,30 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uw0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wx0 b;
-
-    public /* synthetic */ uw0(wx0 wx0Var, byte b) {
-        this.a = b;
-        this.b = wx0Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wx0 wx0Var = this.b;
-        switch (b) {
-            case 0:
-                wx0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx0Var.i();
-                break;
-            default:
-                wx0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class uw0 extends a {
+    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            Point point = gl.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

@@ -1,102 +1,112 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class awa extends xlc {
-    public final /* synthetic */ sxa W;
+public final class awa extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final lm d;
+    private final Path e;
+    public final m2b f;
+    public int g;
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public awa(sxa sxaVar, Context context) {
-        super(context, null);
-        this.W = sxaVar;
+    public awa() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new lm(1.0f, new epa((Object) this, (byte) 6), 0L, 420L, t43.h);
+        this.e = new Path();
+        this.f = new m2b(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(gl.O(0.6666667f));
     }
 
-    @Override // xlc
-    public final void G(View view, float f) {
-        View view2;
-        fz4 fz4Var;
-        fz4 fz4Var2;
-        cwa cwaVar;
-        cwa cwaVar2;
-        cwa cwaVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
             return;
         }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        sxa sxaVar = this.W;
-        view.setTranslationX(((-i) * 2.0f * sxaVar.u0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                fz4Var = sxaVar.X1;
-                if (fz4Var != null && view2 == fz4Var.T1 && (cwaVar3 = fz4Var.Z1) != null) {
-                    cwaVar3.invalidate();
-                }
-                if (view2 == sxaVar.T1 && (cwaVar2 = sxaVar.Z1) != null) {
-                    cwaVar2.invalidate();
-                }
-                fz4Var2 = sxaVar.Y1;
-                if (fz4Var2 == null && view2 == fz4Var2.T1 && (cwaVar = fz4Var2.Z1) != null) {
-                    cwaVar.invalidate();
-                    return;
-                }
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.e(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        gl.P.set(getBounds());
+        float M = gl.M(24.0f);
+        int i = 0;
+        float e = this.d.e(false, 1.0f);
+        while (true) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = gl.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                m2b m2bVar = this.f;
+                m2bVar.g(rectF);
+                m2bVar.h = 30.0f;
+                m2bVar.d();
+                m2bVar.a(canvas, pqb.p1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                gl.Q(canvas, rectF, M);
                 return;
             }
-        }
-        view2 = null;
-        fz4Var = sxaVar.X1;
-        if (fz4Var != null) {
-            cwaVar3.invalidate();
-        }
-        if (view2 == sxaVar.T1) {
-            cwaVar2.invalidate();
-        }
-        fz4Var2 = sxaVar.Y1;
-        if (fz4Var2 == null) {
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // xlc
-    public final void H() {
-        super.H();
-        int i = this.b;
-        sxa sxaVar = this.W;
-        if (i != sxaVar.C1(false)) {
-            hm.c3(new z58((byte) 19, (Object) this, this.b > sxaVar.C1(false)));
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = gl.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
         }
     }
 
-    @Override // xlc
-    public final boolean c(MotionEvent motionEvent) {
-        uwa uwaVar = this.W.W2;
-        return uwaVar == null || uwaVar.c(0);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        sxa sxaVar = this.W;
-        canvas.clipRect(sxaVar.u0, -getHeight(), getWidth() - sxaVar.u0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // xlc
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.W.u0 << 1));
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

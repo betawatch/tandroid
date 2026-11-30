@@ -1,51 +1,116 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import sun.misc.Unsafe;
 
 /* loaded from: classes.dex */
-public final class f7e extends AbstractList implements oud, RandomAccess {
-    public final cud a;
+public final class f7e extends tcc {
+    public final /* synthetic */ byte b;
 
-    public f7e(cud cudVar) {
-        this.a = cudVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f7e(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    @Override // oud
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    @Override // tcc
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
+    @Override // tcc
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (!h7e.h) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!h7e.h) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return h7e.n(j, obj);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        fkd fkdVar = new fkd((byte) 2);
-        fkdVar.b = this.a.iterator();
-        return fkdVar;
+    @Override // tcc
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        g7e g7eVar = new g7e((byte) 0);
-        g7eVar.b = this.a.listIterator(i);
-        return g7eVar;
+    @Override // tcc
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                break;
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // tcc
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!h7e.h) {
+                    h7e.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    h7e.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!h7e.h) {
+                    h7e.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    h7e.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
     }
 
-    @Override // oud
-    public final oud g() {
-        return this;
+    @Override // tcc
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (h7e.h) {
+                    if (h7e.m(j, obj) == 0) {
+                    }
+                } else if (h7e.n(j, obj) == 0) {
+                }
+                break;
+            default:
+                if (h7e.h) {
+                    if (h7e.m(j, obj) == 0) {
+                    }
+                } else if (h7e.n(j, obj) == 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // tcc
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
     }
 }

@@ -1,39 +1,32 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class sw4 {
-    public final List a;
-    public final boolean b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sw4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ww4 b;
+    public final /* synthetic */ Runnable c;
 
-    public sw4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            no5.i("credentialOptions should not be empty");
-            throw null;
-        }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((q33) it.next()) instanceof uw4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                no5.i("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (q33 q33Var : this.a) {
-            }
+    public /* synthetic */ sw4(ww4 ww4Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ww4Var;
+        this.c = runnable;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        ww4 ww4Var = this.b;
+        switch (b) {
+            case 0:
+                ww4Var.c(runnable);
+                break;
+            default:
+                ww4Var.c(runnable);
+                break;
         }
     }
 }

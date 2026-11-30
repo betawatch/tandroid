@@ -1,10 +1,16 @@
 // default package
 
-import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lfd extends jfd implements Serializable, rmd {
-    public transient rq2 c;
-    public transient int d;
+public abstract class lfd {
+    public static final wn a = new wn();
+
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = sd1.a;
+    }
 }

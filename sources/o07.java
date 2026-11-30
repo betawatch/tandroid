@@ -1,40 +1,26 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class o07 {
-    public r07 a;
+public final /* synthetic */ class o07 implements t07, xt2 {
+    public final /* synthetic */ kn2 a;
 
-    public o07(String str, int i, int i2) {
-        if (str == null) {
-            w3d.j("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            no5.i("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            this.a = new q07(str, i, i2);
-        } else {
-            this.a = new r07(str, i, i2);
-        }
+    public /* synthetic */ o07(kn2 kn2Var) {
+        this.a = kn2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof o07) {
-            return this.a.equals(((o07) obj).a);
-        }
-        return false;
+    @Override // xt2
+    public final void accept(Object obj) {
+        this.a.e((qi8) obj);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // t07
+    public final Object m(cz6 cz6Var, by6 by6Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        pmf pmfVar = cz6Var.e;
+        cz6Var.q(by6Var);
+        pmfVar.getClass();
+        return cqe.c(new tca(-6));
     }
 }

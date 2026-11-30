@@ -1,45 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class oq8 {
+    public static final nq8 Companion = new nq8();
+    public final int a;
+    public final String b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class oq8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sq8 b;
-
-    public /* synthetic */ oq8(sq8 sq8Var, byte b) {
-        this.a = b;
-        this.b = sq8Var;
+    public /* synthetic */ oq8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            tye.a(i, 3, mq8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sq8 sq8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                if (sq8Var.getParent() != null) {
-                    ((ViewGroup) sq8Var.getParent()).removeView(sq8Var);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof oq8)) {
+            return false;
+        }
+        oq8 oq8Var = (oq8) obj;
+        return this.a == oq8Var.a && us5.a(this.b, oq8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public oq8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

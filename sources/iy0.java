@@ -1,57 +1,58 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky0 b;
+public final class iy0 extends om7 {
+    public final /* synthetic */ boolean m0;
+    public final /* synthetic */ oy0 n0;
 
-    public /* synthetic */ iy0(ky0 ky0Var, byte b) {
-        this.a = b;
-        this.b = ky0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iy0(oy0 oy0Var, Context context, boolean z, boolean z2) {
+        super(context);
+        this.n0 = oy0Var;
+        this.m0 = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ky0 ky0Var = this.b;
-        switch (b) {
-            case 0:
-                my0 my0Var = ky0Var.H;
-                my0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                my0Var.f0();
-                my0Var.o0(my0Var.b.getTranslationY());
-                ky0Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ky0Var.E = floatValue;
-                my0 my0Var2 = ky0Var.H;
-                my0Var2.b.setTranslationX(floatValue);
-                my0Var2.c.invalidate();
-                break;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ky0Var.E = floatValue2;
-                my0 my0Var3 = ky0Var.H;
-                my0Var3.b.setTranslationX(floatValue2);
-                my0Var3.c.invalidate();
-                break;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                my0 my0Var4 = ky0Var.H;
-                my0Var4.Z.setAlpha(my0Var4.p0 ? (int) (my0Var4.q0 * floatValue3) : 0);
-                break;
-            default:
-                my0 my0Var5 = ky0Var.H;
-                dy0 dy0Var = my0Var5.c;
-                if (dy0Var != null) {
-                    dy0Var.invalidate();
-                }
-                my0Var5.f0();
-                break;
+    @Override // jpa, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        oy0 oy0Var = this.n0;
+        oy0Var.S0(canvas, this);
+        super.dispatchDraw(canvas);
+        oy0Var.R0(canvas, this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            oy0 oy0Var = this.n0;
+            if (y < oy0Var.s0.getBounds().top) {
+                oy0Var.dismiss();
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // om7, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        oy0 oy0Var = this.n0;
+        oy0Var.q1 = size;
+        oy0Var.O0(i, i2);
+        if (this.m0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(oy0Var.q1, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
     }
 }

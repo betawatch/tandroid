@@ -1,36 +1,65 @@
 // default package
 
-import android.content.Context;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class be9 implements de9 {
-    public final /* synthetic */ vo1 a;
-    public final /* synthetic */ d41 b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ e73 d;
-    public final /* synthetic */ fhc e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class be9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final x7c h;
+    public final vn4 i;
+    public int j;
+    public long k;
 
-    public be9(vo1 vo1Var, d41 d41Var, Context context, e73 e73Var, fhc fhcVar) {
-        this.a = vo1Var;
-        this.b = d41Var;
-        this.c = context;
-        this.d = e73Var;
-        this.e = fhcVar;
+    public be9(x7c x7cVar, uda udaVar, vn4 vn4Var) {
+        double d = udaVar.d;
+        double d2 = udaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = udaVar.f * 1000;
+        this.h = x7cVar;
+        this.i = vn4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override // de9
-    public final void d() {
-        hm.d3(new zd9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    public final int a() {
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
+        }
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
+        if (this.j != min) {
+            this.j = min;
+            this.k = System.currentTimeMillis();
+        }
+        return min;
     }
 
-    @Override // de9
-    public final void f() {
-        hm.d3(new d29(this.a, this.b, (byte) 14), 200L);
-    }
-
-    @Override // de9
-    public final void i() {
-        this.e.run();
+    public final void b(d80 d80Var, TaskCompletionSource taskCompletionSource) {
+        String str = "Sending report through Google DataTransport: " + d80Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        this.h.a(new p90(null, d80Var.a, uo8.c, null), new zf((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) d80Var, (byte) 6));
     }
 }

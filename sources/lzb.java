@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public enum lzb extends szb {
-    public lzb() {
-        super("AfterDoctypeSystemIdentifier", 64);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class lzb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mzb b;
+
+    public /* synthetic */ lzb(mzb mzbVar, byte b) {
+        this.a = b;
+        this.b = mzbVar;
     }
 
-    @Override // szb
-    public final void c(cxb cxbVar, il1 il1Var) {
-        char d = il1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        nxb nxbVar = szb.a;
-        if (d == '>') {
-            cxbVar.j();
-            cxbVar.c = nxbVar;
-        } else if (d != 65535) {
-            cxbVar.m(this);
-            cxbVar.c = szb.D0;
-        } else {
-            cxbVar.l(this);
-            cxbVar.j();
-            cxbVar.c = nxbVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mzb mzbVar = this.b;
+        switch (b) {
+            case 0:
+                mzbVar.b.s.setVisibility(8);
+                break;
+            default:
+                mzbVar.b.a.setVisibility(8);
+                break;
         }
     }
 }

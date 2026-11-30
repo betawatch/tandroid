@@ -1,159 +1,200 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class yh2 extends jo {
-    public final /* synthetic */ byte s;
-    public Object w;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class yh2 implements x43 {
+    public final ArrayList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yh2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - hm.L(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, um8.D(17.0f, getMeasuredHeight(), 2), hm.L(17.0f) + measuredWidth, (hm.L(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                el8 el8Var = (el8) this.w;
-                gl8 gl8Var = el8Var.d;
-                if (el8Var == gl8Var.l1.getPinnedHeader()) {
-                    gl8Var.l1.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // jo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int p1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((ai2) this.w).f();
-                break;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = brb.p1(0.15f, brb.w0(null, brb.L6, false)))) {
-                    shapeDrawable.getPaint().setColor(p1);
-                }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                break;
-            case 5:
-                canvas.save();
-                canvas.translate(hm.L(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - hm.L(30.0f), hm.L(11.0f));
-                ((mdc) this.w).b.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // jo, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
+    public yh2(byte b) {
+        switch (b) {
             case 2:
-                ma6 ma6Var = (ma6) this.w;
-                TextView textView = ma6Var.f;
-                TextView textView2 = ma6Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = hm.q.x - hm.L(20.0f);
+                this.a = new ArrayList();
+                break;
+            case 3:
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
+    }
+
+    @Override // x43
+    public final long a(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((y43) arrayList.get(0)).b) {
+            return ((y43) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((y43) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((y43) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((y43) ate.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // x43
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(y43 y43Var, long j) {
+        boolean z;
+        int size;
+        long j2 = y43Var.b;
+        yye.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = y43Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                ArrayList arrayList = this.a;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((y43) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, y43Var);
+                        return z;
+                    }
+                    if (((y43) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
                 }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(24.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+                arrayList.add(0, y43Var);
+                return z;
+            }
+        }
+        z = false;
+        ArrayList arrayList2 = this.a;
+        while (size >= 0) {
+        }
+        arrayList2.add(0, y43Var);
+        return z;
+    }
+
+    @Override // x43
+    public final op5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            mp5 mp5Var = op5.b;
+            return rb9.e;
+        }
+        y43 y43Var = (y43) this.a.get(f - 1);
+        long j2 = y43Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return y43Var.a;
+        }
+        mp5 mp5Var2 = op5.b;
+        return rb9.e;
+    }
+
+    @Override // x43
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // x43
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty() || j < ((y43) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((y43) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                y43 y43Var = (y43) arrayList.get(i - 1);
+                long j3 = y43Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? y43Var.b : j3;
+            }
+        }
+        y43 y43Var2 = (y43) ate.b(arrayList);
+        long j4 = y43Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? y43Var2.b : j4;
+    }
+
+    @Override // x43
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.a;
+        long j2 = ((y43) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return arrayList.size();
+            }
+            if (j < ((y43) arrayList.get(i)).b) {
+                return i;
+            }
+            i++;
         }
     }
 
-    @Override // android.view.View
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                gl8 gl8Var = ((el8) this.w).d;
-                qn qnVar = gl8.L1;
-                return gl8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
+    }
+
+    public final xh2 h(int i) {
+        return (xh2) this.a.get(i);
+    }
+
+    public final ArrayList i(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
         }
+        return arrayList;
     }
 
-    @Override // android.view.View
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                gl8 gl8Var = ((el8) this.w).d;
-                qn qnVar = gl8.L1;
-                return gl8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
+    public yh2(xh2 xh2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(xh2Var);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yh2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yh2(mdc mdcVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = mdcVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yh2(ma6 ma6Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = ma6Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yh2(w1b w1bVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
+    public yh2(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

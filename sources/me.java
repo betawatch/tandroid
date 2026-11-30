@@ -1,70 +1,36 @@
 // default package
 
-import android.view.animation.Animation;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class me implements Animation.AnimationListener {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class me implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Updates c;
 
-    public /* synthetic */ me(Object obj, byte b) {
+    public /* synthetic */ me(int i, TLRPC.Updates updates, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = i;
+        this.c = updates;
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        TLRPC.Updates updates = this.c;
+        int i = this.b;
         switch (b) {
             case 0:
-                ((oe) obj).o1.setAlpha(0.0f);
+                ce7.s1(i).Y3(updates, false);
                 break;
             case 1:
-                ((mn4) obj).f.post(new qi4(this, (byte) 6));
+                ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
                 break;
             default:
-                ux6 ux6Var = ((sx6) obj).x;
-                ux6Var.P = false;
-                ux6Var.o();
+                ce7.s1(i).Y3(updates, false);
                 break;
         }
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                mn4 mn4Var = (mn4) obj;
-                mn4Var.i.setEnabled(false);
-                mn4Var.g.setVisibility(0);
-                mn4Var.h.setVisibility(0);
-                break;
-            default:
-                ((sx6) obj).x.P = true;
-                break;
-        }
-    }
-
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
     }
 }

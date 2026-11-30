@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class bxd implements et7 {
-    public static final bxd a = new bxd();
+public final class bxd {
+    public final pwd a;
+    public final Integer b;
+    public final hxe c;
 
-    static {
-        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
-    }
-
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ bxd(ewd ewdVar) {
+        this.a = (pwd) ewdVar.b;
+        this.b = (Integer) ewdVar.c;
+        this.c = (hxe) ewdVar.d;
     }
 }

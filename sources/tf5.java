@@ -1,55 +1,52 @@
 // default package
 
+import android.view.View;
 import java.io.Serializable;
-import java.util.Arrays;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class tf5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
-    public boolean c;
-    public byte d;
-    public Serializable e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tf5 implements efc, ffc {
+    public final /* synthetic */ uf5 a;
 
-    public final da0 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new da0(this.a, this.b, str, this.c);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        okb.g(ht2.o("Missing required properties:", sb));
-        return null;
+    public /* synthetic */ tf5(uf5 uf5Var) {
+        this.a = uf5Var;
     }
 
-    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
-    public final void b(int i, int i2, byte[] bArr) {
-        if (this.c) {
-            int i3 = i2 - i;
-            byte[] bArr2 = (byte[]) this.e;
-            int length = bArr2.length;
-            int i4 = this.a + i3;
-            byte[] bArr3 = bArr2;
-            if (length < i4) {
-                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-                this.e = copyOf;
-                bArr3 = copyOf;
-            }
-            System.arraycopy(bArr, i, bArr3, this.a, i3);
-            this.a += i3;
+    @Override // ffc
+    public final Boolean e(tac tacVar, View view, Integer num, Float f, Float f2) {
+        int i = tacVar.d;
+        boolean z = false;
+        if (i != 0) {
+            uf5 uf5Var = this.a;
+            String str = (String) uf5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uf5Var.b, uf5Var.getContext());
+            String M0 = sc6.M0(2131752011, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = sc6.a0(null, null, 2131752009, str);
+            alertDialog$Builder.j(sc6.M0(2131752012, null), new d44(uf5Var, str, (byte) 8));
+            alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+            hdVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // efc
+    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((tac) obj).d;
+        uf5 uf5Var = this.a;
+        if (i == 0) {
+            bg5 a = bg5.a(uf5Var.a);
+            a.f.clear();
+            a.d();
+            uf5Var.f.O(true);
+            return;
+        }
+        gfc gfcVar = uf5Var.h;
+        if (gfcVar != null) {
+            gfcVar.a((String) uf5Var.c.get(i - 1));
         }
     }
 }

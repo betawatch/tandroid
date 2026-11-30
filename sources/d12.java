@@ -1,49 +1,138 @@
 // default package
 
-import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d12 implements ofc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class d12 extends qn {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ s12 c;
 
-    public /* synthetic */ d12(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
-    }
-
-    @Override // ofc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d12(s12 s12Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
         switch (b) {
-            case 0:
-                o22 o22Var = (o22) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                q12 q12Var = o22Var.B2;
-                q12Var.setText(charSequence);
-                q12Var.w(charSequence.length(), charSequence.length());
-                o22Var.j1();
-                break;
             case 1:
-                o22 o22Var2 = (o22) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                s12 s12Var = o22Var2.M2;
-                s12Var.setText(charSequence2);
-                s12Var.w(charSequence2.length(), charSequence2.length());
-                o22Var2.j1();
+                this.c = s12Var;
+                super("openProgress", (byte) 0);
                 break;
             default:
-                vc1 vc1Var = (vc1) callback;
-                lc1 lc1Var = vc1Var.f;
-                lc1Var.setText((CharSequence) obj);
-                lc1Var.d();
-                lc1Var.k(true);
-                jc1 jc1Var = vc1Var.d0;
-                hm.r(jc1Var);
-                jc1Var.run();
+                this.c = s12Var;
                 break;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x009c, code lost:
+    
+        if (r7.v2 == r0) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x009a  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x009f  */
+    @Override // qn
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(Object obj, float f) {
+        int i;
+        k12 k12Var;
+        g72 g72Var;
+        float f2;
+        byte b = this.b;
+        s12 s12Var = this.c;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                s12Var.X1 = f;
+                k12 k12Var2 = s12Var.w2;
+                if (k12Var2 != null) {
+                    if ((k12Var2 instanceof i62) || (s12Var.v2 instanceof i62)) {
+                        int max = Math.max(k12Var2.getWidth(), s12Var.v2.getWidth());
+                        boolean z = s12Var.w2 instanceof i62;
+                        k12 k12Var3 = s12Var.v2;
+                        if (z) {
+                            k12Var3.setTranslationX((-max) * f);
+                            s12Var.w2.setTranslationX((1.0f - f) * max);
+                        } else {
+                            k12Var3.setTranslationX(max * f);
+                            s12Var.w2.setTranslationX((1.0f - f) * (-max));
+                        }
+                    } else {
+                        k12Var2.setAlpha(f);
+                        s12Var.w2.w(f);
+                        k12 k12Var4 = s12Var.w2;
+                        g72 g72Var2 = s12Var.g2;
+                        if (k12Var4 != g72Var2) {
+                            if (s12Var.v2 == g72Var2) {
+                                i = 0;
+                            }
+                            k12Var = s12Var.w2;
+                            g72Var = s12Var.h2;
+                            if (k12Var == g72Var) {
+                                break;
+                            } else {
+                                i2 = 1;
+                            }
+                            s12Var.L1(i2);
+                            s12Var.w2.setTranslationY(gl.M(78.0f) * f);
+                            s12Var.v2.w(1.0f - Math.min(1.0f, f / 0.7f));
+                            s12Var.v2.m(s12Var.i4);
+                        } else {
+                            i = 1;
+                        }
+                        s12Var.L1(i);
+                        k12Var = s12Var.w2;
+                        g72Var = s12Var.h2;
+                        if (k12Var == g72Var) {
+                        }
+                        s12Var.L1(i2);
+                        s12Var.w2.setTranslationY(gl.M(78.0f) * f);
+                        s12Var.v2.w(1.0f - Math.min(1.0f, f / 0.7f));
+                        s12Var.v2.m(s12Var.i4);
+                    }
+                    if (s12Var.q3 != null) {
+                        s12Var.L1(1);
+                    }
+                    s12Var.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                r02 r02Var = s12Var.v3;
+                int childCount = r02Var.getChildCount();
+                while (i2 < childCount) {
+                    float f3 = (3 - i2) * 32.0f;
+                    View childAt = r02Var.getChildAt(i2);
+                    if (f > f3) {
+                        float f4 = f - f3;
+                        if (f4 <= 200.0f) {
+                            float f5 = f4 / 200.0f;
+                            f2 = t43.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(t43.j.getInterpolation(f5));
+                        } else {
+                            childAt.setAlpha(1.0f);
+                            float f6 = f4 - 200.0f;
+                            f2 = f6 <= 100.0f ? 1.1f - (t43.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
+                        }
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    if (childAt instanceof n12) {
+                        ((n12) childAt).a.setAttachScale(f2);
+                    }
+                    i2++;
+                }
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(this.c.X1);
+            default:
+                return Float.valueOf(0.0f);
         }
     }
 }

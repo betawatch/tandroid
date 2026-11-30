@@ -1,46 +1,22 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.voip.OrientationHelper;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ppb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qpb b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class ppb extends OrientationHelper {
+    public final /* synthetic */ rpb a;
 
-    public /* synthetic */ ppb(qpb qpbVar, byte b) {
-        this.a = b;
-        this.b = qpbVar;
+    public ppb(rpb rpbVar) {
+        this.a = rpbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qpb qpbVar = this.b;
-        switch (b) {
-            case 0:
-                qpbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qpbVar.invalidate();
-                break;
-            case 1:
-                qpbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qpbVar.invalidate();
-                break;
-            case 2:
-                qpbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qpbVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qpbVar.s = floatValue;
-                qpbVar.x = (int) ((qpbVar.h * floatValue) + 0.0f);
-                qpbVar.invalidate();
-                break;
-            default:
-                qpbVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qpbVar.y = qpbVar.r + ((int) Math.ceil((qpbVar.n - r0) * r4));
-                qpbVar.invalidate();
-                break;
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        rpb rpbVar = this.a;
+        if (rpbVar.x) {
+            return;
         }
+        rpbVar.f();
     }
 }

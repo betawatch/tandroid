@@ -1,43 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ue implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ue implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ gfc b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ ue(Runnable runnable, byte b) {
+    public /* synthetic */ ue(gfc gfcVar, long j, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = gfcVar;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        long j = this.c;
+        gfc gfcVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                runnable.run();
+                gfcVar.a(Long.valueOf(j));
                 break;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                gfcVar.a(Long.valueOf(j));
                 break;
         }
     }

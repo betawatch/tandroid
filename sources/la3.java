@@ -1,8 +1,26 @@
 // default package
 
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class la3 implements e96 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ xic b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class la3 extends FrameLayout {
+    @Override // e96
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                xic xicVar = this.b;
+                ((uj) obj).s(xicVar);
+                int i = xicVar.a;
+                break;
+            default:
+                ((di8) obj).a(this.b);
+                break;
+        }
+    }
+
+    public /* synthetic */ la3(xic xicVar) {
+        this.b = xicVar;
+    }
 }

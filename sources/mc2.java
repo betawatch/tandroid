@@ -1,148 +1,109 @@
 // default package
 
-import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mc2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bd2 b;
+public final class mc2 extends View implements hqb {
+    public final wcc a;
+    public final kqb b;
+    public int c;
+    public int d;
+    public yb2 e;
+    public float f;
+    public int h;
 
-    public /* synthetic */ mc2(bd2 bd2Var, byte b) {
-        this.a = b;
-        this.b = bd2Var;
+    public mc2(Context context, kqb kqbVar) {
+        super(context);
+        this.b = kqbVar;
+        wcc wccVar = new wcc();
+        this.a = wccVar;
+        wccVar.setCallback(this);
+        wccVar.n = sc6.M0(2131743474, null);
+        wccVar.o = sc6.M0(2131743475, null);
+        wccVar.p = sc6.M0(2131743473, null);
+        wccVar.j = new io1(this, (byte) 27);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        bd2 bd2Var = this.b;
-        switch (b) {
-            case 0:
-                bd2Var.r2();
-                break;
-            case 1:
-                bd2Var.s2();
-                break;
-            case 2:
-                tk3 tk3Var = bd2Var.x;
-                tk3Var.q(bd2Var.lc);
-                tk3Var.q(bd2Var.mc);
-                bd2Var.k3();
-                s67 s67Var = bd2Var.Q5;
-                if (s67Var != null) {
-                    s67Var.n0(null);
-                    s67 s67Var2 = bd2Var.Q5;
-                    if (s67Var2.z != null) {
-                        s67Var2.z = null;
-                        s67Var2.k0();
-                    }
-                    vc2 vc2Var = bd2Var.fb;
-                    if (vc2Var != null) {
-                        vc2Var.A0(bd2Var, true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (bd2Var.e8 && !bd2Var.f8 && bd2Var.g8) {
-                    bd2Var.f8 = true;
-                    bd2Var.Xa.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-                    break;
-                }
-                break;
-            case 4:
-                bd2Var.Xa.setState(new int[0]);
-                bd2Var.invalidate();
-                break;
-            case 5:
-                bd2Var.P5 = false;
-                bd2Var.getMessageObject().N0 = true;
-                q67 q67Var = bd2Var.q3;
-                if (q67Var != null) {
-                    ArrayList arrayList = q67Var.e;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((p67) obj).y.clear();
-                    }
-                }
-                q67 q67Var2 = bd2Var.m3;
-                if (q67Var2 != null) {
-                    ArrayList arrayList2 = q67Var2.e;
-                    int size2 = arrayList2.size();
-                    while (i < size2) {
-                        Object obj2 = arrayList2.get(i);
-                        i++;
-                        ((p67) obj2).y.clear();
-                    }
-                } else {
-                    ArrayList arrayList3 = bd2Var.Q5.B2;
-                    if (arrayList3 != null) {
-                        int size3 = arrayList3.size();
-                        while (i < size3) {
-                            Object obj3 = arrayList3.get(i);
-                            i++;
-                            ((p67) obj3).y.clear();
-                        }
-                    }
-                }
-                bd2Var.invalidate();
-                break;
-            case 6:
-                bd2Var.getMessageObject().C.N0 = true;
-                bd2Var.gc.clear();
-                bd2Var.invalidate();
-                break;
-            case 7:
-                vc2 vc2Var2 = bd2Var.fb;
-                if (vc2Var2 != null) {
-                    vc2Var2.A0(bd2Var, false);
-                    break;
-                }
-                break;
-            case 8:
-                bd2Var.Xa.setState(new int[0]);
-                bd2Var.invalidate();
-                break;
-            case 9:
-                bd2Var.post(new mc2(bd2Var, (byte) 5));
-                break;
-            case 10:
-                vc2 vc2Var3 = bd2Var.fb;
-                if (vc2Var3 != null) {
-                    vc2Var3.Z0(bd2Var);
-                    break;
-                }
-                break;
-            case 11:
-                bd2Var.k3();
-                break;
-            case 12:
-                int i3 = b49.v;
-                if (bd2Var != null) {
-                    bd2Var.invalidate();
-                }
-                if (bd2Var.getParent() instanceof View) {
-                    ((View) bd2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i4 = b49.v;
-                if (bd2Var != null) {
-                    bd2Var.invalidate();
-                }
-                if (bd2Var.getParent() instanceof View) {
-                    ((View) bd2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
+    public final void a(Canvas canvas) {
+        kqb kqbVar = this.b;
+        if (kqbVar != null) {
+            kqbVar.b(0.0f, this.f, getMeasuredWidth(), this.h);
+        } else {
+            pqb.q(0.0f, this.f, getMeasuredWidth(), this.h);
         }
+        float M = gl.M(18.0f);
+        float M2 = gl.M(6.0f);
+        float M3 = gl.M(18.0f) + this.c;
+        float M4 = gl.M(6.0f) + this.d;
+        float M5 = gl.M(18.0f);
+        float M6 = gl.M(18.0f);
+        Paint d = kqbVar != null ? kqbVar.d("paintChatActionBackground") : null;
+        if (d == null) {
+            d = pqb.T0("paintChatActionBackground");
+        }
+        canvas.drawRoundRect(M, M2, M3, M4, M5, M6, d);
+        if (kqbVar != null ? kqbVar.g() : pqb.b1()) {
+            canvas.drawRoundRect(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d, gl.M(18.0f), gl.M(18.0f), pqb.h2);
+        }
+    }
+
+    public final void b(float f, int i) {
+        this.f = f;
+        this.h = i;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int M = gl.M(18.0f);
+        int M2 = gl.M(6.0f);
+        int M3 = gl.M(18.0f) + this.c;
+        int M4 = gl.M(6.0f) + this.d;
+        wcc wccVar = this.a;
+        wccVar.setBounds(M, M2, M3, M4);
+        wccVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(36.0f);
+        this.c = M;
+        int a = this.a.a(M);
+        this.d = a;
+        setMeasuredDimension(size, gl.M(12.0f) + a);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.i.a(this, motionEvent);
+    }
+
+    public void setDelegate(yb2 yb2Var) {
+        this.e = yb2Var;
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        this.a.b();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 }

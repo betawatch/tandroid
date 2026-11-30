@@ -1,82 +1,82 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class wa3 extends tg0 {
-    public static final Logger m = Logger.getLogger(wa3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public y40 j;
-    public ArrayList k;
-    public byte[] l;
+public final class wa3 {
+    public final p31 a;
+    public final ee9 b;
+    public final xg0 c;
+    public final s63 d;
+    public final long e;
+    public final long f;
 
-    @Override // tg0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = jte.a(byteBuffer.get());
-        int a = jte.a(byteBuffer.get());
-        this.e = a >>> 2;
-        this.f = (a >> 1) & 1;
-        this.g = jte.a(byteBuffer.get()) + (jte.f(byteBuffer) << 8);
-        this.h = jte.g(byteBuffer);
-        this.i = jte.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            tg0 a2 = dt7.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a2 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a2.a()));
-            int a3 = a2.a();
-            if (position2 < a3) {
-                byte[] bArr = new byte[a3 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
-            }
-            if (a2 instanceof y40) {
-                this.j = (y40) a2;
-            }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            tg0 a4 = dt7.a(this.d, byteBuffer);
-            logger.finer(a4 + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a4.a()));
-        }
+    public wa3(long j, ee9 ee9Var, xg0 xg0Var, p31 p31Var, long j2, s63 s63Var) {
+        this.e = j;
+        this.b = ee9Var;
+        this.c = xg0Var;
+        this.f = j2;
+        this.a = p31Var;
+        this.d = s63Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
+    public final wa3 a(long j, ee9 ee9Var) {
+        long I;
+        s63 b = this.b.b();
+        s63 b2 = ee9Var.b();
+        if (b == null || b2 == null || !b.R() || b.Y(j) == 0 || b2.Y(j) == 0) {
+            return new wa3(j, ee9Var, this.c, this.a, this.f, b2);
         }
-        sb.append(hid.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        sb.append(arrayList == null ? "null" : Arrays.asList(arrayList).toString());
-        sb.append('}');
-        return sb.toString();
+        long Y = b.Y(j);
+        long V = b.V();
+        long f = b.f(V);
+        long j2 = Y + V;
+        long j3 = j2 - 1;
+        long j4 = b.j(j3, j) + b.f(j3);
+        long V2 = b2.V();
+        long f2 = b2.f(V2);
+        long j5 = this.f;
+        if (j4 == f2) {
+            I = (j2 - V2) + j5;
+        } else {
+            if (j4 < f2) {
+                throw new kh0();
+            }
+            I = f2 < f ? j5 - (b2.I(f, j) - V) : (b.I(f2, j) - V2) + j5;
+        }
+        return new wa3(j, ee9Var, this.c, this.a, I, b2);
+    }
+
+    public final long b(long j) {
+        s63 s63Var = this.d;
+        s63Var.getClass();
+        long j2 = this.e;
+        long r = s63Var.r(j2, j) + this.f;
+        s63Var.getClass();
+        return (s63Var.a0(j2, j) + r) - 1;
+    }
+
+    public final long c() {
+        s63 s63Var = this.d;
+        s63Var.getClass();
+        return s63Var.Y(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        s63 s63Var = this.d;
+        s63Var.getClass();
+        return s63Var.j(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        s63 s63Var = this.d;
+        s63Var.getClass();
+        return s63Var.f(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        s63 s63Var = this.d;
+        s63Var.getClass();
+        return s63Var.R() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

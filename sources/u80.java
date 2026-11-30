@@ -1,20 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class u80 implements et7 {
-    public static final u80 a = new u80();
-    public static final vb4 b = vb4.c("eventType");
-    public static final vb4 c = vb4.c("sessionData");
-    public static final vb4 d = vb4.c("applicationInfo");
+import java.util.List;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        nca ncaVar = (nca) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ncaVar.getClass();
-        ft7Var.a(b, n64.b);
-        ft7Var.a(c, ncaVar.a);
-        ft7Var.a(d, ncaVar.b);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class u80 {
+    public w80 a;
+    public List b;
+    public List c;
+    public Boolean d;
+    public a03 e;
+    public List f;
+    public int g;
+    public byte h;
+
+    public final v80 a() {
+        w80 w80Var;
+        if (this.h == 1 && (w80Var = this.a) != null) {
+            return new v80(w80Var, this.b, this.c, this.d, this.e, this.f, this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" execution");
+        }
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
     }
 }

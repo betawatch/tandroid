@@ -1,45 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eo7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qo7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ s67 d;
+    public final /* synthetic */ go7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ eo7(int i, s67 s67Var, qo7 qo7Var) {
-        this.a = (byte) 2;
-        this.b = qo7Var;
-        this.d = s67Var;
-        this.c = i;
+    public /* synthetic */ eo7(go7 go7Var, long j, byte b) {
+        this.a = b;
+        this.b = go7Var;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        s67 s67Var = this.d;
-        qo7 qo7Var = this.b;
+        long j = this.c;
+        go7 go7Var = this.b;
         switch (b) {
             case 0:
-                qo7Var.H0(i, s67Var, true);
+                go7Var.a.presentFragment(cv1.ga(j));
                 break;
             case 1:
-                qo7Var.H0(i, s67Var, false);
+                go7Var.a.presentFragment(ProfileActivity.P2(j));
                 break;
             default:
-                hm.g(qo7Var.A0(s67Var));
-                d41.b0(qo7Var).k(false).j();
-                qo7Var.D0(qo7Var.n0(i, s67Var, "forward", "copy_link"));
+                zn7 zn7Var = go7Var.a;
+                Activity parentActivity = zn7Var.getParentActivity();
+                int i = pqb.wj;
+                kqb kqbVar = go7Var.b;
+                w21 v = e31.v(parentActivity, zn7Var, null, 1, this.c, 1, pqb.v0(i, kqbVar), pqb.v0(pqb.yj, kqbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
                 break;
         }
-    }
-
-    public /* synthetic */ eo7(qo7 qo7Var, int i, s67 s67Var, byte b) {
-        this.a = b;
-        this.b = qo7Var;
-        this.c = i;
-        this.d = s67Var;
     }
 }

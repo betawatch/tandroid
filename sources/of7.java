@@ -1,148 +1,167 @@
 // default package
 
-import android.graphics.Typeface;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class of7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nh7 b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+    public final /* synthetic */ rg7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ of7(nh7 nh7Var, TLRPC.EncryptedChat encryptedChat, byte b) {
+    public /* synthetic */ of7(rg7 rg7Var, long j, boolean z, byte b) {
         this.a = b;
-        this.b = nh7Var;
-        this.c = encryptedChat;
+        this.b = rg7Var;
+        this.c = j;
+        this.d = z;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x003c, code lost:
+    
+        if (r0 == null) goto L18;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00a9 A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Type inference failed for: r0v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v19 */
+    /* JADX WARN: Type inference failed for: r0v20 */
+    /* JADX WARN: Type inference failed for: r0v21 */
+    /* JADX WARN: Type inference failed for: r0v9, types: [org.telegram.SQLite.SQLiteCursor] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte[] bArr;
-        byte b = this.a;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        int i;
+        SQLiteCursor sQLiteCursor3 = this.a;
+        int i2 = 0;
         SQLitePreparedStatement sQLitePreparedStatement = null;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        nh7 nh7Var = this.b;
+        boolean z = this.d;
+        long j = this.c;
+        rg7 rg7Var = this.b;
         try {
             try {
-                switch (b) {
+                try {
+                    try {
+                    } catch (Throwable th) {
+                        th = th;
+                    }
+                } catch (Exception e) {
+                    rg7Var.p(e, true);
+                    if (0 == 0) {
+                        return;
+                    }
+                }
+                switch (sQLiteCursor3) {
                     case 0:
                         try {
+                            sQLiteCursor2 = rg7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
                             try {
-                                sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET ttl = ? WHERE uid = ?");
-                                sQLitePreparedStatement.bindInteger(1, encryptedChat.ttl);
-                                sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
+                                i = sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
+                                sQLiteCursor2.dispose();
+                            } catch (Exception e2) {
+                                e = e2;
+                                rg7Var.p(e, true);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
+                                }
+                                i = 0;
+                                if (!z) {
+                                }
+                                sQLitePreparedStatement = rg7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, r5);
+                                sQLitePreparedStatement.bindLong(2, j);
                                 sQLitePreparedStatement.step();
-                            } catch (Exception e) {
-                                nh7Var.p(e, true);
-                                if (sQLitePreparedStatement == null) {
+                                sQLitePreparedStatement.dispose();
+                                rg7Var.u1(false);
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            sQLiteCursor2 = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        int i3 = !z ? i | 1 : i & (-2);
+                        sQLitePreparedStatement = rg7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindLong(2, j);
+                        sQLitePreparedStatement.step();
+                        sQLitePreparedStatement.dispose();
+                        rg7Var.u1(false);
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLiteCursor = rg7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                boolean next = sQLiteCursor.next();
+                                sQLiteCursor3 = sQLiteCursor;
+                                if (next) {
+                                    i2 = sQLiteCursor.intValue(0);
+                                    sQLiteCursor3 = sQLiteCursor;
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                rg7Var.p(e, true);
+                                sQLiteCursor3 = sQLiteCursor;
+                                break;
+                            }
+                        } catch (Exception e5) {
+                            e = e5;
+                            sQLiteCursor = null;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        try {
+                            try {
+                                sQLiteCursor3.dispose();
+                                int i4 = z ? i2 | 64 : i2 & (-65);
+                                sQLitePreparedStatement = rg7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i4);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e6) {
+                                rg7Var.p(e6, true);
+                                if (0 == 0) {
                                     return;
                                 }
                             }
                             sQLitePreparedStatement.dispose();
                             return;
-                        } catch (Throwable th) {
-                            if (sQLitePreparedStatement != null) {
+                        } catch (Throwable th4) {
+                            if (0 != 0) {
                                 sQLitePreparedStatement.dispose();
                             }
-                            throw th;
+                            throw th4;
                         }
-                    case 1:
-                        try {
-                            byte[] bArr2 = encryptedChat.key_hash;
-                            if ((bArr2 == null || bArr2.length < 16) && (bArr = encryptedChat.auth_key) != null) {
-                                Typeface typeface = hm.a;
-                                byte[] bArr3 = new byte[16];
-                                System.arraycopy(Utilities.n(bArr), 0, bArr3, 0, 16);
-                                encryptedChat.key_hash = bArr3;
-                            }
-                            sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET data = ?, g = ?, authkey = ?, ttl = ?, layer = ?, seq_in = ?, seq_out = ?, use_count = ?, exchange_id = ?, key_date = ?, fprint = ?, fauthkey = ?, khash = ?, in_seq_no = ?, admin_id = ?, mtproto_seq = ? WHERE uid = ?");
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(encryptedChat.getObjectSize());
-                            byte[] bArr4 = encryptedChat.a_or_b;
-                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(bArr4 != null ? bArr4.length : 1);
-                            byte[] bArr5 = encryptedChat.auth_key;
-                            NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(bArr5 != null ? bArr5.length : 1);
-                            byte[] bArr6 = encryptedChat.future_auth_key;
-                            NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(bArr6 != null ? bArr6.length : 1);
-                            byte[] bArr7 = encryptedChat.key_hash;
-                            NativeByteBuffer nativeByteBuffer5 = new NativeByteBuffer(bArr7 != null ? bArr7.length : 1);
-                            encryptedChat.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
-                            byte[] bArr8 = encryptedChat.a_or_b;
-                            if (bArr8 != null) {
-                                nativeByteBuffer2.writeBytes(bArr8);
-                            }
-                            byte[] bArr9 = encryptedChat.auth_key;
-                            if (bArr9 != null) {
-                                nativeByteBuffer3.writeBytes(bArr9);
-                            }
-                            byte[] bArr10 = encryptedChat.future_auth_key;
-                            if (bArr10 != null) {
-                                nativeByteBuffer4.writeBytes(bArr10);
-                            }
-                            byte[] bArr11 = encryptedChat.key_hash;
-                            if (bArr11 != null) {
-                                nativeByteBuffer5.writeBytes(bArr11);
-                            }
-                            sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer2);
-                            sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer3);
-                            sQLitePreparedStatement.bindInteger(4, encryptedChat.ttl);
-                            sQLitePreparedStatement.bindInteger(5, encryptedChat.layer);
-                            sQLitePreparedStatement.bindInteger(6, encryptedChat.seq_in);
-                            sQLitePreparedStatement.bindInteger(7, encryptedChat.seq_out);
-                            sQLitePreparedStatement.bindInteger(8, (encryptedChat.key_use_count_in << 16) | encryptedChat.key_use_count_out);
-                            sQLitePreparedStatement.bindLong(9, encryptedChat.exchange_id);
-                            sQLitePreparedStatement.bindInteger(10, encryptedChat.key_create_date);
-                            sQLitePreparedStatement.bindLong(11, encryptedChat.future_key_fingerprint);
-                            sQLitePreparedStatement.bindByteBuffer(12, nativeByteBuffer4);
-                            sQLitePreparedStatement.bindByteBuffer(13, nativeByteBuffer5);
-                            sQLitePreparedStatement.bindInteger(14, encryptedChat.in_seq_no);
-                            sQLitePreparedStatement.bindLong(15, encryptedChat.admin_id);
-                            sQLitePreparedStatement.bindInteger(16, encryptedChat.mtproto_seq);
-                            sQLitePreparedStatement.bindInteger(17, encryptedChat.id);
-                            sQLitePreparedStatement.step();
-                            nativeByteBuffer.reuse();
-                            nativeByteBuffer2.reuse();
-                            nativeByteBuffer3.reuse();
-                            nativeByteBuffer4.reuse();
-                            nativeByteBuffer5.reuse();
-                        } catch (Exception e2) {
-                            nh7Var.p(e2, true);
-                            if (sQLitePreparedStatement == null) {
-                                return;
-                            }
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    default:
-                        try {
-                            sQLitePreparedStatement = nh7Var.b.executeFast("UPDATE enc_chats SET layer = ? WHERE uid = ?");
-                            sQLitePreparedStatement.bindInteger(1, encryptedChat.layer);
-                            sQLitePreparedStatement.bindInteger(2, encryptedChat.id);
-                            sQLitePreparedStatement.step();
-                        } catch (Exception e3) {
-                            nh7Var.p(e3, true);
-                            if (sQLitePreparedStatement == null) {
-                                return;
-                            }
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
                 }
-            } catch (Throwable th2) {
-                if (sQLitePreparedStatement != null) {
+            } catch (Throwable th5) {
+                if (0 != 0) {
                     sQLitePreparedStatement.dispose();
                 }
-                throw th2;
+                throw th5;
             }
-        } catch (Throwable th3) {
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th3;
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 }

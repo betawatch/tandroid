@@ -1,85 +1,68 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class bcb extends t99 {
-    public final /* synthetic */ ccb c;
+public final /* synthetic */ class bcb implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jcb b;
 
-    public bcb(ccb ccbVar) {
-        this.c = ccbVar;
+    public /* synthetic */ bcb(jcb jcbVar, byte b) {
+        this.a = b;
+        this.b = jcbVar;
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return xa9Var.f == 2;
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.c.m1.size() + 2;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // aa9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(xa9 xa9Var, int i) {
-        boolean z;
-        ccb ccbVar = this.c;
-        int i2 = ccbVar.l1;
-        if (xa9Var.f == 2) {
-            vcb vcbVar = (vcb) xa9Var.a;
-            vcbVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) ccbVar.m1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                vcbVar.setUser(aec.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                vcbVar.setUser(ye7.t1(i2).Y1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                vcbVar.a(0, ye7.t1(i2).N0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                vcbVar.a(0, ye7.t1(i2).N0(Long.valueOf(inputPeer.channel_id)));
-            }
-            vcbVar.f.setVisibility(8);
-            vcbVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = ccbVar.n1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? aec.h(ccbVar.l1).e() : fh3.m(inputPeer2)) != (z2 ? aec.h(ccbVar.l1).e() : fh3.m(inputPeer))) {
-                    z = false;
-                    vcbVar.c(z, false);
-                    vcbVar.setDivider(i != b() - 1);
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        jcb jcbVar = this.b;
+        switch (b) {
+            case 0:
+                ocb ocbVar = jcbVar.a0;
+                ocbVar.m1 = (TLRPC.InputPeer) obj;
+                HashSet hashSet = ocbVar.u1;
+                hashSet.clear();
+                if (ocbVar.E1 && ocbVar.A1) {
+                    ocbVar.A1 = false;
                 }
-            }
-            z = true;
-            vcbVar.c(z, false);
-            vcbVar.setDivider(i != b() - 1);
+                gfc gfcVar = ocbVar.Q1;
+                if (gfcVar != null) {
+                    gfcVar.a(ocbVar.m1);
+                }
+                vcb vcbVar = ocbVar.R1;
+                if (vcbVar != null) {
+                    vcbVar.a(new HashSet(hashSet));
+                }
+                jcbVar.h(true);
+                break;
+            case 1:
+                ocb ocbVar2 = jcbVar.a0;
+                int i = ocb.X1;
+                ocbVar2.H0(new mcb(5, ocbVar2.a, (ArrayList) obj), new z78(ocbVar2, b2), false);
+                break;
+            case 2:
+                ocb ocbVar3 = jcbVar.a0;
+                HashSet hashSet2 = ocbVar3.u1;
+                hashSet2.add(Integer.valueOf(((m8b) obj).a));
+                jcbVar.h(true);
+                vcb vcbVar2 = ocbVar3.R1;
+                if (vcbVar2 != null) {
+                    vcbVar2.a(new HashSet(hashSet2));
+                    break;
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
+                }
+                jcbVar.J = str;
+                jcbVar.h(false);
+                break;
         }
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        View view;
-        ccb ccbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(ccbVar.getContext());
-            view.setLayoutParams(new ja9(-1, i == 0 ? (hm.q.y + hm.m) - hm.L(306.0f) : hm.L(54.0f)));
-        } else {
-            view = new vcb(ccbVar.getContext(), ccbVar.J0);
-        }
-        return new e99(view);
     }
 }

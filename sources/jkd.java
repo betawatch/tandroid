@@ -1,17 +1,71 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class jkd implements zr2, ymf {
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+public final class jkd extends c4 {
+    public static final Parcelable.Creator<jkd> CREATOR = new zgd((byte) 24);
+    public final cmd a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public jkd(cmd cmdVar, int i, int i2, int i3) {
+        this.a = cmdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // zr2
-    public final Object b0(hn2 hn2Var) {
-        return new yk2((byte) 0);
+    public final void b(qg1 qg1Var) {
+        cmd cmdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            qg1Var.a(cmdVar);
+            return;
+        }
+        if (i == 2) {
+            qg1Var.b(cmdVar);
+            return;
+        }
+        if (i == 3) {
+            qg1Var.c(cmdVar);
+        } else {
+            if (i == 4) {
+                qg1Var.d(cmdVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = mqb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.k(parcel, 2, this.a, i);
+        a1f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        a1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        a1f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        a1f.s(parcel, r);
     }
 }

@@ -1,72 +1,209 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.internal.BinderWrapper;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class lof implements sof {
-    public final ilf a;
-    public final cpf b;
+public final class lof extends a15 {
+    public static final mf6 X = new mf6("CastClientImpl", null);
+    public static final Object Y = new Object();
+    public static final Object Z = new Object();
+    public wr F;
+    public final CastDevice G;
+    public final hpf H;
+    public final HashMap I;
+    public final Bundle J;
+    public unf K;
+    public String L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public double P;
+    public rhd Q;
+    public int R;
+    public int S;
+    public String T;
+    public String U;
+    public Bundle V;
+    public final HashMap W;
 
-    public lof(cpf cpfVar, nmf nmfVar, ilf ilfVar) {
-        this.b = cpfVar;
-        this.a = ilfVar;
+    public lof(Context context, Looper looper, f0c f0cVar, CastDevice castDevice, hpf hpfVar, Bundle bundle, h15 h15Var, i15 i15Var) {
+        super(10, h15Var, i15Var, f0cVar, context, looper);
+        this.G = castDevice;
+        this.H = hpfVar;
+        this.J = bundle;
+        this.I = new HashMap();
+        new AtomicLong(0L);
+        this.W = new HashMap();
+        this.R = -1;
+        this.S = -1;
+        this.F = null;
+        this.L = null;
+        this.P = 0.0d;
+        E();
+        this.M = false;
+        this.Q = null;
+        E();
     }
 
-    @Override // sof
-    public final void a(Object obj) {
-        this.b.getClass();
-        bpf bpfVar = ((umf) obj).zzc;
-        if (bpfVar.d) {
-            bpfVar.d = false;
+    public final void B() {
+        X.b("removing all MessageReceivedCallbacks", new Object[0]);
+        synchronized (this.I) {
+            this.I.clear();
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override // sof
-    public final boolean b(umf umfVar, umf umfVar2) {
-        this.b.getClass();
-        return umfVar.zzc.equals(umfVar2.zzc);
-    }
-
-    @Override // sof
-    public final void c(Object obj, Object obj2) {
-        tof.o(this.b, obj, obj2);
-    }
-
-    @Override // sof
-    public final int d(umf umfVar) {
-        this.b.getClass();
-        bpf bpfVar = umfVar.zzc;
-        int i = bpfVar.c;
-        if (i != -1) {
-            return i;
+    public final void C(int i, long j) {
+        kg0 kg0Var;
+        synchronized (this.W) {
+            kg0Var = (kg0) this.W.remove(Long.valueOf(j));
         }
-        bpfVar.c = 0;
-        return 0;
+        if (kg0Var != null) {
+            kg0Var.a(new Status(i, null, null, null));
+        }
     }
 
-    @Override // sof
-    public final void e(Object obj, zee zeeVar) {
-        ht2.u(obj);
-        throw null;
+    public final void D(int i) {
+        synchronized (Z) {
+        }
     }
 
-    @Override // sof
-    public final int f(umf umfVar) {
-        this.b.getClass();
-        umfVar.zzc.getClass();
-        return 506991;
+    public final void E() {
+        CastDevice castDevice = this.G;
+        vye.i(castDevice, "device should not be null");
+        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
+            return;
+        }
+        "Chromecast Audio".equals(castDevice.e);
     }
 
-    @Override // sof
-    public final boolean g(Object obj) {
-        ht2.u(obj);
-        throw null;
+    @Override // hg0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof ned ? (ned) queryLocalInterface : new ned(iBinder);
     }
 
-    @Override // sof
-    public final umf zzc() {
-        ilf ilfVar = this.a;
-        return ilfVar instanceof umf ? (umf) ((umf) ilfVar).h(4, null) : ((tmf) ((umf) ilfVar).h(5, null)).b();
+    @Override // hg0
+    public final void c() {
+        Object[] objArr = {this.K, Boolean.valueOf(q())};
+        mf6 mf6Var = X;
+        mf6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
+        unf unfVar = this.K;
+        lof lofVar = null;
+        this.K = null;
+        if (unfVar != null) {
+            lof lofVar2 = (lof) unfVar.c.getAndSet(null);
+            if (lofVar2 != null) {
+                lofVar2.R = -1;
+                lofVar2.S = -1;
+                lofVar2.F = null;
+                lofVar2.L = null;
+                lofVar2.P = 0.0d;
+                lofVar2.E();
+                lofVar2.M = false;
+                lofVar2.Q = null;
+                lofVar = lofVar2;
+            }
+            if (lofVar != null) {
+                B();
+                try {
+                    try {
+                        ((ned) k()).Z();
+                    } finally {
+                        super.c();
+                    }
+                } catch (RemoteException | IllegalStateException e) {
+                    mf6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+                }
+                return;
+            }
+        }
+        mf6Var.b("already disposed, so short-circuiting", new Object[0]);
+    }
+
+    @Override // hg0
+    public final Bundle g() {
+        Bundle bundle = this.V;
+        if (bundle == null) {
+            return null;
+        }
+        this.V = null;
+        return bundle;
+    }
+
+    @Override // hg0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
+        CastDevice castDevice = this.G;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        Bundle bundle2 = this.J;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        unf unfVar = new unf(this);
+        this.K = unfVar;
+        bundle.putParcelable("listener", new BinderWrapper(unfVar));
+        String str = this.T;
+        if (str != null) {
+            bundle.putString("last_application_id", str);
+            String str2 = this.U;
+            if (str2 != null) {
+                bundle.putString("last_session_id", str2);
+            }
+        }
+        return bundle;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // hg0
+    public final void s(ft2 ft2Var) {
+        super.s(ft2Var);
+        B();
+    }
+
+    @Override // hg0
+    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
+        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
+        if (i == 0 || i == 2300) {
+            this.N = true;
+            this.O = true;
+        }
+        if (i == 2300) {
+            Bundle bundle2 = new Bundle();
+            this.V = bundle2;
+            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
+            i = 0;
+        }
+        super.u(i, iBinder, bundle, i2);
     }
 }

@@ -1,45 +1,38 @@
 // default package
 
-import android.util.Pair;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j5a implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l5a b;
-    public final /* synthetic */ boolean c;
+public final class j5a implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ m5a d;
 
-    public /* synthetic */ j5a(l5a l5aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = l5aVar;
-        this.c = z;
+    public j5a(m5a m5aVar, HashSet hashSet, Runnable runnable) {
+        this.d = m5aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj;
-                ArrayList arrayList = l5aVar.b2;
-                if (z) {
-                    l5aVar.c2.addAll(list);
-                }
-                if (l5aVar.m2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    l5aVar.j1(true, true);
-                    l5aVar.f1(true);
-                    break;
-                }
-                break;
-            default:
-                l5aVar.a1(z, (Pair) obj);
-                break;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m5a m5aVar = this.d;
+        ArrayList arrayList = m5aVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = m5aVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                m5aVar.a((xd5) b00.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
+        return false;
     }
 }

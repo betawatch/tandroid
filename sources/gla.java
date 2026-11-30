@@ -1,648 +1,176 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class gla implements vc2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ wqb b;
-    public final /* synthetic */ ila c;
+public final class gla extends g99 {
+    public final Context r;
+    public final /* synthetic */ sla s;
 
-    public gla(ila ilaVar, int i, wqb wqbVar) {
-        this.c = ilaVar;
-        this.a = i;
-        this.b = wqbVar;
+    public gla(sla slaVar, Context context) {
+        this.s = slaVar;
+        this.r = context;
     }
 
-    public static TLRPC.TL_message a(TLRPC.Message message) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = message.id;
-        tL_message.from_id = message.from_id;
-        tL_message.from_boosts_applied = message.from_boosts_applied;
-        tL_message.peer_id = message.peer_id;
-        tL_message.saved_peer_id = message.saved_peer_id;
-        tL_message.date = message.date;
-        tL_message.expire_date = message.expire_date;
-        tL_message.action = message.action;
-        tL_message.message = message.message;
-        tL_message.flags = message.flags;
-        tL_message.flags2 = message.flags2;
-        tL_message.mentioned = message.mentioned;
-        tL_message.media_unread = message.media_unread;
-        tL_message.out = message.out;
-        tL_message.unread = message.unread;
-        tL_message.entities = message.entities;
-        tL_message.via_bot_name = message.via_bot_name;
-        tL_message.reply_markup = message.reply_markup;
-        tL_message.views = message.views;
-        tL_message.forwards = message.forwards;
-        tL_message.replies = message.replies;
-        tL_message.edit_date = message.edit_date;
-        tL_message.silent = message.silent;
-        tL_message.post = message.post;
-        tL_message.from_scheduled = message.from_scheduled;
-        tL_message.legacy = message.legacy;
-        tL_message.edit_hide = message.edit_hide;
-        tL_message.pinned = message.pinned;
-        tL_message.fwd_from = message.fwd_from;
-        tL_message.via_bot_id = message.via_bot_id;
-        tL_message.via_business_bot_id = message.via_business_bot_id;
-        tL_message.reply_to = message.reply_to;
-        tL_message.post_author = message.post_author;
-        tL_message.grouped_id = message.grouped_id;
-        tL_message.reactions = message.reactions;
-        tL_message.restriction_reason = message.restriction_reason;
-        tL_message.ttl_period = message.ttl_period;
-        tL_message.quick_reply_shortcut_id = message.quick_reply_shortcut_id;
-        tL_message.effect = message.effect;
-        tL_message.noforwards = message.noforwards;
-        tL_message.invert_media = message.invert_media;
-        tL_message.offline = message.offline;
-        tL_message.factcheck = message.factcheck;
-        tL_message.send_state = message.send_state;
-        tL_message.fwd_msg_id = message.fwd_msg_id;
-        tL_message.params = message.params;
-        tL_message.random_id = message.random_id;
-        tL_message.local_id = message.local_id;
-        tL_message.dialog_id = message.dialog_id;
-        tL_message.ttl = message.ttl;
-        tL_message.destroyTime = message.destroyTime;
-        tL_message.destroyTimeMillis = message.destroyTimeMillis;
-        tL_message.layer = message.layer;
-        tL_message.seq_in = message.seq_in;
-        tL_message.seq_out = message.seq_out;
-        tL_message.with_my_score = message.with_my_score;
-        tL_message.replyMessage = message.replyMessage;
-        tL_message.reqId = message.reqId;
-        tL_message.realId = message.realId;
-        tL_message.stickerVerified = message.stickerVerified;
-        tL_message.isThreadMessage = message.isThreadMessage;
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedText = message.translatedText;
-        tL_message.replyStory = message.replyStory;
-        tL_message.quick_reply_shortcut = message.quick_reply_shortcut;
-        return tL_message;
-    }
-
-    @Override // vc2
-    public final boolean A1(hn hnVar) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean E(bd2 bd2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean G0(bd2 bd2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // vc2
-    public final og8 J1() {
+    @Override // t89
+    public final String F(int i) {
         return null;
     }
 
-    @Override // vc2
-    public final boolean K() {
-        return false;
+    @Override // t89
+    public final void G(l99 l99Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
-    @Override // vc2
-    public final boolean L1(long j) {
-        return false;
+    @Override // g99
+    public final int M(int i) {
+        hla[] hlaVarArr = this.s.w1;
+        if ((hlaVarArr[3].c.size() == 0 && !hlaVarArr[3].g) || i >= hlaVarArr[3].c.size()) {
+            return 1;
+        }
+        hla hlaVar = hlaVarArr[3];
+        return ((ArrayList) hlaVar.d.get(hlaVar.c.get(i))).size() + (i == 0 ? 0 : 1);
     }
 
-    @Override // vc2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // vc2
-    public final String M0(bd2 bd2Var) {
+    @Override // g99
+    public final Object O(int i, int i2) {
         return null;
     }
 
-    @Override // vc2
-    public final int N() {
-        return 0;
+    @Override // g99
+    public final int P(int i, int i2) {
+        hla[] hlaVarArr = this.s.w1;
+        if (hlaVarArr[3].c.size() == 0 && !hlaVarArr[3].g) {
+            return 5;
+        }
+        if (i < hlaVarArr[3].c.size()) {
+            return (i == 0 || i2 != 0) ? 4 : 3;
+        }
+        return 6;
     }
 
-    @Override // vc2
-    public final int P(bd2 bd2Var) {
-        return 0;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
+    
+        if (r5[1] != false) goto L13;
+     */
+    @Override // g99
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int R() {
+        hla[] hlaVarArr = this.s.w1;
+        int i = 1;
+        if (hlaVarArr[3].c.size() == 0 && !hlaVarArr[3].g) {
+            return 1;
+        }
+        int size = hlaVarArr[3].c.size();
+        if (!hlaVarArr[3].c.isEmpty()) {
+            boolean[] zArr = hlaVarArr[3].i;
+            if (zArr[0]) {
+            }
+            return size + i;
+        }
+        i = 0;
+        return size + i;
     }
 
-    @Override // vc2
-    public final boolean P0(bd2 bd2Var, TL_iv.PageBlock pageBlock) {
+    @Override // g99
+    public final View T(int i, View view) {
+        sla slaVar = this.s;
+        hla[] hlaVarArr = slaVar.w1;
+        if (view == null) {
+            view = new m65(28, slaVar.I1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < hlaVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((m65) view).setText(sc6.e0(((y57) ((ArrayList) hlaVarArr[3].d.get((String) hlaVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // g99
+    public final boolean V(int i, int i2, na9 na9Var) {
+        hla[] hlaVarArr = this.s.w1;
+        if (hlaVarArr[3].c.size() != 0 || hlaVarArr[3].g) {
+            return i == 0 || i2 != 0;
+        }
         return false;
     }
 
-    @Override // vc2
-    public final boolean R1(s67 s67Var) {
-        return true;
-    }
-
-    @Override // vc2
-    public final iw1 S() {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean V1(bd2 bd2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean W1(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override // vc2
-    public final CharacterStyle a0(bd2 bd2Var) {
-        return null;
-    }
-
-    @Override // vc2
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // vc2
-    public final void b1(bd2 bd2Var, ArrayList arrayList, int i, int i2, int i3) {
-        jaa.B(this.a).v0(bd2Var.getMessageObject(), arrayList, null);
-    }
-
-    @Override // vc2
-    public final boolean c0() {
-        return true;
-    }
-
-    @Override // vc2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // vc2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // vc2
-    public final /* synthetic */ boolean j1(s67 s67Var) {
-        return bq1.a(s67Var);
-    }
-
-    @Override // vc2
-    public final boolean j2(bd2 bd2Var, s67 s67Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean k0(bd2 bd2Var, boolean z) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean k1(bd2 bd2Var, int i) {
-        return false;
-    }
-
-    @Override // vc2
-    public final dpb l2() {
-        return null;
-    }
-
-    @Override // vc2
-    public final void m(bd2 bd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-        int i2;
-        TLRPC.Message message;
-        int i3;
-        TLRPC.Document document;
-        TLRPC.PollResults pollResults;
-        TLRPC.MessageMedia messageMedia2;
-        TLRPC.Document document2;
-        TLRPC.Document document3;
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        zla zlaVar = this.c.s;
-        s67 messageObject = bd2Var.getMessageObject();
-        TLRPC.MessageMedia m1 = s67.m1(messageObject);
-        if (messageMedia == null || messageObject == null || !(m1 instanceof TLRPC.TL_messageMediaPoll)) {
+    @Override // g99
+    public final void W(int i, int i2, na9 na9Var) {
+        sla slaVar = this.s;
+        hla[] hlaVarArr = slaVar.w1;
+        int i3 = na9Var.f;
+        View view = na9Var.a;
+        if (i3 == 6 || i3 == 5) {
             return;
         }
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        wqb wqbVar = this.b;
-        int i4 = this.a;
-        if (geoPoint != null) {
-            if (hm.H1(zlaVar.y1)) {
-                ala alaVar = new ala(3);
-                alaVar.setResourceProvider(wqbVar);
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                tL_message.local_id = -1;
-                tL_message.peer_id = ye7.t1(i4).z1(zlaVar.m1);
-                TLRPC.TL_messageMediaGeo tL_messageMediaGeo = new TLRPC.TL_messageMediaGeo();
-                tL_messageMediaGeo.geo = messageMedia.geo;
-                String str = messageMedia.address;
-                if (str == null) {
-                    str = (pollAnswer == null || (tL_textWithEntities = pollAnswer.text) == null) ? "" : tL_textWithEntities.text;
-                }
-                tL_messageMediaGeo.address = str;
-                tL_message.media = tL_messageMediaGeo;
-                alaVar.V0 = false;
-                alaVar.G0(new s67(aec.t0, tL_message, false, false));
-                zlaVar.y1.presentFragment(alaVar);
+        ArrayList arrayList = (ArrayList) hlaVarArr[3].d.get((String) hlaVarArr[3].c.get(i));
+        int i4 = na9Var.f;
+        if (i4 == 3) {
+            y57 y57Var = (y57) arrayList.get(0);
+            if (view instanceof m65) {
+                ((m65) view).setText(sc6.e0(y57Var.k.date, false));
                 return;
             }
             return;
         }
-        if (s67.N2(messageMedia.document)) {
-            xx2.e().m(zlaVar.y1.getParentActivity());
-            xx2.e().l(new bla(this, tL_messageMediaPoll, pollAnswer, bd2Var));
-            xx2 e = xx2.e();
-            TLRPC.Document document4 = messageMedia.document;
-            e.j(document4, null, "", null, null, s67.H2(document4) ? 2 : 0, false, bd2Var.getMessageObject(), this.b, op7.d3);
-            return;
-        }
-        TLRPC.Message message2 = messageObject.k;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        TLRPC.MessageMedia messageMedia3 = tL_messageMediaPoll.attached_media;
-        if (messageMedia3 != null && messageMedia3.geo == null && ((document3 = messageMedia3.document) == null || s67.J4(document3))) {
-            i2 = messageMedia3 == messageMedia ? arrayList2.size() : -1;
-            TLRPC.TL_message a = a(message2);
-            a.media = messageMedia3;
-            arrayList2.add(new cla(i4, a, false, true));
-            arrayList.add(-2);
-        } else {
-            i2 = -1;
-        }
-        if (messageObject.L0 && (pollResults = tL_messageMediaPoll.results) != null && (messageMedia2 = pollResults.solution_media) != null && messageMedia2.geo == null && ((document2 = messageMedia2.document) == null || s67.J4(document2))) {
-            if (messageMedia2 == messageMedia) {
-                i2 = arrayList2.size();
+        if (i4 == 4) {
+            if (i != 0) {
+                i2--;
             }
-            TLRPC.TL_message a2 = a(message2);
-            a2.media = messageMedia2;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            a2.message = pollResults2.solution;
-            a2.entities = pollResults2.solution_entities;
-            arrayList2.add(new dla(i4, a2, false, true));
-            arrayList.add(-3);
-        }
-        int i5 = i4;
-        cwb.b(tL_messageMediaPoll.poll, aec.h(i4).e());
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        ArrayList<TLRPC.PollAnswer> arrayList3 = poll.shuffled_answers;
-        if (arrayList3 == null) {
-            arrayList3 = poll.answers;
-        }
-        int i6 = 0;
-        while (i6 < arrayList3.size()) {
-            TLRPC.PollAnswer pollAnswer2 = arrayList3.get(i6);
-            TLRPC.MessageMedia messageMedia4 = pollAnswer2.media;
-            if (messageMedia4 != null && messageMedia4.geo == null && ((document = messageMedia4.document) == null || s67.J4(document))) {
-                if (pollAnswer2.unshuffled_index == i) {
-                    i2 = arrayList2.size();
-                }
-                TLRPC.TL_message a3 = a(message2);
-                a3.media = messageMedia4;
-                TLRPC.TL_textWithEntities tL_textWithEntities2 = pollAnswer2.text;
-                a3.message = tL_textWithEntities2.text;
-                a3.entities = tL_textWithEntities2.entities;
-                i3 = i5;
-                message = message2;
-                arrayList2.add(new ela(i3, a3, false, true));
-                arrayList.add(Integer.valueOf(pollAnswer2.unshuffled_index));
+            if (!(view instanceof pha) || i2 < 0 || i2 >= arrayList.size()) {
+                return;
+            }
+            pha phaVar = (pha) view;
+            y57 y57Var2 = (y57) arrayList.get(i2);
+            phaVar.E = i2 != arrayList.size() - 1 || (i == hlaVarArr[3].c.size() - 1 && hlaVarArr[3].g);
+            phaVar.e();
+            phaVar.c0 = y57Var2;
+            phaVar.requestLayout();
+            if (slaVar.F1) {
+                phaVar.f(slaVar.c1[(y57.B0(y57Var2.k) > slaVar.m1 ? 1 : (y57.B0(y57Var2.k) == slaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(y57Var2.e1()) >= 0, !slaVar.e1);
             } else {
-                int i7 = i5;
-                message = message2;
-                i3 = i7;
+                phaVar.f(false, !slaVar.e1);
             }
-            i6++;
-            message2 = message;
-            i5 = i3;
         }
-        if (i2 <= -1 || arrayList2.isEmpty()) {
-            return;
-        }
-        messageObject.s0 = arrayList;
-        PhotoViewer.r0().T1(null, zlaVar.y1, wqbVar);
-        PhotoViewer.r0().n1(arrayList2, i2, zlaVar.m1, 0L, 0L, new fla(this));
     }
 
-    @Override // vc2
-    public final boolean o0(bd2 bd2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // vc2
-    public final void q1(bd2 bd2Var, int i) {
-        if (i == 80) {
-            e eVar = this.c.s.y1;
-            s67 messageObject = bd2Var.getMessageObject();
-            qn qnVar = gl8.L1;
-            if (eVar == null || eVar.getParentActivity() == null) {
-                return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        m65 m65Var;
+        sla slaVar = this.s;
+        kqb kqbVar = slaVar.I1;
+        Context context = this.r;
+        if (i == 3) {
+            m65Var = new m65(28, kqbVar, context);
+        } else if (i == 4) {
+            pha phaVar = new pha(0, kqbVar, context);
+            phaVar.setDelegate(slaVar.W1);
+            m65Var = phaVar;
+        } else {
+            if (i == 5) {
+                bi G = sla.G(3, slaVar.m1, kqbVar, context);
+                G.setLayoutParams(new z99(-1, -1));
+                return new v89(G);
             }
-            eVar.showDialog(new gl8(eVar.getContext(), eVar.getCurrentAccount(), messageObject, eVar.getResourceProvider()));
+            pl4 pl4Var = new pl4(context, kqbVar);
+            pl4Var.setIsSingleCell(true);
+            pl4Var.x = false;
+            pl4Var.setViewType(5);
+            m65Var = pl4Var;
         }
-    }
-
-    @Override // vc2
-    public final boolean s0(bd2 bd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // vc2
-    public final String t(long j) {
-        return null;
-    }
-
-    @Override // vc2
-    public final void u1(bd2 bd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m11.u(bd2Var.getContext(), str);
-    }
-
-    @Override // vc2
-    public final boolean w0(bd2 bd2Var) {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override // vc2
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override // vc2
-    public final void Q0() {
-    }
-
-    @Override // vc2
-    public final void d() {
-    }
-
-    @Override // vc2
-    public final void d2() {
-    }
-
-    @Override // vc2
-    public final void i() {
-    }
-
-    @Override // vc2
-    public final void k2() {
-    }
-
-    @Override // vc2
-    public final void q() {
-    }
-
-    @Override // vc2
-    public final void r0() {
-    }
-
-    @Override // vc2
-    public final void z1() {
-    }
-
-    @Override // vc2
-    public final void A(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void C0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void G(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void G1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void I1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void J0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void N0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void N1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void O(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void Q(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void T(s67 s67Var) {
-    }
-
-    @Override // vc2
-    public final void T0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void X0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void Y(int i) {
-    }
-
-    @Override // vc2
-    public final void Z0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void d0(s67 s67Var) {
-    }
-
-    @Override // vc2
-    public final void e2(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void g0(String str) {
-    }
-
-    @Override // vc2
-    public final void h1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void j0(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void k(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void m2(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void n1(p67 p67Var) {
-    }
-
-    @Override // vc2
-    public final void v1(bd2 bd2Var) {
-    }
-
-    @Override // vc2
-    public final void A0(bd2 bd2Var, boolean z) {
-    }
-
-    @Override // vc2
-    public final void I0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // vc2
-    public final void K1(String str, String str2) {
-    }
-
-    @Override // vc2
-    public final void M1(bd2 bd2Var, z58 z58Var) {
-    }
-
-    @Override // vc2
-    public final void U(bd2 bd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // vc2
-    public final void U1(bd2 bd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // vc2
-    public final void h0(bd2 bd2Var, int i) {
-    }
-
-    @Override // vc2
-    public final void l0(bd2 bd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // vc2
-    public final void l1(bd2 bd2Var, boolean z) {
-    }
-
-    @Override // vc2
-    public final void u0(bd2 bd2Var, long j) {
-    }
-
-    @Override // vc2
-    public final void y1(bd2 bd2Var, ir0 ir0Var) {
-    }
-
-    @Override // vc2
-    public final void F(bd2 bd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // vc2
-    public final void F1(bd2 bd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // vc2
-    public final void K0(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void L(bd2 bd2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // vc2
-    public final void a2(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void f1(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void h2(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // vc2
-    public final void n0(bd2 bd2Var, int i, int i2) {
-    }
-
-    @Override // vc2
-    public final void r1(bd2 bd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // vc2
-    public final void u(bd2 bd2Var, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void W(bd2 bd2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void q0(bd2 bd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void z(bd2 bd2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // vc2
-    public final void H(bd2 bd2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void U0(bd2 bd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // vc2
-    public final void T1(bd2 bd2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // vc2
-    public final void t1(s67 s67Var, String str, String str2, String str3, String str4, int i, int i2) {
+        return uv6.h(m65Var, m65Var, -1, -2);
     }
 }

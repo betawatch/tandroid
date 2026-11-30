@@ -1,39 +1,54 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashSet;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class b93 extends x06 implements us4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ w93 c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class b93 extends ja {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b93(w93 w93Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = w93Var;
+    public b93(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override // us4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                return ((he4) this.c.j.getValue()).c;
-            default:
-                ee4 ee4Var = this.c.a;
-                File canonicalFile = ((File) ee4Var.c.invoke()).getCanonicalFile();
-                synchronized (ee4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = ee4.d;
-                    if (linkedHashSet.contains(absolutePath)) {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
-                    }
-                    absolutePath.getClass();
-                    linkedHashSet.add(absolutePath);
-                }
-                return new he4(canonicalFile, ee4Var.a, (it5) ee4Var.b.invoke(canonicalFile), new de4(canonicalFile, (byte) 0));
+    public static b93 b(CharSequence charSequence, String str) {
+        return new b93(-1, 0, 0, 0, charSequence, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof b93)) {
+            return false;
         }
+        b93 b93Var = (b93) obj;
+        CharSequence charSequence = b93Var.f;
+        int i = b93Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
+            return TextUtils.equals(charSequence2, charSequence);
+        }
+        if (i2 == 2) {
+            return b93Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && b93Var.d == this.d && b93Var.e == this.e && b93Var.c == this.c;
+        }
+        return true;
+    }
+
+    public b93(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

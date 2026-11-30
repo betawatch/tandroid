@@ -1,39 +1,54 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class et1 implements LayoutTransition.TransitionListener {
-    public dc a;
-    public int b;
-    public final /* synthetic */ r6 c;
-    public final /* synthetic */ zv1 d;
+public final /* synthetic */ class et1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y57 b;
 
-    public et1(zv1 zv1Var, r6 r6Var) {
-        this.d = zv1Var;
-        this.c = r6Var;
+    public /* synthetic */ et1(eaa eaaVar, y57 y57Var) {
+        this.a = (byte) 2;
+        this.b = y57Var;
     }
 
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 != 0 || this.a == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        y57 y57Var = this.b;
+        switch (b) {
+            case 0:
+                y57Var.q = false;
+                break;
+            case 1:
+                if (l5c.l(y57Var)) {
+                    l5c.A(y57Var, false, null);
+                    break;
+                }
+                break;
+            case 2:
+                if (y57Var != null && (message = y57Var.k) != null) {
+                    message.reqId = 0;
+                    break;
+                }
+                break;
+            case 3:
+                o40 o40Var = (o40) pqb.e5.remove(y57Var);
+                if (o40Var != null) {
+                    o40Var.i = null;
+                    break;
+                }
+                break;
+            default:
+                ep7.f(y57Var.K1).k(ep7.A1, y57Var);
+                break;
         }
-        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-        this.a = null;
     }
 
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new dc(this, (byte) 1);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
+    public /* synthetic */ et1(y57 y57Var, byte b) {
+        this.a = b;
+        this.b = y57Var;
     }
 }

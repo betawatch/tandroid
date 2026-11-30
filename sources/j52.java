@@ -1,70 +1,76 @@
 // default package
 
-import android.location.Location;
-import android.view.View;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t52 b;
+public final /* synthetic */ class j52 implements gfc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ w52 e;
 
-    public /* synthetic */ j52(t52 t52Var, byte b) {
-        this.a = b;
-        this.b = t52Var;
+    public /* synthetic */ j52(p52 p52Var, boolean z, boolean z2, int i) {
+        this.e = p52Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Location location;
+    @Override // gfc
+    public final void a(Object obj) {
         byte b = this.a;
-        t52 t52Var = this.b;
+        w52 w52Var = this.e;
         switch (b) {
             case 0:
-            case 3:
-                t52Var.O();
-                break;
-            case 1:
-                t52Var.c0();
-                break;
-            case 2:
-                double[] dArr = t52Var.b.x4;
-                t52Var.g0(dArr[0], dArr[1]);
-                break;
-            case 4:
-                t52Var.getClass();
-                hm.c3(new j52(t52Var, (byte) 7));
-                break;
-            case 5:
-                ue6 ue6Var = t52Var.L;
-                if (!t52Var.l0) {
-                    p25 p25Var = t52Var.E;
-                    if (p25Var != null && (location = t52Var.j0) != null) {
-                        location.setLatitude(((ul5) p25Var.d().b).a);
-                        t52Var.j0.setLongitude(((ul5) t52Var.E.d().b).b);
-                    }
-                    ue6Var.L(t52Var.j0);
-                    ue6Var.H();
-                    break;
-                } else {
-                    t52Var.l0 = false;
-                    break;
+                Long l = (Long) obj;
+                s12 s12Var = ((r52) w52Var).b.b;
+                if (s12Var != null) {
+                    s12Var.F3 = true;
                 }
-            case 6:
-                View view = t52Var.J;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    break;
-                }
-                break;
-            case 7:
-                View view2 = t52Var.J;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
+                s12Var.W3.z0(7, true, this.b, this.d, 0, 0L, s12Var.b1(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.v1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.u1.clear();
+                ChatAttachAlertPhotoLayout.w1.clear();
+                hashMap.clear();
+                PhotoViewer.q0();
+                PhotoViewer.q0().A(PhotoViewer.q0().Q, false);
+                PhotoViewer.q0().v2 = true;
                 break;
             default:
-                t52Var.g0(0.0d, 0.0d);
+                Long l2 = (Long) obj;
+                PhotoViewer.q0();
+                PhotoViewer.q0().P = false;
+                PhotoViewer.q0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((p52) w52Var).c;
+                s12 s12Var2 = chatAttachAlertPhotoLayout.b;
+                s12Var2.s4 = true;
+                s12Var2.F3 = true;
+                chatAttachAlertPhotoLayout.a0(false);
+                q12 q12Var = s12Var2.W3;
+                boolean z = this.b;
+                q12Var.z0(z ? 4 : 8, true, this.c, this.d, 0, 0L, s12Var2.b1(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.u1.clear();
+                ChatAttachAlertPhotoLayout.w1.clear();
+                ChatAttachAlertPhotoLayout.v1.clear();
+                chatAttachAlertPhotoLayout.H.f();
+                chatAttachAlertPhotoLayout.w.f();
+                s12Var2.a(true);
+                PhotoViewer.q0();
+                PhotoViewer.q0().A(PhotoViewer.q0().Q, false);
+                PhotoViewer.q0().v2 = true;
                 break;
         }
+    }
+
+    public /* synthetic */ j52(r52 r52Var, boolean z, int i, boolean z2) {
+        this.e = r52Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

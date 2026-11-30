@@ -1,67 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yr1 extends fc2 {
-    public Runnable W;
-    public final /* synthetic */ zv1 X;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yr1(zv1 zv1Var, zv1 zv1Var2, wr1 wr1Var, wqb wqbVar) {
-        super(zv1Var2, wr1Var, wqbVar);
-        this.X = zv1Var;
-    }
-
-    @Override // hd3
-    public final void F() {
-        zv1 zv1Var = this.X;
-        if (zv1Var.fa == -1) {
-            zv1Var.fa = zv1Var.getNotificationCenter().p(zv1.Jd, zv1Var.fa, false);
+public final class yr1 extends fg8 {
+    @Override // fg8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f > 0.0f) {
+            ViewGroup viewGroup = this.e;
+            if (viewGroup instanceof ec2) {
+                ec2 ec2Var = (ec2) viewGroup;
+                int max = (int) Math.max(f4, f3);
+                int min = (int) Math.min(f5, ec2Var.getMeasuredHeight() + f3);
+                RectF rectF = gl.P;
+                rectF.set(f2, max, ec2Var.getMeasuredWidth() + f2, min);
+                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                canvas.translate(f2, f3 + ec2Var.getPaddingTop());
+                ec2Var.Zb = true;
+                ec2Var.j1(canvas);
+                if (ec2Var.I3() && ec2Var.getCurrentMessagesGroup() == null) {
+                    ec2Var.A1(1.0f, canvas, false);
+                }
+                ec2Var.Zb = false;
+                canvas.restore();
+            }
         }
-    }
-
-    @Override // fc2, hd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hm.r(runnable);
-            this.W = null;
-        }
-        xr1 xr1Var = new xr1(this, (byte) 1);
-        this.W = xr1Var;
-        hm.c3(xr1Var);
-    }
-
-    @Override // fc2
-    public final void V() {
-        zv1 zv1Var = this.X;
-        zv1Var.fa = zv1Var.getNotificationCenter().p(zv1.Jd, zv1Var.fa, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hm.r(runnable);
-            this.W = null;
-        }
-        if (f21.a) {
-            fd4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = zv1Var.a0.getAdjustPanLayoutHelper().h;
-        hm.r(p1Var);
-        p1Var.run();
-        ey1 ey1Var = zv1Var.a0.M4;
-        hm.r(ey1Var);
-        ey1Var.run();
-    }
-
-    @Override // fc2, hd3, fa9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hm.r(runnable);
-        }
-        xr1 xr1Var = new xr1(this, (byte) 0);
-        this.W = xr1Var;
-        hm.c3(xr1Var);
     }
 }

@@ -1,102 +1,229 @@
 // default package
 
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import android.util.Pair;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class s97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ye7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ ce7 b;
 
-    public /* synthetic */ s97(ye7 ye7Var, long j, ArrayList arrayList, byte b) {
+    public /* synthetic */ s97(ce7 ce7Var, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.d = j;
-        this.c = arrayList;
+        this.b = ce7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        ye7 ye7Var = this.b;
+        ce7 ce7Var = this.b;
         switch (b) {
             case 0:
-                nh7 messagesStorage = ye7Var.getMessagesStorage();
-                long j2 = this.d;
-                ArrayList arrayList2 = this.c;
-                ye7Var.getMessagesStorage().T1(j2, -j2, arrayList2, messagesStorage.P0(j2, arrayList2, false, true, 0, 0));
+                ep7.f(ce7Var.currentAccount).k(ep7.a3, new Object[0]);
                 break;
             case 1:
-                ye7Var.getNotificationCenter().k(7, arrayList, Long.valueOf(j), Boolean.FALSE);
-                if (j == 0) {
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        s67 s67Var = (s67) ye7Var.V.get(((Integer) arrayList.get(i)).intValue());
-                        if (s67Var != null) {
-                            s67Var.Z = true;
-                        }
-                    }
+                sc6.D0().j(ce7Var.currentAccount);
+                break;
+            case 2:
+                j61 j61Var = ce7Var.w4;
+                if (j61Var != null) {
+                    j61Var.a(Boolean.TRUE);
+                    ce7Var.w4 = null;
                     break;
-                } else {
-                    ArrayList arrayList3 = (ArrayList) ye7Var.S.f(-j);
-                    if (arrayList3 != null) {
-                        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                            s67 s67Var2 = (s67) arrayList3.get(i2);
-                            int size2 = arrayList.size();
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= size2) {
-                                    break;
-                                } else if (s67Var2.e1() == ((Integer) arrayList.get(i3)).intValue()) {
-                                    s67Var2.Z = true;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
+                }
+                break;
+            case 3:
+                ce7Var.getNotificationCenter().k(ep7.O2, new Object[0]);
+                break;
+            case 4:
+                j61 j61Var2 = ce7Var.w4;
+                if (j61Var2 != null) {
+                    j61Var2.a(Boolean.TRUE);
+                    ce7Var.w4 = null;
+                    break;
+                }
+                break;
+            case 5:
+                j61 j61Var3 = ce7Var.w4;
+                if (j61Var3 != null) {
+                    j61Var3.a(Boolean.FALSE);
+                    ce7Var.w4 = null;
+                    break;
+                }
+                break;
+            case 6:
+                ce7Var.p3();
+                break;
+            case 7:
+                ce7 messagesController = ce7Var.getMessagesController();
+                ce7Var.getNotificationCenter().a(messagesController, ep7.U1);
+                ce7Var.getNotificationCenter().a(messagesController, ep7.V1);
+                ce7Var.getNotificationCenter().a(messagesController, ep7.W1);
+                ce7Var.getNotificationCenter().a(messagesController, ep7.Y1);
+                ce7Var.getNotificationCenter().a(messagesController, ep7.Z1);
+                ce7Var.getNotificationCenter().a(messagesController, 21);
+                ce7Var.getNotificationCenter().a(messagesController, 49);
+                break;
+            case 8:
+                s97 s97Var = ce7Var.y4;
+                gl.r(s97Var);
+                long currentTime = ce7Var.I3 - ce7Var.getConnectionsManager().getCurrentTime();
+                if (currentTime > 0) {
+                    gl.e3(s97Var, currentTime);
+                    break;
+                }
+                break;
+            case 9:
+                ce7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_19));
+                ce7Var.w5();
+                break;
+            case 10:
+                ce7Var.getNotificationCenter().k(47, new Object[0]);
+                ce7Var.getNotificationCenter().k(2, 2);
+                ce7Var.getUserConfig().u(true);
+                break;
+            case 11:
+                a.w();
+                ConnectionsManager connectionsManager = ce7Var.getConnectionsManager();
+                connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
+                break;
+            case 12:
+                pdc userConfig = ce7Var.getUserConfig();
+                if ((userConfig.l0 != null || userConfig.k0 != null) && Math.abs(SystemClock.elapsedRealtime() - userConfig.m0) >= 1800000) {
+                    userConfig.t();
+                    break;
+                }
+                break;
+            case 13:
+                if (ce7Var.l4.A0.f) {
+                    ConcurrentHashMap concurrentHashMap = h3d.a;
+                    gl.d3(new bva((byte) 23));
+                    break;
+                }
+                break;
+            case 14:
+                ce7Var.a3(true);
+                break;
+            case 15:
+                ce7Var.getNotificationsController().g(0);
+                break;
+            case 16:
+                ce7Var.getNotificationsController().g(1);
+                break;
+            case 17:
+                ce7Var.K(false);
+                break;
+            case 18:
+                ce7Var.getNotificationsController().g(2);
+                break;
+            case 19:
+                SharedPreferences sharedPreferences = ce7Var.X3;
+                sharedPreferences.getBoolean("EnableContactJoined", true);
+                ce7Var.y2 = sharedPreferences.getInt("nextTosCheckTime", 0);
+                break;
+            case 20:
+                ce7Var.q(null, null, null);
+                break;
+            case 21:
+                ce7Var.getNotificationCenter().k(ep7.S3, new Object[0]);
+                break;
+            case 22:
+                ce7Var.getNotificationCenter().k(ep7.E1, new Object[0]);
+                break;
+            case 23:
+                ce7Var.getNotificationCenter().k(ep7.b3, new Object[0]);
+                break;
+            case 24:
+                HashSet hashSet = ce7Var.U4;
+                if (!hashSet.isEmpty()) {
+                    TL_account.getRequirementsToContact getrequirementstocontact = new TL_account.getRequirementsToContact();
+                    ArrayList arrayList = new ArrayList();
+                    Iterator it = hashSet.iterator();
+                    while (it.hasNext()) {
+                        Long l = (Long) it.next();
+                        l.getClass();
+                        getrequirementstocontact.id.add(ce7Var.q1(ce7Var.X1(l)));
+                        arrayList.add(l);
+                    }
+                    hashSet.clear();
+                    if (!getrequirementstocontact.id.isEmpty()) {
+                        ce7Var.getConnectionsManager().sendRequest(getrequirementstocontact, new vw3(ce7Var, arrayList, (byte) 28));
                         break;
                     }
                 }
                 break;
-            case 2:
-                if (arrayList != null) {
-                    ye7Var.getClass();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i4);
-                        ye7 messagesController = ye7Var.getMessagesController();
-                        int i5 = tL_forumTopic.top_message;
-                        TLRPC.Message message = tL_forumTopic.topMessage;
-                        int i6 = message != null ? message.date : 0;
-                        long j3 = this.d;
-                        messagesController.s3(j3, i5, 0, i6, false, ye7Var.C2(j3) ? fh3.n(tL_forumTopic.from_id) : tL_forumTopic.id, 0, true, 0);
-                        ye7Var.getMessagesStorage().f2(tL_forumTopic.top_message, 0, -j3, ye7Var.C2(j3) ? fh3.n(tL_forumTopic.from_id) : tL_forumTopic.id);
+            case 25:
+                ej6 ej6Var = new ej6();
+                HashSet hashSet2 = ce7Var.f5;
+                Iterator it2 = hashSet2.iterator();
+                while (it2.hasNext()) {
+                    Pair pair = (Pair) it2.next();
+                    Pair pair2 = (Pair) ej6Var.f(((pza) pair.first).a);
+                    if (pair2 == null) {
+                        long j = ((pza) pair.first).a;
+                        pair2 = new Pair(new HashSet(), (AtomicBoolean) pair.second);
+                        ej6Var.k(j, pair2);
                     }
+                    if (!((AtomicBoolean) pair.second).get()) {
+                        ((AtomicBoolean) pair2.second).set(false);
+                    }
+                    ((HashSet) pair2.first).add(Integer.valueOf(((pza) pair.first).b));
                 }
-                ye7Var.getMessagesStorage().a.c(new tc7(ye7Var, (byte) 2));
+                hashSet2.clear();
+                for (int i = 0; i < ej6Var.m(); i++) {
+                    Pair pair3 = (Pair) ej6Var.n(i);
+                    long j2 = ej6Var.j(i);
+                    HashSet hashSet3 = (HashSet) pair3.first;
+                    boolean z = ((AtomicBoolean) pair3.second).get();
+                    TLRPC.TL_reportMessagesDelivery tL_reportMessagesDelivery = new TLRPC.TL_reportMessagesDelivery();
+                    tL_reportMessagesDelivery.peer = ce7Var.j1(j2);
+                    tL_reportMessagesDelivery.id.addAll(hashSet3);
+                    tL_reportMessagesDelivery.push = z;
+                    ce7Var.getConnectionsManager().sendRequest(tL_reportMessagesDelivery, null);
+                }
                 break;
-            case 3:
-                ye7Var.A5(0, -j, arrayList);
-                ye7Var.getNotificationCenter().k(3, new Object[0]);
+            case 26:
+                ce7Var.s2 = 0L;
+                ce7Var.w2 = null;
+                ce7Var.m2 = ce7Var.getConnectionsManager().getCurrentTime() + 3600;
+                ce7.e1().edit().putLong("proxy_dialog", ce7Var.s2).remove("proxyDialogAddress").putInt("nextPromoInfoCheckTime", ce7Var.m2).commit();
                 break;
-            case 4:
-                hm.c3(new s97(this.b, this.d, this.c, (byte) 5));
+            case 27:
+                ce7Var.getNotificationCenter().k(2, 4);
+                break;
+            case 28:
+                ce7Var.getNotificationCenter().k(2, 64);
                 break;
             default:
-                ye7Var.A5(0, j, arrayList);
-                ye7Var.getNotificationCenter().k(3, new Object[0]);
+                TLRPC.Dialog dialog = ce7Var.q2;
+                if (dialog != null) {
+                    long j3 = dialog.id;
+                    if (j3 < 0) {
+                        TLRPC.Chat M0 = ce7Var.M0(Long.valueOf(-j3));
+                        if (fd2.r0(M0) || M0.restricted) {
+                            ce7Var.q4(ce7Var.q2);
+                        }
+                    } else {
+                        ce7Var.q4(dialog);
+                    }
+                    ce7Var.q2 = null;
+                    ce7Var.h5(null);
+                    ce7Var.getNotificationCenter().k(3, new Object[0]);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ s97(ye7 ye7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = ye7Var;
-        this.c = arrayList;
-        this.d = j;
     }
 }

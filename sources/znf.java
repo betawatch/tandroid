@@ -1,33 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class znf implements cof {
-    public final cof[] a;
+public final class znf implements gof {
+    public final wkf a;
+    public final qof b;
 
-    public znf(cof... cofVarArr) {
-        this.a = cofVarArr;
+    public znf(qof qofVar, bmf bmfVar, wkf wkfVar) {
+        this.b = qofVar;
+        this.a = wkfVar;
     }
 
-    @Override // cof
-    public final rof zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            cof cofVar = this.a[i];
-            if (cofVar.zzc(cls)) {
-                return cofVar.zzb(cls);
-            }
+    @Override // gof
+    public final void a(Object obj) {
+        this.b.getClass();
+        pof pofVar = ((imf) obj).zzc;
+        if (pofVar.d) {
+            pofVar.d = false;
         }
-        xjc.f("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    @Override // cof
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
+    @Override // gof
+    public final boolean b(imf imfVar, imf imfVar2) {
+        this.b.getClass();
+        return imfVar.zzc.equals(imfVar2.zzc);
+    }
+
+    @Override // gof
+    public final void c(Object obj, Object obj2) {
+        hof.o(this.b, obj, obj2);
+    }
+
+    @Override // gof
+    public final int d(imf imfVar) {
+        this.b.getClass();
+        pof pofVar = imfVar.zzc;
+        int i = pofVar.c;
+        if (i != -1) {
+            return i;
         }
-        return false;
+        pofVar.c = 0;
+        return 0;
+    }
+
+    @Override // gof
+    public final int e(imf imfVar) {
+        this.b.getClass();
+        imfVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override // gof
+    public final boolean f(Object obj) {
+        ks2.u(obj);
+        throw null;
+    }
+
+    @Override // gof
+    public final void g(Object obj, ltd ltdVar) {
+        ks2.u(obj);
+        throw null;
+    }
+
+    @Override // gof
+    public final imf zzc() {
+        wkf wkfVar = this.a;
+        return wkfVar instanceof imf ? (imf) ((imf) wkfVar).h(4, null) : ((hmf) ((imf) wkfVar).h(5, null)).b();
     }
 }

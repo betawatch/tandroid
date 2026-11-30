@@ -1,112 +1,69 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class px1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+public final class px1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a = 2;
+    public final Rect b = new Rect();
+    public final /* synthetic */ ap7 c;
 
-    public /* synthetic */ px1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
+    public px1(u98 u98Var) {
+        this.c = u98Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        dy1 dy1Var;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        qx1 qx1Var;
+        m8 m8Var;
+        m8 m8Var2;
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        ap7 ap7Var = this.c;
+        Rect rect = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
-                mz1 mz1Var = chatActivityEnterView.V0;
-                if (mz1Var != null) {
-                    mz1Var.Z();
-                    break;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ap7Var;
+                if (motionEvent.getActionMasked() == 0 && (qx1Var = chatActivityEnterView.O0) != null && qx1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.O0.dismiss();
+                        break;
+                    }
                 }
                 break;
             case 1:
-                if (chatActivityEnterView.b8) {
-                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
-                break;
-            case 2:
-                if (!this.b) {
-                    int i = ChatActivityEnterView.f8;
-                    chatActivityEnterView.s(1.0f);
-                }
-                chatActivityEnterView.R0.setRotation(0.0f);
-                chatActivityEnterView.X5 = false;
-                d02 d02Var = chatActivityEnterView.Z0;
-                if (d02Var != null) {
-                    d02Var.setScaleX(1.0f);
-                    chatActivityEnterView.Z0.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                if (recordCircle != null) {
-                    recordCircle.P = false;
-                    recordCircle.invalidate();
-                }
-                hya hyaVar = chatActivityEnterView.L5;
-                if (hyaVar != null) {
-                    hyaVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.O5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.O5 = null;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.e2.setVisibility(8);
-                    if (this.b && (dy1Var = chatActivityEnterView.y2) != null) {
-                        dy1Var.setVisibility(8);
+                u98 u98Var = (u98) ap7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var = u98Var.J) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        u98Var.J.d(true);
+                        break;
                     }
-                    chatActivityEnterView.h3 = null;
-                    break;
                 }
                 break;
             default:
-                chatActivityEnterView.B2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.y2.setVisibility(8);
-                    break;
+                jb8 jb8Var = (jb8) ap7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = jb8Var.n0) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        jb8Var.n0.d(true);
+                        break;
+                    }
                 }
                 break;
         }
+        return false;
+    }
+
+    public px1(jb8 jb8Var) {
+        this.c = jb8Var;
     }
 
     public px1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
         this.c = chatActivityEnterView;
     }
 }

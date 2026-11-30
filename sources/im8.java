@@ -1,93 +1,95 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class im8 extends yib implements kt4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ kt4 d;
+public final class im8 extends gv4 {
+    private static final im8 DEFAULT_INSTANCE;
+    private static volatile d08 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private os5 strings_ = vy8.d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ im8(kt4 kt4Var, fy2 fy2Var, byte b) {
-        super(2, fy2Var);
-        this.a = b;
-        this.d = kt4Var;
+    static {
+        im8 im8Var = new im8();
+        DEFAULT_INSTANCE = im8Var;
+        gv4.j(im8.class, im8Var);
     }
 
-    @Override // qg0
-    public final fy2 create(Object obj, fy2 fy2Var) {
-        byte b = this.a;
-        kt4 kt4Var = this.d;
-        switch (b) {
+    public static im8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static hm8 o() {
+        return (hm8) ((ev4) DEFAULT_INSTANCE.c(5));
+    }
+
+    @Override // gv4
+    public final Object c(int i) {
+        d08 d08Var;
+        switch (km8.F(i)) {
             case 0:
-                im8 im8Var = new im8(kt4Var, fy2Var, (byte) 0);
-                im8Var.c = obj;
-                return im8Var;
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new d59(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new im8();
+            case 4:
+                return new hm8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                d08 d08Var2 = PARSER;
+                if (d08Var2 != null) {
+                    return d08Var2;
+                }
+                synchronized (im8.class) {
+                    d08Var = PARSER;
+                    if (d08Var == null) {
+                        d08Var = new fv4();
+                        PARSER = d08Var;
+                    }
+                }
+                return d08Var;
             default:
-                im8 im8Var2 = new im8(kt4Var, fy2Var, (byte) 1);
-                im8Var2.c = obj;
-                return im8Var2;
+                m6d.a();
+                return null;
         }
     }
 
-    @Override // kt4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        icc iccVar = icc.a;
-        wl7 wl7Var = (wl7) obj;
-        fy2 fy2Var = (fy2) obj2;
-        switch (b) {
+    public final void l(Set set) {
+        os5 os5Var = this.strings_;
+        boolean z = ((t3) os5Var).a;
+        os5 os5Var2 = os5Var;
+        if (!z) {
+            int size = os5Var.size();
+            vy8 j = ((vy8) os5Var).j(size == 0 ? 10 : size << 1);
+            this.strings_ = j;
+            os5Var2 = j;
         }
-        return ((im8) create(wl7Var, fy2Var)).invokeSuspend(iccVar);
+        Charset charset = ps5.a;
+        if (os5Var2 instanceof ArrayList) {
+            ((ArrayList) os5Var2).ensureCapacity(set.size() + os5Var2.size());
+        }
+        int size2 = os5Var2.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (os5Var2.size() - size2) + " is null.";
+                for (int size3 = os5Var2.size() - 1; size3 >= size2; size3--) {
+                    os5Var2.remove(size3);
+                }
+                m6d.h(str);
+                return;
+            }
+            os5Var2.add(obj);
+        }
     }
 
-    @Override // qg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        kt4 kt4Var = this.d;
-        bz2 bz2Var = bz2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    w0f.b(obj);
-                    wl7 wl7Var = (wl7) this.c;
-                    this.b = true;
-                    obj = kt4Var.invoke(wl7Var, this);
-                    if (obj == bz2Var) {
-                        return bz2Var;
-                    }
-                } else {
-                    if (!z) {
-                        okb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    w0f.b(obj);
-                }
-                wl7 wl7Var2 = (wl7) obj;
-                wl7Var2.getClass();
-                ((AtomicBoolean) wl7Var2.b.b).set(true);
-                return wl7Var2;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    w0f.b(obj);
-                    wl7 wl7Var3 = new wl7(new LinkedHashMap(((wl7) this.c).a()), false);
-                    this.c = wl7Var3;
-                    this.b = true;
-                    return kt4Var.invoke(wl7Var3, this) == bz2Var ? bz2Var : wl7Var3;
-                }
-                if (!z2) {
-                    okb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wl7 wl7Var4 = (wl7) this.c;
-                w0f.b(obj);
-                return wl7Var4;
-        }
+    public final os5 n() {
+        return this.strings_;
     }
 }

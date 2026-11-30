@@ -1,48 +1,34 @@
 // default package
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class q8d {
-    public final String a;
+public final class q8d extends e9d {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    public q8d(String str) {
-        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q8d(r8d r8dVar, r8d r8dVar2) {
+        super(r8dVar2);
+        this.c = r8dVar;
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = te4.q(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return te4.y(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
+    @Override // e9d
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((r8d) obj).F0(1);
+                break;
+            default:
+                ((fg0) obj).a(new ft2(16, null, null));
+                break;
         }
     }
 
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q8d(u8d u8dVar, d9d d9dVar, fg0 fg0Var) {
+        super(d9dVar);
+        this.c = fg0Var;
     }
 }

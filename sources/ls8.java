@@ -1,41 +1,48 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ls8 implements fh7, gv2 {
-    public final /* synthetic */ ProfileActivity a;
-    public final /* synthetic */ TLRPC.User b;
+public final class ls8 implements vd2 {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ yd2 b;
+    public final /* synthetic */ ProfileActivity c;
 
-    public /* synthetic */ ls8(ProfileActivity profileActivity, TLRPC.User user) {
-        this.a = profileActivity;
-        this.b = user;
+    public ls8(ProfileActivity profileActivity, TLRPC.Chat chat, yd2 yd2Var) {
+        this.c = profileActivity;
+        this.a = chat;
+        this.b = yd2Var;
     }
 
-    @Override // fh7
-    public final void A(boolean z) {
-        RectF rectF = ProfileActivity.e7;
-        ProfileActivity profileActivity = this.a;
-        if (profileActivity.getParentLayout() != null) {
-            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
-            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) bq1.m(2, fragmentStack)) instanceof zv1) {
-                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+    @Override // vd2
+    public final void a(TLRPC.User user) {
+        ProfileActivity profileActivity = this.c;
+        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    }
+
+    @Override // vd2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
+            return;
+        }
+        yd2 yd2Var = this.b;
+        if (!yd2Var.R || yd2Var.getParentLayout() == null) {
+            return;
+        }
+        for (e eVar : yd2Var.getParentLayout().getFragmentStack()) {
+            if (eVar instanceof yf1) {
+                yf1 yf1Var = (yf1) eVar;
+                yf1Var.Y0();
+                gl.d3(new a88(yf1Var, X1, chat, (byte) 14));
+                return;
             }
         }
-        profileActivity.N1 = true;
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(op7.J2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
-    }
-
-    @Override // gv2
-    public final void a() {
-        RectF rectF = ProfileActivity.e7;
-        this.a.J2(this.b);
     }
 }

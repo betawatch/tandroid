@@ -1,85 +1,34 @@
 // default package
 
-import android.net.Uri;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-import javax.crypto.Cipher;
-import javax.crypto.CipherInputStream;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.spec.IvParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nb implements p83 {
-    public final p83 a;
-    public final byte[] b;
-    public final byte[] c;
-    public CipherInputStream d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nb implements gfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bc b;
 
-    public nb(p83 p83Var, byte[] bArr, byte[] bArr2) {
-        this.a = p83Var;
-        this.b = bArr;
-        this.c = bArr2;
+    public /* synthetic */ nb(bc bcVar, byte b) {
+        this.a = b;
+        this.b = bcVar;
     }
 
-    @Override // p83
-    public final void addTransferListener(w5c w5cVar) {
-        w5cVar.getClass();
-        this.a.addTransferListener(w5cVar);
-    }
-
-    @Override // p83
-    public final void close() {
-        if (this.d != null) {
-            this.d = null;
-            this.a.close();
+    @Override // gfc
+    public final void a(Object obj) {
+        byte b = this.a;
+        bc bcVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new ef2(bcVar, (TLRPC.UserFull) obj, (byte) 22));
+                break;
+            case 1:
+                bcVar.b0.commission_permille = ((Integer) obj).intValue();
+                bcVar.K0();
+                break;
+            default:
+                bcVar.b0.duration_months = ((Integer) bcVar.d0.get(((Integer) obj).intValue())).intValue();
+                bcVar.K0();
+                break;
         }
-    }
-
-    @Override // p83
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // p83
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // p83
-    public final long open(v83 v83Var) {
-        try {
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            try {
-                cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
-                t83 t83Var = new t83(this.a, v83Var);
-                this.d = new CipherInputStream(t83Var, cipher);
-                if (t83Var.d) {
-                    return -1L;
-                }
-                t83Var.a.open(t83Var.b);
-                t83Var.d = true;
-                return -1L;
-            } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                okb.i(e);
-                return 0L;
-            }
-        } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            okb.i(e2);
-            return 0L;
-        }
-    }
-
-    @Override // h83
-    public final int read(byte[] bArr, int i, int i2) {
-        this.d.getClass();
-        int read = this.d.read(bArr, i, i2);
-        if (read < 0) {
-            return -1;
-        }
-        return read;
     }
 }

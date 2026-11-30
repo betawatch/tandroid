@@ -1,62 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tx7 extends TextView {
-    public boolean a;
-    public Drawable b;
-
-    public tx7(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+public final class tx7 extends k99 {
+    @Override // k99
+    public final boolean D(na9 na9Var) {
+        return true;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, hm.L(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = um8.D(16.0f, getHeight(), 2);
-            boolean z = nd6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(hm.L(7.0f), D, hm.L(23.0f), hm.L(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - hm.L(23.0f), D, getWidth() - hm.L(7.0f), hm.L(16.0f) + D);
-            }
-            this.b.draw(canvas);
-        }
+    @Override // r99
+    public final int b() {
+        return sx7.a().size();
     }
 
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(hm.L(nd6.a0 ? 27.0f : 12.0f), hm.L(6.0f), hm.L(nd6.a0 ? 12.0f : 27.0f), hm.L(6.0f));
-            setBackground(sqb.d(0, sqb.b(1090519039), hm.L(32.0f)));
-        } else {
-            setPadding(hm.L(24.0f), hm.L(14.0f), hm.L(24.0f), hm.L(14.0f));
-            setBackground(sqb.d(0, sqb.b(-14145495), 0.0f));
+    @Override // r99
+    public final void t(na9 na9Var, int i) {
+        ix7 ix7Var = (ix7) na9Var.a;
+        sx7 sx7Var = (sx7) sx7.a().get(i);
+        ix7Var.getClass();
+        ix7Var.setTypeface(sx7Var.b());
+        String str = sx7Var.c;
+        if (str == null) {
+            str = sc6.N0(sx7Var.b);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
+        ix7Var.setText(str);
+    }
+
+    @Override // r99
+    public final na9 x(ViewGroup viewGroup, int i) {
+        ix7 ix7Var = new ix7(viewGroup.getContext());
+        ix7Var.setLayoutParams(new z99(-1, -2));
+        return new v89(ix7Var);
     }
 }

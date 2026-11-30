@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,20 +37,20 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        dvd dvdVar = new dvd("IdentifiedLanguage", (byte) 5);
-        byte b = 29;
+        ewd ewdVar = new ewd("IdentifiedLanguage");
+        byte b = 28;
         boolean z = false;
-        gq9 gq9Var = new gq9(b, z);
-        ((gq9) dvdVar.d).d = gq9Var;
-        dvdVar.d = gq9Var;
-        gq9Var.c = this.a;
-        gq9Var.b = "languageTag";
+        uq9 uq9Var = new uq9(b, z);
+        ((uq9) ewdVar.d).d = uq9Var;
+        ewdVar.d = uq9Var;
+        uq9Var.c = this.a;
+        uq9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        uod uodVar = new uod(b, z);
-        ((gq9) dvdVar.d).d = uodVar;
-        dvdVar.d = uodVar;
-        uodVar.c = valueOf;
-        uodVar.b = "confidence";
-        return dvdVar.toString();
+        iod iodVar = new iod(b, z);
+        ((uq9) ewdVar.d).d = iodVar;
+        ewdVar.d = iodVar;
+        iodVar.c = valueOf;
+        iodVar.b = "confidence";
+        return ewdVar.toString();
     }
 }

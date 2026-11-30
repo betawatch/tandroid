@@ -1,45 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class pa1 implements VideoSink {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pa1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+    public final /* synthetic */ CameraView b;
 
-    public /* synthetic */ pa1(ViewGroup viewGroup, byte b) {
+    public /* synthetic */ pa1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = cameraView;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CameraView cameraView = this.b;
+        switch (b) {
             case 0:
-                boolean z = SystemClock.elapsedRealtime() - ((qa1) this.b).r > 1000;
-                ((qa1) this.b).r = SystemClock.elapsedRealtime();
-                ((qa1) this.b).s = videoFrame.getRotatedWidth();
-                ((qa1) this.b).w = videoFrame.getRotatedHeight();
-                ((qa1) this.b).b.d.onFrame(videoFrame);
-                if (z && !((qa1) this.b).x) {
-                    ((qa1) this.b).x = true;
-                    hm.c3(((qa1) this.b).y);
-                    break;
-                }
+                cameraView.lambda$resetCamera$4();
+                break;
+            case 1:
+                cameraView.lambda$new$7();
+                break;
+            case 2:
+                cameraView.lambda$toggleDual$2();
+                break;
+            case 3:
+                cameraView.lambda$switchCamera$3();
+                break;
+            case 4:
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                break;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
                 break;
             default:
-                ((vc5) this.b).s = SystemClock.elapsedRealtime();
-                ((vc5) this.b).w = videoFrame.getRotatedWidth();
-                ((vc5) this.b).x = videoFrame.getRotatedHeight();
-                kpc kpcVar = ((vc5) this.b).c;
-                if (kpcVar != null) {
-                    kpcVar.d.onFrame(videoFrame);
-                    break;
-                }
+                cameraView.lambda$enableDualInternal$0();
                 break;
         }
     }

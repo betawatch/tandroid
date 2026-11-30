@@ -1,96 +1,106 @@
 // default package
 
-import java.io.InputStream;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class p61 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public wk1 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class p61 extends FrameLayout implements hqb {
+    public final yc a;
+    public final gn b;
+    public final gn c;
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
+    public p61(Context context) {
+        super(context);
+        yc ycVar = new yc((byte) 6, context, this);
+        this.a = ycVar;
+        int i = pqb.Fi;
+        ycVar.setBackground(gqb.f(i, 24.0f));
+        ycVar.setImportantForAccessibility(1);
+        g1f.b(ycVar, 0.02f, 1.2f);
+        if (sc6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(sc6.M0(2131752055, null));
+            textView.setGravity(17);
+            ks2.t(textView, 1, 14.0f);
+            nrb.X(textView, pqb.Ji, null);
+            ycVar.addView(textView, que.e(-2, -1, 17));
+        }
+        gn gnVar = new gn(true, true, true);
+        this.b = gnVar;
+        t43 t43Var = t43.h;
+        gnVar.n(0.25f, 300L, t43Var);
+        gnVar.setCallback(ycVar);
+        gnVar.w(gl.M(14.0f));
+        gnVar.t(sc6.M0(2131752055, null), true, true);
+        gnVar.b = 5;
+        gnVar.x(gl.o());
+        int i2 = pqb.Ji;
+        gnVar.u(pqb.w0(null, i2, false));
+        gn gnVar2 = new gn(true, true, true);
+        this.c = gnVar2;
+        gnVar2.n(0.25f, 300L, t43Var);
+        gnVar2.setCallback(ycVar);
+        gnVar2.w(gl.M(14.0f));
+        gnVar2.x(gl.o());
+        gnVar2.u(pqb.v(pqb.w0(null, i, false), pqb.p1(0.7f, pqb.w0(null, i2, false))));
+        gnVar2.t("", true, true);
+        ycVar.setContentDescription(TextUtils.concat(gnVar.i, "\t", gnVar2.i));
+        addView(ycVar, que.d(-1, 48.0f, ep7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
+    }
+
+    public final void a(long j, boolean z) {
+        String M0 = z ? sc6.M0(2131752055, null) : sc6.M0(2131752007, null);
+        gn gnVar = this.b;
+        gnVar.t(M0, true, true);
+        String j0 = j <= 0 ? "" : gl.j0(j, false, false);
+        gn gnVar2 = this.c;
+        gnVar2.t(j0, true, true);
+        setDisabled(j <= 0);
+        yc ycVar = this.a;
+        ycVar.invalidate();
+        ycVar.setContentDescription(TextUtils.concat(gnVar.i, "\t", gnVar2.i));
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.Fi));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        yc ycVar = this.a;
+        ycVar.animate().cancel();
+        ycVar.animate().alpha(z ? 0.65f : 1.0f).start();
+        ycVar.setClickable(!z);
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        try {
+            gn gnVar = this.b;
+            if (gnVar != null) {
+                gnVar.u(pqb.w0(null, pqb.Ji, false));
             }
+            gn gnVar2 = this.c;
+            if (gnVar2 != null) {
+                gnVar2.u(pqb.v(pqb.w0(null, pqb.Fi, false), pqb.p1(0.7f, pqb.w0(null, pqb.Ji, false))));
+            }
+            yc ycVar = this.a;
+            if (ycVar != null) {
+                ycVar.invalidate();
+            }
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        wk1 wk1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = wk1Var.c;
-        char[] cArr = wk1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            wk1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
-    }
-
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
-    }
-
-    public final long c(int i) {
-        if (i > 64) {
-            no5.i("Can not readByte more then 64 bit");
-            return 0L;
-        }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
-        }
-        return j;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        wk1 wk1Var = this.e;
-        String valueOf = String.valueOf(i - wk1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - wk1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(wk1Var);
-        sb.append(" (" + str2 + ")");
-        wk1Var.c = 0;
     }
 }

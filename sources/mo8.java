@@ -1,147 +1,152 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class mo8 extends wn8 {
-    public final ArrayList L2;
+public final class mo8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final lm r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ no8 y;
 
-    public mo8(e eVar, int i, ArrayList arrayList, wqb wqbVar) {
-        super(eVar, i, null, null, null, wqbVar);
-        ArrayList arrayList2 = new ArrayList();
-        this.L2 = arrayList2;
-        arrayList2.addAll(arrayList);
-        g1();
-        this.T0 = false;
-        this.v0 = false;
-        this.t0 = 0;
-        n8 n8Var = new n8(getContext(), this.J0);
-        n8Var.setOnClickListener(new b97(this, (byte) 29));
-        n8Var.setCloseStyle(true);
-        this.b.addView(n8Var, dve.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        u99 u99Var = this.n1;
-        int i2 = this.u0;
-        u99Var.setPadding(i2, 0, i2, hm.L(64.0f));
-        Context context = getContext();
-        int i3 = lo8.f;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setClipChildren(false);
-        if (arrayList2.size() == 1) {
-            frameLayout.addView(frameLayout2, dve.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            lo8 lo8Var = new lo8(context, 47.0f);
-            lo8Var.d = false;
-            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
-            rc0 rc0Var = lo8Var.e;
-            rc0Var.q(user);
-            lo8Var.a.g(user, rc0Var);
-            frameLayout2.addView(lo8Var, 0, dve.e(94, 94, 17));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mo8(no8 no8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        this.y = no8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new lm(this, 0L, 220L, t43.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(gl.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, gl.M(12.0f), gl.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            upperCase = sc6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
         } else {
-            frameLayout.addView(frameLayout2, dve.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-            int i4 = 0;
-            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
-                lo8 lo8Var2 = new lo8(context, 41.5f);
-                rc0 rc0Var2 = lo8Var2.e;
-                rc0Var2.q(user2);
-                lo8Var2.a.g(user2, rc0Var2);
-                frameLayout2.addView(lo8Var2, 0, dve.e(83, 83, 17));
-                lo8Var2.setTranslationX(hm.L(29.0f) * (-i5));
-                if (i5 == 0 && arrayList2.size() > 3) {
-                    ko8 ko8Var = lo8Var2.b;
-                    ko8Var.setAlpha(1.0f);
-                    ko8Var.b = arrayList2.size() - 3;
-                }
-                i4++;
-                if (i5 == 2) {
-                    break;
-                }
+            upperCase = str.toUpperCase();
+        }
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, gl.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = gl.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(gl.M(80.0f), M);
+        }
+        this.h = gl.M(40.0f);
+        setOnClickListener(new ls7(this, (byte) 28));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 80.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
             }
-            frameLayout.setTranslationX((i4 - 1) * hm.L(14.5f));
         }
-        this.w2 = frameLayout;
-        J();
+        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        }
+        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(gl.M(25.0f), gl.M(4.0f), getWidth() - gl.M(25.0f), getHeight() - gl.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ep7.d4, 31);
+        RectF rectF = gl.P;
+        rectF.set(gl.M(10.0f), gl.M(4.0f), getWidth() - gl.M(10.0f), getHeight() - gl.M(4.0f));
+        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), this.a);
+        canvas.save();
+        float M = (((this.f - this.e) / 2.0f) + gl.M(this.n ? 3.0f : 0.0f)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
-    public static void h1(ArrayList arrayList) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
-        }
-        mo8 mo8Var = new mo8(Q, aec.t0, arrayList, Q.getResourceProvider());
-        mo8Var.E2 = true;
-        mo8Var.F2 = true;
-        mo8Var.show();
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    @Override // wn8
-    public final void Z0(int i, View view) {
-        if (i == 0) {
-            view.setOutlineProvider(new yj((byte) 11));
-            view.setClipToOutline(true);
-            asb.h(brb.a7, this.J0, view);
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -hm.L(6.0f);
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
     }
 
-    @Override // wn8
-    public final void a1(qrb qrbVar) {
-        View view = this.w2;
-        ArrayList arrayList = this.L2;
-        qrbVar.addView(view, dve.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
-    }
-
-    @Override // wn8
-    public final void f1(boolean z) {
-        String a0;
-        this.J2[0].setTextSize(1, 20.0f);
-        this.K2.setPadding(hm.L(30.0f), 0, hm.L(30.0f), 0);
-        this.K2.setLineSpacing(hm.L(2.0f), 1.0f);
-        n86 n86Var = this.J2[0];
-        ArrayList arrayList = this.L2;
-        n86Var.setText(nd6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).bottomMargin = hm.L(16.0f);
-        ((ViewGroup.MarginLayoutParams) this.K2.getLayoutParams()).topMargin = hm.L(4.0f);
-        int size = arrayList.size();
-        if (size == 1) {
-            a0 = nd6.a0(null, null, 2131749410, nd6.a0(null, null, 2131749412, nec.k((TLRPC.User) arrayList.get(0), true)));
-        } else if (size == 2) {
-            a0 = nd6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749410, nd6.a0("GiftPremiumUsersTwo", null, 2131749405, nec.k((TLRPC.User) arrayList.get(0), true), nec.k((TLRPC.User) arrayList.get(1), true)));
-        } else if (size != 3) {
-            a0 = nd6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", nd6.a0("GiftPremiumUsersThree", null, 2131749406, nec.k((TLRPC.User) arrayList.get(0), true), nec.k((TLRPC.User) arrayList.get(1), true), nec.k((TLRPC.User) arrayList.get(2), true)));
-        } else {
-            a0 = nd6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749410, nd6.a0("GiftPremiumUsersThree", null, 2131749406, nec.k((TLRPC.User) arrayList.get(0), true), nec.k((TLRPC.User) arrayList.get(1), true), nec.k((TLRPC.User) arrayList.get(2), true)));
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new i08(this, (byte) 13));
+                this.x.addListener(new la8(this, (byte) 17));
+                b00.o(1.5f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
+            }
         }
-        this.K2.setText(hm.S2(a0));
-        this.K2.append("\n");
-        this.K2.append("\n");
-        int size2 = arrayList.size();
-        n86 n86Var2 = this.K2;
-        if (size2 == 1) {
-            n86Var2.append(hm.S2(nd6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749425, nec.k((TLRPC.User) arrayList.get(0), true))));
-        } else {
-            n86Var2.append(hm.S2(nd6.M0(2131749426, "GiftPremiumGiftsSentStatus")));
-        }
-    }
-
-    @Override // wn8
-    public final void g1() {
-        this.a2 = 1;
-        this.b2 = 0;
-        this.e2 = 1;
-        int size = this.S1.size();
-        int i = 1 + size;
-        this.f2 = i;
-        this.a2 = size + 2;
-        this.i2 = i;
     }
 }

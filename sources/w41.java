@@ -1,39 +1,84 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x41 b;
+public class w41 {
+    public View a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public byte e;
+    public Runnable f;
+    public ValueAnimator g;
+    public final float h;
+    public boolean i;
+    public float j;
 
-    public /* synthetic */ w41(x41 x41Var, byte b) {
-        this.a = b;
-        this.b = x41Var;
+    public w41(zy7 zy7Var) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = zy7Var;
+        this.b = 1.5f;
+        this.c = 1.0f;
+        this.d = 2.0f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x41 x41Var = this.b;
-        switch (b) {
-            case 0:
-                x41Var.b();
-                break;
-            case 1:
-                TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
-                int i = x41Var.a;
-                disablepeerconnectedbot.peer = ye7.t1(i).k1(x41Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
-                ye7.t1(i).X3.edit().remove("dialog_botid" + x41Var.s).remove("dialog_boturl" + x41Var.s).remove("dialog_botflags" + x41Var.s).apply();
-                op7.f(i).k(80, Long.valueOf(x41Var.s));
-                y41.a(i).f = false;
-                break;
-            default:
-                m11.u(x41Var.getContext(), x41Var.y);
-                break;
+    public final float a(float f) {
+        return me4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+    }
+
+    public void b() {
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
         }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.i != z) {
+            this.i = z;
+            ValueAnimator valueAnimator = this.g;
+            this.g = null;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
+            this.g = ofFloat;
+            ofFloat.addUpdateListener(new g0(this, (byte) 22));
+            this.g.addListener(new y7((byte) 9, (Object) this, z));
+            boolean z2 = this.i;
+            ValueAnimator valueAnimator2 = this.g;
+            if (z2) {
+                valueAnimator2.setInterpolator(t43.f);
+                this.g.setDuration((long) (this.b * 60.0f));
+                this.g.setStartDelay(0L);
+            } else {
+                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
+                this.g.setDuration((long) (this.c * 350.0f));
+                this.g.setStartDelay(this.e);
+            }
+            this.g.start();
+        }
+    }
+
+    public w41(View view, float f, float f2) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = view;
+        this.c = f;
+        this.b = f;
+        this.d = f2;
+    }
+
+    public w41(View view) {
+        this(view, 1.0f, 5.0f);
     }
 }

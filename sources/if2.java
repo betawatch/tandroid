@@ -1,35 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class if2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ wtb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ uf2 e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class if2 implements mn6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public if2(uf2 uf2Var, wtb wtbVar, float f, boolean z) {
-        this.e = uf2Var;
-        this.b = wtbVar;
-        this.c = f;
-        this.d = z;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((ljb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        uf2 uf2Var = this.e;
-        uf2Var.L1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
-        }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || uf2Var.L1 <= 0.5f) {
+    public final void b() {
+        if (this.c) {
             return;
         }
-        this.a = true;
+        ((ljb) this.d).getClass();
+        this.b = SystemClock.elapsedRealtime();
+        this.c = true;
+    }
+
+    @Override // mn6
+    public final void c(qh8 qh8Var) {
+        if (this.c) {
+            a(g());
+        }
+        this.e = qh8Var;
+    }
+
+    @Override // mn6
+    public final qh8 f() {
+        return (qh8) this.e;
+    }
+
+    @Override // mn6
+    public final long g() {
+        long j = this.a;
+        if (!this.c) {
+            return j;
+        }
+        ((ljb) this.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+        return (((qh8) this.e).a == 1.0f ? xec.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+    }
+
+    @Override // mn6
+    public final boolean h() {
+        return false;
     }
 }

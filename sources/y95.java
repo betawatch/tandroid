@@ -1,36 +1,17 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y95 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ie b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ y95(Object obj, ie ieVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = ieVar;
-        this.c = editTextBoldCursor;
-    }
-
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ie ieVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((ea5) obj).b.l1(null, ieVar, editTextBoldCursor, true);
-                break;
-            default:
-                ((z95) obj).r1.b.l1(null, ieVar, editTextBoldCursor, true);
-                break;
+public final class y95 extends rc5 {
+    @Override // rc5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (gl.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

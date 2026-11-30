@@ -1,33 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class nme implements et7 {
-    public static final nme a = new nme();
-    public static final vb4 b = new vb4("durationMs", b10.n(yqb.p(gqd.class, new bod(1))));
-    public static final vb4 c = new vb4("errorCode", b10.n(yqb.p(gqd.class, new bod(2))));
-    public static final vb4 d = new vb4("isColdCall", b10.n(yqb.p(gqd.class, new bod(3))));
-    public static final vb4 e = new vb4("autoManageModelOnBackground", b10.n(yqb.p(gqd.class, new bod(4))));
-    public static final vb4 f = new vb4("autoManageModelOnLowMemory", b10.n(yqb.p(gqd.class, new bod(5))));
-    public static final vb4 g = new vb4("isNnApiEnabled", b10.n(yqb.p(gqd.class, new bod(6))));
-    public static final vb4 h = new vb4("eventsCount", b10.n(yqb.p(gqd.class, new bod(7))));
-    public static final vb4 i = new vb4("otherErrors", b10.n(yqb.p(gqd.class, new bod(8))));
-    public static final vb4 j = new vb4("remoteConfigValueForAcceleration", b10.n(yqb.p(gqd.class, new bod(9))));
-    public static final vb4 k = new vb4("isAccelerated", b10.n(yqb.p(gqd.class, new bod(10))));
+import sun.misc.Unsafe;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        acf acfVar = (acf) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, acfVar.a);
-        ft7Var.a(c, acfVar.b);
-        ft7Var.a(d, acfVar.c);
-        ft7Var.a(e, null);
-        ft7Var.a(f, null);
-        ft7Var.a(g, null);
-        ft7Var.a(h, null);
-        ft7Var.a(i, null);
-        ft7Var.a(j, null);
-        ft7Var.a(k, null);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class nme extends tcc {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nme(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // tcc
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    }
+
+    @Override // tcc
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    }
+
+    @Override // tcc
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!bne.g) {
+                    bne.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    bne.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!bne.g) {
+                    bne.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    bne.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
+    }
+
+    @Override // tcc
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!bne.g) {
+                    bne.d(obj, j, b);
+                    break;
+                } else {
+                    bne.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!bne.g) {
+                    bne.d(obj, j, b);
+                    break;
+                } else {
+                    bne.c(obj, j, b);
+                    break;
+                }
+        }
+    }
+
+    @Override // tcc
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // tcc
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // tcc
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!bne.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!bne.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return bne.k(obj, j);
     }
 }

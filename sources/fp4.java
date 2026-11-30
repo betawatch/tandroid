@@ -1,11 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class fp4 implements ep4 {
-    public final gp4[] a;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    public fp4(gp4[] gp4VarArr) {
-        this.a = gp4VarArr;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public class fp4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final kqb d;
+
+    public fp4(int i, kqb kqbVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = kqbVar;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = pqb.p1(this.c, pqb.v0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
+        }
+    }
+
+    public fp4(int i) {
+        this(i, null);
     }
 }

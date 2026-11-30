@@ -1,23 +1,16 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class g54 extends rr5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+public final class g54 {
+    public final bz8 a;
 
-    @Override // rr5
-    public final yk6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(xj5.a(a));
-        }
-        return null;
+    public g54(bz8 bz8Var) {
+        bz8Var.getClass();
+        this.a = bz8Var;
     }
 
-    @Override // rr5
-    public final char c() {
-        return '&';
+    public final void a(hca hcaVar) {
+        ((w7c) ((v7c) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new w34("json"), new bv3(this, (byte) 9)).a(p90.a(hcaVar), new wtb((byte) 10));
     }
 }

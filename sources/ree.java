@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class ree implements et7 {
+public final class ree implements us7 {
     public static final ree a = new ree();
-    public static final vb4 b = new vb4("durationMs", b10.n(yqb.q(ksd.class, new crd(1))));
-    public static final vb4 c = new vb4("errorCode", b10.n(yqb.q(ksd.class, new crd(2))));
-    public static final vb4 d = new vb4("isColdCall", b10.n(yqb.q(ksd.class, new crd(3))));
-    public static final vb4 e = new vb4("autoManageModelOnBackground", b10.n(yqb.q(ksd.class, new crd(4))));
-    public static final vb4 f = new vb4("autoManageModelOnLowMemory", b10.n(yqb.q(ksd.class, new crd(5))));
-    public static final vb4 g = new vb4("isNnApiEnabled", b10.n(yqb.q(ksd.class, new crd(6))));
-    public static final vb4 h = new vb4("eventsCount", b10.n(yqb.q(ksd.class, new crd(7))));
-    public static final vb4 i = new vb4("otherErrors", b10.n(yqb.q(ksd.class, new crd(8))));
-    public static final vb4 j = new vb4("remoteConfigValueForAcceleration", b10.n(yqb.q(ksd.class, new crd(9))));
-    public static final vb4 k = new vb4("isAccelerated", b10.n(yqb.q(ksd.class, new crd(10))));
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        lze lzeVar = (lze) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.a(b, lzeVar.a);
-        ft7Var.a(c, lzeVar.b);
-        ft7Var.a(d, lzeVar.c);
-        ft7Var.a(e, lzeVar.d);
-        ft7Var.a(f, lzeVar.e);
-        ft7Var.a(g, null);
-        ft7Var.a(h, null);
-        ft7Var.a(i, null);
-        ft7Var.a(j, null);
-        ft7Var.a(k, null);
+    static {
+        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // u34
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,43 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class va4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class va4 extends dbc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        dbc.h(new va4());
+    public /* synthetic */ va4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ya4 ya4Var = (ya4) view;
-        ya4Var.P = z;
-        ya4Var.setHost(sccVar instanceof wa4 ? (wa4) sccVar : null);
-        ya4Var.o(false, 0.0f);
-        ya4Var.setScrimHidden(false);
-        ya4Var.m((s67) ebcVar.H, (ArrayList) ebcVar.I);
-        ya4Var.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                ab4.j.i(i, iArr[0], 0, false);
+                break;
+            case 1:
+                gl.d3(new va4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    ab4.a(ab4.j.i(i, i2, 0, false));
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // dbc
-    public final boolean c(ebc ebcVar, ebc ebcVar2) {
-        return ebcVar.H == ebcVar2.H && Objects.equals(ebcVar.I, ebcVar2.I) && ebcVar.j == ebcVar2.j;
-    }
-
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new ya4(i, wqbVar, context);
-    }
-
-    @Override // dbc
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        return ebcVar.d == ebcVar2.d && ebcVar.C == ebcVar2.C;
+    public /* synthetic */ va4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

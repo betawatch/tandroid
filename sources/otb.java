@@ -1,633 +1,208 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class otb extends t99 {
-    public final Context c;
-    public final ArrayList d;
-    public final boolean e;
-    public final /* synthetic */ stb f;
+public final class otb {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public Drawable d;
+    public Drawable e;
+    public final /* synthetic */ ptb f;
 
-    public otb(stb stbVar, Context context) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        int i18;
-        mtb mtbVar;
-        int i19;
-        int i20;
-        int i21;
-        int i22;
-        int i23;
-        int i24;
-        int i25;
-        int i26;
-        this.f = stbVar;
-        byte b = stbVar.b;
-        boolean z = b == 0 && Utilities.b.nextInt(100) <= 1;
-        this.e = z;
-        this.c = context;
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-        int i27 = currentTimeMillis - 3600;
-        if (b == 2) {
-            if (stbVar.L1 >= 0) {
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                if (stbVar.D1 instanceof ezc) {
-                    tL_message.message = nd6.M0(2131753708, null);
-                } else {
-                    tL_message.message = nd6.M0(2131753700, null);
-                }
-                tL_message.date = currentTimeMillis - 3540;
-                tL_message.dialog_id = 1L;
-                tL_message.flags = op7.h4;
-                tL_message.id = 1;
-                tL_message.media = new TLRPC.TL_messageMediaEmpty();
-                tL_message.out = true;
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_message.from_id = tL_peerUser;
-                i24 = ((e) stbVar).currentAccount;
-                tL_peerUser.user_id = aec.h(i24).e();
-                TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
-                tL_message.peer_id = tL_peerUser2;
-                i25 = ((e) stbVar).currentAccount;
-                tL_peerUser2.user_id = aec.h(i25).e();
-                i26 = ((e) stbVar).currentAccount;
-                ltb ltbVar = new ltb(i26, tL_message, true, false);
-                ltbVar.T = 1L;
-                ltbVar.S1 = false;
-                arrayList.add(ltbVar);
-            }
-            TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
-            TLRPC.Chat N0 = stbVar.L1 < 0 ? stbVar.getMessagesController().N0(Long.valueOf(-stbVar.L1)) : null;
-            if (N0 != null) {
-                tL_message2.message = nd6.M0(2131752398, null);
-                TLRPC.TL_message tL_message3 = new TLRPC.TL_message();
-                tL_message3.message = nd6.M0(2131752396, null);
-                i23 = ((e) stbVar).currentAccount;
-                mtb mtbVar2 = new mtb(i23, tL_message3, true, false);
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_message2.from_id = tL_peerChannel;
-                tL_peerChannel.channel_id = N0.id;
-                TLRPC.TL_peerChannel tL_peerChannel2 = new TLRPC.TL_peerChannel();
-                tL_message2.peer_id = tL_peerChannel2;
-                tL_peerChannel2.channel_id = N0.id;
-                mtbVar = mtbVar2;
-            } else {
-                if (stbVar.L1 != 0) {
-                    tL_message2.message = nd6.M0(2131753707, null);
-                } else if (stbVar.D1 instanceof ezc) {
-                    tL_message2.message = nd6.M0(2131753709, null);
-                } else {
-                    tL_message2.message = nd6.M0(2131753701, null);
-                }
-                tL_message2.from_id = new TLRPC.TL_peerUser();
-                TLRPC.TL_peerUser tL_peerUser3 = new TLRPC.TL_peerUser();
-                tL_message2.peer_id = tL_peerUser3;
-                i18 = ((e) stbVar).currentAccount;
-                tL_peerUser3.user_id = aec.h(i18).e();
-                mtbVar = null;
-            }
-            int i28 = currentTimeMillis - 3540;
-            tL_message2.date = i28;
-            tL_message2.dialog_id = 1L;
-            tL_message2.flags = op7.n4;
-            tL_message2.id = 1;
-            tL_message2.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message2.out = false;
-            i19 = ((e) stbVar).currentAccount;
-            ntb ntbVar = new ntb(i19, tL_message2, mtbVar, true, false);
-            if (mtbVar != null) {
-                ntbVar.D0 = nd6.M0(2131752397, null);
-            }
-            ntbVar.T = 1L;
-            ntbVar.S1 = false;
-            arrayList.add(ntbVar);
-            if (stbVar.L1 == 0 || stbVar.s0 != null) {
-                return;
-            }
-            TLRPC.User Y1 = stbVar.getMessagesController().Y1(Long.valueOf(stbVar.L1));
-            TLRPC.TL_message tL_message4 = new TLRPC.TL_message();
-            tL_message4.message = "";
-            i20 = ((e) stbVar).currentAccount;
-            s67 s67Var = new s67(i20, tL_message4, true, false);
-            s67Var.T = 1L;
-            s67Var.U = 5;
-            arrayList.add(s67Var);
-            TLRPC.TL_message tL_message5 = new TLRPC.TL_message();
-            if (Y1 != null) {
-                tL_message5.message = nd6.a0(null, null, 2131752176, nec.k(Y1, true));
-            } else {
-                tL_message5.message = nd6.M0(2131752399, null);
-            }
-            tL_message5.date = i28;
-            tL_message5.dialog_id = 1L;
-            tL_message5.flags = op7.n4;
-            tL_message5.from_id = new TLRPC.TL_peerUser();
-            tL_message5.id = 1;
-            tL_message5.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message5.out = false;
-            TLRPC.TL_peerUser tL_peerUser4 = new TLRPC.TL_peerUser();
-            tL_message5.peer_id = tL_peerUser4;
-            i21 = ((e) stbVar).currentAccount;
-            tL_peerUser4.user_id = aec.h(i21).e();
-            i22 = ((e) stbVar).currentAccount;
-            s67 s67Var2 = new s67(i22, tL_message5, true, false);
-            s67Var2.T = 1L;
-            s67Var2.S1 = false;
-            s67Var2.U = 1;
-            arrayList.add(s67Var2);
-            return;
-        }
-        boolean z2 = z;
-        if (b == 1) {
-            TLRPC.TL_message tL_message6 = new TLRPC.TL_message();
-            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-            tL_message6.media = tL_messageMediaDocument;
-            tL_messageMediaDocument.document = new TLRPC.TL_document();
-            TLRPC.Document document = tL_message6.media.document;
-            document.mime_type = "audio/mp3";
-            document.file_reference = new byte[0];
-            document.id = -2147483648L;
-            document.size = 2621440L;
-            document.dc_id = TLObject.FLAG_31;
-            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
-            tL_documentAttributeFilename.file_name = nd6.M0(2131747975, null).concat(".mp3");
-            tL_message6.media.document.attributes.add(tL_documentAttributeFilename);
-            int i29 = currentTimeMillis - 3540;
-            tL_message6.date = i29;
-            tL_message6.dialog_id = 1L;
-            tL_message6.flags = op7.h4;
-            TLRPC.TL_peerUser tL_peerUser5 = new TLRPC.TL_peerUser();
-            tL_message6.from_id = tL_peerUser5;
-            tL_peerUser5.user_id = aec.h(aec.t0).e();
-            tL_message6.id = 1;
-            tL_message6.out = true;
-            TLRPC.TL_peerUser tL_peerUser6 = new TLRPC.TL_peerUser();
-            tL_message6.peer_id = tL_peerUser6;
-            tL_peerUser6.user_id = 0L;
-            s67 s67Var3 = new s67(aec.t0, tL_message6, true, false);
-            boolean z3 = f21.a;
-            TLRPC.TL_message tL_message7 = new TLRPC.TL_message();
-            String M0 = nd6.M0(2131747978, null);
-            StringBuilder sb = new StringBuilder(M0);
-            int indexOf = M0.indexOf(42);
-            int lastIndexOf = M0.lastIndexOf(42);
-            if (indexOf != -1 && lastIndexOf != -1) {
-                sb.replace(lastIndexOf, lastIndexOf + 1, "");
-                sb.replace(indexOf, indexOf + 1, "");
-                TLRPC.TL_messageEntityTextUrl tL_messageEntityTextUrl = new TLRPC.TL_messageEntityTextUrl();
-                tL_messageEntityTextUrl.offset = indexOf;
-                tL_messageEntityTextUrl.length = (lastIndexOf - indexOf) - 1;
-                tL_messageEntityTextUrl.url = "https://telegram.org";
-                tL_message7.entities.add(tL_messageEntityTextUrl);
-            }
-            tL_message7.message = sb.toString();
-            tL_message7.date = currentTimeMillis - 2640;
-            tL_message7.dialog_id = 1L;
-            tL_message7.flags = op7.h4;
-            TLRPC.TL_peerUser tL_peerUser7 = new TLRPC.TL_peerUser();
-            tL_message7.from_id = tL_peerUser7;
-            tL_peerUser7.user_id = aec.h(aec.t0).e();
-            tL_message7.id = 1;
-            tL_message7.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message7.out = true;
-            TLRPC.TL_peerUser tL_peerUser8 = new TLRPC.TL_peerUser();
-            tL_message7.peer_id = tL_peerUser8;
-            tL_peerUser8.user_id = 0L;
-            s67 s67Var4 = new s67(aec.t0, tL_message7, true, false);
-            s67Var4.S1 = false;
-            s67Var4.T = 1L;
-            arrayList.add(s67Var4);
-            TLRPC.TL_message tL_message8 = new TLRPC.TL_message();
-            tL_message8.message = nd6.M0(2131747979, null);
-            tL_message8.date = i29;
-            tL_message8.dialog_id = 1L;
-            tL_message8.flags = op7.n4;
-            tL_message8.from_id = new TLRPC.TL_peerUser();
-            tL_message8.id = 1;
-            TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-            tL_message8.reply_to = tL_messageReplyHeader;
-            tL_messageReplyHeader.flags |= 16;
-            tL_messageReplyHeader.reply_to_msg_id = 5;
-            tL_message8.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message8.out = false;
-            TLRPC.TL_peerUser tL_peerUser9 = new TLRPC.TL_peerUser();
-            tL_message8.peer_id = tL_peerUser9;
-            tL_peerUser9.user_id = aec.h(aec.t0).e();
-            s67 s67Var5 = new s67(aec.t0, tL_message8, true, false);
-            s67Var5.D0 = nd6.M0(2131747977, null);
-            s67Var4.D0 = "Test User";
-            s67Var5.T = 1L;
-            s67Var5.S1 = false;
-            s67Var5.C = s67Var3;
-            s67Var4.C = s67Var5;
-            arrayList.add(s67Var5);
-            arrayList.add(s67Var3);
-            TLRPC.TL_message tL_message9 = new TLRPC.TL_message();
-            tL_message9.date = currentTimeMillis - 3480;
-            tL_message9.dialog_id = 1L;
-            tL_message9.flags = op7.h4;
-            tL_message9.out = false;
-            tL_message9.from_id = new TLRPC.TL_peerUser();
-            tL_message9.id = 1;
-            TLRPC.TL_messageMediaDocument tL_messageMediaDocument2 = new TLRPC.TL_messageMediaDocument();
-            tL_message9.media = tL_messageMediaDocument2;
-            tL_messageMediaDocument2.flags |= 3;
-            tL_messageMediaDocument2.document = new TLRPC.TL_document();
-            TLRPC.Document document2 = tL_message9.media.document;
-            document2.mime_type = "audio/ogg";
-            document2.file_reference = new byte[0];
-            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-            tL_documentAttributeAudio.flags = 1028;
-            tL_documentAttributeAudio.duration = 3.0d;
-            tL_documentAttributeAudio.voice = true;
-            tL_documentAttributeAudio.waveform = new byte[]{0, 4, 17, -50, -93, 86, -103, -45, -12, -26, 63, -25, -3, 109, -114, -54, -4, -1, -1, -1, -1, -29, -1, -1, -25, -1, -1, -97, -43, 57, -57, -108, 1, -91, -4, -47, 21, 99, 10, 97, 43, 45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
-            tL_message9.media.document.attributes.add(tL_documentAttributeAudio);
-            tL_message9.out = true;
-            TLRPC.TL_peerUser tL_peerUser10 = new TLRPC.TL_peerUser();
-            tL_message9.peer_id = tL_peerUser10;
-            tL_peerUser10.user_id = 0L;
-            i17 = ((e) stbVar).currentAccount;
-            s67 s67Var6 = new s67(i17, tL_message9, true, false);
-            s67Var6.i0 = 1;
-            s67Var6.b0 = 0.3f;
-            s67Var6.E0 = true;
-            arrayList.add(s67Var6);
-            return;
-        }
-        if (z2) {
-            TLRPC.TL_user tL_user = new TLRPC.TL_user();
-            tL_user.id = 2147483647L;
-            tL_user.first_name = "Me";
-            TLRPC.TL_user tL_user2 = new TLRPC.TL_user();
-            tL_user2.id = 2147483646L;
-            tL_user2.first_name = "Serj";
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(tL_user);
-            arrayList2.add(tL_user2);
-            i13 = ((e) stbVar).currentAccount;
-            ye7.t1(i13).k4(arrayList2, true);
-            TLRPC.TL_message tL_message10 = new TLRPC.TL_message();
-            tL_message10.message = "Guess why Half-Life 3 was never released.";
-            int i30 = currentTimeMillis - 2640;
-            tL_message10.date = i30;
-            tL_message10.dialog_id = -1L;
-            tL_message10.flags = op7.h4;
-            tL_message10.id = 2147483646;
-            tL_message10.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message10.out = false;
-            TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-            tL_message10.peer_id = tL_peerChat;
-            tL_peerChat.chat_id = 1L;
-            TLRPC.TL_peerUser tL_peerUser11 = new TLRPC.TL_peerUser();
-            tL_message10.from_id = tL_peerUser11;
-            tL_peerUser11.user_id = tL_user2.id;
-            i14 = ((e) stbVar).currentAccount;
-            arrayList.add(new s67(i14, tL_message10, true, false));
-            TLRPC.TL_message tL_message11 = new TLRPC.TL_message();
-            tL_message11.message = "No.\nAnd every unnecessary ping of the dev delays the release for 10 days.\nEvery request for ETA delays the release for 2 weeks.";
-            tL_message11.date = i30;
-            tL_message11.dialog_id = -1L;
-            tL_message11.flags = op7.h4;
-            tL_message11.id = 1;
-            tL_message11.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message11.out = false;
-            TLRPC.TL_peerChat tL_peerChat2 = new TLRPC.TL_peerChat();
-            tL_message11.peer_id = tL_peerChat2;
-            tL_peerChat2.chat_id = 1L;
-            TLRPC.TL_peerUser tL_peerUser12 = new TLRPC.TL_peerUser();
-            tL_message11.from_id = tL_peerUser12;
-            tL_peerUser12.user_id = tL_user2.id;
-            i15 = ((e) stbVar).currentAccount;
-            arrayList.add(new s67(i15, tL_message11, true, false));
-            TLRPC.TL_message tL_message12 = new TLRPC.TL_message();
-            tL_message12.message = "Is source code for Android coming anytime soon?";
-            tL_message12.date = currentTimeMillis - 3000;
-            tL_message12.dialog_id = -1L;
-            tL_message12.flags = op7.h4;
-            tL_message12.id = 1;
-            tL_message12.media = new TLRPC.TL_messageMediaEmpty();
-            tL_message12.out = false;
-            TLRPC.TL_peerChat tL_peerChat3 = new TLRPC.TL_peerChat();
-            tL_message12.peer_id = tL_peerChat3;
-            tL_peerChat3.chat_id = 1L;
-            TLRPC.TL_peerUser tL_peerUser13 = new TLRPC.TL_peerUser();
-            tL_message12.from_id = tL_peerUser13;
-            tL_peerUser13.user_id = tL_user.id;
-            i16 = ((e) stbVar).currentAccount;
-            arrayList.add(new s67(i16, tL_message12, true, false));
-            return;
-        }
-        TLRPC.TL_message tL_message13 = new TLRPC.TL_message();
-        tL_message13.message = nd6.M0(2131743776, null);
-        int i31 = currentTimeMillis - 3540;
-        tL_message13.date = i31;
-        tL_message13.dialog_id = 1L;
-        tL_message13.flags = op7.h4;
-        TLRPC.TL_peerUser tL_peerUser14 = new TLRPC.TL_peerUser();
-        tL_message13.from_id = tL_peerUser14;
-        i = ((e) stbVar).currentAccount;
-        tL_peerUser14.user_id = aec.h(i).e();
-        tL_message13.id = 1;
-        tL_message13.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message13.out = true;
-        TLRPC.TL_peerUser tL_peerUser15 = new TLRPC.TL_peerUser();
-        tL_message13.peer_id = tL_peerUser15;
-        tL_peerUser15.user_id = 0L;
-        i2 = ((e) stbVar).currentAccount;
-        s67 s67Var7 = new s67(i2, tL_message13, true, false);
-        TLRPC.TL_message tL_message14 = new TLRPC.TL_message();
-        tL_message14.message = nd6.M0(2131743775, null);
-        tL_message14.date = currentTimeMillis - 2640;
-        tL_message14.dialog_id = 1L;
-        tL_message14.flags = op7.h4;
-        TLRPC.TL_peerUser tL_peerUser16 = new TLRPC.TL_peerUser();
-        tL_message14.from_id = tL_peerUser16;
-        i3 = ((e) stbVar).currentAccount;
-        tL_peerUser16.user_id = aec.h(i3).e();
-        tL_message14.id = 1;
-        tL_message14.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message14.out = true;
-        TLRPC.TL_peerUser tL_peerUser17 = new TLRPC.TL_peerUser();
-        tL_message14.peer_id = tL_peerUser17;
-        tL_peerUser17.user_id = 0L;
-        i4 = ((e) stbVar).currentAccount;
-        arrayList.add(new s67(i4, tL_message14, true, false));
-        TLRPC.TL_message tL_message15 = new TLRPC.TL_message();
-        tL_message15.date = currentTimeMillis - 3470;
-        tL_message15.dialog_id = 1L;
-        tL_message15.flags = op7.h4;
-        tL_message15.from_id = new TLRPC.TL_peerUser();
-        tL_message15.id = 5;
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument3 = new TLRPC.TL_messageMediaDocument();
-        tL_message15.media = tL_messageMediaDocument3;
-        tL_messageMediaDocument3.flags |= 3;
-        tL_messageMediaDocument3.document = new TLRPC.TL_document();
-        TLRPC.Document document3 = tL_message15.media.document;
-        document3.mime_type = "audio/mp4";
-        document3.file_reference = new byte[0];
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
-        tL_documentAttributeAudio2.duration = 243.0d;
-        tL_documentAttributeAudio2.performer = nd6.M0(2131743771, null);
-        tL_documentAttributeAudio2.title = nd6.M0(2131743770, null);
-        tL_message15.media.document.attributes.add(tL_documentAttributeAudio2);
-        tL_message15.out = false;
-        TLRPC.TL_peerUser tL_peerUser18 = new TLRPC.TL_peerUser();
-        tL_message15.peer_id = tL_peerUser18;
-        i5 = ((e) stbVar).currentAccount;
-        tL_peerUser18.user_id = aec.h(i5).e();
-        i6 = ((e) stbVar).currentAccount;
-        arrayList.add(new s67(i6, tL_message15, true, false));
-        TLRPC.TL_message tL_message16 = new TLRPC.TL_message();
-        tL_message16.message = nd6.M0(2131743774, null);
-        tL_message16.date = i31;
-        tL_message16.dialog_id = 1L;
-        tL_message16.flags = op7.n4;
-        tL_message16.from_id = new TLRPC.TL_peerUser();
-        tL_message16.id = 1;
-        TLRPC.TL_messageReplyHeader tL_messageReplyHeader2 = new TLRPC.TL_messageReplyHeader();
-        tL_message16.reply_to = tL_messageReplyHeader2;
-        tL_messageReplyHeader2.flags |= 16;
-        tL_messageReplyHeader2.reply_to_msg_id = 5;
-        tL_message16.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message16.out = false;
-        TLRPC.TL_peerUser tL_peerUser19 = new TLRPC.TL_peerUser();
-        tL_message16.peer_id = tL_peerUser19;
-        i7 = ((e) stbVar).currentAccount;
-        tL_peerUser19.user_id = aec.h(i7).e();
-        i8 = ((e) stbVar).currentAccount;
-        s67 s67Var8 = new s67(i8, tL_message16, true, false);
-        s67Var8.D0 = nd6.M0(2131743773, null);
-        s67Var8.C = s67Var7;
-        arrayList.add(s67Var8);
-        TLRPC.TL_message tL_message17 = new TLRPC.TL_message();
-        tL_message17.date = currentTimeMillis - 3480;
-        tL_message17.dialog_id = 1L;
-        tL_message17.flags = op7.h4;
-        TLRPC.TL_peerUser tL_peerUser20 = new TLRPC.TL_peerUser();
-        tL_message17.from_id = tL_peerUser20;
-        i9 = ((e) stbVar).currentAccount;
-        tL_peerUser20.user_id = aec.h(i9).e();
-        tL_message17.id = 1;
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument4 = new TLRPC.TL_messageMediaDocument();
-        tL_message17.media = tL_messageMediaDocument4;
-        tL_messageMediaDocument4.flags |= 3;
-        tL_messageMediaDocument4.document = new TLRPC.TL_document();
-        TLRPC.Document document4 = tL_message17.media.document;
-        document4.mime_type = "audio/ogg";
-        document4.file_reference = new byte[0];
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio3 = new TLRPC.TL_documentAttributeAudio();
-        tL_documentAttributeAudio3.flags = 1028;
-        tL_documentAttributeAudio3.duration = 3.0d;
-        tL_documentAttributeAudio3.voice = true;
-        tL_documentAttributeAudio3.waveform = new byte[]{0, 4, 17, -50, -93, 86, -103, -45, -12, -26, 63, -25, -3, 109, -114, -54, -4, -1, -1, -1, -1, -29, -1, -1, -25, -1, -1, -97, -43, 57, -57, -108, 1, -91, -4, -47, 21, 99, 10, 97, 43, 45, 115, -112, -77, 51, -63, 66, 40, 34, -122, -116, 48, -124, 16, 66, -120, 16, 68, 16, 33, 4, 1};
-        tL_message17.media.document.attributes.add(tL_documentAttributeAudio3);
-        tL_message17.out = true;
-        TLRPC.TL_peerUser tL_peerUser21 = new TLRPC.TL_peerUser();
-        tL_message17.peer_id = tL_peerUser21;
-        tL_peerUser21.user_id = 0L;
-        i10 = ((e) stbVar).currentAccount;
-        s67 s67Var9 = new s67(i10, tL_message17, true, false);
-        s67Var9.i0 = 1;
-        s67Var9.b0 = 0.3f;
-        s67Var9.E0 = true;
-        arrayList.add(s67Var9);
-        arrayList.add(s67Var7);
-        TLRPC.TL_message tL_message18 = new TLRPC.TL_message();
-        tL_message18.date = currentTimeMillis - 3590;
-        tL_message18.dialog_id = 1L;
-        tL_message18.flags = op7.f4;
-        tL_message18.from_id = new TLRPC.TL_peerUser();
-        tL_message18.id = 1;
-        TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = new TLRPC.TL_messageMediaPhoto();
-        tL_message18.media = tL_messageMediaPhoto;
-        tL_messageMediaPhoto.flags |= 3;
-        tL_messageMediaPhoto.photo = new TLRPC.TL_photo();
-        TLRPC.Photo photo = tL_message18.media.photo;
-        photo.file_reference = new byte[0];
-        photo.has_stickers = false;
-        photo.id = 1L;
-        photo.access_hash = 0L;
-        photo.date = i27;
-        TLRPC.TL_photoSize tL_photoSize = new TLRPC.TL_photoSize();
-        tL_photoSize.size = 0;
-        tL_photoSize.w = 500;
-        tL_photoSize.h = op7.Y4;
-        tL_photoSize.type = "s";
-        tL_photoSize.location = new TLRPC.TL_fileLocationUnavailable();
-        tL_message18.media.photo.sizes.add(tL_photoSize);
-        tL_message18.message = nd6.M0(2131743772, null);
-        tL_message18.out = false;
-        TLRPC.TL_peerUser tL_peerUser22 = new TLRPC.TL_peerUser();
-        tL_message18.peer_id = tL_peerUser22;
-        i11 = ((e) stbVar).currentAccount;
-        tL_peerUser22.user_id = aec.h(i11).e();
-        i12 = ((e) stbVar).currentAccount;
-        s67 s67Var10 = new s67(i12, tL_message18, true, false);
-        s67Var10.E0 = true;
-        arrayList.add(s67Var10);
+    public otb(ptb ptbVar) {
+        this.f = ptbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
     }
 
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        return false;
-    }
-
-    public final boolean E() {
-        stb stbVar = this.f;
-        byte b = stbVar.b;
-        if (stbVar.B0 == null || b != 1 || stbVar.n != 3 || stbVar.w.g == 0) {
-            if (stbVar.A0 == null) {
-                return false;
-            }
-            if (b != 2 && (b != 1 || stbVar.n != 2)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // aa9
-    public final int b() {
-        int size = this.d.size();
-        return E() ? size + 1 : size;
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        if (E()) {
-            if (i == 0) {
-                return this.f.n == 3 ? 3 : 2;
-            }
-            i--;
-        }
-        if (i < 0) {
-            return 4;
-        }
-        ArrayList arrayList = this.d;
-        if (i < arrayList.size()) {
-            return ((s67) arrayList.get(i)).U;
-        }
-        return 4;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        boolean z;
-        boolean z2;
-        int i2 = xa9Var.f;
-        if (i2 == 2 || i2 == 3) {
-            return;
-        }
-        if (E()) {
-            i--;
-        }
-        ArrayList arrayList = this.d;
-        s67 s67Var = (s67) arrayList.get(i);
-        View view = xa9Var.a;
-        boolean z3 = view instanceof bd2;
-        stb stbVar = this.f;
-        if (!z3) {
-            if (view instanceof dm1) {
-                dm1 dm1Var = (dm1) view;
-                dm1Var.setMessageObject(s67Var);
-                dm1Var.setAlpha(1.0f);
-                stbVar.X0();
-                return;
-            }
-            return;
-        }
-        bd2 bd2Var = (bd2) view;
-        bd2Var.f6 = false;
-        int i3 = i - 1;
-        int d = d(i3);
-        int i4 = i + 1;
-        int d2 = d(i4);
-        if (!(s67Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == xa9Var.f) {
-            s67 s67Var2 = (s67) arrayList.get(i3);
-            if (s67Var2.O3() == s67Var.O3() && Math.abs(s67Var2.k.date - s67Var.k.date) <= 300) {
-                z = true;
-                if (d2 == xa9Var.f || i4 >= arrayList.size()) {
-                    z2 = false;
-                } else {
-                    s67 s67Var3 = (s67) arrayList.get(i4);
-                    z2 = !(s67Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && s67Var3.O3() == s67Var.O3() && Math.abs(s67Var3.k.date - s67Var.k.date) <= 300;
-                }
-                bd2Var.f6 = !this.e || stbVar.L1 < 0;
-                bd2Var.setFullyDraw(true);
-                bd2Var.z3(s67Var, null, z, z2, false, false);
-            }
-        }
-        z = false;
-        if (d2 == xa9Var.f) {
-        }
-        z2 = false;
-        bd2Var.f6 = !this.e || stbVar.L1 < 0;
-        bd2Var.setFullyDraw(true);
-        bd2Var.z3(s67Var, null, z, z2, false, false);
-    }
-
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        xt8 xt8Var;
-        View view;
-        int i2;
-        stb stbVar = this.f;
-        if (i == 0) {
-            i2 = ((e) stbVar).currentAccount;
-            bd2 bd2Var = new bd2(this.c, i2, false, null, new ge(this, (byte) 4));
-            bd2Var.setDelegate(new iaf((byte) 27));
-            view = bd2Var;
+    public final void a(Canvas canvas, float f) {
+        float f2;
+        float f3;
+        float f4;
+        StaticLayout noThemeStaticLayout;
+        float f5;
+        float f6;
+        float f7;
+        byte b;
+        ptb ptbVar = this.f;
+        ImageReceiver imageReceiver = ptbVar.Q;
+        float f8 = ptbVar.e;
+        y47 y47Var = ptbVar.T;
+        y47 y47Var2 = ptbVar.S;
+        float f9 = ptbVar.d;
+        float f10 = ptbVar.c;
+        byte b2 = ptbVar.L;
+        RectF rectF = ptbVar.w;
+        if (ptbVar.a0 || ptbVar.E != null) {
+            we2 we2Var = ptbVar.H;
+            f2 = 255.0f;
+            int v0 = ptbVar.H.a.l() ? pqb.v0(pqb.Fi, ptbVar.y) : ((mz3) we2Var.a.f.get(we2Var.c)).j;
+            Paint paint = this.a;
+            paint.setColor(v0);
+            paint.setAlpha((int) (ptbVar.N * f * 255.0f));
+            f3 = 4.0f;
+            f4 = 0.5f;
+            float A = me4.A(1.0f, ptbVar.N, gl.M(4.0f), paint.getStrokeWidth() * 0.5f);
+            rectF.set(A, A, ptbVar.getWidth() - A, ptbVar.getHeight() - A);
+            float f11 = ptbVar.a;
+            canvas.drawRoundRect(rectF, f11, f11, paint);
         } else {
-            Context context = this.c;
-            if (i == 1) {
-                dm1 dm1Var = new dm1(stbVar.a, context, false);
-                dm1Var.setDelegate(new odf((byte) 27));
-                view = dm1Var;
-            } else {
-                if (i == 2) {
-                    if (stbVar.A0.getParent() != null) {
-                        ((ViewGroup) stbVar.A0.getParent()).removeView(stbVar.A0);
-                    }
-                    xt8Var = new xt8(context, (byte) 15);
-                    xt8Var.addView(stbVar.A0, dve.e(-1, 76, 17));
-                } else if (i == 5) {
-                    view = new w72(stbVar.getParentActivity(), (byte) 28);
-                } else {
-                    if (stbVar.B0.getParent() != null) {
-                        ((ViewGroup) stbVar.B0.getParent()).removeView(stbVar.B0);
-                    }
-                    xt8Var = new xt8(context, (byte) 16);
-                    xt8Var.addView(stbVar.B0, dve.e(-1, 76, 17));
-                }
-                view = xt8Var;
-            }
+            f4 = 0.5f;
+            f2 = 255.0f;
+            f3 = 4.0f;
         }
-        return ow6.h(view, view, -1, -2);
+        int i = (int) (f * f2);
+        Paint paint2 = this.b;
+        paint2.setAlpha(i);
+        Paint paint3 = this.c;
+        paint3.setAlpha(i);
+        rectF.set(f10, f10, ptbVar.getWidth() - f10, ptbVar.getHeight() - f10);
+        nz3 nz3Var = ptbVar.H.a;
+        if (nz3Var != null) {
+            if (!nz3Var.l()) {
+                if (b2 != 4) {
+                    if (b2 == 2) {
+                        ptbVar.H.getClass();
+                        return;
+                    }
+                    float M = gl.M(8.0f) + f10;
+                    float M2 = gl.M(b2 == 3 ? 5.0f : 22.0f) + f10;
+                    if (b2 == 0 || b2 == 3) {
+                        f5 = f8;
+                        rectF.set(M2, M, ((b2 == 3 ? 1.2f : 1.0f) * f5) + M2, M + f9);
+                    } else {
+                        M = 0.12f * ptbVar.getMeasuredHeight();
+                        f5 = f8;
+                        rectF.set(ptbVar.getMeasuredWidth() - (ptbVar.getMeasuredWidth() * 0.65f), M, ptbVar.getMeasuredWidth() - (ptbVar.getMeasuredWidth() * 0.1f), ptbVar.getMeasuredHeight() * 0.32f);
+                    }
+                    if (b2 == 3) {
+                        paint2 = paint3;
+                    }
+                    if (b2 == 0 || b2 == 3) {
+                        f6 = f9;
+                        f7 = 2.0f;
+                        canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
+                    } else {
+                        f7 = 2.0f;
+                        f6 = f9;
+                        y47Var2.setBounds((int) rectF.left, ((int) rectF.top) - gl.M(2.0f), gl.M(f3) + ((int) rectF.right), gl.M(2.0f) + ((int) rectF.bottom));
+                        y47Var2.Q = (int) (rectF.height() * f4);
+                        y47Var2.c(canvas, paint2);
+                    }
+                    if (b2 == 0 || b2 == 3) {
+                        float M3 = f10 + gl.M(5.0f);
+                        float M4 = f6 + gl.M(f3) + M;
+                        b = 3;
+                        rectF.set(M3, M4, (f5 * (b2 == 3 ? 0.8f : 1.0f)) + M3, M4 + f6);
+                    } else {
+                        rectF.set(ptbVar.getMeasuredWidth() * 0.1f, ptbVar.getMeasuredHeight() * 0.35f, ptbVar.getMeasuredWidth() * 0.65f, ptbVar.getMeasuredHeight() * 0.55f);
+                        b = 3;
+                    }
+                    if (b2 != 0 && b2 != b) {
+                        y47Var.setBounds(((int) rectF.left) - gl.M(f3), ((int) rectF.top) - gl.M(f7), (int) rectF.right, gl.M(f7) + ((int) rectF.bottom));
+                        y47Var.Q = (int) (rectF.height() * f4);
+                        y47Var.c(canvas, paint3);
+                        return;
+                    }
+                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
+                    if (ptbVar.V != 0) {
+                        float centerY = rectF.centerY();
+                        float height = (rectF.height() / f7) + rectF.left;
+                        float height2 = rectF.right - (rectF.height() / f7);
+                        rectF.set(height - gl.M(8.0f), centerY - gl.M(8.0f), height + gl.M(8.0f), gl.M(8.0f) + centerY);
+                        imageReceiver.k0(rectF);
+                        imageReceiver.h(canvas, null);
+                        Drawable drawable = this.e;
+                        if (drawable == null) {
+                            drawable = ptbVar.getContext().getDrawable(R.drawable.mini_replace_16).mutate();
+                            this.e = drawable;
+                        }
+                        int i2 = (int) height2;
+                        int i3 = (int) centerY;
+                        drawable.setBounds(i2 - gl.M(8.0f), i3 - gl.M(8.0f), gl.M(8.0f) + i2, gl.M(8.0f) + i3);
+                        this.e.draw(canvas);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            ptbVar.H.a.getClass();
+        }
+        if (ptbVar.U == null) {
+            float f12 = ptbVar.b;
+            canvas.drawRoundRect(rectF, f12, f12, ptbVar.s);
+            canvas.save();
+            noThemeStaticLayout = ptbVar.getNoThemeStaticLayout();
+            canvas.translate((ptbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, gl.M(18.0f));
+            noThemeStaticLayout.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void b(Canvas canvas, float f) {
+        nz3 nz3Var;
+        Path path;
+        int[] iArr;
+        int i;
+        ptb ptbVar = this.f;
+        float f2 = ptbVar.b;
+        Paint paint = ptbVar.r;
+        if (this.d == null) {
+            we2 we2Var = ptbVar.H;
+            if (we2Var == null || (nz3Var = we2Var.a) == null || !nz3Var.l() || ptbVar.O == null) {
+                canvas.drawRoundRect(ptbVar.w, f2, f2, ptbVar.s);
+                return;
+            }
+            return;
+        }
+        canvas.save();
+        path = ptbVar.x;
+        canvas.clipPath(path);
+        Drawable drawable = this.d;
+        if (drawable instanceof BitmapDrawable) {
+            float intrinsicWidth = drawable.getIntrinsicWidth();
+            float intrinsicHeight = this.d.getIntrinsicHeight();
+            if (intrinsicWidth / intrinsicHeight > ptbVar.getWidth() / ptbVar.getHeight()) {
+                int width = (int) ((ptbVar.getWidth() * intrinsicHeight) / intrinsicWidth);
+                int width2 = (width - ptbVar.getWidth()) / 2;
+                this.d.setBounds(width2, 0, width + width2, ptbVar.getHeight());
+            } else {
+                int height = (int) ((ptbVar.getHeight() * intrinsicHeight) / intrinsicWidth);
+                int height2 = (ptbVar.getHeight() - height) / 2;
+                this.d.setBounds(0, height2, ptbVar.getWidth(), height + height2);
+            }
+        } else {
+            drawable.setBounds(0, 0, ptbVar.getWidth(), ptbVar.getHeight());
+        }
+        this.d.setAlpha((int) (255.0f * f));
+        this.d.draw(canvas);
+        Drawable drawable2 = this.d;
+        if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof pi7) && (i = (iArr = ((pi7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) (alpha * f));
+            float f3 = ptbVar.c;
+            RectF rectF = gl.P;
+            rectF.set(f3, f3, ptbVar.getWidth() - f3, ptbVar.getHeight() - f3);
+            canvas.drawRoundRect(rectF, f2, f2, paint);
+            paint.setAlpha(alpha);
+        }
+        canvas.restore();
     }
 }

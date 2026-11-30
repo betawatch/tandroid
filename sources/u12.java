@@ -1,114 +1,114 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.URLSpan;
+import android.util.SparseIntArray;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class u12 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ o22 d;
+public final /* synthetic */ class u12 implements hfc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public u12(o22 o22Var, e eVar) {
-        this.d = o22Var;
-        this.c = eVar;
+    public /* synthetic */ u12(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        int i;
-        o22 o22Var = this.d;
-        jo joVar = o22Var.t1;
-        s12 s12Var = o22Var.M2;
-        int i2 = o22Var.G3;
-        jo joVar2 = o22Var.u1;
-        if (this.b != TextUtils.isEmpty(editable)) {
-            g22 g22Var = o22Var.v2;
-            if (g22Var != null) {
-                g22Var.E(g22Var.getSelectedItemsCount());
-            }
-            this.b = !this.b;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // hfc
+    public final Object a(Object obj) {
+        ic1 ic1Var;
+        byte b = this.a;
+        byte b2 = 3;
+        byte b3 = 4;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                y57 y57Var = (y57) obj;
+                ((c22) obj2).P = y57Var;
+                return Boolean.valueOf(MediaController.z().r0(me4.t(y57Var), y57Var, 0L, true, null, 0L));
+            case 1:
+                ij8 ij8Var = (ij8) obj2;
+                View view = (View) obj;
+                ImageReceiver imageReceiver = new ImageReceiver(view);
+                wib c = vp3.c((pqb.I.o() ? 3 : 6) * 0.12f, pqb.Gc);
+                c.t = true;
+                c.m = pqb.hf;
+                imageReceiver.a0(io5.p(g0d.b(ij8Var.b.geo, ep7.W4, ep7.x2, 15, Math.min(2, (int) Math.ceil(gl.p)))), null, null, null, new rj2(c), null, 0);
+                view.addOnAttachStateChangeListener(new hj8(imageReceiver, objArr == true ? 1 : 0));
+                imageReceiver.q0(gl.M(14.0f));
+                return new ab1(imageReceiver, view.getContext().getResources().getDrawable(R.drawable.map_pin).mutate(), b3);
+            case 2:
+                return ((View) obj).getParent() != ((j25) obj2).c ? Boolean.FALSE : Boolean.valueOf(!ccc.K(r0.U(r1).f));
+            case 3:
+                Paint[] paintArr = ((jg5) obj2).h;
+                return paintArr[((Integer) obj).intValue() % paintArr.length];
+            case 4:
+                yz5 yz5Var = (yz5) obj2;
+                Integer num = (Integer) obj;
+                if (num.intValue() == 2) {
+                    s12 s12Var = new s12(yz5Var.getContext(), new nz5(yz5Var), false, false, false, yz5Var.A1);
+                    s12Var.n = true;
+                    s12Var.w1(sc6.M0(2131754421, null));
+                    s12Var.W3 = new vn4(yz5Var, s12Var, objArr2 == true ? 1 : 0, b3);
+                    s12Var.setOnDismissListener(new h5((byte) 5));
+                    s12Var.u1(1, false);
+                    s12Var.a1();
+                    MediaController.m2 = true;
+                    s12Var.d2.g0();
+                    s12Var.show();
+                } else if (num.intValue() == 6 && (ic1Var = yz5Var.J1) != null) {
+                    ic1Var.a();
+                }
+                return Boolean.TRUE;
+            case 5:
+                ei6 ei6Var = (ei6) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (tL_error == null || !"PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    return Boolean.FALSE;
+                }
+                gl.d3(new zh6(ei6Var, b2));
+                return Boolean.TRUE;
+            case 6:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.getClass();
+                if (uRLSpan == null) {
+                    return Boolean.FALSE;
+                }
+                profileActivity.e3(uRLSpan.getURL(), null);
+                return Boolean.TRUE;
+            case 7:
+                int i = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
+                if (i == -1) {
+                    return Boolean.TRUE;
+                }
+                return Boolean.valueOf(i == 1);
+            case 8:
+                y57 y57Var2 = (y57) obj;
+                ((c4a) obj2).k2 = y57Var2;
+                return Boolean.valueOf(MediaController.z().r0(me4.t(y57Var2), y57Var2, 0L, true, null, 0L));
+            case 9:
+                i1b i1bVar = (i1b) obj2;
+                return i1bVar.r[((Integer) obj).intValue() % i1bVar.r.length];
+            case 10:
+                gkb gkbVar = (gkb) obj2;
+                return gkbVar.r[((Integer) obj).intValue() % gkbVar.r.length];
+            case 11:
+                return ((View) obj).getParent() != ((hcc) obj2) ? Boolean.FALSE : Boolean.valueOf(!ccc.K(r0.U(r1).f));
+            default:
+                return new ryc((wt) obj2, (Integer) obj, b3);
         }
-        boolean z2 = false;
-        if (this.a) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            uw3.l(editable, s12Var.getEditText().getPaint().getFontMetricsInt(), false);
-            this.a = false;
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        o22Var.F1 = codePointCount;
-        o22Var.o1.a(codePointCount > 0, true);
-        int i3 = o22Var.E1;
-        if (i3 <= 0 || (i = i3 - o22Var.F1) > 100) {
-            joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new c91(this, (byte) 14));
-            joVar.setAlpha(0.0f);
-            z = true;
-        } else {
-            if (i < -9999) {
-                i = -9999;
-            }
-            long j = i;
-            joVar2.c(nd6.E(j, ','), joVar2.getVisibility() == 0, true);
-            if (joVar2.getVisibility() != 0) {
-                joVar2.setVisibility(0);
-                joVar2.setAlpha(0.0f);
-                joVar2.setScaleX(0.5f);
-                joVar2.setScaleY(0.5f);
-            }
-            joVar2.animate().setListener(null).cancel();
-            joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                asb.U(joVar2, brb.p7, o22Var.J0);
-                z = false;
-            } else {
-                asb.U(joVar2, brb.y6, o22Var.J0);
-                z = true;
-            }
-            joVar.c(nd6.E(j, ','), false, true);
-            joVar.setAlpha(1.0f);
-        }
-        if (o22Var.R2 != z) {
-            o22Var.R2 = z;
-            o22Var.F2.invalidate();
-        }
-        if (!o22Var.f4 && !ye7.t1(i2).N3() && !aec.h(i2).p() && o22Var.F1 > ye7.t1(i2).m4.o1.f() && o22Var.F1 < ye7.t1(i2).m4.p1.f()) {
-            o22Var.f4 = true;
-            o22Var.z1(this.c);
-        }
-        if (o22Var.W1) {
-            if (s12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(s12Var.getText().toString().trim())) {
-                z2 = true;
-            }
-            o22Var.x1(z2);
-        }
-        o22Var.J0(true);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i3 - i2 >= 1) {
-            this.a = true;
-        }
-        o22 o22Var = this.d;
-        if (o22Var.B4 == null) {
-            o22Var.P0();
-        }
-        if (o22Var.B4.getAdapter() != null) {
-            o22Var.B4.setReversed(true);
-            o22Var.B4.getAdapter().U(charSequence, o22Var.M2.getEditText().getSelectionStart(), null, false, false);
-            o22Var.F1();
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

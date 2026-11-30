@@ -1,91 +1,35 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class s0d extends c4 {
-    public static final Parcelable.Creator<s0d> CREATOR = new b9d((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class s0d extends TLObject {
+    public final ArrayList a = new ArrayList();
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s0d(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            t0d t0dVar = new t0d();
+            t0dVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(t0dVar.b)) {
+                return;
             }
+            this.a.add(t0dVar);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((t0d) arrayList.get(i)).serializeToStream(outputSerializedData);
         }
-        if (obj != null && (obj instanceof s0d)) {
-            s0d s0dVar = (s0d) obj;
-            if (fye.a(this.b, s0dVar.b) && this.c == s0dVar.c && this.d == s0dVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder p = ht2.p("Image ", this.c, "x", this.d, " ");
-        p.append(uri);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = m1f.r(parcel, 20293);
-        m1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        m1f.k(parcel, 2, this.b, i);
-        m1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        m1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        m1f.s(parcel, r);
-    }
-
-    public s0d(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            no5.i("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            no5.i("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public s0d(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
     }
 }

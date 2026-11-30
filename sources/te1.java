@@ -1,160 +1,245 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.Build;
-import android.telephony.TelephonyManager;
-import android.util.SparseArray;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.TimeZone;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class te1 implements e8c {
-    public final dj4 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final wk2 e;
-    public final wk2 f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class te1 extends FrameLayout implements hqb {
+    public final lm E;
+    public float F;
+    public ValueAnimator G;
+    public boolean H;
+    public boolean I;
+    public final lm J;
+    public boolean a;
+    public final kqb b;
+    public final qoa c;
+    public final ImageView d;
+    public final li2 e;
+    public final hn f;
+    public final Drawable[] h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public TLRPC.TL_username w;
+    public boolean x;
+    public long y;
 
-    public te1(Context context, wk2 wk2Var, wk2 wk2Var2) {
-        ry5 ry5Var = new ry5();
-        h60 h60Var = h60.a;
-        ry5Var.a(bi0.class, h60Var);
-        ry5Var.a(y80.class, h60Var);
-        o60 o60Var = o60.a;
-        ry5Var.a(dg6.class, o60Var);
-        ry5Var.a(db0.class, o60Var);
-        i60 i60Var = i60.a;
-        ry5Var.a(ok2.class, i60Var);
-        ry5Var.a(z80.class, i60Var);
-        g60 g60Var = g60.a;
-        ry5Var.a(cl.class, g60Var);
-        ry5Var.a(w80.class, g60Var);
-        n60 n60Var = n60.a;
-        ry5Var.a(ag6.class, n60Var);
-        ry5Var.a(cb0.class, n60Var);
-        j60 j60Var = j60.a;
-        ry5Var.a(hr2.class, j60Var);
-        ry5Var.a(a90.class, j60Var);
-        m60 m60Var = m60.a;
-        ry5Var.a(g94.class, m60Var);
-        ry5Var.a(va0.class, m60Var);
-        l60 l60Var = l60.a;
-        ry5Var.a(f94.class, l60Var);
-        ry5Var.a(ua0.class, l60Var);
-        p60 p60Var = p60.a;
-        ry5Var.a(mn7.class, p60Var);
-        ry5Var.a(fb0.class, p60Var);
-        k60 k60Var = k60.a;
-        ry5Var.a(i84.class, k60Var);
-        ry5Var.a(ta0.class, k60Var);
-        ry5Var.d = true;
-        this.a = new dj4((Object) ry5Var, (byte) 10);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(q61.c);
-        this.e = wk2Var2;
-        this.f = wk2Var;
+    public te1(Context context, kqb kqbVar) {
+        super(context);
+        this.a = false;
+        this.E = new lm(300L, this, t43.f);
+        this.J = new lm(400L, this, t43.h);
+        this.b = kqbVar;
+        nrb.h(pqb.d6, kqbVar, this);
+        qoa qoaVar = new qoa(getContext());
+        this.c = qoaVar;
+        qoaVar.setTextSize(16);
+        nrb.W(qoaVar, pqb.G6, kqbVar);
+        qoaVar.setEllipsizeByGradient(true);
+        addView(qoaVar, que.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
+        ImageView imageView = new ImageView(getContext());
+        this.d = imageView;
+        li2 li2Var = new li2(gl.M(7.0f), gl.M(1.35f), pqb.v0(pqb.n6, kqbVar));
+        this.e = li2Var;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageDrawable(li2Var);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(0);
+        li2Var.setBounds(0, 0, gl.M(14.0f), gl.M(14.0f));
+        addView(imageView, que.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
+        hn hnVar = new hn(getContext(), false, true, true);
+        this.f = hnVar;
+        hnVar.setTextColor(pqb.v0(pqb.z6, kqbVar));
+        hnVar.b(0.4f, 120L, t43.g);
+        hnVar.setTextSize(gl.M(13.0f));
+        addView(hnVar, que.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
+        Drawable[] drawableArr = {context.getDrawable(R.drawable.msg_link_1).mutate(), context.getDrawable(R.drawable.msg_link_2).mutate()};
+        this.h = drawableArr;
+        Drawable drawable = drawableArr[0];
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
+        xe1.I.setColor(pqb.v0(pqb.Fi, kqbVar));
+        xe1.J.setColor(pqb.v0(pqb.V8, kqbVar));
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(b10.i("Invalid url: ", str), e);
+    public final void a(TLRPC.TL_username tL_username, boolean z, boolean z2, long j) {
+        this.w = tL_username;
+        this.x = z;
+        this.y = j;
+        invalidate();
+        if (this.w == null) {
+            this.H = false;
+            this.I = false;
+            return;
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
-    
-        if (((kn7) kn7.a.get(r0)) != null) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ra0 a(ra0 ra0Var) {
-        int type;
-        int subtype;
-        HashMap hashMap;
-        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
-        qa0 c = ra0Var.c();
-        int i = Build.VERSION.SDK_INT;
-        HashMap hashMap2 = (HashMap) c.h;
-        if (hashMap2 == null) {
-            okb.g("Property \"autoMetadata\" has not been set");
-            return null;
-        }
-        hashMap2.put("sdk-version", String.valueOf(i));
-        c.a("model", Build.MODEL);
-        c.a("hardware", Build.HARDWARE);
-        c.a("device", Build.DEVICE);
-        c.a("product", Build.PRODUCT);
-        c.a("os-uild", Build.ID);
-        c.a("manufacturer", Build.MANUFACTURER);
-        c.a("fingerprint", Build.FINGERPRINT);
-        Calendar.getInstance();
-        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
-        HashMap hashMap3 = (HashMap) c.h;
-        if (hashMap3 == null) {
-            okb.g("Property \"autoMetadata\" has not been set");
-            return null;
-        }
-        hashMap3.put("tz-offset", String.valueOf(offset));
-        int i2 = -1;
-        if (activeNetworkInfo == null) {
-            SparseArray sparseArray = ln7.a;
-            type = -1;
+        this.H = tL_username.active;
+        byte b = 1;
+        this.I = j == 0 && tL_username.editable;
+        b(tL_username.username);
+        boolean z3 = this.a;
+        boolean z4 = this.I;
+        hn hnVar = this.f;
+        if (z3) {
+            hnVar.c(sc6.M0(z4 ? 2131743293 : this.H ? 2131743294 : 2131743292, null), z2, !this.H);
         } else {
-            type = activeNetworkInfo.getType();
+            hnVar.c(sc6.M0(z4 ? 2131743297 : this.H ? 2131743298 : 2131743296, null), z2, !this.H);
         }
-        HashMap hashMap4 = (HashMap) c.h;
-        if (hashMap4 == null) {
-            okb.g("Property \"autoMetadata\" has not been set");
-            return null;
+        boolean z5 = this.H || this.I;
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
         }
-        hashMap4.put("net-type", String.valueOf(type));
-        if (activeNetworkInfo != null) {
-            subtype = activeNetworkInfo.getSubtype();
-            if (subtype == -1) {
-                SparseArray sparseArray2 = kn7.a;
-                subtype = 100;
-            }
-            hashMap = (HashMap) c.h;
-            if (hashMap != null) {
-                okb.g("Property \"autoMetadata\" has not been set");
-                return null;
-            }
-            hashMap.put("mobile-subtype", String.valueOf(subtype));
-            c.a("country", Locale.getDefault().getCountry());
-            c.a("locale", Locale.getDefault().getLanguage());
-            Context context = this.c;
-            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
-            if (simOperator == null) {
-                simOperator = "";
-            }
-            c.a("mcc_mnc", simOperator);
-            try {
-                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-            } catch (PackageManager.NameNotFoundException e) {
-                zve.b("CctTransportBackend", "Unable to find version code for package", e);
-            }
-            c.a("application_build", Integer.toString(i2));
-            return c.b();
+        if (z2) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z5 ? 1.0f : 0.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new se1(this, b));
+            this.G.setDuration(120L);
+            this.G.setInterpolator(t43.g);
+            this.G.start();
+            return;
         }
-        SparseArray sparseArray3 = kn7.a;
-        subtype = 0;
-        hashMap = (HashMap) c.h;
-        if (hashMap != null) {
+        this.F = z5 ? 1.0f : 0.0f;
+        int i = pqb.z6;
+        kqb kqbVar = this.b;
+        int f = en2.f(this.F, pqb.v0(i, kqbVar), pqb.v0(pqb.n6, kqbVar));
+        this.e.b(f);
+        hnVar.setTextColor(f);
+    }
+
+    @Override // hqb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(pqb.Fi));
+        hashSet.add(Integer.valueOf(pqb.V8));
+        hashSet.add(Integer.valueOf(pqb.z6));
+        hashSet.add(Integer.valueOf(pqb.n6));
+    }
+
+    public final void b(String str) {
+        if (this.I) {
+            str = getUsernameEditable();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        qoa qoaVar = this.c;
+        if (!isEmpty) {
+            qoaVar.l("@" + str, false);
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
+            SpannableString spannableString = new SpannableString(sc6.M0(2131743295, null));
+            spannableString.setSpan(new fp4(pqb.H6, this.b), 0, spannableString.length(), 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            qoaVar.l(spannableStringBuilder, false);
+        }
+    }
+
+    public String getUsernameEditable() {
+        return null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        super.onDraw(canvas);
+        float e = this.J.e(false, this.H ? 1.0f : 0.0f);
+        Drawable[] drawableArr = this.h;
+        if (e < 1.0f) {
+            f2 = 0.0f;
+            canvas.drawCircle(gl.M(35.0f), gl.M(29.0f), gl.M(16.0f), xe1.J);
+            drawableArr[1].setAlpha((int) ((1.0f - e) * 255.0f));
+            f = 255.0f;
+            drawableArr[1].setBounds(dp1.A(2, gl.M(35.0f), drawableArr[1]), dp1.y(2, gl.M(29.0f), drawableArr[1]), dp1.w(2, gl.M(35.0f), drawableArr[1]), dp1.i(2, gl.M(29.0f), drawableArr[1]));
+            drawableArr[1].draw(canvas);
+        } else {
+            f = 255.0f;
+            f2 = 0.0f;
+        }
+        if (e > f2) {
+            Paint paint = xe1.I;
+            int i = (int) (e * f);
+            paint.setAlpha(i);
+            canvas.drawCircle(gl.M(35.0f), gl.M(29.0f), gl.M(16.0f) * e, paint);
+            drawableArr[0].setAlpha(i);
+            drawableArr[0].setBounds(dp1.A(2, gl.M(35.0f), drawableArr[0]), dp1.y(2, gl.M(29.0f), drawableArr[0]), dp1.w(2, gl.M(35.0f), drawableArr[0]), dp1.i(2, gl.M(29.0f), drawableArr[0]));
+            drawableArr[0].draw(canvas);
+        }
+        float e2 = this.E.e(false, this.x ? 1.0f : f2);
+        if (e2 > f2) {
+            int alpha = pqb.j0.getAlpha();
+            pqb.j0.setAlpha((int) (alpha * e2));
+            canvas.drawRect(gl.M(70.0f), getHeight() - 1, getWidth(), getHeight(), pqb.j0);
+            pqb.j0.setAlpha(alpha);
+        }
+        Paint paint2 = xe1.K;
+        paint2.setColor(pqb.w0(null, pqb.Li, false));
+        paint2.setAlpha((int) (paint2.getAlpha() * e));
+        RectF rectF = gl.P;
+        rectF.set(getWidth() - gl.M(37.0f), gl.M(25.0f), getWidth() - gl.M(21.0f), gl.M(27.0f));
+        canvas.drawRoundRect(rectF, gl.M(0.3f), gl.M(0.3f), paint2);
+        rectF.set(getWidth() - gl.M(37.0f), gl.M(31.0f), getWidth() - gl.M(21.0f), gl.M(33.0f));
+        canvas.drawRoundRect(rectF, gl.M(0.3f), gl.M(0.3f), paint2);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setLoading(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            byte b = 0;
+            this.d.setVisibility(0);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new se1(this, b));
+            this.s.addListener(new y7((byte) 12, this, z));
+            this.s.setInterpolator(t43.g);
+            this.s.setDuration(200L);
+            this.s.start();
+        }
+    }
+
+    @Override // hqb
+    public final void updateColors() {
+        li2 li2Var;
+        hn hnVar;
+        kqb kqbVar = this.b;
+        try {
+            xe1.I.setColor(pqb.v0(pqb.Fi, kqbVar));
+            xe1.J.setColor(pqb.v0(pqb.V8, kqbVar));
+            ValueAnimator valueAnimator = this.G;
+            if ((valueAnimator == null || !valueAnimator.isRunning()) && (li2Var = this.e) != null && (hnVar = this.f) != null) {
+                int f = en2.f(this.F, pqb.v0(pqb.z6, kqbVar), pqb.v0(pqb.n6, kqbVar));
+                li2Var.b(f);
+                hnVar.setTextColor(f);
+            }
+            invalidate();
+        } catch (Exception e) {
+            yc4.g(e, true);
         }
     }
 }

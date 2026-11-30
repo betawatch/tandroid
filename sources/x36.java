@@ -1,93 +1,120 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class x36 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final /* synthetic */ LaunchActivity f;
-    public final qo a = new qo((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class x36 {
+    public static final j5 b = new j5("LibraryVersion", "", (byte) 2);
+    public static final x36 c = new x36();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    public x36(LaunchActivity launchActivity) {
-        this.f = launchActivity;
-    }
-
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String a(String str) {
+        IOException e;
+        String str2;
+        InputStream inputStream;
+        j5 j5Var = b;
+        vye.g(str, "Please provide a valid libraryName");
+        ConcurrentHashMap concurrentHashMap = this.a;
+        if (concurrentHashMap.containsKey(str)) {
+            return (String) concurrentHashMap.get(str);
         }
-        if (hm.O1() || (actionBarLayout = this.f.p0) == null || !actionBarLayout.j1) {
-            return;
+        Properties properties = new Properties();
+        InputStream inputStream2 = null;
+        r6 = null;
+        String str3 = null;
+        inputStream2 = null;
+        try {
+            try {
+                inputStream = x36.class.getResourceAsStream("/" + str + ".properties");
+            } catch (IOException e2) {
+                e = e2;
+                str2 = null;
+            }
+        } catch (Throwable th) {
+            th = th;
         }
-        actionBarLayout.j1 = false;
-        actionBarLayout.d(true);
-    }
-
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean O1 = hm.O1();
-        LaunchActivity launchActivity = this.f;
-        if (O1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.G();
+        try {
+            if (inputStream != null) {
+                properties.load(inputStream);
+                str3 = properties.getProperty("version", null);
+                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
+                sb.append(str);
+                sb.append(" version is ");
+                sb.append(str3);
+                String sb2 = sb.toString();
+                if (Log.isLoggable(j5Var.b, 2)) {
+                    String str4 = j5Var.c;
+                    if (str4 != null) {
+                        sb2 = str4.concat(sb2);
+                    }
+                    Log.v("LibraryVersion", sb2);
+                }
             } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
+                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
+                sb3.append("Failed to get app version for libraryName: ");
+                sb3.append(str);
+                String sb4 = sb3.toString();
+                if (Log.isLoggable(j5Var.b, 5)) {
+                    String str5 = j5Var.c;
+                    if (str5 != null) {
+                        sb4 = str5.concat(sb4);
+                    }
+                    Log.w("LibraryVersion", sb4);
+                }
             }
-        }
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (this.c && this.d) {
-            return;
-        }
-        float progress = backEvent.getProgress();
-        boolean z = this.e;
-        LaunchActivity launchActivity = this.f;
-        if (!z && progress > 0.015f) {
-            this.e = true;
-            if (!hm.O1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.p0) != null && actionBarLayout2.H(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                this.a.d();
-                this.b = true;
+        } catch (IOException e3) {
+            e = e3;
+            inputStream2 = inputStream;
+            str2 = null;
+            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
+            sb5.append("Failed to get app version for libraryName: ");
+            sb5.append(str);
+            String sb6 = sb5.toString();
+            if (Log.isLoggable(j5Var.b, 6)) {
+                String str6 = j5Var.c;
+                if (str6 != null) {
+                    sb6 = str6.concat(sb6);
+                }
+                Log.e("LibraryVersion", sb6, e);
             }
+            InputStream inputStream3 = inputStream2;
+            str3 = str2;
+            inputStream = inputStream3;
+            if (inputStream != null) {
+            }
+            if (str3 == null) {
+            }
+            concurrentHashMap.put(str, str3);
+            return str3;
+        } catch (Throwable th2) {
+            th = th2;
+            inputStream2 = inputStream;
+            if (inputStream2 != null) {
+                ure.a(inputStream2);
+            }
+            throw th;
         }
-        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-        if (hm.O1() || (actionBarLayout = launchActivity.p0) == null || !actionBarLayout.j1) {
-            return;
+        if (inputStream != null) {
+            ure.a(inputStream);
         }
-        float interpolation = r53.l.getInterpolation(max) * hm.L(56.0f);
-        actionBarLayout.l1 = max > 0.0f;
-        actionBarLayout.s.setTranslationX(interpolation);
-        actionBarLayout.setInnerTranslationX(interpolation);
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+        if (str3 == null) {
+            if (Log.isLoggable(j5Var.b, 3)) {
+                String str7 = j5Var.c;
+                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
+            }
+            str3 = "UNKNOWN";
+        }
+        concurrentHashMap.put(str, str3);
+        return str3;
     }
 }

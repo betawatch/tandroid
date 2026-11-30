@@ -1,36 +1,85 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class n11 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public e1d d;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class n11 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ w21 b;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        e1d e1dVar = new e1d();
-        this.d = e1dVar;
-        e1dVar.readParams(inputSerializedData, z);
+    public n11(w21 w21Var, boolean z) {
+        this.b = w21Var;
+        this.a = z;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        s11 s11Var;
+        w21 w21Var = this.b;
+        a21 a21Var = w21Var.e;
+        a21Var.removeOnLayoutChangeListener(this);
+        if (w21Var.m) {
+            a21Var.onShow();
+            e eVar = w21Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof zkc)) {
+                eVar = ((zkc) eVar).a0();
+            }
+            FrameLayout frameLayout = w21Var.h;
+            if (eVar == null || (s11Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof s11) {
+                        s11Var = (s11) tag;
+                    }
+                }
+                s11Var = null;
+            }
+            w21Var.q = s11Var;
+            byte b = 1;
+            if (s11Var == null && eVar != null) {
+                s11Var = new zf0(eVar, b);
+                w21Var.q = s11Var;
+            }
+            hsa hsaVar = w21Var.d;
+            if (hsaVar == null || !hsaVar.f) {
+                w21Var.p = s11Var != null ? s11Var.e(w21Var.a) : 0;
+            }
+            s11 s11Var2 = w21Var.q;
+            if (s11Var2 != null) {
+                s11Var2.g(w21Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(w21Var);
+            }
+            if (ce7.e1().getBoolean("view_animations", true) && !w21Var.t) {
+                if (a21Var != null && w21Var.r == null) {
+                    w21Var.r = a21Var.createTransition();
+                }
+                a21Var.transitionRunningEnter = true;
+                a21Var.delegate = w21Var.q;
+                a21Var.invalidate();
+                z11 z11Var = w21Var.r;
+                Objects.requireNonNull(a21Var);
+                z11Var.c(a21Var, new k11(a21Var, (byte) 1), new fv0(this, (byte) 9), new d52((byte) 2, this, z));
+                return;
+            }
+            s11 s11Var3 = w21Var.q;
+            a21Var.delegate = s11Var3;
+            if (s11Var3 != null && !z) {
+                s11Var3.b(a21Var.getHeight());
+            }
+            w21Var.l();
+            a21Var.onEnterTransitionStart();
+            a21Var.onEnterTransitionEnd();
+            if (w21Var.v) {
+                w21Var.i(true);
+            }
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
     }
 }

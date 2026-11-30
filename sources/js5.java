@@ -1,12 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class js5 implements jz8, v4a {
-    public final Object a;
+public final class js5 implements iy5 {
+    public static final js5 a = new js5();
+    public static final to8 b = new to8("kotlin.Int", so8.d);
 
-    @Override // jz8
-    public final Object get() {
-        return this.a;
+    @Override // iy5
+    public final void b(c30 c30Var, Object obj) {
+        c30Var.d(((Number) obj).intValue());
+    }
+
+    @Override // iy5
+    public final Object c(vnf vnfVar) {
+        return Integer.valueOf(vnfVar.d());
+    }
+
+    @Override // iy5
+    public final bba d() {
+        return b;
     }
 }

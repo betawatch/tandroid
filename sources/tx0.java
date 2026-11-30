@@ -1,19 +1,109 @@
 // default package
 
-import android.graphics.Point;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class tx0 extends a {
-    @Override // org.telegram.ui.ActionBar.a, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (hm.O1() && !hm.E && !hm.N1()) {
-            Point point = hm.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
+public final class tx0 extends Dialog {
+    public final ey0 a;
+    public final sx0 b;
+    public final rx0 c;
+    public final Paint d;
+    public boolean e;
+
+    public tx0(ey0 ey0Var) {
+        super(ey0Var.d().getContext(), R.style.TransparentDialog);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = ey0Var;
+        fy0 d = ey0Var.d();
+        rx0 rx0Var = new rx0(this, getContext());
+        this.c = rx0Var;
+        paint.setColor(pqb.w0(null, pqb.a7, false));
+        sx0 sx0Var = new sx0(d);
+        this.b = sx0Var;
+        setContentView(sx0Var, new ViewGroup.LayoutParams(-1, -1));
+        sx0Var.addView(rx0Var, que.e(-1, -2, 80));
+        sx0Var.setClipToPadding(false);
+    }
+
+    public static void a(ey0 ey0Var) {
+        e S = LaunchActivity.S();
+        if (S != null) {
+            if (gl.P1() || ey0Var.i() || gl.t1(S)) {
+                tx0 tx0Var = new tx0(ey0Var);
+                if (ey0Var.k(tx0Var)) {
+                    sx0 sx0Var = tx0Var.b;
+                    View view = (View) sx0Var.a;
+                    gl.C2(view);
+                    sx0Var.addView(view, que.e(-1, -1, ep7.D1));
+                }
+            }
         }
-        super.onMeasure(i, i2);
+    }
+
+    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
+    }
+
+    public final void b() {
+        this.a.k(null);
+        if (this.e) {
+            this.e = false;
+            try {
+                super.dismiss();
+            } catch (Exception e) {
+                yc4.g(e, true);
+            }
+        }
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        gl.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        sx0 sx0Var = this.b;
+        sx0Var.setFitsSystemWindows(true);
+        sx0Var.setSystemUiVisibility(1792);
+        sx0Var.setPadding(0, 0, 0, 0);
+        sx0Var.setOnApplyWindowInsetsListener(new ts((byte) 1));
     }
 }

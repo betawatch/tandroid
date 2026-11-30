@@ -1,91 +1,106 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
-import org.telegram.messenger.Utilities;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class go5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dp5 b;
-    public final /* synthetic */ String c;
+public final class go5 implements Runnable {
+    public final File a;
+    public final byte b;
+    public final fo5 c;
+    public final /* synthetic */ ho5 d;
 
-    public /* synthetic */ go5(dp5 dp5Var, String str, byte b) {
-        this.a = b;
-        this.b = dp5Var;
-        this.c = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public go5(ho5 ho5Var, int i, File file, fo5 fo5Var) {
+        this.d = ho5Var;
+        this.b = i;
+        this.a = file;
+        this.c = fo5Var;
+    }
+
+    public final void a() {
+        this.d.s.c(new sh5(this, tc4.s(null, this.c.a), (byte) 8));
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        dp5 dp5Var = this.b;
-        switch (b) {
-            case 0:
-                ro5 ro5Var = (ro5) dp5Var.g.get(str);
-                if (ro5Var != null) {
-                    yo5 yo5Var = ro5Var.t;
-                    if (yo5Var != null) {
-                        yo5 yo5Var2 = new yo5(dp5Var, yo5Var.a, yo5Var.c);
-                        ro5Var.t = yo5Var2;
-                        dp5Var.n.add(yo5Var2);
+        int min;
+        Bitmap createScaledBitmap;
+        File file = this.a;
+        fo5 fo5Var = this.c;
+        try {
+            String str = "q_" + fo5Var.a.dc_id + "_" + fo5Var.a.id;
+            File file2 = new File(tc4.A(4), str.concat(".jpg"));
+            try {
+                if (file2.exists() || !file.exists()) {
+                    a();
+                    return;
+                }
+                if (fo5Var.e) {
+                    Point point = gl.q;
+                    min = Math.max(point.x, point.y);
+                } else {
+                    Point point2 = gl.q;
+                    min = Math.min(ep7.J2, Math.min(point2.x, point2.y) / 4);
+                }
+                byte b = this.b;
+                Bitmap bitmap = null;
+                if (b == 0) {
+                    float f = min;
+                    bitmap = ho5.G(file.toString(), null, f, f, false);
+                } else {
+                    if (b == 2) {
+                        bitmap = eaa.q(fo5Var.e ? 2 : 1, file.toString());
+                    } else if (b == 3) {
+                        String lowerCase = file.toString().toLowerCase();
+                        if (lowerCase.endsWith("mp4")) {
+                            bitmap = eaa.q(fo5Var.e ? 2 : 1, file.toString());
+                        } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
+                            float f2 = min;
+                            bitmap = ho5.G(lowerCase, null, f2, f2, false);
+                        }
                     }
-                    dp5Var.Q(false);
-                    break;
                 }
-                break;
-            case 1:
-                ro5 ro5Var2 = (ro5) dp5Var.g.get(str);
-                if (ro5Var2 != null) {
-                    qo5 qo5Var = ro5Var2.s;
-                    if (qo5Var != null) {
-                        qo5 qo5Var2 = new qo5(dp5Var, qo5Var.a);
-                        ro5Var2.s = qo5Var2;
-                        dp5Var.o.add(qo5Var2);
-                    }
-                    dp5Var.P(false);
-                    break;
+                if (bitmap == null) {
+                    a();
+                    return;
                 }
-                break;
-            case 2:
-                ro5 ro5Var3 = (ro5) dp5Var.g.get(str);
-                if (ro5Var3 != null) {
-                    ro5Var3.c(null, null);
-                    break;
+                int width = bitmap.getWidth();
+                int height = bitmap.getHeight();
+                if (width == 0 || height == 0) {
+                    a();
+                    return;
                 }
-                break;
-            case 3:
-                dp5Var.w.remove(str);
-                break;
-            default:
-                String x = dp5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(ad4.z(4), str2);
-                if (!file.exists()) {
-                    ep5 g = ep5.g(str);
-                    ro5 ro5Var4 = new ro5(dp5Var);
-                    ro5Var4.m = 1;
-                    ro5Var4.d = Utilities.a(str);
-                    ro5Var4.f = null;
-                    ro5Var4.i = g;
-                    ro5Var4.g = x;
-                    ro5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        ro5Var4.l = b2;
-                    }
-                    ro5Var4.e = str2;
-                    dp5Var.g.put(str2, ro5Var4);
-                    ro5Var4.q = new File(ad4.z(4), te4.o(Utilities.a(g.g), "_temp.jpg"));
-                    ro5Var4.p = file;
-                    qo5 qo5Var3 = new qo5(dp5Var, ro5Var4);
-                    ro5Var4.s = qo5Var3;
-                    dp5Var.o.add(qo5Var3);
-                    dp5Var.P(false);
-                    break;
+                float f3 = width;
+                float f4 = min;
+                float f5 = height;
+                float min2 = Math.min(f3 / f4, f5 / f4);
+                if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
+                    bitmap.recycle();
+                    bitmap = createScaledBitmap;
                 }
-                break;
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                bitmap.compress(Bitmap.CompressFormat.JPEG, fo5Var.e ? 83 : 60, fileOutputStream);
+                try {
+                    fileOutputStream.close();
+                } catch (Exception e) {
+                    yc4.g(e, true);
+                }
+                gl.d3(new qx4((Object) this, (Object) str, (Object) new ArrayList(fo5Var.c), (Object) new BitmapDrawable(bitmap), (Object) new ArrayList(fo5Var.d), (byte) 9));
+            } catch (Throwable th) {
+                th = th;
+                yc4.g(th, true);
+                a();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            yc4.g(th, true);
+            a();
         }
     }
 }

@@ -1,44 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes3.dex */
-public final class dx3 extends plc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ fy3 c;
+public final class dx3 extends cx3 {
+    public Drawable i;
+    public Drawable j;
+    public StaticLayout k;
+    public float l;
+    public float m;
+    public Paint n;
+    public final /* synthetic */ gx3 o;
 
-    public dx3(fy3 fy3Var, boolean z, Context context) {
-        this.c = fy3Var;
-        this.a = z;
-        this.b = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public dx3(gx3 gx3Var, int i, int i2, String str) {
+        super(gx3Var);
+        this.o = gx3Var;
+        this.a = i;
+        Drawable mutate = gx3Var.getContext().getResources().getDrawable(i2).mutate();
+        this.i = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        String upperCase = str.toUpperCase();
+        TextPaint textPaint = gx3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, gl.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = gl.O(45.6f) + this.l;
+        this.c = gl.O(36.0f);
     }
 
-    @Override // plc
-    public final void b(View view, int i, int i2) {
-        px3 px3Var = (px3) view;
-        if (this.a) {
-            i = 1;
+    @Override // cx3
+    public final void a(Canvas canvas, float f, float f2) {
+        float f3 = this.b + f;
+        float f4 = this.c + f2;
+        RectF rectF = this.f;
+        rectF.set(f, f2, f3, f4);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.o.a);
+        if (this.j != null) {
+            canvas.saveLayerAlpha(rectF, ep7.d4, 31);
         }
-        px3Var.a(i);
+        Drawable drawable = this.i;
+        Drawable drawable2 = drawable;
+        if (drawable == null) {
+            uv3 f5 = yv3.f(null);
+            this.i = f5;
+            boolean A = km8.A(f5);
+            drawable2 = f5;
+            if (A) {
+                f5.a = false;
+                drawable2 = f5;
+            }
+        }
+        if (drawable2 != null) {
+            float M = gl.M(24.0f) / 2;
+            this.i.setBounds((int) ((rectF.left + gl.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + gl.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
+            this.i.draw(canvas);
+        }
+        if (this.j != null) {
+            RectF rectF2 = gl.P;
+            rectF2.set(rectF.left + gl.M(18.55f), ((rectF.top + this.c) - gl.M(5.0f)) - gl.M(12.55f), rectF.left + gl.M(29.45f), rectF.left + gl.M(31.0f));
+            canvas.drawRoundRect(rectF2, gl.M(6.0f), gl.M(6.0f), this.n);
+            this.j.setBounds((int) (rectF.left + gl.M(18.0f)), (int) (((rectF.top + this.c) - gl.M(5.0f)) - gl.M(12.0f)), (int) (rectF.left + gl.M(30.0f)), (int) ((rectF.top + this.c) - gl.M(5.0f)));
+            this.j.draw(canvas);
+            canvas.restore();
+        }
+        ck9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + gl.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
+        this.k.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // plc
-    public final View d(int i) {
-        Context context = this.b;
-        fy3 fy3Var = this.c;
-        return i == 1 ? new ox3(fy3Var, context) : new ux3(fy3Var, context);
-    }
-
-    @Override // plc
-    public final int e() {
-        return this.a ? 1 : 3;
-    }
-
-    @Override // plc
-    public final int h(int i) {
-        return (i == 0 || i == 1) ? 0 : 1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dx3(gx3 gx3Var, CharSequence charSequence) {
+        super(gx3Var);
+        this.o = gx3Var;
+        this.a = (byte) 5;
+        TextPaint textPaint = gx3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, gl.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = gl.O(12.0f) + this.l;
+        this.c = gl.O(36.0f);
     }
 }

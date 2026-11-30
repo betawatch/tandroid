@@ -1,54 +1,47 @@
 // default package
 
-import org.json.JSONObject;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gv0 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gv0 implements ed {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ mw0 d;
-    public final /* synthetic */ ow0 e;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public /* synthetic */ gv0(String[] strArr, int i, mw0 mw0Var, ow0 ow0Var, byte b) {
+    public /* synthetic */ gv0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = i;
-        this.d = mw0Var;
-        this.e = ow0Var;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ed
+    public final void w(hd hdVar, int i) {
         byte b = this.a;
-        ow0 ow0Var = this.e;
-        mw0 mw0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        qw0.t(i, mw0Var, ow0Var, "phone_requested", jSONObject);
-                        break;
-                    } catch (Exception e) {
-                        fd4.g(e, true);
-                    }
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
+                }
+                break;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
                 }
                 break;
             default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    qw0.t(i, mw0Var, ow0Var, "write_access_requested", jSONObject2);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
                     break;
-                } catch (Exception e2) {
-                    fd4.g(e2, true);
-                    return;
                 }
+                break;
         }
     }
 }

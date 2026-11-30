@@ -1,26 +1,25 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class rpc {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class rpc extends View {
+    public jqa a;
+    public boolean b;
 
-    static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
-        a = iArr;
-        try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        jqa jqaVar;
+        if (this.b || (jqaVar = this.a) == null) {
+            return;
         }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+        jqaVar.b(canvas, this);
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

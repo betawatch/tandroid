@@ -1,24 +1,43 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class jt8 extends dha {
-    public final /* synthetic */ ProfileActivity U2;
+public final /* synthetic */ class jt8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kt8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jt8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.U2 = profileActivity;
+    public /* synthetic */ jt8(kt8 kt8Var, byte b) {
+        this.a = b;
+        this.b = kt8Var;
     }
 
-    @Override // dha
-    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            hm.d3(new lr8(this, zj6Var, i, (byte) 12), 250L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kt8 kt8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = kt8Var.n0;
+                xs8 xs8Var = profileActivity.T5;
+                if (xs8Var != null) {
+                    xs8Var.dismiss();
+                    profileActivity.T5 = null;
+                    break;
+                }
+                break;
+            default:
+                try {
+                    l99 currentListView = kt8Var.h0.O.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
         }
     }
 }

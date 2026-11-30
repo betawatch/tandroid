@@ -1,31 +1,83 @@
 // default package
 
+import android.graphics.Rect;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class mlb extends qlb {
-    public int d;
+public final class mlb extends v74 {
+    public final Rect o;
+    public final /* synthetic */ olb p;
 
-    @Override // qlb
-    public final int a(zlb zlbVar, slb slbVar, llb llbVar, int i, boolean z) {
-        return Math.max(0, this.a - llbVar.a(slbVar, i));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mlb(olb olbVar, olb olbVar2) {
+        super(olbVar2);
+        this.p = olbVar;
+        this.o = new Rect();
     }
 
-    @Override // qlb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    @Override // v74
+    public final int g(float f, float f2) {
+        int i;
+        olb olbVar = this.p;
+        int childCount = olbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            hlb e = olbVar.e(i2);
+            if (e.k > 0 && (i = e.l) > 0) {
+                if (f >= e.p && f < r5 + r3) {
+                    if (f2 >= e.q && f2 < r2 + i) {
+                        return i2;
+                    }
+                }
+            }
+        }
+        return TLObject.FLAG_31;
     }
 
-    @Override // qlb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
+    @Override // v74
+    public final void h(ArrayList arrayList) {
+        olb olbVar = this.p;
+        int childCount = olbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            hlb e = olbVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
+        }
     }
 
-    @Override // qlb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    @Override // v74
+    public final void l(int i, v4 v4Var) {
+        Rect rect = this.o;
+        if (i >= 0) {
+            olb olbVar = this.p;
+            if (i < olbVar.getChildCount()) {
+                hlb e = olbVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                glb glbVar = e.b;
+                CharSequence text = glbVar != null ? glbVar.getText() : null;
+                if (text == null || text.length() == 0) {
+                    text = " ";
+                }
+                v4Var.o(text);
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell == null || !pagetablecell.header) {
+                    return;
+                }
+                v4Var.k(true);
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

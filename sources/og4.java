@@ -1,313 +1,408 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.util.Locale;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class og4 extends la {
-    public final Context d;
-    public final /* synthetic */ rg4 e;
+public final class og4 extends ep3 {
+    public final float[] E;
+    public final int[] F;
+    public boolean G;
+    public boolean H;
+    public final tl0 I;
+    public yl0 J;
+    public final rg4 K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public boolean U;
+    public int V;
+    public int W;
+    public int X;
+    public int Y;
+    public final FloatBuffer Z;
+    public final SurfaceTexture a;
+    public boolean a0;
+    public EGL10 b;
+    public long b0;
+    public EGLDisplay c;
+    public final lvb c0;
+    public EGLContext d;
+    public boolean d0;
+    public EGLSurface e;
+    public final Runnable e0;
+    public boolean f;
+    public final boolean h;
+    public volatile int n;
+    public volatile int r;
+    public Bitmap s;
+    public final int w;
+    public SurfaceTexture x;
+    public boolean y;
 
-    public og4(rg4 rg4Var, Context context) {
-        this.e = rg4Var;
-        this.d = context;
-    }
-
-    @Override // t99
-    public final boolean D(xa9 xa9Var) {
-        int i = xa9Var.f;
-        return (i == 3 || i == 0 || i == 2 || i == 5 || i == 9 || i == 11) ? false : true;
-    }
-
-    @Override // aa9
-    public final int b() {
-        return this.e.Q.size();
-    }
-
-    @Override // aa9
-    public final int d(int i) {
-        ig4 ig4Var = (ig4) this.e.Q.get(i);
-        if (ig4Var == null) {
-            return 3;
+    public og4(SurfaceTexture surfaceTexture, Bitmap bitmap, int i, boolean z, boolean z2, tl0 tl0Var, int i2, int i3) {
+        super("PhotoFilterGLThread", false);
+        this.E = new float[16];
+        this.F = new int[1];
+        this.e0 = new mg4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i2;
+        this.r = i3;
+        this.s = bitmap;
+        this.w = i;
+        this.I = tl0Var;
+        boolean z3 = tl0Var != null;
+        this.H = z3;
+        if (z3) {
+            yl0 yl0Var = new yl0();
+            this.J = yl0Var;
+            tl0 tl0Var2 = yl0Var.t;
+            if (tl0Var2 != null && tl0Var2.m != null) {
+                tl0Var2.m = null;
+            }
+            yl0Var.t = tl0Var;
+            if (tl0Var != null && tl0Var.m != yl0Var) {
+                tl0Var.m = yl0Var;
+                tl0Var.d();
+            }
         }
-        return ig4Var.a;
-    }
-
-    @Override // aa9
-    public final void t(xa9 xa9Var, int i) {
-        String M0;
-        int i2;
-        rg4 rg4Var = this.e;
-        ArrayList arrayList = rg4Var.Q;
-        ig4 ig4Var = (ig4) arrayList.get(i);
-        if (ig4Var != null) {
-            int i3 = i + 1;
-            boolean z = false;
-            boolean z2 = (i3 >= arrayList.size() || (i2 = ((ig4) arrayList.get(i3)).a) == 3 || i2 == 6) ? false : true;
-            int i4 = xa9Var.f;
-            View view = xa9Var.a;
-            if (i4 == 0) {
-                fh5 fh5Var = (fh5) view;
-                boolean z3 = ig4Var.f;
-                String str = ig4Var.d;
-                if (z3) {
-                    fh5Var.setText(rg4.E0(0, str, false));
-                    return;
-                } else {
-                    fh5Var.setText(str);
-                    return;
-                }
-            }
-            if (i4 == 1) {
-                xdc xdcVar = (xdc) view;
-                String str2 = ig4Var.i;
-                if (str2 != null) {
-                    xdcVar.d(str2, ig4Var.d, null, z2);
-                    return;
-                }
-                long j = ig4Var.h;
-                if (j > 0) {
-                    TLRPC.User Y1 = rg4Var.getMessagesController().Y1(Long.valueOf(j));
-                    if (Y1 != null) {
-                        xdcVar.d(Y1, null, Y1.bot ? nd6.M0(2131753117, null) : Y1.contact ? nd6.M0(2131750725, null) : nd6.M0(2131750652, null), z2);
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat N0 = rg4Var.getMessagesController().N0(Long.valueOf(-j));
-                if (N0 != null) {
-                    if (de2.Y(N0)) {
-                        M0 = nd6.M0(2131751923, null);
-                    } else if (N0.participants_count != 0) {
-                        boolean V = de2.V(N0);
-                        int i5 = N0.participants_count;
-                        M0 = V ? nd6.H(',', "Subscribers", i5) : nd6.H(',', "Members", i5);
-                    } else {
-                        M0 = !de2.t0(N0) ? (!de2.T(N0) || N0.megagroup) ? nd6.M0(2131748363, null) : nd6.M0(2131752267, null) : (!de2.T(N0) || N0.megagroup) ? nd6.M0(2131748360, null) : nd6.M0(2131752256, null);
-                    }
-                    xdcVar.d(N0, null, M0, z2);
-                    return;
-                }
-                return;
-            }
-            if (i4 != 4) {
-                switch (i4) {
-                    case 6:
-                        ((job) view).setText(ig4Var.d);
-                        break;
-                    case 7:
-                        ((lg4) view).e(ig4Var.m, z2);
-                        break;
-                    case 8:
-                        ag4 ag4Var = (ag4) view;
-                        if (ag4Var.c != z2) {
-                            ag4Var.c = z2;
-                            ag4Var.setWillNotDraw(!z2);
-                            break;
-                        }
-                        break;
-                    case 9:
-                        gg4 gg4Var = (gg4) view;
-                        rg4Var.J = gg4Var;
-                        gg4Var.e(hn.cloneSpans(rg4Var.x, -1, gg4Var.s.getPaint().getFontMetricsInt(), 0.5f), false);
-                        rg4Var.J.d(rg4Var.getUserConfig().p() ? rg4Var.F : -1, false);
-                        rg4Var.J.setText(nd6.M0(2131750550, null));
-                        break;
-                    case 10:
-                        l68 l68Var = (l68) view;
-                        l68Var.setCloseAsLock(!rg4Var.getUserConfig().p());
-                        l68Var.a(rg4Var.getUserConfig().p() ? rg4Var.F : -1, false);
-                        l68Var.setOnColorClick(new ox1(this, l68Var, (byte) 22));
-                        break;
-                    case 11:
-                        hg4 hg4Var = (hg4) view;
-                        rg4Var.K = hg4Var;
-                        hg4Var.setText(ig4Var.d);
-                        sj sjVar = hg4Var.r;
-                        sjVar.setText(ig4Var.e);
-                        sjVar.setOnClickListener(ig4Var.c);
-                        break;
-                }
-                return;
-            }
-            yf4 yf4Var = (yf4) view;
-            boolean z4 = ig4Var.l;
-            ImageView imageView = yf4Var.a;
-            TextView textView = yf4Var.b;
-            asb.s(imageView, z4 ? brb.q7 : brb.o6, null, PorterDuff.Mode.MULTIPLY);
-            asb.X(textView, z4 ? brb.p7 : brb.q6, null);
-            int i6 = ig4Var.k;
-            String str3 = ig4Var.d;
-            ImageView imageView2 = yf4Var.a;
-            int i7 = nd6.a0 ? -1 : 1;
-            if (i6 == 0) {
-                imageView2.setVisibility(8);
-            } else {
-                imageView2.setVisibility(0);
-                imageView2.setImageResource(i6);
-            }
-            if (nd6.a0) {
-                ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = hm.L(i6 == 0 ? 24.0f : 72.0f);
-            } else {
-                ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = hm.L(i6 == 0 ? 24.0f : 72.0f);
-            }
-            textView.setText(str3);
-            if (!z2 && i6 != 0) {
-                z = true;
-            }
-            Boolean bool = yf4Var.e;
-            if (bool == null || bool.booleanValue() != z) {
-                yf4Var.e = Boolean.valueOf(z);
-                if (yf4Var.c == i6) {
-                    textView.clearAnimation();
-                    textView.animate().translationX(z ? hm.L(i7 * (-7)) : 0.0f).setDuration(180L).setInterpolator(r53.h).start();
-                } else {
-                    textView.setTranslationX(z ? hm.L(i7 * (-7)) : 0.0f);
-                }
-            }
-            yf4Var.d = z2;
-            yf4Var.setWillNotDraw(!z2);
-            yf4Var.c = i6;
+        this.h = false;
+        rg4 rg4Var = new rg4(false, null);
+        this.K = rg4Var;
+        rg4Var.i1 = z2;
+        float[] fArr = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f};
+        if (z) {
+            fArr[2] = 0.0f;
+            fArr[0] = 1.0f;
+            fArr[6] = 0.0f;
+            fArr[4] = 1.0f;
         }
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.Z = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        asFloatBuffer.position(0);
+        start();
     }
 
-    @Override // aa9
-    public final xa9 x(ViewGroup viewGroup, int i) {
-        wqb wqbVar;
-        int i2;
-        View view;
-        int i3;
-        int i4;
-        int i5;
-        wqb wqbVar2;
-        wqb wqbVar3;
-        int i6 = 24;
-        Context context = this.d;
-        rg4 rg4Var = this.e;
-        switch (i) {
-            case 0:
-                view = new fh5(context, 22);
-                break;
-            case 1:
-                xdc xdcVar = new xdc(context, 6, 0, false);
-                xdcVar.setSelfAsSavedMessages(true);
-                view = xdcVar;
-                break;
-            case 2:
-                rpa rpaVar = (rpa) rg4Var.fragmentView;
-                String M0 = nd6.M0(2131750665, null);
-                wqbVar = ((e) rg4Var).resourceProvider;
-                mg4 mg4Var = new mg4(this.d, rpaVar, M0, false, 12, wqbVar);
-                rg4Var.L = mg4Var;
-                mg4Var.r = false;
-                mg4Var.s = true;
-                uu3 uu3Var = mg4Var.b;
-                uu3Var.getEditText().setEmojiColor(Integer.valueOf(rg4Var.getThemedColor(brb.Fi)));
-                uu3Var.setEmojiViewCacheType(25);
-                uu3Var.setText(rg4Var.x);
-                i2 = ((e) rg4Var).currentAccount;
-                wm.r(i2, rg4Var.y);
-                gv3 editText = uu3Var.getEditText();
-                editText.addTextChangedListener(new gj());
-                editText.addTextChangedListener(new b7(this, (byte) 24));
-                editText.setPadding(hm.L(7.0f), editText.getPaddingTop(), editText.getPaddingRight(), editText.getPaddingBottom());
-                uu3Var.getEditText().setImeOptions(268435462);
-                view = mg4Var;
-                break;
-            case 3:
-                view = new kfa(context, (mk9) null);
-                break;
-            case 4:
-                yf4 yf4Var = new yf4(context);
-                yf4Var.d = true;
-                yf4Var.e = null;
-                ImageView imageView = new ImageView(context);
-                yf4Var.a = imageView;
-                imageView.setScaleType(ImageView.ScaleType.CENTER);
-                yf4Var.addView(imageView, dve.d(24, 24.0f, (nd6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
-                TextView textView = new TextView(context);
-                yf4Var.b = textView;
-                textView.setTextSize(1, 16.0f);
-                textView.setLines(1);
-                textView.setSingleLine();
-                if (nd6.a0) {
-                    i3 = 24;
-                    i6 = 0;
-                } else {
-                    i3 = 0;
-                }
-                textView.setPadding(i3, 0, i6, 0);
-                textView.setGravity(nd6.a0 ? 5 : 3);
-                boolean z = nd6.a0;
-                yf4Var.addView(textView, dve.d(-1, -2.0f, 23, z ? 0.0f : 72.0f, 0.0f, z ? 72.0f : 0.0f, 0.0f));
-                view = yf4Var;
-                break;
-            case 5:
-                zd zdVar = new zd(context, (byte) 22);
-                t49 t49Var = new t49(context);
-                zdVar.b = t49Var;
-                t49Var.f(R.raw.filter_new, 100, 100, null);
-                t49Var.setScaleType(ImageView.ScaleType.CENTER);
-                t49Var.d();
-                zdVar.addView(t49Var, dve.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
-                t49Var.setOnClickListener(new jg3(zdVar, (byte) 14));
-                view = zdVar;
-                break;
-            case 6:
-            default:
-                view = new job(context);
-                break;
-            case 7:
-                i4 = ((e) rg4Var).currentAccount;
-                view = new ng4(this, this.d, rg4Var, i4, rg4Var.r.a);
-                break;
-            case 8:
-                view = new ag4(context);
-                break;
-            case 9:
-                view = new gg4(rg4Var, context);
-                break;
-            case 10:
-                Activity parentActivity = rg4Var.getParentActivity();
-                i5 = ((e) rg4Var).currentAccount;
-                wqbVar2 = ((e) rg4Var).resourceProvider;
-                view = new l68(2, i5, wqbVar2, parentActivity);
-                break;
-            case 11:
-                wqbVar3 = ((e) rg4Var).resourceProvider;
-                view = new hg4(context, wqbVar3);
-                break;
-        }
-        return new e99(view);
-    }
-
-    @Override // aa9
-    public final void y(xa9 xa9Var) {
-        int i = xa9Var.f;
-        if (i == 2 || i != 9) {
+    public final void a() {
+        if (this.d.equals(this.b.eglGetCurrentContext()) && this.e.equals(this.b.eglGetCurrentSurface(12377))) {
             return;
         }
-        gg4 gg4Var = (gg4) xa9Var.a;
-        rg4 rg4Var = this.e;
-        gg4Var.e(hn.cloneSpans(rg4Var.x, -1, rg4Var.J.s.getPaint().getFontMetricsInt(), 0.5f), true);
+        EGL10 egl10 = this.b;
+        EGLDisplay eGLDisplay = this.c;
+        EGLSurface eGLSurface = this.e;
+        if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.d) || !g11.a) {
+            return;
+        }
+        b00.w(this.b, new StringBuilder("eglMakeCurrent failed "));
     }
 
-    @Override // aa9
-    public final void z(xa9 xa9Var) {
-        if (xa9Var.f == 2) {
-            xu3 xu3Var = (xu3) xa9Var.a;
-            xu3Var.b.k(true);
-            xu3Var.b.d();
+    public final void b(boolean z, boolean z2, boolean z3) {
+        postRunnable(new ng4(this, z, z3, z2, (byte) 0));
+    }
+
+    public final void c(qg4 qg4Var) {
+        postRunnable(new pf4(this, qg4Var, (byte) 2));
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        if (this.a0 || (i = this.X) <= 0 || (i2 = this.Y) <= 0) {
+            return;
         }
+        this.K.i(this.s, this.w, this.F[0], i, i2);
+        this.a0 = true;
+        rg4 rg4Var = this.K;
+        this.V = rg4Var.X0;
+        this.W = rg4Var.Y0;
+    }
+
+    public final boolean e(qab qabVar) {
+        int h;
+        int h2;
+        int a = qabVar != null ? qabVar.a() : 0;
+        String w2 = a == 1 ? gl.w2(null, R.raw.hdr2sdr_hlg) : a == 2 ? gl.w2(null, R.raw.hdr2sdr_pq) : "";
+        if (a != 0) {
+            h = rg4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = rg4.h(35632, String.format(Locale.US, "%1$s\nvarying highp vec2 vTextureCoord;void main() {gl_FragColor = TEX(vTextureCoord);}", w2));
+        } else {
+            h = rg4.h(35633, "attribute vec4 position;uniform mat4 videoMatrix;attribute vec4 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = vec2(videoMatrix * inputTexCoord).xy;}");
+            h2 = rg4.h(35632, "#extension GL_OES_EGL_image_external : require\n" + "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}".replace("sampler2D", "samplerExternalOES"));
+        }
+        if (h == 0 || h2 == 0) {
+            return false;
+        }
+        int i = this.P;
+        if (i != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+        int glCreateProgram = GLES20.glCreateProgram();
+        this.P = glCreateProgram;
+        GLES20.glAttachShader(glCreateProgram, h);
+        GLES20.glAttachShader(this.P, h2);
+        GLES20.glBindAttribLocation(this.P, 0, "position");
+        GLES20.glBindAttribLocation(this.P, 1, "inputTexCoord");
+        GLES20.glLinkProgram(this.P);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(this.P, 35714, iArr, 0);
+        int i2 = iArr[0];
+        int i3 = this.P;
+        if (i2 == 0) {
+            GLES20.glDeleteProgram(i3);
+            this.P = 0;
+        } else {
+            this.Q = GLES20.glGetAttribLocation(i3, "position");
+            this.S = GLES20.glGetAttribLocation(this.P, "inputTexCoord");
+            this.T = GLES20.glGetUniformLocation(this.P, "sourceImage");
+            this.R = GLES20.glGetUniformLocation(this.P, "videoMatrix");
+        }
+        return true;
+    }
+
+    public final void f(int i, int i2) {
+        if (this.J == null) {
+            return;
+        }
+        postRunnable(new lg4(this, i, i2, (byte) 2));
+    }
+
+    public final void finish() {
+        this.s = null;
+        if (this.e != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.e);
+            this.e = null;
+        }
+        EGLContext eGLContext = this.d;
+        if (eGLContext != null) {
+            tl0 tl0Var = this.I;
+            if (tl0Var != null) {
+                synchronized (tl0Var.f) {
+                    if (tl0Var.g == eGLContext) {
+                        tl0Var.g = null;
+                    }
+                }
+            }
+            this.b.eglDestroyContext(this.c, this.d);
+            this.d = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
+        SurfaceTexture surfaceTexture = this.a;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+        }
+    }
+
+    @Override // ep3, java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        EGLContext eGLContext;
+        int i;
+        int i2;
+        yl0 yl0Var;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (g11.a) {
+                b00.w(this.b, new StringBuilder("eglGetDisplay failed "));
+            }
+            finish();
+        } else {
+            byte b = 2;
+            if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (!this.b.eglChooseConfig(this.c, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
+                    if (g11.a) {
+                        b00.w(this.b, new StringBuilder("eglChooseConfig failed "));
+                    }
+                    finish();
+                } else if (iArr[0] > 0) {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    int[] iArr2 = {12440, 2, 12344};
+                    tl0 tl0Var = this.I;
+                    if (tl0Var != null) {
+                        synchronized (tl0Var.f) {
+                            eGLContext = tl0Var.g;
+                            if (eGLContext == null) {
+                                eGLContext = EGL10.EGL_NO_CONTEXT;
+                            }
+                        }
+                    } else {
+                        eGLContext = EGL10.EGL_NO_CONTEXT;
+                    }
+                    EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, eGLContext, iArr2);
+                    this.d = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        if (g11.a) {
+                            b00.w(this.b, new StringBuilder("eglCreateContext failed "));
+                        }
+                        finish();
+                    } else {
+                        tl0 tl0Var2 = this.I;
+                        if (tl0Var2 != null) {
+                            tl0Var2.a(eglCreateContext);
+                        }
+                        SurfaceTexture surfaceTexture = this.a;
+                        if (surfaceTexture != null) {
+                            EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, eGLConfig, surfaceTexture, null);
+                            this.e = eglCreateWindowSurface;
+                            if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
+                                if (g11.a) {
+                                    b00.w(this.b, new StringBuilder("createWindowSurface failed "));
+                                }
+                                finish();
+                            } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.d)) {
+                                int h = rg4.h(35633, "attribute vec4 position;attribute vec2 inputTexCoord;varying vec2 vTextureCoord;void main() {gl_Position = position;vTextureCoord = inputTexCoord;}");
+                                int h2 = rg4.h(35632, "varying highp vec2 vTextureCoord;uniform sampler2D sTexture;void main() {gl_FragColor = texture2D(sTexture, vTextureCoord);}");
+                                if (h != 0 && h2 != 0) {
+                                    int glCreateProgram = GLES20.glCreateProgram();
+                                    this.L = glCreateProgram;
+                                    GLES20.glAttachShader(glCreateProgram, h);
+                                    GLES20.glAttachShader(this.L, h2);
+                                    GLES20.glBindAttribLocation(this.L, 0, "position");
+                                    GLES20.glBindAttribLocation(this.L, 1, "inputTexCoord");
+                                    GLES20.glLinkProgram(this.L);
+                                    int[] iArr3 = new int[1];
+                                    GLES20.glGetProgramiv(this.L, 35714, iArr3, 0);
+                                    int i3 = iArr3[0];
+                                    int i4 = this.L;
+                                    if (i3 == 0) {
+                                        GLES20.glDeleteProgram(i4);
+                                        this.L = 0;
+                                    } else {
+                                        this.M = GLES20.glGetAttribLocation(i4, "position");
+                                        this.N = GLES20.glGetAttribLocation(this.L, "inputTexCoord");
+                                        this.O = GLES20.glGetUniformLocation(this.L, "sourceImage");
+                                    }
+                                    if (e(null)) {
+                                        Bitmap bitmap = this.s;
+                                        if (bitmap != null) {
+                                            i = bitmap.getWidth();
+                                            i2 = this.s.getHeight();
+                                        } else {
+                                            i = this.X;
+                                            i2 = this.Y;
+                                        }
+                                        int i5 = i;
+                                        int i6 = i2;
+                                        if (this.c0 != null) {
+                                            GLES20.glGenTextures(1, this.F, 0);
+                                            Matrix.setIdentityM(this.E, 0);
+                                            SurfaceTexture surfaceTexture2 = new SurfaceTexture(this.F[0]);
+                                            this.x = surfaceTexture2;
+                                            surfaceTexture2.setOnFrameAvailableListener(new ra1(this, (byte) 1));
+                                            GLES20.glBindTexture(36197, this.F[0]);
+                                            GLES20.glTexParameterf(36197, 10240, 9729.0f);
+                                            GLES20.glTexParameterf(36197, 10241, 9728.0f);
+                                            GLES20.glTexParameteri(36197, 10242, 33071);
+                                            GLES20.glTexParameteri(36197, 10243, 33071);
+                                            gl.d3(new mg4(this, b));
+                                        }
+                                        if (this.H && (yl0Var = this.J) != null && !yl0Var.b(this.n / this.r, this.I.a ? 1 : 0)) {
+                                            yc4.d("Failed to create uiBlurFramebuffer");
+                                            this.H = false;
+                                            this.J = null;
+                                        }
+                                        if (this.K.a()) {
+                                            if (i5 != 0 && i6 != 0) {
+                                                this.K.i(this.s, this.w, this.F[0], i5, i6);
+                                                this.a0 = true;
+                                                rg4 rg4Var = this.K;
+                                                this.V = rg4Var.X0;
+                                                this.W = rg4Var.Y0;
+                                            }
+                                            z = true;
+                                        } else {
+                                            finish();
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (g11.a) {
+                                    b00.w(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                }
+                                finish();
+                            }
+                        } else {
+                            finish();
+                        }
+                    }
+                } else {
+                    if (g11.a) {
+                        yc4.d("eglConfig not initialized");
+                    }
+                    finish();
+                }
+            } else {
+                if (g11.a) {
+                    b00.w(this.b, new StringBuilder("eglInitialize failed "));
+                }
+                finish();
+            }
+        }
+        this.f = z;
+        super.run();
+    }
+
+    public og4(SurfaceTexture surfaceTexture, lvb lvbVar, qab qabVar, tl0 tl0Var, int i, int i2) {
+        super("VideoFilterGLThread", false);
+        this.E = new float[16];
+        this.F = new int[1];
+        this.e0 = new mg4(this, (byte) 1);
+        this.a = surfaceTexture;
+        this.n = i;
+        this.r = i2;
+        this.c0 = lvbVar;
+        this.I = tl0Var;
+        boolean z = tl0Var != null;
+        this.H = z;
+        if (z) {
+            yl0 yl0Var = new yl0();
+            this.J = yl0Var;
+            tl0 tl0Var2 = yl0Var.t;
+            if (tl0Var2 != null && tl0Var2.m != null) {
+                tl0Var2.m = null;
+            }
+            yl0Var.t = tl0Var;
+            if (tl0Var != null && tl0Var.m != yl0Var) {
+                tl0Var.m = yl0Var;
+                tl0Var.d();
+            }
+        }
+        this.h = true;
+        this.K = new rg4(true, qabVar);
+        start();
     }
 }

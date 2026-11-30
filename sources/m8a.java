@@ -1,102 +1,1730 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class m8a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rg0 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ TLObject n;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ ap7 f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
-    public final /* synthetic */ int s;
 
-    public /* synthetic */ m8a(ye7 ye7Var, TLRPC.User user, int i, boolean z, TLRPC.UserFull userFull, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
-        this.a = (byte) 2;
-        this.b = ye7Var;
-        this.f = user;
-        this.e = i;
-        this.d = z;
-        this.n = userFull;
-        this.c = arrayList;
-        this.r = hashMap;
-        this.s = i2;
-        this.h = z2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ m8a(eaa eaaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, y57 y57Var, int i4) {
+        this.a = (byte) 0;
+        this.f = eaaVar;
+        this.b = i;
+        this.h = message;
+        this.d = i2;
+        this.e = i3;
+        this.n = message2;
+        this.r = y57Var;
+        this.c = i4;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:146:0x0302, code lost:
+    
+        r9.recycle();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:157:0x0300, code lost:
+    
+        if (r9.isRecycled() != false) goto L100;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x02f4, code lost:
+    
+        if (r9.isRecycled() == false) goto L99;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x0305, code lost:
+    
+        r5 = r4;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:102:0x0328  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x034c  */
+    /* JADX WARN: Removed duplicated region for block: B:124:0x03f7  */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x0431  */
+    /* JADX WARN: Removed duplicated region for block: B:139:0x0456  */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x042b  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00ea  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x010e  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x01b6  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0219 A[LOOP:1: B:53:0x0217->B:54:0x0219, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x01f7  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        File file;
+        boolean z;
+        File file2;
+        final File file3;
+        rab rabVar;
+        final File file4;
+        final File file5;
+        i57 p0;
+        ImageReceiver imageReceiver;
+        File file6;
+        File file7;
+        boolean z2;
+        File file8;
+        File file9;
+        File file10;
+        boolean z3;
+        final File file11;
+        final File file12;
+        final File file13;
+        final File file14;
+        final File file15;
+        int size;
+        int i;
+        i57 p02;
+        ImageReceiver imageReceiver2;
         byte b = this.a;
+        boolean z4 = this.d;
         Object obj = this.r;
-        TLObject tLObject = this.n;
-        TLObject tLObject2 = this.f;
-        rg0 rg0Var = this.b;
+        Object obj2 = this.n;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj3 = this.h;
+        ap7 ap7Var = this.f;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                jaa jaaVar = (jaa) rg0Var;
-                jaaVar.getMessagesStorage().a.c(new m8a(jaaVar, this.c, this.d ? 1 : 0, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, (TLRPC.Message) tLObject, (s67) obj, this.s, (byte) 1));
-                break;
+                eaa eaaVar = (eaa) ap7Var;
+                TLRPC.Message message = (TLRPC.Message) obj3;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                y57 y57Var = (y57) obj;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(i3));
+                ce7 messagesController = eaaVar.getMessagesController();
+                long j = message.dialog_id;
+                boolean z5 = this.e;
+                messagesController.Z(arrayList, null, null, j, false, this.d ? 1 : 0, false, 0L, null, 0, z5, message2.id);
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(new y57(y57Var.K1, y57Var.k, true, true));
+                eaaVar.getMessagesController().z5(z5 ? 1 : 0, message.dialog_id, arrayList2);
+                eaaVar.getMediaDataController().x0(message.dialog_id);
+                eaaVar.c0(i3);
+                eaaVar.h0(i3, i2 != 0);
+                return;
             case 1:
-                jaa jaaVar2 = (jaa) rg0Var;
-                nh7 messagesStorage = jaaVar2.getMessagesStorage();
-                ArrayList arrayList = this.c;
-                boolean z = this.d;
-                messagesStorage.k1(arrayList, true, false, false, 0, false, z ? 1 : 0, 0L);
-                hm.c3(new t8a(jaaVar2, this.e, (TLRPC.Message) tLObject2, this.h ? 1 : 0, z ? 1 : 0, (TLRPC.Message) tLObject, (s67) obj, this.s));
-                break;
-            default:
-                ye7 ye7Var = (ye7) rg0Var;
-                TLRPC.User user = (TLRPC.User) tLObject2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) tLObject;
-                HashMap hashMap = (HashMap) obj;
-                zj6 zj6Var = ye7Var.b1;
-                LongSparseIntArray longSparseIntArray = ye7Var.x0;
-                if (System.currentTimeMillis() - ye7Var.i1.get(user.id, 0L) > (user.bot ? 5000 : 60000)) {
-                    ye7Var.g3(user, this.e, this.d, null);
+                jeb jebVar = (jeb) ap7Var;
+                ndb ndbVar = (ndb) obj3;
+                rab rabVar2 = (rab) obj2;
+                final edb edbVar = (edb) obj;
+                int i4 = jebVar.c;
+                ArrayList arrayList3 = new ArrayList();
+                ndbVar.q0(arrayList3, false, false, false, false, rabVar2);
+                if (!rabVar2.K) {
+                    rabVar2.S0 = Utilities.k(ndbVar.getLcm(), 7500L, 5000L);
                 }
-                if (userFull != null) {
-                    if (zj6Var.f(user.id) == null) {
-                        zj6Var.k(user.id, userFull);
-                        ye7Var.j4.M(user.id);
-                        e0b.v(ye7Var.currentAccount, false).N(userFull);
-                        int indexOfKey = longSparseIntArray.indexOfKey(user.id);
-                        if (userFull.blocked) {
-                            if (indexOfKey < 0) {
-                                longSparseIntArray.put(user.id, 1);
-                                ye7Var.getNotificationCenter().k(44, new Object[0]);
+                List<TLRPC.InputDocument> masks = ndbVar.getMasks();
+                final ArrayList arrayList4 = masks != null ? new ArrayList(masks) : null;
+                boolean z6 = rabVar2.K;
+                boolean D = rabVar2.D();
+                arrayList3.clear();
+                Bitmap q0 = ndbVar.q0(arrayList3, true, false, false, !z6, rabVar2);
+                ArrayList arrayList5 = arrayList3.isEmpty() ? null : arrayList3;
+                tc4.H(i4);
+                final File K = tc4.K(ho5.V(q0, Bitmap.CompressFormat.PNG, rabVar2.i0, rabVar2.j0, 87), null, true, true);
+                if (q0 != null && !q0.isRecycled()) {
+                    q0.recycle();
+                }
+                if (rabVar2.u) {
+                    long j2 = rabVar2.z0;
+                    if (j2 != Long.MIN_VALUE) {
+                        Drawable drawable = rabVar2.x0;
+                        if (drawable == null) {
+                            drawable = ro8.d(null, i4, j2, jebVar.d2);
+                        }
+                        if (drawable != null) {
+                            File w = rab.w(i4, "webp");
+                            Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                            rab.j(new Canvas(createBitmap), drawable, createBitmap.getWidth(), createBitmap.getHeight());
+                            try {
+                                try {
+                                    createBitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(w));
+                                    break;
+                                } catch (Exception e) {
+                                    yc4.g(e, true);
+                                    break;
+                                }
+                            } catch (Throwable th) {
+                                if (!createBitmap.isRecycled()) {
+                                    createBitmap.recycle();
+                                }
+                                throw th;
                             }
-                        } else if (indexOfKey >= 0) {
-                            longSparseIntArray.removeAt(indexOfKey);
-                            ye7Var.getNotificationCenter().k(44, new Object[0]);
+                        } else {
+                            file7 = null;
+                        }
+                        file = file7;
+                        if (rabVar2.u && rabVar2.K) {
+                            int i5 = rabVar2.k0;
+                            int i6 = rabVar2.l0;
+                            p0 = ndbVar.p0();
+                            if (p0 != null) {
+                                b57 b57Var = p0.t0;
+                                if (b57Var.getChildCount() == 1 && i5 > 0 && i6 > 0 && (b57Var.getChildAt(0) instanceof ec2)) {
+                                    imageReceiver = ((ec2) b57Var.getChildAt(0)).getPhotoImage();
+                                    if (imageReceiver != null) {
+                                        float f = imageReceiver.N0;
+                                        if (((int) f) > 0) {
+                                            float f2 = imageReceiver.O0;
+                                            if (((int) f2) > 0) {
+                                                float f3 = i5;
+                                                float f4 = i6;
+                                                float max = Math.max(f / f3, f2 / f4);
+                                                int i7 = (int) ((f3 * max) / 2.0f);
+                                                int i8 = (int) ((f4 * max) / 2.0f);
+                                                Bitmap createBitmap2 = Bitmap.createBitmap(i7, i8, Bitmap.Config.ARGB_8888);
+                                                float[] fArr = new float[8];
+                                                int i9 = 0;
+                                                while (true) {
+                                                    int[] iArr = imageReceiver.X0;
+                                                    z = D;
+                                                    if (i9 >= iArr.length) {
+                                                        Canvas canvas = new Canvas(createBitmap2);
+                                                        Path path = new Path();
+                                                        canvas.scale(0.5f, 0.5f);
+                                                        RectF rectF = gl.P;
+                                                        float f5 = (i7 * 2.0f) / 2.0f;
+                                                        float f6 = imageReceiver.N0 / 2.0f;
+                                                        float f7 = (i8 * 2.0f) / 2.0f;
+                                                        float f8 = imageReceiver.O0 / 2.0f;
+                                                        file2 = file;
+                                                        rectF.set(f5 - f6, f7 - f8, f6 + f5, f8 + f7);
+                                                        path.addRoundRect(rectF, fArr, Path.Direction.CW);
+                                                        Paint paint = new Paint(1);
+                                                        paint.setColor(-1);
+                                                        canvas.drawPath(path, paint);
+                                                        try {
+                                                            file6 = rab.w(i4, "webp");
+                                                            createBitmap2.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file6));
+                                                        } catch (Exception e2) {
+                                                            yc4.g(e2, true);
+                                                            file6 = null;
+                                                        }
+                                                        createBitmap2.recycle();
+                                                        file3 = file6;
+                                                        if (z) {
+                                                            rabVar = rabVar2;
+                                                            file4 = null;
+                                                        } else {
+                                                            rabVar = rabVar2;
+                                                            Bitmap q02 = ndbVar.q0(new ArrayList(), false, true, false, false, rabVar);
+                                                            tc4.H(i4);
+                                                            File K2 = tc4.K(ho5.V(q02, Bitmap.CompressFormat.PNG, i3, i2, 87), null, true, true);
+                                                            if (q02 != null && !q02.isRecycled()) {
+                                                                q02.recycle();
+                                                            }
+                                                            file4 = K2;
+                                                        }
+                                                        if (z4) {
+                                                            Bitmap blurBitmap = ndbVar.getBlurBitmap();
+                                                            tc4.H(i4);
+                                                            File K3 = tc4.K(ho5.V(blurBitmap, Bitmap.CompressFormat.PNG, i3, i2, 87), null, true, true);
+                                                            if (blurBitmap != null && !blurBitmap.isRecycled()) {
+                                                                blurBitmap.recycle();
+                                                            }
+                                                            file5 = K3;
+                                                        } else {
+                                                            file5 = null;
+                                                        }
+                                                        final byte b3 = 0;
+                                                        final boolean z7 = this.e;
+                                                        final ArrayList arrayList6 = arrayList5;
+                                                        final rab rabVar3 = rabVar;
+                                                        final File file16 = file2;
+                                                        gl.d3(new Runnable() { // from class: xcb
+                                                            @Override // java.lang.Runnable
+                                                            public final void run() {
+                                                                byte b4 = b3;
+                                                                Runnable runnable = edbVar;
+                                                                ArrayList arrayList7 = arrayList4;
+                                                                File file17 = file5;
+                                                                File file18 = file3;
+                                                                File file19 = file4;
+                                                                File file20 = file16;
+                                                                File file21 = K;
+                                                                ArrayList arrayList8 = arrayList6;
+                                                                boolean z8 = z7;
+                                                                rab rabVar4 = rabVar3;
+                                                                switch (b4) {
+                                                                    case 0:
+                                                                        edb edbVar2 = (edb) runnable;
+                                                                        try {
+                                                                            File file22 = rabVar4.P0;
+                                                                            if (file22 != null) {
+                                                                                file22.delete();
+                                                                            }
+                                                                        } catch (Exception unused) {
+                                                                        }
+                                                                        try {
+                                                                            File file23 = rabVar4.R0;
+                                                                            if (file23 != null) {
+                                                                                file23.delete();
+                                                                            }
+                                                                        } catch (Exception unused2) {
+                                                                        }
+                                                                        try {
+                                                                            File file24 = rabVar4.Q0;
+                                                                            if (file24 != null) {
+                                                                                file24.delete();
+                                                                            }
+                                                                        } catch (Exception unused3) {
+                                                                        }
+                                                                        rabVar4.P0 = null;
+                                                                        rabVar4.R0 = null;
+                                                                        rabVar4.Q0 = null;
+                                                                        File file25 = rabVar4.Y0;
+                                                                        if (file25 != null) {
+                                                                            try {
+                                                                                file25.delete();
+                                                                            } catch (Exception e3) {
+                                                                                yc4.g(e3, true);
+                                                                            }
+                                                                            rabVar4.Y0 = null;
+                                                                        }
+                                                                        File file26 = rabVar4.X0;
+                                                                        if (file26 != null) {
+                                                                            try {
+                                                                                file26.delete();
+                                                                            } catch (Exception e4) {
+                                                                                yc4.g(e4, true);
+                                                                            }
+                                                                            rabVar4.X0 = null;
+                                                                        }
+                                                                        rabVar4.j |= z8;
+                                                                        rabVar4.T0 = arrayList8;
+                                                                        rabVar4.P0 = file21;
+                                                                        rabVar4.Y0 = file20;
+                                                                        rabVar4.R0 = file19;
+                                                                        rabVar4.X0 = file18;
+                                                                        rabVar4.Q0 = file17;
+                                                                        rabVar4.U0 = arrayList7;
+                                                                        edbVar2.run();
+                                                                        break;
+                                                                    default:
+                                                                        vf7 vf7Var = (vf7) runnable;
+                                                                        try {
+                                                                            File file27 = rabVar4.P0;
+                                                                            if (file27 != null) {
+                                                                                file27.delete();
+                                                                            }
+                                                                        } catch (Exception unused4) {
+                                                                        }
+                                                                        try {
+                                                                            File file28 = rabVar4.R0;
+                                                                            if (file28 != null) {
+                                                                                file28.delete();
+                                                                            }
+                                                                        } catch (Exception unused5) {
+                                                                        }
+                                                                        try {
+                                                                            File file29 = rabVar4.Q0;
+                                                                            if (file29 != null) {
+                                                                                file29.delete();
+                                                                            }
+                                                                        } catch (Exception unused6) {
+                                                                        }
+                                                                        rabVar4.P0 = null;
+                                                                        rabVar4.R0 = null;
+                                                                        rabVar4.Q0 = null;
+                                                                        File file30 = rabVar4.Y0;
+                                                                        if (file30 != null) {
+                                                                            try {
+                                                                                file30.delete();
+                                                                            } catch (Exception e5) {
+                                                                                yc4.g(e5, true);
+                                                                            }
+                                                                            rabVar4.Y0 = null;
+                                                                        }
+                                                                        File file31 = rabVar4.X0;
+                                                                        if (file31 != null) {
+                                                                            try {
+                                                                                file31.delete();
+                                                                            } catch (Exception e6) {
+                                                                                yc4.g(e6, true);
+                                                                            }
+                                                                            rabVar4.X0 = null;
+                                                                        }
+                                                                        rabVar4.j |= z8;
+                                                                        rabVar4.T0 = arrayList8;
+                                                                        rabVar4.P0 = file21;
+                                                                        rabVar4.Y0 = file20;
+                                                                        rabVar4.R0 = file19;
+                                                                        rabVar4.X0 = file18;
+                                                                        rabVar4.Q0 = file17;
+                                                                        rabVar4.U0 = arrayList7;
+                                                                        vf7Var.run();
+                                                                        break;
+                                                                }
+                                                            }
+                                                        });
+                                                        return;
+                                                    }
+                                                    int i10 = i9 << 1;
+                                                    float f9 = iArr[i9];
+                                                    fArr[i10] = f9;
+                                                    fArr[i10 + 1] = f9;
+                                                    i9++;
+                                                    D = z;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            imageReceiver = null;
+                            if (imageReceiver != null) {
+                            }
+                        }
+                        z = D;
+                        file2 = file;
+                        file3 = null;
+                        if (z) {
+                        }
+                        if (z4) {
+                        }
+                        final byte b32 = 0;
+                        final boolean z72 = this.e;
+                        final ArrayList arrayList62 = arrayList5;
+                        final rab rabVar32 = rabVar;
+                        final File file162 = file2;
+                        gl.d3(new Runnable() { // from class: xcb
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b4 = b32;
+                                Runnable runnable = edbVar;
+                                ArrayList arrayList7 = arrayList4;
+                                File file17 = file5;
+                                File file18 = file3;
+                                File file19 = file4;
+                                File file20 = file162;
+                                File file21 = K;
+                                ArrayList arrayList8 = arrayList62;
+                                boolean z8 = z72;
+                                rab rabVar4 = rabVar32;
+                                switch (b4) {
+                                    case 0:
+                                        edb edbVar2 = (edb) runnable;
+                                        try {
+                                            File file22 = rabVar4.P0;
+                                            if (file22 != null) {
+                                                file22.delete();
+                                            }
+                                        } catch (Exception unused) {
+                                        }
+                                        try {
+                                            File file23 = rabVar4.R0;
+                                            if (file23 != null) {
+                                                file23.delete();
+                                            }
+                                        } catch (Exception unused2) {
+                                        }
+                                        try {
+                                            File file24 = rabVar4.Q0;
+                                            if (file24 != null) {
+                                                file24.delete();
+                                            }
+                                        } catch (Exception unused3) {
+                                        }
+                                        rabVar4.P0 = null;
+                                        rabVar4.R0 = null;
+                                        rabVar4.Q0 = null;
+                                        File file25 = rabVar4.Y0;
+                                        if (file25 != null) {
+                                            try {
+                                                file25.delete();
+                                            } catch (Exception e3) {
+                                                yc4.g(e3, true);
+                                            }
+                                            rabVar4.Y0 = null;
+                                        }
+                                        File file26 = rabVar4.X0;
+                                        if (file26 != null) {
+                                            try {
+                                                file26.delete();
+                                            } catch (Exception e4) {
+                                                yc4.g(e4, true);
+                                            }
+                                            rabVar4.X0 = null;
+                                        }
+                                        rabVar4.j |= z8;
+                                        rabVar4.T0 = arrayList8;
+                                        rabVar4.P0 = file21;
+                                        rabVar4.Y0 = file20;
+                                        rabVar4.R0 = file19;
+                                        rabVar4.X0 = file18;
+                                        rabVar4.Q0 = file17;
+                                        rabVar4.U0 = arrayList7;
+                                        edbVar2.run();
+                                        break;
+                                    default:
+                                        vf7 vf7Var = (vf7) runnable;
+                                        try {
+                                            File file27 = rabVar4.P0;
+                                            if (file27 != null) {
+                                                file27.delete();
+                                            }
+                                        } catch (Exception unused4) {
+                                        }
+                                        try {
+                                            File file28 = rabVar4.R0;
+                                            if (file28 != null) {
+                                                file28.delete();
+                                            }
+                                        } catch (Exception unused5) {
+                                        }
+                                        try {
+                                            File file29 = rabVar4.Q0;
+                                            if (file29 != null) {
+                                                file29.delete();
+                                            }
+                                        } catch (Exception unused6) {
+                                        }
+                                        rabVar4.P0 = null;
+                                        rabVar4.R0 = null;
+                                        rabVar4.Q0 = null;
+                                        File file30 = rabVar4.Y0;
+                                        if (file30 != null) {
+                                            try {
+                                                file30.delete();
+                                            } catch (Exception e5) {
+                                                yc4.g(e5, true);
+                                            }
+                                            rabVar4.Y0 = null;
+                                        }
+                                        File file31 = rabVar4.X0;
+                                        if (file31 != null) {
+                                            try {
+                                                file31.delete();
+                                            } catch (Exception e6) {
+                                                yc4.g(e6, true);
+                                            }
+                                            rabVar4.X0 = null;
+                                        }
+                                        rabVar4.j |= z8;
+                                        rabVar4.T0 = arrayList8;
+                                        rabVar4.P0 = file21;
+                                        rabVar4.Y0 = file20;
+                                        rabVar4.R0 = file19;
+                                        rabVar4.X0 = file18;
+                                        rabVar4.Q0 = file17;
+                                        rabVar4.U0 = arrayList7;
+                                        vf7Var.run();
+                                        break;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                file = null;
+                if (rabVar2.u) {
+                    int i52 = rabVar2.k0;
+                    int i62 = rabVar2.l0;
+                    p0 = ndbVar.p0();
+                    if (p0 != null) {
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver != null) {
+                    }
+                }
+                z = D;
+                file2 = file;
+                file3 = null;
+                if (z) {
+                }
+                if (z4) {
+                }
+                final byte b322 = 0;
+                final boolean z722 = this.e;
+                final ArrayList arrayList622 = arrayList5;
+                final rab rabVar322 = rabVar;
+                final File file1622 = file2;
+                gl.d3(new Runnable() { // from class: xcb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b322;
+                        Runnable runnable = edbVar;
+                        ArrayList arrayList7 = arrayList4;
+                        File file17 = file5;
+                        File file18 = file3;
+                        File file19 = file4;
+                        File file20 = file1622;
+                        File file21 = K;
+                        ArrayList arrayList8 = arrayList622;
+                        boolean z8 = z722;
+                        rab rabVar4 = rabVar322;
+                        switch (b4) {
+                            case 0:
+                                edb edbVar2 = (edb) runnable;
+                                try {
+                                    File file22 = rabVar4.P0;
+                                    if (file22 != null) {
+                                        file22.delete();
+                                    }
+                                } catch (Exception unused) {
+                                }
+                                try {
+                                    File file23 = rabVar4.R0;
+                                    if (file23 != null) {
+                                        file23.delete();
+                                    }
+                                } catch (Exception unused2) {
+                                }
+                                try {
+                                    File file24 = rabVar4.Q0;
+                                    if (file24 != null) {
+                                        file24.delete();
+                                    }
+                                } catch (Exception unused3) {
+                                }
+                                rabVar4.P0 = null;
+                                rabVar4.R0 = null;
+                                rabVar4.Q0 = null;
+                                File file25 = rabVar4.Y0;
+                                if (file25 != null) {
+                                    try {
+                                        file25.delete();
+                                    } catch (Exception e3) {
+                                        yc4.g(e3, true);
+                                    }
+                                    rabVar4.Y0 = null;
+                                }
+                                File file26 = rabVar4.X0;
+                                if (file26 != null) {
+                                    try {
+                                        file26.delete();
+                                    } catch (Exception e4) {
+                                        yc4.g(e4, true);
+                                    }
+                                    rabVar4.X0 = null;
+                                }
+                                rabVar4.j |= z8;
+                                rabVar4.T0 = arrayList8;
+                                rabVar4.P0 = file21;
+                                rabVar4.Y0 = file20;
+                                rabVar4.R0 = file19;
+                                rabVar4.X0 = file18;
+                                rabVar4.Q0 = file17;
+                                rabVar4.U0 = arrayList7;
+                                edbVar2.run();
+                                break;
+                            default:
+                                vf7 vf7Var = (vf7) runnable;
+                                try {
+                                    File file27 = rabVar4.P0;
+                                    if (file27 != null) {
+                                        file27.delete();
+                                    }
+                                } catch (Exception unused4) {
+                                }
+                                try {
+                                    File file28 = rabVar4.R0;
+                                    if (file28 != null) {
+                                        file28.delete();
+                                    }
+                                } catch (Exception unused5) {
+                                }
+                                try {
+                                    File file29 = rabVar4.Q0;
+                                    if (file29 != null) {
+                                        file29.delete();
+                                    }
+                                } catch (Exception unused6) {
+                                }
+                                rabVar4.P0 = null;
+                                rabVar4.R0 = null;
+                                rabVar4.Q0 = null;
+                                File file30 = rabVar4.Y0;
+                                if (file30 != null) {
+                                    try {
+                                        file30.delete();
+                                    } catch (Exception e5) {
+                                        yc4.g(e5, true);
+                                    }
+                                    rabVar4.Y0 = null;
+                                }
+                                File file31 = rabVar4.X0;
+                                if (file31 != null) {
+                                    try {
+                                        file31.delete();
+                                    } catch (Exception e6) {
+                                        yc4.g(e6, true);
+                                    }
+                                    rabVar4.X0 = null;
+                                }
+                                rabVar4.j |= z8;
+                                rabVar4.T0 = arrayList8;
+                                rabVar4.P0 = file21;
+                                rabVar4.Y0 = file20;
+                                rabVar4.R0 = file19;
+                                rabVar4.X0 = file18;
+                                rabVar4.Q0 = file17;
+                                rabVar4.U0 = arrayList7;
+                                vf7Var.run();
+                                break;
                         }
                     }
-                    ye7Var.getNotificationCenter().k(68, Long.valueOf(user.id), userFull);
+                });
+                return;
+            default:
+                jeb jebVar2 = (jeb) ap7Var;
+                ndb ndbVar2 = (ndb) obj3;
+                final rab rabVar4 = (rab) obj2;
+                final vf7 vf7Var = (vf7) obj;
+                int i11 = jebVar2.c;
+                ArrayList arrayList7 = new ArrayList();
+                ArrayList arrayList8 = new ArrayList();
+                ndbVar2.q0(arrayList8, false, false, false, false, rabVar4);
+                if (rabVar4.K) {
+                    z2 = z4;
+                } else {
+                    z2 = z4;
+                    rabVar4.S0 = Utilities.k(ndbVar2.getLcm(), 7500L, 5000L);
                 }
-                ye7Var.getNotificationCenter().k(69, Long.valueOf(user.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
-                break;
+                List<TLRPC.InputDocument> masks2 = ndbVar2.getMasks();
+                final ArrayList arrayList9 = masks2 != null ? new ArrayList(masks2) : null;
+                boolean z8 = rabVar4.K;
+                boolean D2 = rabVar4.D();
+                arrayList8.clear();
+                final Bitmap q03 = ndbVar2.q0(arrayList8, true, false, false, !z8, rabVar4);
+                ArrayList arrayList10 = arrayList8.isEmpty() ? null : arrayList8;
+                final File w2 = rab.w(i11, "png");
+                arrayList7.add(new Runnable() { // from class: ycb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        File file17 = w2;
+                        Bitmap bitmap = q03;
+                        try {
+                            try {
+                                switch (b4) {
+                                    case 0:
+                                        try {
+                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                            return;
+                                        } catch (Exception e3) {
+                                            yc4.g(e3, true);
+                                            return;
+                                        }
+                                    case 1:
+                                        try {
+                                            bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                            if (bitmap.isRecycled()) {
+                                                return;
+                                            }
+                                        } catch (Exception e4) {
+                                            yc4.g(e4, true);
+                                            if (bitmap.isRecycled()) {
+                                                return;
+                                            }
+                                        }
+                                        bitmap.recycle();
+                                        return;
+                                    case 2:
+                                        try {
+                                            bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                        } catch (Exception e5) {
+                                            yc4.g(e5, true);
+                                        }
+                                        return;
+                                    case 3:
+                                        try {
+                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                            return;
+                                        } catch (Exception e6) {
+                                            yc4.g(e6, true);
+                                            return;
+                                        }
+                                    default:
+                                        try {
+                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                            return;
+                                        } catch (Exception e7) {
+                                            yc4.g(e7, true);
+                                            return;
+                                        }
+                                }
+                            } finally {
+                                gl.x2(bitmap);
+                            }
+                        } catch (Throwable th2) {
+                            if (!bitmap.isRecycled()) {
+                                bitmap.recycle();
+                            }
+                            throw th2;
+                        }
+                    }
+                });
+                if (rabVar4.u) {
+                    long j3 = rabVar4.z0;
+                    if (j3 != Long.MIN_VALUE) {
+                        Drawable drawable2 = rabVar4.x0;
+                        if (drawable2 == null) {
+                            drawable2 = ro8.d(null, i11, j3, jebVar2.d2);
+                        }
+                        if (drawable2 != null) {
+                            final File w3 = rab.w(i11, "webp");
+                            final Bitmap createBitmap3 = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                            rab.j(new Canvas(createBitmap3), drawable2, createBitmap3.getWidth(), createBitmap3.getHeight());
+                            final byte b4 = 1;
+                            arrayList7.add(new Runnable() { // from class: ycb
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b42 = b4;
+                                    File file17 = w3;
+                                    Bitmap bitmap = createBitmap3;
+                                    try {
+                                        try {
+                                            switch (b42) {
+                                                case 0:
+                                                    try {
+                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                        return;
+                                                    } catch (Exception e3) {
+                                                        yc4.g(e3, true);
+                                                        return;
+                                                    }
+                                                case 1:
+                                                    try {
+                                                        bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                        if (bitmap.isRecycled()) {
+                                                            return;
+                                                        }
+                                                    } catch (Exception e4) {
+                                                        yc4.g(e4, true);
+                                                        if (bitmap.isRecycled()) {
+                                                            return;
+                                                        }
+                                                    }
+                                                    bitmap.recycle();
+                                                    return;
+                                                case 2:
+                                                    try {
+                                                        bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                    } catch (Exception e5) {
+                                                        yc4.g(e5, true);
+                                                    }
+                                                    return;
+                                                case 3:
+                                                    try {
+                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                        return;
+                                                    } catch (Exception e6) {
+                                                        yc4.g(e6, true);
+                                                        return;
+                                                    }
+                                                default:
+                                                    try {
+                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                        return;
+                                                    } catch (Exception e7) {
+                                                        yc4.g(e7, true);
+                                                        return;
+                                                    }
+                                            }
+                                        } finally {
+                                            gl.x2(bitmap);
+                                        }
+                                    } catch (Throwable th2) {
+                                        if (!bitmap.isRecycled()) {
+                                            bitmap.recycle();
+                                        }
+                                        throw th2;
+                                    }
+                                }
+                            });
+                            file8 = w3;
+                            if (rabVar4.u && rabVar4.K) {
+                                int i12 = rabVar4.k0;
+                                int i13 = rabVar4.l0;
+                                p02 = ndbVar2.p0();
+                                if (p02 != null) {
+                                    b57 b57Var2 = p02.t0;
+                                    if (b57Var2.getChildCount() == 1 && i12 > 0 && i13 > 0 && (b57Var2.getChildAt(0) instanceof ec2)) {
+                                        imageReceiver2 = ((ec2) b57Var2.getChildAt(0)).getPhotoImage();
+                                        if (imageReceiver2 != null) {
+                                            float f10 = imageReceiver2.N0;
+                                            if (((int) f10) > 0) {
+                                                float f11 = imageReceiver2.O0;
+                                                if (((int) f11) > 0) {
+                                                    float f12 = i12;
+                                                    float f13 = i13;
+                                                    float max2 = Math.max(f10 / f12, f11 / f13);
+                                                    int i14 = (int) ((f12 * max2) / 2.0f);
+                                                    int i15 = (int) ((f13 * max2) / 2.0f);
+                                                    final Bitmap createBitmap4 = Bitmap.createBitmap(i14, i15, Bitmap.Config.ARGB_8888);
+                                                    float[] fArr2 = new float[8];
+                                                    file9 = w2;
+                                                    int i16 = 0;
+                                                    while (true) {
+                                                        int[] iArr2 = imageReceiver2.X0;
+                                                        file10 = file8;
+                                                        if (i16 >= iArr2.length) {
+                                                            Canvas canvas2 = new Canvas(createBitmap4);
+                                                            Path path2 = new Path();
+                                                            canvas2.scale(0.5f, 0.5f);
+                                                            RectF rectF2 = gl.P;
+                                                            float f14 = (i14 * 2.0f) / 2.0f;
+                                                            float f15 = imageReceiver2.N0 / 2.0f;
+                                                            float f16 = (i15 * 2.0f) / 2.0f;
+                                                            float f17 = imageReceiver2.O0 / 2.0f;
+                                                            z3 = D2;
+                                                            rectF2.set(f14 - f15, f16 - f17, f15 + f14, f17 + f16);
+                                                            path2.addRoundRect(rectF2, fArr2, Path.Direction.CW);
+                                                            Paint paint2 = new Paint(1);
+                                                            paint2.setColor(-1);
+                                                            canvas2.drawPath(path2, paint2);
+                                                            final File w4 = rab.w(i11, "webp");
+                                                            final byte b5 = 2;
+                                                            arrayList7.add(new Runnable() { // from class: ycb
+                                                                @Override // java.lang.Runnable
+                                                                public final void run() {
+                                                                    byte b42 = b5;
+                                                                    File file17 = w4;
+                                                                    Bitmap bitmap = createBitmap4;
+                                                                    try {
+                                                                        try {
+                                                                            switch (b42) {
+                                                                                case 0:
+                                                                                    try {
+                                                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                        return;
+                                                                                    } catch (Exception e3) {
+                                                                                        yc4.g(e3, true);
+                                                                                        return;
+                                                                                    }
+                                                                                case 1:
+                                                                                    try {
+                                                                                        bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                                                        if (bitmap.isRecycled()) {
+                                                                                            return;
+                                                                                        }
+                                                                                    } catch (Exception e4) {
+                                                                                        yc4.g(e4, true);
+                                                                                        if (bitmap.isRecycled()) {
+                                                                                            return;
+                                                                                        }
+                                                                                    }
+                                                                                    bitmap.recycle();
+                                                                                    return;
+                                                                                case 2:
+                                                                                    try {
+                                                                                        bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                                                    } catch (Exception e5) {
+                                                                                        yc4.g(e5, true);
+                                                                                    }
+                                                                                    return;
+                                                                                case 3:
+                                                                                    try {
+                                                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                        return;
+                                                                                    } catch (Exception e6) {
+                                                                                        yc4.g(e6, true);
+                                                                                        return;
+                                                                                    }
+                                                                                default:
+                                                                                    try {
+                                                                                        bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                        return;
+                                                                                    } catch (Exception e7) {
+                                                                                        yc4.g(e7, true);
+                                                                                        return;
+                                                                                    }
+                                                                            }
+                                                                        } finally {
+                                                                            gl.x2(bitmap);
+                                                                        }
+                                                                    } catch (Throwable th2) {
+                                                                        if (!bitmap.isRecycled()) {
+                                                                            bitmap.recycle();
+                                                                        }
+                                                                        throw th2;
+                                                                    }
+                                                                }
+                                                            });
+                                                            file11 = w4;
+                                                            if (ndbVar2.r0()) {
+                                                                if (z3) {
+                                                                    file12 = null;
+                                                                } else {
+                                                                    final Bitmap q04 = ndbVar2.q0(new ArrayList(), false, true, false, false, rabVar4);
+                                                                    file12 = rab.w(i11, "png");
+                                                                    final byte b6 = 3;
+                                                                    arrayList7.add(new Runnable() { // from class: ycb
+                                                                        @Override // java.lang.Runnable
+                                                                        public final void run() {
+                                                                            byte b42 = b6;
+                                                                            File file17 = file12;
+                                                                            Bitmap bitmap = q04;
+                                                                            try {
+                                                                                try {
+                                                                                    switch (b42) {
+                                                                                        case 0:
+                                                                                            try {
+                                                                                                bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                                return;
+                                                                                            } catch (Exception e3) {
+                                                                                                yc4.g(e3, true);
+                                                                                                return;
+                                                                                            }
+                                                                                        case 1:
+                                                                                            try {
+                                                                                                bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                                                                if (bitmap.isRecycled()) {
+                                                                                                    return;
+                                                                                                }
+                                                                                            } catch (Exception e4) {
+                                                                                                yc4.g(e4, true);
+                                                                                                if (bitmap.isRecycled()) {
+                                                                                                    return;
+                                                                                                }
+                                                                                            }
+                                                                                            bitmap.recycle();
+                                                                                            return;
+                                                                                        case 2:
+                                                                                            try {
+                                                                                                bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file17));
+                                                                                            } catch (Exception e5) {
+                                                                                                yc4.g(e5, true);
+                                                                                            }
+                                                                                            return;
+                                                                                        case 3:
+                                                                                            try {
+                                                                                                bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                                return;
+                                                                                            } catch (Exception e6) {
+                                                                                                yc4.g(e6, true);
+                                                                                                return;
+                                                                                            }
+                                                                                        default:
+                                                                                            try {
+                                                                                                bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file17));
+                                                                                                return;
+                                                                                            } catch (Exception e7) {
+                                                                                                yc4.g(e7, true);
+                                                                                                return;
+                                                                                            }
+                                                                                    }
+                                                                                } finally {
+                                                                                    gl.x2(bitmap);
+                                                                                }
+                                                                            } catch (Throwable th2) {
+                                                                                if (!bitmap.isRecycled()) {
+                                                                                    bitmap.recycle();
+                                                                                }
+                                                                                throw th2;
+                                                                            }
+                                                                        }
+                                                                    });
+                                                                }
+                                                                if (!z2) {
+                                                                    file15 = file12;
+                                                                    file14 = null;
+                                                                    final File file17 = file9;
+                                                                    final byte b7 = 1;
+                                                                    final boolean z9 = this.e;
+                                                                    final ArrayList arrayList11 = arrayList10;
+                                                                    final File file18 = file10;
+                                                                    gl.d3(new Runnable() { // from class: xcb
+                                                                        @Override // java.lang.Runnable
+                                                                        public final void run() {
+                                                                            byte b42 = b7;
+                                                                            Runnable runnable = vf7Var;
+                                                                            ArrayList arrayList72 = arrayList9;
+                                                                            File file172 = file14;
+                                                                            File file182 = file11;
+                                                                            File file19 = file15;
+                                                                            File file20 = file18;
+                                                                            File file21 = file17;
+                                                                            ArrayList arrayList82 = arrayList11;
+                                                                            boolean z82 = z9;
+                                                                            rab rabVar42 = rabVar4;
+                                                                            switch (b42) {
+                                                                                case 0:
+                                                                                    edb edbVar2 = (edb) runnable;
+                                                                                    try {
+                                                                                        File file22 = rabVar42.P0;
+                                                                                        if (file22 != null) {
+                                                                                            file22.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused) {
+                                                                                    }
+                                                                                    try {
+                                                                                        File file23 = rabVar42.R0;
+                                                                                        if (file23 != null) {
+                                                                                            file23.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused2) {
+                                                                                    }
+                                                                                    try {
+                                                                                        File file24 = rabVar42.Q0;
+                                                                                        if (file24 != null) {
+                                                                                            file24.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused3) {
+                                                                                    }
+                                                                                    rabVar42.P0 = null;
+                                                                                    rabVar42.R0 = null;
+                                                                                    rabVar42.Q0 = null;
+                                                                                    File file25 = rabVar42.Y0;
+                                                                                    if (file25 != null) {
+                                                                                        try {
+                                                                                            file25.delete();
+                                                                                        } catch (Exception e3) {
+                                                                                            yc4.g(e3, true);
+                                                                                        }
+                                                                                        rabVar42.Y0 = null;
+                                                                                    }
+                                                                                    File file26 = rabVar42.X0;
+                                                                                    if (file26 != null) {
+                                                                                        try {
+                                                                                            file26.delete();
+                                                                                        } catch (Exception e4) {
+                                                                                            yc4.g(e4, true);
+                                                                                        }
+                                                                                        rabVar42.X0 = null;
+                                                                                    }
+                                                                                    rabVar42.j |= z82;
+                                                                                    rabVar42.T0 = arrayList82;
+                                                                                    rabVar42.P0 = file21;
+                                                                                    rabVar42.Y0 = file20;
+                                                                                    rabVar42.R0 = file19;
+                                                                                    rabVar42.X0 = file182;
+                                                                                    rabVar42.Q0 = file172;
+                                                                                    rabVar42.U0 = arrayList72;
+                                                                                    edbVar2.run();
+                                                                                    break;
+                                                                                default:
+                                                                                    vf7 vf7Var2 = (vf7) runnable;
+                                                                                    try {
+                                                                                        File file27 = rabVar42.P0;
+                                                                                        if (file27 != null) {
+                                                                                            file27.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused4) {
+                                                                                    }
+                                                                                    try {
+                                                                                        File file28 = rabVar42.R0;
+                                                                                        if (file28 != null) {
+                                                                                            file28.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused5) {
+                                                                                    }
+                                                                                    try {
+                                                                                        File file29 = rabVar42.Q0;
+                                                                                        if (file29 != null) {
+                                                                                            file29.delete();
+                                                                                        }
+                                                                                    } catch (Exception unused6) {
+                                                                                    }
+                                                                                    rabVar42.P0 = null;
+                                                                                    rabVar42.R0 = null;
+                                                                                    rabVar42.Q0 = null;
+                                                                                    File file30 = rabVar42.Y0;
+                                                                                    if (file30 != null) {
+                                                                                        try {
+                                                                                            file30.delete();
+                                                                                        } catch (Exception e5) {
+                                                                                            yc4.g(e5, true);
+                                                                                        }
+                                                                                        rabVar42.Y0 = null;
+                                                                                    }
+                                                                                    File file31 = rabVar42.X0;
+                                                                                    if (file31 != null) {
+                                                                                        try {
+                                                                                            file31.delete();
+                                                                                        } catch (Exception e6) {
+                                                                                            yc4.g(e6, true);
+                                                                                        }
+                                                                                        rabVar42.X0 = null;
+                                                                                    }
+                                                                                    rabVar42.j |= z82;
+                                                                                    rabVar42.T0 = arrayList82;
+                                                                                    rabVar42.P0 = file21;
+                                                                                    rabVar42.Y0 = file20;
+                                                                                    rabVar42.R0 = file19;
+                                                                                    rabVar42.X0 = file182;
+                                                                                    rabVar42.Q0 = file172;
+                                                                                    rabVar42.U0 = arrayList72;
+                                                                                    vf7Var2.run();
+                                                                                    break;
+                                                                            }
+                                                                        }
+                                                                    });
+                                                                    size = arrayList7.size();
+                                                                    i = 0;
+                                                                    while (i < size) {
+                                                                        Object obj4 = arrayList7.get(i);
+                                                                        i++;
+                                                                        ((Runnable) obj4).run();
+                                                                    }
+                                                                    return;
+                                                                }
+                                                                final Bitmap blurBitmap2 = ndbVar2.getBlurBitmap();
+                                                                file13 = rab.w(i11, "png");
+                                                                final byte b8 = 4;
+                                                                arrayList7.add(new Runnable() { // from class: ycb
+                                                                    @Override // java.lang.Runnable
+                                                                    public final void run() {
+                                                                        byte b42 = b8;
+                                                                        File file172 = file13;
+                                                                        Bitmap bitmap = blurBitmap2;
+                                                                        try {
+                                                                            try {
+                                                                                switch (b42) {
+                                                                                    case 0:
+                                                                                        try {
+                                                                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file172));
+                                                                                            return;
+                                                                                        } catch (Exception e3) {
+                                                                                            yc4.g(e3, true);
+                                                                                            return;
+                                                                                        }
+                                                                                    case 1:
+                                                                                        try {
+                                                                                            bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file172));
+                                                                                            if (bitmap.isRecycled()) {
+                                                                                                return;
+                                                                                            }
+                                                                                        } catch (Exception e4) {
+                                                                                            yc4.g(e4, true);
+                                                                                            if (bitmap.isRecycled()) {
+                                                                                                return;
+                                                                                            }
+                                                                                        }
+                                                                                        bitmap.recycle();
+                                                                                        return;
+                                                                                    case 2:
+                                                                                        try {
+                                                                                            bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file172));
+                                                                                        } catch (Exception e5) {
+                                                                                            yc4.g(e5, true);
+                                                                                        }
+                                                                                        return;
+                                                                                    case 3:
+                                                                                        try {
+                                                                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file172));
+                                                                                            return;
+                                                                                        } catch (Exception e6) {
+                                                                                            yc4.g(e6, true);
+                                                                                            return;
+                                                                                        }
+                                                                                    default:
+                                                                                        try {
+                                                                                            bitmap.compress(Bitmap.CompressFormat.PNG, 87, new FileOutputStream(file172));
+                                                                                            return;
+                                                                                        } catch (Exception e7) {
+                                                                                            yc4.g(e7, true);
+                                                                                            return;
+                                                                                        }
+                                                                                }
+                                                                            } finally {
+                                                                                gl.x2(bitmap);
+                                                                            }
+                                                                        } catch (Throwable th2) {
+                                                                            if (!bitmap.isRecycled()) {
+                                                                                bitmap.recycle();
+                                                                            }
+                                                                            throw th2;
+                                                                        }
+                                                                    }
+                                                                });
+                                                            } else {
+                                                                file12 = rabVar4.R0;
+                                                                file13 = rabVar4.Q0;
+                                                            }
+                                                            file15 = file12;
+                                                            file14 = file13;
+                                                            final File file172 = file9;
+                                                            final byte b72 = 1;
+                                                            final boolean z92 = this.e;
+                                                            final ArrayList arrayList112 = arrayList10;
+                                                            final File file182 = file10;
+                                                            gl.d3(new Runnable() { // from class: xcb
+                                                                @Override // java.lang.Runnable
+                                                                public final void run() {
+                                                                    byte b42 = b72;
+                                                                    Runnable runnable = vf7Var;
+                                                                    ArrayList arrayList72 = arrayList9;
+                                                                    File file1722 = file14;
+                                                                    File file1822 = file11;
+                                                                    File file19 = file15;
+                                                                    File file20 = file182;
+                                                                    File file21 = file172;
+                                                                    ArrayList arrayList82 = arrayList112;
+                                                                    boolean z82 = z92;
+                                                                    rab rabVar42 = rabVar4;
+                                                                    switch (b42) {
+                                                                        case 0:
+                                                                            edb edbVar2 = (edb) runnable;
+                                                                            try {
+                                                                                File file22 = rabVar42.P0;
+                                                                                if (file22 != null) {
+                                                                                    file22.delete();
+                                                                                }
+                                                                            } catch (Exception unused) {
+                                                                            }
+                                                                            try {
+                                                                                File file23 = rabVar42.R0;
+                                                                                if (file23 != null) {
+                                                                                    file23.delete();
+                                                                                }
+                                                                            } catch (Exception unused2) {
+                                                                            }
+                                                                            try {
+                                                                                File file24 = rabVar42.Q0;
+                                                                                if (file24 != null) {
+                                                                                    file24.delete();
+                                                                                }
+                                                                            } catch (Exception unused3) {
+                                                                            }
+                                                                            rabVar42.P0 = null;
+                                                                            rabVar42.R0 = null;
+                                                                            rabVar42.Q0 = null;
+                                                                            File file25 = rabVar42.Y0;
+                                                                            if (file25 != null) {
+                                                                                try {
+                                                                                    file25.delete();
+                                                                                } catch (Exception e3) {
+                                                                                    yc4.g(e3, true);
+                                                                                }
+                                                                                rabVar42.Y0 = null;
+                                                                            }
+                                                                            File file26 = rabVar42.X0;
+                                                                            if (file26 != null) {
+                                                                                try {
+                                                                                    file26.delete();
+                                                                                } catch (Exception e4) {
+                                                                                    yc4.g(e4, true);
+                                                                                }
+                                                                                rabVar42.X0 = null;
+                                                                            }
+                                                                            rabVar42.j |= z82;
+                                                                            rabVar42.T0 = arrayList82;
+                                                                            rabVar42.P0 = file21;
+                                                                            rabVar42.Y0 = file20;
+                                                                            rabVar42.R0 = file19;
+                                                                            rabVar42.X0 = file1822;
+                                                                            rabVar42.Q0 = file1722;
+                                                                            rabVar42.U0 = arrayList72;
+                                                                            edbVar2.run();
+                                                                            break;
+                                                                        default:
+                                                                            vf7 vf7Var2 = (vf7) runnable;
+                                                                            try {
+                                                                                File file27 = rabVar42.P0;
+                                                                                if (file27 != null) {
+                                                                                    file27.delete();
+                                                                                }
+                                                                            } catch (Exception unused4) {
+                                                                            }
+                                                                            try {
+                                                                                File file28 = rabVar42.R0;
+                                                                                if (file28 != null) {
+                                                                                    file28.delete();
+                                                                                }
+                                                                            } catch (Exception unused5) {
+                                                                            }
+                                                                            try {
+                                                                                File file29 = rabVar42.Q0;
+                                                                                if (file29 != null) {
+                                                                                    file29.delete();
+                                                                                }
+                                                                            } catch (Exception unused6) {
+                                                                            }
+                                                                            rabVar42.P0 = null;
+                                                                            rabVar42.R0 = null;
+                                                                            rabVar42.Q0 = null;
+                                                                            File file30 = rabVar42.Y0;
+                                                                            if (file30 != null) {
+                                                                                try {
+                                                                                    file30.delete();
+                                                                                } catch (Exception e5) {
+                                                                                    yc4.g(e5, true);
+                                                                                }
+                                                                                rabVar42.Y0 = null;
+                                                                            }
+                                                                            File file31 = rabVar42.X0;
+                                                                            if (file31 != null) {
+                                                                                try {
+                                                                                    file31.delete();
+                                                                                } catch (Exception e6) {
+                                                                                    yc4.g(e6, true);
+                                                                                }
+                                                                                rabVar42.X0 = null;
+                                                                            }
+                                                                            rabVar42.j |= z82;
+                                                                            rabVar42.T0 = arrayList82;
+                                                                            rabVar42.P0 = file21;
+                                                                            rabVar42.Y0 = file20;
+                                                                            rabVar42.R0 = file19;
+                                                                            rabVar42.X0 = file1822;
+                                                                            rabVar42.Q0 = file1722;
+                                                                            rabVar42.U0 = arrayList72;
+                                                                            vf7Var2.run();
+                                                                            break;
+                                                                    }
+                                                                }
+                                                            });
+                                                            size = arrayList7.size();
+                                                            i = 0;
+                                                            while (i < size) {
+                                                            }
+                                                            return;
+                                                        }
+                                                        int i17 = i16 << 1;
+                                                        float f18 = iArr2[i16];
+                                                        fArr2[i17] = f18;
+                                                        fArr2[i17 + 1] = f18;
+                                                        i16++;
+                                                        file8 = file10;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                imageReceiver2 = null;
+                                if (imageReceiver2 != null) {
+                                }
+                            }
+                            file9 = w2;
+                            file10 = file8;
+                            z3 = D2;
+                            file11 = null;
+                            if (ndbVar2.r0()) {
+                            }
+                            file15 = file12;
+                            file14 = file13;
+                            final File file1722 = file9;
+                            final byte b722 = 1;
+                            final boolean z922 = this.e;
+                            final ArrayList arrayList1122 = arrayList10;
+                            final File file1822 = file10;
+                            gl.d3(new Runnable() { // from class: xcb
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b42 = b722;
+                                    Runnable runnable = vf7Var;
+                                    ArrayList arrayList72 = arrayList9;
+                                    File file17222 = file14;
+                                    File file18222 = file11;
+                                    File file19 = file15;
+                                    File file20 = file1822;
+                                    File file21 = file1722;
+                                    ArrayList arrayList82 = arrayList1122;
+                                    boolean z82 = z922;
+                                    rab rabVar42 = rabVar4;
+                                    switch (b42) {
+                                        case 0:
+                                            edb edbVar2 = (edb) runnable;
+                                            try {
+                                                File file22 = rabVar42.P0;
+                                                if (file22 != null) {
+                                                    file22.delete();
+                                                }
+                                            } catch (Exception unused) {
+                                            }
+                                            try {
+                                                File file23 = rabVar42.R0;
+                                                if (file23 != null) {
+                                                    file23.delete();
+                                                }
+                                            } catch (Exception unused2) {
+                                            }
+                                            try {
+                                                File file24 = rabVar42.Q0;
+                                                if (file24 != null) {
+                                                    file24.delete();
+                                                }
+                                            } catch (Exception unused3) {
+                                            }
+                                            rabVar42.P0 = null;
+                                            rabVar42.R0 = null;
+                                            rabVar42.Q0 = null;
+                                            File file25 = rabVar42.Y0;
+                                            if (file25 != null) {
+                                                try {
+                                                    file25.delete();
+                                                } catch (Exception e3) {
+                                                    yc4.g(e3, true);
+                                                }
+                                                rabVar42.Y0 = null;
+                                            }
+                                            File file26 = rabVar42.X0;
+                                            if (file26 != null) {
+                                                try {
+                                                    file26.delete();
+                                                } catch (Exception e4) {
+                                                    yc4.g(e4, true);
+                                                }
+                                                rabVar42.X0 = null;
+                                            }
+                                            rabVar42.j |= z82;
+                                            rabVar42.T0 = arrayList82;
+                                            rabVar42.P0 = file21;
+                                            rabVar42.Y0 = file20;
+                                            rabVar42.R0 = file19;
+                                            rabVar42.X0 = file18222;
+                                            rabVar42.Q0 = file17222;
+                                            rabVar42.U0 = arrayList72;
+                                            edbVar2.run();
+                                            break;
+                                        default:
+                                            vf7 vf7Var2 = (vf7) runnable;
+                                            try {
+                                                File file27 = rabVar42.P0;
+                                                if (file27 != null) {
+                                                    file27.delete();
+                                                }
+                                            } catch (Exception unused4) {
+                                            }
+                                            try {
+                                                File file28 = rabVar42.R0;
+                                                if (file28 != null) {
+                                                    file28.delete();
+                                                }
+                                            } catch (Exception unused5) {
+                                            }
+                                            try {
+                                                File file29 = rabVar42.Q0;
+                                                if (file29 != null) {
+                                                    file29.delete();
+                                                }
+                                            } catch (Exception unused6) {
+                                            }
+                                            rabVar42.P0 = null;
+                                            rabVar42.R0 = null;
+                                            rabVar42.Q0 = null;
+                                            File file30 = rabVar42.Y0;
+                                            if (file30 != null) {
+                                                try {
+                                                    file30.delete();
+                                                } catch (Exception e5) {
+                                                    yc4.g(e5, true);
+                                                }
+                                                rabVar42.Y0 = null;
+                                            }
+                                            File file31 = rabVar42.X0;
+                                            if (file31 != null) {
+                                                try {
+                                                    file31.delete();
+                                                } catch (Exception e6) {
+                                                    yc4.g(e6, true);
+                                                }
+                                                rabVar42.X0 = null;
+                                            }
+                                            rabVar42.j |= z82;
+                                            rabVar42.T0 = arrayList82;
+                                            rabVar42.P0 = file21;
+                                            rabVar42.Y0 = file20;
+                                            rabVar42.R0 = file19;
+                                            rabVar42.X0 = file18222;
+                                            rabVar42.Q0 = file17222;
+                                            rabVar42.U0 = arrayList72;
+                                            vf7Var2.run();
+                                            break;
+                                    }
+                                }
+                            });
+                            size = arrayList7.size();
+                            i = 0;
+                            while (i < size) {
+                            }
+                            return;
+                        }
+                    }
+                }
+                file8 = null;
+                if (rabVar4.u) {
+                    int i122 = rabVar4.k0;
+                    int i132 = rabVar4.l0;
+                    p02 = ndbVar2.p0();
+                    if (p02 != null) {
+                    }
+                    imageReceiver2 = null;
+                    if (imageReceiver2 != null) {
+                    }
+                }
+                file9 = w2;
+                file10 = file8;
+                z3 = D2;
+                file11 = null;
+                if (ndbVar2.r0()) {
+                }
+                file15 = file12;
+                file14 = file13;
+                final File file17222 = file9;
+                final byte b7222 = 1;
+                final boolean z9222 = this.e;
+                final ArrayList arrayList11222 = arrayList10;
+                final File file18222 = file10;
+                gl.d3(new Runnable() { // from class: xcb
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b7222;
+                        Runnable runnable = vf7Var;
+                        ArrayList arrayList72 = arrayList9;
+                        File file172222 = file14;
+                        File file182222 = file11;
+                        File file19 = file15;
+                        File file20 = file18222;
+                        File file21 = file17222;
+                        ArrayList arrayList82 = arrayList11222;
+                        boolean z82 = z9222;
+                        rab rabVar42 = rabVar4;
+                        switch (b42) {
+                            case 0:
+                                edb edbVar2 = (edb) runnable;
+                                try {
+                                    File file22 = rabVar42.P0;
+                                    if (file22 != null) {
+                                        file22.delete();
+                                    }
+                                } catch (Exception unused) {
+                                }
+                                try {
+                                    File file23 = rabVar42.R0;
+                                    if (file23 != null) {
+                                        file23.delete();
+                                    }
+                                } catch (Exception unused2) {
+                                }
+                                try {
+                                    File file24 = rabVar42.Q0;
+                                    if (file24 != null) {
+                                        file24.delete();
+                                    }
+                                } catch (Exception unused3) {
+                                }
+                                rabVar42.P0 = null;
+                                rabVar42.R0 = null;
+                                rabVar42.Q0 = null;
+                                File file25 = rabVar42.Y0;
+                                if (file25 != null) {
+                                    try {
+                                        file25.delete();
+                                    } catch (Exception e3) {
+                                        yc4.g(e3, true);
+                                    }
+                                    rabVar42.Y0 = null;
+                                }
+                                File file26 = rabVar42.X0;
+                                if (file26 != null) {
+                                    try {
+                                        file26.delete();
+                                    } catch (Exception e4) {
+                                        yc4.g(e4, true);
+                                    }
+                                    rabVar42.X0 = null;
+                                }
+                                rabVar42.j |= z82;
+                                rabVar42.T0 = arrayList82;
+                                rabVar42.P0 = file21;
+                                rabVar42.Y0 = file20;
+                                rabVar42.R0 = file19;
+                                rabVar42.X0 = file182222;
+                                rabVar42.Q0 = file172222;
+                                rabVar42.U0 = arrayList72;
+                                edbVar2.run();
+                                break;
+                            default:
+                                vf7 vf7Var2 = (vf7) runnable;
+                                try {
+                                    File file27 = rabVar42.P0;
+                                    if (file27 != null) {
+                                        file27.delete();
+                                    }
+                                } catch (Exception unused4) {
+                                }
+                                try {
+                                    File file28 = rabVar42.R0;
+                                    if (file28 != null) {
+                                        file28.delete();
+                                    }
+                                } catch (Exception unused5) {
+                                }
+                                try {
+                                    File file29 = rabVar42.Q0;
+                                    if (file29 != null) {
+                                        file29.delete();
+                                    }
+                                } catch (Exception unused6) {
+                                }
+                                rabVar42.P0 = null;
+                                rabVar42.R0 = null;
+                                rabVar42.Q0 = null;
+                                File file30 = rabVar42.Y0;
+                                if (file30 != null) {
+                                    try {
+                                        file30.delete();
+                                    } catch (Exception e5) {
+                                        yc4.g(e5, true);
+                                    }
+                                    rabVar42.Y0 = null;
+                                }
+                                File file31 = rabVar42.X0;
+                                if (file31 != null) {
+                                    try {
+                                        file31.delete();
+                                    } catch (Exception e6) {
+                                        yc4.g(e6, true);
+                                    }
+                                    rabVar42.X0 = null;
+                                }
+                                rabVar42.j |= z82;
+                                rabVar42.T0 = arrayList82;
+                                rabVar42.P0 = file21;
+                                rabVar42.Y0 = file20;
+                                rabVar42.R0 = file19;
+                                rabVar42.X0 = file182222;
+                                rabVar42.Q0 = file172222;
+                                rabVar42.U0 = arrayList72;
+                                vf7Var2.run();
+                                break;
+                        }
+                    }
+                });
+                size = arrayList7.size();
+                i = 0;
+                while (i < size) {
+                }
+                return;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ m8a(jaa jaaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, s67 s67Var, int i4, byte b) {
+    public /* synthetic */ m8a(jeb jebVar, ndb ndbVar, int i, int i2, rab rabVar, boolean z, boolean z2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = jaaVar;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
-        this.f = message;
-        this.h = i3;
-        this.n = message2;
-        this.r = s67Var;
-        this.s = i4;
+        this.f = jebVar;
+        this.h = ndbVar;
+        this.b = i;
+        this.c = i2;
+        this.n = rabVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

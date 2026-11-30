@@ -1,21 +1,21 @@
 // default package
 
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface h94 {
-    h94 a();
+public final class h94 extends xu9 {
+    public final HashMap e = new HashMap();
 
-    int b(i94 i94Var, v21 v21Var);
+    @Override // xu9
+    public final uu9 h(Object obj) {
+        return (uu9) this.e.get(obj);
+    }
 
-    boolean c(i94 i94Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(j94 j94Var);
-
-    void release();
+    @Override // xu9
+    public final Object i(Object obj) {
+        Object i = super.i(obj);
+        this.e.remove(obj);
+        return i;
+    }
 }

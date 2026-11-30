@@ -1,35 +1,30 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yq5 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public t49 c;
-    public LinearLayout d;
+public final /* synthetic */ class yq5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ar5 b;
+    public final /* synthetic */ h38 c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(80.0f), TLObject.FLAG_30));
+    public /* synthetic */ yq5(ar5 ar5Var, h38 h38Var, byte b) {
+        this.a = b;
+        this.b = ar5Var;
+        this.c = h38Var;
     }
 
-    public void setGravity(int i) {
-        this.b.setGravity(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        asb.q(textView);
-        textView.setTextColor(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h38 h38Var = this.c;
+        ar5 ar5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new yq5(ar5Var, h38Var, (byte) 1));
+                break;
+            default:
+                ar5Var.i = h38Var.a;
+                break;
+        }
     }
 }

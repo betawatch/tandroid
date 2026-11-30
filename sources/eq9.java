@@ -1,23 +1,30 @@
 // default package
 
-import android.util.Size;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class eq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hq9 b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class eq9 {
-    public final ur9 a;
-    public final vr9 b;
-    public final wr9 c;
-    public final Size d;
-    public final float e;
-    public final boolean f;
+    public /* synthetic */ eq9(hq9 hq9Var, byte b) {
+        this.a = b;
+        this.b = hq9Var;
+    }
 
-    public eq9(ur9 ur9Var, vr9 vr9Var, wr9 wr9Var, Size size, float f, boolean z) {
-        this.a = ur9Var;
-        this.b = vr9Var;
-        this.c = wr9Var;
-        this.d = size;
-        this.e = f;
-        this.f = z;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hq9 hq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (hq9Var.W != 0) {
+                    hq9Var.V = true;
+                    break;
+                }
+                break;
+            default:
+                hq9Var.c();
+                break;
+        }
     }
 }

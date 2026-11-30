@@ -1,24 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class hka extends hw1 {
-    public final /* synthetic */ zla f;
+public interface hka {
+    void H();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hka(zla zlaVar, Context context, qm5 qm5Var, Bundle bundle) {
-        super(context, qm5Var, bundle);
-        this.f = zlaVar;
-    }
+    void U();
 
-    @Override // hw1
-    public final void b(boolean z) {
-        r7 r7Var = this.f.q0;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-    }
+    boolean W();
+
+    l99 d();
+
+    TLRPC.Chat e();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean u();
 }

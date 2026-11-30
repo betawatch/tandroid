@@ -1,49 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class i91 extends AnimatorListenerAdapter {
-    public final /* synthetic */ l91 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ j91 h;
+public final class i91 extends sac {
+    public static final /* synthetic */ int b = 0;
 
-    public i91(j91 j91Var, l91 l91Var, float f, float f2, float f3, int i, boolean z) {
-        this.h = j91Var;
-        this.a = l91Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = i;
-        this.f = z;
+    static {
+        sac.h(new i91());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        float f = this.b;
-        l91 l91Var = this.a;
-        l91Var.a = f;
-        l91Var.b = this.c;
-        l91Var.c = this.d;
-        this.h.invalidate();
+    @Override // sac
+    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+        j91 j91Var = (j91) view;
+        TLRPC.Chat chat = (TLRPC.Chat) tacVar.H;
+        View.OnClickListener onClickListener = tacVar.E;
+        j91Var.c = chat;
+        ay8 ay8Var = j91Var.b;
+        ay8Var.setTag(Long.valueOf(chat.id));
+        j91Var.a.C(chat, null, null, (!fd2.T(chat) || chat.megagroup) ? chat.has_geo ? sc6.M0(2131748388, null) : !fd2.t0(chat) ? sc6.M0(2131748387, null).toLowerCase() : sc6.M0(2131748384, null).toLowerCase() : !fd2.t0(chat) ? sc6.M0(2131752291, null).toLowerCase() : sc6.M0(2131752280, null).toLowerCase(), false, false);
+        ay8Var.setOnClickListener(onClickListener);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        j91 j91Var = this.h;
-        SparseArray sparseArray = j91Var.w;
-        int i = this.e;
-        sparseArray.remove(i);
-        if (this.f) {
-            return;
-        }
-        j91Var.x.remove(i);
+    @Override // sac
+    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+        return new j91(context);
     }
 }

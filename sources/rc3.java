@@ -1,67 +1,108 @@
 // default package
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rc3 implements ij5 {
-    public final /* synthetic */ uc3 a;
+public final class rc3 implements n84 {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public rc3(uc3 uc3Var) {
-        this.a = uc3Var;
+    public rc3() {
+        this.a = (byte) 1;
+        this.b = new ij7(ghb.B, 16);
     }
 
-    @Override // ij5
-    public final void a() {
-        this.a.e.remove(this);
-    }
-
-    @Override // ij5
-    public final boolean b(Uri uri, ee eeVar, boolean z) {
-        uc3 uc3Var = this.a;
-        HashMap hashMap = uc3Var.d;
-        if (uc3Var.J == null) {
-            oi5 oi5Var = uc3Var.y;
-            boolean z2 = oi5Var != null && oi5Var.k;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            tc3 tc3Var = (tc3) hashMap.get(uri);
-            tc3Var.getClass();
-            kj5 kj5Var = tc3Var.a;
-            int size = kj5Var.b.size();
-            xcc it = wq5.q(kj5Var.b.values()).iterator();
-            int i = 0;
-            while (it.hasNext()) {
-                if (uc3Var.e(elapsedRealtime, (Uri) it.next())) {
-                    i++;
-                }
-            }
-            int size2 = uc3Var.E.size();
-            iq5 listIterator = uc3Var.E.listIterator(0);
-            int i2 = 0;
-            while (listIterator.hasNext()) {
-                kj5 kj5Var2 = (kj5) listIterator.next();
-                if (z2 ? uc3Var.e(elapsedRealtime, kj5Var2.b()) : uc3Var.f(kj5Var2, elapsedRealtime)) {
-                    i2++;
-                }
-            }
-            fc6 fc6Var = new fc6(z2, size, i, size2, i2);
-            uc3Var.c.getClass();
-            gc6 u3 = iaf.u3(fc6Var, eeVar);
-            if (u3 != null) {
-                long j = u3.b;
-                if (z2 && u3.a == 1) {
-                    oi5 oi5Var2 = uc3Var.y;
-                    oi5Var2.getClass();
-                    return oi5Var2.a(j);
-                }
-                tc3 tc3Var2 = (tc3) hashMap.get(uri);
-                if (tc3Var2 != null) {
-                    return tc3Var2.a(j, uri, null);
-                }
-            }
+    @Override // n84
+    public final n84 a() {
+        switch (this.a) {
+            case 0:
+                return this;
+            default:
+                return (ij7) this.b;
         }
-        return false;
+    }
+
+    @Override // n84
+    public final int b(o84 o84Var, w11 w11Var) {
+        switch (this.a) {
+            case 0:
+                return ((lb3) o84Var).l(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
+            default:
+                return ((ij7) this.b).b(o84Var, w11Var);
+        }
+    }
+
+    @Override // n84
+    public final boolean c(o84 o84Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((ij7) this.b).c(o84Var);
+        }
+    }
+
+    @Override // n84
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ((ij7) this.b).d(j, j2);
+                break;
+        }
+    }
+
+    @Override // n84
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                mp5 mp5Var = op5.b;
+                return rb9.e;
+            default:
+                return ((ij7) this.b).m;
+        }
+    }
+
+    @Override // n84
+    public final void f(p84 p84Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                o4c e0 = p84Var.e0(0, 3);
+                p84Var.m0(new qc0(-9223372036854775807L));
+                p84Var.D();
+                ip4 ip4Var = (ip4) obj;
+                hp4 a = ip4Var.a();
+                a.s = lh7.n("text/x-unknown");
+                a.k = ip4Var.t;
+                mqb.v(a, e0);
+                break;
+            default:
+                ((ij7) obj).f(new r29((Object) p84Var, (byte) 8));
+                break;
+        }
+    }
+
+    @Override // n84
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public rc3(ip4 ip4Var) {
+        this.a = (byte) 0;
+        this.b = ip4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

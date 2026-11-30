@@ -1,37 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cbb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ibb b;
+import android.view.View;
 
-    public /* synthetic */ cbb(ibb ibbVar, byte b) {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cbb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hbb b;
+
+    public /* synthetic */ cbb(hbb hbbVar, byte b) {
         this.a = b;
-        this.b = ibbVar;
+        this.b = hbbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ibb ibbVar = this.b;
+        hbb hbbVar = this.b;
         switch (b) {
             case 0:
-                ibbVar.b();
-                break;
-            case 1:
-                hm.c3(new cbb(ibbVar, (byte) 0));
-                break;
-            case 2:
-                ibbVar.dismiss();
+                hbbVar.a1();
                 break;
             default:
-                kk9 kk9Var = ibbVar.I;
-                if (kk9Var != null) {
-                    kk9Var.a(null);
-                    ibbVar.I = null;
-                }
-                ibbVar.dismiss();
+                hbbVar.d1();
                 break;
         }
     }

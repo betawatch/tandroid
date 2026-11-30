@@ -1,154 +1,61 @@
 // default package
 
-import android.R;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.StaticLayout;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public abstract class vp4 extends qub {
+    public final qub e;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class vp4 {
-    public final bd2 a;
-    public final v51 d;
-    public int f;
-    public hg0 g;
-    public uc6 h;
-    public final Path b = new Path();
-    public final Rect c = new Rect();
-    public final RectF e = new RectF();
-
-    public vp4(bd2 bd2Var) {
-        this.a = bd2Var;
-        this.d = new v51(bd2Var, 0.8f, 1.4f);
+    public vp4(qub qubVar) {
+        this.e = qubVar;
     }
 
-    public final void a(Canvas canvas, boolean z) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        hg0 hg0Var = this.g;
-        Rect rect = this.c;
-        if (hg0Var != null) {
-            hg0Var.setBounds(rect);
-            this.g.draw(canvas);
-        }
-        uc6 uc6Var = this.h;
-        if (z) {
-            if (uc6Var == null) {
-                uc6 uc6Var2 = new uc6();
-                this.h = uc6Var2;
-                uc6Var2.D = true;
-            } else if (uc6Var.c() || this.h.d()) {
-                uc6 uc6Var3 = this.h;
-                uc6Var3.b = -1L;
-                uc6Var3.c = -1L;
-            }
-        } else if (uc6Var != null && !uc6Var.d() && !this.h.c()) {
-            this.h.a();
-        }
-        canvas.restore();
-        uc6 uc6Var4 = this.h;
-        if (uc6Var4 == null || uc6Var4.c()) {
-            return;
-        }
-        this.h.l(this.b);
-        this.h.g(brb.p1(0.7f, this.f), brb.p1(1.3f, this.f), brb.p1(1.5f, this.f), brb.p1(2.0f, this.f));
-        this.h.setBounds(rect);
-        canvas.save();
-        this.h.draw(canvas);
-        canvas.restore();
-        this.a.invalidate();
+    @Override // qub
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
-    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
-        float L;
-        int L2 = hm.L(4.0f) + (((int) brb.X2.getTextSize()) << 1);
-        float max = Math.max(0, Math.min(6, rha.U0) - 1);
-        float min = Math.min(9, rha.U0);
-        float min2 = Math.min(3, rha.U0);
-        float f = -hm.L(b10.B(min, 9.0f, 2.66f, 4.0f));
-        float f2 = -hm.L(3.0f);
-        float L3 = hm.L(5.0f) + L2;
-        float lineWidth = staticLayoutArr[0].getLineWidth(0) + hm.L(r1);
-        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + hm.L(r1);
-        this.b.rewind();
-        if (!z) {
-            max = rha.U0 / 2.0f;
-        }
-        float L4 = hm.L(max) << 1;
-        RectF rectF = this.e;
-        rectF.set(f, f2, f + L4, L4 + f2);
-        this.b.arcTo(rectF, 180.0f, 90.0f);
-        float f3 = lineWidth - lineWidth2;
-        float max2 = Math.abs(f3) < ((float) hm.L(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
-        if (Math.abs(f3) > hm.L(r14)) {
-            float L5 = hm.L(min2) << 1;
-            if (lineWidth < lineWidth2) {
-                float A = te4.A(L3, f2, 0.45f, f2);
-                L = hm.L(min) << 1;
-                rectF.set(max2 - L, f2, max2, f2 + L);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(lineWidth, A - L5, L5 + lineWidth, A);
-                this.b.arcTo(rectF, 180.0f, -90.0f);
-                float f4 = lineWidth2 - (L3 - A);
-                rectF.set(f4, A, lineWidth2, L3);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(f4, A, lineWidth2, L3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            } else {
-                float A2 = te4.A(L3, f2, 0.55f, f2);
-                float f5 = A2 - f2;
-                rectF.set(max2 - f5, f2, max2, A2);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                L = hm.L(min) << 1;
-                rectF.set(lineWidth - f5, f2, lineWidth, A2);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-                rectF.set(lineWidth2, A2, lineWidth2 + L5, L5 + A2);
-                this.b.arcTo(rectF, 270.0f, -90.0f);
-                rectF.set(lineWidth2 - L, L3 - L, lineWidth2, L3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            }
-        } else {
-            L = hm.L(min) << 1;
-            float f6 = max2 - L;
-            rectF.set(f6, f2, max2, f2 + L);
-            this.b.arcTo(rectF, 270.0f, 90.0f);
-            rectF.set(f6, L3 - L, max2, L3);
-            this.b.arcTo(rectF, 0.0f, 90.0f);
-        }
-        rectF.set(f, L3 - L, L + f, L3);
-        this.b.arcTo(rectF, 90.0f, 90.0f);
-        this.b.close();
-        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) L3);
+    @Override // qub
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
-    public final void c(int i) {
-        if (this.f != i) {
-            hg0 hg0Var = this.g;
-            if (hg0Var == null) {
-                this.g = brb.f0(i, 2, -1);
-            } else {
-                brb.F1(hg0Var, i, true);
-            }
-            this.g.setCallback(this.a);
-            this.f = i;
-        }
+    @Override // qub
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
-    public final void d(boolean z) {
-        hg0 hg0Var;
-        Rect rect = this.c;
-        float centerX = rect.centerX();
-        float centerY = rect.centerY();
-        this.d.c(z);
-        if (z && (hg0Var = this.g) != null) {
-            hg0Var.setHotspot(centerX, centerY);
-        }
-        hg0 hg0Var2 = this.g;
-        if (hg0Var2 != null) {
-            hg0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
-        }
-        this.a.invalidate();
+    @Override // qub
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override // qub
+    public nub f(int i, nub nubVar, boolean z) {
+        return this.e.f(i, nubVar, z);
+    }
+
+    @Override // qub
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override // qub
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // qub
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override // qub
+    public pub m(int i, pub pubVar, long j) {
+        return this.e.m(i, pubVar, j);
+    }
+
+    @Override // qub
+    public final int o() {
+        return this.e.o();
     }
 }

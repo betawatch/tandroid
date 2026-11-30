@@ -1,101 +1,19 @@
 // default package
 
-import java.util.Iterator;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class utd extends mqd {
-    public static final Object[] F;
-    public static final utd G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
-
-    static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new utd(0, 0, 0, objArr, objArr);
-    }
-
-    public utd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override // mqd
-    public final xpd B() {
-        return xpd.A(this.E, this.s);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+public abstract class utd {
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection == null || editorInfo.hintText != null) {
+            return;
         }
-        Object[] objArr = this.x;
-        if (objArr.length == 0) {
-            return false;
+        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
         }
-        int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
-        while (true) {
-            int i = rotateLeft & this.y;
-            Object obj2 = objArr[i];
-            if (obj2 == null) {
-                return false;
-            }
-            if (obj2.equals(obj)) {
-                return true;
-            }
-            rotateLeft = i + 1;
-        }
-    }
-
-    @Override // mqd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override // k7d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // k7d
-    public final int q() {
-        return this.E;
-    }
-
-    @Override // k7d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.E;
-    }
-
-    @Override // k7d
-    public final xcc u() {
-        return A().listIterator(0);
-    }
-
-    @Override // k7d
-    public final Object[] v() {
-        return this.s;
     }
 }

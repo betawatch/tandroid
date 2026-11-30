@@ -1,333 +1,471 @@
 // default package
 
-import android.app.Activity;
-import android.os.SystemClock;
-import android.util.LongSparseArray;
-import java.io.File;
-import java.math.BigInteger;
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.os.Build;
+import android.text.TextUtils;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.HashMap;
-import java.util.regex.Pattern;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class av0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class av0 extends WebViewClient {
+    public boolean a = true;
+    public final zu0 b = new zu0(this, 0);
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ nv0 e;
 
-    public /* synthetic */ av0(rj6 rj6Var, String str, String str2, String str3) {
-        this.a = (byte) 8;
-        this.b = rj6Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
+    public av0(nv0 nv0Var, boolean z, Context context) {
+        this.e = nv0Var;
+        this.c = z;
+        this.d = context;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TLRPC.TL_messages_exportedChatInvite tL_messages_exportedChatInvite = null;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                hm.c3(new pc7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
-                break;
-            case 1:
-                qw0 qw0Var = (qw0) obj4;
-                qw0Var.getClass();
-                hm.c3(new cb7((kp7) qw0Var, (Object) tLObject, obj3, (String) obj2, (TLObject) tL_error, obj, (byte) 3));
-                break;
-            case 2:
-                rg1 rg1Var = (rg1) obj4;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) obj3;
-                boolean[] zArr = (boolean[]) obj2;
-                ie ieVar = (ie) obj;
-                wg1 wg1Var = rg1Var.a.n;
-                if (tL_error == null) {
-                    tL_messages_exportedChatInvite = (TLRPC.TL_messages_exportedChatInvite) tLObject;
-                    for (int i = 0; i < tL_messages_exportedChatInvite.users.size(); i++) {
-                        TLRPC.User user = tL_messages_exportedChatInvite.users.get(i);
-                        if (wg1Var.B0 == null) {
-                            wg1Var.B0 = new HashMap();
-                        }
-                        wg1Var.B0.put(Long.valueOf(user.id), user);
-                    }
-                }
-                hm.c3(new pc7((Object) rg1Var, (Object) tL_chatInviteExported, (Object) tL_messages_exportedChatInvite, (Object) zArr, (Object) ieVar, (byte) 14));
-                break;
-            case 3:
-                hm.c3(new bp1((rb2) obj4, (ie[]) obj3, (TLRPC.Chat) obj2, (re5) obj, (byte) 8));
-                break;
-            case 4:
-                hm.c3(new pc7(obj4, tL_error, obj3, obj2, obj, (byte) 23));
-                break;
-            case 5:
-                hm.c3(new pc7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 28));
-                break;
-            case 6:
-                hm.c3(new cb7(obj4, obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 9));
-                break;
-            case 7:
-                hf6 hf6Var = (hf6) obj4;
-                gf6 gf6Var = (gf6) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
-                if (tL_error != null) {
-                    if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
-                        hf6Var.b.remove(gf6Var);
-                        hf6Var.a.l(gf6Var.a);
-                        hf6Var.l(gf6Var, 1);
-                        hf6Var.G.delete(iArr[0]);
-                        hm.c3(new cf6(hf6Var, gf6Var, (byte) 1));
-                        break;
-                    }
-                } else {
-                    if ((tL_messages_editMessage.flags & 8) != 0) {
-                        gf6Var.g = tL_messages_editMessage.media.proximity_notification_radius;
-                    }
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    int i2 = 0;
-                    boolean z = false;
-                    while (i2 < updates.updates.size()) {
-                        TLRPC.Update update = updates.updates.get(i2);
-                        if (update instanceof TL_update.TL_updateEditMessage) {
-                            gf6Var.h.k = ((TL_update.TL_updateEditMessage) update).message;
-                        } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
-                            gf6Var.h.k = ((TL_update.TL_updateEditChannelMessage) update).message;
-                        } else {
-                            i2++;
-                            z = z;
-                        }
-                        z = true;
-                        i2++;
-                        z = z;
-                    }
-                    if (z) {
-                        hf6Var.l(gf6Var, 0);
-                    }
-                    hf6Var.getMessagesController().Z3(updates, false);
-                    break;
-                }
-                break;
-            case 8:
-                rj6 rj6Var = (rj6) obj4;
-                rj6Var.getClass();
-                hm.c3(new my4((Object) rj6Var, tL_error, obj2, obj, obj3, (byte) 15));
-                break;
-            case 9:
-                hm.c3(new cb7((i37) obj4, (String) obj2, tL_error, tLObject, (ye7) obj3, (nh7) obj));
-                break;
-            case 10:
-                ye7 ye7Var = (ye7) obj4;
-                vqb vqbVar = (vqb) obj3;
-                TLRPC.TL_wallPaperSettings tL_wallPaperSettings = (TLRPC.TL_wallPaperSettings) obj;
-                String str = (String) obj2;
-                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
-                File e = lyc.e(vqbVar.b);
-                if (wallPaper != null) {
-                    try {
-                        ad4 fileLoader = ye7Var.getFileLoader();
-                        TLRPC.Document document = wallPaper.document;
-                        fileLoader.getClass();
-                        hm.E(e, ad4.J(document, null, true, true));
-                    } catch (Exception unused) {
-                    }
-                }
-                hm.c3(new cb7((Object) ye7Var, (Object) wallPaper, (Object) tL_wallPaperSettings, (Object) vqbVar, (Object) e, (Object) str, (byte) 0));
-                break;
-            case 11:
-                ye7 ye7Var2 = (ye7) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                TLRPC.User user2 = (TLRPC.User) obj2;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    int i3 = tL_messages_affectedHistory.offset;
-                    if (i3 > 0) {
-                        ye7Var2.i0(chat, user2, chat2, i3);
-                    }
-                    ye7Var2.W3(tL_messages_affectedHistory.pts, tL_messages_affectedHistory.pts_count, chat.id);
-                    break;
-                }
-                break;
-            case 12:
-                hm.c3(new cb7((j38) obj4, tL_error, (String) obj2, (r28) obj3, tLObject, (TL_account.sendVerifyPhoneCode) obj));
-                break;
-            case 13:
-                hm.c3(new hr7((u28) obj4, tL_error, (c97) obj3, (do4) obj2, (TL_account.verifyEmail) obj, (byte) 1));
-                break;
-            case 14:
-                hm.c3(new hr7((x88) obj4, (wbb) obj3, tL_error, (TL_stories.StoryItem) obj2, (ucb) obj, (byte) 4));
-                break;
-            case 15:
-                hm.c3(new hr7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (TLRPC.GlobalPrivacySettings) obj2, (TL_account.setGlobalPrivacySettings) obj, (byte) 8));
-                break;
-            case 16:
-                hm.c3(new cb7(obj4, (Object) tLObject, obj3, (Object) tL_error, obj, obj2, (byte) 21));
-                break;
-            case 17:
-                p0a p0aVar = (p0a) obj4;
-                Activity activity = (Activity) obj3;
-                ie ieVar2 = (ie) obj2;
-                TLRPC.User user3 = (TLRPC.User) obj;
-                if (tL_error == null) {
-                    TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
-                    if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
-                        byte[] bArr = messages_dhconfig.p;
-                        int i4 = messages_dhconfig.g;
-                        Pattern pattern = Utilities.a;
-                        if (!ConnectionsManager.native_isGoodPrime(bArr, i4)) {
-                            hm.c3(new kd7(activity, ieVar2, (byte) 1));
-                            break;
-                        } else {
-                            nh7 messagesStorage = p0aVar.getMessagesStorage();
-                            byte[] bArr2 = messages_dhconfig.p;
-                            messagesStorage.I();
-                            messagesStorage.y = bArr2;
-                            nh7 messagesStorage2 = p0aVar.getMessagesStorage();
-                            int i5 = messages_dhconfig.g;
-                            messagesStorage2.I();
-                            messagesStorage2.E = i5;
-                            nh7 messagesStorage3 = p0aVar.getMessagesStorage();
-                            int i6 = messages_dhconfig.version;
-                            messagesStorage3.I();
-                            messagesStorage3.x = i6;
-                            nh7 messagesStorage4 = p0aVar.getMessagesStorage();
-                            nh7 messagesStorage5 = p0aVar.getMessagesStorage();
-                            messagesStorage5.I();
-                            int i7 = messagesStorage5.x;
-                            nh7 messagesStorage6 = p0aVar.getMessagesStorage();
-                            messagesStorage6.I();
-                            int i8 = messagesStorage6.E;
-                            nh7 messagesStorage7 = p0aVar.getMessagesStorage();
-                            messagesStorage7.I();
-                            messagesStorage4.a.c(new ar1((Object) messagesStorage4, i7, i8, (Object) messagesStorage7.y, (byte) 10));
-                        }
-                    }
-                    byte[] bArr3 = new byte[256];
-                    for (int i9 = 0; i9 < 256; i9++) {
-                        bArr3[i9] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i9]);
-                    }
-                    p0aVar.getMessagesStorage().I();
-                    BigInteger valueOf = BigInteger.valueOf(r0.E);
-                    BigInteger bigInteger = new BigInteger(1, bArr3);
-                    nh7 messagesStorage8 = p0aVar.getMessagesStorage();
-                    messagesStorage8.I();
-                    byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage8.y)).toByteArray();
-                    if (byteArray.length > 256) {
-                        byte[] bArr4 = new byte[256];
-                        System.arraycopy(byteArray, 1, bArr4, 0, 256);
-                        byteArray = bArr4;
-                    }
-                    TLRPC.TL_messages_requestEncryption tL_messages_requestEncryption = new TLRPC.TL_messages_requestEncryption();
-                    tL_messages_requestEncryption.g_a = byteArray;
-                    tL_messages_requestEncryption.user_id = p0aVar.getMessagesController().r1(user3);
-                    tL_messages_requestEncryption.random_id = Utilities.b.nextInt();
-                    p0aVar.getConnectionsManager().sendRequest(tL_messages_requestEncryption, new io0((Object) p0aVar, (Object) activity, (Object) ieVar2, (Object) bArr3, (Object) user3, (byte) 13), 2);
-                    break;
-                } else {
-                    p0aVar.f.clear();
-                    hm.c3(new m0a(p0aVar, activity, ieVar2, false ? 1 : 0));
-                    break;
-                }
-            case 18:
-                jaa jaaVar = (jaa) obj4;
-                s67 s67Var = (s67) obj3;
-                String str2 = (String) obj2;
-                Runnable runnable = (Runnable) obj;
-                zj6 zj6Var = jaaVar.x;
-                if (tL_error == null) {
-                    zj6Var.k(s67Var.D1(), 0L);
-                    jaaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    zj6Var.k(s67Var.D1(), Long.valueOf(SystemClock.elapsedRealtime()));
-                }
-                hm.c3(new cu9((Object) jaaVar, (Object) str2, (Object) runnable, (byte) 7));
-                break;
-            case 19:
-                hm.c3(new zua((sxa) obj4, tLObject, (uy4[]) obj3, (Long) obj2, (cu9) obj, tL_error, (byte) 1));
-                break;
-            case 20:
-                sxa sxaVar = (sxa) obj4;
-                sxaVar.getClass();
-                hm.c3(new zua(sxaVar, tLObject, (CharSequence) obj3, (TL_stars.TL_starGiftUnique) obj2, (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) obj, tL_error, (byte) 0));
-                break;
-            case 21:
-                hm.c3(new pza((e0b) obj4, (ie) obj3, tLObject, (TL_stars.InputSavedStarGift) obj2, (rfc) obj, (byte) 1));
-                break;
-            case 22:
-                hm.c3(new zua((e0b) obj4, tLObject, (s67) obj3, (TLRPC.TL_inputInvoiceMessage) obj2, (zo1) obj, tL_error, (byte) 5));
-                break;
-            case 23:
-                uza uzaVar = (uza) obj4;
-                uzaVar.getClass();
-                hm.c3(new zua(uzaVar, tLObject, (TL_stars.TL_starGiftCollection) obj3, (vza) obj2, (rfc) obj, tL_error, (byte) 6));
-                break;
-            case 24:
-                od8 od8Var = (od8) obj4;
-                TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = (TLRPC.TL_messages_getAttachedStickers) obj2;
-                dva dvaVar = (dva) obj;
-                if (tL_error != null && ae4.r(tL_error.text) && obj3 != null) {
-                    ae4.n(od8Var.a).u(new Object[]{tL_messages_getAttachedStickers, dvaVar}, obj3);
-                    break;
-                } else {
-                    dvaVar.run(tLObject, tL_error);
-                    break;
-                }
-            case 25:
-                hm.c3(new pza((v7b) obj4, (TLRPC.TL_messages_getStickers) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 3));
-                break;
-            default:
-                zab zabVar = (zab) obj4;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
-                TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers2 = (TLRPC.TL_messages_getAttachedStickers) obj2;
-                qs9 qs9Var = (qs9) obj;
-                if (tL_error != null && ae4.r(tL_error.text) && storyItem != null) {
-                    ae4.n(zabVar.a).u(new Object[]{tL_messages_getAttachedStickers2, qs9Var}, storyItem);
-                    break;
-                } else {
-                    qs9Var.run(tLObject, tL_error);
-                    break;
-                }
+    @Override // android.webkit.WebViewClient
+    public final void doUpdateVisitedHistory(WebView webView, String str, boolean z) {
+        o01 o01Var;
+        boolean z2 = this.c;
+        nv0 nv0Var = this.e;
+        if (!z2 && ((o01Var = nv0Var.e) == null || !TextUtils.equals(o01Var.c, str))) {
+            o01 o01Var2 = new o01();
+            nv0Var.e = o01Var2;
+            o01Var2.a = Utilities.c.nextLong();
+            nv0Var.e.b = System.currentTimeMillis();
+            nv0Var.e.c = rv0.r(nv0Var.getUrl());
+            nv0Var.e.d = t0d.a(nv0Var);
+            mwd.c(nv0Var.e);
+        }
+        nv0Var.b("doUpdateVisitedHistory " + str + " " + z);
+        rv0 rv0Var = nv0Var.R;
+        if (rv0Var != null) {
+            rv0Var.G(!nv0Var.canGoBack(), !nv0Var.canGoForward());
+        }
+        super.doUpdateVisitedHistory(webView, str, z);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onPageCommitVisible(WebView webView, String str) {
+        rv0 rv0Var;
+        nv0 nv0Var = this.e;
+        nv0Var.b("onPageCommitVisible " + str);
+        boolean z = this.c;
+        if (z && !z1d.a("DOCUMENT_START_SCRIPT") && (rv0Var = nv0Var.R) != null) {
+            boolean z2 = rv0.R0;
+            if (rv0Var.o()) {
+                nv0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
+        }
+        if (z) {
+            nv0Var.O = true;
+            String w2 = gl.w2(null, R.raw.webview_app_ext);
+            boolean z3 = g11.a;
+            nv0Var.c(w2.replace("$DEBUG$", "true"));
+        } else {
+            nv0Var.O = true;
+            String w22 = gl.w2(null, R.raw.webview_ext);
+            boolean z4 = g11.a;
+            nv0Var.c(w22.replace("$DEBUG$", "true"));
+            nv0Var.c(gl.w2(null, R.raw.webview_share));
+        }
+        super.onPageCommitVisible(webView, str);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
+        rv0 rv0Var;
+        nv0 nv0Var = this.e;
+        nv0Var.b = true;
+        nv0Var.b("onPageFinished");
+        boolean z = this.c;
+        if (z && !z1d.a("DOCUMENT_START_SCRIPT") && (rv0Var = nv0Var.R) != null) {
+            boolean z2 = rv0.R0;
+            if (rv0Var.o()) {
+                nv0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
+        }
+        rv0 rv0Var2 = nv0Var.R;
+        if (rv0Var2 != null) {
+            rv0Var2.S(str, true);
+        } else {
+            nv0Var.b("onPageFinished: no container");
+        }
+        if (z) {
+            nv0Var.O = true;
+            String w2 = gl.w2(null, R.raw.webview_app_ext);
+            boolean z3 = g11.a;
+            nv0Var.c(w2.replace("$DEBUG$", "true"));
+        } else {
+            nv0Var.O = true;
+            String w22 = gl.w2(null, R.raw.webview_ext);
+            boolean z4 = g11.a;
+            nv0Var.c(w22.replace("$DEBUG$", "true"));
+            nv0Var.c(gl.w2(null, R.raw.webview_share));
+        }
+        nv0Var.e();
+        rv0 rv0Var3 = nv0Var.R;
+        if (rv0Var3 != null) {
+            if (!nv0Var.F) {
+                nv0Var.getUrl();
+            }
+            rv0Var3.G(!nv0Var.canGoBack(), !nv0Var.canGoForward());
         }
     }
 
-    public /* synthetic */ av0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.d = obj4;
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x001a, code lost:
+    
+        if (r0.Q0 == null) goto L11;
+     */
+    @Override // android.webkit.WebViewClient
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onPageStarted(WebView webView, String str, Bitmap bitmap) {
+        String str2;
+        rv0 rv0Var;
+        boolean z = this.c;
+        nv0 nv0Var = this.e;
+        if (z && (rv0Var = nv0Var.R) != null) {
+            rv0Var.t0++;
+        }
+        rv0 rv0Var2 = nv0Var.R;
+        if (rv0Var2 != null) {
+            boolean z2 = rv0.R0;
+        }
+        nv0Var.getSettings().setMediaPlaybackRequiresUserGesture(true);
+        nx0 nx0Var = nv0Var.G;
+        if (nx0Var != null) {
+            nx0Var.dismiss();
+            nv0Var.G = null;
+        }
+        nv0Var.e = null;
+        nv0Var.r = null;
+        nv0Var.s = false;
+        nv0Var.w = false;
+        nv0Var.N = false;
+        nv0Var.b("onPageStarted " + str);
+        if (nv0Var.R != null && nv0Var.h && ((str2 = nv0Var.n) == null || !TextUtils.equals(str2, str))) {
+            gl.e3(this.b, 40L);
+        }
+        rv0 rv0Var3 = nv0Var.R;
+        if (rv0Var3 != null) {
+            rv0Var3.G(!nv0Var.canGoBack(), !nv0Var.canGoForward());
+        }
+        super.onPageStarted(webView, str, bitmap);
+        nv0Var.O = false;
     }
 
-    public /* synthetic */ av0(Object obj, Object obj2, Object obj3, String str, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.d = obj3;
-        this.c = str;
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
+        String str = "onReceivedError: " + webResourceError.getErrorCode() + " " + ((Object) webResourceError.getDescription());
+        nv0 nv0Var = this.e;
+        nv0Var.b(str);
+        if (nv0Var.R != null && (webResourceRequest == null || webResourceRequest.isForMainFrame())) {
+            gl.r(this.b);
+            nv0Var.r = null;
+            nv0Var.s = false;
+            nv0Var.w = false;
+            nv0Var.N = false;
+            nv0Var.K = false;
+            nv0Var.n = (webResourceRequest == null || webResourceRequest.getUrl() == null) ? nv0Var.getUrl() : webResourceRequest.getUrl().toString();
+            rv0 rv0Var = nv0Var.R;
+            nv0Var.L = null;
+            rv0Var.F();
+            rv0 rv0Var2 = nv0Var.R;
+            nv0Var.P = null;
+            rv0Var2.getClass();
+            rv0 rv0Var3 = nv0Var.R;
+            nv0Var.h = true;
+            webResourceError.getErrorCode();
+            rv0Var3.B(true, webResourceError.getDescription() != null ? webResourceError.getDescription().toString() : null);
+        }
+        super.onReceivedError(webView, webResourceRequest, webResourceError);
     }
 
-    public /* synthetic */ av0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = str;
-        this.e = obj2;
-        this.d = obj3;
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
+        super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
+        StringBuilder sb = new StringBuilder("onReceivedHttpError: statusCode=");
+        sb.append(webResourceResponse == null ? null : Integer.valueOf(webResourceResponse.getStatusCode()));
+        sb.append(" request=");
+        sb.append(webResourceRequest == null ? null : webResourceRequest.getUrl());
+        String sb2 = sb.toString();
+        nv0 nv0Var = this.e;
+        nv0Var.b(sb2);
+        if (nv0Var.R != null) {
+            if ((webResourceRequest == null || webResourceRequest.isForMainFrame()) && webResourceResponse != null && TextUtils.isEmpty(webResourceResponse.getMimeType())) {
+                gl.r(this.b);
+                nv0Var.r = null;
+                nv0Var.s = false;
+                nv0Var.w = false;
+                nv0Var.N = false;
+                nv0Var.K = false;
+                nv0Var.n = (webResourceRequest == null || webResourceRequest.getUrl() == null) ? nv0Var.getUrl() : webResourceRequest.getUrl().toString();
+                rv0 rv0Var = nv0Var.R;
+                nv0Var.L = null;
+                rv0Var.F();
+                rv0 rv0Var2 = nv0Var.R;
+                nv0Var.P = null;
+                rv0Var2.getClass();
+                rv0 rv0Var3 = nv0Var.R;
+                nv0Var.h = true;
+                webResourceResponse.getStatusCode();
+                rv0Var3.B(true, webResourceResponse.getReasonPhrase());
+            }
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
+        StringBuilder sb = new StringBuilder("onReceivedSslError: error=");
+        sb.append(sslError);
+        sb.append(" url=");
+        sb.append(sslError == null ? null : sslError.getUrl());
+        this.e.b(sb.toString());
+        sslErrorHandler.cancel();
+        super.onReceivedSslError(webView, sslErrorHandler, sslError);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        int i = Build.VERSION.SDK_INT;
+        nv0 nv0Var = this.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("onRenderProcessGone priority=");
+            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
+            sb.append(" didCrash=");
+            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
+            nv0Var.b(sb.toString());
+        } else {
+            nv0Var.b("onRenderProcessGone");
+        }
+        try {
+            if (!gl.L1(nv0Var.getContext())) {
+                return true;
+            }
+            Context context = nv0Var.getContext();
+            rv0 rv0Var = nv0Var.R;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rv0Var == null ? null : rv0Var.e, context);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = sc6.M0(2131752061, null);
+            hdVar.U = gl.O2(sc6.M0(2131752062, null), -1, 0, new zu0(this, (byte) 2), null);
+            alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+            hdVar.setOnDismissListener(new o1(this, (byte) 7));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            yc4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
+        HttpURLConnection httpURLConnection;
+        StringBuilder sb = new StringBuilder("shouldInterceptRequest ");
+        HttpURLConnection httpURLConnection2 = null;
+        sb.append(webResourceRequest == null ? null : webResourceRequest.getUrl());
+        String sb2 = sb.toString();
+        nv0 nv0Var = this.e;
+        nv0Var.b(sb2);
+        if (webResourceRequest != null && rv0.n(webResourceRequest.getUrl())) {
+            nv0Var.b("proxying ton");
+            this.a = false;
+            return rv0.K(webResourceRequest.getMethod(), webResourceRequest.getUrl().toString(), webResourceRequest.getRequestHeaders());
+        }
+        if (!this.c && nv0Var.f != null && this.a) {
+            byte b = 1;
+            try {
+                httpURLConnection = (HttpURLConnection) new URL(webResourceRequest.getUrl().toString()).openConnection();
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                httpURLConnection.setRequestMethod(webResourceRequest.getMethod());
+                if (webResourceRequest.getRequestHeaders() != null) {
+                    for (Map.Entry<String, String> entry : webResourceRequest.getRequestHeaders().entrySet()) {
+                        httpURLConnection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
+                httpURLConnection.connect();
+                HashMap hashMap = new HashMap();
+                for (Map.Entry<String, List<String>> entry2 : httpURLConnection.getHeaderFields().entrySet()) {
+                    String key = entry2.getKey();
+                    if (key != null) {
+                        hashMap.put(key, TextUtils.join(", ", entry2.getValue()));
+                        if (!nv0Var.F && ("cross-origin-resource-policy".equals(key.toLowerCase()) || "cross-origin-embedder-policy".equals(key.toLowerCase()))) {
+                            Iterator<String> it = entry2.getValue().iterator();
+                            while (true) {
+                                if (!it.hasNext()) {
+                                    break;
+                                }
+                                String next = it.next();
+                                if (next != null && !"unsafe-none".equals(next.toLowerCase()) && !"same-site".equals(next.toLowerCase())) {
+                                    nv0Var.b("<!> dangerous header CORS policy: " + key + ": " + next + " from " + webResourceRequest.getMethod() + " " + webResourceRequest.getUrl());
+                                    nv0Var.F = true;
+                                    gl.d3(new zu0(this, b));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                String contentType = httpURLConnection.getContentType();
+                String contentEncoding = httpURLConnection.getContentEncoding();
+                if (contentType.indexOf("; ") >= 0) {
+                    String[] split = contentType.split("; ");
+                    if (!TextUtils.isEmpty(split[0])) {
+                        contentType = split[0];
+                    }
+                    for (int i = 1; i < split.length; i++) {
+                        if (split[i].startsWith("charset=")) {
+                            contentEncoding = split[i].substring(8);
+                        }
+                    }
+                }
+                this.a = false;
+                return new WebResourceResponse(contentType, contentEncoding, httpURLConnection.getResponseCode(), httpURLConnection.getResponseMessage(), hashMap, httpURLConnection.getInputStream());
+            } catch (Exception e2) {
+                e = e2;
+                httpURLConnection2 = httpURLConnection;
+                yc4.g(e, true);
+                if (httpURLConnection2 != null) {
+                    httpURLConnection2.disconnect();
+                }
+                this.a = false;
+                return super.shouldInterceptRequest(webView, webResourceRequest);
+            }
+        }
+        this.a = false;
+        return super.shouldInterceptRequest(webView, webResourceRequest);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        uu0 uu0Var;
+        if (str != null && !str.trim().startsWith("sms:")) {
+            boolean startsWith = str.trim().startsWith("tel:");
+            Context context = this.d;
+            nv0 nv0Var = this.e;
+            if (startsWith) {
+                if (nv0Var.f != null) {
+                    uu0 uu0Var2 = nv0Var.R.c;
+                    if (uu0Var2 != null) {
+                        uu0Var2.j();
+                    } else {
+                        Runnable runnable = nv0Var.V;
+                        if (runnable != null) {
+                            runnable.run();
+                            nv0Var.V = null;
+                        }
+                    }
+                }
+                n01.u(context, str);
+                return true;
+            }
+            Uri parse = Uri.parse(str);
+            boolean z = this.c;
+            if (!z) {
+                if (n01.n(context, str, true)) {
+                    nv0Var.b("shouldOverrideUrlLoading(" + str + ") = true (openInExternalBrowser)");
+                    if (!nv0Var.b && !nv0Var.canGoBack()) {
+                        uu0 uu0Var3 = nv0Var.R.c;
+                        if (uu0Var3 != null) {
+                            uu0Var3.j();
+                            return true;
+                        }
+                        Runnable runnable2 = nv0Var.V;
+                        if (runnable2 != null) {
+                            runnable2.run();
+                            nv0Var.V = null;
+                        }
+                    }
+                    return true;
+                }
+                if (str.startsWith("intent://") || (parse != null && parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent"))) {
+                    try {
+                        String stringExtra = Intent.parseUri(parse.toString(), 1).getStringExtra("browser_fallback_url");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            nv0Var.loadUrl(stringExtra);
+                            return true;
+                        }
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                    }
+                }
+                if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
+                    nv0Var.b("shouldOverrideUrlLoading(" + str + ") = true (browser open)");
+                    n01.r(nv0Var.getContext(), parse, true, true);
+                    return true;
+                }
+            }
+            if (nv0Var.R == null || !n01.g(parse, false, null)) {
+                if (parse != null) {
+                    parse.toString();
+                }
+                nv0Var.b("shouldOverrideUrlLoading(" + str + ") = false");
+                return false;
+            }
+            if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
+                if (ce7.s1(nv0Var.R.N).K3 != null && ce7.s1(nv0Var.R.N).K3.contains(parse.getScheme())) {
+                    rv0 rv0Var = nv0Var.R;
+                    if (nv0Var.f != null) {
+                        uu0 uu0Var4 = rv0Var.c;
+                        if (uu0Var4 != null) {
+                            uu0Var4.j();
+                        } else {
+                            Runnable runnable3 = nv0Var.V;
+                            if (runnable3 != null) {
+                                runnable3.run();
+                                nv0Var.V = null;
+                            }
+                        }
+                        rv0 rv0Var2 = nv0Var.f.R;
+                        if (rv0Var2 != null && (uu0Var = rv0Var2.c) != null) {
+                            uu0Var.b();
+                        }
+                    }
+                    rv0Var.E(parse, null, !rv0Var.p0, false, false);
+                }
+                nv0Var.b("shouldOverrideUrlLoading(" + str + ") = true");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final void onReceivedError(WebView webView, int i, String str, String str2) {
+        this.e.b("onReceivedError: " + i + " " + str + " url=" + str2);
+        super.onReceivedError(webView, i, str, str2);
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        nv0 nv0Var = this.e;
+        nv0Var.b("shouldInterceptRequest " + str);
+        boolean z = rv0.R0;
+        if (str != null && rv0.n(Uri.parse(str))) {
+            nv0Var.b("proxying ton");
+            return rv0.K("GET", str, null);
+        }
+        return super.shouldInterceptRequest(webView, str);
     }
 }

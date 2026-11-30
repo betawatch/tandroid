@@ -1,46 +1,71 @@
 // default package
 
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class mf1 implements i99 {
-    public final /* synthetic */ vf1 a;
+public final class mf1 extends ye8 {
+    public final /* synthetic */ yf1 a;
 
-    public mf1(vf1 vf1Var) {
-        this.a = vf1Var;
+    public mf1(yf1 yf1Var) {
+        this.a = yf1Var;
     }
 
-    @Override // i99
-    public final void d(int i, View view) {
-        boolean z = view instanceof rf1;
-        vf1 vf1Var = this.a;
-        if (!z) {
-            if (view instanceof pf1) {
-                vf1Var.d0(true);
-                return;
+    @Override // ye8, ef8
+    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        fl1 fl1Var;
+        y57 messageObject;
+        ec2 ec2Var;
+        y57 messageObject2;
+        yf1 yf1Var = this.a;
+        int childCount = yf1Var.w.getChildCount();
+        int i2 = 0;
+        while (true) {
+            ImageReceiver imageReceiver = null;
+            if (i2 >= childCount) {
+                return null;
             }
-            return;
+            View childAt = yf1Var.w.getChildAt(i2);
+            if (childAt instanceof ec2) {
+                if (y57Var != null && (messageObject2 = (ec2Var = (ec2) childAt).getMessageObject()) != null && messageObject2.e1() == y57Var.e1()) {
+                    imageReceiver = ec2Var.getPhotoImage();
+                }
+            } else if ((childAt instanceof fl1) && (messageObject = (fl1Var = (fl1) childAt).getMessageObject()) != null) {
+                if (y57Var != null) {
+                    if (messageObject.e1() == y57Var.e1()) {
+                        imageReceiver = fl1Var.getPhotoImage();
+                    }
+                } else if (fileLocation != null && messageObject.p0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= messageObject.p0.size()) {
+                            break;
+                        }
+                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
+                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
+                            imageReceiver = fl1Var.getPhotoImage();
+                            break;
+                        }
+                        i3++;
+                    }
+                }
+            }
+            if (imageReceiver != null) {
+                int[] iArr = new int[2];
+                childAt.getLocationInWindow(iArr);
+                ff8 ff8Var = new ff8();
+                ff8Var.b = iArr[0];
+                ff8Var.c = iArr[1];
+                ff8Var.d = yf1Var.w;
+                ff8Var.a = imageReceiver;
+                ff8Var.e = imageReceiver.p();
+                ff8Var.h = imageReceiver.z();
+                ff8Var.l = true;
+                return ff8Var;
+            }
+            i2++;
         }
-        rf1 rf1Var = (rf1) view;
-        TLRPC.TL_username tL_username = rf1Var.w;
-        if (tL_username == null || rf1Var.r) {
-            return;
-        }
-        if (tL_username.editable && vf1Var.y == 0) {
-            vf1Var.b.A0(0);
-            vf1Var.d0(true);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vf1Var.getResourceProvider(), vf1Var.getParentActivity());
-        String M0 = nd6.M0(tL_username.active ? 2131743287 : 2131743294, null);
-        ie ieVar = alertDialog$Builder.a;
-        ieVar.S = M0;
-        ieVar.U = nd6.M0(tL_username.active ? 2131743285 : 2131743292, null);
-        alertDialog$Builder.j(nd6.M0(tL_username.active ? 2131749047 : 2131745049, null), new ao((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
-        alertDialog$Builder.g(nd6.M0(2131752538, null), new rn0((byte) 20));
-        alertDialog$Builder.o();
     }
 }

@@ -1,9 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class gpf extends IllegalArgumentException {
-    public gpf(int i, int i2) {
-        super(b10.h(i, i2, "Unpaired surrogate at index ", " of "));
+public final class gpf extends tef {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public gpf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        g9f.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

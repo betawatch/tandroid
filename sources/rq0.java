@@ -1,21 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class rq0 {
-    public final long a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public Runnable f;
-    public TLRPC.TL_textWithEntities g;
-    public s67 h;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class rq0 implements LocationListener {
+    public final /* synthetic */ LocationManager a;
+    public final /* synthetic */ LocationListener[] b;
+    public final /* synthetic */ gfc c;
+    public final /* synthetic */ tq0 d;
 
-    public rq0(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public rq0(tq0 tq0Var, LocationManager locationManager, LocationListener[] locationListenerArr, gfc gfcVar) {
+        this.d = tq0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = gfcVar;
+    }
+
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(tq0.g(location));
     }
 }

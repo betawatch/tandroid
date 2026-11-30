@@ -1,39 +1,49 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eya b;
+public final /* synthetic */ class bya implements zec {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ zec c;
+    public final /* synthetic */ gfc d;
 
-    public /* synthetic */ bya(eya eyaVar, byte b) {
-        this.a = b;
-        this.b = eyaVar;
+    public /* synthetic */ bya(gfc gfcVar, boolean[] zArr, zec zecVar) {
+        this.d = gfcVar;
+        this.b = zArr;
+        this.c = zecVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // zec
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        eya eyaVar = this.b;
+        gfc gfcVar = this.d;
+        zec zecVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
         switch (b) {
             case 0:
-                eyaVar.invalidate();
-                hm.c3(new bya(eyaVar, (byte) 1));
+                if (gfcVar != null) {
+                    gfcVar.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                zecVar.a(bool.booleanValue() ? "paid" : "failed", l);
                 break;
             default:
-                dya dyaVar = eyaVar.e;
-                if (dyaVar != null) {
-                    eyaVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((qr8) dyaVar).b;
-                    RectF rectF = ProfileActivity.e7;
-                    profileActivity.r.setTranslationX(profileActivity.h2(profileActivity.G6, profileActivity.I6));
-                    profileActivity.r.setTranslationY(profileActivity.i2(profileActivity.J6));
+                zArr[0] = true;
+                zecVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                if (gfcVar != null) {
+                    gfcVar.a(Boolean.TRUE);
                     break;
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ bya(boolean[] zArr, zec zecVar, gfc gfcVar) {
+        this.b = zArr;
+        this.c = zecVar;
+        this.d = gfcVar;
     }
 }

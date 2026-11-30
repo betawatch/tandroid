@@ -1,33 +1,33 @@
 // default package
 
 import android.content.Context;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class xla extends wla {
-    public final /* synthetic */ yla H;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class xla {
+    public static final oq2 b;
+    public final Context a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xla(yla ylaVar, Context context, int i) {
-        super(ylaVar.e, context, i, false);
-        this.H = ylaVar;
+    static {
+        nq2 b2 = oq2.b(xla.class);
+        b2.a(ze3.b(rh7.class));
+        b2.a(ze3.b(Context.class));
+        b2.f = new vdd((byte) 4);
+        b = b2.b();
     }
 
-    @Override // wla, aa9
-    public final void f() {
-        super.f();
-        yla ylaVar = this.H;
-        zla zlaVar = ylaVar.e;
-        int i = ylaVar.a;
-        int[] iArr = zla.t2;
-        uka P = zlaVar.P(i);
-        if (P != null && P.n.getVisibility() == 0) {
-            ylaVar.d.f();
+    public xla(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
         }
-        if (P != null) {
-            qja qjaVar = P.w;
-            s8b s8bVar = this.s;
-            qjaVar.e(s8bVar != null && (s8bVar.k() || (zlaVar.d0() && this.s.g() > 0)), true);
-        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

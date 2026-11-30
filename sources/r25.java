@@ -1,13 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class r25 {
-    public final /* synthetic */ hn2 a;
-    public final /* synthetic */ uu2 b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class r25 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v25 b;
 
-    public /* synthetic */ r25(hn2 hn2Var, uu2 uu2Var) {
-        this.a = hn2Var;
-        this.b = uu2Var;
+    public /* synthetic */ r25(v25 v25Var, byte b) {
+        this.a = b;
+        this.b = v25Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        v25 v25Var = this.b;
+        switch (b) {
+            case 0:
+                w25.d(v25Var);
+                break;
+            default:
+                w25.d(v25Var);
+                break;
+        }
     }
 }

@@ -1,7 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public interface gh0 {
-    void a(cu2 cu2Var);
+public final class gh0 extends c4 {
+    public static final Parcelable.Creator<gh0> CREATOR = new p8d((byte) 21);
+    public final boolean a;
+    public final byte[] b;
+    public final String c;
+
+    public gh0(boolean z, byte[] bArr, String str) {
+        if (z) {
+            vye.h(bArr);
+            vye.h(str);
+        }
+        this.a = z;
+        this.b = bArr;
+        this.c = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof gh0)) {
+            return false;
+        }
+        gh0 gh0Var = (gh0) obj;
+        return this.a == gh0Var.a && Arrays.equals(this.b, gh0Var.b) && Objects.equals(this.c, gh0Var.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = a1f.r(parcel, 20293);
+        a1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        a1f.c(parcel, 2, this.b);
+        a1f.l(parcel, 3, this.c);
+        a1f.s(parcel, r);
+    }
 }

@@ -1,20 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class p1c {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class p1c implements View.OnClickListener {
+    public final /* synthetic */ k2c a;
+
+    public p1c(k2c k2cVar) {
+        this.a = k2cVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        k2c k2cVar = this.a;
+        if (k2cVar.N) {
+            ij.g0(k2cVar, -k2cVar.a, null, k2cVar.e(), null, false, k2cVar.K, new bf1(this, (byte) 7), k2cVar.getResourceProvider());
+            return;
+        }
+        k2cVar.getMessagesController().k(k2cVar.a, k2cVar.getUserConfig().f(), null, k2cVar, false, new np4(k2cVar, (byte) 3), new j1c(k2cVar));
+        ep7.e().k(ep7.L4, new Object[0]);
+        k2cVar.R0(false);
+    }
 }

@@ -1,90 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class jea extends LinearLayout implements tqb {
-    public final wqb a;
-    public final o77 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class jea extends jx2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ kea b;
+    public int c;
 
-    public jea(Context context, wqb wqbVar) {
-        super(context);
-        this.n = true;
-        this.a = wqbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        o77 o77Var = new o77((byte) 1);
-        this.b = o77Var;
-        frameLayout.setBackground(o77Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, dve.e(24, 24, 17));
-        LinearLayout j = mk9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = um8.m(j, textView, dve.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = um8.m(j, m, dve.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (nd6.a0) {
-            addView(m2, dve.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(j, dve.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, dve.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, dve.t(28, 28, 19, 18, 0, 0, 0));
-            addView(j, dve.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, dve.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jea(kea keaVar, jx2 jx2Var) {
+        super(jx2Var);
+        this.b = keaVar;
     }
 
-    @Override // tqb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(brb.G6));
-        hashSet.add(Integer.valueOf(brb.y6));
-        hashSet.add(Integer.valueOf(brb.n6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(hm.L(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
-    }
-
-    @Override // tqb
-    public final void updateColors() {
-        int i = brb.G6;
-        wqb wqbVar = this.a;
-        this.e.setTextColor(brb.v0(i, wqbVar));
-        this.f.setTextColor(brb.v0(brb.y6, wqbVar));
-        this.h.setTextColor(brb.v0(brb.n6, wqbVar));
-        this.b.b = this.n && (wqbVar == null ? brb.I.o() : wqbVar.a());
+    @Override // qf0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.c(null, this);
     }
 }

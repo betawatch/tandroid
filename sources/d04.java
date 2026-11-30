@@ -1,89 +1,64 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.method.PasswordTransformationMethod;
-import android.text.method.TransformationMethod;
-import android.util.SparseArray;
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class d04 extends kne {
-    public final TextView a;
-    public final ty3 b;
-    public boolean c = true;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class d04 extends FrameLayout {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ x24 b;
 
-    public d04(TextView textView) {
-        this.a = textView;
-        this.b = new ty3(textView);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d04(x24 x24Var, Context context, boolean z) {
+        super(context);
+        this.b = x24Var;
+        this.a = z;
     }
 
-    @Override // kne
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        if (!this.c) {
-            SparseArray sparseArray = new SparseArray(1);
-            for (int i = 0; i < inputFilterArr.length; i++) {
-                InputFilter inputFilter = inputFilterArr[i];
-                if (inputFilter instanceof ty3) {
-                    sparseArray.put(i, inputFilter);
-                }
-            }
-            if (sparseArray.size() == 0) {
-                return inputFilterArr;
-            }
-            int length = inputFilterArr.length;
-            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
-            int i2 = 0;
-            for (int i3 = 0; i3 < length; i3++) {
-                if (sparseArray.indexOfKey(i3) < 0) {
-                    inputFilterArr2[i2] = inputFilterArr[i3];
-                    i2++;
-                }
-            }
-            return inputFilterArr2;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x24 x24Var = this.b;
+        k04 k04Var = x24Var.C0;
+        f04 f04Var = x24Var.E0;
+        j04 j04Var = x24Var.H0;
+        if (this.a || !(view == f04Var || view == j04Var)) {
+            return super.drawChild(canvas, view, j);
         }
-        int length2 = inputFilterArr.length;
-        int i4 = 0;
-        while (true) {
-            ty3 ty3Var = this.b;
-            if (i4 >= length2) {
-                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
-                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
-                inputFilterArr3[length2] = ty3Var;
-                return inputFilterArr3;
-            }
-            if (inputFilterArr[i4] == ty3Var) {
-                return inputFilterArr;
-            }
-            i4++;
+        canvas.save();
+        float y = k04Var.getY() + k04Var.getMeasuredHeight() + 1.0f;
+        if (view == f04Var) {
+            y = Math.max(y, j04Var.getY() + j04Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (gl.M(16.0f) * x24Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        x24 x24Var = this.b;
+        x24Var.L0 = true;
+        x24Var.Y();
+        q04 q04Var = x24Var.U0;
+        if (q04Var != null) {
+            q04Var.a();
         }
     }
 
-    @Override // kne
-    public final void b(boolean z) {
-        if (z) {
-            d();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        x24 x24Var = this.b;
+        x24Var.L0 = false;
+        x24Var.Y();
+        q04 q04Var = x24Var.U0;
+        if (q04Var != null) {
+            q04Var.a();
         }
-    }
-
-    @Override // kne
-    public final void c(boolean z) {
-        this.c = z;
-        d();
-        TextView textView = this.a;
-        textView.setFilters(a(textView.getFilters()));
-    }
-
-    public final void d() {
-        TextView textView = this.a;
-        TransformationMethod transformationMethod = textView.getTransformationMethod();
-        if (this.c) {
-            if (!(transformationMethod instanceof k04) && !(transformationMethod instanceof PasswordTransformationMethod)) {
-                transformationMethod = new k04(transformationMethod);
-            }
-        } else if (transformationMethod instanceof k04) {
-            transformationMethod = ((k04) transformationMethod).a;
-        }
-        textView.setTransformationMethod(transformationMethod);
     }
 }

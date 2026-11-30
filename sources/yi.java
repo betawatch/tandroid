@@ -1,22 +1,12 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class yi extends ibc {
-    public final /* synthetic */ AlertDialog$Builder e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (spb) null);
-        this.e = alertDialog$Builder;
-    }
-
-    @Override // ibc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.e.a.M0.run();
-        super.onClick(view);
+public final class yi extends s76 {
+    @Override // s76, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

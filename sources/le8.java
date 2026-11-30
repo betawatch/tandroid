@@ -1,86 +1,142 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.transition.Transition;
+import android.transition.TransitionValues;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le8 implements Runnable {
+public final class le8 extends Transition {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n41 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ le8(n41 n41Var, byte b) {
+    public /* synthetic */ le8(Object obj, byte b) {
         this.a = b;
-        this.b = n41Var;
+        this.b = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        in2 in2Var;
+    @Override // android.transition.Transition
+    public final void captureEndValues(TransitionValues transitionValues) {
         byte b = this.a;
-        n41 n41Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) n41Var.c;
-                jf8 jf8Var = photoViewer.F2;
-                if (jf8Var != null) {
-                    mic micVar = photoViewer.G2;
-                    if (jf8Var.e != micVar) {
-                        jf8Var.c = false;
-                        jf8Var.d = false;
-                        if (jf8Var.b) {
-                            jf8Var.a++;
-                            jf8Var.b = false;
-                        }
-                        jf8Var.setImageResource(R.color.transparent);
-                    }
-                    if (micVar != null) {
-                        v74 v74Var = micVar.d;
-                        if (v74Var != null) {
-                            try {
-                                v74Var.y1();
-                                np4 np4Var = v74Var.S;
-                                if (np4Var != null && (in2Var = np4Var.L) != null) {
-                                    int i = in2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = micVar.U() - micVar.S();
-                        if (!jf8Var.c && !jf8Var.d && !jf8Var.b && U < 5250.0f) {
-                            Uri uri = micVar.G;
-                            int i2 = jf8Var.a + 1;
-                            jf8Var.a = i2;
-                            Utilities.e.c(new d85((Object) jf8Var, (Object) uri, i2, (byte) 23));
-                            jf8Var.b = true;
-                        }
-                    }
-                    jf8Var.e = micVar;
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (transitionValues.view == photoViewer.R1) {
+                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.U1.getPendingMarginTopDiff()));
                     break;
                 }
                 break;
             case 1:
-                jf8 jf8Var2 = ((PhotoViewer) n41Var.c).F2;
-                int i3 = jf8.r;
-                jf8Var2.a();
+                break;
+            case 2:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                if (transitionValues.view == secretMediaViewer.Y) {
+                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.Z.getPendingMarginTopDiff()));
+                    break;
+                }
                 break;
             default:
-                jf8 jf8Var3 = ((PhotoViewer) n41Var.c).F2;
-                int i4 = jf8.r;
-                jf8Var3.a();
+                transitionValues.values.put("start", Boolean.FALSE);
+                i7b i7bVar = (i7b) obj;
+                transitionValues.values.put("offset", Integer.valueOf(i7bVar.b.getTop() + i7bVar.Y1));
                 break;
         }
+    }
+
+    @Override // android.transition.Transition
+    public final void captureStartValues(TransitionValues transitionValues) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                View view = transitionValues.view;
+                ie8 ie8Var = ((PhotoViewer) obj).U1;
+                if (view == ie8Var) {
+                    transitionValues.values.put("scrollY", Integer.valueOf(ie8Var.getScrollY()));
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                View view2 = transitionValues.view;
+                ie8 ie8Var2 = ((SecretMediaViewer) obj).Z;
+                if (view2 == ie8Var2) {
+                    transitionValues.values.put("scrollY", Integer.valueOf(ie8Var2.getScrollY()));
+                    break;
+                }
+                break;
+            default:
+                transitionValues.values.put("start", Boolean.TRUE);
+                i7b i7bVar = (i7b) obj;
+                transitionValues.values.put("offset", Integer.valueOf(i7bVar.b.getTop() + i7bVar.Y1));
+                break;
+        }
+    }
+
+    @Override // android.transition.Transition
+    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        int intValue;
+        int intValue2;
+        byte b = this.a;
+        byte b2 = 5;
+        Object obj = this.b;
+        byte b3 = 1;
+        byte b4 = 0;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (transitionValues.view == photoViewer.U1) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
+                    ofInt.addListener(new ke8(this, b4));
+                    ofInt.addUpdateListener(new i08(this, b2));
+                    return ofInt;
+                }
+                if (transitionValues2.view != photoViewer.R1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
+                    return null;
+                }
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.R1, (Property<we8, Float>) View.TRANSLATION_Y, 0.0f, intValue);
+                ofFloat.addListener(new ke8(this, b3));
+                return ofFloat;
+            case 1:
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat2.addUpdateListener(new k69(this, (byte) 10));
+                return ofFloat2;
+            case 2:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                if (transitionValues.view == secretMediaViewer.Z) {
+                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
+                    ofInt2.addListener(new m0a(this, b4));
+                    ofInt2.addUpdateListener(new k69(this, (byte) 15));
+                    return ofInt2;
+                }
+                if (transitionValues2.view != secretMediaViewer.Y || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
+                    return null;
+                }
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.Y, (Property<we8, Float>) View.TRANSLATION_Y, 0.0f, intValue2);
+                ofFloat3.addListener(new m0a(this, b3));
+                return ofFloat3;
+            default:
+                int i = ((i7b) obj).Y1;
+                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
+                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat4.setDuration(250L);
+                ofFloat4.addUpdateListener(new bn(this, intValue3, i, b2));
+                return ofFloat4;
+        }
+    }
+
+    private final void a(TransitionValues transitionValues) {
+    }
+
+    private final void b(TransitionValues transitionValues) {
     }
 }

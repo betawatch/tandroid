@@ -1,103 +1,54 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class apa extends cvb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final iaf o;
-    public final dv6 p;
-    public final xu6 q;
+public final class apa extends aq5 {
+    public final transient Object d;
 
-    static {
-        qu6 qu6Var = new qu6();
-        qu6Var.a = "SinglePeriodTimeline";
-        qu6Var.b = Uri.EMPTY;
-        qu6Var.a();
+    public apa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public apa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, iaf iafVar, dv6 dv6Var, xu6 xu6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = iafVar;
-        dv6Var.getClass();
-        this.p = dv6Var;
-        this.q = xu6Var;
+    @Override // ip5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    @Override // cvb
-    public final int b(Object obj) {
-        return r != obj ? -1 : 0;
+    @Override // aq5, ip5
+    public final op5 h() {
+        return op5.u(this.d);
     }
 
-    @Override // cvb
-    public final zub f(int i, zub zubVar, boolean z) {
-        kze.j(i, 1);
-        Object obj = z ? r : null;
-        long j = -this.j;
-        ea eaVar = ea.c;
-        zubVar.h(null, obj, 0, this.h, j, false);
-        return zubVar;
+    @Override // aq5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
     }
 
-    @Override // cvb
-    public final int h() {
+    @Override // ip5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // ip5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final mcc iterator() {
+        return new rv5(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
         return 1;
     }
 
-    @Override // cvb
-    public final Object l(int i) {
-        kze.j(i, 1);
-        return r;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r1 > r3) goto L12;
-     */
-    @Override // cvb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final bvb m(int i, bvb bvbVar, long j) {
-        long j2;
-        kze.j(i, 1);
-        long j3 = this.k;
-        boolean z = this.m;
-        if (z && !this.n && j != 0) {
-            long j4 = this.i;
-            if (j4 != -9223372036854775807L) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            bvbVar.b(bvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-            return bvbVar;
-        }
-        j2 = j3;
-        bvbVar.b(bvb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-        return bvbVar;
-    }
-
-    @Override // cvb
-    public final int o() {
-        return 1;
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

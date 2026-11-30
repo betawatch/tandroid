@@ -1,27 +1,166 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class bda {
-    public static final bda a;
-    public static final bda b;
-    public static final /* synthetic */ bda[] c;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-    static {
-        bda bdaVar = new bda("CRASHLYTICS", 0);
-        a = bdaVar;
-        bda bdaVar2 = new bda("PERFORMANCE", 1);
-        b = bdaVar2;
-        c = new bda[]{bdaVar, bdaVar2, new bda("MATT_SAYS_HI", 2)};
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bda implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+
+    public /* synthetic */ bda(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public static bda valueOf(String str) {
-        return (bda) Enum.valueOf(bda.class, str);
-    }
-
-    public static bda[] values() {
-        return (bda[]) c.clone();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new jz9(sessionsActivity, (byte) 18));
+                break;
+            case 1:
+                final byte b3 = 1;
+                gl.d3(new Runnable() { // from class: dda
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b4) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        ks2.v(null, 2131754270, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        ks2.v(null, 2131743526, e31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                for (int i = 0; i < 4; i++) {
+                    pdc h = pdc.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        ce7.s1(i).k4(kha.e, kha.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    }
+                }
+                break;
+            case 2:
+                final byte b4 = 2;
+                gl.d3(new Runnable() { // from class: dda
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        ks2.v(null, 2131754270, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        ks2.v(null, 2131743526, e31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    pdc h2 = pdc.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        ce7.s1(i2).k4(kha.e, kha.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
+                }
+                break;
+            default:
+                gl.d3(new Runnable() { // from class: dda
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        ks2.v(null, 2131754270, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        ks2.v(null, 2131743526, e31.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    ks2.v(null, 2131754275, e31.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.n0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

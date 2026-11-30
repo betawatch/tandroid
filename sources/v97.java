@@ -1,42 +1,41 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ye7 b;
-    public final /* synthetic */ TL_update.TL_updatePeerBlocked c;
+    public final /* synthetic */ ce7 b;
+    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
 
-    public /* synthetic */ v97(ye7 ye7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
+    public /* synthetic */ v97(ce7 ce7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = ye7Var;
-        this.c = tL_updatePeerBlocked;
+        this.b = ce7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        ye7 ye7Var = this.b;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        ce7 ce7Var = this.b;
         switch (b) {
             case 0:
-                hm.c3(new v97(ye7Var, tL_updatePeerBlocked, b2));
+                s97 s97Var = ce7Var.n5;
+                if (tL_webBrowserSettings != null) {
+                    ce7Var.o5 = tL_webBrowserSettings;
+                    ce7Var.getNotificationCenter().k(ep7.U5, new Object[0]);
+                }
+                gl.r(s97Var);
+                gl.e3(s97Var, 3600010L);
                 break;
             default:
-                long B1 = s67.B1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = ye7Var.x0;
-                if (!z) {
-                    longSparseIntArray.delete(B1);
-                } else if (longSparseIntArray.indexOfKey(B1) < 0) {
-                    longSparseIntArray.put(B1, 1);
+                if (tL_webBrowserSettings != null) {
+                    ce7Var.o5 = tL_webBrowserSettings;
+                    ce7Var.getNotificationCenter().k(ep7.U5, new Object[0]);
+                    break;
                 }
-                ye7Var.getNotificationCenter().k(44, new Object[0]);
-                ye7Var.P1().m0(B1, tL_updatePeerBlocked.blocked_my_stories_from, false);
                 break;
         }
     }

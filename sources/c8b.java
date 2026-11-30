@@ -1,30 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z8b b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ c8b(z8b z8bVar, byte b) {
-        this.a = b;
-        this.b = z8bVar;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class c8b implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ y06 b;
+    public final /* synthetic */ s8b c;
+
+    public c8b(s8b s8bVar, long j, y06 y06Var) {
+        this.c = s8bVar;
+        this.a = j;
+        this.b = y06Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z8b z8bVar = this.b;
-        switch (b) {
-            case 0:
-                z8bVar.s = true;
-                z8bVar.l.edit().putBoolean("read_loaded", true).apply();
-                break;
-            case 1:
-            default:
-                z8bVar.R = false;
-                z8bVar.S = null;
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new h39(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class y0e implements et7 {
-    public static final y0e a = new y0e();
+public final class y0e extends n23 {
+    public final rh7 b;
 
-    static {
-        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)));
+    public y0e(rh7 rh7Var) {
+        super((byte) 4);
+        this.b = rh7Var;
     }
 
-    @Override // q44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // n23
+    public final Object a(Object obj) {
+        fmf b = nmf.b();
+        rh7 rh7Var = this.b;
+        return new jue(rh7Var, (ugb) obj, b, new qkc(rh7Var.b(), (byte) 21));
     }
 }

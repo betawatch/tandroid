@@ -1,37 +1,135 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.TextView;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+import org.telegram.ui.g0;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class to5 implements Runnable {
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class to5 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uo5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ to5(uo5 uo5Var, long j, long j2, byte b) {
+    public /* synthetic */ to5(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = uo5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        e eVar;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
             case 0:
-                uo5 uo5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = uo5Var.i.u;
-                String str = uo5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                hm.c3(new to5(uo5Var, j, j2, (byte) 1));
+                yo5 yo5Var = (yo5) obj3;
+                Runnable runnable = (Runnable) obj;
+                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
+                if (intValue == 0) {
+                    yo5Var.l();
+                    break;
+                } else if (intValue == 1) {
+                    yo5Var.m();
+                    break;
+                } else if (intValue == 2) {
+                    yo5Var.q();
+                    break;
+                } else if (intValue == 3) {
+                    runnable.run();
+                    break;
+                } else if (intValue == 4 && (eVar = yo5Var.a) != null && eVar.getParentActivity() != null) {
+                    try {
+                        if (yo5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
+                            Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
+                            File t0 = gl.t0(false);
+                            if (t0 != null) {
+                                if (Build.VERSION.SDK_INT >= 24) {
+                                    Activity parentActivity = yo5Var.a.getParentActivity();
+                                    a.d();
+                                    intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
+                                    intent.addFlags(2);
+                                    intent.addFlags(1);
+                                } else {
+                                    intent.putExtra("output", Uri.fromFile(t0));
+                                }
+                                intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
+                                intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
+                                intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+                                intent.putExtra("android.intent.extra.durationLimit", 10);
+                                yo5Var.f = t0.getAbsolutePath();
+                            }
+                            yo5Var.a.startActivityForResult(intent, 15);
+                            break;
+                        } else {
+                            yo5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        yc4.g(e, true);
+                        return;
+                    }
+                }
                 break;
             default:
-                uo5 uo5Var2 = this.b;
-                op7.f(uo5Var2.h).k(op7.X1, uo5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                f0 f0Var = (f0) obj3;
+                nqb nqbVar = (nqb) obj2;
+                g0 g0Var = (g0) obj;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if (i != 0) {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i == 3 && themeActivity.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                                    String M0 = sc6.M0(2131751441, "DeleteThemeTitle");
+                                    hd hdVar = alertDialog$Builder.a;
+                                    hdVar.S = M0;
+                                    hdVar.U = sc6.M0(2131751442, "DeleteThemeAlert");
+                                    alertDialog$Builder.j(sc6.M0(2131751555, "Delete"), new n68((Object) f0Var, (Object) g0Var, (Object) nqbVar, (byte) 17));
+                                    alertDialog$Builder.g(sc6.M0(2131752562, "Cancel"), null);
+                                    themeActivity.showDialog(hdVar);
+                                    TextView textView = (TextView) hdVar.c(-1);
+                                    if (textView != null) {
+                                        nrb.X(textView, pqb.q7, null);
+                                        break;
+                                    }
+                                }
+                            } else {
+                                themeActivity.presentFragment(new ntb(nqbVar.b, nqbVar, false));
+                                break;
+                            }
+                        } else if (nqbVar.r != null) {
+                            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + nqbVar.r.slug;
+                            themeActivity.showDialog(new xga(themeActivity.getParentActivity(), null, str, false, str, false, null));
+                            break;
+                        } else {
+                            themeActivity.getMessagesController().J4(nqbVar.b, nqbVar);
+                            ep7.e().k(ep7.v4, nqbVar.b, nqbVar);
+                            break;
+                        }
+                    } else {
+                        ij.T(themeActivity, i == 1 ? 2 : 1, nqbVar.b, nqbVar);
+                        break;
+                    }
+                }
                 break;
         }
     }

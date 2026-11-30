@@ -1,49 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o92 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w92 b;
+    public final /* synthetic */ ba2 b;
 
-    public /* synthetic */ o92(w92 w92Var, byte b) {
+    public /* synthetic */ o92(ba2 ba2Var, byte b) {
         this.a = b;
-        this.b = w92Var;
+        this.b = ba2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        w92 w92Var = this.b;
+        ba2 ba2Var = this.b;
         switch (b) {
             case 0:
-                w92Var.h.requestFocus();
+                ba2Var.d0 = true;
+                ba2Var.f0();
                 break;
             case 1:
-                w92Var.h.setFocusableInTouchMode(true);
+                ba2Var.Y = ba2Var.getMessagesController().M0(Long.valueOf(ba2Var.a0));
+                ba2Var.c0();
                 break;
             case 2:
-                w92Var.finishFragment();
+                ba2Var.e0(false);
                 break;
             case 3:
-                if (w92Var.Q && !w92Var.P) {
-                    w92Var.P = true;
-                    op7.e().k(99, 512);
-                    w92Var.c.setVisibility(0);
-                    w92Var.c.setLayerType(2, null);
-                    w92Var.j0(w92Var.R.e);
-                    w92Var.R.a(true, true);
-                    break;
+                ba2Var.d0 = true;
+                if (ba2Var.b.length() > 0) {
+                    ba2Var.a0(ba2Var.b.getText().toString());
                 }
+                ba2Var.f0();
                 break;
             case 4:
-                m11.u(w92Var.getParentActivity(), "https://t.me/stickers");
-                break;
-            case 5:
-                m11.u(w92Var.getParentActivity(), nd6.M0(2131752349, null));
+                ba2Var.c0();
                 break;
             default:
-                w92Var.e0(false);
+                ba2Var.e0(true);
                 break;
         }
     }

@@ -1,11 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class qw4 extends Exception {
-    public static final /* synthetic */ int a = 0;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public qw4(CharSequence charSequence, String str) {
-        super(charSequence != null ? charSequence.toString() : null);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class qw4 extends oy0 {
+    public final TLRPC.TL_payments_checkedGiftCode S1;
+    public final boolean T1;
+    public pw4 U1;
+    public final String V1;
+
+    public qw4(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        this.T1 = tL_payments_checkedGiftCode.used_date == 0;
+        this.S1 = tL_payments_checkedGiftCode;
+        this.V1 = str;
+        this.v0 = false;
+        this.w0 = false;
+        J();
+        X0();
+        pw4 pw4Var = this.U1;
+        ex0 ex0Var = this.c;
+        pw4Var.getClass();
+        pw4Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        pw4Var.e = eVar;
+        pw4Var.f = tL_payments_checkedGiftCode;
+        pw4Var.h = str;
+        pw4Var.n = ex0Var;
+    }
+
+    public static boolean Z0(Intent intent, m01 m01Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data == null || (scheme = data.getScheme()) == null) {
+            return false;
+        }
+        if (!scheme.equals("http") && !scheme.equals("https")) {
+            if (!scheme.equals("tg")) {
+                return false;
+            }
+            String uri = data.toString();
+            String lastPathSegment = data.getLastPathSegment();
+            if ((!uri.startsWith("tg:giftcode") && !uri.startsWith("tg://giftcode")) || lastPathSegment == null) {
+                return false;
+            }
+            a1(LaunchActivity.Q(), lastPathSegment, m01Var);
+            return true;
+        }
+        String lowerCase = data.getHost().toLowerCase();
+        if ((!lowerCase.equals("telegram.me") && !lowerCase.equals("t.me") && !lowerCase.equals("telegram.dog")) || (path = data.getPath()) == null) {
+            return false;
+        }
+        String lastPathSegment2 = data.getLastPathSegment();
+        if (!path.startsWith("/giftcode") || lastPathSegment2 == null) {
+            return false;
+        }
+        a1(LaunchActivity.Q(), lastPathSegment2, m01Var);
+        return true;
+    }
+
+    public static void a1(e eVar, String str, m01 m01Var) {
+        if (eVar == null) {
+            return;
+        }
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        byte b = 1;
+        if (m01Var != null) {
+            m01Var.d();
+            m01Var.b = new um0(atomicBoolean, (byte) 1);
+        }
+        ku0 ku0Var = new ku0((Object) atomicBoolean, (Object) eVar, (Object) str, (Object) m01Var, (byte) 10);
+        nm0 nm0Var = new nm0(atomicBoolean, m01Var, b);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pdc.t0);
+        ce7 s1 = ce7.s1(pdc.t0);
+        TLRPC.TL_payments_checkGiftCode tL_payments_checkGiftCode = new TLRPC.TL_payments_checkGiftCode();
+        tL_payments_checkGiftCode.slug = str;
+        connectionsManager.sendRequest(tL_payments_checkGiftCode, new fn0(s1, ku0Var, nm0Var));
+    }
+
+    @Override // oy0
+    public final k99 H0(l99 l99Var) {
+        pw4 pw4Var = new pw4(this, this.J0);
+        this.U1 = pw4Var;
+        return pw4Var;
+    }
+
+    @Override // oy0
+    public final CharSequence K0() {
+        return this.T1 ? sc6.M0(2131753485, null) : sc6.M0(2131753158, null);
+    }
+
+    @Override // oy0
+    public final void Q0(jpa jpaVar) {
+        w21.a(this.c, new oy((byte) 7));
     }
 }

@@ -1,70 +1,104 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class wl extends ClickableSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class wl {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public long i;
+    public boolean j;
+    public float k;
+    public final /* synthetic */ xl l;
 
-    public /* synthetic */ wl(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public wl(xl xlVar) {
+        this.l = xlVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
-                runnable.run();
-                break;
-            case 4:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
+    public final void a() {
+        long j;
+        xl xlVar = this.l;
+        boolean z = xlVar.f;
+        ArrayList arrayList = xlVar.c;
+        Rect rect = xlVar.b;
+        float f = 0.0f;
+        this.h = 0.0f;
+        float b = b();
+        float c = c();
+        for (int i = 0; i < 20; i++) {
+            float b2 = b();
+            float c2 = c();
+            float f2 = 2.1474836E9f;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                float f3 = ((wl) arrayList.get(i2)).c - b2;
+                float f4 = ((wl) arrayList.get(i2)).d - c2;
+                float f5 = (f4 * f4) + (f3 * f3);
+                if (f5 < f2) {
+                    f2 = f5;
+                }
+            }
+            if (f2 > f) {
+                b = b2;
+                c = c2;
+                f = f2;
+            }
         }
+        float f6 = z ? 0.8f : 0.5f;
+        this.c = b;
+        if (b > rect.width() * f6) {
+            this.a = rect.width() * f6;
+        } else {
+            float width = rect.width() * f6;
+            this.a = width;
+            if (this.c > width) {
+                this.c = width - 0.1f;
+            }
+        }
+        float height = rect.height() * 0.1f;
+        l6d l6dVar = Utilities.c;
+        this.b = b00.B(Math.abs(((int) l6dVar.nextLong()) % 100), 100.0f, height, rect.height() * 0.45f);
+        if (z) {
+            float B = b00.B(Math.abs(((int) l6dVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B;
+            this.g = (((Math.abs(((int) l6dVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = b00.B(Math.abs(((int) l6dVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.e = rect.height() + this.f;
+            j = Math.abs(((int) l6dVar.nextLong()) % 600) + 1000;
+            this.i = j;
+        } else {
+            float B2 = b00.B(Math.abs(((int) l6dVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B2;
+            this.g = (((Math.abs(((int) l6dVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.d = c;
+            this.e = c + rect.height();
+            j = 1800;
+            this.i = 1800L;
+        }
+        this.i = (long) (j / 1.75f);
+        this.j = l6dVar.nextBoolean();
+        this.k = ((((int) l6dVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                break;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            case 3:
-                textPaint.setUnderlineText(false);
-                break;
-            case 4:
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setUnderlineText(false);
-                break;
+    public final float b() {
+        xl xlVar = this.l;
+        boolean z = xlVar.f;
+        Rect rect = xlVar.b;
+        if (!z) {
+            return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
         }
+        return b00.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, rect.width() * 1.5f, rect.width() * (-0.25f));
+    }
+
+    public final float c() {
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

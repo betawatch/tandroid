@@ -1,49 +1,61 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class t28 implements Comparator {
-    public final int a(TLRPC.SecureValueError secureValueError) {
-        if (secureValueError instanceof TLRPC.TL_secureValueError) {
-            return 0;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
-            return 1;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
-            return 2;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
-            return 3;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
-            return 4;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
-            return 5;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
-            return 6;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
-            return 7;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
-            return j38.h1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
-        }
-        return 100;
+public final class t28 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ v28 b;
+
+    public t28(v28 v28Var, int i) {
+        this.b = v28Var;
+        this.a = i;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int a = a((TLRPC.SecureValueError) obj);
-        int a2 = a((TLRPC.SecureValueError) obj2);
-        if (a < a2) {
-            return -1;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        v28 v28Var = this.b;
+        if (v28Var.I || (length = editable.length()) < 1) {
+            return;
         }
-        return a > a2 ? 1 : 0;
+        int i = this.a;
+        if (length > 1) {
+            String obj = editable.toString();
+            v28Var.I = true;
+            for (int i2 = 0; i2 < Math.min(v28Var.P - i, length); i2++) {
+                if (i2 == 0) {
+                    editable.replace(0, length, obj.substring(i2, i2 + 1));
+                } else {
+                    v28Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                }
+            }
+            v28Var.I = false;
+        }
+        if (i != v28Var.P - 1) {
+            int i3 = i + 1;
+            EditTextBoldCursor editTextBoldCursor = v28Var.d[i3];
+            editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            v28Var.d[i3].requestFocus();
+        }
+        int i4 = v28Var.P;
+        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+            code = v28Var.getCode();
+            if (code.length() == v28Var.P) {
+                v28Var.h(null);
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

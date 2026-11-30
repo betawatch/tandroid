@@ -1,58 +1,29 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class e2d extends d6 {
+    public final /* synthetic */ g2d a;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class e2d extends Thread {
-    public final y1d a;
-
-    public e2d(String str, y1d y1dVar, int i) {
-        super(str);
-        this.a = y1dVar;
+    public e2d(g2d g2dVar) {
+        this.a = g2dVar;
     }
 
-    public abstract void a();
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        bj4 bj4Var = this.a.d;
-        int i = 0;
-        if (bj4Var != null) {
-            ArrayList arrayList = (ArrayList) bj4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                l55 l55Var = (l55) obj;
-                try {
-                    try {
-                        l55Var.getClass();
-                    } catch (Throwable unused) {
-                        l55Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
+    @Override // d6
+    public final void b(int i) {
+        g2d g2dVar = this.a;
+        y57 y57Var = g2dVar.n;
+        if (i == -1) {
+            g2dVar.finishFragment();
+            return;
         }
-        a();
-        if (bj4Var != null) {
-            ArrayList arrayList2 = (ArrayList) bj4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                l55 l55Var2 = (l55) obj2;
-                try {
-                    try {
-                        l55Var2.getClass();
-                    } catch (Throwable unused3) {
-                        l55Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
+        if (i != 1) {
+            if (i == 2) {
+                g2d.Y(g2dVar.d, y57Var, g2dVar.getParentActivity(), g2dVar.r, g2dVar.e);
             }
+        } else if (y57Var != null) {
+            y57Var.k.with_my_score = false;
+            g2dVar.showDialog(xga.H0(g2dVar.getParentActivity(), y57Var, null, false, g2dVar.h));
         }
     }
 }

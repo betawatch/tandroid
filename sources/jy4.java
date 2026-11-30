@@ -1,52 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy4 b;
+public final class jy4 extends kxa {
+    public final /* synthetic */ byte y3 = 1;
+    public final /* synthetic */ oy0 z3;
 
-    public /* synthetic */ jy4(uy4 uy4Var, byte b) {
-        this.a = b;
-        this.b = uy4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jy4(vy4 vy4Var, Context context, int i, long j, kqb kqbVar) {
+        super(context, i, j, kqbVar, null);
+        this.z3 = vy4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uy4 uy4Var = this.b;
-        switch (b) {
-            case 0:
-                String str = uy4Var.k2;
-                if (!TextUtils.isEmpty(str)) {
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.q = str;
-                    tL_contacts_search.limit = 50;
-                    uy4Var.l2 = ConnectionsManager.getInstance(uy4Var.a).sendRequest(tL_contacts_search, new sx3(uy4Var, str, (byte) 8));
-                    break;
-                }
-                break;
+    @Override // nx0
+    public final int O() {
+        switch (this.y3) {
             case 1:
-                uy4Var.dismiss();
-                break;
-            case 2:
-                uy4Var.i2.O(false);
-                break;
+                return ((kxa) this.z3).O();
             default:
-                e eVar = uy4Var.r1;
-                if (eVar != null) {
-                    ch0 ch0Var = new ch0();
-                    ch0Var.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), ch0Var);
-                    break;
-                }
-                break;
+                return super.O();
         }
+    }
+
+    @Override // kxa, nx0, ag0
+    public final e31 j() {
+        switch (this.y3) {
+            case 0:
+                vy4 vy4Var = (vy4) this.z3;
+                return new e31(vy4Var.c, vy4Var.J0);
+            default:
+                return super.j();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jy4(kxa kxaVar, Context context, int i, long j, kqb kqbVar, View view) {
+        super(context, i, j, kqbVar, view);
+        this.z3 = kxaVar;
     }
 }

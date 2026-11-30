@@ -1,0 +1,15 @@
+// default package
+
+import android.app.Activity;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class gdb extends obb {
+    public final /* synthetic */ jeb E;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gdb(jeb jebVar, Activity activity) {
+        super(activity);
+        this.E = jebVar;
+    }
+}

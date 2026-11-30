@@ -1,56 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ky4 implements rfc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uy4 b;
+public final class ky4 extends xf9 {
+    public final /* synthetic */ ViewTreeObserver d0;
+    public final /* synthetic */ cy4 e0;
 
-    public /* synthetic */ ky4(uy4 uy4Var, byte b) {
-        this.a = b;
-        this.b = uy4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ky4(long j, String str, long j2, kqb kqbVar, ViewTreeObserver viewTreeObserver, cy4 cy4Var) {
+        super(j, str, j2, kqbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = cy4Var;
     }
 
-    @Override // rfc
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        byte b = this.a;
-        uy4 uy4Var = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                uy4Var.dismiss();
-                break;
-            case 1:
-                ArrayList arrayList = uy4Var.h2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                break;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Z1 = ye7.t1(uy4Var.a).Z1(aec.h(uy4Var.a).e());
-                if (Z1 != null) {
-                    tL_birthday = Z1.birthday;
-                    Z1.flags2 |= 32;
-                    Z1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
-                }
-                ConnectionsManager.getInstance(uy4Var.a).sendRequest(updatebirthday, new fo0((Object) uy4Var, (Object) Z1, (Object) tL_birthday, (byte) 27), 1024);
-                ye7.t1(uy4Var.a).k2();
-                ye7.t1(uy4Var.a).w4(0L, "BIRTHDAY_SETUP");
-                op7.f(uy4Var.a).k(op7.s1, new Object[0]);
-                uy4Var.i2.O(true);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

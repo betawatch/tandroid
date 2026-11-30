@@ -1,17 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final class m80 implements et7 {
-    public static final m80 a = new m80();
-    public static final vb4 b = new vb4("startMs", b10.n(b10.m(cz8.class, new wy(1))));
-    public static final vb4 c = new vb4("endMs", b10.n(b10.m(cz8.class, new wy(2))));
+import java.util.List;
 
-    @Override // q44
-    public final void a(Object obj, Object obj2) {
-        xub xubVar = (xub) obj;
-        ft7 ft7Var = (ft7) obj2;
-        ft7Var.g(b, xubVar.a);
-        ft7Var.g(c, xubVar.b);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class m80 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public o80 g;
+    public n90 h;
+    public m90 i;
+    public r80 j;
+    public List k;
+    public int l;
+    public byte m;
+
+    public final n80 a() {
+        String str;
+        String str2;
+        o80 o80Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (o80Var = this.g) != null) {
+            return new n80(str, str2, this.c, this.d, this.e, this.f, o80Var, this.h, this.i, this.j, this.k, this.l);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
+        }
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        wtb.i(ks2.o("Missing required properties:", sb));
+        return null;
     }
 }

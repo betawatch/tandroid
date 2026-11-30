@@ -1,11 +1,62 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public abstract class fbd extends z46 implements DialogInterface.OnCancelListener {
-    public abstract void a(cu2 cu2Var, int i);
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class fbd extends a15 {
+    public final Bundle F;
 
-    public abstract void b();
+    public fbd(h15 h15Var, i15 i15Var, f0c f0cVar, Context context, Looper looper) {
+        super(ep7.o3, h15Var, i15Var, f0cVar, context, looper);
+        this.F = new Bundle();
+    }
+
+    @Override // hg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof zbd ? (zbd) queryLocalInterface : new zbd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override // hg0
+    public final j94[] f() {
+        return old.b;
+    }
+
+    @Override // hg0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // hg0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // hg0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // hg0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // hg0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // hg0
+    public final boolean x() {
+        return true;
+    }
 }

@@ -1,168 +1,233 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.text.Layout;
-import android.view.MotionEvent;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
+import java.util.Stack;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class bw extends View implements bpb, dx {
-    public final rk5 a;
-    public final ey b;
-    public bx c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockParagraph f;
+public final class bw implements apb, ck7, glb {
+    public SpannableStringBuilder E;
+    public int F = -1;
+    public int G = -1;
+    public int H = -1;
+    public cm I;
+    public ArrayList J;
+    public Stack K;
+    public AtomicReference L;
+    public View M;
+    public final wj5 a;
+    public View b;
+    public boolean c;
+    public StaticLayout d;
+    public i76 e;
+    public i76 f;
+    public i76 h;
+    public TL_iv.PageBlock n;
+    public TL_iv.RichText r;
+    public int s;
+    public int w;
+    public int x;
+    public CharSequence y;
 
-    public bw(Activity activity, rk5 rk5Var, ey eyVar) {
-        super(activity);
-        this.a = rk5Var;
-        this.b = eyVar;
+    public bw(wj5 wj5Var) {
+        this.a = wj5Var;
     }
 
-    @Override // dx
-    public int getBoundLeft() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.h(this.a, 18.0f, bxVar.k() + bxVar.s);
+    @Override // apb
+    public final Layout a() {
+        return this.d;
     }
 
-    @Override // dx
-    public int getBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.C(this.a, 18.0f, bxVar.l() + bxVar.s);
+    @Override // glb
+    public final int b() {
+        return 0;
     }
 
-    @Override // dx
-    public int getLastLineBoundRight() {
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return -1;
-        }
-        return um8.C(this.a, 18.0f, bxVar.m() + bxVar.s);
+    @Override // apb
+    public final Rect c() {
+        return null;
     }
 
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return um8.a(this);
-    }
-
-    @Override // bpb
-    public final void k(ArrayList arrayList) {
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            arrayList.add(bxVar);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.i(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bx bxVar = this.c;
-        if (bxVar != null) {
-            bxVar.f(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        bx bxVar = this.c;
-        rk5 rk5Var = this.a;
-        if (bxVar != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(rk5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-        o.r(canvas, rk5Var, this.f, getMeasuredHeight());
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        bx bxVar = this.c;
-        if (bxVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.g(this.a, this.b, bxVar));
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        Layout.Alignment a;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockParagraph pageblockparagraph = this.f;
-        if (pageblockparagraph != null) {
-            int i4 = pageblockparagraph.level;
-            rk5 rk5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                rk5Var.getClass();
-                this.e = hm.L(8.0f);
-                rk5Var.getClass();
-                this.d = hm.L(18.0f);
-            } else {
-                this.e = 0;
-                rk5Var.getClass();
-                this.d = hm.L((this.f.level * 14) + 18);
-            }
-            if (this.f.text instanceof TL_iv.textMath) {
-                a = Layout.Alignment.ALIGN_CENTER;
-            } else {
-                ey eyVar = this.b;
-                a = (eyVar == null || !eyVar.H) ? Layout.Alignment.ALIGN_NORMAL : i3b.a();
-            }
-            Layout.Alignment alignment = a;
-            TL_iv.RichText richText = this.f.text;
-            rk5 rk5Var2 = this.a;
-            bx n = o.n(rk5Var2, this, null, richText, um8.h(rk5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
-            this.c = n;
-            if (n != null) {
-                int height = n.d.getHeight();
-                i3 = this.f.level > 0 ? um8.C(rk5Var, 8.0f, height) : um8.C(rk5Var, 16.0f, height);
-                bx bxVar = this.c;
-                bxVar.s = this.d;
-                bxVar.w = this.e;
-            }
+    @Override // glb
+    public final void d(Canvas canvas, View view) {
+        float width;
+        Object obj;
+        TL_iv.RichText richText;
+        this.c = true;
+        this.b = view;
+        wj5 wj5Var = this.a;
+        float f = 0.0f;
+        if (wj5Var.F.isEmpty()) {
+            this.h = null;
         } else {
-            i3 = 1;
+            ow owVar = (ow) wj5Var.F.get(wj5Var.H);
+            if (owVar.c != this.n || ((obj = owVar.b) != (richText = this.r) && (!(obj instanceof String) || richText != null))) {
+                this.h = null;
+            } else if (-1 != owVar.a) {
+                i76 i76Var = new i76(true);
+                this.h = i76Var;
+                i76Var.n = false;
+                i76Var.d(this.d, owVar.a, 0.0f);
+                this.h.o = 0;
+                StaticLayout staticLayout = this.d;
+                int i = owVar.a;
+                staticLayout.getSelectionPath(i, wj5Var.G.length() + i, this.h);
+                this.h.n = true;
+            }
         }
-        setMeasuredDimension(size, i3);
+        i76 i76Var2 = this.h;
+        if (i76Var2 != null) {
+            canvas.drawPath(i76Var2, o.A1);
+        }
+        i76 i76Var3 = this.e;
+        if (i76Var3 != null) {
+            canvas.drawPath(i76Var3, o.z1);
+        }
+        i76 i76Var4 = this.f;
+        if (i76Var4 != null) {
+            canvas.drawPath(i76Var4, o.B1);
+        }
+        if (wj5Var.c.h(canvas, this)) {
+            view.invalidate();
+        }
+        if (wj5Var.d == this && wj5Var.b == null && wj5Var.h) {
+            int lineCount = this.d.getLineCount();
+            StaticLayout staticLayout2 = this.d;
+            if (lineCount == 1) {
+                width = staticLayout2.getLineWidth(0);
+                f = this.d.getLineLeft(0);
+            } else {
+                width = staticLayout2.getWidth();
+            }
+            canvas.drawRect((-gl.M(2.0f)) + f, 0.0f, f + width + gl.M(2.0f), this.d.getHeight(), o.y1);
+        }
+        ArrayList arrayList = this.J;
+        if (arrayList == null || arrayList.isEmpty()) {
+            this.d.draw(canvas);
+        } else {
+            zra.h(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
+        }
+        this.c = false;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    @Override // ck7
+    public final View e() {
+        View view = this.M;
+        return view != null ? view : this.b;
     }
 
-    public void setBlock(TL_iv.pageBlockParagraph pageblockparagraph) {
-        this.f = pageblockparagraph;
-        requestLayout();
+    @Override // glb
+    public final void f(View view) {
+        if (view == null) {
+            view = this.M;
+        }
+        gm.release(view, this.I);
+        this.M = null;
+    }
+
+    @Override // glb
+    public final void g(int i) {
+        this.x = i;
+    }
+
+    @Override // apb
+    public final CharSequence getPrefix() {
+        return this.y;
+    }
+
+    @Override // apb
+    public final int getRow() {
+        return this.x;
+    }
+
+    @Override // apb
+    public final CharSequence getText() {
+        return this.d.getText();
+    }
+
+    @Override // apb
+    public final int getX() {
+        return this.s;
+    }
+
+    @Override // apb
+    public final int getY() {
+        return this.w;
+    }
+
+    @Override // glb
+    public final void h(int i) {
+        this.w = i;
+    }
+
+    @Override // glb
+    public final void i(View view) {
+        this.M = view;
+        StaticLayout staticLayout = this.d;
+        if (staticLayout != null) {
+            this.I = gm.update(0, view, false, this.I, staticLayout);
+        }
+    }
+
+    @Override // glb
+    public final void j(int i) {
+        this.s = i;
+    }
+
+    public final int k() {
+        int i = this.F;
+        if (i != -1) {
+            return i;
+        }
+        this.F = this.d.getWidth();
+        int i2 = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            int i3 = this.F;
+            if (i2 >= lineCount) {
+                return i3;
+            }
+            this.F = Math.min(i3, (int) this.d.getLineLeft(i2));
+            i2++;
+        }
+    }
+
+    public final int l() {
+        int i = this.G;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        this.G = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            int i3 = this.G;
+            if (i2 >= lineCount) {
+                return i3;
+            }
+            this.G = Math.max(i3, (int) this.d.getLineRight(i2));
+            i2++;
+        }
+    }
+
+    public final int m() {
+        int i = this.H;
+        if (i != -1) {
+            return i;
+        }
+        this.H = 0;
+        if (this.d.getLineCount() > 0) {
+            this.H = Math.max(this.H, (int) this.d.getLineRight(r1.getLineCount() - 1));
+        }
+        return this.H;
     }
 }

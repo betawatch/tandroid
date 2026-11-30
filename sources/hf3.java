@@ -1,37 +1,193 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Handler;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hf3 implements lf3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kf3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+public final class hf3 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public final Serializable f;
+    public final Object g;
+    public Object h;
 
-    public /* synthetic */ hf3(kf3 kf3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
-        this.a = b;
-        this.b = kf3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+    public hf3(AssetManager assetManager, Executor executor, sw8 sw8Var, String str, File file) {
+        this.a = false;
+        this.b = executor;
+        this.c = sw8Var;
+        this.g = str;
+        this.f = file;
+        int i = Build.VERSION.SDK_INT;
+        byte[] bArr = null;
+        if (i >= 24 && i <= 34) {
+            switch (i) {
+                case 24:
+                case 25:
+                    bArr = yjd.e;
+                    break;
+                case 26:
+                    bArr = yjd.d;
+                    break;
+                case 27:
+                    bArr = yjd.c;
+                    break;
+                case 28:
+                case 29:
+                case ep7.S /* 30 */:
+                    bArr = yjd.b;
+                    break;
+                case 31:
+                case 32:
+                case 33:
+                case 34:
+                    bArr = yjd.a;
+                    break;
+            }
+        }
+        this.d = bArr;
     }
 
-    @Override // lf3
-    public final ScheduledFuture a(jcd jcdVar) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        kf3 kf3Var = this.b;
-        switch (b) {
-            case 0:
-                return kf3Var.b.scheduleAtFixedRate(new if3(kf3Var, runnable, jcdVar, (byte) 0), this.d, this.e, this.f);
-            default:
-                return kf3Var.b.scheduleWithFixedDelay(new if3(kf3Var, runnable, jcdVar, (byte) 2), this.d, this.e, this.f);
+    public final FileInputStream a(AssetManager assetManager, String str) {
+        try {
+            return assetManager.openFd(str).createInputStream();
+        } catch (FileNotFoundException e) {
+            String message = e.getMessage();
+            if (message == null || !message.contains("compressed")) {
+                return null;
+            }
+            ((sw8) this.c).I();
+            return null;
         }
+    }
+
+    public final void b(int i, Serializable serializable) {
+        ((Executor) this.b).execute(new oc4((Object) this, i, (Object) serializable, (byte) 1));
+    }
+
+    public final void c() {
+        int i;
+        x05 x05Var = (x05) this.c;
+        PackageManager packageManager = (PackageManager) this.e;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (this.a) {
+            ArrayList arrayList2 = new ArrayList();
+            if (Build.VERSION.SDK_INT >= 30) {
+                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
+                ArrayList arrayList3 = new ArrayList();
+                Iterator<ResolveInfo> it = packageManager.queryIntentServices(intent, 0).iterator();
+                while (it.hasNext()) {
+                    arrayList3.add(it.next().serviceInfo);
+                }
+                arrayList2 = arrayList3;
+            }
+            Iterator<ResolveInfo> it2 = packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0).iterator();
+            int i2 = 0;
+            while (it2.hasNext()) {
+                ServiceInfo serviceInfo = it2.next().serviceInfo;
+                if (serviceInfo != null) {
+                    if ((px6.c == null ? false : px6.c().f()) && !arrayList2.isEmpty()) {
+                        int size = arrayList2.size();
+                        int i3 = 0;
+                        while (i3 < size) {
+                            Object obj = arrayList2.get(i3);
+                            i3++;
+                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
+                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
+                            }
+                        }
+                    }
+                    String str = serviceInfo.packageName;
+                    String str2 = serviceInfo.name;
+                    int size2 = arrayList.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= size2) {
+                            i4 = -1;
+                            break;
+                        }
+                        ComponentName componentName = ((nb9) arrayList.get(i4)).r;
+                        if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (i4 < 0) {
+                        nb9 nb9Var = new nb9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        nb9Var.G = new t08(this, nb9Var);
+                        if (!nb9Var.x) {
+                            nb9Var.x = true;
+                            nb9Var.r();
+                        }
+                        i = i2 + 1;
+                        arrayList.add(i2, nb9Var);
+                        x05Var.a(nb9Var, false);
+                    } else if (i4 >= i2) {
+                        nb9 nb9Var2 = (nb9) arrayList.get(i4);
+                        if (!nb9Var2.x) {
+                            nb9Var2.x = true;
+                            nb9Var2.r();
+                        }
+                        if (nb9Var2.E == null && nb9Var2.x && (((kw6) nb9Var2.h) != null || !nb9Var2.w.isEmpty())) {
+                            nb9Var2.q();
+                            nb9Var2.n();
+                        }
+                        i = i2 + 1;
+                        Collections.swap(arrayList, i4, i2);
+                    }
+                    i2 = i;
+                }
+            }
+            if (i2 < arrayList.size()) {
+                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
+                    nb9 nb9Var3 = (nb9) arrayList.get(size3);
+                    mx6 d = x05Var.d(nb9Var3);
+                    if (d != null) {
+                        nb9Var3.getClass();
+                        px6.b();
+                        nb9Var3.f = null;
+                        nb9Var3.h(null);
+                        x05Var.m(d, null);
+                        x05Var.a.b(514, d);
+                        x05Var.l.remove(d);
+                    }
+                    arrayList.remove(nb9Var3);
+                    nb9Var3.G = null;
+                    if (nb9Var3.x) {
+                        nb9Var3.x = false;
+                        nb9Var3.r();
+                    }
+                }
+            }
+        }
+    }
+
+    public hf3(Context context, x05 x05Var) {
+        this.f = new ArrayList();
+        this.g = new zj(this, (byte) 11);
+        this.h = new uj7(this, (byte) 15);
+        this.b = context;
+        this.c = x05Var;
+        this.d = new Handler();
+        this.e = context.getPackageManager();
     }
 }

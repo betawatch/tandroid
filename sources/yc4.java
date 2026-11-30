@@ -1,136 +1,224 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public final class yc4 {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ ad4 e;
+    public static boolean j = false;
+    public static volatile yc4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public dp3 d;
+    public File e;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yc4(ad4 ad4Var, Object obj, TLRPC.Document document, String str, int i) {
-        this.e = ad4Var;
-        this.a = obj;
-        this.b = document;
-        this.c = str;
-        this.d = i;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004b, code lost:
-    
-        if (r6 > r8) goto L22;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(kc4 kc4Var, long j, long j2) {
-        int i;
-        mo5 mo5Var = this.e.F;
-        if (mo5Var != null) {
-            dp5 dp5Var = mo5Var.b;
-            String str = this.c;
-            dp5Var.u.put(str, new long[]{j, j2});
-            if (!dp5Var.h.isEmpty() && (i = kc4Var.J) > 0) {
-                long j3 = i;
-                if (kc4Var.a0 > j3) {
-                    ArrayList arrayList = kc4Var.M;
-                    if (arrayList != null) {
-                        long j4 = Long.MAX_VALUE;
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            try {
-                                j4 = Math.min(j4, ((ic4) arrayList.get(i2)).a);
-                            } catch (Throwable th) {
-                                fd4.g(th, true);
-                            }
-                        }
-                    }
-                    dp5Var.s.c(new wf4((Object) mo5Var, (Object) str, (Object) kc4Var, (byte) 26));
-                }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j5 = kc4Var.L;
-            if (j5 == 0 || j5 < elapsedRealtime - 500 || j == 0) {
-                kc4Var.L = elapsedRealtime;
-                hm.c3(new l40(mo5Var.a, j, j2, str));
-            }
-        }
-    }
-
-    public final void b(kc4 kc4Var, int i) {
-        int i2;
-        Object obj = this.a;
-        ad4 ad4Var = this.e;
-        ConcurrentHashMap concurrentHashMap = ad4Var.x;
-        String str = this.c;
-        concurrentHashMap.remove(str);
-        ad4.K.d(new iw2(ad4Var, kc4Var.e1, kc4Var, (byte) 28), 0L);
-        mo5 mo5Var = ad4Var.F;
-        if (mo5Var != null) {
-            mo5Var.b.u.remove(str);
-            i2 = i;
-            hm.c3(new ar1((Object) mo5Var, (Object) str, i2, mo5Var.a, (byte) 6));
-        } else {
-            i2 = i;
-        }
-        if (this.b == null || !(obj instanceof s67) || i2 != 0) {
-            if (i2 == -1) {
-                LaunchActivity.F(2);
-            }
-        } else {
-            sr3 downloadController = ad4Var.getDownloadController();
-            s67 s67Var = (s67) obj;
-            downloadController.getClass();
-            hm.c3(new eh7((Object) downloadController, (Object) s67Var, i2, (byte) 22));
-            downloadController.getMessagesStorage().a.c(new nr3(downloadController, s67Var, (byte) 0));
-        }
-    }
-
-    public final void c(kc4 kc4Var, File file) {
-        Object obj = this.a;
-        ad4 ad4Var = this.e;
-        byte b = 28;
-        if (!kc4Var.y && kc4Var.z) {
-            ad4.K.d(new iw2(ad4Var, kc4Var.e1, kc4Var, b), 0L);
+    public static void a() {
+        File[] listFiles;
+        h();
+        File P0 = gl.P0();
+        if (P0 == null || (listFiles = P0.listFiles()) == null) {
             return;
         }
-        kd4 E = ad4.E(obj);
-        if (E != null) {
-            ld4 ld4Var = ad4Var.getFileLoader().d;
-            ld4Var.getClass();
-            if (file != null) {
-                ld4Var.h(new iw2(ld4Var, file, E, (byte) 29));
+        for (File file : listFiles) {
+            if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                j();
+                file.delete();
             }
         }
-        if (obj instanceof s67) {
-            s67 s67Var = (s67) obj;
-            if (this.b != null && s67Var.P) {
-                sr3 downloadController = ad4Var.getDownloadController();
-                downloadController.getClass();
-                if (s67Var.F0() != null) {
-                    hm.c3(new pr3(downloadController, s67Var.F0(), s67Var, (byte) 1));
+    }
+
+    public static void b(String str) {
+        if (g11.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new zu2(str, (byte) 4));
+            }
+        }
+    }
+
+    public static void c(boolean z) {
+        if (z || System.currentTimeMillis() - l >= 30000) {
+            l = System.currentTimeMillis();
+            try {
+                Debug.dumpHprofData(new File(gl.P0(), j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+            } catch (Exception e) {
+                g(e, true);
+            }
+        }
+    }
+
+    public static void d(String str) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new zu2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.c(new ey3(str, th, (byte) 21));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (g11.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof xc4) && z) {
+                Typeface typeface = gl.a;
+                a.a(th);
+            }
+            byte b = 0;
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                rg7 a0 = rg7.a0(pdc.t0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(a0.c);
+                arrayList.add(a0.d);
+                arrayList.add(a0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        gl.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new wc4(th, b));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (g11.a) {
+            if (th instanceof OutOfMemoryError) {
+                j();
+                c(false);
+            }
+            if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof xc4)) {
+                Typeface typeface = gl.a;
+                a.a(th);
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new wc4(th, (byte) 1));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static yc4 j() {
+        yc4 yc4Var;
+        yc4 yc4Var2 = k;
+        if (yc4Var2 != null) {
+            return yc4Var2;
+        }
+        synchronized (yc4.class) {
+            yc4Var = k;
+            if (yc4Var == null) {
+                yc4Var = new yc4();
+                yc4Var.a = null;
+                yc4Var.b = null;
+                yc4Var.c = null;
+                yc4Var.d = null;
+                yc4Var.e = null;
+                yc4Var.f = null;
+                yc4Var.h = null;
+                yc4Var.i = null;
+                k = yc4Var;
+                if (g11.a) {
+                    yc4Var.k();
                 }
             }
         }
-        if (!kc4Var.y) {
-            ad4Var.x.remove(this.c);
-            mo5 mo5Var = ad4Var.F;
-            if (mo5Var != null) {
-                String str = this.c;
-                Object obj2 = this.a;
-                byte b2 = this.d;
-                mo5Var.b.u.remove(str);
-                hm.c3(new c62(mo5Var, file, str, mo5Var.a, obj2, b2));
+        return yc4Var;
+    }
+
+    public static void l(String str) {
+        if (g11.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new zu2(str, (byte) 2));
             }
         }
-        ad4.K.d(new iw2(ad4Var, kc4Var.e1, kc4Var, b), 0L);
+    }
+
+    public final void k() {
+        File P0;
+        if (this.g) {
+            return;
+        }
+        Locale locale = Locale.US;
+        this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+        FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+        this.c = fastDateFormat;
+        String format = fastDateFormat.format(System.currentTimeMillis());
+        try {
+            P0 = gl.P0();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (P0 == null) {
+            return;
+        }
+        this.e = new File(P0, format + ".txt");
+        this.i = new File(P0, format + "_mtproto.txt");
+        try {
+            this.d = new dp3("logQueue");
+            this.e.createNewFile();
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+            this.a = outputStreamWriter;
+            outputStreamWriter.write("-----start log " + format + "-----\n");
+            this.a.flush();
+            OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+            this.h = outputStreamWriter2;
+            outputStreamWriter2.write("-----start log " + format + "-----\n");
+            this.h.flush();
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+        this.g = true;
     }
 }

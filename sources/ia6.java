@@ -1,54 +1,84 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class ia6 extends ka {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes3.dex */
+public final class ia6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final enb d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ia6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public ia6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new enb(sc6.M0(2131748571, null), 9.0f, gl.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new enb(sc6.M0(2131748571, null), 8.0f, gl.o());
+                break;
+        }
     }
 
-    public static ia6 b(int i, String str) {
-        return new ia6(4, 0, i, 0, str);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        enb enbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + gl.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - gl.M(6.0f), enbVar.j() + f + gl.M(8.0f), gl.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(gl.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + gl.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - gl.M(7.0f), enbVar.j() + f + gl.M(12.0f), gl.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(gl.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
+                paint2.setColor(pqb.v0(pqb.Fi, (kqb) obj));
+                RectF rectF3 = gl.P;
+                rectF3.set(f, M3 - gl.M(9.0f), gl.M(16.0f) + f + enbVar.c, gl.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, gl.M(9.0f), gl.M(9.0f), paint2);
+                this.d.c(f + gl.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
+        }
     }
 
-    public static ia6 c(int i, int i2, String str) {
-        return new ia6(3, i, i2, 0, str);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + gl.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + gl.M(12.0f));
+            default:
+                return (int) (gl.M(16.0f) + this.d.c);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ia6)) {
-            return false;
-        }
-        ia6 ia6Var = (ia6) obj;
-        int i = ia6Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if (i2 == 3 && ia6Var.d != this.d) {
-            return false;
-        }
-        if (i2 == 5 && ia6Var.f != this.f) {
-            return false;
-        }
-        if ((i2 == 3 || i2 == 4) && ia6Var.e != this.e) {
-            return false;
-        }
-        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(ia6Var.c, this.c);
+    public ia6(kqb kqbVar) {
+        this.a = (byte) 2;
+        this.b = kqbVar;
+        this.d = new enb(sc6.M0(2131744886, null), 12.0f, gl.o());
+        this.c = new Paint(1);
     }
 }

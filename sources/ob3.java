@@ -1,7 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingRegistrar;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ob3 {
-    public final /* synthetic */ rb3 a;
+public final /* synthetic */ class ob3 implements cr2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q29 b;
+
+    public /* synthetic */ ob3(q29 q29Var, byte b) {
+        this.a = b;
+        this.b = q29Var;
+    }
+
+    @Override // cr2
+    public final Object b0(jm2 jm2Var) {
+        FirebaseMessaging lambda$getComponents$0;
+        byte b = this.a;
+        q29 q29Var = this.b;
+        switch (b) {
+            case 0:
+                return new qb3((Context) jm2Var.a(Context.class), ((gj4) jm2Var.a(gj4.class)).d(), jm2Var.G(og5.class), jm2Var.d(vd3.class), (Executor) jm2Var.g(q29Var));
+            default:
+                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(q29Var, jm2Var);
+                return lambda$getComponents$0;
+        }
+    }
 }

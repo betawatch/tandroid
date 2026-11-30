@@ -1,80 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final class k5c extends dbc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class k5c extends Drawable {
+    public final j49 a;
+    public int b;
+    public final TextPaint c;
 
-    static {
-        dbc.h(new k5c());
+    public k5c(TextPaint textPaint) {
+        in inVar = new in(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        j49 j49Var = new j49(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = j49Var;
+        j49Var.setCallback(inVar);
+        j49Var.F(1);
+        j49Var.H((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        j49Var.E(true);
+        j49Var.start();
     }
 
-    public static ebc i(TL_wallet.walletTransaction wallettransaction, l5c l5cVar) {
-        ebc K = ebc.K(k5c.class);
-        j5c j5cVar = new j5c(wallettransaction);
-        j5cVar.set(wallettransaction);
-        j5cVar.id = wallettransaction.id;
-        j5cVar.random_id = wallettransaction.random_id;
-        j5cVar.gasless = wallettransaction.gasless;
-        j5cVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        j5cVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        j5cVar.nft = wallettransaction.nft;
-        K.H = j5cVar;
-        K.I = l5cVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        K.m = walletTransactionPeer == null ? null : l5cVar.a(walletTransactionPeer.address);
-        return K;
-    }
-
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof j5c ? ((j5c) wallettransaction).a : wallettransaction;
-        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof j5c ? ((j5c) wallettransaction2).a : wallettransaction2;
-        return wallettransaction3 == wallettransaction4 || c.w0(wallettransaction, wallettransaction2) || c.w0(wallettransaction3, wallettransaction4);
-    }
-
-    @Override // dbc
-    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
-        ((m5c) view).h((TL_wallet.walletTransaction) ebcVar.H, (l5c) ebcVar.I, z);
-    }
-
-    @Override // dbc
-    public final boolean c(ebc ebcVar, ebc ebcVar2) {
-        Object obj = ebcVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        j49 j49Var = this.a;
+        if (color != i) {
+            j49Var.a0 = true;
+            j49Var.L(color, "Comp 1");
+            j49Var.j();
+            j49Var.E(true);
+            j49Var.Q(0L);
+            this.b = color;
         }
-        Object obj2 = ebcVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-        }
-        return false;
+        j49Var.draw(canvas);
     }
 
-    @Override // dbc
-    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
-        return new m5c(i, wqbVar, context);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // dbc
-    public final boolean e(ebc ebcVar, ebc ebcVar2) {
-        Object obj = ebcVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
-        }
-        Object obj2 = ebcVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
-        }
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // dbc
-    public final boolean f() {
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

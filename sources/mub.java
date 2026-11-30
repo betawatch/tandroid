@@ -1,55 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class mub extends h59 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
-
-    static {
-        String str = ifc.a;
-        d = "1";
-        e = "2";
+public final class mub extends qub {
+    @Override // qub
+    public final int b(Object obj) {
+        return -1;
     }
 
-    public mub() {
-        this.b = false;
-        this.c = false;
+    @Override // qub
+    public final nub f(int i, nub nubVar, boolean z) {
+        throw new IndexOutOfBoundsException();
     }
 
-    @Override // h59
-    public final boolean b() {
-        return this.b;
+    @Override // qub
+    public final int h() {
+        return 0;
     }
 
-    @Override // h59
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h59.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
+    @Override // qub
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mub)) {
-            return false;
-        }
-        mub mubVar = (mub) obj;
-        return this.c == mubVar.c && this.b == mubVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public mub(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override // qub
+    public final int o() {
+        return 0;
     }
 }

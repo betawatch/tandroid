@@ -1,8 +1,35 @@
 // default package
 
-import android.content.res.Resources;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public abstract class ug9 {
+    public final float a;
+    public final float b;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public abstract class ug9 extends Resources {
+    public ug9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
+    }
+
+    public static float a(ug9 ug9Var, ug9 ug9Var2) {
+        return awe.a(ug9Var.a, ug9Var.b, ug9Var2.a, ug9Var2.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ug9) {
+            ug9 ug9Var = (ug9) obj;
+            if (this.a == ug9Var.a && this.b == ug9Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
+    }
 }

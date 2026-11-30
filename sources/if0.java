@@ -1,150 +1,198 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class if0 extends LinearLayout implements kp7 {
-    public final int a;
-    public final wqb b;
-    public final TextView c;
-    public final n86 d;
-    public pk e;
-    public final do2[] f;
-    public boolean h;
+public abstract class if0 extends FrameLayout {
+    public final kqb a;
+    public final rb0 b;
+    public final de0 c;
+    public final ff0 d;
+    public final qoa e;
+    public final RadioButton f;
+    public final Paint h;
     public boolean n;
+    public final View r;
 
-    public if0(Context context, int i, pk pkVar, wqb wqbVar) {
+    public if0(Context context, kqb kqbVar) {
         super(context);
-        this.f = new do2[1];
-        this.a = i;
-        this.b = wqbVar;
-        this.e = pkVar;
-        setOrientation(1);
-        setPadding(hm.L(18.0f), hm.L(9.0f), hm.L(18.0f), hm.L(9.0f));
-        int L = hm.L(24.0f);
-        int i2 = brb.wj;
-        Drawable b0 = brb.b0(L, brb.v0(i2, wqbVar));
-        wrb M = asb.M(i2);
-        setBackground(b0);
-        asb.j(this, b0, M, null, wqbVar);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        asb.X(textView, brb.yj, wqbVar);
-        textView.setGravity(17);
-        addView(textView, dve.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        n86 n86Var = new n86(context, wqbVar);
-        this.d = n86Var;
-        n86Var.setTextSize(1, 12.0f);
-        n86Var.setText(hm.E2(hm.N2(nd6.M0(2131750042, null), -1, 0, new hf0(context, wqbVar, (byte) 0), null), true, hm.L(2.6666667f), hm.L(1.0f)));
-        n86Var.setGravity(17);
-        addView(n86Var, dve.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
-        b();
-    }
-
-    public final void a() {
-        this.h = true;
-        this.e = pk.b;
-        setPadding(hm.L(14.0f), hm.L(7.0f), hm.L(12.0f), hm.L(7.0f));
-        int L = hm.L(18.0f);
-        int i = brb.h5;
-        wqb wqbVar = this.b;
-        ShapeDrawable b0 = brb.b0(L, brb.v0(i, wqbVar));
-        wrb M = asb.M(i);
-        setBackground(b0);
-        asb.j(this, b0, M, null, wqbVar);
-        setElevation(hm.L(2.0f));
-        int i2 = brb.G6;
-        TextView textView = this.c;
-        asb.X(textView, i2, wqbVar);
-        textView.setTextSize(1, 14.0f);
-        this.d.setVisibility(8);
-        int i3 = this.a;
-        if (c.C(i3).z() == 0) {
-            c.C(i3).J();
-        }
-        b();
-    }
-
-    public final void b() {
-        pk pkVar = pk.b;
-        ok j = (this.h || (this.n && this.e == pkVar)) ? ok.j(c.C(this.a).z(), pkVar) : e0b.u(this.a, this.e).p();
-        if (this.h) {
-            this.c.setText(hm.E2(h2b.b1(true, nd6.a0(null, null, 2131749539, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, hm.L(2.0f), hm.L(0.5f)));
+        rb0 rb0Var = new rb0((kqb) null);
+        this.b = rb0Var;
+        this.h = new Paint(1);
+        this.a = kqbVar;
+        View view = new View(context);
+        this.r = view;
+        addView(view, que.o(-1, -1));
+        nrb.h(pqb.h5, kqbVar, view);
+        rb0Var.r = gl.M(40.0f);
+        de0 de0Var = new de0(context);
+        this.c = de0Var;
+        de0Var.setRoundRadius(gl.M(20.0f));
+        addView(de0Var);
+        ff0 ff0Var = new ff0(context, (byte) 0);
+        this.d = ff0Var;
+        ep7.i(ff0Var);
+        ep7.i(de0Var);
+        ff0Var.setTextSize(16);
+        int i = pqb.j5;
+        nrb.W(ff0Var, i, kqbVar);
+        ff0Var.setGravity(sc6.a0 ? 5 : 3);
+        addView(ff0Var);
+        qoa qoaVar = new qoa(context);
+        this.e = qoaVar;
+        qoaVar.setTextSize(14);
+        nrb.W(qoaVar, i, kqbVar);
+        qoaVar.setGravity(sc6.a0 ? 5 : 3);
+        addView(qoaVar);
+        RadioButton radioButton = new RadioButton(context);
+        this.f = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        nrb.O(radioButton, pqb.j7, pqb.E5, kqbVar);
+        addView(radioButton);
+        d();
+        if (b()) {
             return;
         }
-        pk pkVar2 = this.e;
-        if (pkVar2 == pk.a) {
-            this.c.setText(h2b.b1(false, nd6.a0(null, null, 2131750043, nd6.E(j.a(), ',')), 0.6f, null));
-            n86 n86Var = this.d;
-            int i = brb.xj;
-            asb.X(n86Var, i, this.b);
-            asb.G(this.d, i, this.b);
-            this.d.setText(hm.E2(hm.N2(nd6.M0(2131750042, null), -1, 0, new f00(this, (byte) 9), null), true, hm.L(2.6666667f), hm.L(1.0f)));
-            return;
-        }
-        if (pkVar2 == pkVar) {
-            this.c.setText(h2b.b1(true, hm.S2(nd6.a0(null, null, 2131750041, this.n ? j.o(2).d() : j.b())), 0.6f, this.f));
-            this.f[0].a(brb.xj);
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            dj0.h();
-            sb.append(dj0.f("USD", 2, (long) (j.c() * ye7.t1(this.a).m4.k.i * 100.0d), false));
-            n86 n86Var2 = this.d;
-            int i2 = brb.yj;
-            int i3 = brb.wj;
-            zrb zrbVar = asb.a;
-            asb.m(n86Var2, i2, i3, 3, 0.33f, this.b);
-            asb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
-            this.d.setText(sb);
+        radioButton.setVisibility(8);
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public boolean b() {
+        return false;
+    }
+
+    public void c(boolean z, boolean z2) {
+        RadioButton radioButton = this.f;
+        if (radioButton.getVisibility() == 0) {
+            radioButton.a(z, true);
         }
     }
 
-    @Override // kp7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != op7.z3) {
-            if (i != op7.d4) {
-                return;
+    public void d() {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        this.c.setLayoutParams(que.d(40, 40.0f, (sc6.a0 ? 5 : 3) | 16, b() ? 53.0f : 16.0f, 0.0f, b() ? 53.0f : 16.0f, 0.0f));
+        boolean z = sc6.a0;
+        int i = (z ? 5 : 3) | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = b() ? 105 : 70;
+        }
+        if (sc6.a0) {
+            f2 = b() ? 105 : 70;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(que.d(-1, -2.0f, i, f, 0.0f, f2, 0.0f));
+        boolean z2 = sc6.a0;
+        int i2 = (z2 ? 5 : 3) | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = b() ? 105 : 70;
+        }
+        if (sc6.a0) {
+            f4 = b() ? 105 : 70;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(que.d(-1, -2.0f, i2, f3, 0.0f, f4, 0.0f));
+        boolean z3 = sc6.a0;
+        this.f.setLayoutParams(que.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.n) {
+            int v0 = pqb.v0(pqb.d7, this.a);
+            Paint paint = this.h;
+            paint.setColor(v0);
+            int i = b() ? ep7.p1 : 70;
+            if (this.c.getVisibility() == 8) {
+                i -= 40;
             }
-            if (!this.h && !this.n) {
-                return;
+            int a = a() + i;
+            if (sc6.a0) {
+                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - gl.M(a), getHeight(), paint);
+            } else {
+                canvas.drawRect(gl.M(a), getHeight() - 1, getWidth(), getHeight(), paint);
             }
         }
-        b();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return isEnabled() && super.dispatchTouchEvent(motionEvent);
+    public final SpannableStringBuilder e(CharSequence charSequence) {
+        SpannableString spannableString = new SpannableString(">");
+        Drawable drawable = getContext().getResources().getDrawable(R.drawable.attach_arrow_right);
+        fn2 fn2Var = new fn2(2, drawable);
+        drawable.setBounds(0, gl.M(1.0f), gl.M(11.0f), gl.M(12.0f));
+        spannableString.setSpan(fn2Var, 0, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append(charSequence).append((CharSequence) " ").append((CharSequence) spannableString);
+        return spannableStringBuilder;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-        int i = this.a;
-        op7.f(i).b(this, op7.z3);
-        op7.f(i).b(this, op7.D3);
-        op7.f(i).b(this, op7.d4);
+    public int getFullHeight() {
+        return 56;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        op7.f(i).n(this, op7.z3);
-        op7.f(i).n(this, op7.D3);
-        op7.f(i).n(this, op7.d4);
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(getFullHeight()), TLObject.FLAG_30));
     }
 
-    public if0(int i, wqb wqbVar, Context context) {
-        this(context, i, pk.a, wqbVar);
+    public void setCellBackgroundVisible(boolean z) {
+        this.r.setVisibility(z ? 0 : 8);
+    }
+
+    public void setDivider(boolean z) {
+        this.n = z;
+        invalidate();
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        qoa qoaVar = this.e;
+        ff0 ff0Var = this.d;
+        if (isEmpty) {
+            ff0Var.setTranslationY(0.0f);
+            qoaVar.setVisibility(8);
+        } else {
+            ff0Var.setTranslationY(gl.M(-9.0f));
+            qoaVar.setTranslationY(gl.M(12.0f));
+            qoaVar.l(charSequence, false);
+            qoaVar.setVisibility(0);
+        }
+        if (this.c.getVisibility() == 8) {
+            if (sc6.a0) {
+                ff0Var.setTranslationX(gl.M(40.0f));
+                qoaVar.setTranslationX(gl.M(40.0f));
+            } else {
+                ff0Var.setTranslationX(gl.M(-40.0f));
+                qoaVar.setTranslationX(gl.M(-40.0f));
+            }
+        }
+    }
+
+    public void setSubtitleColorKey(int i) {
+        nrb.W(this.e, i, this.a);
     }
 }

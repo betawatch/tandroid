@@ -1,53 +1,20 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class sfd extends cfd {
-    public static final sfd w = new sfd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class sfd {
+    public static final sfd a;
+    public static final /* synthetic */ sfd[] b;
 
-    public sfd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    static {
+        sfd sfdVar = new sfd("DEFAULT", 0);
+        a = sfdVar;
+        b = new sfd[]{sfdVar, new sfd("SIGNED", 1), new sfd("FIXED", 2)};
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ecf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // k7d
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override // k7d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // k7d
-    public final int t() {
-        return this.s;
-    }
-
-    @Override // cfd, k7d
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static sfd[] values() {
+        return (sfd[]) b.clone();
     }
 }

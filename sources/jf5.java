@@ -1,51 +1,102 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes2.dex */
-public final class jf5 implements jy9 {
-    public final /* synthetic */ kf5 a;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes.dex */
+public final class jf5 extends yx2 implements ee3 {
+    public final Handler c;
+    public final boolean d;
+    public final jf5 e;
 
-    public jf5(kf5 kf5Var) {
-        this.a = kf5Var;
+    public jf5(Handler handler, boolean z) {
+        this.c = handler;
+        this.d = z;
+        this.e = z ? this : new jf5(handler, true);
     }
 
-    @Override // jy9
-    public final boolean C1(int i) {
-        return true;
+    @Override // ee3
+    public final op3 a(long j, dvb dvbVar, vx2 vx2Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(dvbVar, j)) {
+            return new if5(this, dvbVar, (byte) 0);
+        }
+        f(vx2Var, dvbVar);
+        return mo7.a;
     }
 
-    @Override // jy9
-    public final zj6 D0() {
-        return this.a.x.Y1;
+    @Override // ee3
+    public final void b(long j, xa1 xa1Var) {
+        ftd ftdVar = new ftd(xa1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(ftdVar, j)) {
+            xa1Var.u(new v23(this, ftdVar, (byte) 3));
+        } else {
+            f(xa1Var.e, ftdVar);
+        }
     }
 
-    @Override // jy9
-    public final zj6 a1() {
-        return null;
-    }
-
-    @Override // jy9
-    public final void p(int i) {
-        kf5 kf5Var = this.a;
-        lf5 lf5Var = kf5Var.x;
-        if (i < 0 || i != kf5Var.n || kf5Var.h) {
+    @Override // yx2
+    public final void c(vx2 vx2Var, Runnable runnable) {
+        if (this.c.post(runnable)) {
             return;
         }
-        int i2 = kf5Var.f - 1;
-        boolean z = lf5Var.t1.getVisibility() == 0;
-        kf5Var.f();
-        if (kf5Var.f > i2) {
-            lf5Var.K0(i2);
-        }
-        if (kf5Var.d.e() || !lf5Var.n1.U0()) {
-            return;
-        }
-        lf5Var.t1.e(false, z);
+        f(vx2Var, runnable);
     }
 
-    @Override // jy9
-    public final void X1(ArrayList arrayList) {
+    @Override // yx2
+    public final boolean d(vx2 vx2Var) {
+        return (this.d && us5.a(Looper.myLooper(), this.c.getLooper())) ? false : true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jf5)) {
+            return false;
+        }
+        jf5 jf5Var = (jf5) obj;
+        return jf5Var.c == this.c && jf5Var.d == this.d;
+    }
+
+    public final void f(vx2 vx2Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        fw5 fw5Var = (fw5) vx2Var.get(og5.c);
+        if (fw5Var != null) {
+            fw5Var.cancel(cancellationException);
+        }
+        zc3 zc3Var = lp3.a;
+        zb3.c.c(vx2Var, runnable);
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c) ^ (this.d ? 1231 : 1237);
+    }
+
+    @Override // yx2
+    public final String toString() {
+        jf5 jf5Var;
+        String str;
+        zc3 zc3Var = lp3.a;
+        jf5 jf5Var2 = ek6.a;
+        if (this == jf5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                jf5Var = jf5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                jf5Var = null;
+            }
+            str = this == jf5Var ? "Dispatchers.Main.immediate" : null;
+        }
+        if (str != null) {
+            return str;
+        }
+        String handler = this.c.toString();
+        return this.d ? me4.o(handler, ".immediate") : handler;
     }
 }

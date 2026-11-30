@@ -1,46 +1,36 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class g1b extends if8 {
-    public final /* synthetic */ df0 a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ long c;
+public final class g1b extends ReplacementSpan {
+    public final Paint a;
+    public final enb b;
+    public final /* synthetic */ int c;
 
-    public g1b(df0 df0Var, LinearLayout linearLayout, long j) {
-        this.a = df0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public g1b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(pqb.p1(0.1f, i));
+        this.b = new enb(str, 13.0f, gl.o());
     }
 
-    @Override // if8, of8
-    public final boolean K() {
-        return true;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = gl.P;
+        rectF.set(f, (r12 - gl.M(20.0f)) / 2.0f, gl.M(12.0f) + f + this.b.c, (gl.M(20.0f) + r12) / 2.0f);
+        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), this.a);
+        int i6 = this.c;
+        this.b.c(f + gl.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
     }
 
-    @Override // if8, of8
-    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        df0 df0Var = this.a;
-        ImageReceiver imageReceiver = df0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        df0Var.getLocationInWindow(iArr);
-        pf8 pf8Var = new pf8();
-        pf8Var.b = iArr[0];
-        pf8Var.c = iArr[1];
-        pf8Var.d = this.b;
-        pf8Var.m = null;
-        pf8Var.a = imageReceiver;
-        if (z) {
-            pf8Var.e = imageReceiver.p();
-        }
-        pf8Var.h = imageReceiver.z();
-        pf8Var.f = this.c;
-        pf8Var.j = 0;
-        pf8Var.i = 0;
-        return pf8Var;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (gl.M(12.0f) + this.b.c);
     }
 }

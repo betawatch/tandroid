@@ -1,176 +1,127 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.os.Looper;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nl implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class nl implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ rl b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ nl(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ nl(rl rlVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = rlVar;
+        this.c = arrayList;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0054 A[Catch: SQLiteException -> 0x005e, TryCatch #3 {SQLiteException -> 0x005e, blocks: (B:5:0x0013, B:6:0x0019, B:8:0x001f, B:10:0x0027, B:18:0x0054, B:25:0x004e, B:20:0x0057, B:29:0x005a), top: B:4:0x0013 }] */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0057 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        NativeByteBuffer nativeByteBuffer;
         byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        ArrayList arrayList = this.c;
+        rl rlVar = this.b;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
         switch (b) {
             case 0:
-                ImageView imageView = (ImageView) obj3;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
-                Drawable drawable = (Drawable) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = Math.abs(floatValue - 0.5f) + 0.5f;
-                imageView.setScaleX(abs);
-                imageView.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    imageView.setImageDrawable(drawable);
-                    break;
-                }
-                break;
-            case 1:
-                ec2 ec2Var = (ec2) obj3;
-                id2 id2Var = (id2) obj2;
-                bd2 bd2Var = (bd2) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                boolean z = ec2Var.l;
-                int i2 = ec2Var.s;
-                if (z) {
-                    id2Var.h0 = (-i2) * floatValue2;
-                    id2Var.i0 = (-ec2Var.t) * floatValue2;
-                    id2Var.k0 = (-ec2Var.u) * floatValue2;
-                    id2Var.j0 = (-ec2Var.v) * floatValue2;
-                } else {
-                    id2Var.h0 = ((-i2) * floatValue2) - bd2Var.getAnimationOffsetX();
-                    id2Var.i0 = ((-ec2Var.t) * floatValue2) - bd2Var.getAnimationOffsetX();
-                    id2Var.k0 = ((-ec2Var.u) * floatValue2) - bd2Var.getTranslationY();
-                    id2Var.j0 = ((-ec2Var.v) * floatValue2) - bd2Var.getTranslationY();
-                }
-                bd2Var.invalidate();
-                break;
-            case 2:
-                t06 t06Var = (t06) obj3;
-                ViewGroup viewGroup = (ViewGroup) obj2;
-                ViewGroup viewGroup2 = (ViewGroup) obj;
-                t06Var.Y0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t06Var.V0.invalidate();
-                t06Var.S0.invalidate();
-                t06Var.T0.invalidate();
-                while (i < t06Var.V0.getChildCount()) {
-                    t06Var.V0.getChildAt(i).setAlpha(((i == t06Var.X0 ? t06Var.Y0 : i == t06Var.W0 ? 1.0f - t06Var.Y0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation = r53.f.getInterpolation(t06Var.Y0);
-                if (viewGroup != null && viewGroup2 != null) {
-                    float f = 1.0f - interpolation;
-                    float f2 = (f * 0.4f) + 0.6f;
-                    viewGroup.setScaleX(f2);
-                    viewGroup.setScaleY(f2);
-                    viewGroup.setTranslationY((Math.min(interpolation, 0.25f) * hm.L(16.0f)) / 0.25f);
-                    viewGroup.setAlpha(1.0f - (Math.min(interpolation, 0.25f) / 0.25f));
-                    float f3 = (interpolation * 0.4f) + 0.6f;
-                    viewGroup2.setScaleX(f3);
-                    viewGroup2.setScaleY(f3);
-                    viewGroup2.setTranslationY((Math.min(f, 0.25f) * (-hm.L(16.0f))) / 0.25f);
-                    viewGroup2.setAlpha(1.0f - (Math.min(f, 0.25f) / 0.25f));
-                    break;
-                }
-                break;
-            case 3:
-                mz7 mz7Var = (mz7) obj3;
-                ViewGroup viewGroup3 = (ViewGroup) obj2;
-                ViewGroup viewGroup4 = (ViewGroup) obj;
-                mz7Var.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mz7Var.M0.invalidate();
-                mz7Var.J0.invalidate();
-                mz7Var.K0.invalidate();
-                while (i < mz7Var.M0.getChildCount()) {
-                    mz7Var.M0.getChildAt(i).setAlpha(((i == mz7Var.P0 ? mz7Var.Q0 : i == mz7Var.O0 ? 1.0f - mz7Var.Q0 : 0.0f) * 0.4f) + 0.6f);
-                    i++;
-                }
-                float interpolation2 = r53.f.getInterpolation(mz7Var.Q0);
-                if (viewGroup3 != null && viewGroup4 != null) {
-                    float f4 = 1.0f - interpolation2;
-                    float f5 = (f4 * 0.4f) + 0.6f;
-                    viewGroup3.setScaleX(f5);
-                    viewGroup3.setScaleY(f5);
-                    viewGroup3.setTranslationY((Math.min(interpolation2, 0.25f) * hm.L(16.0f)) / 0.25f);
-                    viewGroup3.setAlpha(1.0f - (Math.min(interpolation2, 0.25f) / 0.25f));
-                    float f6 = (interpolation2 * 0.4f) + 0.6f;
-                    viewGroup4.setScaleX(f6);
-                    viewGroup4.setScaleY(f6);
-                    viewGroup4.setTranslationY((Math.min(f4, 0.25f) * (-hm.L(16.0f))) / 0.25f);
-                    viewGroup4.setAlpha(1.0f - (Math.min(f4, 0.25f) / 0.25f));
-                    break;
-                }
-                break;
-            case 4:
-                boolean[] zArr = (boolean[]) obj;
-                x88 x88Var = ((b88) obj3).a;
-                x88Var.l3 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
-                x88Var.invalidate();
-                if (x88Var.l3 > 0.8f && !zArr[0]) {
-                    zArr[0] = true;
-                    x88Var.g3 = true;
+                int i = rlVar.e;
+                rg7 a0 = rg7.a0(i);
+                SQLiteDatabase sQLiteDatabase = a0.b;
+                if (sQLiteDatabase != null) {
                     try {
-                        x88Var.performHapticFeedback(3);
+                        String join = TextUtils.join(",", arrayList);
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM animated_emoji WHERE document_id IN (" + join + ")", new Object[0]);
+                        ArrayList arrayList2 = new ArrayList();
+                        HashSet hashSet = new HashSet(arrayList);
+                        while (queryFinalized.next()) {
+                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                            try {
+                                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                                if (TLdeserialize != null && TLdeserialize.id != 0) {
+                                    arrayList2.add(TLdeserialize);
+                                    hashSet.remove(Long.valueOf(TLdeserialize.id));
+                                }
+                            } catch (Exception e) {
+                                yc4.g(e, true);
+                            }
+                            if (byteBufferValue != null) {
+                                byteBufferValue.reuse();
+                            }
+                        }
+                        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+                            rlVar.d(arrayList2);
+                            if (!hashSet.isEmpty()) {
+                                ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
+                                TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
+                                tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
+                                ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new pl(rlVar, arrayList3, objArr2 == true ? 1 : 0));
+                            }
+                        } else {
+                            ep7.f(i).d(new ol(rlVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                        }
+                        queryFinalized.dispose();
                         break;
-                    } catch (Exception unused) {
+                    } catch (SQLiteException e2) {
+                        a0.p(e2, true);
                         return;
                     }
                 }
                 break;
-            case 5:
-                eo8 eo8Var = (eo8) obj3;
-                bo8 bo8Var = (bo8) obj2;
-                PremiumPreviewFragment premiumPreviewFragment = eo8Var.n;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bo8Var.setAlpha(floatValue3);
-                bo8Var.setScaleX(floatValue3);
-                bo8Var.setScaleY(floatValue3);
-                float animatedFraction = ((ValueAnimator) obj).getAnimatedFraction();
-                while (i < premiumPreviewFragment.V.getChildCount()) {
-                    View childAt = premiumPreviewFragment.V.getChildAt(i);
-                    if (childAt != eo8Var.e) {
-                        childAt.setTranslationY((bo8Var.getMeasuredHeight() * animatedFraction) + (childAt == eo8Var.c ? 0.0f - (hm.L(15.0f) * animatedFraction) : (hm.L(8.0f) * animatedFraction) + 0.0f));
-                    }
-                    i++;
-                }
-                break;
-            case 6:
-                lob lobVar = (lob) obj3;
-                lobVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((ns1) obj2).getEditField().setAlpha(lobVar.a);
-                ((n22) obj).invalidate();
-                break;
             default:
-                owb owbVar = (owb) obj3;
-                AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
-                im2 im2Var = (im2) obj;
-                owbVar.getClass();
-                if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
-                    atomicBoolean2.set(true);
-                    owbVar.setDrawable(im2Var);
+                try {
+                    SQLitePreparedStatement executeFast = rg7.a0(rlVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        if (arrayList.get(i2) instanceof TLRPC.Document) {
+                            TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
+                            NativeByteBuffer nativeByteBuffer2 = null;
+                            try {
+                                nativeByteBuffer = new NativeByteBuffer(document.getObjectSize());
+                            } catch (Exception e3) {
+                                e = e3;
+                            }
+                            try {
+                                document.serializeToStream(nativeByteBuffer);
+                                executeFast.requery();
+                                executeFast.bindLong(1, document.id);
+                                executeFast.bindByteBuffer(2, nativeByteBuffer);
+                                executeFast.step();
+                            } catch (Exception e4) {
+                                e = e4;
+                                nativeByteBuffer2 = nativeByteBuffer;
+                                e.printStackTrace();
+                                nativeByteBuffer = nativeByteBuffer2;
+                                if (nativeByteBuffer == null) {
+                                }
+                            }
+                            if (nativeByteBuffer == null) {
+                                nativeByteBuffer.reuse();
+                            }
+                        }
+                    }
+                    executeFast.dispose();
                     break;
+                } catch (SQLiteException e5) {
+                    yc4.g(e5, true);
                 }
-                break;
         }
     }
 }

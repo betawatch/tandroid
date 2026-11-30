@@ -1,36 +1,32 @@
 // default package
 
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k27 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ AudioTrack c;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k27 implements lt6, dx2 {
+    public final /* synthetic */ v27 a;
 
-    public /* synthetic */ k27(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = audioTrack;
+    public /* synthetic */ k27(v27 v27Var) {
+        this.a = v27Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$1;
-        Boolean lambda$removeTrack$7;
-        byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
-                return lambda$addTrack$1;
-            default:
-                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
-                return lambda$removeTrack$7;
-        }
+    @Override // lt6
+    public final void c(String str, ArrayList arrayList) {
+        v27 v27Var = this.a;
+        v27Var.O = arrayList;
+        v27Var.J = null;
+        v27Var.B0 = null;
+        v27Var.y = null;
+        v27Var.E = null;
+        v27Var.K = null;
+        v27Var.R = null;
+        v27Var.N = null;
+        v27Var.L = null;
+        v27Var.Q = null;
+        v27Var.f();
+        a37 a37Var = v27Var.W;
+        ArrayList arrayList2 = v27Var.O;
+        a37Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
     }
 }

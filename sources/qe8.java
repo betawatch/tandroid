@@ -1,17 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes2.dex */
-public final class qe8 extends hn6 {
-    public final /* synthetic */ PhotoViewer L;
+public final class qe8 implements LineHeightSpan {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qe8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, dq6 dq6Var) {
-        super(context, i, bitmap, bitmap2, i2, dq6Var);
-        this.L = photoViewer;
+    public /* synthetic */ qe8(byte b) {
+        this.a = b;
+    }
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                fontMetricsInt.descent = gl.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
+                break;
+            default:
+                fontMetricsInt.ascent -= gl.M(2.0f);
+                fontMetricsInt.top -= gl.M(2.0f);
+                break;
+        }
     }
 }

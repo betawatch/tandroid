@@ -1,41 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rbd extends z15 {
-    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new mt5(8), new yo());
-    public final String l;
+public final class rbd extends sbd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ sbd w;
 
-    public rbd(Context context, lcd lcdVar) {
-        super(context, m, lcdVar, y15.c);
-        this.l = tbd.a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rbd(sbd sbdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = sbdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static tna f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new bp(status);
-        }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : n1f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new bp(Status.r);
-        }
-        if (!status2.b()) {
-            throw new bp(status2);
-        }
-        Parcelable.Creator<tna> creator2 = tna.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        tna tnaVar = (tna) (byteArrayExtra2 != null ? n1f.a(byteArrayExtra2, creator2) : null);
-        if (tnaVar != null) {
-            return tnaVar;
-        }
-        throw new bp(status);
+    @Override // java.util.List
+    public final Object get(int i) {
+        p6f.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // y6d
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override // y6d
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override // y6d
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // sbd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final sbd subList(int i, int i2) {
+        p6f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

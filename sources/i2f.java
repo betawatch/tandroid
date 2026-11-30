@@ -1,16 +1,35 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
 public abstract class i2f {
-    public final yh7 a(ai7 ai7Var) {
-        ByteBuffer byteBuffer = ai7Var.c;
-        byteBuffer.getClass();
-        kze.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
-        return b(ai7Var, byteBuffer);
+    public static HashMap a(bd1 bd1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", j2f.e((String) bd1Var.a));
+        hashMap2.put("cvc", j2f.e((String) bd1Var.b));
+        hashMap2.put("exp_month", (Integer) bd1Var.m);
+        hashMap2.put("exp_year", (Integer) bd1Var.n);
+        hashMap2.put("name", j2f.e((String) bd1Var.c));
+        hashMap2.put("currency", j2f.e((String) bd1Var.l));
+        hashMap2.put("address_line1", j2f.e((String) bd1Var.d));
+        hashMap2.put("address_line2", j2f.e((String) bd1Var.e));
+        hashMap2.put("address_city", j2f.e((String) bd1Var.f));
+        hashMap2.put("address_zip", j2f.e((String) bd1Var.h));
+        hashMap2.put("address_state", j2f.e((String) bd1Var.g));
+        hashMap2.put("address_country", j2f.e((String) bd1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
+            }
+        }
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
-
-    public abstract yh7 b(ai7 ai7Var, ByteBuffer byteBuffer);
 }

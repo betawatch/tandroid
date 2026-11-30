@@ -1,31 +1,45 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fj8 implements us4 {
-    public final /* synthetic */ byte a = 1;
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
+/* loaded from: classes2.dex */
+public final class fj8 extends bj8 {
+    public final rp6 b;
+    public final daa c;
 
-    public /* synthetic */ fj8() {
-    }
-
-    @Override // us4
-    public final Object invoke() {
-        hba[] hbaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
-                }
-                return (arrayList == null || (hbaVarArr = (hba[]) arrayList.toArray(new hba[0])) == null) ? ckd.a : hbaVarArr;
-            default:
-                bgb bgbVar = bgb.a;
-                return new s86(tq8.a);
+    public fj8(daa daaVar) {
+        io5 io5Var;
+        this.c = daaVar;
+        rp6 rp6Var = daaVar.y;
+        this.b = rp6Var;
+        this.a.q0(gl.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(0, 0, true);
+        String str = rp6Var.g;
+        int i = rp6Var.C;
+        String str2 = rp6Var.I;
+        if (str != null) {
+            io5Var = io5.g(str);
+        } else {
+            String str3 = rp6Var.c;
+            if (str3 != null) {
+                io5Var = io5.g(str3);
+            } else if (str2 == null) {
+                imageReceiver.f();
+                io5Var = null;
+            } else if (!rp6Var.b || rp6Var.d()) {
+                io5Var = io5.g("thumb://" + i + ":" + str2);
+                imageReceiver.o0(rp6Var.J, rp6Var.K, true);
+            } else {
+                io5Var = io5.g("vthumb://" + i + ":" + str2);
+            }
         }
-    }
-
-    public /* synthetic */ fj8(gj8 gj8Var) {
+        io5 io5Var2 = io5Var;
+        if (io5Var2 != null) {
+            imageReceiver.d0(io5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
+        }
     }
 }

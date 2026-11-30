@@ -1,77 +1,48 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.PopupWindow;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.widget.SeekBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-1a46b3521d5945a76d6bd68a79ea490c1b2e54e2d391f8a8f1987de479b3e479 */
+/* compiled from: r8-map-id-95adefebf0e7cafb5e06a9f2fc60f8b44e360f7f761004b2176a9636622390f5 */
 /* loaded from: classes.dex */
-public final class rp extends fmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public class rp extends SeekBar {
+    public final sp a;
 
-    public /* synthetic */ rp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rp(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.seekBarStyle);
+        rtb.a(getContext(), this);
+        sp spVar = new sp(this);
+        this.a = spVar;
+        spVar.z(attributeSet, R.attr.seekBarStyle);
     }
 
-    @Override // fmc, emc
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qp) obj).b.E.setVisibility(0);
-                break;
-            case 1:
-                bq bqVar = (bq) obj;
-                bqVar.E.setVisibility(0);
-                if (bqVar.E.getParent() instanceof View) {
-                    View view = (View) bqVar.E.getParent();
-                    WeakHashMap weakHashMap = lkc.a;
-                    bkc.c(view);
-                    break;
-                }
-                break;
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        sp spVar = this.a;
+        rp rpVar = spVar.r;
+        Drawable drawable = spVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(rpVar.getDrawableState())) {
+            rpVar.invalidateDrawable(drawable);
         }
     }
 
-    @Override // emc
-    public final void c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bq bqVar = ((qp) obj).b;
-                bqVar.E.setAlpha(1.0f);
-                bqVar.H.d(null);
-                bqVar.H = null;
-                break;
-            case 1:
-                bq bqVar2 = (bq) obj;
-                bqVar2.E.setAlpha(1.0f);
-                bqVar2.H.d(null);
-                bqVar2.H = null;
-                break;
-            default:
-                bq bqVar3 = (bq) ((nz6) obj).c;
-                bqVar3.E.setVisibility(8);
-                PopupWindow popupWindow = bqVar3.F;
-                if (popupWindow != null) {
-                    popupWindow.dismiss();
-                } else if (bqVar3.E.getParent() instanceof View) {
-                    View view = (View) bqVar3.E.getParent();
-                    WeakHashMap weakHashMap = lkc.a;
-                    bkc.c(view);
-                }
-                bqVar3.E.e();
-                bqVar3.H.d(null);
-                bqVar3.H = null;
-                ViewGroup viewGroup = bqVar3.K;
-                WeakHashMap weakHashMap2 = lkc.a;
-                bkc.c(viewGroup);
-                break;
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
         }
+    }
+
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.a0(canvas);
     }
 }
